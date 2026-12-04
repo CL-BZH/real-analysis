@@ -1,0 +1,123 @@
+% Solutions to the exercises of Chapter 13: The Gamma Function and Stirling's
+% Formula
+\solchapter{ch:gamma}{The Gamma Function and Stirling's Formula}
+
+% ---------------------------------------------------------------------
+\solution{gamma:exr:continuity}
+$\log\Gamma$ is convex on the open interval $(0,\infty)$, hence continuous
+(Exercise~\ref*{book-derivative:exr:convex-continuous}), and so is
+$\Gamma=\exp\circ\log\Gamma$. Then $x\Gamma(x)=\Gamma(x+1)\to\Gamma(1)=1$ as $x\to0^+$, by continuity at $1$.
+
+% ---------------------------------------------------------------------
+\solution{gamma:exr:central}
+By Stirling's formula,
+\[
+  \binom{2n}n=\frac{(2n)!}{(n!)^2}\sim\frac{\sqrt{4\pi n}\,(2n/e)^{2n}}{2\pi n\,(n/e)^{2n}}
+  =\frac{2\sqrt{\pi n}\,4^n}{2\pi n}=\frac{4^n}{\sqrt{\pi n}} .
+\]
+
+% ---------------------------------------------------------------------
+\solution{gamma:exr:crude}
+\emph{Step 1: compare with integrals.} As $\log$ is increasing,
+$\int_{k-1}^k\log x\dd x\le\log k\le\int_k^{k+1}\log x\dd x$. Summing over $k=2,\dots,n$ (and using
+$\log1=0$),
+\[
+  \int_1^n\log x\dd x\le\log n!\le\int_2^{n+1}\log x\dd x\le\int_1^{n+1}\log x\dd x .
+\]
+\emph{Step 2: evaluate.} An antiderivative of $\log x$ is $x\log x-x$, so the bounds
+are $n\log n-n+1$ and $(n+1)\log(n+1)-n$.
+
+\emph{Step 3: the limit.} Dividing by $n$ and subtracting $\log n$,
+\[
+  -1+\frac1n\le\log\frac{(n!)^{1/n}}n\le\log\frac{n+1}n+\frac{\log(n+1)}n-1,
+\]
+and both bounds tend to $-1$ (Exercise~\ref*{book-elementary:exr:log-growth}). So
+$\frac{(n!)^{1/n}}n\to e^{-1}$.
+
+% ---------------------------------------------------------------------
+\solution{gamma:exr:entropy}
+\emph{Step 1: Stirling in logarithmic form.} By
+Theorem~\ref*{book-gamma:thm:stirling}, $\log m!=m\log m-m+\frac12\log(2\pi m)+r_m$ with
+$0<r_m<\frac1{12m}$.
+
+\emph{Step 2: expand.} Let $k=k_n$; for $n$ large, $1\le k\le n-1$, and $k,n-k\to\infty$.
+The terms $-m$ cancel ($-n+k+(n-k)=0$), so
+\begin{align*}
+  \log\binom nk&=n\log n-k\log k-(n-k)\log(n-k)+O(\log n)\\
+  &=-k\log\frac kn-(n-k)\log\frac{n-k}n+O(\log n).
+\end{align*}
+\emph{Step 3: divide by $n$.} With $q_n=\frac kn\to p$,
+$\frac1n\log\binom nk=-q_n\log q_n-(1-q_n)\log(1-q_n)+O\bigl(\frac{\log n}n\bigr)$, which tends to
+$-p\log p-(1-p)\log(1-p)$ by continuity.
+
+% ---------------------------------------------------------------------
+\solution{gamma:exr:beta}
+(a) \emph{Convergence.} On $(0,\frac12]$ the integrand is at most
+$\max(1,2^{1-y})\,t^{x-1}$, which has a convergent integral since $x>0$; on $[\frac12,1)$ the
+same holds with the roles of $t$ and $1-t$ exchanged.
+
+\emph{Values.} $B(1,y)=\int_0^1(1-t)^{y-1}\dd t=\frac1y$.
+
+\emph{Recursion.} Integrating by parts on $[\eps,1-\eps]$ with $u=t^x$, $v=-\frac{(1-t)^y}y$,
+and letting $\eps\to0^+$ (the boundary terms vanish because $x,y>0$),
+$B(x+1,y)=\frac xyB(x,y+1)$. Also
+$B(x,y+1)=\int t^{x-1}(1-t)^{y-1}(1-t)\dd t=B(x,y)-B(x+1,y)$. Hence
+$B(x+1,y)\bigl(1+\frac xy\bigr)=\frac xyB(x,y)$, that is $B(x+1,y)=\frac x{x+y}B(x,y)$.
+
+(b) For $x_1,x_2>0$ and $\lambda\in(0,1)$, the integrand at $\lambda x_1+(1-\lambda)x_2$ is
+$\bigl(t^{x_1-1}(1-t)^{y-1}\bigr)^\lambda\bigl(t^{x_2-1}(1-t)^{y-1}\bigr)^{1-\lambda}$. H\"older's inequality with
+$p=\frac1\lambda$ and $q=\frac1{1-\lambda}$ gives
+\[
+  B(\lambda x_1+(1-\lambda)x_2,y)\le B(x_1,y)^\lambda B(x_2,y)^{1-\lambda}.
+\]
+
+(c) $f(1)=\frac{\Gamma(1+y)}{\Gamma(y)}\cdot\frac1y=1$, and
+$f(x+1)=\frac{(x+y)\Gamma(x+y)}{\Gamma(y)}\cdot\frac x{x+y}B(x,y)=xf(x)$. Finally
+$\log f=\log\Gamma(\cdot+y)+\log B(\cdot,y)-\log\Gamma(y)$ is convex. By Bohr--Mollerup, $f=\Gamma$.
+
+(d) By (c), $B(\frac12,\frac12)=\frac{\Gamma(\frac12)^2}{\Gamma(1)}$. With $t=\sin^2\theta$, $\dd t=2\sin\theta\cos\theta\dd\theta$
+(Corollary~\ref*{book-integral:cor:parts}(ii) on compact subintervals, then
+limits), $\int_0^1\frac{\dd t}{\sqrt{t(1-t)}}=\int_0^{\pi/2}\frac{2\sin\theta\cos\theta}{\sin\theta\cos\theta}\dd\theta=\pi$. As $\Gamma(\frac12)>0$,
+$\Gamma(\frac12)=\sqrt\pi$.
+
+% ---------------------------------------------------------------------
+\solution{gamma:exr:duplication}
+\emph{Step 1: the hypotheses.} $f(1)=\frac1{\sqrt\pi}\Gamma(\frac12)\Gamma(1)=1$. Next,
+\[
+  f(x+1)=\frac{2^x}{\sqrt\pi}\Gamma\Bigl(\frac{x+1}2\Bigr)\Gamma\Bigl(\frac x2+1\Bigr)
+  =\frac{2^x}{\sqrt\pi}\Gamma\Bigl(\frac{x+1}2\Bigr)\frac x2\Gamma\Bigl(\frac x2\Bigr)=xf(x).
+\]
+And $\log f(x)=(x-1)\log2+\log\Gamma(\frac x2)+\log\Gamma(\frac{x+1}2)-\log\sqrt\pi$ is convex, as a sum of
+convex functions (a convex function composed with an affine map is
+convex).
+
+\emph{Step 2.} By Bohr--Mollerup, $\Gamma(x)=\frac{2^{x-1}}{\sqrt\pi}\Gamma(\frac x2)\Gamma(\frac{x+1}2)$. Replacing $x$ by $2x$:
+$\Gamma(2x)=\frac{2^{2x-1}}{\sqrt\pi}\Gamma(x)\Gamma(x+\frac12)$, which is the claim.
+
+% ---------------------------------------------------------------------
+\solution{gamma:exr:values}
+By the functional equation and $\Gamma(\frac12)=\sqrt\pi$:
+$\Gamma(\frac52)=\frac32\cdot\frac12\sqrt\pi=\frac34\sqrt\pi$ and $\Gamma(\frac72)=\frac52\cdot\frac34\sqrt\pi=\frac{15}8\sqrt\pi$. With $t=s^2$ on
+compact subintervals of $(0,\infty)$ and then limits,
+$\sqrt\pi=\Gamma(\frac12)=\int_0^\infty t^{-1/2}e^{-t}\dd t=\int_0^\infty\frac1se^{-s^2}\,2s\dd s=2\int_0^\infty e^{-s^2}\dd s$.
+
+% ---------------------------------------------------------------------
+\solution{gamma:exr:product}
+\emph{Step 1: the product.} Gauss's formula gives
+$\frac1{\Gamma(x)}=\lim\frac{x(x+1)\cdots(x+n)}{n!\,n^x}$, and
+$\frac{(x+1)\cdots(x+n)}{n!}=\prod_{k=1}^n\bigl(1+\frac xk\bigr)$.
+
+\emph{Step 2: the factor for $1-x$.} With $1-x$ in place of $x$,
+\[
+  (1-x)\prod_{k=1}^n\Bigl(1+\frac{1-x}k\Bigr)=\frac{\prod_{j=1}^{n+1}(j-x)}{n!}
+  =(n+1)\prod_{j=1}^{n+1}\Bigl(1-\frac xj\Bigr).
+\]
+\emph{Step 3: multiply.} Hence
+\begin{align*}
+  \frac1{\Gamma(x)\Gamma(1-x)}
+  &=\lim_n x\,n^{-x}\prod_{k=1}^n\Bigl(1+\frac xk\Bigr)\cdot n^{x-1}(n+1)
+    \prod_{j=1}^{n+1}\Bigl(1-\frac xj\Bigr)\\
+  &=\lim_nx\frac{n+1}n\Bigl(1-\frac x{n+1}\Bigr)\prod_{k=1}^n\Bigl(1-\frac{x^2}{k^2}\Bigr),
+\end{align*}
+and the factors $\frac{n+1}n$ and $1-\frac x{n+1}$ tend to $1$. Taking reciprocals gives the
+claim (the limit is positive, being $\frac1{\Gamma(x)\Gamma(1-x)}$).

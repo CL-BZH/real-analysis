@@ -73,7 +73,7 @@ Ross and Zorich. A dash means that the textbook does not treat the topic.
 | | **Part IV — Further Topics** | | | | | | | |
 | 11 | Bounded Variation and the Riemann–Stieltjes Integral | drafted | — | — | — | 16.4, 17, 18 | 35 | 6.4 |
 | 12 | Fourier Series | drafted | — | 8.5 | II.5 | — | — | — |
-| 13 | The Gamma Function and Stirling's Formula | planned | — | 8.3–8.4 | — | 15 | — | — |
+| 13 | The Gamma Function and Stirling's Formula | drafted | Ex. 5.50 | 8.3–8.4 | — | 15 | — | — |
 | | **Appendix** | | | | | | | |
 | A | Logic, Sets and Functions | drafted | 1.9 | 1.2 | 3 | 2 | — | 1 |
 
