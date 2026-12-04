@@ -505,8 +505,12 @@ their number: the interval $(c,d)$ containing $a$ either reaches past $b$, or th
 cover $[d,b]$). But the total length is at most $\sum_n2^{1-n}=2<3$.
 (b) No intervals: every interval contains a rational, which lies in $O$. Totally
 disconnected: as in Exercise~3.4.7(b), using a rational between two points of $F$.
-(c) The construction does not decide it: whether $F$ has isolated points depends on
-the enumeration. But a perfect set of irrationals exists. Let $K_0=[0,1]$. Given $K_{n-1}$, a
+(c) Not from the construction alone: $F$ is closed, but nothing in it rules out isolated
+points, and for suitable enumerations there are some. (Sketch: fix an irrational $x$; give the index
+$m=3k$ to a rational $s_k<x$ and $m=3k+1$ to a rational $t_k>x$, each at distance just above $2^{-m}$ from $x$, so
+that their intervals chain up to $x$ from both sides without containing it; give the free indices
+$3k+2$ and $1,2$ to the other rationals, each $q$ with $2^{-m}<\abs{q-x}$, which a greedy assignment achieves.
+Then $x\in F$ and $x$ is isolated in $F$.) But a perfect set of irrationals exists. Let $K_0=[0,1]$. Given $K_{n-1}$, a
 union of $2^{n-1}$ disjoint closed intervals, replace each by two disjoint closed
 subintervals of length $<2^{-n}$, neither containing $r_n$. Then $K=\bigcap K_n$ is compact, non-empty
 (Proposition~\bookref{topology:prop:nested}), and contains no rational. It is perfect: if

@@ -34,8 +34,10 @@ argument (Theorem~\bookref{continuity:thm:ivt}).
 
 \paragraph{$\alpha$-continuity instead of oscillation.} To show that $D_f$ is an $F_\sigma$ set,
 Abbott uses ``$\alpha$-continuity'' (Exercises~4.6.8--4.6.11). The book uses the
-oscillation $\osc_f$ (Definition~\bookref{continuity:def:oscillation}): $f$ is $\alpha$-continuous at
-$x$ exactly when $\osc_f(x)<\alpha$, so Abbott's $D_f^\alpha$ is $\{x:\osc_f(x)\ge\alpha\}$.
+oscillation $\osc_f$ (Definition~\bookref{continuity:def:oscillation}). If $\osc_f(x)<\alpha$, then $f$ is
+$\alpha$-continuous at $x$; if $f$ is $\alpha$-continuous at $x$, then $\osc_f(x)\le\alpha$. So Abbott's
+$D_f^\alpha$ lies between $\{\osc_f>\alpha\}$ and the book's $D_\alpha=\{\osc_f\ge\alpha\}$; the two families of
+closed sets need not coincide, but both have union $D_f$.
 
 \paragraph{Inverse functions.} Abbott's Exercise~4.5.8 asks for continuity of the inverse
 of an injective continuous function on $[a,b]$; the book proves it for strictly
@@ -333,7 +335,7 @@ $\abs{x^3-y^3}=\abs{x-y}\abs{x^2+xy+y^2}\le3M^2\abs{x-y}$; take $\delta=\frac\ep
 (a) $\frac1x$; (b) $\sqrt{x^2+1}$; (c) $x\sin\frac1x$.
 \end{abexercise}
 \solutionhead
-(a) No: $x_n=\frac1n$, $y_n=\frac1{n+1}$ are close, but the values differ by $1$. (b) Yes: it is
+(a) No: $x_n=\frac1{n+1}$, $y_n=\frac1{n+2}$ are close, but the values differ by $1$. (b) Yes: it is
 continuous on the compact $[0,1]$ (Theorem~\bookref{continuity:thm:uniform}). (c) Yes: it
 extends continuously to $[0,1]$ by $0$ at $0$, since $\abs{x\sin\frac1x}\le\abs x$.
 
@@ -459,7 +461,9 @@ closed interval, with range an open interval; (c) on an open interval, with rang
 unbounded closed set other than $\R$; (d) on $\R$, with range $\Q$.
 \end{abexercise}
 \solutionhead
-(a) The function of Exercise~4.4.8(b): range $[0,1]$. (b) Impossible: the range is compact.
+(a) The function of Exercise~4.4.8(b): range $[0,1]$. (b) Impossible on a bounded closed interval $[a,b]$: the range is compact. On an unbounded
+closed interval it is possible: $f(x)=\frac x{1+x}\sin x$ on $[0,\infty)$ satisfies $\abs f<1$, is continuous and takes
+values arbitrarily close to $\pm1$ (at $x=2k\pi\pm\frac\pi2$), so its range is the interval $(-1,1)$.
 (c) On $(0,1)$, $f(x)=\frac1x$ for $x\le\frac12$ and $f(x)=2$ for $x\ge\frac12$: range $[2,\infty)$. (d)
 Impossible: the range is an interval; an interval with two points contains
 irrationals, and a one-point range is not $\Q$.
@@ -468,8 +472,9 @@ irrationals, and a one-point range is not $\Q$.
 An increasing function on $[a,b]$ with the intermediate value property is continuous.
 \end{abexercise}
 \solutionhead
-Let $c\in[a,b)$ and $L^+=\inf_{x>c}f(x)$, which is the right limit
-(Proposition~\bookref{continuity:prop:monotone-limits}); $f(c)\le L^+\le f(b)$. If $f(c)<L^+$, pick
+Let $c\in[a,b)$ and $L^+=\inf_{x\in(c,b]}f(x)$, which is the right limit at $c$
+(Proposition~\bookref{continuity:prop:monotone-limits}; its proof for the right limit only uses
+points $x>c$, so it also applies at $c=a$); $f(c)\le L^+\le f(b)$. If $f(c)<L^+$, pick
 $y\in(f(c),L^+)$. By the intermediate value property on $[c,b]$ there is $x$ with $f(x)=y$; then
 $x\ne c$, so $x>c$ and $f(x)\ge L^+>y$: a contradiction. So $f(c^+)=f(c)$. In the same way $f(c^-)=f(c)$
 for $c\in(a,b]$, and $f$ is continuous.
@@ -573,8 +578,8 @@ Exercise~4.2.10(b).
 Monotone functions have only jump discontinuities.
 \end{abexercise}
 \solutionhead
-Let $f$ increase. By Proposition~\bookref{continuity:prop:monotone-limits} both one-sided
-limits exist, with $f(c^-)\le f(c)\le f(c^+)$. If they are equal, the limit exists and equals $f(c)$, so $f$
+Let $f$ increase on an interval and $c$ be an interior point. By
+Proposition~\bookref{continuity:prop:monotone-limits} both one-sided limits exist, with $f(c^-)\le f(c)\le f(c^+)$. If they are equal, the limit exists and equals $f(c)$, so $f$
 is continuous at $c$. Hence a discontinuity is never removable or essential: it is a
 jump, $f(c^-)<f(c^+)$.
 
