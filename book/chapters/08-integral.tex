@@ -613,6 +613,23 @@ the measure theory book removes this restriction by measuring sets more
 cleverly, and integrates Dirichlet's function (to $0$).
 \end{intuition}
 
+\begin{pitfall}[Where $f$ is discontinuous, not where it is unusual]
+\label{integral:pit:dirichlet}
+It is tempting to say that Dirichlet's function $D$ (equal to $1$ on $\Q$ and $0$ elsewhere) is
+discontinuous on $\Q\cap[0,1]$, a set of measure zero, and so is integrable. It is not: $D$ is
+discontinuous at \emph{every} point of $[0,1]$. At a rational $x_0$, irrationals $x_n\to x_0$ give
+$D(x_n)=0\not\to1=D(x_0)$; at an irrational $x_0$, rationals $r_n\to x_0$ give $D(r_n)=1\not\to0=D(x_0)$. Its set of
+discontinuities is $[0,1]$, which does not have measure zero (\cref{integral:exr:interval-measure}), in agreement
+with \cref{integral:ex:dirichlet}. The function whose discontinuities are exactly the rationals is
+Thomae's function (\cref{integral:ex:thomae}): near an irrational point the rationals have large
+denominators, so the function is small there and is continuous at every irrational.
+
+The small set $\Q\cap[0,1]$ does matter for $D$, but for the Lebesgue integral: $D$ differs from the zero
+function only on a set of measure zero, and that is why its Lebesgue integral is $0$. Lebesgue's criterion
+asks where $f$ is \emph{discontinuous}; the Lebesgue integral ignores where $f$ is \emph{changed}, as long as
+that set has measure zero. For $D$ the first set is everything and the second is negligible.
+\end{pitfall}
+
 
 % =====================================================================
 \section{Series, summable families and the Lebesgue integral}
