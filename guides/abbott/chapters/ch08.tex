@@ -263,7 +263,7 @@ compact.
 (a) $A$ is bounded if $A\subseteq V_R(x)$ for some $x$ and $R$. (b) A limit point of $K$ is the limit of a
 sequence in $K$, a subsequence of which converges in $K$; limits are unique, so the point
 is in $K$. If $K$ were unbounded, there would be $x_n\in K$ with $d(x_0,x_n)>n$; a convergent
-subsequence is bounded. (c) $g_n=x^n$ lies in the set; a uniformly convergent subsequence
+subsequence is bounded. (c) $Y$ is closed (Exercise~8.2.9(a)) and bounded ($Y\subseteq V_2(0)$). $g_n=x^n$ lies in $Y$; a uniformly convergent subsequence
 would have a continuous limit, but the pointwise limit is discontinuous.
 
 \begin{abexercise}{8.2.11}{}
@@ -283,7 +283,8 @@ two points, $\eps=1$: $\cl{V_1(x)}=\{x\}$ while $C_1(x)$ is everything.
 $E$ is nowhere dense iff $(\cl E)^c$ is dense.
 \end{abexercise}
 \solutionhead
-A set is dense iff it meets every non-empty open set. $\cl E$ has empty interior iff every
+A set $A$ is dense iff it meets every non-empty open set, since $x\in\cl A$ iff every $V_\eps(x)$
+meets $A$. $\cl E$ has empty interior iff every
 non-empty open set meets $(\cl E)^c$, iff $(\cl E)^c$ is dense.
 
 \begin{abexercise}{8.2.14}{Baire's theorem}
@@ -411,7 +412,19 @@ For $f=(1-x)^{-1/2}$: (a) $E_2$ at $\frac12,\frac34,\frac89$; (b) the integral f
 on $(-1,1)$.
 \end{abexercise}
 \solutionhead
-(a) $S_2=1+\frac x2+\frac{3x^2}8$: $E_2(\frac12)\approx0.0705$, $E_2(\frac34)\approx0.4141$, $E_2(\frac89)\approx1.2593$. (b) $f'''(t)=\frac{15}8(1-t)^{-7/2}$, and
+(a) $S_2=1+\frac x2+\frac{3x^2}8$: $E_2(\frac12)\approx0.0705$, $E_2(\frac34)\approx0.4141$, $E_2(\frac89)\approx1.2593$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=7.5cm,height=5cm,xmin=-1,xmax=1,ymin=0,ymax=4.2,axis lines=left,
+  xtick={-1,0,0.5,0.75,0.8889,1},xticklabels={$-1$,$0$,$\frac12$,$\frac34$,$\frac89$,$1$},
+  legend style={at={(0.03,0.97)},anchor=north west,font=\small,draw=none}]
+  \addplot[thick,blue!70!black,domain=-1:0.94,samples=120] {1/sqrt(1-x)};
+  \addlegendentry{$(1-x)^{-1/2}$}
+  \addplot[thick,red!70!black,dashed,domain=-1:1,samples=60] {1+x/2+3*x^2/8};
+  \addlegendentry{$S_2$}
+\end{axis}
+\end{tikzpicture}
+\end{center} (b) $f'''(t)=\frac{15}8(1-t)^{-7/2}$, and
 $\frac1{2!}f'''(t)(x-t)^2=\frac{15}{16}\bigl(\frac{x-t}{1-t}\bigr)^2(1-t)^{-3/2}$. (c) For $t$ between $0$ and $x$, $\abs{\frac{x-t}{1-t}}\le\abs x$ (it reduces to
 $t(1-x)\ge0$ for $x>0$, $t(1-x)\le0$ for $x<0$). So $\abs{E_2(x)}\le\frac{15}{16}x^2\cdot2\abs{(1-x)^{-1/2}-1}$, which gives about
 $0.194$, $1.055$, $2.963$: larger than the values in (a). (d) In general
@@ -699,8 +712,28 @@ $a_n=\frac2\pi\int_0^\pi x\cos nx\dd x=\frac2\pi\cdot\frac{(-1)^n-1}{n^2}$, that
 \[
 \abs x=\frac\pi2-\frac4\pi\sum_{k\ge0}\frac{\cos(2k+1)x}{(2k+1)^2}.
 \]
-The coefficients are summable, so the $M$-test gives uniform convergence. (c) Differentiating
-the square wave gives $\frac4\pi\sum\cos(2k+1)x$, whose terms do not tend to $0$: it diverges. Differentiating
+The coefficients are summable, so the $M$-test gives uniform convergence. The partial sums:
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=6.4cm,height=4.6cm,xmin=-3.1416,xmax=3.1416,ymin=-1.3,ymax=1.3,axis lines=middle,
+  xtick={-3.1416,3.1416},xticklabels={$-\pi$,$\pi$},ytick={-1,1},title={\small square wave}]
+  \addplot[thick,blue!70!black,domain=-3.1416:3.1416,samples=200] {4/pi*(sin(deg(1*x))/1+sin(deg(3*x))/3+sin(deg(5*x))/5)};
+  \addplot[thin,red!70!black,domain=-3.1416:3.1416,samples=400] {4/pi*(sin(deg(1*x))/1+sin(deg(3*x))/3+sin(deg(5*x))/5+sin(deg(7*x))/7+sin(deg(9*x))/9+sin(deg(11*x))/11+sin(deg(13*x))/13+sin(deg(15*x))/15+sin(deg(17*x))/17+sin(deg(19*x))/19)};
+\end{axis}
+\end{tikzpicture}\quad
+\begin{tikzpicture}
+\begin{axis}[width=6.4cm,height=4.6cm,xmin=-3.1416,xmax=3.1416,ymin=0,ymax=3.3,axis lines=middle,
+  xtick={-3.1416,3.1416},xticklabels={$-\pi$,$\pi$},ytick={1,2,3},title={\small $\abs x$}]
+  \addplot[thin,black,domain=-3.1416:3.1416,samples=3] {abs(x)};
+  \addplot[thick,blue!70!black,domain=-3.1416:3.1416,samples=200] {pi/2-4/pi*(cos(deg(1*x))/1+cos(deg(3*x))/9)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+Left: the sums with $3$ and $10$ terms, overshooting near the jump. Right: two terms already follow $\abs x$ closely.
+(c) Differentiating the square wave gives $\frac4\pi\sum\cos(2k+1)x$. Its terms tend to $0$ only at
+$x=\pm\frac\pi2$, where they all vanish: if $\cos(2k+1)x\to0$, then $\cos(2k+3)x-\cos(2k+1)x=-2\sin((2k+2)x)\sin x\to0$; for
+$\sin x\ne0$ this gives $\sin(2k+2)x\to0$, hence $\abs{\cos(2k+1)x}\to\abs{\cos x}$ and $\cos x=0$. So it diverges at every
+other point (also at $0$ and $\pi$, where the terms are $\pm1$). Differentiating
 the series of $\abs x$ gives $\frac4\pi\sum\frac{\sin(2k+1)x}{2k+1}$, the square-wave series, which converges (to $\operatorname{sign}x=g'$ off $0$)
 but not uniformly; so the term-by-term theorem applies to neither.
 
@@ -713,15 +746,17 @@ For $\abs{x-y}<\delta$, translate both by a multiple of $2\pi$ so that $x\in[-\p
 gives $\abs{h(x)-h(y)}<\eps$.
 
 \begin{abexercise}{8.5.6}{Riemann--Lebesgue lemma}
-Bound $\int_a^bh(x)\sin nx\dd x$ over one period, and conclude.
+With $\abs{h(x)-h(y)}<\frac\eps2$ for $\abs{x-y}<\delta$ and $\frac\pi n<\delta$, show $\abs{\int_a^bh(x)\sin nx\dd x}<\frac\eps n$ over a period $[a,b]$
+of length $\frac{2\pi}n$, and conclude.
 \end{abexercise}
 \solutionhead
-Over a period $[a,b]$ of length $\frac{2\pi}n<\delta$, $\int_a^b\sin nx=0$, so
+With $\delta$ for $\frac\eps2$ and $\frac\pi n<\delta$, let $[a,b]$ be a period of length $\frac{2\pi}n$. Since
+$\sin(n(x+\frac\pi n))=-\sin nx$,
 \[
-\Bigl|\int_a^bh(x)\sin nx\dd x\Bigr|=\Bigl|\int_a^b(h(x)-h(a))\sin nx\dd x\Bigr|\le\frac\eps2\cdot\frac{2\pi}n=\frac{\pi\eps}n.
+\int_a^bh(x)\sin nx\dd x=\int_a^{a+\pi/n}\bigl(h(x)-h(x+\tfrac\pi n)\bigr)\sin nx\dd x ,
 \]
-$[-\pi,\pi]$ is the union of $n$ such periods,
-so $\abs{\int_{-\pi}^\pi h\sin nx}\le\pi\eps$ for $n\ge N$. The cosine case is the same. (Book:
+and $\abs{h(x)-h(x+\frac\pi n)}<\frac\eps2$, $\int_a^{a+\pi/n}\abs{\sin nx}\dd x=\frac2n$; so the modulus is less than $\frac\eps n$.
+$[-\pi,\pi]$ is the union of $n$ such periods, so $\abs{\int_{-\pi}^\pi h\sin nx}<\eps$ for $n\ge N$. The cosine case is the same. (Book:
 Lemma~\bookref{fourier:lem:riemann-lebesgue}.)
 
 \begin{abexercise}{8.5.7}{Convergence at points of differentiability}

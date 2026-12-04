@@ -186,7 +186,8 @@ integrable (Exercise~7.3.9). Then $g\circ f=\ind_{\varphi(C)}$.
         discontinuous at every point of $\varphi(C)$.
   \item $\varphi(C)$ does not have measure zero: a cover by open intervals of total length $<1$,
         together with the removed images (total length $1$), would cover $[0,2]$ with total
-        length $<2$, which is impossible (Exercise~\bookref{integral:exr:interval-measure}).
+        length $<2$, which is impossible: open intervals covering $[a,b]$ have total length at least $b-a$ (by compactness finitely many of them
+cover, and then the induction of Exercise~3.4.9(a) applies).
 \end{itemize}
 By Lebesgue's criterion (Section~7.6), $g\circ f$ is not integrable.
 
@@ -223,7 +224,8 @@ $H=\sum2^{-n}\ind_{(r_n,1]}$ is integrable, although discontinuous at every rati
 \solutionhead
 $H$ is increasing (each term is), so integrable (Exercise~7.2.7). At $r_n$ the term $2^{-n}\ind_{(r_n,1]}$
 jumps by $2^{-n}$ and all other terms are increasing, so $H(x)-H(r_n)\ge2^{-n}$ for $x>r_n$: $H$ is
-discontinuous at $r_n$.
+discontinuous at every rational $r_n\ne1$. (At $r_n=1$ there is no point to the right, the term
+$\ind_{(1,1]}$ vanishes, and $H$ is in fact continuous at $1$; Abbott's statement has the same slip.)
 
 \begin{abexercise}{7.3.9}{Content zero}
 (a) If the discontinuities of bounded $f$ form a set of content zero, $f$ is integrable. (b)
@@ -321,9 +323,12 @@ $\abs{\int_0^1(g_n-g)}\le\alpha\sup_{[0,\alpha]}\abs{g_n-g}+2M(1-\alpha)$. Choos
 If $g$ is integrable on $[0,1]$ and continuous at $0$, then $\int_0^1g(x^n)\dd x\to g(0)$.
 \end{abexercise}
 \solutionhead
-$g(x^n)$ is integrable by Lebesgue's criterion: its discontinuities lie in $\{0\}$ together with
-the image of $D_g$ under $y\mapsto y^{1/n}$, which is Lipschitz on each $[\eta,1]$ and so preserves measure
-zero. On $[0,\alpha]$, $x^n\le\alpha^n\to0$, so $g(x^n)\to g(0)$ uniformly there (continuity at $0$). With $\abs g\le M$,
+\emph{Integrability of $g(x^n)$.} Let $\abs g\le M$, $\eps>0$, $\eta=\frac\eps{4M}$, and $K=\frac1n\eta^{1-n}$, a Lipschitz constant
+of $y\mapsto y^{1/n}$ on $[\eta^n,1]$. Take a partition $Q$ of $[\eta^n,1]$ with $U(g,Q)-L(g,Q)<\frac\eps{2K}$, and let
+$P=\{0\}\cup\{y^{1/n}:y\in Q\}$. On $[0,\eta]$ the oscillation of $g(x^n)$ is at most $2M$; on each other
+subinterval of $P$ it equals that of $g$ on the corresponding subinterval of $Q$, whose length is at
+least $\frac1K$ times its own. So $U-L\le2M\eta+K\frac\eps{2K}=\eps$.
+\emph{The limit.} On $[0,\alpha]$, $x^n\le\alpha^n\to0$, so $g(x^n)\to g(0)$ uniformly there (continuity at $0$). With $\abs g\le M$,
 $\abs{\int_0^1(g(x^n)-g(0))}\le\alpha\sup_{[0,\alpha]}\abs{g(x^n)-g(0)}+2M(1-\alpha)$, and we conclude as in Exercise~7.4.9.
 (Pointwise convergence fails at $x=1$, which does not matter.)
 
@@ -563,8 +568,10 @@ $3^{-n}$ of $c$. As $n$ is arbitrary while $f'(c)=0$, $f'$ is discontinuous at $
 Why is this $f'$ integrable?
 \end{abexercise}
 \solutionhead
-$f'$ is bounded (the copies of $g'$ satisfy $\abs{g'}\le3$ on $(0,1)$, and the splicing keeps $f'$ bounded),
-and its discontinuities lie in $C$, which has measure zero.
+$f'$ is bounded, provided the splice is chosen with a uniform bound. For instance, in a removed
+interval $(u,v)$ let $f=g(x-u)$ on $(u,p]$ and $f=g(v-x)$ on $[q,v)$, where $p-u=v-q$ is a zero of $g'$, and let $f$ be
+constant between $p$ and $q$; then $\abs{f'}\le3$ everywhere (as $\abs{g'}\le3$ on $(0,1)$) and $\abs f\le\min((x-u)^2,(v-x)^2)$ still holds.
+Its discontinuities lie in $C$, which has measure zero.
 
 \begin{abexercise}{7.6.18}{A fat Cantor set}
 Removing $2^{n-1}$ intervals of length $3^{-(n+1)}$ at step $n$, the total length of $C_n$ does not tend
@@ -582,4 +589,4 @@ Let $K$ be the fat Cantor set of Exercise~7.6.18, $g(x)$ the distance from $x$ t
 Exercise~4.3.12), and $f=\ind_{\{0\}}$ (integrable). Then $f\circ g=\ind_K$, which is discontinuous at every
 point of $K$ ($K$ contains no interval). $K$ does not have measure zero: a cover of $K$ by intervals of
 total length $<\frac23$, together with the removed intervals (total $\frac13$), would cover $[0,1]$ with total
-length $<1$. By Lebesgue's criterion $f\circ g$ is not integrable.
+length $<1$, which is impossible (as in Exercise~7.3.4(b)). By Lebesgue's criterion $f\circ g$ is not integrable.
