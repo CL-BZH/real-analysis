@@ -3,7 +3,7 @@
 
 % ---------------------------------------------------------------------
 \solution{construction:exr:rational-cuts}
-(a) If $A=q^*$, then $\Q\setminus A=\{r\in\Q: r\ge q\}$, whose smallest
+If $A=q^*$, then $\Q\setminus A=\{r\in\Q: r\ge q\}$, whose smallest
 element is $q$. Conversely, let $q$ be the smallest element of $\Q\setminus A$.
 \begin{itemize}
   \item If $r<q$, then $r\notin\Q\setminus A$ (as $q$ is the smallest element
@@ -12,26 +12,6 @@ element is $q$. Conversely, let $q$ be the smallest element of $\Q\setminus A$.
         since $q\notin A$. Hence $A\subseteq q^*$.
 \end{itemize}
 So $A=q^*$.
-
-(b) \emph{Products.} Let $p,q>0$; the cuts $p^*,q^*$ are positive.
-\begin{itemize}
-  \item $p^*q^*\subseteq(pq)^*$: an element of $p^*q^*$ satisfies $x<ab$ with
-        $0<a<p$ and $0<b<q$, so $x<ab<pq$.
-  \item $(pq)^*\subseteq p^*q^*$: let $x<pq$. If $x\le0$, then $x\in p^*q^*$. If
-        $0<x<pq$, choose a rational $\lambda$ with $\frac x{pq}<\lambda<1$ and
-        put $a=\lambda p$, so $0<a<p$. Since $\frac x{a}=\frac x{\lambda p}<q$, there
-        is a rational $b$ with $\frac xa<b<q$. Then $a\in p^*$, $b\in q^*$ are
-        positive and $x<ab$.
-\end{itemize}
-
-\emph{Negatives.} By definition, $r\in-(q^*)$ if and only if $-r-s\notin q^*$
-for some rational $s>0$, that is, $-r-s\ge q$, that is, $r\le-q-s$ for some
-$s>0$. This holds if and only if $r<-q$ (given $r<-q$, take $s=-q-r$).
-So $-(q^*)=\{r: r<-q\}=(-q)^*$.
-
-\emph{Other signs.} With the negatives, $\abs{q^*}=\abs q^*$, and the rule of
-signs gives $p^*q^*=(pq)^*$ for all rationals: for instance, if $p<0<q$, then
-$p^*q^*=-\bigl((-p)^*q^*\bigr)=-\bigl((-pq)^*\bigr)=(pq)^*$.
 
 % ---------------------------------------------------------------------
 \solution{construction:exr:sqrt2}
@@ -54,56 +34,6 @@ $a<2$; therefore $b=a+w<3$.
 \emph{Step 4: $x<a\cdot a$.} We have
 $a^2=(b-w)^2\ge b^2-2bw>2-6w\ge2-(2-x)=x$. So $x<aa$ with $a$ a positive
 element of $S$, and $x\in SS$. Hence $2^*\subseteq SS$, and $SS=2^*$.
-
-% ---------------------------------------------------------------------
-\solution{construction:exr:signs}
-\emph{Step 1: signs and absolute values.} By
-Theorem~\ref*{book-construction:thm:addition}, $A<O$ implies
-$O=A+(-A)<O+(-A)=-A$, and similarly $A>O$ implies $-A<O$. Since $-A$ is the
-unique additive inverse of $A$, $-(-A)=A$. Write $\eps(A)=1,0,-1$ according as
-$A>O$, $A=O$, $A<O$, and for $\eps\in\{1,-1\}$ and a cut $X$ write $\eps X$
-for $X$ or $-X$. Then $A=\eps(A)\abs A$, $\abs{-A}=\abs A$, $\eps(-A)=-\eps(A)$,
-and the definition of the product reads
-\[
-  AB=\eps(A)\eps(B)\,\bigl(\abs A\abs B\bigr)\qquad(A,B\ne O),
-\]
-with $AB=O$ if $A=O$ or $B=O$. In particular $\abs{AB}=\abs A\abs B$ and
-$\eps(AB)=\eps(A)\eps(B)$, because $\abs A\abs B>O$ by
-Theorem~\ref*{book-construction:thm:multiplication}(i).
-
-\emph{Step 2: commutativity, unit, and a sign rule.}
-$AB=\eps(A)\eps(B)(\abs A\abs B)=\eps(B)\eps(A)(\abs B\abs A)=BA$.
-$AI=\eps(A)(\abs AI)=\eps(A)\abs A=A$, since $I>O$. And
-$(-A)B=\eps(-A)\eps(B)(\abs A\abs B)=-(AB)$; by commutativity also
-$A(-B)=-(AB)$. (All three hold trivially when a factor is $O$.)
-
-\emph{Step 3: associativity.} If a factor is $O$, both sides are $O$.
-Otherwise, by Step~1,
-$(AB)C=\eps(A)\eps(B)\eps(C)\bigl((\abs A\abs B)\abs C\bigr)$ and
-$A(BC)=\eps(A)\eps(B)\eps(C)\bigl(\abs A(\abs B\abs C)\bigr)$, which agree by
-associativity for positive cuts.
-
-\emph{Step 4: inverses.} For $A\ne O$ put $A^{-1}=\eps(A)\abs A^{-1}$, with
-$\abs A^{-1}$ given by Theorem~\ref*{book-construction:thm:multiplication}(ii).
-Then $AA^{-1}=\eps(A)^2(\abs A\abs A^{-1})=I$.
-
-\emph{Step 5: distributivity for $A>O$.} We need $A(B+C)=AB+AC$ for all
-$B,C$. If $B$ or $C$ is $O$ this is clear, so let $B,C\ne O$.
-\begin{itemize}
-  \item $B,C>O$: this is Theorem~\ref*{book-construction:thm:multiplication}(iii).
-  \item $B,C<O$: the cuts $B'=-B$, $C'=-C$ are positive and
-        $-(B'+C')=B+C$ (indeed $(B'+C')+(B+C)=O$ by commutativity and
-        associativity). By Step~2 and the previous case,
-        $A(B+C)=-(A(B'+C'))=-(AB'+AC')=(-AB')+(-AC')=AB+AC$.
-  \item $B>O>C$ (the case $C>O>B$ is symmetric). Let $D=B+C$. If $D\ge O$,
-        then $B=D+(-C)$ with $D,-C\ge O$, so $AB=AD+A(-C)=AD-AC$, and adding
-        $AC$ gives $AD=AB+AC$. If $D<O$, then $-C=(-D)+B$ with $-D,B>O$, so
-        $-AC=-AD+AB$, and adding $AD+AC$ gives $AD=AB+AC$.
-\end{itemize}
-
-\emph{Step 6: all $A$.} For $A=O$ both sides are $O$. For $A<O$, apply Step~5
-to $-A>O$ and use Step~2:
-$A(B+C)=-\bigl((-A)(B+C)\bigr)=-\bigl((-A)B+(-A)C\bigr)=-(-AB-AC)=AB+AC$.
 
 % ---------------------------------------------------------------------
 \solution{construction:exr:archimedes}

@@ -118,36 +118,23 @@ supremum $4$, while $\sup A\sup B=(-1)(-1)=1$.
 % ---------------------------------------------------------------------
 \solution{real-numbers:exr:rational-powers}
 Integer powers in a field obey $x^{j}x^{k}=x^{j+k}$ and $(x^j)^k=x^{jk}$ for
-$x\ne0$ and $j,k\in\Z$ (induction). We use these and the uniqueness of
-positive roots (Theorem~\ref*{book-real-numbers:thm:roots}): if $x,y>0$ and $x^N=y^N$
-for some $N\in\N$, then $x=y$.
+$x\ne0$ and $j,k\in\Z$ (induction). We use these, the uniqueness of
+positive roots (Theorem~\ref*{book-real-numbers:thm:roots}), and the fact that
+$a^r$ does not depend on how $r$ is written (Lemma~\ref*{book-real-numbers:lem:rational-powers}).
 
-(a) Let $x=(a^{1/n})^m$ and $y=(a^{1/q})^p$, both positive. Since $mq=np$,
-\[
-  x^{nq}=\bigl((a^{1/n})^n\bigr)^{mq}=a^{mq},\qquad
-  y^{nq}=\bigl((a^{1/q})^q\bigr)^{pn}=a^{pn}=a^{mq}.
-\]
-So $x=y$.
-
-(b) Write $r=\frac mN$, $s=\frac pN$ with a common denominator and put
-$b=a^{1/N}$. By (a), $a^r=b^m$, $a^s=b^p$, so $a^ra^s=b^{m+p}=a^{(m+p)/N}=a^{r+s}$.
-For the second law, write $r=\frac mn$, $s=\frac pq$ and $c=a^{1/(nq)}$. By (a),
-$a^r=c^{qm}$. The positive number $c^m$ satisfies $(c^m)^q=c^{qm}=a^r$, so
+(a) Write $r=\frac mN$, $s=\frac pN$ with a common denominator and put
+$b=a^{1/N}$. Then $a^r=b^m$, $a^s=b^p$, so $a^ra^s=b^{m+p}=a^{(m+p)/N}=a^{r+s}$.
+For the second law, write $r=\frac mn$, $s=\frac pq$ and $c=a^{1/(nq)}$. Since
+$r=\frac{qm}{nq}$, $a^r=c^{qm}$. The positive number $c^m$ satisfies $(c^m)^q=c^{qm}=a^r$, so
 $(a^r)^{1/q}=c^m$, and $(a^r)^s=(c^m)^p=c^{mp}=a^{mp/(nq)}=a^{rs}$.
 
-(c) Let $t=s-r=\frac pq>0$. Then $a^{1/q}>1$: otherwise $a=(a^{1/q})^q\le1$.
+(b) Let $t=s-r=\frac pq>0$. Then $a^{1/q}>1$: otherwise $a=(a^{1/q})^q\le1$.
 So $a^t=(a^{1/q})^p>1$, and $a^s=a^ra^t>a^r$ since $a^r>0$.
 
 % ---------------------------------------------------------------------
 \solution{real-numbers:exr:bernoulli}
-\emph{Induction.} For $n=1$ both sides equal $1+x$. If $(1+x)^n\ge1+nx$, then,
-since $1+x\ge0$,
-\[
-  (1+x)^{n+1}=(1+x)^n(1+x)\ge(1+nx)(1+x)=1+(n+1)x+nx^2\ge1+(n+1)x .
-\]
-
-\emph{Small powers.} Let $0<q<1$ and write $\frac1q=1+h$ with $h=\frac1q-1>0$.
-By Bernoulli, $\frac1{q^n}=(1+h)^n\ge1+nh>nh$. By the Archimedean property
+Let $0<q<1$ and write $\frac1q=1+h$ with $h=\frac1q-1>0$.
+By Lemma~\ref*{book-real-numbers:lem:bernoulli}, $\frac1{q^n}=(1+h)^n\ge1+nh>nh$. By the Archimedean property
 choose $n>\frac1{\eps h}$; then $\frac1{q^n}>\frac1\eps$, that is $q^n<\eps$.
 For example, with $q=0.9$, $h=\frac19$ and $\eps=0.01$, $n=901$ suffices
 (Bernoulli is far from sharp: $0.9^{44}\approx0.0097$ already).
@@ -170,7 +157,7 @@ $A_k=\emptyset$ for large $k$). Discard the empty ones. For each non-empty
 $A_k$ choose a surjection $f_k\colon\N\to A_k$ (a listing, with repetitions if
 $A_k$ is finite). Then $(k,j)\mapsto f_k(j)$ maps $\N\times\N$ (or the
 countable subset of pairs with $A_k\ne\emptyset$) onto $\bigcup_kA_k$. The
-image of a countable set is countable (Exercise~\ref*{book-real-numbers:exr:subset-countable}),
+image of a countable set is countable (Lemma~\ref*{book-real-numbers:lem:countable}),
 so the union is countable. (Choosing infinitely many $f_k$ at once uses the
 axiom of countable choice, which we accept.)
 
@@ -191,18 +178,14 @@ algebraic.
 
 % ---------------------------------------------------------------------
 \solution{real-numbers:exr:subset-countable}
-\emph{Subsets.} Let $B\subseteq A$ with $A$ countable. If $B$ is finite we are
-done. Otherwise $A$ is infinite; list it as $a_1,a_2,\dots$ (each element
-once). Define $n_1<n_2<\cdots$ recursively: $n_1$ is the least index with
-$a_{n_1}\in B$, and $n_{k+1}$ the least index $>n_k$ with $a_{n_{k+1}}\in B$; it
-exists because $B$ is infinite and only finitely many indices are $\le n_k$
-(well-ordering). Every element of $B$ is some $a_n$ and is reached as some
-$a_{n_k}$, so $k\mapsto a_{n_k}$ is a bijection $\N\to B$.
+\emph{Injections.} If $A$ is countable, a listing (finite or infinite) gives an injection $A\to\N$.
+Conversely, an injection $g\colon A\to\N$ is a bijection of $A$ onto $g(A)\subseteq\N$, which is countable
+(Lemma~\ref*{book-real-numbers:lem:countable}); composing with a listing of $g(A)$ lists $A$.
 
-\emph{Images.} Let $f\colon A\to C$ with $A$ countable, listed as $a_1,a_2,\dots$
-(or $a_1,\dots,a_N$). For $c\in f(A)$ let $g(c)$ be the least $n$ with
-$f(a_n)=c$. Then $g\colon f(A)\to\N$ is injective, so $f(A)$ is in bijection
-with the subset $g(f(A))$ of $\N$, which is countable by the first part.
+\emph{Surjections.} Let $A\ne\emptyset$. If $A$ is countably infinite, a listing is a bijection, hence a
+surjection, $\N\to A$; if $A=\{a_1,\dots,a_N\}$, send $n\mapsto a_n$ for $n\le N$ and $n\mapsto a_N$ for $n>N$.
+Conversely, if $f\colon\N\to A$ is onto, $A=f(\N)$ is the image of a countable set, hence countable
+(Lemma~\ref*{book-real-numbers:lem:countable}).
 
 % ---------------------------------------------------------------------
 \solution{real-numbers:exr:interval-card}

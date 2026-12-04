@@ -142,7 +142,8 @@ $\{1,\dots,n-1\}\subseteq S$ then $n\in S$. Then $S=\N$.
 Let $T=\{n\in\N:\{1,\dots,n\}\subseteq S\}$. Then $1\in T$: the hypothesis
 with $n=1$ (where $\{1,\dots,0\}=\emptyset\subseteq S$) gives $1\in S$. If
 $n\in T$, then $\{1,\dots,n\}\subseteq S$, so the hypothesis gives $n+1\in S$,
-hence $n+1\in T$. By induction $T=\N$, and since $n\in T$ implies $n\in S$,
+hence $n+1\in T$, because there is no natural number strictly between $n$ and $n+1$
+(\cref{real-numbers:lem:naturals}(iv)), so $\{1,\dots,n+1\}=\{1,\dots,n\}\cup\{n+1\}$. By induction $T=\N$, and since $n\in T$ implies $n\in S$,
 $S=\N$.
 \end{proof}
 
@@ -155,14 +156,16 @@ non-empty subset of $\Z$ that is bounded below has a least element.
 \begin{proof}
 \emph{Step 1: subsets of $\N$.} Let $E\subseteq\N$ have no least element; we
 show $E=\emptyset$. Let $S=\N\setminus E$. If $\{1,\dots,n-1\}\subseteq S$,
-then no element of $E$ is smaller than $n$, so $n\notin E$ (otherwise $n$
+then no element of $E$ is smaller than $n$ (a natural $m<n$ satisfies $m\le n-1$ by
+\cref{real-numbers:lem:naturals}(iv)), so $n\notin E$ (otherwise $n$
 would be the least element of $E$); that is, $n\in S$. By strong induction,
 $S=\N$, so $E=\emptyset$.
 
 \emph{Step 2: subsets of $\Z$.} If $E\subseteq\Z$ is non-empty and bounded
 below by an integer $k$ (a real lower bound $l$ can be replaced by an
 integer $k\le l$, by the Archimedean property), then $E'=\{m-k+1: m\in E\}$ is
-a non-empty subset of $\N$. Its least element $m_0-k+1$ gives the least
+a non-empty subset of $\N$: for $m\in E$, $m-k\in\Z$ and $m-k\ge0$, so $m-k$ is $0$ or in $\N$, and
+$m-k+1\in\N$ either way (\cref{real-numbers:lem:naturals}). Its least element $m_0-k+1$ gives the least
 element $m_0$ of $E$.
 \end{proof}
 

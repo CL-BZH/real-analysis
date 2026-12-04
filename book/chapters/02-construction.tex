@@ -268,8 +268,26 @@ $-C$ and using the laws just proved gives $A=B$. So $A<B$ implies $A+C<B+C$.
 
 Multiplication is defined first for positive cuts, where products of
 positive rationals behave well, and then extended by the rule of signs.
-A cut $A$ is \emph{positive} if $A>O$, that is, if $A$ contains a positive
-rational; then it contains all rationals $\le0$.
+A cut $A$ is \emph{positive} if $A>O$ and \emph{negative} if $A<O$.
+
+\begin{lemma}[Signs of cuts]
+\label{construction:lem:signs}
+\begin{enumerate}
+  \item A cut $A$ is positive if and only if it contains a positive rational; it then contains every
+        rational $\le0$.
+  \item If $A<O$ then $-A>O$, and if $A>O$ then $-A<O$. Moreover $-(-A)=A$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) If $A$ contains a rational $p>0$, then every $r\le0$ satisfies $r<p$, so $r\in A$ (C2); hence
+$O\subseteq A$, and $O\ne A$ because $0\in A\setminus O$. Conversely, if $O\subsetneq A$, take $a\in A\setminus O$,
+so $a\ge0$; by (C3) some $a'>a\ge0$ lies in $A$.
+
+(ii) If $A<O$, adding $-A$ (\cref{construction:thm:addition}) gives $O=A+(-A)<O+(-A)=-A$; the case $A>O$ is
+the same. The cut $-(-A)$ and the cut $A$ are both additive inverses of $-A$, and an additive inverse is
+unique (if $X+B=O=Y+B$, add $-B$ to both sides), so they are equal.
+\end{proof}
 
 \begin{definition}[Product of cuts]
 \label{construction:def:product}
@@ -288,6 +306,10 @@ $\abs A=A$ if $A\ge O$, $\abs A=-A$ if $A<O$:
 The unit is $I=1^*=\{r\in\Q: r<1\}$.
 \end{definition}
 
+The second formula makes sense: for $A\ne O$ the cut $\abs A$ is positive by
+\cref{construction:lem:signs}, and the product of two positive cuts is a positive cut by
+\cref{construction:thm:multiplication}(i) below, whose proof uses only the first formula.
+
 \begin{lemma}[A multiplicative ladder]
 \label{construction:lem:ratio}
 Let $A$ be a positive cut and $\rho>1$ rational. There are $a\in A$ with $a>0$
@@ -296,7 +318,7 @@ and $b\notin A$ with $b=\rho a$.
 
 \begin{proof}
 Choose $a_0\in A$ with $a_0>0$, and consider $a_0\rho^k$. By Bernoulli's
-inequality (\cref{real-numbers:exr:bernoulli}, valid in $\Q$),
+inequality (\cref{real-numbers:lem:bernoulli}, valid in $\Q$),
 $\rho^k\ge1+k(\rho-1)$, which exceeds any given rational for large $k$; so
 some $a_0\rho^k$ is not in $A$. Let $k_0\ge1$ be the least such $k$, and take
 $a=a_0\rho^{k_0-1}$, $b=a_0\rho^{k_0}$.
@@ -359,10 +381,63 @@ $ac-\frac\delta2\in AC$.
 $a_1,a_2\in A$, $b\in B$, $c\in C$. With $a=\max(a_1,a_2)\in A$,
 $x+y<ab+ac=a(b+c)$, and $b+c\in B+C$ is positive; so $x+y\in A(B+C)$.
 
-\emph{The ordered field.} The axioms for arbitrary signs follow from (i)--(iii)
-by distinguishing the signs of the factors; we carry this out in
-\cref{construction:exr:signs}. The order axiom (O4) holds: if $A<B$ and $C>O$,
-then $B-A>O$, $(B-A)C>O$ by (i), and $BC-AC=(B-A)C>O$ by distributivity.
+\emph{The ordered field.} The field axioms for factors of arbitrary signs are
+\cref{construction:prop:signs} below, whose proof uses only (i)--(iii). The order axiom (O4) holds: if $A<B$ and
+$C>O$, then $B-A>O$, $(B-A)C>O$ by (i), and $BC-AC=(B-A)C>O$ by distributivity
+(\cref{construction:prop:signs}).
+\end{proof}
+
+\begin{proposition}[Products of arbitrary signs]
+\label{construction:prop:signs}
+For all cuts $A,B,C$: $AB=BA$, $(AB)C=A(BC)$, $AI=A$, $A(B+C)=AB+AC$, and every
+$A\ne O$ has an inverse.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: sign notation.} Write $\eps(A)=1,0,-1$ according as
+$A>O$, $A=O$, $A<O$, and for $\eps\in\{1,-1\}$ and a cut $X$ write $\eps X$
+for $X$ or $-X$. By \cref{construction:lem:signs}, $A=\eps(A)\abs A$, $\abs{-A}=\abs A$ and
+$\eps(-A)=-\eps(A)$, and the definition of the product reads
+\[
+  AB=\eps(A)\eps(B)\,\bigl(\abs A\abs B\bigr)\qquad(A,B\ne O),
+\]
+with $AB=O$ if $A=O$ or $B=O$. In particular $\abs{AB}=\abs A\abs B$ and
+$\eps(AB)=\eps(A)\eps(B)$, because $\abs A\abs B>O$ by
+\cref{construction:thm:multiplication}(i).
+
+\emph{Step 2: commutativity, unit, and a sign rule.}
+$AB=\eps(A)\eps(B)(\abs A\abs B)=\eps(B)\eps(A)(\abs B\abs A)=BA$.
+$AI=\eps(A)(\abs AI)=\eps(A)\abs A=A$, since $I>O$. And
+$(-A)B=\eps(-A)\eps(B)(\abs A\abs B)=-(AB)$; by commutativity also
+$A(-B)=-(AB)$. (All three hold trivially when a factor is $O$.)
+
+\emph{Step 3: associativity.} If a factor is $O$, both sides are $O$.
+Otherwise, by Step~1,
+$(AB)C=\eps(A)\eps(B)\eps(C)\bigl((\abs A\abs B)\abs C\bigr)$ and
+$A(BC)=\eps(A)\eps(B)\eps(C)\bigl(\abs A(\abs B\abs C)\bigr)$, which agree by
+associativity for positive cuts.
+
+\emph{Step 4: inverses.} For $A\ne O$ put $A^{-1}=\eps(A)\abs A^{-1}$, with
+$\abs A^{-1}$ given by \cref{construction:thm:multiplication}(ii).
+Then $AA^{-1}=\eps(A)^2(\abs A\abs A^{-1})=I$.
+
+\emph{Step 5: distributivity for $A>O$.} We need $A(B+C)=AB+AC$ for all
+$B,C$. If $B$ or $C$ is $O$ this is clear, so let $B,C\ne O$.
+\begin{itemize}
+  \item $B,C>O$: this is \cref{construction:thm:multiplication}(iii).
+  \item $B,C<O$: the cuts $B'=-B$, $C'=-C$ are positive and
+        $-(B'+C')=B+C$ (indeed $(B'+C')+(B+C)=O$ by commutativity and
+        associativity). By Step~2 and the previous case,
+        $A(B+C)=-(A(B'+C'))=-(AB'+AC')=(-AB')+(-AC')=AB+AC$.
+  \item $B>O>C$ (the case $C>O>B$ is symmetric). Let $D=B+C$. If $D\ge O$,
+        then $B=D+(-C)$ with $D,-C\ge O$, so $AB=AD+A(-C)=AD-AC$, and adding
+        $AC$ gives $AD=AB+AC$. If $D<O$, then $-C=(-D)+B$ with $-D,B>O$, so
+        $-AC=-AD+AB$, and adding $AD+AC$ gives $AD=AB+AC$.
+\end{itemize}
+
+\emph{Step 6: all $A$.} For $A=O$ both sides are $O$. For $A<O$, apply Step~5
+to $-A>O$ and use Step~2:
+$A(B+C)=-\bigl((-A)(B+C)\bigr)=-\bigl((-A)B+(-A)C\bigr)=-(-AB-AC)=AB+AC$.
 \end{proof}
 
 \begin{theorem}[The real numbers exist]
@@ -373,14 +448,23 @@ preserves sums, products and order.
 \end{theorem}
 
 \begin{proof}
-The field and order axioms are \cref{construction:thm:addition,construction:thm:multiplication}
+The field and order axioms are \cref{construction:thm:addition,construction:thm:multiplication,construction:prop:signs}
 with \cref{construction:prop:total}, and completeness is
 \cref{construction:thm:complete}. For rationals, $p<q$ iff $p^*\subsetneq q^*$
 (the rational $p$ is in $q^*$ but not in $p^*$), so $q\mapsto q^*$ is injective
 and order-preserving. $(p+q)^*=p^*+q^*$: an element of $p^*+q^*$ is $a+b<p+q$;
 conversely, if $r<p+q$, then $r=(p-\frac\delta2)+(q-\frac\delta2)$ with
-$\delta=p+q-r>0$. The product is checked in the same way
-(\cref{construction:exr:rational-cuts}).
+$\delta=p+q-r>0$.
+
+\emph{Negatives.} $r\in-(q^*)$ iff $-r-s\ge q$ for some rational $s>0$, iff $r<-q$ (given $r<-q$, take
+$s=-q-r$). So $-(q^*)=(-q)^*$.
+
+\emph{Products.} Let $p,q>0$. An element of $p^*q^*$ is below some $ab$ with $0<a<p$, $0<b<q$, hence below
+$pq$. Conversely, let $x<pq$; if $x\le0$ then $x\in p^*q^*$. If $0<x<pq$, put $u=\frac x{pq}\in(0,1)$ and
+$\lambda=\frac{1+u}2$; then $\lambda<1$ and $\lambda^2-u=\frac{(1-u)^2}4>0$, so $a=\lambda p\in p^*$, $b=\lambda q\in q^*$ are
+positive and $x=upq<\lambda^2pq=ab$. So $(pq)^*=p^*q^*$. For other signs, $\abs{q^*}=\abs q^*$ by the
+negatives, and the rule of signs gives the general case; for instance, if $p<0<q$,
+$p^*q^*=-\bigl((-p)^*q^*\bigr)=-\bigl((-pq)^*\bigr)=(pq)^*$; and $0^*=O$ makes products with $0$ agree.
 \end{proof}
 
 From now on we identify $q$ with $q^*$, so that $\Q\subseteq\R$.
@@ -401,11 +485,31 @@ $\psi\colon F\to G$ with $\psi(x+y)=\psi(x)+\psi(y)$, $\psi(xy)=\psi(x)\psi(y)$,
 and $x<y\iff\psi(x)<\psi(y)$.
 \end{definition}
 
-In any ordered field $F$, the elements $n\cdot1_F=1_F+\dots+1_F$ are
-distinct (they increase, since $1_F>0$), and the map
-$\frac mn\mapsto\frac{m\cdot1_F}{n\cdot1_F}$ is a well-defined injective map
-$\Q\to F$ preserving sums, products and order. We write $q_F$ for the image
-of $q$. The proofs of \cref{real-numbers:thm:archimedes,real-numbers:thm:density}
+\begin{lemma}[$\Q$ sits in every ordered field]
+\label{construction:lem:embedding}
+Let $F$ be an ordered field. Define $n_F$ for $n\in\N$ by $1_F=1$ and $(n+1)_F=n_F+1$, and put $0_F=0$,
+$(-n)_F=-n_F$. For $q=\frac mn$ ($m\in\Z$, $n\in\N$) put $q_F=\frac{m_F}{n_F}$. This is a well-defined injective
+map $\Q\to F$ that preserves sums, products and order.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: $\N$.} By induction on $n$: $(m+n)_F=m_F+n_F$ (as $(m+n+1)_F=(m+n)_F+1$) and
+$(mn)_F=m_Fn_F$ (as $(m(n+1))_F=(mn+m)_F=m_Fn_F+m_F$); and $n_F>0$ (as $1>0$ in $F$). If $m<n$ then
+$n-m\in\N$ (\cref{real-numbers:lem:naturals}), so $n_F=m_F+(n-m)_F>m_F$.
+
+\emph{Step 2: $\Z$.} For $a,b\in\Z$, $(a+b)_F=a_F+b_F$ and $(ab)_F=a_Fb_F$. When $a,b\in\N$ this is
+Step~1; when one of them is $0$ it is clear; the other cases reduce to it by the sign rules of a field. For
+example, if $a>b>0$, Step~1 gives $(a-b)_F+b_F=a_F$, so $(a-b)_F=a_F-b_F$; and $((-a)b)_F=-(ab)_F=(-a)_Fb_F$.
+Also $a<b$ implies $a_F<b_F$, since $b-a\in\N$ and $b_F-a_F=(b-a)_F>0$.
+
+\emph{Step 3: $\Q$.} For $m,p\in\Z$, $n,q\in\N$ we have $\frac mn=\frac pq$ iff $mq=np$, iff $m_Fq_F=n_Fp_F$
+(Step~2, and injectivity on $\Z$, which follows from order), iff $\frac{m_F}{n_F}=\frac{p_F}{q_F}$; so the map is well
+defined. Sums and products: $\frac mn+\frac pq=\frac{mq+np}{nq}$ is sent to $\frac{m_Fq_F+n_Fp_F}{n_Fq_F}
+=\frac{m_F}{n_F}+\frac{p_F}{q_F}$, and similarly for $\frac{mp}{nq}$. Order: $\frac mn<\frac pq$ iff $mq<np$ iff
+$m_Fq_F<n_Fp_F$ iff $\frac{m_F}{n_F}<\frac{p_F}{q_F}$, because $n_F,q_F>0$. An order-preserving map is injective.
+\end{proof}
+
+The proofs of \cref{real-numbers:thm:archimedes,real-numbers:thm:density}
 use only the axioms of a complete ordered field, so in a complete ordered
 field $F$ the rationals $q_F$ are dense.
 
@@ -441,11 +545,21 @@ $\psi(x)+\psi(y)\subseteq\psi(x+y)$. Conversely, let $p_F<x+y$. Then
 $p_F-y<x$, and density gives $q$ with $p_F-y<q_F<x$. Put $r=p-q$; then
 $r_F=p_F-q_F<y$. So $p=q+r$ with $q\in\psi(x)$, $r\in\psi(y)$.
 
-\emph{Step 5: products.} For $x,y>0$ the same argument works with quotients:
-if $0<p_F<xy$, choose $q$ with $\frac{p_F}y<q_F<x$, $q>0$, and put
-$r=\frac pq$, so $r_F<y$; together with the non-positive rationals (which
-lie in both sides) this gives $\psi(xy)=\psi(x)\psi(y)$. Other signs follow,
-since Step~4 gives $\psi(-x)=-\psi(x)$.
+\emph{Step 5: products.} First, $\psi(0)=\{q:q_F<0\}=\{q:q<0\}=O$, so by Step~2, $\psi(x)>O$ when
+$x>0$. Let $x,y>0$.
+\begin{itemize}
+  \item $\psi(x)\psi(y)\subseteq\psi(xy)$: if $p<ab$ with positive $a\in\psi(x)$, $b\in\psi(y)$, then
+        $p_F<a_Fb_F<xy$, so $p\in\psi(xy)$.
+  \item $\psi(xy)\subseteq\psi(x)\psi(y)$: rationals $p\le0$ lie in the positive cut $\psi(x)\psi(y)$. If
+        $p\in\psi(xy)$ and $p>0$, then $0<\frac{p_F}y<x$, and density gives $q$ with $\frac{p_F}y<q_F<x$; so $q>0$.
+        Put $r=\frac pq>0$; then $r_F=\frac{p_F}{q_F}<y$, so $r\in\psi(y)$. Since $\psi(x)$ has no largest
+        element, some $q'\in\psi(x)$ has $q'>q$, and $p=qr<q'r$ with $q'\in\psi(x)$, $r\in\psi(y)$ positive.
+\end{itemize}
+Other signs: Step~4 gives $\psi(x)+\psi(-x)=\psi(0)=O$, so $\psi(-x)=-\psi(x)$, and products with $0$ are
+$O$ on both sides. If, say, $x<0<y$, then by the positive case and
+Step~2 of \cref{construction:prop:signs},
+$\psi(xy)=-\psi((-x)y)=-\bigl(\psi(-x)\psi(y)\bigr)=-\bigl((-\psi(x))\psi(y)\bigr)=\psi(x)\psi(y)$; the case $x,y<0$ is
+the same with two sign changes.
 
 \emph{Step 6: uniqueness of $\psi$.} Let $\chi\colon F\to\R$ be any isomorphism.
 It maps $1_F$ to $1$ (the unique unit), hence $n_F$ to $n$ and $q_F$ to $q$.
@@ -521,24 +635,14 @@ sketches the decimal and Dedekind models.
 
 \begin{exercise}[Rational cuts]
 \label{construction:exr:rational-cuts}
-(a) Show that a cut $A$ is of the form $q^*$ if and only if $\Q\setminus A$
-has a smallest element. (b) Show that $(pq)^*=p^*q^*$ for positive rationals
-$p,q$, and $(-q)^*=-(q^*)$ for every rational $q$.
+Show that a cut $A$ is of the form $q^*$ if and only if $\Q\setminus A$
+has a smallest element.
 \end{exercise}
 
 \begin{exercise}[The square of $\sqrt2$]
 \label{construction:exr:sqrt2}
 Let $S$ be the cut of \cref{construction:ex:cuts}(ii). Show directly from
 the definition of the product that $SS=2^*$.
-\end{exercise}
-
-\begin{exercise}[All signs]
-\label{construction:exr:signs}
-Using \cref{construction:thm:multiplication} and the rule of signs, show that
-multiplication of arbitrary cuts is commutative and associative, that $I$ is
-a unit, that every non-zero cut has an inverse, and that $A(B+C)=AB+AC$ for
-all cuts. \hint{for distributivity, treat first $A>O$ and $B,C$ of any signs,
-using $(-B)+(-C)=-(B+C)$; then $A<O$.}
 \end{exercise}
 
 \begin{exercise}[Archimedes for cuts]
