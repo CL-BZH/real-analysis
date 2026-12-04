@@ -96,7 +96,9 @@ is below $\eps$. The Cauchy criterion (Theorem~\ref*{book-series:thm:cauchy})
 gives convergence.
 
 (c) With $b_n=(-1)^{n+1}$, the partial sums $B_n$ are $1$ or $0$, so $M=1$ works,
-and (b) is the alternating series test.
+and (b) gives the convergence of $\sum(-1)^{n+1}a_n$. For the error bound, use $0\le B_k\le1$ in (a):
+the block sum is at most $a_n+0+(a_{m+1}-a_n)=a_{m+1}$ and at least $0-a_{m+1}+0=-a_{m+1}$. Letting $n\to\infty$
+gives $\abs{S-s_m}\le a_{m+1}$, which is the alternating series test in full.
 
 % ---------------------------------------------------------------------
 \solution{series:exr:tail}
@@ -206,7 +208,7 @@ $\frac\eps{2L}$ in absolute value, so $\abs{s_n-S}<\frac\eps2+\frac\eps2=\eps$.
 
 % ---------------------------------------------------------------------
 \solution{series:exr:pairs}
-(a) The terms are non-negative. Summing by rows (Corollary~\ref*{book-series:cor:double}(i)),
+(a) The terms are non-negative. Summing by rows (Corollary~\ref*{book-series:cor:double}(i), with both indices shifted by one),
 \[
   \sum_{(m,n)\in\N^2}\frac1{m^2n^2}=\sum_{m\ge1}\frac1{m^2}\Bigl(\sum_{n\ge1}\frac1{n^2}\Bigr)=\Bigl(\sum_{n\ge1}\frac1{n^2}\Bigr)^2 .
 \]
@@ -224,7 +226,8 @@ Theorem~\ref*{book-series:thm:blocks}(ii) its sum is $1+2\sum_{n\ge1}a^n=1+\frac
 % ---------------------------------------------------------------------
 \solution{series:exr:monotone}
 Let $S_k=\sum_Iu^{(k)}_i$ and $S=\sum_Iu_i$. Since $u^{(k)}_i\le u^{(k+1)}_i\le u_i$, the sequence $(S_k)$ increases and
-$S_k\le S$; let $L=\lim S_k\le S$ (in $[0,\infty]$). For a finite $J\subseteq I$, finite sums pass to the limit:
+$S_k\le S$; let $L=\lim S_k\le S$ (in $[0,\infty]$). For a finite $J\subseteq I$, finite sums pass to the limit (if some $u_i=\infty$ with $i\in J$, then
+$u^{(k)}_i\to\infty$ and both sides are $\infty$):
 $\sum_Ju_i=\lim_k\sum_Ju^{(k)}_i\le\lim_kS_k=L$. Taking the supremum over $J$ gives $S\le L$. So $S_k\to S$.
 
 % ---------------------------------------------------------------------
@@ -237,7 +240,8 @@ $\abs{\sum_Iw_i}=\abs{\sum_Iw^+_i-\sum_Iw^-_i}\le\sum_I\abs{w_i}$.
 is a finite $J\subseteq I$ with $\sum_Jv_i>\sum_Iv_i-\eps$; summing by blocks
 (Theorem~\ref*{book-series:thm:blocks}), $\sum_{I\setminus J}v_i<\eps$.
 
-\emph{Step 3: estimate.} Summing by the blocks $J$ and $I\setminus J$,
+\emph{Step 3: estimate.} By linearity (Proposition~\ref*{book-series:prop:linear}),
+$\sum_Iu^{(k)}_i-\sum_Iu_i=\sum_I(u^{(k)}_i-u_i)$. Summing by the blocks $J$ and $I\setminus J$ and using Step~1,
 \[
   \Bigl|\sum_Iu^{(k)}_i-\sum_Iu_i\Bigr|\le\sum_{i\in J}\abs{u^{(k)}_i-u_i}+\sum_{I\setminus J}\bigl(\abs{u^{(k)}_i}+\abs{u_i}\bigr)
   \le\sum_{i\in J}\abs{u^{(k)}_i-u_i}+2\eps .

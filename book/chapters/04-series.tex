@@ -147,7 +147,8 @@ $\sum a_n=\infty$. All tests in this section rest on this remark.
 \label{series:thm:comparison}
 Let $0\le a_n\le b_n$ for all $n$ (or for all $n$ from some point on).
 \begin{enumerate}
-  \item If $\sum b_n$ converges, so does $\sum a_n$, and $\sum a_n\le\sum b_n$.
+  \item If $\sum b_n$ converges, so does $\sum a_n$, and $\sum a_n\le\sum b_n$ when the inequality holds
+        for all $n$.
   \item If $\sum a_n$ diverges, so does $\sum b_n$.
 \end{enumerate}
 \end{theorem}
@@ -156,7 +157,8 @@ Let $0\le a_n\le b_n$ for all $n$ (or for all $n$ from some point on).
 (i) The partial sums satisfy $s_n\le t_n\le\sum b_k$, so $(s_n)$ is bounded and
 converges, and $\lim s_n\le\lim t_n$ by \cref{sequences:thm:order}. (ii) is
 the contrapositive of (i). If the inequality only holds for $n\ge N$, apply
-this to the tails starting at $N$.
+this to the tails starting at $N$; a series converges if and only if its tail does, and only
+$\sum_{n\ge N}a_n\le\sum_{n\ge N}b_n$ survives (for instance $a_1=5$, $b_1=0$ and all other terms $0$).
 \end{proof}
 
 \begin{corollary}[Limit comparison test]
@@ -481,15 +483,14 @@ infinite, and $p_k\to0$, $q_k\to0$ because $a_n\to0$.
 total first exceeds $T$; then terms $-q_1,-q_2,\dots$ until it is first $\le T$;
 then the next $p$'s until it exceeds $T$; and so on. Each stage ends after
 finitely many terms because the remaining $p$'s (or $q$'s) have an infinite
-sum, and each stage uses at least one term. So every $p_k$ and every $q_k$ is
+sum, and each stage uses at least one term (if $T<0$, the first stage takes $p_1$ alone). So every $p_k$ and every $q_k$ is
 eventually used, exactly once: the result is a rearrangement.
 
-\emph{Step 3: the error.} At the end of a stage, the total differs from $T$ by
-at most the last term added. During a stage, the total lies between the value
-at the end of the previous stage and $T$, or just past $T$ by at most the
-current term. So, after the $j$-th stage, every partial sum is within
-$\max(c_j,c_{j+1})$ of $T$, where $c_j$ is the last term (in absolute value)
-added in stage $j$.
+\emph{Step 3: the error.} From the second stage on, a stage starts on one side of $T$ and ends as soon
+as the total crosses to the other side, so at its end the total differs from $T$ by at most the last term
+added. During a stage, the total lies between the value at the end of the previous stage and $T$, or
+just past $T$ by at most the current term. So, for $j\ge2$, every partial sum during stage $j+1$ is within
+$\max(c_j,c_{j+1})$ of $T$, where $c_j$ is the last term (in absolute value) added in stage $j$.
 
 \emph{Step 4: conclude.} The last terms $c_j$ are terms $p_k$ or $q_k$ with
 indices tending to infinity, so $c_j\to0$. Hence the partial sums of the
@@ -606,6 +607,13 @@ double series and products of series in one stroke, and it is the
 integral of the measure theory book in its simplest form
 (\cref{series:rem:counting}).
 
+\emph{Conventions in $[0,\infty]$.} We set $a+\infty=\infty+a=\infty$ for $a\in[0,\infty]$, $c\cdot\infty=\infty$ for
+$c>0$ and $0\cdot\infty=0$, and $a\le\infty$ for all $a$. The supremum of a non-empty $A\subseteq[0,\infty]$ is
+$\infty$ if $\infty\in A$ or $A\cap\R$ is unbounded, and the real supremum of $A$ otherwise. With these
+conventions addition is monotone, $\sup(c+A)=c+\sup A$ and $\sup(cA)=c\sup A$ for $c\in[0,\infty)$, and an
+increasing sequence in $[0,\infty]$ has a limit, namely its supremum; each of these is checked by
+separating the case where $\infty$ occurs from the real case of \cref{ch:real-numbers,ch:sequences}.
+
 \begin{definition}[Sum of a non-negative family]
 \label{series:def:family-sum}
 Let $I$ be a set and $(u_i)_{i\in I}$ a family of elements of $[0,\infty]$. Its sum is
@@ -624,9 +632,10 @@ If $u_i\ge0$ and $\sum_{i\in I}u_i=S<\infty$, then $\{i:u_i>0\}$ is countable.
 \end{proposition}
 
 \begin{proof}
-For $n\ge1$, a finite set $J\subseteq\{i:u_i>\frac1n\}$ has $\frac{\#J}n<\sum_Ju_i\le S$, so $\#J<nS$:
-the set $\{i:u_i>\frac1n\}$ is finite. Then $\{i:u_i>0\}=\bigcup_n\{i:u_i>\frac1n\}$ is a countable
-union of finite sets.
+For $n\ge1$, a finite set $J\subseteq F_n=\{i:u_i>\frac1n\}$ has $\frac{\#J}n\le\sum_Ju_i\le S$, so $\#J\le nS$:
+the set $F_n$ is finite. List the elements of $F_1$, then those of $F_2\setminus F_1$, then those of
+$F_3\setminus F_2$, and so on. Every $i$ with $u_i>0$ lies in some $F_n$, so it appears in this list exactly
+once; hence $\{i:u_i>0\}$ is countable.
 \end{proof}
 
 So only countable families matter, and for them the sum can be computed
@@ -654,32 +663,69 @@ the supremum over $J$ gives $\sum_Iu_i\le\sum_nu_{\varphi(n)}$.
 (ii) Apply (i) to $\abs{u_i}$.
 \end{proof}
 
+For a real number $u$ write $u^+=\max(u,0)$ and $u^-=\max(-u,0)$, so that $u=u^+-u^-$ and
+$\abs u=u^++u^-$. Since $u_i^\pm\le\abs{u_i}$, monotonicity gives $\sum_Iu_i^\pm\le\sum_I\abs{u_i}$; so both
+sums are finite when $\sum_I\abs{u_i}<\infty$.
+
 \begin{definition}[Summable family]
 \label{series:def:summable}
 A family $(u_i)_{i\in I}$ of real numbers is \emph{summable} if $\sum_{i\in I}\abs{u_i}<\infty$. Its sum is
 then
 \[
-  \sum_{i\in I}u_i=\sum_{i\in I}u_i^+-\sum_{i\in I}u_i^-,\qquad u^+=\max(u,0),\quad u^-=\max(-u,0),
+  \sum_{i\in I}u_i=\sum_{i\in I}u_i^+-\sum_{i\in I}u_i^-.
 \]
-where both sums on the right are finite because $u_i^\pm\le\abs{u_i}$. A complex family is
-summable if its real and imaginary parts are, with
-$\sum u_i=\sum\Re u_i+\mathrm i\sum\Im u_i$.
 \end{definition}
+
+When $u_i\ge0$ for all $i$, $u_i^+=u_i$ and $u_i^-=0$, so this agrees with \cref{series:def:family-sum}. (Once
+complex numbers are available, a complex family is called summable if $\sum\abs{u_i}<\infty$; since
+$\max(\abs{\Re u},\abs{\Im u})\le\abs u\le\abs{\Re u}+\abs{\Im u}$, this holds if and only if the real and imaginary
+parts are summable, and one puts $\sum u_i=\sum\Re u_i+\mathrm i\sum\Im u_i$.)
+
+\begin{proposition}[Linearity]
+\label{series:prop:linear}
+Let $I$ be any set.
+\begin{enumerate}
+  \item If $u_i,v_i\in[0,\infty]$ and $c\in[0,\infty)$, then $\sum_I(u_i+v_i)=\sum_Iu_i+\sum_Iv_i$ and
+        $\sum_Icu_i=c\sum_Iu_i$.
+  \item If $(u_i)$, $(v_i)$ are summable and $\alpha,\beta\in\R$, then $(\alpha u_i+\beta v_i)$ is summable and
+        $\sum_I(\alpha u_i+\beta v_i)=\alpha\sum_Iu_i+\beta\sum_Iv_i$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) \emph{Step 1: $\le$.} For finite $J$, $\sum_J(u_i+v_i)=\sum_Ju_i+\sum_Jv_i\le\sum_Iu_i+\sum_Iv_i$; take the
+supremum over $J$.
+
+\emph{Step 2: $\ge$.} For finite $J,J'\subseteq I$, monotonicity in the index set gives
+$\sum_Ju_i+\sum_{J'}v_i\le\sum_{J\cup J'}u_i+\sum_{J\cup J'}v_i=\sum_{J\cup J'}(u_i+v_i)\le\sum_I(u_i+v_i)$. Take the supremum over
+$J$ (with $J'$ fixed), then over $J'$, using $\sup(c+A)=c+\sup A$.
+
+\emph{Step 3: scalars.} $\sum_Jcu_i=c\sum_Ju_i$ for finite $J$, and $\sup(cA)=c\sup A$.
+
+(ii) \emph{Step 4: summability.} $\abs{\alpha u_i+\beta v_i}\le\abs\alpha\abs{u_i}+\abs\beta\abs{v_i}$, so by monotonicity and (i)
+\[
+  \sum_I\abs{\alpha u_i+\beta v_i}\le\abs\alpha\sum_I\abs{u_i}+\abs\beta\sum_I\abs{v_i}<\infty .
+\]
+
+\emph{Step 5: sums.} Let $w=u+v$. From $w^+-w^-=u^+-u^-+v^+-v^-$ we get $w_i^++u_i^-+v_i^-=w_i^-+u_i^++v_i^+$
+for every $i$. Summing over $I$ with (i), all six sums being finite,
+$\sum w^++\sum u^-+\sum v^-=\sum w^-+\sum u^++\sum v^+$; rearranging gives $\sum w=\sum u+\sum v$.
+For a scalar $c\ge0$, $(cu)^\pm=cu^\pm$; for $c<0$, $(cu)^\pm=\abs c\,u^\mp$. In both cases (i) gives
+$\sum cu_i=c\sum u_i$. Combining the two rules gives (ii).
+\end{proof}
 
 \begin{corollary}[Summable means absolutely convergent]
 \label{series:cor:summable}
 Let $I$ be countably infinite, $(u_i)$ real and $\varphi\colon\N\to I$ a bijection. The family is summable if
 and only if $\sum_nu_{\varphi(n)}$ converges absolutely, and then $\sum_{i\in I}u_i=\sum_{n=1}^\infty u_{\varphi(n)}$. In
-particular the series has the same sum for every enumeration, and sums of
-summable families are linear: $\sum_I(\alpha u_i+\beta v_i)=\alpha\sum_Iu_i+\beta\sum_Iv_i$.
+particular the series has the same sum for every enumeration.
 \end{corollary}
 
 \begin{proof}
 The equivalence is \cref{series:thm:enumeration}(ii). The two series $\sum u^+_{\varphi(n)}$
 and $\sum u^-_{\varphi(n)}$ converge, so by the algebra of limits and
 \cref{series:thm:enumeration}(i),
-$\sum_nu_{\varphi(n)}=\sum_nu^+_{\varphi(n)}-\sum_nu^-_{\varphi(n)}=\sum_Iu^+_i-\sum_Iu^-_i$. Linearity follows by
-computing all three sums along the same enumeration.
+$\sum_nu_{\varphi(n)}=\sum_nu^+_{\varphi(n)}-\sum_nu^-_{\varphi(n)}=\sum_Iu^+_i-\sum_Iu^-_i$.
 \end{proof}
 
 This recovers \cref{series:thm:rearrange-absolute}: two rearrangements of an
@@ -691,8 +737,8 @@ terms.
 \begin{example}[Sums over $\Z$]
 \label{series:ex:integers}
 Let $u_n=\frac1n$ for $n\in\Z\setminus\{0\}$. The symmetric sums $\sum_{n=-N}^Nu_n$ (with $u_0=0$) are all $0$,
-but $\sum_{n\in\Z}\abs{u_n}=\infty$: the family is not summable, and $\sum_{n=-M}^{2M}u_n=\sum_{n=M+1}^{2M}\frac1n$, which equals
-$1-\frac12+\dots-\frac1{2M}$, tends to $\log2$ (\cref{function-series:ex:log2}), not $0$. On the other hand $(\frac1{1+n^2})_{n\in\Z}$ is
+but $\sum_{n\in\Z}\abs{u_n}=\infty$: the family is not summable, and $\sum_{n=-M}^{2M}u_n=\sum_{n=M+1}^{2M}\frac1n$. With $H_n=1+\frac12+\dots+\frac1n$, this is
+$H_{2M}-H_M=H_{2M}-2\bigl(\frac12+\frac14+\dots+\frac1{2M}\bigr)=1-\frac12+\dots-\frac1{2M}$, which tends to $\log2$ (\cref{function-series:ex:log2}), not $0$. On the other hand $(\frac1{1+n^2})_{n\in\Z}$ is
 summable. The symmetric sums are those of Fourier series
 (\cref{ch:fourier}); they converge in cases where the family is not
 summable, exactly as a series can converge without converging absolutely.
@@ -725,24 +771,27 @@ $K_0$ gives $T\le S$.
 $\sum_{I_k}\abs{u_i}$ is finite, and $\abs{s_k}\le\sum_{I_k}\abs{u_i}$ shows that $(s_k)$ is summable.
 
 \emph{Step 4: the value.} By definition $s_k=\sum_{I_k}u_i^+-\sum_{I_k}u_i^-$. Both families of block sums
-are summable, so by linearity (\cref{series:cor:summable}) and (i),
+are summable, so by linearity (\cref{series:prop:linear}) and (i),
 $\sum_Ks_k=\sum_K\sum_{I_k}u_i^+-\sum_K\sum_{I_k}u_i^-=\sum_Iu_i^+-\sum_Iu_i^-=\sum_Iu_i$.
 \end{proof}
 
 \begin{corollary}[Double series]
 \label{series:cor:double}
-Let $(a_{mn})_{m,n\ge0}$ be real numbers.
+Let $\N_0=\{0,1,2,\dots\}$ and let $(a_{mn})_{(m,n)\in\N_0^2}$ be real numbers.
 \begin{enumerate}
-  \item If $a_{mn}\ge0$, then $\sum_m\sum_na_{mn}=\sum_n\sum_ma_{mn}=\sum_{(m,n)\in\N^2}a_{mn}$, in $[0,\infty]$.
+  \item If $a_{mn}\ge0$, then $\sum_m\sum_na_{mn}=\sum_n\sum_ma_{mn}=\sum_{(m,n)\in\N_0^2}a_{mn}$, in $[0,\infty]$.
   \item If $\sum_m\sum_n\abs{a_{mn}}<\infty$, the family is summable, and the two iterated sums and the
-        sum by diagonals $\sum_k\sum_{m+n=k}a_{mn}$ all equal $\sum_{(m,n)\in\N^2}a_{mn}$.
+        sum by diagonals $\sum_k\sum_{m+n=k}a_{mn}$ all equal $\sum_{(m,n)\in\N_0^2}a_{mn}$.
 \end{enumerate}
 \end{corollary}
 
 \begin{proof}
-Cut $\N^2$ into rows ($m$ fixed), into columns ($n$ fixed), or into diagonals
+Cut $\N_0^2$ into rows ($m$ fixed), into columns ($n$ fixed), or into diagonals
 ($m+n=k$), and apply \cref{series:thm:blocks}; in (ii), part (i) applied to $\abs{a_{mn}}$ and
-rows gives summability.
+rows gives summability. The theorem gives unordered sums over the blocks and over the set of blocks;
+these are the corresponding series by \cref{series:thm:enumeration}(i) in (i) and by
+\cref{series:cor:summable} in (ii) (each row, each column and the set of rows, columns or diagonals is
+indexed by $\N_0$, which is enumerated by $n\mapsto n-1$), and the diagonals are finite sets.
 \end{proof}
 
 For the Cauchy product (\cref{series:thm:cauchy-product}) this gives a second
@@ -795,10 +844,10 @@ Give each element of $I$ the weight $1$ (the \emph{counting measure} on $I$). Th
 sum $\sum_{i\in I}u_i$ of \cref{series:def:family-sum} is then exactly the Lebesgue
 integral of the function $i\mapsto u_i$: both are the supremum of what one gets
 from simple pieces lying below the function. Summable means integrable; the
-fact that $u$ is summable if and only if $\abs u$ is mirrors the fact that $f$ is
+fact that $u$ is summable if and only if $\abs u$ is mirrors the fact that a measurable $f$ is
 Lebesgue integrable if and only if $\abs f$ is; \cref{series:thm:blocks} is countable
 additivity of the integral, \cref{series:cor:double} is the Fubini--Tonelli
-theorem for counting measure on $\N^2$, and \cref{series:pit:double} shows why
+theorem for counting measure on $\N_0^2$, and \cref{series:pit:double} shows why
 Fubini needs integrability. \Cref{integral:sec:series-integrals}
 compares series and summable families with improper Riemann integrals and
 Lebesgue integrals.
@@ -936,7 +985,7 @@ brackets preserves convergence.
 \begin{exercise}[Summing over pairs]
 \label{series:exr:pairs}
 (a) Show that $\sum_{(m,n)\in\N^2}\frac1{m^2n^2}=\bigl(\sum_{n\ge1}\frac1{n^2}\bigr)^2$ (here $\N=\{1,2,\dots\}$).
-(b) Show that $\bigl(\frac1{(m+n)^s}\bigr)_{(m,n)\in\N^2}$ is summable if and only if $s>2$.
+(b) For rational $s$, show that $\bigl(\frac1{(m+n)^s}\bigr)_{(m,n)\in\N^2}$ is summable if and only if $s>2$.
 \hint{cut $\N^2$ into the diagonals $m+n=k$.}
 (c) For $\abs a<1$, show that $(a^{\abs n})_{n\in\Z}$ is summable with sum $\frac{1+a}{1-a}$.
 \end{exercise}

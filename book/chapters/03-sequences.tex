@@ -517,12 +517,22 @@ one term is picked from each.}
 A bounded sequence need not converge, but it always has two limits that
 describe its eventual range.
 
+\begin{lemma}[Tail suprema and infima]
+\label{sequences:lem:tails}
+Let $(x_n)$ be bounded, and put $u_n=\sup\{x_k: k\ge n\}$ and
+$\ell_n=\inf\{x_k:k\ge n\}$. Then $(u_n)$ is decreasing, $(\ell_n)$ is increasing, and
+both converge, with $\lim u_n=\inf_nu_n$ and $\lim\ell_n=\sup_n\ell_n$.
+\end{lemma}
+
+\begin{proof}
+As $n$ grows the sets $\{x_k:k\ge n\}$ shrink, so their suprema decrease and their infima increase; and
+$\ell_1\le\ell_n\le u_n\le u_1$. A bounded monotone sequence converges to its infimum or supremum
+(\cref{sequences:thm:monotone}).
+\end{proof}
+
 \begin{definition}[$\limsup$ and $\liminf$]
 \label{sequences:def:limsup}
-Let $(x_n)$ be bounded. Put $u_n=\sup\{x_k: k\ge n\}$ and
-$\ell_n=\inf\{x_k:k\ge n\}$. As $n$ grows the sets shrink, so $(u_n)$ is
-decreasing and $(\ell_n)$ is increasing, and $\ell_1\le\ell_n\le u_n\le u_1$. By
-\cref{sequences:thm:monotone} both converge; define
+Let $(x_n)$ be bounded, with $u_n$ and $\ell_n$ as in \cref{sequences:lem:tails}. Define
 \[
   \limsup_{n\to\infty}x_n=\lim_{n\to\infty}u_n=\inf_nu_n,\qquad
   \liminf_{n\to\infty}x_n=\lim_{n\to\infty}\ell_n=\sup_n\ell_n.
@@ -587,8 +597,10 @@ by (ii). Conversely, if $\underline x=\overline x=L$, then $\ell_n\le x_n\le u_n
 with $\ell_n\to L$ and $u_n\to L$, and the squeeze theorem gives $x_n\to L$.
 \end{proof}
 
-For unbounded sequences one sets $\limsup x_n=\infty$ if $(x_n)$ is not bounded
-above, and $\limsup x_n=-\infty$ if $x_n\to-\infty$; similarly for $\liminf$.
+For unbounded sequences: if $(x_n)$ is not bounded above, set $\limsup x_n=\infty$. If it is bounded above,
+the $u_n$ are real and decrease; set $\limsup x_n=\lim u_n$ if $(u_n)$ is bounded below, and
+$\limsup x_n=-\infty$ otherwise (which happens exactly when $x_n\to-\infty$: $x_n\le u_n$ gives one direction, and if $x_k<M$ for all
+$k\ge N$, then $u_N\le M$, which gives the other). Symmetrically for $\liminf$.
 
 % =====================================================================
 \section{Cauchy sequences}
@@ -671,7 +683,7 @@ $\abs{x_{k+1}-x_k}\le c^{k-1}d$ with $d=\abs{x_2-x_1}$.
 \[
   \abs{x_m-x_n}\le\sum_{k=n}^{m-1}\abs{x_{k+1}-x_k}
   \le d\,(c^{n-1}+\dots+c^{m-2})
-  =dc^{n-1}\frac{1-c^{m-n}}{1-c}<\frac{c^{n-1}}{1-c}\,d.
+  =dc^{n-1}\frac{1-c^{m-n}}{1-c}\le\frac{c^{n-1}}{1-c}\,d.
 \]
 \emph{Step 3: Cauchy.} The bound tends to $0$ (\cref{sequences:prop:standard}(i)),
 so given $\eps>0$ there is $N$ with $\frac{c^{N-1}d}{1-c}<\eps$; for $m>n\ge N$,
