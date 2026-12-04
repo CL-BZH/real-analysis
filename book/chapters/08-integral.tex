@@ -623,7 +623,7 @@ integrates over an unbounded interval. Both are limits taken in an order
 (partial sums, integrals over $[a,c]$ with $c\to\infty$), and both can converge
 conditionally. This section makes the comparison exact, and places the
 summable families of \cref{series:sec:summable} and the Lebesgue integral of
-the measure theory book on the same map.
+\emph{Measure Theory} (the companion book of this series) on the same map.
 
 \begin{proposition}[A series is an improper integral]
 \label{integral:prop:series-integral}
@@ -698,7 +698,7 @@ no order; absolute only & summable family $\sum_{i\in I}u_i$ & Lebesgue integral
 \end{tabular}
 \end{center}
 
-\paragraph{The last row.} In the measure theory book the Lebesgue integral of a
+\paragraph{The last row.} In \emph{Measure Theory} the Lebesgue integral of a
 measurable $f\ge0$ is defined as a supremum of integrals of simple functions lying below $f$,
 just as $\sum_{i\in I}u_i$ is a supremum of finite sums; and a measurable $f$ is integrable when
 $\int\abs f<\infty$, so there is no conditionally integrable function, as there is
@@ -707,9 +707,12 @@ square:
 \begin{itemize}
   \item for $f\in\Riem[a,c]$ for every $c>a$, $f$ is Lebesgue integrable on $[a,\infty)$ if and only if
         $\int_a^\infty\abs f$ converges, and then its Lebesgue integral over $[a,\infty)$ equals the improper integral
-        $\int_a^\infty f$, which converges by \cref{integral:lem:absolute}: the integral version of \cref{series:cor:summable};
+        $\int_a^\infty f$, which converges by \cref{integral:lem:absolute}: the integral version of \cref{series:cor:summable}
+        (\emph{Measure Theory}, Chapter~7, \emph{Riemann and Lebesgue}, section \emph{Improper integrals});
   \item a family $(u_i)_{i\in I}$ is summable if and only if $i\mapsto u_i$ is integrable for the counting
-        measure on $I$, with the same value (\cref{series:rem:counting}).
+        measure on $I$, with the same value (\cref{series:rem:counting}; \emph{Measure Theory}, Chapter~6, remark
+        \emph{Summable families and series}, for countable $I$, which is the general case by
+        \cref{series:prop:countable-support}).
 \end{itemize}
 With \cref{integral:prop:series-integral}, the analogy is an identity: for a sequence
 $(a_n)$ with step function $f$, the series $\sum a_n$ is the improper Riemann integral
