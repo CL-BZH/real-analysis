@@ -1,0 +1,141 @@
+% Solutions to the exercises of Chapter 8: The Riemann Integral
+\solchapter{ch:integral}{The Riemann Integral}
+
+% ---------------------------------------------------------------------
+\solution{integral:exr:definition}
+Let $P_n=\{0,\frac1n,\dots,1\}$. Since $x^2$ is increasing on $[0,1]$,
+$m_k=(\frac{k-1}n)^2$ and $M_k=(\frac kn)^2$. Hence
+\[
+  \Usum(f,P_n)=\frac1{n^3}\sum_{k=1}^nk^2=\frac{(n+1)(2n+1)}{6n^2},\qquad
+  \Lsum(f,P_n)=\frac1{n^3}\sum_{k=1}^{n-1}k^2=\frac{(n-1)(2n-1)}{6n^2}.
+\]
+Both tend to $\frac13$. Since
+$\Lsum(f,P_n)\le\underline\int f\le\overline\int f\le\Usum(f,P_n)$ for every $n$, both the lower and
+the upper integral equal $\frac13$.
+
+% ---------------------------------------------------------------------
+\solution{integral:exr:finite-change}
+\emph{Step 1: the difference.} Let $h=g-f$; it vanishes except at points
+$p_1,\dots,p_m$, and $\abs h\le H$ for some $H>0$.
+
+\emph{Step 2: $h$ is integrable with integral $0$.} Let $\eps>0$ and let $P$ have mesh
+$<\frac\eps{4mH}$. Each $p_j$ lies in at most two subintervals, and on the other
+subintervals $h=0$. So $\Usum(h,P)\le2m\cdot H\cdot\frac\eps{4mH}=\frac\eps2$ and likewise
+$\Lsum(h,P)\ge-\frac\eps2$. Hence $\Usum-\Lsum\le\eps$, $h$ is integrable, and $\int h\in[-\frac\eps2,\frac\eps2]$ for
+every $\eps$: $\int h=0$.
+
+\emph{Step 3.} $g=f+h$ is integrable with $\int g=\int f$ by linearity.
+
+\emph{Finitely many discontinuities.} A finite set has measure zero, so
+Lebesgue's criterion applies.
+
+% ---------------------------------------------------------------------
+\solution{integral:exr:products}
+(a) If $f$ and $g$ are continuous at $x$, so is $fg$; hence the discontinuity
+set of $fg$ lies in $D_f\cup D_g$, which has measure zero
+(Proposition~\ref*{book-integral:prop:measure-zero}). As $fg$ is bounded,
+Lebesgue's criterion applies. Similarly $\varphi\circ f$ is continuous wherever $f$ is,
+and it is bounded because $\varphi$ is continuous on the compact set $[-M,M]$
+containing $f([a,b])$.
+
+(b) For all $x,y$,
+\[
+  \abs{f(x)^2-f(y)^2}=\abs{f(x)+f(y)}\abs{f(x)-f(y)}\le2M\abs{f(x)-f(y)},
+\]
+so by Lemma~\ref*{book-integral:lem:oscillation}, on each $I_k$ the oscillation
+of $f^2$ is at most $2M$ times that of $f$. So
+$\Usum(f^2,P)-\Lsum(f^2,P)\le2M\bigl(\Usum(f,P)-\Lsum(f,P)\bigr)$, and Riemann's criterion for $f$
+gives it for $f^2$. Then $f+g$ and $f-g$ are integrable, so are their squares, and
+so is $fg=\frac14\bigl((f+g)^2-(f-g)^2\bigr)$ by linearity.
+
+% ---------------------------------------------------------------------
+\solution{integral:exr:positive}
+Suppose $f(c)>0$ for some $c$. By continuity there is an interval $J\subseteq[a,b]$ of
+positive length $\ell$ containing $c$ on which $f>\frac{f(c)}2$. By additivity and
+monotonicity, since $f\ge0$ elsewhere,
+$\int_a^bf\ge\int_Jf\ge\frac{f(c)}2\ell>0$: a contradiction. So $f=0$.
+
+For integrable $f$ it fails: $f=0$ except $f(a)=1$ has $\int f=0$ by
+Exercise~\ref*{book-integral:exr:finite-change}.
+
+% ---------------------------------------------------------------------
+\solution{integral:exr:mean-value}
+$fg$ is integrable (Exercise~\ref*{book-integral:exr:products}). Let $m$ and
+$M'$ be the minimum and maximum of $f$ (extreme value theorem). As $g\ge0$,
+$mg\le fg\le M'g$, so $m\int g\le\int fg\le M'\int g$. If $\int g=0$, then $\int fg=0$ and any $c$
+works. Otherwise $\frac{\int fg}{\int g}\in[m,M']$, and by the intermediate value theorem
+it equals $f(c)$ for some $c\in[a,b]$.
+
+% ---------------------------------------------------------------------
+\solution{integral:exr:variable-limits}
+Let $F(y)=\int_0^yf$ for $y\in\R$ (with $\int_0^y=-\int_y^0$ for $y<0$). On any interval
+$[-A,A]$, $F(y)=\int_{-A}^yf-\int_{-A}^0f$, so by
+Theorem~\ref*{book-integral:thm:ftc2} $F'(y)=f(y)$ for all $y$. Then
+$G(x)=F(x^2)$, and the chain rule gives $G'(x)=F'(x^2)\cdot2x=2xf(x^2)$.
+
+% ---------------------------------------------------------------------
+\solution{integral:exr:power-sums}
+The sum $\frac1{n^{p+1}}\sum_{k=1}^nk^p=\sum_{k=1}^n\bigl(\frac kn\bigr)^p\frac1n$ is a Riemann sum of $x^p$ on
+$[0,1]$ for the uniform partition with right endpoints as tags. The mesh $\frac1n$
+tends to $0$, so by Theorem~\ref*{book-integral:thm:riemann-sums} the sums tend
+to $\int_0^1x^p\dd x$, which is $\frac1{p+1}$ by the fundamental theorem with
+$F(x)=\frac{x^{p+1}}{p+1}$.
+
+% ---------------------------------------------------------------------
+\solution{integral:exr:riemann-error}
+Let $h=\frac{b-a}n$ and $I_k=[x_{k-1},x_k]$. On $I_k$,
+\[
+  \Bigl|\int_{I_k}f-f(x_{k-1})h\Bigr|=\Bigl|\int_{I_k}\bigl(f(t)-f(x_{k-1})\bigr)\dd t\Bigr|
+  \le\int_{I_k}L(t-x_{k-1})\dd t=\frac{Lh^2}2,
+\]
+by Theorem~\ref*{book-integral:thm:properties}(ii)--(iii) and the fundamental
+theorem. Summing over the $n$ subintervals (additivity),
+$\abs{\int_a^bf-S_n}\le n\frac{Lh^2}2=\frac{L(b-a)^2}{2n}$.
+
+% ---------------------------------------------------------------------
+\solution{integral:exr:cauchy-schwarz}
+Let $A=\int f^2$, $B=\int fg$ and $C=\int g^2$; all exist by
+Exercise~\ref*{book-integral:exr:products}. For every $t\in\R$,
+$0\le\int(f+tg)^2=A+2Bt+Ct^2$. If $C>0$, take $t=-\frac BC$: $A-\frac{B^2}C\ge0$, that is
+$B^2\le AC$. If $C=0$, then $A+2Bt\ge0$ for all $t$, which forces $B=0$, and again
+$B^2\le AC$.
+
+% ---------------------------------------------------------------------
+\solution{integral:exr:improper}
+In each case the integrand is positive, so $c\mapsto\int^c$ is monotone, and the
+improper integral converges if and only if it is bounded.
+
+(a) Converges: the integrand is $\le1$ on $[0,1]$ and $\le\frac1{x^2}$ on $[1,\infty)$, so
+$\int_0^c\le1+\int_1^\infty x^{-2}\dd x=2$.
+
+(b) Converges, to $2$, by Example~\ref*{book-integral:ex:powers} with $p=\frac12$.
+
+(c) Converges: $\frac1{x^{3/2}+x}\le x^{-3/2}$, and $p=\frac32>1$.
+
+(d) Diverges. By substitution $u=1+x^2$,
+$\int_0^c\frac{x\dd x}{1+x^2}=\frac12\int_1^{1+c^2}\frac{\dd u}u$. By the integral test for the
+decreasing function $\frac1u$, $\int_1^{N+1}\frac{\dd u}u\ge\sum_{k=2}^{N+1}\frac1k$, which is
+unbounded (Example~\ref*{book-series:ex:harmonic}).
+
+% ---------------------------------------------------------------------
+\solution{integral:exr:interval-measure}
+\emph{Step 1.} Suppose $[a,b]\subseteq\bigcup_nJ_n$ with open intervals of total length
+$<b-a$. By Heine--Borel finitely many $J_1,\dots,J_m$ cover $[a,b]$, and so do
+their closures. By the covering lemma in the solution of
+Exercise~\ref*{book-topology:exr:nowhere-dense}(c),
+$\sum_{i\le m}\abs{J_i}\ge b-a$: a contradiction.
+
+\emph{Step 2.} If $\R\setminus\Q$ had measure zero, then $\R=\Q\cup(\R\setminus\Q)$, and hence its
+subset $[a,b]$, would have measure zero.
+
+\emph{Step 3.} Dirichlet's function is discontinuous at every point of $[0,1]$,
+which is not of measure zero; by Lebesgue's criterion it is not integrable.
+
+% ---------------------------------------------------------------------
+\solution{integral:exr:volterra}
+Not necessarily: Volterra's function is a counterexample, as stated. If $f'$ is
+bounded and has countably many discontinuities, its discontinuity set has
+measure zero (Proposition~\ref*{book-integral:prop:measure-zero}), so $f'$ is
+integrable by Lebesgue's criterion, and then
+$\int_a^bf'=f(b)-f(a)$ by the fundamental theorem
+(Theorem~\ref*{book-integral:thm:ftc1}).
