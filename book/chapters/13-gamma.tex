@@ -39,11 +39,13 @@ and $\Gamma(x)>0$.
 The integrand is positive and continuous on $(0,\infty)$, so each piece converges
 if and only if it is bounded.
 
-\emph{Near $0$.} On $(0,1]$, $t^{x-1}e^{-t}\le t^{x-1}$, and $\int_0^1t^{x-1}\dd t=\frac1x$ converges
-since $1-x<1$ (\cref{integral:ex:powers}, valid for real exponents).
+\emph{Near $0$.} On $(0,1]$, $t^{x-1}e^{-t}\le t^{x-1}$, and for $0<\eps<1$,
+$\int_\eps^1t^{x-1}\dd t=\frac{1-\eps^x}x\le\frac1x$, since $\frac{t^x}x$ has derivative $t^{x-1}$ (\cref{elementary:prop:powers}) and
+\cref{integral:thm:ftc1} applies.
 
-\emph{Near $\infty$.} By \cref{elementary:prop:growth} (applied with an integer
-$k\ge x$), $t^{x-1}e^{-t/2}\to0$, so $t^{x-1}e^{-t}\le Ce^{-t/2}$ for $t\ge1$, and
+\emph{Near $\infty$.} Let $k\in\N$ with $k\ge x$. With $s=\frac t2\ge1$,
+$t^{x-1}e^{-t/2}=2^{x-1}s^{x-1}e^{-s}\le2^{x-1}s^ke^{-s}$, which tends to $0$ by \cref{elementary:prop:growth}. A continuous
+function on $[1,\infty)$ with limit $0$ is bounded, so $t^{x-1}e^{-t}\le Ce^{-t/2}$ for $t\ge1$, and
 $\int_1^\infty e^{-t/2}\dd t=2e^{-1/2}$.
 \end{proof}
 
@@ -284,11 +286,11 @@ By \cref{elementary:thm:log}(iv), $\log\frac{1+u}{1-u}=2\bigl(u+\frac{u^3}3+\fra
 \[
   d_n-d_{n+1}=\frac{u^2}3+\frac{u^4}5+\frac{u^6}7+\cdots .
 \]
-\emph{Step 3: two-sided bounds.} The right side is positive, and at most
-$\frac{u^2}3(1+u^2+u^4+\cdots)=\frac{u^2}{3(1-u^2)}=\frac1{12n(n+1)}=\frac1{12n}-\frac1{12(n+1)}$. So $(d_n)$ is
+\emph{Step 3: two-sided bounds.} The right side is positive, and strictly less than
+$\frac{u^2}3(1+u^2+u^4+\cdots)$ (compare term by term: $\frac{u^4}5<\frac{u^4}3$), which is $\frac{u^2}{3(1-u^2)}=\frac1{12n(n+1)}=\frac1{12n}-\frac1{12(n+1)}$. So $(d_n)$ is
 strictly decreasing and $\bigl(d_n-\frac1{12n}\bigr)$ is strictly increasing.
 
-\emph{Step 4: a limit.} Hence $d_1-\frac1{12}<d_n-\frac1{12n}<d_n\le d_1$, so $(d_n)$ is bounded and
+\emph{Step 4: a limit.} Hence $d_1-\frac1{12}\le d_n-\frac1{12n}<d_n\le d_1$, so $(d_n)$ is bounded and
 monotone, with limit $L$, and $L<d_n<L+\frac1{12n}$ for all $n$. Put $C=e^L$, so
 $C\sqrt n(\frac ne)^n<n!<C\sqrt n(\frac ne)^ne^{1/(12n)}$.
 

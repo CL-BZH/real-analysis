@@ -49,13 +49,13 @@ just as for upper sums (\cref{variation:fig:variation}).
   axis lines=left,xtick={0,4},xticklabels={$a$,$b$},ytick=\empty]
   \addplot[very thick,domain=0:4,samples=120] {sin(deg(2*x))+0.3*x};
   \addplot[only marks,mark=*,mark size=1.6pt,blue!70!black] coordinates
-    {(0,0) (0.8,1.2396) (2.3,-0.3037) (4,2.1894)};
-  \draw[blue!70!black,->,thick] (axis cs:4.1,0) -- (axis cs:4.1,1.2396);
-  \draw[red!70!black,->,thick] (axis cs:4.1,1.2396) -- (axis cs:4.1,-0.3037);
-  \draw[blue!70!black,->,thick] (axis cs:4.15,-0.3037) -- (axis cs:4.15,2.1894);
+    {(0,0) (0.8607,1.2469) (2.2809,-0.3044) (4,2.1894)};
+  \draw[blue!70!black,->,thick] (axis cs:4.1,0) -- (axis cs:4.1,1.2469);
+  \draw[red!70!black,->,thick] (axis cs:4.1,1.2469) -- (axis cs:4.1,-0.3044);
+  \draw[blue!70!black,->,thick] (axis cs:4.15,-0.3044) -- (axis cs:4.15,2.1894);
   \draw[dashed,gray] (axis cs:0,0) -- (axis cs:4.1,0);
-  \draw[dashed,gray] (axis cs:0.8,1.2396) -- (axis cs:4.1,1.2396);
-  \draw[dashed,gray] (axis cs:2.3,-0.3037) -- (axis cs:4.15,-0.3037);
+  \draw[dashed,gray] (axis cs:0.8607,1.2469) -- (axis cs:4.1,1.2469);
+  \draw[dashed,gray] (axis cs:2.2809,-0.3044) -- (axis cs:4.15,-0.3044);
   \draw[dashed,gray] (axis cs:4,2.1894) -- (axis cs:4.15,2.1894);
 \end{axis}
 \end{tikzpicture}
@@ -365,9 +365,11 @@ $f$ is $C^1$, its length is $\int_a^b\sqrt{1+f'(x)^2}\dd x$.
 $V(f,P)\le\Lambda(f,P)\le(b-a)+V(f,P)$.
 
 \emph{Length.} By the mean value theorem $\Lambda(f,P)=\sum\sqrt{1+f'(t_k)^2}\,\Delta x_k$, a
-Riemann sum of a continuous function. Adding points to $P$ increases
-$\Lambda(f,P)$ (triangle inequality), so the supremum equals the limit as the mesh
-tends to $0$, which is the integral.
+Riemann sum of a continuous function, so $\Lambda(f,P)\to\int_a^b\sqrt{1+f'^2}$ as the mesh of $P$ tends to $0$
+(\cref{integral:thm:riemann-sums}). Every $\Lambda(f,P)$ is at most the length, so the integral is at most the length.
+Conversely, adding points to $P$ increases $\Lambda(f,P)$ (triangle inequality); so for any $P$, the refinements
+$Q\supseteq P$ with mesh tending to $0$ satisfy $\Lambda(f,P)\le\Lambda(f,Q)\to\int_a^b\sqrt{1+f'^2}$, and every $\Lambda(f,P)$ is at most
+the integral. Hence the length equals the integral.
 \end{proof}
 
 % =====================================================================
@@ -405,18 +407,26 @@ $S(f,\alpha,P,t)$ lie in $[\Lsum(f,\alpha,P),\Usum(f,\alpha,P)]$, so they differ
 $\eps(\alpha(b)-\alpha(a))$.
 \end{proof}
 
+\begin{lemma}[Stieltjes sums converge]
+\label{variation:lem:bv-sums}
+Let $\alpha$ be of bounded variation and $f$ continuous on $[a,b]$. Then the sums $S(f,\alpha,P,t)=\sum_kf(t_k)\Delta\alpha_k$
+have a limit as the mesh of $P$ tends to $0$, and for every decomposition $\alpha=\alpha_1-\alpha_2$ into increasing
+functions this limit equals $\int_a^bf\dd\alpha_1-\int_a^bf\dd\alpha_2$.
+\end{lemma}
+
+\begin{proof}
+Such a decomposition exists (\cref{variation:thm:jordan}). For any one,
+$S(f,\alpha,P,t)=S(f,\alpha_1,P,t)-S(f,\alpha_2,P,t)$, since $\Delta\alpha_k=\Delta(\alpha_1)_k-\Delta(\alpha_2)_k$. By
+\cref{variation:thm:continuous}, the two sums on the right tend to $\int f\dd\alpha_1$ and $\int f\dd\alpha_2$. A limit is
+unique, so the difference does not depend on the decomposition.
+\end{proof}
+
 \begin{definition}[Integrators of bounded variation]
 \label{variation:def:bv-integrator}
-Let $\alpha$ be of bounded variation and $f$ continuous on $[a,b]$. Write
-$\alpha=\alpha_1-\alpha_2$ with $\alpha_1,\alpha_2$ increasing (\cref{variation:thm:jordan}), and set
-$\int_a^bf\dd\alpha=\int_a^bf\dd\alpha_1-\int_a^bf\dd\alpha_2$.
+Let $\alpha$ be of bounded variation and $f$ continuous on $[a,b]$. Then $\int_a^bf\dd\alpha$ is the limit of the sums
+$S(f,\alpha,P,t)$ of \cref{variation:lem:bv-sums}, that is, $\int_a^bf\dd\alpha_1-\int_a^bf\dd\alpha_2$ for any decomposition
+$\alpha=\alpha_1-\alpha_2$ into increasing functions.
 \end{definition}
-
-This does not depend on the decomposition: by \cref{variation:thm:continuous},
-$\int f\dd\alpha_i$ is the limit of the sums $S(f,\alpha_i,P,t)$, and
-$S(f,\alpha_1,P,t)-S(f,\alpha_2,P,t)=S(f,\alpha,P,t)$. So $\int f\dd\alpha$ is the limit of the
-Riemann--Stieltjes sums $S(f,\alpha,P,t)$ as the mesh tends to $0$, whatever the
-decomposition.
 
 \begin{theorem}[Properties of the Stieltjes integral]
 \label{variation:thm:properties}
@@ -431,7 +441,7 @@ Let $f,g$ be continuous and $\alpha,\beta$ of bounded variation on $[a,b]$.
 
 \begin{proof}
 All four follow from the description of $\int f\dd\alpha$ as the limit of
-$S(f,\alpha,P,t)$ as the mesh tends to $0$.
+$S(f,\alpha,P,t)$ as the mesh tends to $0$ (\cref{variation:lem:bv-sums}).
 
 (i) The sums are linear in $f$ and in $\alpha$; for additivity use partitions
 containing the intermediate point.
@@ -453,8 +463,8 @@ tends to $0$, by continuity of $f$.
 
 \begin{example}[Sums as integrals]
 \label{variation:ex:sums}
-If $\alpha$ is a step function with jumps $p_1,\dots,p_m$ at points $c_1<\dots<c_m$ in
-$(a,b]$, then $\alpha=\alpha(a)+\sum_ip_i\ind_{[c_i,b]}$ and by (i) and (iv),
+If $\alpha$ is a right-continuous step function with jumps $p_1,\dots,p_m$ at points $c_1<\dots<c_m$ in
+$(a,b]$ (as distribution functions are), then $\alpha=\alpha(a)+\sum_ip_i\ind_{[c_i,b]}$ and by (i) and (iv),
 $\int_a^bf\dd\alpha=\sum_ip_if(c_i)$. If moreover $\alpha$ has a $C^1$ part, the integral
 combines a sum and an ordinary integral. A single formula covers discrete,
 continuous and mixed situations.
@@ -515,8 +525,9 @@ Wasserstein-$1$ distance between two distributions is $\int\abs{F-G}\dd x$.
 \end{mlthread}
 
 \begin{sources}
-\textbf{Sasane} and \textbf{Abbott} do not treat these topics.
-\textbf{Others.} Laczkovich \& S\'os, Section~16.4 (arc length) and
+\textbf{Sasane.} Section~5.7 (arc length of a smooth curve) only.
+\textbf{Abbott.} Exercise~7.5.9 (total variation of a $C^1$ function) only.
+\textbf{Others.} Tao, Section~11.8 (the Riemann--Stieltjes integral for increasing integrators); Laczkovich \& S\'os, Section~16.4 (arc length) and
 Chapters~17 (functions of bounded variation) and~18 (the Stieltjes integral); Ross, Section~35
 (Riemann--Stieltjes integrals); Zorich, Section~6.4, for arc length. Apostol's
 \emph{Mathematical Analysis}, Chapters~6--7, treats both topics in full.
