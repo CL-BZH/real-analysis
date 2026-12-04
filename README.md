@@ -49,6 +49,8 @@ The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
 - [the book](https://github.com/CL-BZH/real-analysis/releases/download/latest/Real_Analysis.pdf)
 - [solutions to the exercises](https://github.com/CL-BZH/real-analysis/releases/download/latest/Real_Analysis_Solutions.pdf)
+- [reading guide to Sasane](https://github.com/CL-BZH/real-analysis/releases/download/latest/Guide_Sasane.pdf)
+- [reading guide to Abbott](https://github.com/CL-BZH/real-analysis/releases/download/latest/Guide_Abbott.pdf)
 
 ## Contents and concordance
 

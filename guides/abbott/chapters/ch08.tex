@@ -1,0 +1,878 @@
+% Reading guide to Abbott, Chapter 8: Additional Topics
+\chapter{Additional Topics}
+\label{ab8}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\toprule
+Section & Topic & The book \\
+\midrule
+8.1 & the generalised Riemann (gauge) integral & Theorem~\bookref{integral:thm:riemann-sums}
+  only; the gauge integral is not covered \\
+8.2 & metric spaces and the Baire category theorem & not covered (Baire on $\R$:
+  Theorem~\bookref{topology:thm:baire}) \\
+8.3 & Euler's sum $\sum\frac1{n^2}=\frac{\pi^2}6$ & Theorem~\bookref{gamma:thm:wallis},
+  Example~\bookref{fourier:ex:basel} \\
+8.4 & the factorial function & \bookch{ch:gamma}, Section~\bookref{elementary:sec:exp} \\
+8.5 & Fourier series & \bookch{ch:fourier} \\
+8.6 & a construction of $\R$ from $\Q$ & \bookch{ch:construction} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Abbott does differently}
+% =====================================================================
+
+\paragraph{Topics the book does not cover.} The gauge integral and metric spaces have
+no counterpart in the book. For metric spaces see Tao, \emph{Analysis~II}, Chapters~1--2.
+
+\paragraph{Euler's sum.} Abbott sums $\sum\frac1{n^2}$ from the arcsine series and Wallis's
+integrals $\int_0^{\pi/2}\sin^nx\dd x$. The book gets it from the Fourier series of $\abs x$
+(Example~\bookref{fourier:ex:basel}).
+
+\paragraph{The factorial.} Abbott works with $x!=\int_0^\infty t^xe^{-t}\dd t=\Gamma(x+1)$ and states
+Bohr--Mollerup for $f(0)=1$, $f(x+1)=(x+1)f(x)$. The book uses $\Gamma$ itself
+(Theorem~\bookref{gamma:thm:bohr-mollerup}). Abbott proves differentiation under
+the integral sign; the book avoids it by proving log-convexity with Hölder's
+inequality (Lemma~\bookref{gamma:lem:holder}).
+
+\paragraph{Fourier series.} Abbott writes $a_0=\frac1{2\pi}\int f$ (no factor $\frac12$ in the series). He proves
+convergence at points of differentiability and Fejér's theorem. The book proves a
+Dini--Lipschitz test (Theorem~\bookref{fourier:thm:dirichlet}), Fejér, Bessel and
+Parseval.
+
+\paragraph{Cuts.} Both constructions use Dedekind cuts. Abbott verifies the field
+axioms for addition and the non-negative case of multiplication; the book carries
+out all cases and proves uniqueness (Section~\bookref{construction:sec:uniqueness}).
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Closures of balls]
+In a metric space, the closure of the open ball $V_\eps(x)$ can be strictly smaller than
+the closed ball $\{y:d(x,y)\le\eps\}$ (Exercise~8.2.12).
+\end{pitfall}
+
+\begin{pitfall}[Normalisation of Fourier coefficients]
+With Abbott's convention, $f=a_0+\sum(a_n\cos nx+b_n\sin nx)$ and $a_0=\frac1{2\pi}\int_{-\pi}^\pi f$; with the book's,
+$f=\frac{a_0}2+\cdots$ and $a_0=\frac1\pi\int_{-\pi}^\pi f$. The other coefficients agree.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\subsection*{Section 8.1}
+
+In 8.1.1--8.1.5, $f$ is integrable with $\abs f\le M$, $P_\eps$ is a partition with $n$ subintervals and
+$U(f,P_\eps)-L(f,P_\eps)<\frac\eps3$, $\delta=\frac\eps{9nM}$, $P$ is a $\delta$-fine tagged partition and $P'=P\cup P_\eps$.
+
+\begin{abexercise}{8.1.1}{}
+(a) $R(f,P)$ and $\int f$ lie between $L(f,P)$ and $U(f,P)$. (b) $U(f,P')-L(f,P')<\frac\eps3$.
+\end{abexercise}
+\solutionhead
+(a) $m_k\le f(c_k)\le M_k$ gives $L\le R\le U$; and $L(f,P)\le\int f\le U(f,P)$ for every partition. (b) $P'$
+refines $P_\eps$, so $U(f,P')-L(f,P')\le U(f,P_\eps)-L(f,P_\eps)$ (Lemma~\bookref{integral:lem:refinement}).
+
+\begin{abexercise}{8.1.2}{}
+$U(f,P)-U(f,P')\ge0$.
+\end{abexercise}
+\solutionhead
+$P'$ refines $P$.
+
+\begin{abexercise}{8.1.3}{}
+(a) How many terms can appear in one of $U(f,P)$, $U(f,P')$ but not the other? (b)
+$U(f,P)-U(f,P')<\frac\eps3$.
+\end{abexercise}
+\solutionhead
+(a) $P'$ adds to $P$ at most the $n-1$ interior points of $P_\eps$. Each one lying inside a
+subinterval of $P$ replaces one term by two: at most $3(n-1)<3n$ terms differ. (b) Each such
+term $M_j\Delta x_j$ has $\abs{M_j\Delta x_j}\le M\delta$, since every subinterval of $P$ (hence of $P'$) is
+shorter than $\delta$. So $U(f,P)-U(f,P')<3nM\delta=\frac\eps3$. Likewise $L(f,P')-L(f,P)<\frac\eps3$, and
+\[
+L(f,P')-\tfrac\eps3<L(f,P)\le R(f,P),\ \textstyle\int f\le U(f,P)<U(f,P')+\tfrac\eps3
+\]
+puts $R(f,P)$ and $\int f$ in an interval of length $<\eps$.
+
+\begin{abexercise}{8.1.4}{}
+(a) For continuous $f$, tags with $R=U$ (or $R=L$). (b) In general, tags with $U-R<\eps$.
+\end{abexercise}
+\solutionhead
+(a) By the extreme value theorem $f$ attains $M_k$ on $[x_{k-1},x_k]$ at some $c_k$. (b) Choose $c_k$ with
+$f(c_k)>M_k-\frac\eps{b-a}$; then $U-R<\eps$.
+
+\begin{abexercise}{8.1.5}{}
+Finish: Riemann's criterion implies integrability with $\int f=A$.
+\end{abexercise}
+\solutionhead
+Given $\eps$, let $\delta$ serve $\frac\eps4$ and $P$ be any partition of mesh $<\delta$ (equal subintervals). By
+Exercise~8.1.4(b) there are tags with $U(f,P)-R<\frac\eps4$ and tags with $R'-L(f,P)<\frac\eps4$; both
+Riemann sums are within $\frac\eps4$ of $A$. So $A-\frac\eps2<L(f,P)\le U(f,P)<A+\frac\eps2$: $f$ is integrable, and
+$\int f$, which lies between $L$ and $U$, is within $\frac\eps2$ of $A$ for every $\eps$.
+
+\begin{abexercise}{8.1.6}{Fine partitions}
+(a) A $\delta$-fine tagged partition of $[0,1]$ for $\delta\equiv\frac19$. (b) For $\delta(0)=\frac14$, $\delta(x)=\frac x3$ ($x>0$).
+\end{abexercise}
+\solutionhead
+(a) Ten equal subintervals of width $\frac1{10}<\frac19$; any tags work. (b) Use $[0,\frac15]$ with tag $0$
+(width $\frac15<\frac14$), $[\frac15,\frac14]$ with tag $\frac14$ (width $\frac1{20}<\frac1{12}$), then
+$\frac14,\frac13,\frac49,\frac{16}{27},\frac{64}{81},1$, each point $\frac43$ times the previous one (the last step $\frac{64}{81}\to1$
+is shorter), each interval tagged at its right end $x_k$. Its width is at most $\frac{x_k}4<\frac{x_k}3=\delta(x_k)$.
+
+\begin{abexercise}{8.1.7}{Fine partitions exist}
+Finish the proof that every gauge admits a $\delta$-fine tagged partition.
+\end{abexercise}
+\solutionhead
+If both halves of $[a,b]$ had $\delta$-fine tagged partitions, together they would give one of
+$[a,b]$. So if $[a,b]$ has none, one half $I_1$ has none; repeating, we get nested closed
+intervals $I_n$ of length $2^{-n}(b-a)$, none with a $\delta$-fine partition. Let $x$ be common to all.
+For $2^{-n}(b-a)<\delta(x)$, the trivial partition of $I_n$ with tag $x$ is $\delta$-fine: a contradiction.
+
+\begin{abexercise}{8.1.8}{Uniqueness}
+The generalised integral is unique.
+\end{abexercise}
+\solutionhead
+Let $\delta_1,\delta_2$ be gauges for $A_1,A_2$ with $\frac\eps2$, and $\delta=\min(\delta_1,\delta_2)$. A $\delta$-fine tagged partition
+exists (Exercise~8.1.7), and it is $\delta_1$- and $\delta_2$-fine; so $\abs{A_1-A_2}\le\abs{A_1-R}+\abs{R-A_2}<\eps$.
+
+\begin{abexercise}{8.1.9}{}
+Riemann-integrable functions have the same generalised integral.
+\end{abexercise}
+\solutionhead
+The constant gauge from Theorem~8.1.2 works.
+
+\begin{abexercise}{8.1.10}{Dirichlet's function}
+With $\delta(r_k)=\frac\eps{2^{k+1}}$ and $\delta=1$ at irrationals, every $\delta$-fine sum is $<\eps$.
+\end{abexercise}
+\solutionhead
+Only rational tags contribute. A point is the tag of at most two subintervals, and a
+subinterval tagged at $r_k$ is shorter than $\frac\eps{2^{k+1}}$. So the sum is less than $\sum_k2\cdot\frac\eps{2^{k+1}}=\eps$.
+
+\begin{abexercise}{8.1.11}{}
+$F(b)-F(a)=\sum_k[F(x_k)-F(x_{k-1})]$.
+\end{abexercise}
+\solutionhead
+The sum telescopes.
+
+\begin{abexercise}{8.1.12}{}
+For each $c$ some $\delta(c)>0$ gives $\abs{\frac{F(x)-F(c)}{x-c}-f(c)}<\eps$ for $0<\abs{x-c}<\delta(c)$.
+\end{abexercise}
+\solutionhead
+This is the definition of $F'(c)=f(c)$ (one-sided at $a$ and $b$).
+
+\begin{abexercise}{8.1.13}{}
+(a) $\abs{F(x_k)-F(c_k)-f(c_k)(x_k-c_k)}\le\eps(x_k-c_k)$ and similarly on $[x_{k-1},c_k]$. (b) Conclude.
+\end{abexercise}
+\solutionhead
+(a) If $x_k=c_k$ both sides vanish. Otherwise $0<x_k-c_k\le\Delta x_k<\delta(c_k)$; multiply the inequality of
+Exercise~8.1.12 by $x_k-c_k$. The same on the left. (b) Adding the two,
+$\abs{F(x_k)-F(x_{k-1})-f(c_k)\Delta x_k}\le\eps\Delta x_k$, and summing, $\abs{F(b)-F(a)-R(f,P)}\le\eps(b-a)$. Replace $\eps$ by
+$\frac\eps{b-a}$.
+
+\begin{abexercise}{8.1.14}{Change of variable}
+(a) Why do $f$ and $(F\circ g)'$ have generalised integrals? (b) Prove $\int_a^b(f\circ g)g'=\int_{g(a)}^{g(b)}f$.
+\end{abexercise}
+\solutionhead
+(a) $f=F'$ at every point of the interval between $g(a)$ and $g(b)$ (it lies in $g([a,b])$, an
+interval), and $(F\circ g)'=(f\circ g)g'$ at every point of $[a,b]$ by the chain rule; Theorem~8.1.9
+applies to both. (b) Both sides equal $F(g(b))-F(g(a))$.
+
+\subsection*{Section 8.2}
+
+\begin{abexercise}{8.2.1}{}
+Which are metrics on $\R^2$? (a) Euclidean; (b) $\max(\abs{x_1-y_1},\abs{x_2-y_2})$; (c) $\abs{x_1x_2+y_1y_2}$.
+\end{abexercise}
+\solutionhead
+(a) Yes; the triangle inequality is Minkowski's inequality (from Cauchy--Schwarz). (b)
+Yes: $\abs{x_i-z_i}\le\abs{x_i-y_i}+\abs{y_i-z_i}\le d(x,y)+d(y,z)$ for each $i$. (c) No: $d(x,x)=2\abs{x_1x_2}\ne0$ for $x=(1,1)$.
+
+\begin{abexercise}{8.2.2}{}
+Which are metrics on $C[0,1]$? (a) $\sup\abs{f-g}$; (b) $\abs{f(1)-g(1)}$; (c) $\int_0^1\abs{f-g}$.
+\end{abexercise}
+\solutionhead
+(a) Yes. (b) No: distinct functions with equal values at $1$ have distance $0$. (c) Yes:
+$\int\abs{f-g}=0$ forces $f=g$ for continuous functions (Exercise~\bookref{integral:exr:positive}), and
+the triangle inequality integrates the pointwise one.
+
+\begin{abexercise}{8.2.3}{}
+The discrete metric is a metric.
+\end{abexercise}
+\solutionhead
+Positivity and symmetry are clear. If $x=z$, $\rho(x,z)=0$. If $x\ne z$, then $y$ differs from $x$ or from $z$, so
+$\rho(x,y)+\rho(y,z)\ge1=\rho(x,z)$.
+
+\begin{abexercise}{8.2.4}{}
+Convergent sequences are Cauchy.
+\end{abexercise}
+\solutionhead
+$d(x_m,x_n)\le d(x_m,x)+d(x,x_n)$.
+
+\begin{abexercise}{8.2.5}{Completeness}
+(a) $\R^2$ with the discrete metric; (b) $C[0,1]$ with the sup metric; (c) $C^1[0,1]$ with the sup
+metric.
+\end{abexercise}
+\solutionhead
+(a) With $\eps=\frac12$, a Cauchy sequence is eventually constant, hence convergent: complete.
+(b) Complete: a Cauchy sequence is uniformly Cauchy, converges uniformly
+(Exercise~6.2.5), and the limit is continuous. (c) Not complete:
+$f_n=\sqrt{(x-\frac12)^2+\frac1n}\in C^1[0,1]$ converges uniformly to $\abs{x-\frac12}\notin C^1[0,1]$ (Exercise~6.3.2), so it is
+Cauchy without a limit in the space.
+
+\begin{abexercise}{8.2.6}{}
+Continuity on $C[0,1]$ of (a) $f\mapsto\int_0^1fk$; (b) $f\mapsto f(\frac12)$; (c) the same with the $\int\abs{f-g}$ metric.
+\end{abexercise}
+\solutionhead
+(a) Continuous: $\abs{\int(f-h)k}\le\norm{f-h}_\infty\int\abs k$. (b) Continuous: $\abs{f(\frac12)-h(\frac12)}\le\norm{f-h}_\infty$. (c)
+Not continuous at $0$: tents $f_n$ of height $1$ at $\frac12$ and base $\frac2n$ have $\int f_n=\frac1n\to0$, yet $f_n(\frac12)=1$.
+
+\begin{abexercise}{8.2.7}{}
+Describe the $\eps$-neighbourhoods for the metrics of 8.2.1 and for the discrete metric.
+\end{abexercise}
+\solutionhead
+(a) Open discs of radius $\eps$. (b) Open squares of side $2\eps$, sides parallel to the axes. (c) Not a
+metric. Discrete: $\{x\}$ for $\eps\le1$, the whole space for $\eps>1$.
+
+\begin{abexercise}{8.2.8}{}
+(a) $V_\eps(x)$ is open; is $C_\eps(x)=\{d(x,y)\le\eps\}$ closed? (b) $E$ is open iff $E^c$ is closed.
+\end{abexercise}
+\solutionhead
+(a) For $y\in V_\eps(x)$, $r=\eps-d(x,y)>0$ and $V_r(y)\subseteq V_\eps(x)$ by the triangle inequality. $C_\eps(x)$ is
+closed: if $z$ is a limit point, each $V_{1/n}(z)$ contains $z_n\in C_\eps(x)$, so $d(x,z)\le\eps+\frac1n$ for all $n$.
+(b) If $E$ is open, a point of $E$ has a neighbourhood inside $E$, so it is not a limit point
+of $E^c$: $E^c$ contains its limit points. If $E^c$ is closed, a point $x\in E$ is not a limit point of
+$E^c$, so some $V_\eps(x)$ misses $E^c$.
+
+\begin{abexercise}{8.2.9}{}
+(a) $\{\norm f_\infty\le1\}$ is closed. (b) Is $\{f(0)=0\}$ open or closed?
+\end{abexercise}
+\solutionhead
+(a) If $f_n\to f$ uniformly with $\abs{f_n}\le1$, then $\abs{f(x)}=\lim\abs{f_n(x)}\le1$. (b) Closed ($f(0)=\lim f_n(0)$), not open:
+$f+\frac\eps2$ lies in $V_\eps(f)$ but not in the set.
+
+\begin{abexercise}{8.2.10}{}
+(a) Define bounded sets. (b) Compact sets are closed and bounded. (c) $\{\norm f_\infty\le1\}$ is not
+compact.
+\end{abexercise}
+\solutionhead
+(a) $A$ is bounded if $A\subseteq V_R(x)$ for some $x$ and $R$. (b) A limit point of $K$ is the limit of a
+sequence in $K$, a subsequence of which converges in $K$; limits are unique, so the point
+is in $K$. If $K$ were unbounded, there would be $x_n\in K$ with $d(x_0,x_n)>n$; a convergent
+subsequence is bounded. (c) $g_n=x^n$ lies in the set; a uniformly convergent subsequence
+would have a continuous limit, but the pointwise limit is discontinuous.
+
+\begin{abexercise}{8.2.11}{}
+(a) $E$ closed iff $\cl E=E$; open iff $E^\circ=E$. (b) $(\cl E)^c=(E^c)^\circ$ and $(E^\circ)^c=\cl{E^c}$.
+\end{abexercise}
+\solutionhead
+As Exercise~3.2.14, word for word, with neighbourhoods $V_\eps(x)$.
+
+\begin{abexercise}{8.2.12}{}
+(a) $\cl{V_\eps(x)}\subseteq C_\eps(x)$. (b) An example where they differ.
+\end{abexercise}
+\solutionhead
+(a) $C_\eps(x)$ is closed (Exercise~8.2.8) and contains $V_\eps(x)$. (b) The discrete metric on a set with
+two points, $\eps=1$: $\cl{V_1(x)}=\{x\}$ while $C_1(x)$ is everything.
+
+\begin{abexercise}{8.2.13}{}
+$E$ is nowhere dense iff $(\cl E)^c$ is dense.
+\end{abexercise}
+\solutionhead
+A set is dense iff it meets every non-empty open set. $\cl E$ has empty interior iff every
+non-empty open set meets $(\cl E)^c$, iff $(\cl E)^c$ is dense.
+
+\begin{abexercise}{8.2.14}{Baire's theorem}
+In a complete metric space, dense open $O_n$ have non-empty intersection.
+\end{abexercise}
+\solutionhead
+(a) $O_2$ is dense, so it meets the open set $V_{\eps_1}(x_1)$ at some $x_2$; as $O_2\cap V_{\eps_1}(x_1)$ is open, some
+$\eps_2>0$ has $V_{\eps_2}(x_2)$ inside it. Shrink $\eps_2$ so that $\eps_2<\frac{\eps_1}2$ and
+$\eps_2\le\frac12(\eps_1-d(x_1,x_2))$; then $C_{\eps_2}(x_2)\subseteq V_{\eps_1}(x_1)$.
+(b) Inductively, $V_{\eps_{n+1}}(x_{n+1})\subseteq O_{n+1}$ and $C_{\eps_{n+1}}(x_{n+1})\subseteq V_{\eps_n}(x_n)$, with $\eps_n<2^{1-n}\eps_1$. For $m>n$,
+$x_m\in V_{\eps_n}(x_n)$, so $d(x_m,x_n)<\eps_n$: the sequence is Cauchy, and converges to some $x$. For $m>n$,
+$x_m\in C_{\eps_{n+1}}(x_{n+1})$, a closed set, so $x\in C_{\eps_{n+1}}(x_{n+1})\subseteq V_{\eps_n}(x_n)\subseteq O_n$ for every $n$.
+
+\begin{abexercise}{8.2.15}{Baire category theorem}
+A complete metric space is not a countable union of nowhere-dense sets.
+\end{abexercise}
+\solutionhead
+If $X=\bigcup E_n$, the sets $O_n=(\cl{E_n})^c$ are open and dense (Exercise~8.2.13), and
+$\bigcap O_n=\bigl(\bigcup\cl{E_n}\bigr)^c=\emptyset$, contradicting Exercise~8.2.14.
+
+\begin{abexercise}{8.2.16}{}
+If $f$ is differentiable at $x$, then $f\in A_{m,n}$ for some $m,n$.
+\end{abexercise}
+\solutionhead
+The quotients $\frac{f(x)-f(t)}{x-t}$ tend to $f'(x)$, so for some $m$ they are bounded by $\abs{f'(x)}+1$ when $0<\abs{x-t}<\frac1m$;
+take $n\ge\abs{f'(x)}+1$.
+
+\begin{abexercise}{8.2.17}{$A_{m,n}$ is closed}
+For $f_k\in A_{m,n}$ with points $x_k$, and $f_k\to f$: (a) a subsequence $x_{k_l}\to x$; (b) $f_{k_l}(x_{k_l})\to f(x)$; (c)
+$f\in A_{m,n}$.
+\end{abexercise}
+\solutionhead
+(a) Bolzano--Weierstrass in $[0,1]$. (b) As $l\to\infty$,
+\[\abs{f_{k_l}(x_{k_l})-f(x)}\le\norm{f_{k_l}-f}_\infty+\abs{f(x_{k_l})-f(x)}\to0.\]
+(c) Let $t\in[0,1]$ with $0<\abs{x-t}<\frac1m$. For large $l$, also $0<\abs{x_{k_l}-t}<\frac1m$, so
+$\abs{f_{k_l}(x_{k_l})-f_{k_l}(t)}\le n\abs{x_{k_l}-t}$. Letting $l\to\infty$,
+$\abs{f(x)-f(t)}\le n\abs{x-t}$.
+
+\begin{abexercise}{8.2.18}{$A_{m,n}$ is nowhere dense}
+(a) A polygonal $p$ with $\norm{f-p}_\infty<\frac\eps2$. (b) $g=p+\frac\eps2h$ with $\abs h\le1$ lies in $V_\eps(f)$. (c) Choose $h$ so that
+$g\notin A_{m,n}$.
+\end{abexercise}
+\solutionhead
+(a) Exercise~6.7.2. (b) $\norm{g-f}_\infty\le\norm{p-f}_\infty+\frac\eps2<\eps$. (c) Let $L$ bound the slopes of $p$, and choose
+$s>\frac2\eps(n+L)$. Let $h$ be a zigzag between $-1$ and $1$ with slopes $\pm s$. Then $g$ is polygonal, and
+on each of its pieces the slope is the slope of $p$ plus $\pm\frac\eps2s$, of absolute value $>n$. Every
+$x\in[0,1]$ has, on at least one side, a piece of $g$ of positive length; a point $t$ there with
+$0<\abs{x-t}<\frac1m$ gives $\abs{\frac{g(x)-g(t)}{x-t}}>n$. So $g\notin A_{m,n}$. Hence the closed set $A_{m,n}$ contains no
+neighbourhood: it is nowhere dense. As $D\subseteq\bigcup_{m,n}A_{m,n}$, $D$ is of first category.
+
+\subsection*{Section 8.3}
+
+\begin{abexercise}{8.3.1}{}
+At $x=\frac\pi2$, Euler's product $\sin x=x\prod(1-\frac{x^2}{n^2\pi^2})$ is equivalent to Wallis's formula.
+\end{abexercise}
+\solutionhead
+At $x=\frac\pi2$: $1=\frac\pi2\lim\prod_{n\le N}\bigl(1-\frac1{4n^2}\bigr)=\frac\pi2\lim\prod_{n\le N}\frac{(2n-1)(2n+1)}{(2n)^2}$. The partial products
+converge to $\frac2\pi>0$, so their reciprocals converge to $\frac\pi2$, which is Wallis's formula.
+
+\begin{abexercise}{8.3.2}{}
+Integration by parts.
+\end{abexercise}
+\solutionhead
+Exercise~7.5.6.
+
+\begin{abexercise}{8.3.3}{}
+For $b_n=\int_0^{\pi/2}\sin^nx\dd x$: (a) $b_n=\frac{n-1}nb_{n-2}$; (b) first values; (c) general formulas.
+\end{abexercise}
+\solutionhead
+(a) Integrating $\sin^{n-1}x\cdot\sin x$ by parts,
+\[
+b_n=\bigl[-\cos x\sin^{n-1}x\bigr]_0^{\pi/2}+(n-1)\int_0^{\pi/2}\sin^{n-2}x\cos^2x\dd x=(n-1)(b_{n-2}-b_n).
+\]
+(b) $b_2=\frac\pi4$, $b_4=\frac{3\pi}{16}$, $b_6=\frac{5\pi}{32}$; $b_3=\frac23$, $b_5=\frac8{15}$, $b_7=\frac{16}{35}$. (c)
+$b_{2n}=\frac{1\cdot3\cdots(2n-1)}{2\cdot4\cdots2n}\cdot\frac\pi2$ and $b_{2n+1}=\frac{2\cdot4\cdots2n}{3\cdot5\cdots(2n+1)}$.
+
+\begin{abexercise}{8.3.4}{}
+$\frac{b_{2n}}{b_{2n+1}}\to1$; deduce Wallis's formula.
+\end{abexercise}
+\solutionhead
+$(b_n)$ decreases, so $b_{2n+1}\le b_{2n}\le b_{2n-1}=\frac{2n+1}{2n}b_{2n+1}$, and the ratio lies in $[1,1+\frac1{2n}]$. By (c),
+$\frac{b_{2n}}{b_{2n+1}}=\frac\pi2\cdot\frac{(1\cdot3\cdots(2n-1))^2(2n+1)}{(2\cdot4\cdots2n)^2}=\frac\pi2\cdot\frac1{W_n}$, with $W_n=\prod_{k\le n}\frac{(2k)^2}{(2k-1)(2k+1)}$. Hence $W_n\to\frac\pi2$.
+(Book: Theorem~\bookref{gamma:thm:wallis}.)
+
+\begin{abexercise}{8.3.5}{}
+$\sqrt\pi=\lim\frac{2^{2n}(n!)^2}{(2n)!\sqrt n}$.
+\end{abexercise}
+\solutionhead
+With $2\cdot4\cdots2n=2^nn!$ and $1\cdot3\cdots(2n-1)=\frac{(2n)!}{2^nn!}$, $W_n=\frac{(2^nn!)^4}{((2n)!)^2(2n+1)}$. So
+$\frac{2^{2n}(n!)^2}{(2n)!\sqrt n}=\sqrt{W_n}\sqrt{\frac{2n+1}n}\to\sqrt{\frac\pi2}\sqrt2=\sqrt\pi$.
+
+\begin{abexercise}{8.3.6}{}
+$(1-x)^{-1/2}=\sum c_nx^n$ with $c_n=\frac{(2n)!}{2^{2n}(n!)^2}=\frac{1\cdot3\cdots(2n-1)}{2\cdot4\cdots2n}$.
+\end{abexercise}
+\solutionhead
+By induction $f^{(n)}(x)=\frac{1\cdot3\cdots(2n-1)}{2^n}(1-x)^{-n-1/2}$; divide $f^{(n)}(0)$ by $n!=\frac{2\cdot4\cdots2n}{2^n}$.
+
+\begin{abexercise}{8.3.7}{}
+$c_n\to0$ but $\sum c_n=\infty$.
+\end{abexercise}
+\solutionhead
+$c_n<\frac1{\sqrt{2n+1}}$ (Exercise~6.7.6). For $k\ge2$, $\frac{2k-1}{2k}\ge\frac{2k-2}{2k-1}$ (cross-multiply), so
+$c_n^2\ge\frac14\prod_{k=2}^n\frac{2k-1}{2k}\cdot\frac{2k-2}{2k-1}=\frac14\prod_{k=2}^n\frac{k-1}k=\frac1{4n}$. So $c_n\ge\frac1{2\sqrt n}$, and $\sum c_n$ diverges.
+
+\begin{abexercise}{8.3.8}{}
+Lagrange's remainder proves the expansion for $\abs x<\frac12$; what fails on $(\frac12,1)$?
+\end{abexercise}
+\solutionhead
+$E_N(x)=c_{N+1}\bigl(\frac x{1-c}\bigr)^{N+1}(1-c)^{-1/2}$ with $c$ between $0$ and $x$. For $0\le x<\frac12$, $\frac x{1-c}\le\frac x{1-x}<1$ and
+$(1-c)^{-1/2}\le\sqrt2$. For $-1<x<0$, $\frac{\abs x}{1-c}\le\abs x<1$ and $(1-c)^{-1/2}\le1$. In both cases $E_N\to0$. For $x>\frac12$, $\frac x{1-c}$
+exceeds $1$ when $c>1-x$, and the bound is useless (Exercise~6.6.10).
+
+\begin{abexercise}{8.3.9}{Integral remainder}
+$E_N(x)=\frac1{N!}\int_0^xf^{(N+1)}(t)(x-t)^N\dd t$.
+\end{abexercise}
+\solutionhead
+(a) The fundamental theorem. (b) Integrate by parts with $u=f'(t)$, $v=-(x-t)$:
+$\int_0^xf'=f'(0)x+\int_0^xf''(t)(x-t)\dd t$. (c) By induction, integrating by parts again,
+\[
+\int_0^x\frac{f^{(k)}(t)(x-t)^{k-1}}{(k-1)!}\dd t=\frac{f^{(k)}(0)}{k!}x^k+\int_0^x\frac{f^{(k+1)}(t)(x-t)^k}{k!}\dd t.
+\]
+
+\begin{abexercise}{8.3.10}{}
+For $f=(1-x)^{-1/2}$: (a) $E_2$ at $\frac12,\frac34,\frac89$; (b) the integral form of $E_2$; (c) a bound; (d) $E_N\to0$
+on $(-1,1)$.
+\end{abexercise}
+\solutionhead
+(a) $S_2=1+\frac x2+\frac{3x^2}8$: $E_2(\frac12)\approx0.0705$, $E_2(\frac34)\approx0.4141$, $E_2(\frac89)\approx1.2593$. (b) $f'''(t)=\frac{15}8(1-t)^{-7/2}$, and
+$\frac1{2!}f'''(t)(x-t)^2=\frac{15}{16}\bigl(\frac{x-t}{1-t}\bigr)^2(1-t)^{-3/2}$. (c) For $t$ between $0$ and $x$, $\abs{\frac{x-t}{1-t}}\le\abs x$ (it reduces to
+$t(1-x)\ge0$ for $x>0$, $t(1-x)\le0$ for $x<0$). So $\abs{E_2(x)}\le\frac{15}{16}x^2\cdot2\abs{(1-x)^{-1/2}-1}$, which gives about
+$0.194$, $1.055$, $2.963$: larger than the values in (a). (d) In general
+$\abs{E_N(x)}\le(N+1)c_{N+1}\abs x^N\cdot2\abs{(1-x)^{-1/2}-1}\le2(N+1)\abs x^N\abs{(1-x)^{-1/2}-1}\to0$.
+
+\begin{abexercise}{8.3.11}{}
+$\arcsin x=\sum\frac{c_n}{2n+1}x^{2n+1}$ on $(-1,1)$.
+\end{abexercise}
+\solutionhead
+$\frac1{\sqrt{1-x^2}}=\sum c_nx^{2n}$ for $\abs x<1$ (substitute $x^2$). Term-by-term antidifferentiation
+(Exercise~6.5.4) gives a series with derivative $\frac1{\sqrt{1-x^2}}=\arcsin'$ and value $0$ at $0$; so it equals
+$\arcsin$.
+
+\begin{abexercise}{8.3.12}{}
+The series converges uniformly to $\arcsin$ on $[-1,1]$.
+\end{abexercise}
+\solutionhead
+$\frac{c_n}{2n+1}<(2n+1)^{-3/2}$, so the $M$-test applies on $[-1,1]$. The sum is continuous there, equals $\arcsin$ on
+$(-1,1)$, and both are continuous at $\pm1$.
+
+\begin{abexercise}{8.3.13}{Euler's sum}
+(a) $\int_0^{\pi/2}\theta\dd\theta=\sum\frac{c_n}{2n+1}b_{2n+1}$. (b) $\sum\frac1{(2n+1)^2}=\frac{\pi^2}8$, hence $\sum\frac1{n^2}=\frac{\pi^2}6$.
+\end{abexercise}
+\solutionhead
+(a) $\theta=\sum\frac{c_n}{2n+1}\sin^{2n+1}\theta$ uniformly on $[-\frac\pi2,\frac\pi2]$ (the sup of the error over $\theta$ equals its sup over
+$x=\sin\theta\in[-1,1]$). Uniform convergence allows term-by-term integration over $[0,\frac\pi2]$. (b) By
+Exercise~8.3.3(c), $c_nb_{2n+1}=\frac1{2n+1}$, so $\frac{\pi^2}8=\sum\frac1{(2n+1)^2}$. With $S=\sum\frac1{n^2}$, the even terms give $\frac S4$, so
+$S=\frac{\pi^2}8+\frac S4$ and $S=\frac{\pi^2}6$.
+
+\subsection*{Section 8.4}
+
+Here $E(x)=\sum\frac{x^n}{n!}$, $x!=\int_0^\infty t^xe^{-t}\dd t$.
+
+\begin{abexercise}{8.4.1}{}
+$n\#=n+(n-1)+\dots+1$: (a) natural values of $0\#$, $(-2)\#$, $(\frac72)\#$; (b) $n\#=\frac{n(n+1)}2$.
+\end{abexercise}
+\solutionhead
+(a) The recursion $n\#=n+(n-1)\#$ forces $0\#=1\#-1=0$, $(-1)\#=0\#-0=0$, $(-2)\#=(-1)\#+1=1$. (b) Induction:
+$\frac{(n-1)n}2+n=\frac{n(n+1)}2$. The formula gives the same values $0$, $0$, $1$, and suggests
+$(\frac72)\#=\frac72\cdot\frac92\cdot\frac12=\frac{63}8$.
+
+\begin{abexercise}{8.4.2}{}
+$E$ converges absolutely on $\R$, is differentiable, and $E'=E$.
+\end{abexercise}
+\solutionhead
+Ratio test: $\frac{\abs x}{n+1}\to0$. Differentiate term by term
+(Theorem~\bookref{function-series:thm:power-derivative}): $\sum\frac{nx^{n-1}}{n!}=\sum\frac{x^{n-1}}{(n-1)!}$.
+
+\begin{abexercise}{8.4.3}{}
+(a) $E(x+y)=E(x)E(y)$. (b) $E(0)=1$, $E(-x)=\frac1{E(x)}$, $E>0$.
+\end{abexercise}
+\solutionhead
+(a) Both series converge absolutely, so their Cauchy product converges to $E(x)E(y)$
+(Exercise~2.8.7). Its $n$-th term is $\sum_k\frac{x^ky^{n-k}}{k!(n-k)!}=\frac{(x+y)^n}{n!}$ (binomial formula). (b) $E(0)=1$,
+$E(x)E(-x)=E(0)=1$. For $x\ge0$ all terms are $\ge0$ and $E(x)\ge1$; for $x<0$, $E(x)=\frac1{E(-x)}>0$. (Book:
+Theorem~\bookref{elementary:thm:exp}.)
+
+\begin{abexercise}{8.4.4}{}
+With $e=E(1)$: $E(n)=e^n$ and $E(\frac mn)=(\sqrt[n]e)^m$.
+\end{abexercise}
+\solutionhead
+$E(n)=E(1)^n$ by induction and $E(-n)=e^{-n}$. Also $E(\frac1n)^n=E(1)=e$ with $E(\frac1n)>0$, so $E(\frac1n)=\sqrt[n]e$
+(positive roots are unique), and $E(\frac mn)=E(\frac1n)^m$.
+
+\begin{abexercise}{8.4.5}{}
+$x^ne^{-x}\to0$ as $x\to\infty$.
+\end{abexercise}
+\solutionhead
+For $x>0$, $e^x\ge\frac{x^{n+1}}{(n+1)!}$, so $0<x^ne^{-x}\le\frac{(n+1)!}x$.
+
+\begin{abexercise}{8.4.6}{Logarithm}
+(a) $e^x$ has an inverse $\log$ on $(0,\infty)$. (b) $\log'x=\frac1x$. (c) $\log(xy)=\log x+\log y$. (d)
+$t^n=e^{n\log t}$.
+\end{abexercise}
+\solutionhead
+(a) $E'=E>0$, so $E$ is strictly increasing; $E(x)\ge1+x\to\infty$ and $E(-x)=\frac1{E(x)}\to0$; by the
+intermediate value theorem its range is $(0,\infty)$. (b) Exercise~5.2.12: $\log'y=\frac1{E'(\log y)}=\frac1y$.
+(c) By the chain rule $\frac d{dx}\log(xy)=\frac y{xy}=\frac1x$, so $\log(xy)-\log x$ is constant, equal to
+$\log y$ (take $x=1$). (d) $e^{n\log t}=(e^{\log t})^n=t^n$ by 8.4.3(a).
+
+\begin{abexercise}{8.4.7}{}
+With $t^x=e^{x\log t}$: (a) $t^{m/n}=(\sqrt[n]t)^m$; (b) $\log t^x=x\log t$; (c) $(t^x)'$.
+\end{abexercise}
+\solutionhead
+(a) $(t^{m/n})^n=e^{m\log t}=t^m$ and $((\sqrt[n]t)^m)^n=t^m$; both are positive, and positive $n$-th roots are
+unique. (b) $\log e^{x\log t}=x\log t$. (c) $(t^x)'=(\log t)\,t^x$ by the chain rule.
+
+\begin{abexercise}{8.4.8}{}
+$h=1$ on $[0,1]$ and $h(x)=xh(x-1)$: (a) $h$ on $[n,n+1]$; (b) on $[-n,-n+1]$; (c) sketch.
+\end{abexercise}
+\solutionhead
+(a) $h(x)=x$ on $[1,2]$, $x(x-1)$ on $[2,3]$, and $x(x-1)\cdots(x-n+1)$ on $[n,n+1]$. (b) $h(x-1)=\frac{h(x)}x$, so
+$h(y)=\frac1{y+1}$ on $(-1,0)$, $\frac1{(y+1)(y+2)}$ on $(-2,-1)$, and $\frac1{(y+1)\cdots(y+n)}$ on $(-n,-n+1)$. At the negative
+integers no value is possible: $x=0$ in (ii) would give $1=0\cdot h(-1)$. (c) Vertical asymptotes at
+$-1,-2,\dots$ with alternating signs:
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=6cm,xmin=-4,xmax=4,ymin=-6,ymax=6,axis lines=middle,
+  xtick={-4,-3,-2,-1,1,2,3,4},ytick={-4,-2,2,4},restrict y to domain=-7:7]
+  \addplot[thick,blue!70!black,domain=0:1] {1};
+  \addplot[thick,blue!70!black,domain=1:2] {x};
+  \addplot[thick,blue!70!black,domain=2:3] {x*(x-1)};
+  \addplot[thick,blue!70!black,domain=3:3.6,samples=30] {x*(x-1)*(x-2)};
+  \addplot[thick,blue!70!black,domain=-0.86:0,samples=60] {1/(x+1)};
+  \addplot[thick,blue!70!black,domain=-1.95:-1.05,samples=80] {1/((x+1)*(x+2))};
+  \addplot[thick,blue!70!black,domain=-2.97:-2.03,samples=80] {1/((x+1)*(x+2)*(x+3))};
+  \addplot[thick,blue!70!black,domain=-3.99:-3.01,samples=80] {1/((x+1)*(x+2)*(x+3)*(x+4))};
+  \draw[dashed,gray] (axis cs:-1,-6) -- (axis cs:-1,6);
+  \draw[dashed,gray] (axis cs:-2,-6) -- (axis cs:-2,6);
+  \draw[dashed,gray] (axis cs:-3,-6) -- (axis cs:-3,6);
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{abexercise}{8.4.9}{Improper integrals}
+(a) Cauchy criterion; (b) comparison; (c) absolute convergence.
+\end{abexercise}
+\solutionhead
+Let $F(b)=\int_a^bf$. (a) If $F(b)\to L$, then $\abs{\int_c^df}=\abs{F(d)-F(c)}<\eps$ for $c,d\ge M$. Conversely, $a_n=F(a+n)$ is
+Cauchy, so $a_n\to L$; for $b\ge M$ and $n$ large, $\abs{F(b)-L}\le\abs{F(b)-F(a+n)}+\abs{a_n-L}<2\eps$. (b) $0\le\int_c^df\le\int_c^dg$. (c)
+If $\int_a^\infty\abs f$ converges, so does $\int_a^\infty f$: $\abs{\int_c^df}\le\int_c^d\abs f$.
+
+\begin{abexercise}{8.4.10}{}
+(a) $\int_0^\infty e^{-t}\dd t=1$; (b) $\int_0^\infty e^{-\alpha t}\dd t=\frac1\alpha$.
+\end{abexercise}
+\solutionhead
+$-\frac1\alpha e^{-\alpha t}$ is an antiderivative of $e^{-\alpha t}$, so $\int_0^be^{-\alpha t}\dd t=\frac{1-e^{-\alpha b}}\alpha\to\frac1\alpha$; (a) is $\alpha=1$.
+
+\begin{abexercise}{8.4.11}{}
+(a) $\int_0^bte^{-\alpha t}\dd t$; (b) $\int_0^\infty te^{-\alpha t}\dd t=\frac1{\alpha^2}$.
+\end{abexercise}
+\solutionhead
+(a) By parts: $\bigl[-\frac t\alpha e^{-\alpha t}\bigr]_0^b+\frac1\alpha\int_0^be^{-\alpha t}\dd t=-\frac b\alpha e^{-\alpha b}+\frac{1-e^{-\alpha b}}{\alpha^2}$. (b) $be^{-\alpha b}\to0$
+(Exercise~8.4.5).
+
+\begin{abexercise}{8.4.12}{}
+$F(x)=\int_c^df(x,t)\dd t$ is defined for continuous $f$ on the rectangle $D$.
+\end{abexercise}
+\solutionhead
+For fixed $x$, $t\mapsto f(x,t)$ is continuous on $[c,d]$, hence integrable.
+
+\begin{abexercise}{8.4.13}{}
+$F$ is uniformly continuous.
+\end{abexercise}
+\solutionhead
+$f$ is uniformly continuous on $D$: otherwise there are points $p_k,q_k\in D$ with $\norm{p_k-q_k}\to0$ and
+$\abs{f(p_k)-f(q_k)}\ge\eps_0$; Bolzano--Weierstrass in each coordinate gives subsequences converging to a
+common point of $D$, where continuity is contradicted. So some $\delta$ gives $\abs{f(x,t)-f(z,t)}<\frac\eps{d-c}$
+for $\abs{x-z}<\delta$ and all $t$; then $\abs{F(x)-F(z)}<\eps$.
+
+\begin{abexercise}{8.4.14}{Differentiation under the integral}
+If $f$ and $f_x$ are continuous on $D$, then $F'(x)=\int_c^df_x(x,t)\dd t$.
+\end{abexercise}
+\solutionhead
+For $z\ne x$, the mean value theorem in the first variable gives $\xi_t$ between $x$ and $z$ with
+\begin{gather*}
+\frac{F(z)-F(x)}{z-x}-\int_c^df_x(x,t)\dd t=\int_c^d\Bigl[\frac{f(z,t)-f(x,t)}{z-x}-f_x(x,t)\Bigr]\dd t,\\
+\Bigl|\frac{f(z,t)-f(x,t)}{z-x}-f_x(x,t)\Bigr|=\abs{f_x(\xi_t,t)-f_x(x,t)}.
+\end{gather*}
+$f_x$ is uniformly continuous on $D$ (as in 8.4.13), so for $\abs{z-x}<\delta$ the bracket is less than $\frac\eps{d-c}$ for
+every $t$, and the difference is less than $\eps$.
+
+\begin{abexercise}{8.4.15}{}
+$\int_0^\infty e^{-xt}\dd t$ converges uniformly to $\frac1x$ on (a) $[\frac12,\infty)$; (b) on $(0,\infty)$?
+\end{abexercise}
+\solutionhead
+The error after $\int_0^d$ is $\frac{e^{-xd}}x$. (a) For $x\ge\frac12$ it is at most $2e^{-d/2}\to0$. (b) No: for fixed $d$ it tends to $\infty$
+as $x\to0^+$.
+
+\begin{abexercise}{8.4.16}{$M$-test for integrals}
+If $\abs{f(x,t)}\le g(t)$ and $\int_a^\infty g$ converges, then $\int_a^\infty f(x,t)\dd t$ converges uniformly.
+\end{abexercise}
+\solutionhead
+For each $x$ the integral converges (Exercise~8.4.9(b),(c)), and
+$\abs{F(x)-\int_a^df(x,t)\dd t}=\abs{\int_d^\infty f(x,t)\dd t}\le\int_d^\infty g<\eps$ for $d\ge M$, independently of $x$.
+
+\begin{abexercise}{8.4.17}{}
+If $f$ is continuous and $\int_c^\infty f(x,t)\dd t$ converges uniformly on $[a,b]$, $F$ is uniformly continuous.
+\end{abexercise}
+\solutionhead
+$F_n(x)=\int_c^{c+n}f(x,t)\dd t$ is uniformly continuous (Exercise~8.4.13) and $F_n\to F$ uniformly; a uniform
+limit of uniformly continuous functions is uniformly continuous (Exercise~6.2.6(a)).
+
+\begin{abexercise}{8.4.18}{}
+If moreover $f_x$ is continuous and $\int_c^\infty f_x(x,t)\dd t$ converges uniformly, $F'=\int_c^\infty f_x$.
+\end{abexercise}
+\solutionhead
+$F_n'(x)=\int_c^{c+n}f_x(x,t)\dd t$ (Exercise~8.4.14), and this converges uniformly on $[a,b]$ to $G=\int_c^\infty f_x$. Since
+$F_n\to F$ pointwise, the theorem on derivatives of limits
+(Theorem~\bookref{function-series:thm:derivative}) gives $F'=G$.
+
+\begin{abexercise}{8.4.19}{}
+(a) $\frac1{\alpha^2}=\int_0^\infty te^{-\alpha t}\dd t$ from the theorems. (b) $\frac{n!}{\alpha^{n+1}}=\int_0^\infty t^ne^{-\alpha t}\dd t$.
+\end{abexercise}
+\solutionhead
+(a) On $[a,b]$ with $0<a<b$, $\abs{\partial_\alpha e^{-\alpha t}}=te^{-\alpha t}\le te^{-at}$, which has a convergent integral;
+Exercises~8.4.16 and 8.4.18 allow differentiating $\frac1\alpha=\int_0^\infty e^{-\alpha t}\dd t$:
+$-\frac1{\alpha^2}=-\int_0^\infty te^{-\alpha t}\dd t$. (b) By induction, differentiating
+$\frac{n!}{\alpha^{n+1}}=\int_0^\infty t^ne^{-\alpha t}\dd t$ in the same way (bound $t^{n+1}e^{-at}$) gives $\frac{(n+1)!}{\alpha^{n+2}}=\int_0^\infty t^{n+1}e^{-\alpha t}\dd t$.
+
+\begin{abexercise}{8.4.20}{}
+(a) $x!$ is infinitely differentiable on $(0,\infty)$, $(x!)''>0$. (b) $(x+1)!=(x+1)x!$.
+\end{abexercise}
+\solutionhead
+(a) Formally $\frac{d^n}{dx^n}x!=\int_0^\infty t^x(\log t)^ne^{-t}\dd t$. On $[a,b]\subseteq(0,\infty)$ the integrand is continuous on
+$[a,b]\times[0,\infty)$ (it tends to $0$ as $t\to0^+$, since $t^a\abs{\log t}^n\to0$), and it is dominated by
+$(t^a+t^b)\abs{\log t}^ne^{-t}$, whose integral converges. Exercises~8.4.16 and 8.4.18 justify each
+differentiation. In particular $(x!)''=\int_0^\infty t^x(\log t)^2e^{-t}\dd t>0$. (b) By parts on $[0,b]$:
+$\int_0^bt^{x+1}e^{-t}\dd t=-b^{x+1}e^{-b}+(x+1)\int_0^bt^xe^{-t}\dd t$; let $b\to\infty$. (Book:
+Theorem~\bookref{gamma:thm:functional}.)
+
+\begin{abexercise}{8.4.21}{Bohr--Mollerup}
+For $f$ with $f(0)=1$, $f(x+1)=(x+1)f(x)$, $\log f$ convex: (a)--(d) the Gauss product formula on $(0,1]$; (e)
+for all $x\ge0$.
+\end{abexercise}
+\solutionhead
+Let $\varphi=\log f$ and fix $n\in\N$, $x\in(0,1]$; note $f(n)=n!$.
+(a) Chord slopes of a convex function increase. Comparing $[n-1,n]$, $[n,n+x]$, $[n,n+1]$:
+$\log n\le\frac{\varphi(n+x)-\log n!}x\le\log(n+1)$; multiply by $x$.
+(b) $f(n+x)=(x+n)(x+n-1)\cdots(x+1)f(x)$ by (ii).
+(c) Insert (b) into (a) and subtract $x\log n$:
+\[
+0\le\log f(x)-\log\frac{n^xn!}{(x+1)\cdots(x+n)}\le x\log\bigl(1+\tfrac1n\bigr).
+\]
+(d) Let $n\to\infty$. (e) At $x=0$ the quotient is $1=f(0)$. For $x=y+k$ with $y\in(0,1]$, $k\in\N$,
+\[
+\frac{n^xn!}{(x+1)\cdots(x+n)}=\frac{n^yn!}{(y+1)\cdots(y+n)}\cdot(y+1)\cdots(y+k)\cdot\frac{n^k}{(y+n+1)\cdots(y+n+k)},
+\]
+which tends to $f(y)(y+1)\cdots(y+k)=f(x)$. (Book: Theorem~\bookref{gamma:thm:bohr-mollerup}.)
+
+\begin{abexercise}{8.4.22}{}
+(a) Zeros of $g(x)=\frac x{x!(-x)!}$. (b) $(\frac12)!$ from $\int_{-\infty}^\infty e^{-x^2}=\sqrt\pi$. (c) A conjecture.
+\end{abexercise}
+\solutionhead
+(a) With $\frac1{x!}=0$ at negative integers: $\frac1{x!}$ vanishes at $-1,-2,\dots$, $\frac1{(-x)!}$ at $1,2,\dots$, and $x$ at $0$; so $g$
+vanishes at every integer, like $\sin\pi x$. (b) With $t=u^2$,
+$(\frac12)!=\int_0^\infty2u^2e^{-u^2}\dd u=\bigl[-ue^{-u^2}\bigr]_0^\infty+\int_0^\infty e^{-u^2}\dd u=\frac{\sqrt\pi}2$. (c) $(-\frac12)!=\frac{(1/2)!}{1/2}=\sqrt\pi$, so
+$g(\frac12)=\frac{1/2}{(\sqrt\pi/2)\sqrt\pi}=\frac1\pi$. Conjecture: $g(x)=\frac{\sin\pi x}\pi$, that is $x!(-x)!=\frac{\pi x}{\sin\pi x}$ (Euler's reflection
+formula, true). (Book: Corollary~\bookref{gamma:cor:half}.)
+
+\begin{abexercise}{8.4.23}{}
+Deduce Wallis's product from $(\frac12)!$ and the Gauss product.
+\end{abexercise}
+\solutionhead
+At $x=\frac12$, $(\frac12)!=\lim\frac{\sqrt n\,n!\,2^n}{3\cdot5\cdots(2n+1)}$. Squaring and using $(2^nn!)^2=(2\cdot4\cdots2n)^2$,
+$\frac\pi4=\lim\frac{n(2\cdot4\cdots2n)^2}{(3\cdot5\cdots(2n+1))^2}=\lim\frac n{2n+1}W_n$, where $W_n=\frac{(2\cdot4\cdots2n)^2(2n+1)}{(3\cdot5\cdots(2n+1))^2}$ is Wallis's partial product.
+So $W_n\to\frac\pi2$.
+
+\subsection*{Section 8.5}
+
+\begin{abexercise}{8.5.1}{}
+(a) $u=b_n\sin(nx)\cos(nt)$ solves the wave equation with $u(0,t)=u(\pi,t)=0$, $u_t(x,0)=0$; what if $n\notin\N$? (b)
+Finite sums.
+\end{abexercise}
+\solutionhead
+(a) $u_{xx}=-n^2u=u_{tt}$; $u(0,t)=0$; $u(\pi,t)=b_n\sin(n\pi)\cos(nt)=0$ because $n$ is an integer (for other $n>0$,
+$\sin n\pi\ne0$ and this boundary condition fails); $u_t(x,0)=-nb_n\sin(nx)\sin0=0$. (b) All conditions are linear
+and homogeneous.
+
+\begin{abexercise}{8.5.2}{Orthogonality}
+The integrals over $[-\pi,\pi]$ of $\cos nx$, $\sin nx$, $\cos^2nx$, $\sin^2nx$ and of products.
+\end{abexercise}
+\solutionhead
+$\int_{-\pi}^\pi\cos nx=\int\sin nx=0$ (antiderivatives are $2\pi$-periodic). With
+$\cos^2=\frac{1+\cos2nx}2$, $\sin^2=\frac{1-\cos2nx}2$: both give $\pi$. Products become sums by
+$2\cos a\sin b=\sin(a+b)-\sin(a-b)$, $2\cos a\cos b=\cos(a-b)+\cos(a+b)$, $2\sin a\sin b=\cos(a-b)-\cos(a+b)$; for $m\ne n$ (or
+any $m,n$ in the mixed case) every term integrates to $0$. (Book:
+Proposition~\bookref{fourier:prop:orthogonality}.)
+
+\begin{abexercise}{8.5.3}{}
+Derive $a_m=\frac1\pi\int f\cos mx$ and $b_m=\frac1\pi\int f\sin mx$.
+\end{abexercise}
+\solutionhead
+Multiply the series by $\cos mx$ and integrate term by term (formally); by Exercise~8.5.2 only
+$a_m\int\cos^2mx=\pi a_m$ survives. Likewise with $\sin mx$.
+
+\begin{abexercise}{8.5.4}{}
+(a) The square-wave series does not converge uniformly near $0$. (b) The series of $\abs x$. (c)
+Differentiated series.
+\end{abexercise}
+\solutionhead
+(a) Uniform convergence on an interval around $0$ would make the limit continuous there,
+but the limit $f$ jumps from $-1$ to $1$. (b) $g=\abs x$ is even, so $b_n=0$; $a_0=\frac\pi2$ and
+$a_n=\frac2\pi\int_0^\pi x\cos nx\dd x=\frac2\pi\cdot\frac{(-1)^n-1}{n^2}$, that is $-\frac4{\pi n^2}$ for odd $n$ and $0$ for even $n$:
+\[
+\abs x=\frac\pi2-\frac4\pi\sum_{k\ge0}\frac{\cos(2k+1)x}{(2k+1)^2}.
+\]
+The coefficients are summable, so the $M$-test gives uniform convergence. (c) Differentiating
+the square wave gives $\frac4\pi\sum\cos(2k+1)x$, whose terms do not tend to $0$: it diverges. Differentiating
+the series of $\abs x$ gives $\frac4\pi\sum\frac{\sin(2k+1)x}{2k+1}$, the square-wave series, which converges (to $\operatorname{sign}x=g'$ off $0$)
+but not uniformly; so the term-by-term theorem applies to neither.
+
+\begin{abexercise}{8.5.5}{}
+A continuous $h$ on $(-\pi,\pi]$ with $h(-\pi^+)=h(\pi)$ is uniformly continuous on $\R$ (periodically extended).
+\end{abexercise}
+\solutionhead
+The periodic extension is continuous on $\R$, hence uniformly continuous on $[-2\pi,2\pi]$, with some $\delta\le\pi$.
+For $\abs{x-y}<\delta$, translate both by a multiple of $2\pi$ so that $x\in[-\pi,\pi]$; then $y\in[-2\pi,2\pi]$, and periodicity
+gives $\abs{h(x)-h(y)}<\eps$.
+
+\begin{abexercise}{8.5.6}{Riemann--Lebesgue lemma}
+Bound $\int_a^bh(x)\sin nx\dd x$ over one period, and conclude.
+\end{abexercise}
+\solutionhead
+Over a period $[a,b]$ of length $\frac{2\pi}n<\delta$, $\int_a^b\sin nx=0$, so
+\[
+\Bigl|\int_a^bh(x)\sin nx\dd x\Bigr|=\Bigl|\int_a^b(h(x)-h(a))\sin nx\dd x\Bigr|\le\frac\eps2\cdot\frac{2\pi}n=\frac{\pi\eps}n.
+\]
+$[-\pi,\pi]$ is the union of $n$ such periods,
+so $\abs{\int_{-\pi}^\pi h\sin nx}\le\pi\eps$ for $n\ge N$. The cosine case is the same. (Book:
+Lemma~\bookref{fourier:lem:riemann-lebesgue}.)
+
+\begin{abexercise}{8.5.7}{Convergence at points of differentiability}
+With $q_x(u)=f(u+x)-f(x)$ and $p_x(u)=q_x(u)\frac{\cos(u/2)}{\sin(u/2)}$: (a) $\int q_x\cos Nu\to0$; (b) $\int p_x\sin Nu\to0$.
+\end{abexercise}
+\solutionhead
+(a) $q_x$ is continuous and $2\pi$-periodic in $u$: Riemann--Lebesgue. (b) For $u\ne0$,
+$p_x(u)=\frac{f(x+u)-f(x)}u\cdot\frac{u/2}{\sin(u/2)}\cdot2\cos\frac u2\to2f'(x)$ as $u\to0$, using $\frac{\sin v}v\to1$. Defining $p_x(0)=2f'(x)$ makes $p_x$
+continuous on $(-\pi,\pi]$, and $p_x(\pm\pi)=0$ (as $\cos\frac\pi2=0$), so its periodic extension is continuous. Riemann--Lebesgue
+applies.
+
+\begin{abexercise}{8.5.8}{}
+Cesàro means of a convergent sequence converge to its limit; the converse fails.
+\end{abexercise}
+\solutionhead
+Exercise~2.3.11.
+
+\begin{abexercise}{8.5.9}{Fejér kernel}
+$\frac{\frac12+D_1(\theta)+\dots+D_N(\theta)}{N+1}=\frac1{2(N+1)}\Bigl(\frac{\sin((N+1)\theta/2)}{\sin(\theta/2)}\Bigr)^2$.
+\end{abexercise}
+\solutionhead
+With $D_0=\frac12$ and $D_n=\frac{\sin((n+\frac12)\theta)}{2\sin(\theta/2)}$: since $2\sin\frac\theta2\sin((n+\frac12)\theta)=\cos n\theta-\cos(n+1)\theta$, the sum telescopes:
+\[
+\sum_{n=0}^ND_n(\theta)=\frac{1-\cos((N+1)\theta)}{4\sin^2(\theta/2)}=\frac{2\sin^2((N+1)\theta/2)}{4\sin^2(\theta/2)}.
+\]
+Divide by $N+1$. (Book: Lemma~\bookref{fourier:lem:fejer-kernel}.)
+
+\begin{abexercise}{8.5.10}{Fejér's theorem}
+(a) $\sigma_N(x)=\frac1\pi\int f(u+x)F_N(u)\dd u$; (b) $F_N\to0$ uniformly on $\delta\le\abs u\le\pi$; (c) $\int F_N=\pi$; (d) $\sigma_N\to f$
+uniformly.
+\end{abexercise}
+\solutionhead
+(a) $S_n(x)=\frac1\pi\int f(u+x)D_n(u)\dd u$ (with $D_0=\frac12$ for $S_0=a_0$); average over $n\le N$.
+(b) $F_N\ge0$ and $F_N(0)=\frac{N+1}2$: a tall spike at $0$. For $\delta\le\abs u\le\pi$, $\sin^2\frac u2\ge\sin^2\frac\delta2$, so
+$F_N(u)\le\frac1{2(N+1)\sin^2(\delta/2)}\to0$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9cm,height=5cm,xmin=-3.2,xmax=3.2,ymin=-2.5,ymax=11,axis lines=middle,
+  xtick={-3.1416,3.1416},xticklabels={$-\pi$,$\pi$},ytick={5,10},
+  legend style={at={(0.98,0.97)},anchor=north east,font=\small,draw=none,fill=none}]
+  \addplot[thick,blue!70!black,domain=-3.1416:3.1416,samples=301] {(sin(deg(5.5*x)))^2/(22*(sin(deg(x/2)))^2)};
+  \addlegendentry{$F_{10}$}
+  \addplot[thin,red!70!black,domain=-3.1416:3.1416,samples=301] {sin(deg(10.5*x))/(2*sin(deg(x/2)))};
+  \addlegendentry{$D_{10}$}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+The Dirichlet kernel oscillates with negative parts; the Fejér kernel is non-negative.
+(c) $\int D_n=\pi$ for every $n$, so $\int F_N=\frac1{N+1}\sum_{n\le N}\pi=\pi$. (d) By (c),
+$\sigma_N(x)-f(x)=\frac1\pi\int_{-\pi}^\pi(f(x+u)-f(x))F_N(u)\dd u$. With $\delta$ from uniform continuity (Exercise~8.5.5) and
+$\abs f\le M$: the part $\abs u<\delta$ is at most $\frac\eps\pi\int F_N=\eps$, and the part $\abs u\ge\delta$ is at most
+$\frac1\pi\cdot2M\cdot2\pi\sup_{\abs u\ge\delta}F_N\to0$. Neither bound depends on $x$. (Book: Theorem~\bookref{fourier:thm:fejer}.)
+
+\begin{abexercise}{8.5.11}{Weierstrass from Fejér}
+(a) WAT on $[0,\pi]$. (b) On any $[a,b]$.
+\end{abexercise}
+\solutionhead
+(a) Extend $f$ from $[0,\pi]$ to $[-\pi,\pi]$ evenly; it is continuous with $f(-\pi)=f(\pi)$, so Fejér applies and
+some $\sigma_N$ is within $\frac\eps2$ of $f$. $\sigma_N$ is a finite combination $\sum_{n\le N}(\alpha_n\cos nx+\beta_n\sin nx)$, and each $\cos nx$,
+$\sin nx$ is within any prescribed $\eta$ of a Taylor polynomial on $[0,\pi]$. With $\eta$ small
+(compared with $\sum(\abs{\alpha_n}+\abs{\beta_n})$), the resulting polynomial is within $\eps$ of $f$. (b) Compose with the
+affine map $[0,\pi]\to[a,b]$. (Book: Exercise~\bookref{fourier:exr:weierstrass}.)
+
+\subsection*{Section 8.6}
+
+A cut is a set $A\subseteq\Q$ that is neither empty nor $\Q$, contains every rational below each of
+its elements, and has no largest element.
+
+\begin{abexercise}{8.6.1}{}
+(a) $C_r=\{t<r\}$ is a cut. Which are cuts: (b) $\{t\le2\}$; (c) $\{t^2<2\text{ or }t<0\}$; (d) $\{t^2\le2\text{ or }t<0\}$?
+\end{abexercise}
+\solutionhead
+(a) $r-1\in C_r$, $r\notin C_r$; it is closed downward; for $t<r$, $\frac{t+r}2\in C_r$ is larger. (b) No: $2$ is a largest
+element. (c) Yes. $0\in T$, $2\notin T$. Downward: if $0\le s<r\in T$, then $r>0$, so $s^2<r^2<2$. No maximum: a
+negative $t$ is below $0\in T$; for $0\le t$ with $t^2<2$, take a rational $0<h<\min\bigl(1,\frac{2-t^2}{2t+1}\bigr)$; then
+$(t+h)^2\le t^2+h(2t+1)<2$. (d) Since $t^2=2$ has no rational solution, $U=T$: a cut. (Book:
+Definition~\bookref{construction:def:cut}.)
+
+\begin{abexercise}{8.6.2}{}
+If $r\in A$ and $s\notin A$, then $r<s$.
+\end{abexercise}
+\solutionhead
+If $s\le r$, then $s\in A$ (closed downward, or $s=r$).
+
+\begin{abexercise}{8.6.3}{}
+Which field axioms hold in $\N$, $\Z$, $\Q$?
+\end{abexercise}
+\solutionhead
+$\N$: commutativity, associativity, distributivity and $1$; no $0$, no inverses. $\Z$: everything
+except multiplicative inverses. $\Q$: all.
+
+\begin{abexercise}{8.6.4}{}
+$A\le B$ iff $A\subseteq B$ is an ordering.
+\end{abexercise}
+\solutionhead
+(o1) If $A\not\subseteq B$, pick $a\in A\setminus B$; every $b\in B$ satisfies $b<a$ (Exercise~8.6.2), so $b\in A$: $B\subseteq A$. (o2),
+(o3): inclusion is antisymmetric and transitive. (Book:
+Proposition~\bookref{construction:prop:total}.)
+
+\begin{abexercise}{8.6.5}{Addition}
+(a) $A+B$ is a cut. (b) Commutativity, associativity. (c) (o4). (d) $O=\{p<0\}$ is the zero.
+\end{abexercise}
+\solutionhead
+(a) Non-empty; with $s\notin A$, $t\notin B$, every $a+b<s+t$, so $s+t\notin A+B$. No maximum: $a<a'\in A$ gives $a+b<a'+b$.
+(Closed downward is in the text.) (b) Inherited from $\Q$. (c) $B\subseteq C$ gives $A+B\subseteq A+C$. (d) $a+p<a$ for $p<0$,
+so $A+O\subseteq A$. Conversely, for $a\in A$ pick $a'\in A$ with $a'>a$: $a=a'+(a-a')$ with $a-a'\in O$.
+
+\begin{abexercise}{8.6.6}{Negatives}
+$-A=\{r:\ \exists t\notin A,\ t<-r\}$: (a) a cut; (b) why not $\{r:-r\notin A\}$; (c) $A+(-A)=O$.
+\end{abexercise}
+\solutionhead
+(a) For $s\notin A$, $r=-s-1\in-A$ (take $t=s$). For $a\in A$, $-a\notin-A$: a $t\notin A$ with $t<a$ is impossible
+(Exercise~8.6.2). Closed downward: the same $t$ serves smaller $r$. No maximum: if $t<-r$, let $m$ be the
+midpoint of $t$ and $-r$; then $r'=-m>r$ and $t<-r'$. (b) For $A=C_q$ this set is $\{r\le-q\}$, which has a
+maximum. (c) If $a\in A$ and $t\notin A$ with $t<-r$, then $a<t<-r$, so $a+r<0$. Conversely let $p<0$ and $a_0\in A$. The
+rationals $a_k=a_0+k\frac{\abs p}2$ eventually leave $A$; let $a=a_k$ be the last one in $A$ and $r=p-a$. Then
+$t=a+\frac{\abs p}2\notin A$ and $t<a+\abs p=-r$, so $r\in-A$ and $a+r=p$.
+
+\begin{abexercise}{8.6.7}{Multiplication of non-negative cuts}
+(a) $AB$ is a cut and (o5) holds. (b) The unit. (c) Distributivity.
+\end{abexercise}
+\solutionhead
+(a) $AB$ contains the negative rationals. If $A=O$ or $B=O$, then $AB=O$. Otherwise take $s\notin A$,
+$t\notin B$ (both $>0$): every element is $<st$, so $st\notin AB$. Closed downward: if $0\le q<ab$, then $q=\frac qb\cdot b$
+with $0\le\frac qb<a$. No maximum: increase $a$ and $b$ within $A$ and $B$. Since $O\subseteq AB$, (o5) holds.
+(b) $1=C_1$. $AC_1\subseteq A$: $ab\le a$ for $0\le b<1$. Conversely, for $0\le x\in A$ pick $a\in A$ with $a>x$; then $x=a\cdot\frac xa$ with
+$0\le\frac xa<1$.
+(c) $A(B+C)=AB+AC$ for $A,B,C\ge O$. Negative rationals lie in both sides ($q=\frac q2+\frac q2$).
+\begin{itemize}
+  \item $\subseteq$: let $a\ge0$, $b\in B$, $c\in C$, $b+c\ge0$. If $b,c\ge0$, $a(b+c)=ab+ac$. If $b<0$, then $0\le b+c<c$, so
+        $b+c\in C$ and $a(b+c)\in AC$; as $AC$ has no maximum, $a(b+c)=w+(-\eta)$ with $w\in AC$, $\eta>0$, $-\eta\in AB$.
+  \item $\supseteq$: let $x\in AB$, $y\in AC$. If $x=ab$, $y=a'c$ with $a,a',b,c\ge0$, then with $a''=\max(a,a')$,
+        $x+y\le a''(b+c)\in A(B+C)$. If $x<0$ and $y=a'c\ge0$: when $B=O$ the claim is $AC=AC$; otherwise some
+        $b'\ge0$ is in $B$ and $x+y<a'(b'+c)\in A(B+C)$. The symmetric case is the same, and if both are negative,
+        $x+y<0$.
+\end{itemize}
+(Book: Theorem~\bookref{construction:thm:multiplication}.)
+
+\begin{abexercise}{8.6.8}{Completeness}
+For a non-empty family $\mathcal A$ bounded above, $S=\bigcup\mathcal A$ is a cut and is its least upper bound.
+\end{abexercise}
+\solutionhead
+(a) $S\ne\emptyset$; $S\subseteq B$ for an upper bound $B$, so $S\ne\Q$; closed downward and without maximum because
+each member is. (b) Each $A\subseteq S$; and if every $A\subseteq B$, then $S\subseteq B$. (Book:
+Theorem~\bookref{construction:thm:complete}.)
+
+\begin{abexercise}{8.6.9}{Rational cuts}
+(a) $C_r+C_s=C_{r+s}$, and $C_rC_s=C_{rs}$ for $r,s\ge0$. (b) $C_r\le C_s$ iff $r\le s$.
+\end{abexercise}
+\solutionhead
+(a) $t<r$ and $u<s$ give $t+u<r+s$. Conversely, for $q<r+s$ let $h=\frac{r+s-q}2$: $q=(r-h)+(s-h)$. For products
+with $r,s>0$: $ab<rs$ when $0\le a<r$, $0\le b<s$; conversely, for $0\le q<rs$ choose a rational $a$ with
+$\frac qs<a<r$, $a>0$, and $b=\frac qa\in[0,s)$. If $r=0$ or $s=0$ both sides are $O$. (b) If $r\le s$, $C_r\subseteq C_s$; if $r>s$,
+then $s\in C_r\setminus C_s$.
