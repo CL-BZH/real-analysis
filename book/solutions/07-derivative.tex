@@ -1,0 +1,162 @@
+% Solutions to the exercises of Chapter 7: The Derivative
+\solchapter{ch:derivative}{The Derivative}
+
+% ---------------------------------------------------------------------
+\solution{derivative:exr:definition}
+(a) For $x,c>0$, $\frac{\sqrt x-\sqrt c}{x-c}=\frac1{\sqrt x+\sqrt c}\to\frac1{2\sqrt c}$ as $x\to c$,
+by continuity of $\sqrt{\ }$ (Example~\ref*{book-continuity:ex:continuous}).
+
+(b) $\frac{1/x-1/c}{x-c}=\frac{c-x}{xc(x-c)}=-\frac1{xc}\to-\frac1{c^2}$.
+
+(c) Near a point $c>0$, $f(x)=x^2$, so $f'(c)=2c$; near $c<0$, $f(x)=-x^2$ and
+$f'(c)=-2c$. At $0$, $\frac{f(x)-f(0)}x=\abs x\to0$, so $f'(0)=0$. Thus $f'(x)=2\abs x$
+for all $x$, which is not differentiable at $0$
+(Example~\ref*{book-derivative:ex:powers}(ii)). So $f$ is differentiable
+once, but not twice.
+
+% ---------------------------------------------------------------------
+\solution{derivative:exr:rational-powers}
+\emph{Step 1: negative integers.} For $n\in\N$, the quotient rule gives
+$(x^{-n})'=\frac{-nx^{n-1}}{x^{2n}}=-nx^{-n-1}$. With
+Example~\ref*{book-derivative:ex:powers}(i), $(x^p)'=px^{p-1}$ for all $p\in\Z$.
+
+\emph{Step 2: $q$-th roots.} For $q\in\N$, $t\mapsto t^q$ is continuous, strictly
+increasing on $(0,\infty)$, with derivative $qt^{q-1}\ne0$; its inverse is $x^{1/q}$.
+By Theorem~\ref*{book-derivative:thm:inverse},
+\[
+  (x^{1/q})'=\frac1{q(x^{1/q})^{q-1}}=\frac1qx^{\frac1q-1}.
+\]
+\emph{Step 3: $x^{p/q}=(x^{1/q})^p$.} By the chain rule and the rules for rational
+exponents (Exercise~\ref*{book-real-numbers:exr:rational-powers}),
+\[
+  (x^{p/q})'=p\,(x^{1/q})^{p-1}\cdot\frac1qx^{\frac1q-1}
+  =\frac pq\,x^{\frac{p-1}q+\frac1q-1}=\frac pq\,x^{\frac pq-1}.
+\]
+
+% ---------------------------------------------------------------------
+\solution{derivative:exr:one-point}
+\emph{At $0$.} $\abs{\frac{f(x)-f(0)}{x}}=\abs xD(x)\le\abs x\to0$, so $f'(0)=0$.
+
+\emph{At $c\ne0$.} $f$ is not continuous at $c$: along rationals $r_n\to c$,
+$f(r_n)=r_n^2\to c^2\ne0$, while along irrationals $f=0$. By
+Corollary~\ref*{book-derivative:cor:continuous}, $f$ is not differentiable
+at $c$.
+
+% ---------------------------------------------------------------------
+\solution{derivative:exr:lipschitz}
+\emph{($\Leftarrow$)} This is Corollary~\ref*{book-derivative:cor:mvt}(iii).
+
+\emph{($\Rightarrow$)} For $x\ne c$, $\abs{\frac{f(x)-f(c)}{x-c}}\le M$. Letting $x\to c$
+(order limit theorem with the sequential criterion), $\abs{f'(c)}\le M$.
+
+% ---------------------------------------------------------------------
+\solution{derivative:exr:nonvanishing}
+\emph{Monotone.} If $f'(a)<0<f'(b)$ for some $a,b$ in the interval, Darboux's
+theorem (Theorem~\ref*{book-derivative:thm:darboux}) on the interval between
+them gives a zero of $f'$: impossible. So $f'>0$ everywhere or $f'<0$ everywhere,
+and $f$ is strictly monotone by Corollary~\ref*{book-derivative:cor:mvt}(ii).
+
+\emph{No jumps.} Suppose $L=\lim_{x\to c^+}f'(x)$ exists. For $x>c$, the mean value
+theorem gives $\frac{f(x)-f(c)}{x-c}=f'(\xi_x)$ with $c<\xi_x<x$, and $f'(\xi_x)\to L$ as $x\to c^+$.
+So the right derivative at $c$ is $L$, and since $f'(c)$ exists, $f'(c)=L$. The same
+holds on the left. So whenever the one-sided limits of $f'$ at $c$ exist, both
+equal $f'(c)$, and $f'$ is continuous at $c$: there is no jump.
+
+% ---------------------------------------------------------------------
+\solution{derivative:exr:lhopital}
+Let $f(x)=\sqrt{1+x}-1-\frac x2$ and $g(x)=x^2$, on $(-1,\infty)$. Then $f(0)=g(0)=0$ and
+$g'(x)=2x\ne0$ for $x\ne0$.
+
+\emph{Step 1: first derivatives.} $f'(x)=\frac1{2\sqrt{1+x}}-\frac12$ and $g'(x)=2x$;
+again $f'(0)=g'(0)=0$, and $g''=2\ne0$.
+
+\emph{Step 2: second derivatives.} $\frac{f''(x)}{g''(x)}=\frac{-\frac14(1+x)^{-3/2}}2\to-\frac18$
+as $x\to0$.
+
+\emph{Step 3: apply the rule twice.} By
+Theorem~\ref*{book-derivative:thm:lhopital} (on each side of $0$),
+$\frac{f'}{g'}\to-\frac18$, and then $\frac fg\to-\frac18$.
+
+\emph{Check.} By Taylor's theorem, $\frac{f(x)}{x^2}=\frac{f''(c_x)}2=-\frac18(1+c_x)^{-3/2}$
+with $c_x$ between $0$ and $x$, which tends to $-\frac18$; for $x>0$ it lies in
+$[-\frac18,0]$, as in Example~\ref*{book-derivative:ex:remainder}.
+
+% ---------------------------------------------------------------------
+\solution{derivative:exr:second-derivative}
+\emph{Step 1: sign of $f'$.} $f''(c)=\lim_{x\to c}\frac{f'(x)-f'(c)}{x-c}=\lim_{x\to c}\frac{f'(x)}{x-c}>0$,
+so there is $\delta>0$ with $\frac{f'(x)}{x-c}>0$ for $0<\abs{x-c}<\delta$: $f'>0$ on
+$(c,c+\delta)$ and $f'<0$ on $(c-\delta,c)$.
+
+\emph{Step 2: compare values.} For $0<\abs{x-c}<\delta$, the mean value theorem gives
+$f(x)-f(c)=f'(\xi)(x-c)$ with $\xi$ strictly between $c$ and $x$. By Step~1,
+$f'(\xi)$ and $x-c$ have the same sign, so $f(x)>f(c)$.
+
+% ---------------------------------------------------------------------
+\solution{derivative:exr:jensen}
+\emph{Induction on $n$.} For $n=1$ there is nothing to prove. Let $n\ge2$. If
+$t_n=1$, all other $t_i$ vanish and the claim is trivial. Otherwise put
+$T=1-t_n>0$ and $y=\sum_{i<n}\frac{t_i}Tx_i$; the weights $\frac{t_i}T$ are non-negative with
+sum $1$, so $y$ lies between $\min x_i$ and $\max x_i$, hence in $I$. Then
+\[
+  f\Bigl(\sum_{i=1}^nt_ix_i\Bigr)=f(Ty+t_nx_n)\le Tf(y)+t_nf(x_n)
+  \le T\sum_{i<n}\frac{t_i}Tf(x_i)+t_nf(x_n)=\sum_{i=1}^nt_if(x_i),
+\]
+by convexity and then the induction hypothesis.
+
+\emph{Application.} $f(x)=x^2$ is convex ($f''=2\ge0$); take $t_i=\frac1n$.
+
+% ---------------------------------------------------------------------
+\solution{derivative:exr:convex-continuous}
+Fix $x\in I$ and $a<x<b$ in $I$; write $s(u,v)$ for chord slopes.
+
+\emph{Step 1: right derivative.} For $x<y<z$, $s(x,y)\le s(x,z)$
+(Lemma~\ref*{book-derivative:lem:three-chords}), so $h\mapsto s(x,x+h)$ decreases as
+$h\downarrow0$. For $a<x<y$, $s(a,x)\le s(x,y)$, so it is bounded below by $s(a,x)$.
+Hence $f'_+(x)=\lim_{h\to0^+}s(x,x+h)$ exists (monotone convergence, via
+sequences).
+
+\emph{Step 2: left derivative.} Similarly $s(x-h,x)$ increases as $h\downarrow0$ and is
+bounded above by $s(x,b)$, so $f'_-(x)$ exists. As $s(x-h,x)\le s(x,x+h')$ for all
+small $h,h'>0$, $f'_-(x)\le f'_+(x)$.
+
+\emph{Step 3: continuity.} $f(x+h)-f(x)=h\,s(x,x+h)\to0\cdot f'_+(x)=0$ as $h\to0^+$, and
+likewise from the left.
+
+\emph{Example.} $f=0$ on $[0,1)$ and $f(1)=1$ is convex: for $x\le y$ and
+$t\in[0,1]$, the left side of the convexity inequality is $0$ unless the point is
+$1$, in which case $t=1$ or $x=y=1$ and both sides agree; and the right side is
+always $\ge0$. It is discontinuous at $1$.
+
+% ---------------------------------------------------------------------
+\solution{derivative:exr:descent}
+(a) Let $h=y-x$ and $\varphi(t)=f(x+th)-f(x)-thf'(x)-\frac L2t^2h^2$ on $[0,1]$. Then
+$\varphi(0)=0$ and
+\[
+  \varphi'(t)=h\bigl(f'(x+th)-f'(x)\bigr)-Lth^2\le\abs h\cdot L\abs{th}-Lth^2=0
+\]
+for $t\in[0,1]$. So $\varphi$ is decreasing (Corollary~\ref*{book-derivative:cor:mvt}),
+and $\varphi(1)\le0$, which is the claim.
+
+(b) Take $y=x^+$, so $h=-\frac1Lf'(x)$:
+$f(x^+)\le f(x)-\frac1Lf'(x)^2+\frac L2\cdot\frac1{L^2}f'(x)^2=f(x)-\frac1{2L}f'(x)^2$.
+
+(c) Summing (b) along the iteration,
+\[
+  f(x_n)\le f(x_0)-\frac1{2L}\sum_{k<n}f'(x_k)^2 .
+\]
+If $f\ge m$, then
+$\sum_{k<n}f'(x_k)^2\le2L(f(x_0)-m)$ for all $n$. The partial sums are bounded, so
+the series converges, and its terms tend to $0$.
+
+% ---------------------------------------------------------------------
+\solution{derivative:exr:ode}
+\emph{Step 1: near a zero.} Suppose $f(a)=0$. On $J=[a-\frac12,a+\frac12]$, $f$ is
+continuous, so $M=\max_J\abs f$ exists. For $x\in J$, the mean value theorem gives
+$f(x)=f(x)-f(a)=f'(\xi)(x-a)=f(\xi)(x-a)$ with $\xi\in J$, so $\abs{f(x)}\le\frac M2$.
+Hence $M\le\frac M2$, $M=0$: $f=0$ on $J$.
+
+\emph{Step 2: spread.} By Step~1 with $a=0$, $f=0$ on $[-\frac12,\frac12]$. If $f=0$ on
+$[-\frac k2,\frac k2]$, then $f(\pm\frac k2)=0$ and Step~1 gives $f=0$ on
+$[-\frac{k+1}2,\frac{k+1}2]$. By induction $f=0$ on $\R$.
+
+\emph{Uniqueness.} $h=f-g$ satisfies $h'=h$ and $h(0)=0$, so $h=0$.

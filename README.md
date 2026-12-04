@@ -66,7 +66,7 @@ Ross and Zorich. A dash means that the textbook does not treat the topic.
 | 5 | The Topology of the Real Line | drafted | 1.6 | 3 | 9.1 | — | 13 | 2.3 |
 | | **Part III — The Calculus of One Variable** | | | | | | | |
 | 6 | Limits of Functions and Continuity | drafted | 3 | 4 | 9 | 9, 10 | 17–20 | 3.2, 4 |
-| 7 | The Derivative | planned | 4 | 5 | 10 | 12, 13 | 28–31 | 5.1–5.4 |
+| 7 | The Derivative | drafted | 4 | 5 | 10 | 12, 13 | 28–31 | 5.1–5.4 |
 | 8 | The Riemann Integral | planned | 5.1–5.5 | 7, 8.1 | 11 | 14–19 | 32–34, 36 | 6 |
 | 9 | Sequences and Series of Functions | planned | 2.7, 3.5, 6.3 | 6 | 14–15 | — | 23–27 | — |
 | 10 | The Elementary Functions | planned | 5.6 | 6.6 | 15 | 11 | 37 | 5.5–5.6 |

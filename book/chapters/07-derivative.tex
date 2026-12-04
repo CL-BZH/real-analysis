@@ -1,0 +1,635 @@
+% Chapter 7: The Derivative
+\chapter{The Derivative}
+\label{ch:derivative}
+\chaptersubtitle{Rates of change, the mean value theorem and Taylor's formula}
+
+\begin{chapterintro}
+The derivative $f'(c)$ is the slope of the best linear approximation of $f$
+near $c$. Its definition is a limit, and the rules of calculus (product,
+quotient, chain, inverse) follow from the limit laws. The single most useful
+theorem about derivatives is the mean value theorem: it converts information
+about $f'$ (sign, size) into information about $f$ (monotonicity, Lipschitz
+bounds), and its generalisations give l'H\^opital's rule and Taylor's formula
+with remainder. The chapter ends with convex functions, the natural home of
+optimisation.
+
+You will learn:
+\begin{itemize}
+  \item the definition of the derivative and the differentiation rules,
+        proved through Carath\'eodory's characterisation;
+  \item Fermat's, Rolle's and the mean value theorems, and Cauchy's
+        version;
+  \item Darboux's theorem: derivatives have the intermediate value property;
+  \item l'H\^opital's rule and Taylor's theorem with Lagrange remainder;
+  \item convex functions and their characterisation by derivatives.
+\end{itemize}
+\prerequisites{\cref{ch:continuity}: functional limits, continuity, the
+extreme value and intermediate value theorems.}
+\end{chapterintro}
+
+% =====================================================================
+\section{The derivative}
+\label{derivative:sec:derivative}
+% =====================================================================
+
+Throughout, $I$ is an interval containing more than one point, and
+$f\colon I\to\R$.
+
+\begin{definition}[Derivative]
+\label{derivative:def:derivative}
+$f$ is \emph{differentiable at} $c\in I$ if the limit
+\[
+  f'(c)=\lim_{x\to c}\frac{f(x)-f(c)}{x-c}
+\]
+exists (as a real number). At an endpoint of $I$ this is a one-sided limit. $f$
+is \emph{differentiable on} $I$ if it is differentiable at every point, and
+then $f'\colon I\to\R$ is its \emph{derivative}.
+\end{definition}
+
+The quotient is the slope of the secant through $(c,f(c))$ and $(x,f(x))$;
+the derivative is the limiting slope, that of the tangent
+(\cref{derivative:fig:tangent}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=6.5cm,xmin=0,xmax=3.2,ymin=0,ymax=4.2,
+  axis lines=left,xtick={1},xticklabels={$c$},ytick=\empty]
+  \addplot[thick,domain=0.1:3,samples=80] {0.35*x^2+0.5};
+  \addplot[red!70!black,thick,domain=0.1:3.1] {0.85+0.7*(x-1)};
+  \addplot[blue!80,domain=0.1:3.1] {0.85+1.26*(x-1)};
+  \addplot[blue!60,domain=0.1:3.1] {0.85+1.05*(x-1)};
+  \addplot[blue!40,domain=0.1:3.1] {0.85+0.875*(x-1)};
+  \fill[blue!80] (axis cs:2.6,2.866) circle (1.5pt);
+  \fill[blue!60] (axis cs:2,1.9) circle (1.5pt);
+  \fill[blue!40] (axis cs:1.5,1.2875) circle (1.5pt);
+  \fill (axis cs:1,0.85) circle (1.8pt);
+  \node[red!70!black] at (axis cs:2.9,1.9) {tangent};
+  \node[blue!80] at (axis cs:2.1,3.6) {secants};
+\end{axis}
+\end{tikzpicture}
+\caption{Secants through $(c,f(c))$ and nearby points $(x,f(x))$ turn into the
+tangent as $x\to c$; their slopes tend to $f'(c)$.}
+\label{derivative:fig:tangent}
+\end{figure}
+
+\begin{example}[Powers and the absolute value]
+\label{derivative:ex:powers}
+(i) For $n\in\N$, $\frac{x^n-c^n}{x-c}=x^{n-1}+x^{n-2}c+\dots+c^{n-1}\to nc^{n-1}$, so
+$(x^n)'=nx^{n-1}$.
+(ii) $\abs x$ is not differentiable at $0$: the quotient $\frac{\abs x}x$ is $1$ for
+$x>0$ and $-1$ for $x<0$ (\cref{continuity:ex:sign}).
+\end{example}
+
+\begin{lemma}[Carath\'eodory's characterisation]
+\label{derivative:lem:caratheodory}
+$f$ is differentiable at $c$ if and only if there is a function $\varphi\colon I\to\R$,
+continuous at $c$, with
+\[
+  f(x)-f(c)=\varphi(x)(x-c)\qquad\text{for all }x\in I.
+\]
+Then $f'(c)=\varphi(c)$.
+\end{lemma}
+
+\begin{proof}
+If $f'(c)$ exists, put $\varphi(x)=\frac{f(x)-f(c)}{x-c}$ for $x\ne c$ and
+$\varphi(c)=f'(c)$; continuity of $\varphi$ at $c$ is the definition of $f'(c)$.
+Conversely, for $x\ne c$ the quotient equals $\varphi(x)$, which tends to $\varphi(c)$.
+\end{proof}
+
+\begin{corollary}[Differentiable implies continuous]
+\label{derivative:cor:continuous}
+If $f$ is differentiable at $c$, it is continuous at $c$.
+\end{corollary}
+
+\begin{proof}
+$f(x)=f(c)+\varphi(x)(x-c)\to f(c)+\varphi(c)\cdot0=f(c)$.
+\end{proof}
+
+\begin{theorem}[Differentiation rules]
+\label{derivative:thm:rules}
+Let $f,g$ be differentiable at $c$. Then
+\begin{enumerate}
+  \item $(f+g)'(c)=f'(c)+g'(c)$ and $(kf)'(c)=kf'(c)$;
+  \item $(fg)'(c)=f'(c)g(c)+f(c)g'(c)$;
+  \item $\bigl(\frac fg\bigr)'(c)=\frac{f'(c)g(c)-f(c)g'(c)}{g(c)^2}$ if $g(c)\ne0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Add the difference quotients. (ii) Write
+\[
+  \frac{f(x)g(x)-f(c)g(c)}{x-c}=f(x)\frac{g(x)-g(c)}{x-c}+g(c)\frac{f(x)-f(c)}{x-c}
+\]
+and let $x\to c$, using $f(x)\to f(c)$ (\cref{derivative:cor:continuous}).
+(iii) By (ii) it suffices to treat $\frac1g$. Near $c$, $g\ne0$ (by continuity),
+and
+\[
+  \frac{\frac1{g(x)}-\frac1{g(c)}}{x-c}=-\frac{g(x)-g(c)}{x-c}\cdot\frac1{g(x)g(c)}
+  \to-\frac{g'(c)}{g(c)^2}.\qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Chain rule]
+\label{derivative:thm:chain}
+If $f$ is differentiable at $c$ and $g$ is differentiable at $f(c)$ (with $f(I)$
+in the domain of $g$), then $g\circ f$ is differentiable at $c$ and
+$(g\circ f)'(c)=g'(f(c))\,f'(c)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: factor both.} By \cref{derivative:lem:caratheodory},
+$f(x)-f(c)=\varphi(x)(x-c)$ with $\varphi$ continuous at $c$, $\varphi(c)=f'(c)$, and
+$g(y)-g(f(c))=\psi(y)(y-f(c))$ with $\psi$ continuous at $f(c)$,
+$\psi(f(c))=g'(f(c))$.
+
+\emph{Step 2: substitute $y=f(x)$.}
+$g(f(x))-g(f(c))=\psi(f(x))\,\varphi(x)\,(x-c)$.
+
+\emph{Step 3: continuity of the factor.} $\psi\circ f$ is continuous at $c$
+(\cref{continuity:prop:operations}, since $f$ is continuous at $c$), so
+$(\psi\circ f)\cdot\varphi$ is continuous at $c$, with value $g'(f(c))f'(c)$. By
+\cref{derivative:lem:caratheodory}, this is $(g\circ f)'(c)$.
+\end{proof}
+
+\begin{pitfall}
+The tempting proof multiplies and divides by $f(x)-f(c)$:
+$\frac{g(f(x))-g(f(c))}{x-c}=\frac{g(f(x))-g(f(c))}{f(x)-f(c)}\cdot\frac{f(x)-f(c)}{x-c}$. It
+fails when $f(x)=f(c)$ for $x$ arbitrarily close to $c$. Carath\'eodory's
+factorisation never divides, which is why it works.
+\end{pitfall}
+
+\begin{theorem}[Derivative of the inverse]
+\label{derivative:thm:inverse}
+Let $f$ be continuous and strictly monotone on $I$, differentiable at $c$ with
+$f'(c)\ne0$. Then $f^{-1}$ is differentiable at $d=f(c)$, with
+$(f^{-1})'(d)=\frac1{f'(c)}$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1.} Write $f(x)-f(c)=\varphi(x)(x-c)$ as in
+\cref{derivative:lem:caratheodory}. For $x\ne c$, $f(x)\ne f(c)$ (strict
+monotonicity), so $\varphi(x)\ne0$; and $\varphi(c)=f'(c)\ne0$.
+
+\emph{Step 2.} Let $g=f^{-1}$, continuous on the interval $f(I)$ by
+\cref{continuity:thm:inverse}. Putting $x=g(y)$: $y-d=\varphi(g(y))(g(y)-c)$, so
+\[
+  g(y)-g(d)=\frac1{\varphi(g(y))}\,(y-d).
+\]
+\emph{Step 3.} The factor $\frac1{\varphi\circ g}$ is continuous at $d$ (composition and
+quotient of functions continuous there, with non-zero denominator), with value
+$\frac1{f'(c)}$. Apply \cref{derivative:lem:caratheodory}.
+\end{proof}
+
+% =====================================================================
+\section{The mean value theorem}
+\label{derivative:sec:mvt}
+% =====================================================================
+
+\begin{theorem}[Interior extremum theorem (Fermat)]
+\label{derivative:thm:fermat}
+If $f$ has a maximum or minimum on $I$ at an interior point $c$ of $I$, and $f$ is
+differentiable at $c$, then $f'(c)=0$.
+\end{theorem}
+
+\begin{proof}
+Say $f(c)$ is a maximum. For $x>c$ the quotient $\frac{f(x)-f(c)}{x-c}$ is $\le0$, and
+for $x<c$ it is $\ge0$. The one-sided limits, both equal to $f'(c)$, are
+therefore $\le0$ and $\ge0$ (\cref{sequences:thm:order} with the sequential
+criterion). So $f'(c)=0$.
+\end{proof}
+
+\begin{theorem}[Rolle's theorem]
+\label{derivative:thm:rolle}
+Let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$, with
+$f(a)=f(b)$. Then $f'(c)=0$ for some $c\in(a,b)$.
+\end{theorem}
+
+\begin{proof}
+By the extreme value theorem, $f$ attains a maximum and a minimum on $[a,b]$.
+If both are attained only at the endpoints, then $\max f=\min f=f(a)$, $f$ is
+constant and $f'=0$ on $(a,b)$. Otherwise one of them is attained at an interior
+point $c$, and $f'(c)=0$ by \cref{derivative:thm:fermat}.
+\end{proof}
+
+\begin{theorem}[Mean value theorem]
+\label{derivative:thm:mvt}
+Let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$. Then
+\[
+  f'(c)=\frac{f(b)-f(a)}{b-a}\qquad\text{for some }c\in(a,b).
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: subtract the chord.} Let
+$h(x)=f(x)-\Bigl(f(a)+\frac{f(b)-f(a)}{b-a}(x-a)\Bigr)$, the vertical distance from
+the chord to the graph (\cref{derivative:fig:mvt}). Then $h(a)=h(b)=0$.
+
+\emph{Step 2: Rolle.} $h$ is continuous on $[a,b]$ and differentiable on $(a,b)$,
+so $h'(c)=0$ for some $c\in(a,b)$, that is, $f'(c)=\frac{f(b)-f(a)}{b-a}$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10.5cm,height=6.5cm,xmin=0,xmax=4.4,ymin=0,ymax=3.6,
+  axis lines=left,xtick={0.5,2.171,4},xticklabels={$a$,$c$,$b$},ytick=\empty]
+  \addplot[thick,domain=0.5:4,samples=100] {1+0.9*sin(deg(x-0.5))+0.15*(x-0.5)};
+  \addplot[blue!70!black,domain=0.5:4] {1+0.0598*(x-0.5)};
+  \addplot[red!70!black,domain=1.0:3.4] {2.1461+0.0598*(x-2.1712)};
+  \fill (axis cs:0.5,1) circle (1.6pt);
+  \fill (axis cs:4,1.2093) circle (1.6pt);
+  \fill[red!70!black] (axis cs:2.1712,2.1461) circle (1.6pt);
+  \draw[dashed] (axis cs:2.1712,0) -- (axis cs:2.1712,2.1461);
+  \node[blue!70!black] at (axis cs:3.0,0.9) {chord};
+  \node[red!70!black] at (axis cs:3.3,2.45) {tangent at $c$};
+\end{axis}
+\end{tikzpicture}
+\caption{The mean value theorem: somewhere between $a$ and $b$ the tangent is
+parallel to the chord. The proof applies Rolle's theorem to the vertical
+distance between graph and chord.}
+\label{derivative:fig:mvt}
+\end{figure}
+
+\begin{corollary}[Consequences of the mean value theorem]
+\label{derivative:cor:mvt}
+Let $f$ be differentiable on an interval $I$.
+\begin{enumerate}
+  \item If $f'=0$ on $I$, then $f$ is constant. If $f'=g'$ on $I$, then $f-g$ is
+        constant.
+  \item If $f'\ge0$ on $I$, $f$ is increasing; if $f'>0$, strictly increasing
+        (similarly for $\le$, $<$ and decreasing).
+  \item If $\abs{f'}\le M$ on $I$, then $\abs{f(x)-f(y)}\le M\abs{x-y}$ for all $x,y\in I$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For $x<y$ in $I$, the mean value theorem on $[x,y]$ gives
+$f(y)-f(x)=f'(\xi)(y-x)$ for some $\xi\in(x,y)$. Read off the sign or the size of
+$f'(\xi)$.
+\end{proof}
+
+\begin{theorem}[Cauchy's mean value theorem]
+\label{derivative:thm:cauchy-mvt}
+Let $f,g$ be continuous on $[a,b]$ and differentiable on $(a,b)$. Then for some
+$c\in(a,b)$,
+\[
+  \bigl(f(b)-f(a)\bigr)g'(c)=\bigl(g(b)-g(a)\bigr)f'(c).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $h(x)=\bigl(f(b)-f(a)\bigr)g(x)-\bigl(g(b)-g(a)\bigr)f(x)$. Then
+$h(a)=f(b)g(a)-g(b)f(a)=h(b)$, and Rolle's theorem gives $h'(c)=0$.
+\end{proof}
+
+\begin{theorem}[Darboux's theorem]
+\label{derivative:thm:darboux}
+If $f$ is differentiable on $[a,b]$ and $\alpha$ lies strictly between $f'(a)$ and
+$f'(b)$, then $f'(c)=\alpha$ for some $c\in(a,b)$.
+\end{theorem}
+
+\begin{proof}
+Assume $f'(a)<\alpha<f'(b)$ (otherwise use $-f$) and let $g(x)=f(x)-\alpha x$, so
+$g'(a)<0<g'(b)$.
+
+\emph{Step 1: the minimum is not at $a$.} Since
+$\lim_{x\to a^+}\frac{g(x)-g(a)}{x-a}=g'(a)<0$, the quotient is negative for $x$ close
+to $a$, so $g(x)<g(a)$ there.
+
+\emph{Step 2: nor at $b$.} Similarly $g'(b)>0$ gives $g(x)<g(b)$ for $x<b$ close to $b$.
+
+\emph{Step 3.} $g$ attains its minimum on $[a,b]$ (it is continuous) at some
+$c$, which by Steps~1--2 is interior. By \cref{derivative:thm:fermat},
+$g'(c)=0$, that is $f'(c)=\alpha$.
+\end{proof}
+
+So a derivative, even a discontinuous one, cannot jump; for instance, no
+function on $\R$ has the sign function as derivative. Derivatives can
+nevertheless be discontinuous: $x^2\sin\frac1x$ (extended by $0$ at $0$) is
+differentiable everywhere, with a derivative discontinuous at $0$
+(\cref{elementary:exr:discontinuous-derivative}).
+
+% =====================================================================
+\section{L'H\^opital's rule}
+\label{derivative:sec:lhopital}
+% =====================================================================
+
+\begin{theorem}[L'H\^opital's rule, $\frac00$ form]
+\label{derivative:thm:lhopital}
+Let $f,g$ be continuous on $[a,b)$ and differentiable on $(a,b)$, with
+$f(a)=g(a)=0$ and $g'(x)\ne0$ for $x\in(a,b)$. If
+$\lim_{x\to a^+}\frac{f'(x)}{g'(x)}=L$, then $\lim_{x\to a^+}\frac{f(x)}{g(x)}=L$. The same
+holds for left-hand limits, and hence for two-sided limits at an interior
+point.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: $g\ne0$.} If $g(x)=0$ for some $x\in(a,b)$, Rolle's theorem on $[a,x]$
+would give a zero of $g'$. So the quotient $\frac fg$ is defined on $(a,b)$.
+
+\emph{Step 2: Cauchy.} For $x\in(a,b)$, \cref{derivative:thm:cauchy-mvt} on $[a,x]$
+gives $c_x\in(a,x)$ with $f(x)g'(c_x)=g(x)f'(c_x)$, that is,
+$\frac{f(x)}{g(x)}=\frac{f'(c_x)}{g'(c_x)}$.
+
+\emph{Step 3: the limit.} Given $\eps>0$, choose $\delta$ with
+$\abs{\frac{f'(t)}{g'(t)}-L}<\eps$ for $a<t<a+\delta$. If $a<x<a+\delta$, then $a<c_x<x<a+\delta$, so
+$\abs{\frac{f(x)}{g(x)}-L}<\eps$.
+\end{proof}
+
+\begin{example}[Using the rule]
+\label{derivative:ex:lhopital}
+$\lim_{x\to0}\frac{\sqrt{1+x}-1}{x}=\lim_{x\to0}\frac{\frac1{2\sqrt{1+x}}}1=\frac12$. The rule
+can be applied repeatedly, as long as the hypotheses hold at each stage.
+\end{example}
+
+% =====================================================================
+\section{Taylor's theorem}
+\label{derivative:sec:taylor}
+% =====================================================================
+
+If $f'$ is differentiable, its derivative is $f''$, and so on: $f^{(n)}$ is the
+$n$-th derivative. $f$ is of \emph{class $C^n$} on $I$ if $f^{(n)}$ exists and is
+continuous on $I$, and $C^\infty$ if this holds for every $n$.
+
+\begin{definition}[Taylor polynomial]
+\label{derivative:def:taylor}
+If $f$ is $n$ times differentiable at $x_0$, its \emph{Taylor polynomial of
+degree $n$} at $x_0$ is
+\[
+  P_n(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k .
+\]
+It is the unique polynomial of degree $\le n$ with $P_n^{(k)}(x_0)=f^{(k)}(x_0)$ for
+$k=0,\dots,n$.
+\end{definition}
+
+\begin{theorem}[Taylor's theorem with Lagrange remainder]
+\label{derivative:thm:taylor}
+Let $f$ be $n+1$ times differentiable on an interval $I$ containing $x_0$ and $x$.
+Then for some $c$ between $x_0$ and $x$,
+\[
+  f(x)=P_n(x)+\frac{f^{(n+1)}(c)}{(n+1)!}(x-x_0)^{n+1}.
+\]
+\end{theorem}
+
+\begin{proof}
+For $x=x_0$ there is nothing to prove; fix $x\ne x_0$.
+
+\emph{Step 1: the unknown constant.} Define $M$ by
+$f(x)=P_n(x)+M(x-x_0)^{n+1}$, and let
+\[
+  g(t)=f(t)-P_n(t)-M(t-x_0)^{n+1}\qquad(t\in I).
+\]
+\emph{Step 2: many zeros.} $g^{(k)}(x_0)=0$ for $k=0,\dots,n$, because $P_n$ matches the
+derivatives of $f$ at $x_0$ and all derivatives of $(t-x_0)^{n+1}$ of order $\le n$
+vanish at $x_0$. Also $g(x)=0$ by the choice of $M$.
+
+\emph{Step 3: Rolle, $n+1$ times.} Since $g(x_0)=g(x)=0$, Rolle gives $x_1$ strictly
+between $x_0$ and $x$ with $g'(x_1)=0$. Since $g'(x_0)=g'(x_1)=0$, Rolle gives $x_2$
+between $x_0$ and $x_1$ with $g''(x_2)=0$. Continuing, we get $c=x_{n+1}$ between $x_0$
+and $x$ with $g^{(n+1)}(c)=0$.
+
+\emph{Step 4: read off $M$.} $P_n^{(n+1)}=0$ and the $(n+1)$-st derivative of
+$(t-x_0)^{n+1}$ is $(n+1)!$, so $0=g^{(n+1)}(c)=f^{(n+1)}(c)-(n+1)!M$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=9.5cm,height=6.5cm,xmin=-1.6,xmax=1.6,ymin=-0.6,ymax=1.4,
+  axis lines=middle,xtick={-1,1},ytick={1},
+  legend style={font=\small,at={(1.03,1)},anchor=north west}]
+  \addplot[very thick,domain=-1.6:1.6,samples=100] {1/(1+x^2)};
+  \addplot[blue!70!black,domain=-1.6:1.6,samples=60] {1-x^2};
+  \addplot[green!50!black,domain=-1.6:1.6,samples=60] {1-x^2+x^4};
+  \addplot[red!70!black,domain=-1.6:1.6,samples=80] {1-x^2+x^4-x^6+x^8};
+  \legend{$1/(1+x^2)$,$P_2$,$P_4$,$P_8$}
+\end{axis}
+\end{tikzpicture}
+\caption{Taylor polynomials of $\frac1{1+x^2}$ at $0$. They improve for $\abs x<1$
+and get worse for $\abs x>1$, although the function is perfectly smooth: the
+remainder in Taylor's theorem need not tend to $0$.}
+\label{derivative:fig:taylor}
+\end{figure}
+
+\begin{example}[Estimating a remainder]
+\label{derivative:ex:remainder}
+For $f(x)=\sqrt{1+x}$ at $x_0=0$: $f'(x)=\frac12(1+x)^{-1/2}$ and
+$f''(x)=-\frac14(1+x)^{-3/2}$, so $P_1(x)=1+\frac x2$, and for $x>0$ the remainder
+$\frac{f''(c)}2x^2$ lies in $[-\frac{x^2}8,0]$. Hence
+$1+\frac x2-\frac{x^2}8\le\sqrt{1+x}\le1+\frac x2$ for $x\ge0$.
+\end{example}
+
+% =====================================================================
+\section{Convex functions}
+\label{derivative:sec:convex}
+% =====================================================================
+
+\begin{definition}[Convex function]
+\label{derivative:def:convex}
+$f\colon I\to\R$ is \emph{convex} if
+$f\bigl((1-t)x+ty\bigr)\le(1-t)f(x)+tf(y)$ for all $x,y\in I$ and $t\in[0,1]$: every
+chord lies on or above the graph. It is \emph{concave} if $-f$ is convex.
+\end{definition}
+
+\begin{lemma}[Three chords]
+\label{derivative:lem:three-chords}
+Let $x<y<z$ in $I$, and write $s(u,v)=\frac{f(v)-f(u)}{v-u}$ for the slope of a chord.
+Then the following are equivalent, and they hold if $f$ is convex:
+\[
+  f(y)\le\tfrac{z-y}{z-x}f(x)+\tfrac{y-x}{z-x}f(z),\qquad
+  s(x,y)\le s(x,z)\le s(y,z),\qquad s(x,y)\le s(y,z).
+\]
+\end{lemma}
+
+\begin{proof}
+With $t=\frac{y-x}{z-x}$ we have $y=(1-t)x+tz$ and $1-t=\frac{z-y}{z-x}$, so the first
+inequality is the convexity inequality for this $y$. Multiplying it by
+$z-x>0$ and rearranging gives each of
+\[
+  (z-x)\bigl(f(y)-f(x)\bigr)\le(y-x)\bigl(f(z)-f(x)\bigr),\qquad
+  (z-y)\bigl(f(y)-f(x)\bigr)\le(y-x)\bigl(f(z)-f(y)\bigr),
+\]
+which are $s(x,y)\le s(x,z)$ and $s(x,y)\le s(y,z)$; the remaining inequality
+$s(x,z)\le s(y,z)$ is obtained in the same way. All are rearrangements of one
+another.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=6.5cm,xmin=0,xmax=4.2,ymin=0,ymax=4.2,
+  axis lines=left,xtick={0.5,2,3.7},xticklabels={$x$,$y$,$z$},ytick=\empty]
+  \addplot[thick,domain=0.2:4,samples=80] {0.28*(x-1.2)^2+0.6};
+  \addplot[blue!70!black,domain=0.5:2] {0.7372+0.028*(x-0.5)};
+  \addplot[red!70!black,domain=2:3.7] {0.7792+0.924*(x-2)};
+  \addplot[green!50!black,dashed,domain=0.5:3.7] {0.7372+0.504*(x-0.5)};
+  \fill (axis cs:0.5,0.7372) circle (1.5pt);
+  \fill (axis cs:2,0.7792) circle (1.5pt);
+  \fill (axis cs:3.7,2.35) circle (1.5pt);
+  \node[blue!70!black] at (axis cs:1.25,0.98) {$s(x,y)$};
+  \node[red!70!black] at (axis cs:3.4,1.4) {$s(y,z)$};
+  \node[green!50!black] at (axis cs:1.6,1.75) {$s(x,z)$};
+\end{axis}
+\end{tikzpicture}
+\caption{For a convex function, chord slopes increase: $s(x,y)\le s(x,z)\le s(y,z)$.}
+\label{derivative:fig:convex}
+\end{figure}
+
+\begin{theorem}[Convexity and derivatives]
+\label{derivative:thm:convex}
+Let $f$ be differentiable on an open interval $I$.
+\begin{enumerate}
+  \item $f$ is convex if and only if $f'$ is increasing.
+  \item If $f$ is convex, $f(y)\ge f(x)+f'(x)(y-x)$ for all $x,y\in I$: the graph lies
+        above each tangent line.
+  \item If $f$ is twice differentiable, $f$ is convex if and only if $f''\ge0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) \emph{($\Rightarrow$)} Let $x<z$. For $x<y<z$, \cref{derivative:lem:three-chords}
+gives $s(x,y)\le s(x,z)\le s(y,z)$. Letting $y\to x^+$ in the first and $y\to z^-$ in
+the second gives $f'(x)\le s(x,z)\le f'(z)$.
+
+\emph{($\Leftarrow$)} Let $x<y<z$. By the mean value theorem, $s(x,y)=f'(\xi_1)$ and
+$s(y,z)=f'(\xi_2)$ with $\xi_1<y<\xi_2$, so $s(x,y)\le s(y,z)$, which is convexity by
+\cref{derivative:lem:three-chords}.
+
+(ii) By the mean value theorem $f(y)-f(x)=f'(\xi)(y-x)$ with $\xi$ between $x$ and
+$y$. If $y>x$, then $f'(\xi)\ge f'(x)$ by (i); if $y<x$, then $f'(\xi)\le f'(x)$ and
+$y-x<0$. In both cases $f'(\xi)(y-x)\ge f'(x)(y-x)$.
+
+(iii) By \cref{derivative:cor:mvt}(ii), $f'$ is increasing if and only if
+$f''\ge0$ (for ``only if'', the difference quotients of an increasing function
+are $\ge0$).
+\end{proof}
+
+\begin{keyidea}
+For a convex differentiable function, $f'(x)=0$ implies $f(y)\ge f(x)$ for all $y$,
+by (ii): a critical point is a global minimum. This is the reason convex
+problems are the tractable ones in optimisation.
+\end{keyidea}
+
+\begin{mlthread}[The descent lemma]
+Gradient descent replaces $f$ near $x$ by its tangent and takes a step
+downhill: $x^+=x-\eta f'(x)$. Why does this decrease $f$? If $f'$ is
+$L$-Lipschitz, Taylor-like reasoning (\cref{derivative:exr:descent})
+gives the \emph{descent lemma}
+$f(y)\le f(x)+f'(x)(y-x)+\frac L2(y-x)^2$. With $\eta=\frac1L$ this yields
+$f(x^+)\le f(x)-\frac1{2L}f'(x)^2$: each step decreases the loss by an amount
+proportional to the squared gradient. Summing over steps shows that
+$\min_{k\le n}\abs{f'(x_k)}\to0$ for any $f$ bounded below, convex or not; the
+learning rate $\frac1L$ is the classical ``safe'' choice.
+\end{mlthread}
+
+\begin{sources}
+\textbf{Sasane.} Chapter~4: differentiation, the inverse and chain rules
+(4.1--4.2), higher derivatives (4.3), local extrema (4.5), the mean value,
+Rolle's and Cauchy's theorems (4.6), Taylor's formula (4.7), convexity (4.8)
+and l'H\^opital's rule (4.9).
+\textbf{Abbott.} Chapter~5: derivatives and the intermediate value property
+(5.2, including Darboux's theorem), the mean value theorems and l'H\^opital's
+rule (5.3); Taylor's formula appears in Section~6.6.
+\textbf{Others.} Tao, Chapter~10; Laczkovich \& S\'os, Chapters~12--13; Ross,
+Sections~28--31; Zorich, Sections~5.1--5.4.
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item $f'(c)$ is the limit of difference quotients; equivalently
+        $f(x)-f(c)=\varphi(x)(x-c)$ with $\varphi$ continuous at $c$. This gives
+        the product, quotient, chain and inverse rules.
+  \item At an interior extremum $f'=0$; hence Rolle, the mean value theorem
+        and Cauchy's version. Sign and size of $f'$ control monotonicity and
+        Lipschitz bounds.
+  \item Derivatives have the intermediate value property (Darboux), even when
+        discontinuous.
+  \item L'H\^opital's rule and Taylor's formula with Lagrange remainder follow
+        from Cauchy's mean value theorem and repeated Rolle.
+  \item Differentiable $f$ is convex iff $f'$ increases (iff $f''\ge0$); then
+        tangents lie below the graph and critical points are minima.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Derivatives from the definition]
+\label{derivative:exr:definition}
+Compute from the definition: (a) $(\sqrt x)'$ for $x>0$; (b) $(\frac1x)'$ for
+$x\ne0$; (c) the derivative of $f(x)=x\abs x$ at every point, and decide whether
+$f'$ is differentiable.
+\end{exercise}
+
+\begin{exercise}[Rational powers]
+\label{derivative:exr:rational-powers}
+Using \cref{derivative:thm:inverse,derivative:thm:chain}, show that
+$(x^r)'=rx^{r-1}$ on $(0,\infty)$ for every rational $r$.
+\end{exercise}
+
+\begin{exercise}[Differentiable at one point only]
+\label{derivative:exr:one-point}
+Let $D$ be Dirichlet's function. Show that $f(x)=x^2D(x)$ is differentiable at
+$0$ and at no other point.
+\end{exercise}
+
+\begin{exercise}[Derivative bounds and Lipschitz constants]
+\label{derivative:exr:lipschitz}
+Let $f$ be differentiable on an interval $I$. Show that $f$ is $M$-Lipschitz if
+and only if $\abs{f'}\le M$ on $I$.
+\end{exercise}
+
+\begin{exercise}[Non-vanishing derivatives]
+\label{derivative:exr:nonvanishing}
+Let $f$ be differentiable on an interval with $f'(x)\ne0$ for all $x$. Show that $f$
+is strictly monotone. \hint{Darboux.} Show also that a derivative on an
+interval cannot have a jump discontinuity.
+\end{exercise}
+
+\begin{exercise}[L'H\^opital twice]
+\label{derivative:exr:lhopital}
+Show that $\lim_{x\to0}\frac{\sqrt{1+x}-1-\frac x2}{x^2}=-\frac18$, and check the result
+against \cref{derivative:ex:remainder}.
+\end{exercise}
+
+\begin{exercise}[Second derivative test]
+\label{derivative:exr:second-derivative}
+Let $f$ be twice differentiable on an open interval containing $c$, with
+$f'(c)=0$ and $f''(c)>0$. Show that $f$ has a strict local minimum at $c$.
+\hint{$f'(x)$ has the sign of $x-c$ near $c$.}
+\end{exercise}
+
+\begin{exercise}[Jensen's inequality]
+\label{derivative:exr:jensen}
+Let $f$ be convex on $I$, $x_1,\dots,x_n\in I$ and $t_1,\dots,t_n\ge0$ with $\sum t_i=1$. Show
+that $f(\sum t_ix_i)\le\sum t_if(x_i)$. Deduce that
+$\bigl(\frac{x_1+\dots+x_n}n\bigr)^2\le\frac{x_1^2+\dots+x_n^2}n$.
+\end{exercise}
+
+\begin{exercise}[Convex functions are continuous]
+\label{derivative:exr:convex-continuous}
+Let $f$ be convex on an open interval $I$. Using
+\cref{derivative:lem:three-chords}, show that $f$ has left and right
+derivatives at every point, with $f'_-(x)\le f'_+(x)$, and deduce that $f$ is
+continuous. Give an example of a convex function on $[0,1]$ that is not
+continuous.
+\end{exercise}
+
+\begin{exercise}[The descent lemma]
+\label{derivative:exr:descent}
+Let $f$ be differentiable on $\R$ with $\abs{f'(x)-f'(y)}\le L\abs{x-y}$.
+(a) Show that $f(y)\le f(x)+f'(x)(y-x)+\frac L2(y-x)^2$. \hint{with $h=y-x$, show that
+$\varphi(t)=f(x+th)-f(x)-thf'(x)-\frac L2t^2h^2$ is decreasing on $[0,1]$.}
+(b) Deduce that $x^+=x-\frac1Lf'(x)$ satisfies $f(x^+)\le f(x)-\frac1{2L}f'(x)^2$.
+(c) If $f$ is bounded below and $x_{k+1}=x_k-\frac1Lf'(x_k)$, show that
+$\sum_kf'(x_k)^2<\infty$, so $f'(x_k)\to0$.
+\end{exercise}
+
+\begin{exercise}[A differential equation]
+\label{derivative:exr:ode}
+Let $f\colon\R\to\R$ be differentiable with $f'=f$ and $f(0)=0$. Show that $f=0$.
+\hint{on $[-\frac12,\frac12]$, let $M=\max\abs f$ and use the mean value theorem to show
+$M\le\frac M2$; then move the base point.} Deduce that two differentiable
+functions with $f'=f$, $g'=g$ and $f(0)=g(0)$ coincide.
+\end{exercise}
