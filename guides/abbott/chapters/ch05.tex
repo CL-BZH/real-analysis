@@ -11,7 +11,7 @@
 \toprule
 Section & Topic & The book \\
 \midrule
-5.1 & discussion: are derivatives continuous? & Exercise~\bookref{derivative:exr:one-point} \\
+5.1 & discussion: are derivatives continuous? & Theorem~\bookref{derivative:thm:darboux} \\
 5.2 & derivatives, rules, Darboux's theorem & Section~\bookref{derivative:sec:derivative},
   Theorem~\bookref{derivative:thm:darboux} \\
 5.3 & mean value theorems, L'Hospital's rule & Sections~\bookref{derivative:sec:mvt},
@@ -449,26 +449,30 @@ once $y$ is close enough (as $2^nx$ is not an integer). Given $\eps$, choose $N$
 $\sum_{n>N}2(\frac23)^n<\eps$; for $y$ close to $x$ the first $N+1$ terms are exact, and the quotient is
 within $\eps$ of $\sum_n(\frac23)^n(\pm1)$.
 
-\emph{$g_3=\sum2^{-n}h(3^nx)$: the parity argument does not apply} (with triadic
-points the quotients are no longer integers), \emph{but $g_3$ is still nowhere
-differentiable.} A different argument:
+\emph{$g_3=\sum2^{-n}h(3^nx)$: the argument works with triadic points}, although the
+quotients are no longer integers.
 \begin{itemize}
-  \item $g_3$ has period $2$, is even, and is affine on no interval. On a triadic interval
-        $I=[\frac p{3^m},\frac{p+1}{3^m}]$ the terms $n<m$ are affine (as in Exercise~5.4.7), and the rest
-        is $2^{-m}g_3(3^mx)$. So if $g_3$ were affine on an interval, it would be affine on some
-        $[p,p+1]$, hence (period $2$, evenness) on $[0,1]$. But $g_3(0)=0$, $g_3(1)=2$, while
-        $g_3(\frac13)=\frac13+\sum_{n\ge1}2^{-n}=\frac43\ne\frac23$.
-  \item Let $q(u,\tau)=\frac{g_3(u+\tau)-g_3(u)}\tau$ and
+  \item \emph{Non-triadic $x$.} Let $x_m=\frac{p_m}{3^m}<x<y_m=\frac{p_m+1}{3^m}$ and $D_m=\frac{g_3(y_m)-g_3(x_m)}{3^{-m}}$. For $n<m$, the
+        interval $[3^nx_m,3^ny_m]$ has length $3^{n-m}\le\frac13$ and ends at multiples of $3^{n-m}$, so it contains
+        no integer in its interior; $h$ has slope $\eps_n=\pm1$ there (the slope of $h$ at $3^nx$), and the term
+        contributes $3^m2^{-n}\eps_n3^{n-m}=\eps_n(\frac32)^n$. For $n\ge m$, $3^nx_m=3^{n-m}p_m$ and $3^ny_m=3^{n-m}(p_m+1)$
+        are integers with the parities of $p_m$ and $p_m+1$ ($3^{n-m}$ is odd), so $h$ changes by $\eps_m$, the slope
+        of $h$ on $[p_m,p_m+1]$; these terms contribute $3^m\sum_{n\ge m}2^{-n}\eps_m=2\eps_m(\frac32)^m$. Hence
         \[
-        F_\pm(u)=\sup\bigl\{\abs{q(u,\tau)-q(u,\sigma)}:\ \pm\tau,\pm\sigma\in[\tfrac14,\tfrac12]\bigr\}.
+          D_m=\sum_{n<m}\eps_n\bigl(\tfrac32\bigr)^n+2\eps_m\bigl(\tfrac32\bigr)^m,\qquad
+          D_m-D_{m-1}=\bigl(\tfrac32\bigr)^{m-1}(3\eps_m-\eps_{m-1}),
         \]
-        Each of $F_+$, $F_-$ is continuous in $u$ and positive (otherwise $g_3$ is affine on an
-        interval of length $\frac14$); by periodicity, each has a positive minimum. Let
-        $c>0$ be the smaller one.
-  \item Suppose $g_3'(x)=L$. Let $I$ be the triadic interval of length $3^{-m}$ containing $x$,
-        $u=3^mx\in[p,p+1]$, and take $\tau,\sigma$ in $[\frac14,\frac12]$ or $[-\frac12,-\frac14]$, on the side where
-        $u+\tau,u+\sigma$ stay in $[p,p+1]$. For $x'=x+3^{-m}\tau\in I$,
-        $\frac{g_3(x')-g_3(x)}{x'-x}=s_m+(\frac32)^mq(u,\tau)$, with $s_m$ the slope of the affine part. Choosing $\tau,\sigma$
-        with $\abs{q(u,\tau)-q(u,\sigma)}\ge\frac c2$, the two quotients at $x$ differ by at least $\frac c2(\frac32)^m\to\infty$,
-        while both should tend to $L$.
+        and $\abs{D_m-D_{m-1}}\ge2(\frac32)^{m-1}\to\infty$. So $(D_m)$ does not converge, and by Exercise~5.4.7(a) $g_3'(x)$
+        does not exist.
+  \item \emph{Triadic $x=\frac p{3^k}$} ($3\nmid p$). Let $t=3^{-m}$, $m>k$, and $\Delta_\pm=g_3(x\pm t)-g_3(x)$. For $n<k$, $3^nx$ is not an
+        integer and $h$ is linear near it, so these terms contribute opposite amounts to $\Delta_+$ and $\Delta_-$ once
+        $m$ is large. For $n\ge k$, $3^nx=3^{n-k}p$ is an integer whose parity is that of $p$; if it is even, $h$
+        increases on both sides of it (and decreases on both sides if odd), by $3^{n-m}$ for $n<m$ and by $1$
+        for $n\ge m$ (an odd shift). With $\sigma=\pm1$ according to the parity of $p$,
+        \[
+          \frac{\Delta_++\Delta_-}t=2\sigma\Bigl(\sum_{k\le n<m}\bigl(\tfrac32\bigr)^n+3^m\sum_{n\ge m}2^{-n}\Bigr),
+        \]
+        of absolute value at least $2(\frac32)^{m-1}$. If $g_3'(x)=L$ existed, $\frac{\Delta_+}t\to L$ and $\frac{\Delta_-}t\to-L$, so this
+        would tend to $0$.
 \end{itemize}
+So $g_3$ is nowhere differentiable.

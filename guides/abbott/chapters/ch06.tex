@@ -180,7 +180,8 @@ uniform.
 (a) $g_n=f-f_n$ is continuous, $g_n\ge0$, $g_n$ decreases in $n$, and $g_n\to0$ pointwise. (b)
 $K_n=\{g_n\ge\eps\}$ is closed in $K$, hence compact, and $K_{n+1}\subseteq K_n$. Their intersection is
 empty, since $g_n(x)\to0$. By Proposition~\bookref{topology:prop:nested} some $K_N$ is empty;
-then $0\le g_n<\eps$ on $K$ for $n\ge N$. (Book: Theorem~\bookref{function-series:thm:dini}.)
+then $0\le g_n<\eps$ on $K$ for $n\ge N$. (Book: Theorem~\bookref{function-series:thm:dini}, stated for decreasing sequences;
+apply it to $-f_n$.)
 
 \begin{abexercise}{6.2.12}{The Cantor function}
 $f_0(x)=x$, and $f_{n+1}=\frac12f_n(3x)$ on $[0,\frac13]$, $\frac12$ on $(\frac13,\frac23)$, $\frac12+\frac12f_n(3x-2)$ on $[\frac23,1]$. (a)
@@ -344,8 +345,9 @@ criterion. (c) False: the constants $f_n=\frac{(-1)^n}n$.
 (a) $g=\sum2^{-n}\cos(2^nx)$ is continuous. (b) What does term-by-term differentiation give?
 \end{abexercise}
 \solutionhead
-(a) $M$-test with $M_n=2^{-n}$. (b) Nothing: the differentiated series $-\sum\sin(2^nx)$ does not
-even have terms tending to $0$, so the theorem does not apply.
+(a) $M$-test with $M_n=2^{-n}$. (b) Nothing: the terms $\sin(2^nx)$ of the differentiated series do
+not tend to $0$ uniformly on any interval (their supremum there is $1$ for large $n$), so the
+differentiated series does not converge uniformly on any interval and the theorem does not apply.
 
 \begin{abexercise}{6.4.4}{}
 Where does $\sum\frac{x^{2n}}{1+x^{2n}}$ converge, and is the sum continuous there?
@@ -377,11 +379,11 @@ $f=\sum\frac{\sin kx}{k^3}$: (a) $f'$ exists and is continuous; (b) is $f$ twice
 \end{abexercise}
 \solutionhead
 (a) $\sum\frac{\cos kx}{k^2}$ converges uniformly ($M$-test) and $f(0)$ converges, so $f'=\sum\frac{\cos kx}{k^2}$, a
-uniform limit of continuous functions. (b) The theorem cannot be used: $-\sum\frac{\sin kx}k$ does
-not converge uniformly (its terms are not dominated by a summable sequence, and it
-converges to a discontinuous function). In fact $f$ is not twice differentiable at $0$: the
-classical Fourier expansion $\sum\frac{\cos kx}{k^2}=\frac{\pi^2}6-\frac{\pi x}2+\frac{x^2}4$ on $[0,2\pi]$ (the book's
-\bookch{ch:fourier}) shows that $f'$ is even, with right derivative $-\frac\pi2$ and left derivative $\frac\pi2$ at $0$.
+uniform limit of continuous functions. (b) The theorem cannot be used near $0$: $-\sum\frac{\sin kx}k$ does
+not converge uniformly on any interval around $0$, because its sum is discontinuous at $0$
+(away from the multiples of $2\pi$ it does converge uniformly, and there $f$ is twice differentiable). In fact $f$ is not twice differentiable at $0$: the
+classical Fourier expansion $\sum\frac{\cos kx}{k^2}=\frac{\pi^2}6-\frac{\pi x}2+\frac{x^2}4$ on $[0,2\pi]$ (from the Fourier
+series of $x^2$, the book's Exercise~\bookref{fourier:exr:parity}, at $x-\pi$) shows that $f'$ is even, with right derivative $-\frac\pi2$ and left derivative $\frac\pi2$ at $0$.
 
 \begin{abexercise}{6.4.8}{}
 Study $f=\sum\frac{\sin(x/k)}k$.
@@ -419,7 +421,9 @@ $g(x)=x-\frac{x^2}2+\frac{x^3}3-\cdots$: (a) where defined and continuous; can i
 converges at $1$ (alternating series) and diverges at $-1$ (minus the harmonic series). On
 $(-1,1]$ it is continuous by Abel's theorem (Theorem~\bookref{function-series:thm:abel}). It
 diverges for $\abs x>1$: convergence at such $x$ would give absolute convergence on $(-\abs x,\abs x)\ni-1$.
-(b) On $(-1,1)$, $g'(x)=\sum(-1)^{n+1}x^{n-1}=\frac1{1+x}$ (so $g=\log(1+x)$). The differentiated series diverges at $1$.
+(b) On $(-1,1)$, $g'(x)=\sum(-1)^{n+1}x^{n-1}=\frac1{1+x}$ (so $g=\log(1+x)$). The differentiated series diverges at $1$;
+nevertheless $g=\log(1+x)$ on $(-1,1]$ by Abel's theorem, so the left derivative $g'(1)=\frac12$ exists:
+term-by-term differentiation simply gives no information at the endpoint.
 
 \begin{abexercise}{6.5.2}{Coefficients}
 Find $\sum a_nx^n$ that: (a) converges on $\R$; (b) diverges everywhere; (c) converges absolutely
@@ -531,7 +535,9 @@ giving $n!a_n$.
 Show $1-\frac12+\frac13-\cdots=\log2$ with Lagrange's remainder.
 \end{abexercise}
 \solutionhead
-For $f=\log(1+x)$, $f^{(N+1)}(t)=\frac{(-1)^NN!}{(1+t)^{N+1}}$. At $x=1$, $\abs{E_N(1)}=\frac{N!}{(N+1)!(1+c)^{N+1}}\le\frac1{N+1}\to0$, with
+Lagrange's theorem is stated for $x$ inside the interval of convergence $(-1,1)$, but its proof only
+uses that $f$ is $N+1$ times differentiable on an interval containing $[0,x]$; $\log(1+x)$ is, on $(-1,\infty)$, so
+the formula also holds at $x=1$. For $f=\log(1+x)$, $f^{(N+1)}(t)=\frac{(-1)^NN!}{(1+t)^{N+1}}$. At $x=1$, $\abs{E_N(1)}=\frac{N!}{(N+1)!(1+c)^{N+1}}\le\frac1{N+1}\to0$, with
 $c\in(0,1)$. (Book: Example~\bookref{function-series:ex:log2}.)
 
 \begin{abexercise}{6.6.5}{}
