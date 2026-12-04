@@ -1,0 +1,713 @@
+% Chapter 4: Series
+\chapter{Series}
+\label{ch:series}
+\chaptersubtitle{Infinite sums, convergence tests and rearrangements}
+
+\begin{chapterintro}
+An infinite sum $a_1+a_2+a_3+\cdots$ is defined as the limit of its partial
+sums, so everything in \cref{ch:sequences} applies. What is new is a
+toolkit of \emph{tests} that decide convergence from the terms, and a
+surprise: for some series the sum depends on the order of the terms. Series
+of non-negative terms behave like finite sums; absolutely convergent series
+can be rearranged and multiplied freely; conditionally convergent series
+can be rearranged to have any sum at all.
+
+You will learn:
+\begin{itemize}
+  \item the geometric series, the term test and the Cauchy criterion for
+        series;
+  \item comparison, condensation, root and ratio tests, and the $p$-series;
+  \item why $e=\sum\frac1{k!}$ and why $e$ is irrational;
+  \item absolute and conditional convergence, and the alternating series test;
+  \item rearrangements (Riemann's theorem) and the Cauchy product.
+\end{itemize}
+\prerequisites{\cref{ch:sequences}: limits, monotone convergence,
+$\limsup$, the Cauchy criterion.}
+\end{chapterintro}
+
+% =====================================================================
+\section{Convergence of series}
+\label{series:sec:convergence}
+% =====================================================================
+
+\begin{definition}[Series]
+\label{series:def:series}
+Let $(a_n)$ be a sequence. The \emph{series} $\sum_{n=1}^\infty a_n$ is the
+sequence of \emph{partial sums} $s_n=a_1+\dots+a_n$. The series
+\emph{converges} to $S$, and we write $\sum_{n=1}^\infty a_n=S$, if $s_n\to S$;
+otherwise it \emph{diverges}. If $s_n\to\infty$ we write $\sum a_n=\infty$.
+\end{definition}
+
+The symbol $\sum a_n$ thus stands both for the series and, when it converges,
+for its sum. Series starting at $n=0$ or elsewhere are treated in the same
+way; changing finitely many terms does not affect convergence (it changes
+the sum, of course).
+
+\begin{proposition}[Geometric series]
+\label{series:prop:geometric}
+For $\abs r<1$, $\sum_{n=0}^\infty r^n=\frac1{1-r}$. For $\abs r\ge1$ the series
+diverges.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: the partial sums.} For $r\ne1$, multiplying
+$s_n=1+r+\dots+r^n$ by $1-r$ telescopes: $(1-r)s_n=1-r^{n+1}$, so
+$s_n=\frac{1-r^{n+1}}{1-r}$.
+
+\emph{Step 2: the limit.} If $\abs r<1$, then $r^{n+1}\to0$
+(\cref{sequences:prop:standard}), so $s_n\to\frac1{1-r}$. If $\abs r\ge1$, the
+terms $r^n$ do not tend to $0$, and the series diverges by
+\cref{series:thm:term-test} below.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=4]
+  \draw (0,0) rectangle (1,1);
+  \fill[blue!25] (0,0) rectangle (0.5,1);
+  \fill[blue!40] (0.5,0) rectangle (1,0.5);
+  \fill[blue!55] (0.5,0.5) rectangle (0.75,1);
+  \fill[blue!70] (0.75,0.5) rectangle (1,0.75);
+  \fill[blue!85] (0.75,0.75) rectangle (0.875,1);
+  \fill[blue!95!black] (0.875,0.75) rectangle (1,0.875);
+  \draw (0.5,0) -- (0.5,1) (0.5,0.5) -- (1,0.5) (0.75,0.5) -- (0.75,1)
+        (0.75,0.75) -- (1,0.75) (0.875,0.75) -- (0.875,1) (0.875,0.875) -- (1,0.875);
+  \node at (0.25,0.5) {$\frac12$};
+  \node at (0.75,0.25) {$\frac14$};
+  \node at (0.625,0.75) {$\frac18$};
+  \node[white] at (0.875,0.625) {\tiny$\frac1{16}$};
+\end{tikzpicture}
+\caption{$\frac12+\frac14+\frac18+\cdots=1$: each term fills half of what
+remains of the unit square.}
+\label{series:fig:geometric}
+\end{figure}
+
+\begin{theorem}[Cauchy criterion for series]
+\label{series:thm:cauchy}
+$\sum a_n$ converges if and only if for every $\eps>0$ there is $N$ such that
+$\abs{a_{m+1}+a_{m+2}+\dots+a_n}<\eps$ for all $n>m\ge N$.
+\end{theorem}
+
+\begin{proof}
+The sum $a_{m+1}+\dots+a_n$ is $s_n-s_m$, so the condition says that $(s_n)$ is
+Cauchy. Apply \cref{sequences:thm:cauchy}.
+\end{proof}
+
+\begin{theorem}[Term test]
+\label{series:thm:term-test}
+If $\sum a_n$ converges, then $a_n\to0$.
+\end{theorem}
+
+\begin{proof}
+If $s_n\to S$, then also $s_{n-1}\to S$, so $a_n=s_n-s_{n-1}\to S-S=0$.
+\end{proof}
+
+\begin{example}[The harmonic series]
+\label{series:ex:harmonic}
+$\sum\frac1n=\infty$, although $\frac1n\to0$. Group the terms in blocks of
+lengths $1,2,4,8,\dots$:
+\[
+  s_{2^k}=1+\tfrac12+\bigl(\tfrac13+\tfrac14\bigr)
+  +\bigl(\tfrac15+\dots+\tfrac18\bigr)+\dots
+  +\bigl(\tfrac1{2^{k-1}+1}+\dots+\tfrac1{2^k}\bigr).
+\]
+Each bracket has $2^{j-1}$ terms, each at least $\frac1{2^j}$, so each bracket is
+at least $\frac12$, and $s_{2^k}\ge1+\frac k2$. Since $(s_n)$ is increasing, it is
+unbounded, and $s_n\to\infty$ by \cref{sequences:thm:monotone}.
+\end{example}
+
+\begin{pitfall}
+The term test only detects divergence. $a_n\to0$ is necessary for
+convergence but, as the harmonic series shows, far from sufficient.
+\end{pitfall}
+
+\begin{proposition}[Linearity]
+\label{series:prop:linear}
+If $\sum a_n=A$ and $\sum b_n=B$, then $\sum(ca_n+b_n)=cA+B$ for every $c\in\R$.
+\end{proposition}
+
+\begin{proof}
+The partial sums of $\sum(ca_n+b_n)$ are $cs_n+t_n$, where $s_n,t_n$ are those of
+$\sum a_n,\sum b_n$; apply \cref{sequences:thm:algebra}.
+\end{proof}
+
+% =====================================================================
+\section{Series of non-negative terms}
+\label{series:sec:nonnegative}
+% =====================================================================
+
+If $a_n\ge0$, the partial sums increase, so by \cref{sequences:thm:monotone}
+the series converges if and only if its partial sums are bounded; otherwise
+$\sum a_n=\infty$. All tests in this section rest on this remark.
+
+\begin{theorem}[Comparison test]
+\label{series:thm:comparison}
+Let $0\le a_n\le b_n$ for all $n$ (or for all $n$ from some point on).
+\begin{enumerate}
+  \item If $\sum b_n$ converges, so does $\sum a_n$, and $\sum a_n\le\sum b_n$.
+  \item If $\sum a_n$ diverges, so does $\sum b_n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) The partial sums satisfy $s_n\le t_n\le\sum b_k$, so $(s_n)$ is bounded and
+converges, and $\lim s_n\le\lim t_n$ by \cref{sequences:thm:order}. (ii) is
+the contrapositive of (i). If the inequality only holds for $n\ge N$, apply
+this to the tails starting at $N$.
+\end{proof}
+
+\begin{corollary}[Limit comparison test]
+\label{series:cor:limit-comparison}
+Let $a_n\ge0$, $b_n>0$, and $\frac{a_n}{b_n}\to L$ with $0<L<\infty$. Then
+$\sum a_n$ and $\sum b_n$ converge or diverge together.
+\end{corollary}
+
+\begin{proof}
+With tolerance $\frac L2$, there is $N$ such that $\frac L2b_n\le a_n\le\frac{3L}2b_n$
+for $n\ge N$. Apply \cref{series:thm:comparison} to each inequality, with
+\cref{series:prop:linear} for the constant factors.
+\end{proof}
+
+\begin{theorem}[Cauchy condensation test]
+\label{series:thm:condensation}
+Let $(a_n)$ be decreasing with $a_n\ge0$. Then $\sum_{n=1}^\infty a_n$ converges if
+and only if $\sum_{k=0}^\infty2^ka_{2^k}$ converges.
+\end{theorem}
+
+\begin{proof}
+Let $s_n=a_1+\dots+a_n$ and $t_k=a_1+2a_2+4a_4+\dots+2^ka_{2^k}$. Both are
+increasing, so it suffices to show that one is bounded if and only if the
+other is.
+
+\emph{Step 1: $s$ is bounded by $t$.} Group the terms of $s_{2^{k+1}-1}$ in
+blocks starting at powers of $2$, and bound each term of a block by its
+first term (the sequence decreases):
+\begin{align*}
+  s_{2^{k+1}-1}&=a_1+(a_2+a_3)+(a_4+\dots+a_7)+\dots
+  +(a_{2^k}+\dots+a_{2^{k+1}-1})\\
+  &\le a_1+2a_2+4a_4+\dots+2^ka_{2^k}=t_k.
+\end{align*}
+\emph{Step 2: $t$ is bounded by $s$.} Now group in blocks ending at powers of
+$2$, and bound each term by the last term of its block:
+\begin{align*}
+  s_{2^k}&=a_1+a_2+(a_3+a_4)+\dots+(a_{2^{k-1}+1}+\dots+a_{2^k})\\
+  &\ge\tfrac12a_1+a_2+2a_4+\dots+2^{k-1}a_{2^k}=\tfrac12t_k.
+\end{align*}
+\emph{Step 3: conclude.} If $(t_k)$ is bounded by $T$, then every $s_n$ is at
+most $s_{2^{k+1}-1}\le T$ for $2^{k+1}-1\ge n$. If $(s_n)$ is bounded by $S$, then
+$t_k\le2s_{2^k}\le2S$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[xscale=0.75,yscale=3]
+  \draw[->] (0,0) -- (16.6,0) node[right] {$n$};
+  \draw[->] (0,0) -- (0,1.1);
+  \foreach \n in {1,...,16}{
+    \pgfmathsetmacro{\h}{1/\n}
+    \fill[blue!40] (\n-1+0.1,0) rectangle (\n-0.1,\h);
+    \node[below] at (\n-0.5,0) {\tiny\n};}
+  \foreach \a/\b/\c in {1/2/1,2/4/2,4/8/4,8/16/8}{
+    \pgfmathsetmacro{\hh}{1/\b}
+    \draw[red!70!black,very thick] (\a,\hh) -- (\a+\c,\hh);}
+\end{tikzpicture}
+\caption{Condensation for $a_n=\frac1n$: on the block from $n=2^{j-1}+1$ to
+$2^j$ (red), every term is at least the last one, $\frac1{2^j}$; so each block
+contributes at least $2^{j-1}\cdot\frac1{2^j}=\frac12$.}
+\label{series:fig:condensation}
+\end{figure}
+
+\begin{corollary}[$p$-series]
+\label{series:cor:p-series}
+For rational $p$, $\sum\frac1{n^p}$ converges if and only if $p>1$. (Real
+exponents are defined in \cref{ch:elementary}; the statement and proof then
+hold for all real $p$.)
+\end{corollary}
+
+\begin{proof}
+If $p\le0$ the terms do not tend to $0$. If $p>0$, $a_n=n^{-p}$ is decreasing and
+positive, and $2^ka_{2^k}=2^k2^{-kp}=(2^{1-p})^k$. This geometric series
+converges if and only if $2^{1-p}<1$, that is, $p>1$
+(\cref{series:prop:geometric}).
+\end{proof}
+
+% =====================================================================
+\section{Root and ratio tests}
+\label{series:sec:root-ratio}
+% =====================================================================
+
+The geometric series is the yardstick: these tests compare $\sum a_n$ with
+$\sum q^n$.
+
+\begin{theorem}[Root test]
+\label{series:thm:root}
+Let $\alpha=\limsup_{n\to\infty}\abs{a_n}^{1/n}\in[0,\infty]$.
+\begin{enumerate}
+  \item If $\alpha<1$, then $\sum\abs{a_n}$ converges (so $\sum a_n$ converges,
+        by \cref{series:thm:absolute} below).
+  \item If $\alpha>1$, then $\sum a_n$ diverges.
+\end{enumerate}
+If $\alpha=1$ the test is inconclusive.
+\end{theorem}
+
+\begin{proof}
+(i) \emph{Step 1: a geometric bound.} Choose $q$ with $\alpha<q<1$. The tail
+suprema $u_n=\sup_{k\ge n}\abs{a_k}^{1/k}$ decrease to $\alpha$, so $u_N<q$ for some
+$N$, and then $\abs{a_n}^{1/n}<q$, that is $\abs{a_n}<q^n$, for $n\ge N$.
+
+\emph{Step 2: compare.} $\sum q^n$ converges, so $\sum\abs{a_n}$ converges by
+\cref{series:thm:comparison}.
+
+(ii) If $\alpha>1$ (or $\alpha=\infty$), then $\abs{a_n}^{1/n}>1$, that is $\abs{a_n}>1$,
+for infinitely many $n$: for finite $\alpha$ by
+\cref{sequences:prop:limsup}(ii), and for $\alpha=\infty$ because the sequence is
+not bounded above. So $a_n\not\to0$, and the series diverges by the term
+test.
+
+\emph{Inconclusive at $1$.} For both $\sum\frac1n$ and $\sum\frac1{n^2}$, $\alpha=1$
+by \cref{sequences:prop:standard}(iii); the first diverges and the second
+converges.
+\end{proof}
+
+\begin{theorem}[Ratio test]
+\label{series:thm:ratio}
+Let $a_n\ne0$ for all $n$.
+\begin{enumerate}
+  \item If $\limsup\abs{\frac{a_{n+1}}{a_n}}<1$, then $\sum\abs{a_n}$ converges.
+  \item If $\abs{\frac{a_{n+1}}{a_n}}\ge1$ for all $n$ from some point on (in
+        particular if $\liminf\abs{\frac{a_{n+1}}{a_n}}>1$), then $\sum a_n$
+        diverges.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Choose $q$ with $\limsup\abs{a_{n+1}/a_n}<q<1$. As in the root test, there is
+$N$ with $\abs{a_{n+1}}\le q\abs{a_n}$ for $n\ge N$. By induction
+$\abs{a_n}\le\abs{a_N}q^{n-N}$ for $n\ge N$, and $\sum\abs{a_N}q^{-N}q^n$ converges.
+Apply the comparison test.
+
+(ii) From some $N$ on, $\abs{a_n}\ge\abs{a_N}>0$, so $a_n\not\to0$.
+\end{proof}
+
+\begin{example}[Using the tests]
+\label{series:ex:tests}
+(i) $\sum\frac{n^3}{2^n}$ converges: the ratio is
+$\frac{(n+1)^3}{2n^3}\to\frac12$. (ii) $\sum\frac{x^n}{n!}$ converges absolutely
+for every $x\in\R$: the ratio is $\frac{\abs x}{n+1}\to0$. (iii)
+$\sum\frac{n}{n^2+1}$ diverges, by limit comparison with $\sum\frac1n$ (the
+quotient of the terms tends to $1$).
+\end{example}
+
+\begin{proposition}[$e$ as a series]
+\label{series:prop:e}
+$e=\sum_{k=0}^\infty\frac1{k!}$, and $0<e-\sum_{k=0}^n\frac1{k!}<\frac1{n\cdot n!}$ for
+$n\ge1$.
+\end{proposition}
+
+\begin{proof}
+Let $s_n=\sum_{k=0}^n\frac1{k!}$ and $e_n=(1+\frac1n)^n$. The series converges by
+\cref{series:ex:tests}(ii) with $x=1$; let $s$ be its sum.
+
+\emph{Step 1: $e\le s$.} Step~3 of \cref{sequences:ex:e} shows $e_n\le s_n\le s$;
+let $n\to\infty$.
+
+\emph{Step 2: $e\ge s$.} Fix $m$. For $n\ge m$, dropping the terms with $k>m$ in
+Step~1 of \cref{sequences:ex:e},
+\[
+  e_n\ge\sum_{k=0}^m\frac1{k!}\Bigl(1-\frac1n\Bigr)\cdots\Bigl(1-\frac{k-1}n\Bigr).
+\]
+Let $n\to\infty$: the right side, a finite sum of products of finitely many
+factors tending to $1$, tends to $s_m$. So $e\ge s_m$ for every $m$, and $e\ge s$.
+
+\emph{Step 3: the tail.} For $n\ge1$,
+\begin{align*}
+  e-s_n&=\frac1{(n+1)!}\Bigl(1+\frac1{n+2}+\frac1{(n+2)(n+3)}+\cdots\Bigr)\\
+  &<\frac1{(n+1)!}\sum_{j=0}^\infty\frac1{(n+1)^j}
+  =\frac1{(n+1)!}\cdot\frac{n+1}n=\frac1{n\cdot n!},
+\end{align*}
+the inequality being strict because $\frac1{(n+2)(n+3)}<\frac1{(n+1)^2}$.
+\end{proof}
+
+\begin{theorem}[$e$ is irrational]
+\label{series:thm:e-irrational}
+The number $e$ is irrational.
+\end{theorem}
+
+\begin{proof}
+Suppose $e=\frac pq$ with $p,q\in\N$. Multiply the inequality of
+\cref{series:prop:e} with $n=q$ by $q!$:
+\[
+  0<q!\,e-q!\sum_{k=0}^q\frac1{k!}<\frac1q\le1.
+\]
+But $q!\,e=(q-1)!\,p$ and each $\frac{q!}{k!}$ with $k\le q$ is an integer, so the
+middle term is an integer strictly between $0$ and $1$: a contradiction.
+\end{proof}
+
+% =====================================================================
+\section{Absolute and conditional convergence}
+\label{series:sec:absolute}
+% =====================================================================
+
+\begin{definition}[Absolute convergence]
+\label{series:def:absolute}
+$\sum a_n$ \emph{converges absolutely} if $\sum\abs{a_n}$ converges, and
+\emph{converges conditionally} if it converges but not absolutely.
+\end{definition}
+
+\begin{theorem}[Absolute convergence implies convergence]
+\label{series:thm:absolute}
+If $\sum\abs{a_n}$ converges, so does $\sum a_n$, and
+$\abs{\sum a_n}\le\sum\abs{a_n}$.
+\end{theorem}
+
+\begin{proof}
+By the triangle inequality,
+$\abs{a_{m+1}+\dots+a_n}\le\abs{a_{m+1}}+\dots+\abs{a_n}$. The right side is
+small for $n>m\ge N$ by the Cauchy criterion for $\sum\abs{a_n}$
+(\cref{series:thm:cauchy}), hence so is the left, and $\sum a_n$ converges by
+the same criterion. The inequality follows from $\abs{s_n}\le\sum_{k\le n}\abs{a_k}$
+by letting $n\to\infty$.
+\end{proof}
+
+\begin{theorem}[Alternating series test]
+\label{series:thm:alternating}
+Let $(a_n)$ be decreasing with $a_n\to0$ (so $a_n\ge0$). Then
+$\sum_{n=1}^\infty(-1)^{n+1}a_n=a_1-a_2+a_3-\cdots$ converges, and its sum $S$
+satisfies $\abs{S-s_n}\le a_{n+1}$ for every $n$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: even partial sums increase.}
+$s_{2n+2}-s_{2n}=a_{2n+1}-a_{2n+2}\ge0$.
+
+\emph{Step 2: odd partial sums decrease.}
+$s_{2n+1}-s_{2n-1}=-a_{2n}+a_{2n+1}\le0$.
+
+\emph{Step 3: they are nested.} $s_{2n+1}-s_{2n}=a_{2n+1}\ge0$, so
+$s_2\le s_{2n}\le s_{2n+1}\le s_1$.
+
+\emph{Step 4: a common limit.} By monotone convergence, $s_{2n}\to L$ and
+$s_{2n+1}\to L'$; and $L'-L=\lim a_{2n+1}=0$. Given $\eps>0$, both the even and the
+odd partial sums are within $\eps$ of $L$ from some index on, so $s_n\to S=L$.
+
+\emph{Step 5: the error.} By Steps~1--3, $S$ lies between any two consecutive
+partial sums $s_n$ and $s_{n+1}$ (\cref{series:fig:alternating}). Hence
+$\abs{S-s_n}\le\abs{s_{n+1}-s_n}=a_{n+1}$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=5cm,xmin=0,xmax=13,ymin=0.4,ymax=1.05,
+  axis lines=left,xlabel={$n$},ytick={0.6931},yticklabels={$S$},
+  xtick={1,...,12}]
+  \draw[dashed] (axis cs:0,0.6931) -- (axis cs:13,0.6931);
+  \addplot[blue!70!black,mark=*,mark size=1.5pt] coordinates {(1,1.0) (2,0.5)
+    (3,0.8333) (4,0.5833) (5,0.7833) (6,0.6167) (7,0.7595) (8,0.6345)
+    (9,0.7456) (10,0.6456) (11,0.7365) (12,0.6532)};
+\end{axis}
+\end{tikzpicture}
+\caption{Partial sums of $1-\frac12+\frac13-\frac14+\cdots$: the odd ones
+decrease, the even ones increase, and the sum $S$ lies between any two
+consecutive ones. (We shall see in \cref{ch:elementary} that $S=\log2$.)}
+\label{series:fig:alternating}
+\end{figure}
+
+\begin{example}[Conditional convergence]
+\label{series:ex:alt-harmonic}
+The alternating harmonic series $\sum\frac{(-1)^{n+1}}n$ converges by
+\cref{series:thm:alternating}, but not absolutely
+(\cref{series:ex:harmonic}): it converges conditionally.
+\end{example}
+
+% =====================================================================
+\section{Rearrangements}
+\label{series:sec:rearrangements}
+% =====================================================================
+
+\begin{definition}[Rearrangement]
+\label{series:def:rearrangement}
+A \emph{rearrangement} of $\sum a_n$ is a series $\sum_{k=1}^\infty a_{f(k)}$, where
+$f\colon\N\to\N$ is a bijection.
+\end{definition}
+
+\begin{theorem}[Rearranging absolutely convergent series]
+\label{series:thm:rearrange-absolute}
+If $\sum a_n$ converges absolutely to $S$, every rearrangement converges
+absolutely to $S$.
+\end{theorem}
+
+\begin{proof}
+Let $f$ be a bijection, $b_k=a_{f(k)}$, $s_n=\sum_{j\le n}a_j$ and
+$t_m=\sum_{k\le m}b_k$.
+
+\emph{Step 1: absolute convergence.} For each $m$, the indices
+$f(1),\dots,f(m)$ are distinct, so $\sum_{k\le m}\abs{b_k}\le\sum_{j=1}^\infty\abs{a_j}$.
+The partial sums of $\sum\abs{b_k}$ are bounded.
+
+\emph{Step 2: a small tail.} Let $\eps>0$. Choose $N$ with
+$\sum_{j>N}\abs{a_j}<\frac\eps2$; then also
+$\abs{S-s_N}\le\sum_{j>N}\abs{a_j}<\frac\eps2$.
+
+\emph{Step 3: wait until $a_1,\dots,a_N$ have appeared.} Let
+$M=\max\{f^{-1}(1),\dots,f^{-1}(N)\}$. For $m\ge M$, the sum $t_m$ contains
+$a_1,\dots,a_N$, so $t_m-s_N$ is a sum of distinct terms $a_j$ with $j>N$, and
+$\abs{t_m-s_N}\le\sum_{j>N}\abs{a_j}<\frac\eps2$.
+
+\emph{Step 4: conclude.} For $m\ge M$, $\abs{t_m-S}\le\abs{t_m-s_N}+\abs{s_N-S}<\eps$.
+\end{proof}
+
+\begin{theorem}[Riemann's rearrangement theorem]
+\label{series:thm:riemann}
+If $\sum a_n$ converges conditionally, then for every $T\in\R$ some
+rearrangement of $\sum a_n$ converges to $T$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: two divergent halves.} Let $p_1,p_2,\dots$ be the terms with
+$a_n\ge0$ and $-q_1,-q_2,\dots$ those with $a_n<0$, each list in its original
+order. Both $\sum p_k$ and $\sum q_k$ diverge. Indeed, if, say, $\sum p_k$ had
+bounded partial sums, then since every partial sum of $\sum a_n$ equals a
+partial sum of $\sum p_k$ minus one of $\sum q_k$, the partial sums of $\sum q_k$
+would be bounded too (the $a_n$ partial sums being bounded), and then those
+of $\sum\abs{a_n}$, which are sums of partial sums of the two, would be
+bounded: against conditional convergence. In particular both lists are
+infinite, and $p_k\to0$, $q_k\to0$ because $a_n\to0$.
+
+\emph{Step 2: the construction.} Take terms $p_1,p_2,\dots$ until the running
+total first exceeds $T$; then terms $-q_1,-q_2,\dots$ until it is first $\le T$;
+then the next $p$'s until it exceeds $T$; and so on. Each stage ends after
+finitely many terms because the remaining $p$'s (or $q$'s) have an infinite
+sum, and each stage uses at least one term. So every $p_k$ and every $q_k$ is
+eventually used, exactly once: the result is a rearrangement.
+
+\emph{Step 3: the error.} At the end of a stage, the total differs from $T$ by
+at most the last term added. During a stage, the total lies between the value
+at the end of the previous stage and $T$, or just past $T$ by at most the
+current term. So, after the $j$-th stage, every partial sum is within
+$\max(c_j,c_{j+1})$ of $T$, where $c_j$ is the last term (in absolute value)
+added in stage $j$.
+
+\emph{Step 4: conclude.} The last terms $c_j$ are terms $p_k$ or $q_k$ with
+indices tending to infinity, so $c_j\to0$. Hence the partial sums of the
+rearrangement tend to $T$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=5.5cm,xmin=0,xmax=61,ymin=0.95,ymax=1.6,
+  axis lines=left,xlabel={terms used},ytick={1,1.5},yticklabels={$1$,$T$}]
+  \draw[dashed] (axis cs:0,1.5) -- (axis cs:61,1.5);
+  \addplot[blue!70!black,mark=*,mark size=1pt] coordinates {(1,1.0) (2,1.333)
+  (3,1.533) (4,1.033) (5,1.176) (6,1.287) (7,1.378) (8,1.455) (9,1.522)
+  (10,1.272) (11,1.331) (12,1.383) (13,1.431) (14,1.474) (15,1.514) (16,1.348)
+  (17,1.385) (18,1.419) (19,1.451) (20,1.482) (21,1.51) (22,1.385) (23,1.412)
+  (24,1.438) (25,1.462) (26,1.486) (27,1.508) (28,1.408) (29,1.429) (30,1.45)
+  (31,1.469) (32,1.488) (33,1.506) (34,1.423) (35,1.44) (36,1.457) (37,1.474)
+  (38,1.49) (39,1.505) (40,1.434) (41,1.449) (42,1.463) (43,1.477) (44,1.491)
+  (45,1.504) (46,1.442) (47,1.455) (48,1.467) (49,1.48) (50,1.492) (51,1.503)
+  (52,1.448) (53,1.459) (54,1.471) (55,1.482) (56,1.492) (57,1.503) (58,1.453)
+  (59,1.463) (60,1.473)};
+\end{axis}
+\end{tikzpicture}
+\caption{The terms of $1-\frac12+\frac13-\cdots$ rearranged by the recipe of
+\cref{series:thm:riemann} with $T=1.5$: odd reciprocals are added until the
+total passes $T$, then one even reciprocal is subtracted, and so on.}
+\label{series:fig:riemann}
+\end{figure}
+
+\begin{keyidea}
+Absolutely convergent series behave like finite sums: the order of the terms
+does not matter. Conditionally convergent series converge only thanks to
+cancellation, and the amount of cancellation depends on the order.
+\end{keyidea}
+
+% =====================================================================
+\section{Products of series}
+\label{series:sec:products}
+% =====================================================================
+
+Multiplying two series term by term produces all products $a_ib_j$, which
+must be arranged in a single sequence. Grouping them along the diagonals
+$i+j=n$ is natural for power series, since $a_ix^i\cdot b_jx^j$ then has degree
+$n$.
+
+\begin{theorem}[Cauchy product]
+\label{series:thm:cauchy-product}
+Let $\sum_{n\ge0}a_n=A$ and $\sum_{n\ge0}b_n=B$ converge absolutely, and put
+$c_n=\sum_{i=0}^na_ib_{n-i}$. Then $\sum_{n\ge0}c_n$ converges absolutely to $AB$.
+\end{theorem}
+
+\begin{proof}
+Let $A_N,B_N,C_N$ be the partial sums up to index $N$, and
+$\alpha=\sum\abs{a_i}$, $\beta=\sum\abs{b_j}$.
+
+\emph{Step 1: absolute convergence.}
+$\sum_{n\le N}\abs{c_n}\le\sum_{i+j\le N}\abs{a_i}\abs{b_j}\le\alpha\beta$.
+
+\emph{Step 2: square minus triangle.} $A_NB_N$ is the sum of $a_ib_j$ over the
+square $0\le i,j\le N$, and $C_N$ over the triangle $i+j\le N$
+(\cref{series:fig:cauchy-product}). The difference is a sum over pairs with
+$i,j\le N$ and $i+j>N$; for these, $i>\frac N2$ or $j>\frac N2$. Hence
+\[
+  \abs{A_NB_N-C_N}\le\Bigl(\sum_{i>N/2}\abs{a_i}\Bigr)\beta
+  +\alpha\Bigl(\sum_{j>N/2}\abs{b_j}\Bigr).
+\]
+\emph{Step 3: conclude.} The tails tend to $0$ as $N\to\infty$, so
+$C_N-A_NB_N\to0$, and $C_N\to AB$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.55]
+  \foreach \i in {0,...,6} \foreach \j in {0,...,6}{
+    \pgfmathtruncatemacro{\s}{\i+\j}
+    \ifnum\s>6 \fill[red!60] (\i,\j) circle (4pt);
+    \else \fill[blue!70!black] (\i,\j) circle (4pt); \fi}
+  \draw[->] (-0.5,0) -- (7.3,0) node[right] {$i$};
+  \draw[->] (0,-0.5) -- (0,7.3) node[above] {$j$};
+  \draw[dashed] (-0.3,6.3) -- (6.3,-0.3);
+  \draw[dotted] (3,-0.5) -- (3,7) (-0.5,3) -- (7,3);
+  \node[below] at (3,-0.5) {$\frac N2$};
+  \node[left] at (-0.5,3) {$\frac N2$};
+\end{tikzpicture}
+\caption{The products $a_ib_j$ in the square $i,j\le N$ (here $N=6$): $C_N$
+collects the blue ones ($i+j\le N$); the red ones, which make up $A_NB_N-C_N$,
+all have $i>\frac N2$ or $j>\frac N2$.}
+\label{series:fig:cauchy-product}
+\end{figure}
+
+\begin{mlthread}[Discounting and step sizes]
+Two series run through reinforcement learning and stochastic optimisation.
+The discounted return $\sum_{t\ge0}\gamma^tr_t$ with rewards $\abs{r_t}\le R$ and
+$0\le\gamma<1$ converges absolutely by comparison with $R\sum\gamma^t=\frac R{1-\gamma}$,
+which is why the discount factor is there. And the Robbins--Monro conditions
+for stochastic gradient descent ask the step sizes $\eta_t>0$ to satisfy
+$\sum\eta_t=\infty$ (the iterates can travel any distance) and
+$\sum\eta_t^2<\infty$ (the accumulated noise stays bounded); $\eta_t=\frac1t$ is
+the textbook choice, by \cref{series:ex:harmonic,series:cor:p-series}.
+\end{mlthread}
+
+\begin{sources}
+\textbf{Sasane.} Section~6.1 (series, the term test, geometric and harmonic
+series) and Section~6.2 (absolute convergence; rearrangements in~6.2.1; the
+comparison, ratio and root tests in~6.2.2).
+\textbf{Abbott.} Section~2.7 (properties of series, the tests, rearrangements
+of absolutely convergent series) and Section~2.8 (double sums and the Cauchy
+product); Section~2.1 opens the book with the rearrangement puzzle.
+\textbf{Others.} Tao, Chapter~7; Laczkovich \& S\'os, Chapter~7; Ross,
+Sections~14--16; Zorich, Section~3.1.4.
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item $\sum a_n=S$ means that the partial sums tend to $S$. The geometric
+        series $\sum r^n$ converges to $\frac1{1-r}$ iff $\abs r<1$; the term test and
+        the Cauchy criterion hold.
+  \item For $a_n\ge0$, convergence means bounded partial sums; comparison and
+        condensation give $\sum n^{-p}<\infty$ iff $p>1$.
+  \item The root and ratio tests compare with a geometric series. They give
+        $e=\sum\frac1{k!}$, and the tail estimate shows $e\notin\Q$.
+  \item Absolute convergence implies convergence; alternating series with
+        decreasing terms tending to $0$ converge, with error at most the
+        first omitted term.
+  \item Rearrangements and Cauchy products of absolutely convergent series
+        behave as expected; a conditionally convergent series can be
+        rearranged to any sum.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Telescoping]
+\label{series:exr:telescoping}
+Find the sums of $\sum_{n\ge1}\frac1{n(n+1)}$ and $\sum_{n\ge2}\frac1{n^2-1}$. Deduce
+that $\sum\frac1{n^2}\le2$.
+\end{exercise}
+
+\begin{exercise}[Which converge?]
+\label{series:exr:which}
+Decide whether each series converges, and if so whether absolutely:
+(a) $\sum\frac{n+1}{n^3+2}$;
+(b) $\sum\frac{n!}{n^n}$;
+(c) $\sum\bigl(\frac n{n+1}\bigr)^{n^2}$;
+(d) $\sum\frac{(-1)^n}{\sqrt n}$;
+(e) $\sum\frac{2^n+n}{3^n-n}$;
+(f) $\sum\frac1{\sqrt{n(n+1)}}$.
+\end{exercise}
+
+\begin{exercise}[Root versus ratio]
+\label{series:exr:root-ratio}
+Let $a_n>0$. (a) Show that
+$\limsup a_n^{1/n}\le\limsup\frac{a_{n+1}}{a_n}$. \hint{if $\frac{a_{n+1}}{a_n}<q$ for
+$n\ge N$, then $a_n\le a_Nq^{n-N}$.}
+(b) Let $a_n=2^{-n}$ for even $n$ and $a_n=3^{-n}$ for odd $n$. Show that the root
+test proves convergence of $\sum a_n$ but the ratio test of
+\cref{series:thm:ratio} does not apply.
+\end{exercise}
+
+\begin{exercise}[Squares and products]
+\label{series:exr:squares}
+(a) If $\sum a_n$ converges absolutely, show that $\sum a_n^2$ converges. Is
+this true if $\sum a_n$ only converges?
+(b) If $a_n,b_n\ge0$ and $\sum a_n^2$, $\sum b_n^2$ converge, show that $\sum a_nb_n$
+converges. \hint{$2ab\le a^2+b^2$.} Deduce that $\sum\frac{\sqrt{a_n}}n$ converges
+whenever $a_n\ge0$ and $\sum a_n$ converges.
+\end{exercise}
+
+\begin{exercise}[Dirichlet's test]
+\label{series:exr:dirichlet}
+Let $(a_n)$ be decreasing with $a_n\to0$, and let the partial sums
+$B_n=b_1+\dots+b_n$ be bounded, $\abs{B_n}\le M$.
+(a) Prove the summation by parts formula
+$\sum_{k=m+1}^na_kb_k=a_nB_n-a_{m+1}B_m+\sum_{k=m+1}^{n-1}(a_k-a_{k+1})B_k$.
+(b) Deduce that $\sum a_nb_n$ converges. (c) Recover the alternating series
+test.
+\end{exercise}
+
+\begin{exercise}[Tails of $\sum1/n^2$]
+\label{series:exr:tail}
+Show that $\frac1{n+1}<\sum_{k>n}\frac1{k^2}<\frac1n$ for $n\ge1$.
+\hint{compare $\frac1{k^2}$ with $\frac1{k(k+1)}$ and $\frac1{k(k-1)}$.}
+\end{exercise}
+
+\begin{exercise}[A rearrangement of the alternating harmonic series]
+\label{series:exr:rearrange}
+Let $S=1-\frac12+\frac13-\frac14+\cdots$. Show that the rearrangement
+\[
+  1+\tfrac13-\tfrac12+\tfrac15+\tfrac17-\tfrac14+\tfrac19+\tfrac1{11}-\tfrac16+\cdots
+\]
+(two positive terms, then one negative) converges to $\frac32S$.
+\hint{add $S$ to $\frac12S=0+\frac12+0-\frac14+0+\frac16+0-\frac18+\cdots$ term by
+term; then check that the partial sums not ending a group of three also
+converge.}
+\end{exercise}
+
+\begin{exercise}[A divergent Cauchy product]
+\label{series:exr:cauchy-product-fails}
+Let $a_n=b_n=\frac{(-1)^n}{\sqrt{n+1}}$ for $n\ge0$. Show that $\sum a_n$ converges,
+but its Cauchy product with itself diverges. \hint{show
+$\abs{c_n}\ge\sum_{i=0}^n\frac2{n+2}$ using $\sqrt{(i+1)(n-i+1)}\le\frac{n+2}2$.}
+\end{exercise}
+
+\begin{exercise}[Decimal expansions]
+\label{series:exr:decimal}
+Let $x\in[0,1)$. Define $d_k=\floor{10^kx}-10\floor{10^{k-1}x}$ for $k\ge1$.
+(a) Show that $d_k\in\{0,1,\dots,9\}$ and that $x=\sum_{k\ge1}d_k10^{-k}$.
+(b) Show conversely that every series $\sum d_k10^{-k}$ with digits in
+$\{0,\dots,9\}$ converges to a point of $[0,1]$.
+(c) Show that $x$ is rational if and only if its digit sequence is
+eventually periodic.
+\end{exercise}
+
+\begin{exercise}[Grouping terms]
+\label{series:exr:grouping}
+(a) Show that if $\sum a_n$ converges, inserting brackets (summing consecutive
+blocks of terms) gives a series with the same sum.
+(b) Show by an example that removing brackets can turn a convergent series
+into a divergent one.
+(c) Show that if $a_n\to0$ and the blocks have bounded length, then removing
+brackets preserves convergence.
+\end{exercise}

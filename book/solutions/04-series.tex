@@ -1,0 +1,205 @@
+% Solutions to the exercises of Chapter 4: Series
+\solchapter{ch:series}{Series}
+
+% ---------------------------------------------------------------------
+\solution{series:exr:telescoping}
+\emph{First series.} $\frac1{n(n+1)}=\frac1n-\frac1{n+1}$, so the partial sums
+telescope: $s_N=1-\frac1{N+1}\to1$. The sum is $1$.
+
+\emph{Second series.} $\frac1{n^2-1}=\frac12\bigl(\frac1{n-1}-\frac1{n+1}\bigr)$, so
+for $N\ge3$
+\[
+  \sum_{n=2}^N\frac1{n^2-1}=\frac12\Bigl(1+\frac12-\frac1N-\frac1{N+1}\Bigr)
+  \to\frac34 .
+\]
+\emph{Bound.} For $n\ge2$, $\frac1{n^2}\le\frac1{n(n-1)}$, so by comparison
+\[
+  \sum_{n\ge1}\frac1{n^2}\le1+\sum_{n\ge2}\frac1{(n-1)n}=1+\sum_{m\ge1}\frac1{m(m+1)}=2.
+\]
+
+% ---------------------------------------------------------------------
+\solution{series:exr:which}
+(a) $\frac{n+1}{n^3+2}\le\frac{2n}{n^3}=\frac2{n^2}$; converges absolutely by
+comparison with the $p$-series for $p=2$
+(Corollary~\ref*{book-series:cor:p-series}).
+
+(b) The ratio is $\bigl(\frac n{n+1}\bigr)^n=\frac1{(1+1/n)^n}\to\frac1e<1$
+(Example~\ref*{book-sequences:ex:e}); converges absolutely by the ratio test.
+
+(c) The $n$-th root of the term is $\bigl(\frac n{n+1}\bigr)^n\to\frac1e<1$;
+converges absolutely by the root test.
+
+(d) $\frac1{\sqrt n}$ decreases to $0$, so the series converges by the
+alternating series test; $\sum\frac1{\sqrt n}$ is the $p$-series with
+$p=\frac12\le1$, so the convergence is conditional.
+
+(e) The terms are positive ($3^n>n$). With $b_n=(\frac23)^n$,
+\[
+  \frac{a_n}{b_n}=\frac{1+n2^{-n}}{1-n3^{-n}}\to1,
+\]
+because $n2^{-n}\to0$ and $n3^{-n}\to0$ (Proposition~\ref*{book-sequences:prop:standard}(iv)).
+Converges absolutely by limit comparison with a geometric series.
+
+(f) $\sqrt{n(n+1)}\le n+1$, so the term is at least $\frac1{n+1}$; diverges by
+comparison with the harmonic series.
+
+% ---------------------------------------------------------------------
+\solution{series:exr:root-ratio}
+(a) Let $r=\limsup\frac{a_{n+1}}{a_n}$; if $r=\infty$ there is nothing to prove.
+Let $q>r$.
+
+\emph{Step 1.} There is $N$ with $\frac{a_{n+1}}{a_n}<q$ for $n\ge N$, so by
+induction $a_n\le a_Nq^{n-N}=Cq^n$ with $C=a_Nq^{-N}$, for $n\ge N$.
+
+\emph{Step 2.} Then $a_n^{1/n}\le C^{1/n}q$ for $n\ge N$, and $C^{1/n}q\to q$
+(Proposition~\ref*{book-sequences:prop:standard}(ii)). Tail suprema of the
+smaller sequence are at most those of the larger, so
+$\limsup a_n^{1/n}\le q$.
+
+\emph{Step 3.} As $q>r$ was arbitrary, $\limsup a_n^{1/n}\le r$.
+
+(b) \emph{Root test.} $a_n^{1/n}$ equals $\frac12$ for even $n$ and $\frac13$ for odd
+$n$, so $\limsup a_n^{1/n}=\frac12<1$, and the series converges.
+
+\emph{Ratio test.} For even $n$, $\frac{a_{n+1}}{a_n}=\frac{2^n}{3^{n+1}}\to0$; for odd
+$n$, $\frac{a_{n+1}}{a_n}=\frac{3^n}{2^{n+1}}\to\infty$. So
+$\limsup\frac{a_{n+1}}{a_n}=\infty$, and part (i) of
+Theorem~\ref*{book-series:thm:ratio} does not apply; neither does part (ii),
+since the ratio is below $1$ for all large even $n$.
+
+% ---------------------------------------------------------------------
+\solution{series:exr:squares}
+(a) By the term test $a_n\to0$, so $\abs{a_n}\le1$ for $n\ge N$, and then
+$a_n^2\le\abs{a_n}$; comparison gives convergence of $\sum a_n^2$. For merely
+convergent series it fails: $\sum\frac{(-1)^n}{\sqrt n}$ converges, but
+$\sum\frac1n$ diverges.
+
+(b) $0\le a_nb_n\le\frac12(a_n^2+b_n^2)$, and the right side is the general term
+of a convergent series (Proposition~\ref*{book-series:prop:linear}); apply
+comparison. For the last claim, take $\sqrt{a_n}$ and $\frac1n$ in place of
+$a_n$ and $b_n$: $\sum(\sqrt{a_n})^2=\sum a_n$ and $\sum\frac1{n^2}$ converge.
+
+% ---------------------------------------------------------------------
+\solution{series:exr:dirichlet}
+(a) Write $b_k=B_k-B_{k-1}$ and shift the index in the second sum:
+\[
+  \sum_{k=m+1}^na_kb_k=\sum_{k=m+1}^na_kB_k-\sum_{k=m}^{n-1}a_{k+1}B_k
+  =a_nB_n-a_{m+1}B_m+\sum_{k=m+1}^{n-1}(a_k-a_{k+1})B_k .
+\]
+(b) Since $(a_k)$ decreases to $0$, $a_k\ge0$ and $a_k-a_{k+1}\ge0$. By (a),
+\begin{align*}
+  \Bigl|\sum_{k=m+1}^na_kb_k\Bigr|&\le Ma_n+Ma_{m+1}+M\sum_{k=m+1}^{n-1}(a_k-a_{k+1})\\
+  &=Ma_n+Ma_{m+1}+M(a_{m+1}-a_n)=2Ma_{m+1}.
+\end{align*}
+Given $\eps>0$, choose $N$ with $2Ma_{N+1}<\eps$; then for $n>m\ge N$ the block sum
+is below $\eps$. The Cauchy criterion (Theorem~\ref*{book-series:thm:cauchy})
+gives convergence.
+
+(c) With $b_n=(-1)^{n+1}$, the partial sums $B_n$ are $1$ or $0$, so $M=1$ works,
+and (b) is the alternating series test.
+
+% ---------------------------------------------------------------------
+\solution{series:exr:tail}
+For $k\ge2$, $\frac1{k(k+1)}<\frac1{k^2}<\frac1{k(k-1)}$. Summing over $k>n$ and
+telescoping as in Exercise~\ref*{book-series:exr:telescoping},
+\[
+  \sum_{k>n}\frac1{k(k+1)}=\frac1{n+1},\qquad\sum_{k>n}\frac1{k(k-1)}=\frac1n .
+\]
+The comparison test gives $\le$ at both ends; the inequalities are strict
+because, for instance, $\sum_{k>n}\bigl(\frac1{k^2}-\frac1{k(k+1)}\bigr)$ is a
+convergent series of positive terms, so its sum is positive.
+
+% ---------------------------------------------------------------------
+\solution{series:exr:rearrange}
+\emph{Step 1: two convergent series.} Let $S=\sum_{n\ge1}\frac{(-1)^{n+1}}n$. By
+linearity, $\frac12S=\frac12-\frac14+\frac16-\frac18+\cdots$. Inserting a $0$
+before each term gives the series
+$0+\frac12+0-\frac14+0+\frac16+0-\frac18+\cdots$, whose partial sums are
+those of $\frac12S$, each repeated twice; it still converges to $\frac12S$.
+
+\emph{Step 2: add term by term.} Adding this series to $S$ term by term
+(Proposition~\ref*{book-series:prop:linear}): the terms of $S$ at odd
+positions are $\frac1{2j+1}$ and are unchanged; at position $4k+2$ the two
+terms are $-\frac1{4k+2}$ and $+\frac1{4k+2}$, which cancel; at position $4k+4$ both
+are $-\frac1{4k+4}$, which add up to $-\frac1{2k+2}$. The result
+\[
+  1+0+\tfrac13-\tfrac12+\tfrac15+0+\tfrac17-\tfrac14+\tfrac19+0+\tfrac1{11}-\tfrac16+\cdots
+\]
+converges to $S+\frac12S=\frac32S$.
+
+\emph{Step 3: delete the zeros.} Deleting the zero terms gives exactly the
+rearrangement in the exercise. Its partial sums are the partial sums of the
+series of Step~2 taken at the positions of non-zero terms, a subsequence;
+so they also converge to $\frac32S$.
+
+\emph{Remark.} $S\ge s_2=\frac12>0$ by the alternating series test, so
+$\frac32S\ne S$: the rearrangement changed the sum.
+
+% ---------------------------------------------------------------------
+\solution{series:exr:cauchy-product-fails}
+\emph{Convergence.} $\frac1{\sqrt{n+1}}$ decreases to $0$, so $\sum a_n$ converges by
+the alternating series test.
+
+\emph{The product.} The terms are
+\[
+  c_n=\sum_{i=0}^n\frac{(-1)^i(-1)^{n-i}}{\sqrt{i+1}\sqrt{n-i+1}}
+  =(-1)^n\sum_{i=0}^n\frac1{\sqrt{(i+1)(n-i+1)}}.
+\]
+By the inequality between geometric and arithmetic means,
+\[
+  \sqrt{(i+1)(n-i+1)}\le\frac{(i+1)+(n-i+1)}2=\frac{n+2}2.
+\]
+Hence
+$\abs{c_n}\ge(n+1)\frac2{n+2}\ge1$, so $c_n\not\to0$ and $\sum c_n$ diverges by the
+term test.
+
+% ---------------------------------------------------------------------
+\solution{series:exr:decimal}
+Let $m_k=\floor{10^kx}$, so $m_0=0$ and $d_k=m_k-10m_{k-1}$.
+
+(a) \emph{Step 1: digits.} From $m_{k-1}\le10^{k-1}x<m_{k-1}+1$ we get
+$10m_{k-1}\le10^kx<10m_{k-1}+10$. The integer $10m_{k-1}$ is at most $10^kx$, so
+$m_k\ge10m_{k-1}$; and $m_k\le10^kx<10m_{k-1}+10$, so $m_k\le10m_{k-1}+9$. Thus
+$d_k\in\{0,\dots,9\}$.
+
+\emph{Step 2: partial sums.} The sum telescopes:
+$\sum_{k=1}^nd_k10^{-k}=\sum_{k=1}^n\bigl(m_k10^{-k}-m_{k-1}10^{-(k-1)}\bigr)=m_n10^{-n}$.
+Since $x-10^{-n}<m_n10^{-n}\le x$, the partial sums tend to $x$.
+
+(b) The partial sums increase and are at most
+$\sum_{k\ge1}9\cdot10^{-k}=1$; they converge to a limit in $[0,1]$.
+
+(c) \emph{Rational $\Rightarrow$ eventually periodic.} Let $x=\frac pq$ and
+$r_k=10^kx-m_k\in[0,1)$. Then $r_k=\frac{10^kp-qm_k}q$ is one of
+$0,\frac1q,\dots,\frac{q-1}q$. Moreover
+$m_{k+1}=\floor{10m_k+10r_k}=10m_k+\floor{10r_k}$, so
+\[
+  d_{k+1}=\floor{10r_k},\qquad r_{k+1}=10r_k-\floor{10r_k}:
+\]
+$r_k$ determines all later digits. Among $r_0,\dots,r_q$ two coincide, say
+$r_i=r_j$ with $i<j$; then the digits from position $i+1$ on repeat with
+period $j-i$.
+
+\emph{Eventually periodic $\Rightarrow$ rational.} Suppose $d_{k+p}=d_k$ for $k>m$.
+By (a), $y=10^mx-m_m=\sum_{k\ge1}d_{m+k}10^{-k}$. Splitting off the first $p$
+terms and using periodicity,
+\[
+  10^py=\sum_{k=1}^pd_{m+k}10^{p-k}+\sum_{j\ge1}d_{m+p+j}10^{-j}=D+y,
+\]
+where $D$ is an integer. Hence $y=\frac D{10^p-1}$ and $x=\frac{m_m+y}{10^m}$ are
+rational.
+
+% ---------------------------------------------------------------------
+\solution{series:exr:grouping}
+(a) If the brackets end at indices $n_1<n_2<\cdots$, the partial sums of the
+bracketed series are $s_{n_1},s_{n_2},\dots$, a subsequence of $(s_n)$; it has
+the same limit (Proposition~\ref*{book-sequences:prop:subsequence}).
+
+(b) $(1-1)+(1-1)+\cdots=0+0+\cdots$ converges, but $1-1+1-1+\cdots$ diverges
+(its terms do not tend to $0$).
+
+(c) Let the blocks end at $n_1<n_2<\cdots$, with $n_{j+1}-n_j\le L$, and let
+$s_{n_j}\to S$. Let $\eps>0$. Choose $J$ such that $\abs{s_{n_j}-S}<\frac\eps2$ for $j\ge J$
+and $\abs{a_k}<\frac\eps{2L}$ for $k>n_J$. For $n\ge n_J$, let $j\ge J$ be such that
+$n_j\le n<n_{j+1}$; then $s_n-s_{n_j}$ is a sum of at most $L$ terms, each below
+$\frac\eps{2L}$ in absolute value, so $\abs{s_n-S}<\frac\eps2+\frac\eps2=\eps$.
