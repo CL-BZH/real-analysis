@@ -70,7 +70,8 @@ in $(0,\infty)$.
 
 (iv) $E(1)=\sum\frac1{n!}=e$ by \cref{series:prop:e}. By (i) and induction,
 $E(n)=e^n$ and $E(-n)=e^{-n}$. For $q=\frac mn$, $E(q)^n=E(m)=e^m$, and $E(q)>0$, so $E(q)$
-is the positive $n$-th root of $e^m$, that is, $e^{m/n}$.
+is the positive $n$-th root of $e^m$. So is $e^{m/n}=(e^{1/n})^m$, whose $n$-th power is $(e^{1/n})^{nm}=e^m$; by
+uniqueness of positive roots (\cref{real-numbers:thm:roots}), $E(q)=e^{m/n}$.
 \end{proof}
 
 By (iv), $E$ is the continuous extension to $\R$ of $q\mapsto e^q$ on $\Q$, and we write
@@ -93,7 +94,8 @@ $0<\frac{x^k}{e^x}\le\frac{(k+1)!}x\to0$.
 
 \begin{definition}[Logarithm]
 \label{elementary:def:log}
-$\log\colon(0,\infty)\to\R$ is the inverse of $\exp\colon\R\to(0,\infty)$.
+$\log\colon(0,\infty)\to\R$ is the inverse of $\exp\colon\R\to(0,\infty)$, which is a bijection by
+\cref{elementary:thm:exp}(ii)--(iii).
 \end{definition}
 
 \begin{theorem}[Properties of the logarithm]
@@ -150,12 +152,21 @@ $e^x$ equals its value; the slope of $\log x$ is $\frac1x$.}
 
 \begin{definition}[Real powers]
 \label{elementary:def:powers}
-For $a>0$ and $x\in\R$, $a^x=e^{x\log a}$.
+For $a>0$ and $x\in\R$, $a^x=e^{x\log a}$, where $e^y=E(y)$. By \cref{elementary:lem:powers} this agrees with the
+earlier meanings of $a^x$ and $e^x$.
 \end{definition}
 
-For rational $x=\frac mn$ this agrees with the earlier definition: $e^{\frac1n\log a}$ is
-positive and its $n$-th power is $e^{\log a}=a$, so it is $a^{1/n}$; and then
-$e^{\frac mn\log a}=(a^{1/n})^m$.
+\begin{lemma}[Consistency of $a^x$]
+\label{elementary:lem:powers}
+For rational $x=\frac mn$, $e^{x\log a}=(a^{1/n})^m$, the rational power of \cref{real-numbers:def:rational-powers}. For
+$a=e$, $e^{x\log e}=E(x)$ for all real $x$.
+\end{lemma}
+
+\begin{proof}
+$E(\frac1n\log a)$ is positive and, by \cref{elementary:thm:exp}(i), its $n$-th power is $E(\log a)=a$; so it is $a^{1/n}$
+(\cref{real-numbers:thm:roots}). Then $E(\frac mn\log a)=E(\frac1n\log a)^m=(a^{1/n})^m$, again by (i) (and
+$E(-y)=\frac1{E(y)}$ for $m<0$). For $a=e$: $E(1)=e$, so $\log e=1$ and $e^{x\log e}=E(x)$.
+\end{proof}
 
 \begin{proposition}[Rules for powers]
 \label{elementary:prop:powers}
@@ -249,9 +260,10 @@ $\cos2\le1-2+\frac{16}{24}=-\frac13<0$.
 
 \emph{Step 2: the first zero.} By the intermediate value theorem $\cos$ has a zero
 in $(0,2)$. The set of zeros in $[0,2]$ is closed and non-empty and does not
-contain $0$, so it has a least element $z>0$; put $\pi=2z$.
+contain $0$, so it has a least element $z>0$; put $\pi=2z$. Since $\cos0=1>0$ and $\cos$ has no zero in
+$[0,\frac\pi2)$, the intermediate value theorem gives $\cos>0$ on $[0,\frac\pi2)$.
 
-\emph{Step 3: $\sin\frac\pi2=1$.} On $[0,\frac\pi2]$, $\cos\ge0$, so $\sin$ is increasing there,
+\emph{Step 3: $\sin\frac\pi2=1$.} On $[0,\frac\pi2]$, $\sin'=\cos\ge0$ (Step~2), so $\sin$ is increasing there,
 and $\sin\frac\pi2>\sin0=0$. As $\sin^2\frac\pi2=1-\cos^2\frac\pi2=1$, $\sin\frac\pi2=1$.
 
 \emph{Step 4: shifts.} The addition formulas with $y=\frac\pi2$ give the first two
@@ -297,7 +309,8 @@ $\arctan'x=\frac1{1+x^2}$, and
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: $\tan$.} On $(-\frac\pi2,\frac\pi2)$, $\cos>0$ (it is even, positive on $[0,\frac\pi2)$). By
+\emph{Step 1: $\tan$.} On $(-\frac\pi2,\frac\pi2)$, $\cos>0$ (it is even, and positive on $[0,\frac\pi2)$ by Step~2 of the
+proof of \cref{elementary:thm:pi}). By
 the quotient rule, $\tan'=\frac{\cos^2+\sin^2}{\cos^2}=1+\tan^2>0$. As $x\to\frac\pi2^-$,
 $\cos x\to0^+$ and $\sin x\to1$, so $\tan x\to\infty$; similarly $\tan x\to-\infty$ at $-\frac\pi2$. By
 the intermediate value theorem the image is $\R$.
@@ -307,7 +320,8 @@ $\arctan'x=\frac1{1+\tan^2(\arctan x)}=\frac1{1+x^2}$.
 
 \emph{Step 3: the series.} The series $T$ of \cref{function-series:exr:arctan}
 has $T'=\frac1{1+x^2}$ on $(-1,1)$ and $T(0)=0=\arctan0$, so $T=\arctan$ there; by
-Abel's theorem and continuity, also at $x=\pm1$.
+Abel's theorem and continuity, also at $x=1$. Both $T$ (odd powers only) and $\arctan$ (as $\tan$ is odd) are odd, so
+they agree at $x=-1$ too.
 
 \emph{Step 4: $\arctan1=\frac\pi4$.} From the addition formula,
 $\cos(\frac\pi2-x)=\sin x$, so $\cos\frac\pi4=\sin\frac\pi4$ and $\tan\frac\pi4=1$.
@@ -338,8 +352,9 @@ $g'(x)=\bigl(-\frac1{x^2}P'(\frac1x)+\frac2{x^3}P(\frac1x)\bigr)e^{-1/x^2}$, aga
 form.
 
 \emph{Step 2: a limit.} For every polynomial $Q$,
-$Q(\frac1x)e^{-1/x^2}\to0$ as $x\to0$: with $t=\frac1{x^2}\to\infty$, each term is a constant
-times $t^{k/2}e^{-t}$, which tends to $0$ by \cref{elementary:prop:growth}.
+$Q(\frac1x)e^{-1/x^2}\to0$ as $x\to0$: with $t=\frac1{x^2}\to\infty$, each term $c\,x^{-k}e^{-1/x^2}$ has absolute value
+$\abs c\,t^{k/2}e^{-t}$. For $0<\abs x\le1$ we have $t\ge1$, so $t^{k/2}e^{-t}\le t^ke^{-t}$, which tends to $0$ by
+\cref{elementary:prop:growth} when $k\ge1$; for $k=0$, $e^{-t}\le\frac1t\to0$.
 
 \emph{Step 3: derivatives at $0$.} By induction, if $f^{(n)}(0)=0$, then
 $\frac{f^{(n)}(x)-f^{(n)}(0)}x=\frac1xP_n(\frac1x)e^{-1/x^2}\to0$ by Step~2, so $f^{(n+1)}(0)=0$.

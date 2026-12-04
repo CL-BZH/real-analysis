@@ -85,8 +85,8 @@ $\log(1-x)=-\sum_{n\ge1}\frac{x^n}n$. At $x=\frac12$: $\log2=-\log\frac12=\sum_{
 
 \emph{Speed.} The tail after $N$ terms is
 $\sum_{n>N}\frac1{n2^n}\le\frac1{N+1}\sum_{n>N}2^{-n}=\frac1{(N+1)2^N}$, below $10^{-6}$ for $N=16$. For
-the alternating series the error is about $\frac1{N+1}$, which needs about a million
-terms. The new series is far better.
+the alternating series the error after $N$ terms is at most $\frac1{N+1}$ and in fact about $\frac1{2N}$,
+which needs of the order of a million terms. The new series is far better.
 
 % ---------------------------------------------------------------------
 \solution{elementary:exr:hyperbolic}
@@ -148,7 +148,8 @@ $c\mapsto\int_1^cg^\pm$ increases and is bounded by $\int_1^\infty\frac{\dd x}{x
 limit.
 
 \emph{Divergence of the absolute integral.} For $k\ge1$, on $[k\pi,(k+1)\pi]$ we have $\frac1x\ge\frac1{(k+1)\pi}$ and
-$\int_{k\pi}^{(k+1)\pi}\abs{\sin x}\dd x=2$, so $\int_{k\pi}^{(k+1)\pi}\frac{\abs{\sin x}}x\dd x\ge\frac2{(k+1)\pi}$. Summing over $1\le k<N$,
+$\int_{k\pi}^{(k+1)\pi}\abs{\sin x}\dd x\ge\bigl|\int_{k\pi}^{(k+1)\pi}\sin x\dd x\bigr|=\abs{\cos k\pi-\cos(k+1)\pi}=2$, because
+$\cos(x+\pi)=-\cos x$ and $\cos0=1$ give $\cos k\pi=(-1)^k$ (Theorem~\ref*{book-elementary:thm:pi}); so $\int_{k\pi}^{(k+1)\pi}\frac{\abs{\sin x}}x\dd x\ge\frac2{(k+1)\pi}$. Summing over $1\le k<N$,
 $\int_\pi^{N\pi}\frac{\abs{\sin x}}x\dd x\ge\frac2\pi\sum_{k=2}^N\frac1k$, which tends to $\infty$.
 
 So, like $1-\frac12+\frac13-\cdots$, this improper integral converges only because positive and negative

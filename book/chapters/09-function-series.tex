@@ -42,8 +42,11 @@ that
 \[
   \abs{f_n(x)-f(x)}<\eps\qquad\text{for all }n\ge N\text{ and all }x\in A.
 \]
-Equivalently, $\norm{f_n-f}_\infty=\sup_{x\in A}\abs{f_n(x)-f(x)}\to0$.
 \end{definition}
+
+With $\norm{f_n-f}_\infty=\sup_{x\in A}\abs{f_n(x)-f(x)}\in[0,\infty]$, uniform convergence is equivalent to
+$\norm{f_n-f}_\infty\to0$: if $\abs{f_n-f}<\eps$ on $A$ then $\norm{f_n-f}_\infty\le\eps$, and if $\norm{f_n-f}_\infty<\eps$ then
+$\abs{f_n-f}<\eps$ on $A$.
 
 For pointwise convergence, $N$ may depend on $x$; for uniform convergence one $N$
 works for all $x$ at once: from $N$ on, the graph of $f_n$ lies in the band of
@@ -140,8 +143,9 @@ $f_1(x)\ge f_2(x)\ge\cdots$ for every $x$. Then $f_n\to f$ uniformly.
 
 \begin{proof}
 Let $g_n=f_n-f$, so $g_n\ge0$, $g_n$ decreases in $n$, and $g_n\to0$ pointwise. Let
-$\eps>0$ and $K_n=\{x\in K: g_n(x)\ge\eps\}$. Each $K_n$ is closed (by continuity of
-$g_n$, \cref{continuity:exr:open}) and bounded, hence compact; $K_{n+1}\subseteq K_n$
+$\eps>0$ and $K_n=\{x\in K: g_n(x)\ge\eps\}$. Each $K_n$ is closed: if $x_j\in K_n$ and $x_j\to x$, then $x\in K$
+because $K$ is closed, and $g_n(x)=\lim_jg_n(x_j)\ge\eps$ by continuity of $g_n$ at $x$; so $x\in K_n$. Being a closed
+subset of the bounded set $K$, $K_n$ is compact (\cref{topology:thm:heine-borel}); $K_{n+1}\subseteq K_n$
 because $g_n$ decreases; and $\bigcap K_n=\emptyset$ because $g_n(x)\to0$. By
 \cref{topology:prop:nested}, some $K_N$ is empty, and then $0\le g_n<\eps$ on $K$ for all
 $n\ge N$.
@@ -171,10 +175,10 @@ $\abs{\int f_n-\int f}\le\int\abs{f_n-f}\le(b-a)\norm{f_n-f}_\infty\to0$.
 
 \begin{example}[Pointwise convergence is not enough]
 \label{function-series:ex:spikes}
-Let $f_n$ be the ``tent'' of height $n$ on $[0,\frac2n]$: $f_n(x)=n^2x$ on $[0,\frac1n]$,
+For $n\ge2$ let $f_n$ be the ``tent'' of height $n$ on $[0,\frac2n]$: $f_n(x)=n^2x$ on $[0,\frac1n]$,
 $f_n(x)=n^2(\frac2n-x)$ on $[\frac1n,\frac2n]$, and $0$ elsewhere on $[0,1]$. Then $f_n\to0$
 pointwise (for $x>0$, $f_n(x)=0$ once $\frac2n<x$; and $f_n(0)=0$), but $\int_0^1f_n=1$ for
-all $n$ (\cref{function-series:fig:spikes}).
+all $n\ge2$ (\cref{function-series:fig:spikes}).
 \end{example}
 
 \begin{figure}[ht]
@@ -330,10 +334,12 @@ particular $\lim_{x\to1^-}\sum a_nx^n=\sum a_n$.
 \begin{proof}
 \emph{Step 1: Abel's lemma.} If $b_{m+1}\ge b_{m+2}\ge\dots\ge b_n\ge0$ and the partial sums
 $A_j=a_{m+1}+\dots+a_j$ satisfy $\abs{A_j}\le\eps$ for $m<j\le n$, then
-$\abs{\sum_{k=m+1}^na_kb_k}\le\eps b_{m+1}$. Indeed, summation by parts
-(\cref{series:exr:dirichlet}) gives
-$\sum_{k=m+1}^na_kb_k=A_nb_n+\sum_{k=m+1}^{n-1}A_k(b_k-b_{k+1})$, whose absolute value is at
-most $\eps b_n+\eps(b_{m+1}-b_n)=\eps b_{m+1}$.
+$\abs{\sum_{k=m+1}^na_kb_k}\le\eps b_{m+1}$. Indeed, with $A_m=0$ we have $a_k=A_k-A_{k-1}$ for $k>m$, so (summation by
+parts; compare \cref{series:exr:dirichlet})
+\[
+  \sum_{k=m+1}^na_kb_k=\sum_{k=m+1}^nA_kb_k-\sum_{k=m}^{n-1}A_kb_{k+1}=A_nb_n+\sum_{k=m+1}^{n-1}A_k(b_k-b_{k+1}),
+\]
+whose absolute value is at most $\eps b_n+\eps(b_{m+1}-b_n)=\eps b_{m+1}$, since $b_k-b_{k+1}\ge0$.
 
 \emph{Step 2: uniformly Cauchy.} Let $\eps>0$. By the Cauchy criterion for $\sum a_n$
 there is $N$ with $\abs{a_{m+1}+\dots+a_j}\le\eps$ for $j>m\ge N$. For $x\in[0,1]$ the numbers
@@ -346,8 +352,8 @@ on $[0,1]$, so the sum is continuous there
 
 \begin{example}[The alternating harmonic series again]
 \label{function-series:ex:log2}
-For $\abs x<1$ let $L(x)=\sum_{n\ge1}\frac{(-1)^{n+1}}nx^n$. By
-\cref{function-series:thm:power-derivative},
+For $\abs x<1$ let $L(x)=\sum_{n\ge1}\frac{(-1)^{n+1}}nx^n$; the radius of convergence is $1$, since
+$(\frac1n)^{1/n}\to1$ (\cref{sequences:prop:standard}). By \cref{function-series:thm:power-derivative},
 $L'(x)=\sum_{n\ge1}(-1)^{n+1}x^{n-1}=\frac1{1+x}$. By Abel's theorem,
 $\sum\frac{(-1)^{n+1}}n=\lim_{x\to1^-}L(x)$. In \cref{ch:elementary} we identify $L(x)=\log(1+x)$,
 and obtain $1-\frac12+\frac13-\cdots=\log2$.
@@ -1024,7 +1030,8 @@ series and Abel's theorem (6.5), Taylor series (6.6), Weierstrass
 approximation (6.7); the nowhere-differentiable function is Section~5.4.
 \textbf{Others.} Tao, \emph{Analysis~II}, Chapter~3 (uniform convergence,
 Weierstrass approximation) and Chapter~4 (power series); Ross,
-Sections~23--27.
+Sections~23--27 and~38 (continuous nowhere-differentiable functions); Abbott's Section~7.4 also
+integrates uniform limits.
 \end{sources}
 
 \begin{chaptersummary}

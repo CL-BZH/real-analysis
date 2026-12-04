@@ -19,8 +19,8 @@ uniform (Theorem~\ref*{book-function-series:thm:continuity}).
 
 % ---------------------------------------------------------------------
 \solution{function-series:exr:products}
-\emph{Step 1: a uniform bound.} Let $\abs f,\abs g\le B$. For $n\ge N$,
-$\norm{f_n-f}_\infty\le1$, so $\abs{f_n}\le B+1$.
+\emph{Step 1: a uniform bound.} Let $\abs f,\abs g\le B$. Choose $N$ with
+$\norm{f_n-f}_\infty\le1$ for $n\ge N$; then $\abs{f_n}\le B+1$ for $n\ge N$.
 
 \emph{Step 2: estimate.} For $n\ge N$ and all $x$,
 \[
@@ -37,9 +37,10 @@ $\norm{f_ng_n-x^2}_\infty=\infty$.
 $\sup_{(0,1)}x^n=1$ for all $n$.
 (b) On $[0,1]$, $x^n$ decreases to a discontinuous limit; the convergence is not
 uniform (Example~\ref*{book-function-series:ex:powers}).
-(c) On $[0,1]$, let $f_n$ be the tent of height $1$ on $[0,\frac2n]$ (with peak at
-$\frac1n$). Then $f_n\to0$ pointwise, the limit is continuous, but $\norm{f_n}_\infty=1$.
-The sequence is not monotone: $f_n(\frac1n)=1>f_{n-1}(\frac1n)$.
+(c) On $[0,1]$, for $n\ge2$ let $f_n$ be the tent of height $1$ on $[0,\frac2n]$ (with peak at
+$\frac1n$): $f_n(x)=nx$ on $[0,\frac1n]$, $2-nx$ on $[\frac1n,\frac2n]$, $0$ elsewhere. Then $f_n\to0$ pointwise, the
+limit is continuous, but $\norm{f_n}_\infty=1$. For $n\ge3$ the sequence is neither decreasing nor increasing:
+$f_n(\frac1n)=1>\frac{n-1}n=f_{n-1}(\frac1n)$, and $f_n(\frac1{n-1})=\frac{n-2}{n-1}<1=f_{n-1}(\frac1{n-1})$.
 
 % ---------------------------------------------------------------------
 \solution{function-series:exr:m-test}
