@@ -228,7 +228,8 @@ $\ell$ satisfies $\ell\le i$.
 (b) \emph{Claim:} a lower bound $i$ of $A$ is $\inf A$ iff for every $\eps>0$ some $a\in A$ has
 $a<i+\eps$. If $i=\inf A$ and $\eps>0$, then $i+\eps>i$ is not a lower bound, so some $a<i+\eps$.
 Conversely, if the condition holds and $\ell>i$ were a lower bound, take $\eps=\ell-i$: some
-$a<i+\eps=\ell$, a contradiction. (Book: Proposition~\bookref{real-numbers:prop:approx}.)
+$a<i+\eps=\ell$, a contradiction. (Book: Proposition~\bookref{real-numbers:prop:approx} is the version for
+suprema.)
 
 \begin{abexercise}{1.3.2}{Examples}
 Give, or prove impossible: (a) $B$ with $\inf B\ge\sup B$; (b) a finite set containing its
@@ -316,8 +317,11 @@ $A=\R\setminus B$. $B\ne\emptyset$; $A\ne\emptyset$ (if $e\in E$, then $e-1\in A
 upper bound, so some $e>a$, and $b\ge e>a$. The cut property gives $c$. If $c\in A$, some
 $e\in E$ exceeds $c$, and $\frac{c+e}2\in A$ (it is $<e$) but $>c$: impossible. So $c\in B$ is an upper bound,
 and $c\le b$ for all $b\in B$: $c=\sup E$.
-(c) In $\Q$, $A=\{r: r\le0\text{ or }r^2<2\}$, $B=\{r>0:r^2>2\}$: no rational $c$ separates them (it
-would be $\sqrt2$).
+(c) In $\Q$, $A=\{r: r\le0\text{ or }r^2<2\}$, $B=\{r>0:r^2>2\}$: no rational $c$ separates them. Such
+a $c$ would be positive with $c^2\ne2$ ($\sqrt2$ is irrational). If $c^2<2$, then $c\in A$, and
+$c+h\in A$ for $h=\frac{2-c^2}{2c+1}$ (when $h<1$), which exceeds $c$; if $c^2>2$, then $c\in B$, and $c-h\in B$ for
+$h=\frac{c^2-2}{2c}$, which is below $c$. Both contradict $a\le c\le b$. (These are the computations of
+Example~\bookref{real-numbers:ex:no-sup-in-Q}.)
 
 \begin{abexercise}{1.3.11}{True or false}
 (a) $A\subseteq B$ bounded non-empty implies $\sup A\le\sup B$. (b) $\sup A<\inf B$ implies some $c$
@@ -355,7 +359,7 @@ If $x>0$, the Archimedean property gives $n$ with $\frac1n<x$, so $x\notin(0,\fr
 lies in no $(0,\frac1n)$.
 
 \begin{abexercise}{1.4.4}{}
-For $a<b$ show $\sup(\Q\cap[a,b])=b$.
+For $a<b$ and $T=\Q\cap[a,b]$, show $\sup T=b$.
 \end{abexercise}
 \solutionhead
 $b$ is an upper bound. If $u<b$, density gives a rational $r$ with $\max(a,u)<r<b$; then
@@ -435,10 +439,12 @@ $A_1=\{a_1,a_2,\dots\}$, list $b_1,\dots,b_k,a_1,a_2,\dots$. If $B_2$ is infinit
 repetition. Induction gives finite unions.
 (b) Induction proves the statement for every finite $n$, never for the union of
 infinitely many sets.
-(c) Write $A_n=\{a_{n1},a_{n2},\dots\}$ (we may assume the $A_n$ disjoint and infinite, as in
-(a); finite pieces are handled the same way). The array assigns to the position
-$(n,k)$ a unique natural number, each natural number occurring once; reading
-$a_{nk}$ in the order of these numbers lists $\bigcup A_n$, giving a bijection with $\N$.
+(c) Write $A_n=\{a_{n1},a_{n2},\dots\}$. The array assigns to each position $(n,k)$ a unique natural
+number, each natural number occurring once: this is a bijection $\phi\colon\N\to\N\times\N$. Then
+$g(m)=a_{\phi(m)}$ maps $\N$ onto $\bigcup A_n$ (repetitions are allowed, since the $A_n$ may overlap).
+For $x$ in the union let $m(x)=\min g^{-1}(\{x\})$. The map $x\mapsto m(x)$ is one-to-one, so the union is
+in bijection with a subset of $\N$; this subset is infinite (the union contains $A_1$), hence
+countable (Exercise~1.5.1).
 
 \begin{abexercise}{1.5.4}{Intervals}
 (a) $(a,b)\sim\R$. (b) $(a,\infty)\sim\R$. (c) $[0,1)\sim(0,1)$.
@@ -491,10 +497,10 @@ what about the transcendental ones?
 \end{abexercise}
 \solutionhead
 (a) Roots of $x^2-2$, $x^3-2$, and $x^4-10x^2+1$ (if $x=\sqrt3+\sqrt2$, then $x^2=5+2\sqrt6$ and
-$(x^2-5)^2=24$). (b) Integer polynomials of degree $n$ correspond to tuples in $\Z^{n+1}$, a
+$(x^2-5)^2=24$). (b) Integer polynomials of degree $n$ correspond to tuples $(a_0,\dots,a_n)\in\Z^{n+1}$ with $a_n\ne0$, a
 countable set (finite products of countable sets are countable, by
 Exercise~1.5.3); each has at most $n$ roots; a countable union of finite sets is
-countable. (c) The union over $n$ is countable. Since $\R$ is uncountable, the
+countable. $A_n$ is also infinite: every integer $k$ is a root of $x^{n-1}(x-k)$. (c) The union over $n$ is countable. Since $\R$ is uncountable, the
 transcendental numbers form an uncountable set; in particular they exist.
 
 \begin{abexercise}{1.5.10}{}

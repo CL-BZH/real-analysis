@@ -114,8 +114,8 @@ $\eps$ needs larger $N$''.
 \end{abexercise}
 \solutionhead
 (a) For $n\ge6$, $0<\frac5n<1$, so $a_n=0$: the limit is $0$, and $N=6$ works for every $\eps$.
-(b) $\frac{12+4n}{3n}=\frac43+\frac4n$, which lies in $(1,2)$ for $n\ge13$; so $a_n=1$ for $n\ge13$, the limit is
-$1$, and $N=13$ works for every $\eps$. For eventually constant sequences $N$ does not grow
+(b) $\frac{12+4n}{3n}=\frac43+\frac4n$, which lies in $(1,2)$ for $n\ge7$ (and $a_6=2$); so $a_n=1$ for $n\ge7$, the limit is
+$1$, and $N=7$ works for every $\eps$. For eventually constant sequences $N$ does not grow
 as $\eps$ shrinks: ``may have to be larger'' is a possibility, not a rule.
 
 \begin{abexercise}{2.2.6}{Uniqueness of limits}
@@ -311,7 +311,7 @@ limit theorem does not use completeness.)
 $x_1=2$, $x_{n+1}=\frac12(x_n+\frac2{x_n})$: (a) $x_n^2\ge2$, $x_n$ decreases, $x_n\to\sqrt2$; (b) adapt to $\sqrt c$.
 \end{abexercise}
 \solutionhead
-(a) Example~\bookref{sequences:ex:babylonian}. (b) $x_{n+1}=\frac12(x_n+\frac c{x_n})$ with $x_1>0$ and
+(a) Example~\bookref{sequences:ex:babylonian}. (b) For $c>0$, $x_{n+1}=\frac12(x_n+\frac c{x_n})$ with $x_1>0$ and
 $x_1^2\ge c$ (e.g.\ $x_1=c+1$): the same computations give $x_{n+1}^2-c=\frac14(x_n-\frac c{x_n})^2\ge0$ and
 $x_n-x_{n+1}=\frac{x_n^2-c}{2x_n}\ge0$, so $x_n\to L$ with $L^2=c$, $L>0$.
 
@@ -409,9 +409,9 @@ $(b_1-a_1)2^{1-n}\to0$; let $x$ be in all of them. If $e'\in E$ with $e'>x$, som
 contradicting that $b_n$ is an upper bound; so $x$ is an upper bound. If $u<x$, some
 $a_n>u$, and $a_n$ is not an upper bound, so some $e'\in E$ exceeds $u$. Hence $x=\sup E$. The
 fact $2^{-n}\to0$ is equivalent to the Archimedean property, which was proved from
-completeness; assuming it avoids circularity (and it cannot be dropped:
-non-Archimedean fields have nested intervals with empty intersection only
-through infinitesimal lengths).
+completeness; assuming it avoids circularity (and it cannot be dropped: there are non-Archimedean ordered fields in which the
+nested interval property holds, so that property alone does not imply the axiom
+of completeness).
 
 \begin{abexercise}{2.5.5}{}
 If $(a_n)$ is bounded and all its convergent subsequences have limit $a$, then $a_n\to a$.
