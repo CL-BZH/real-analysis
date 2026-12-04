@@ -15,19 +15,13 @@ the upper integral equal $\frac13$.
 
 % ---------------------------------------------------------------------
 \solution{integral:exr:finite-change}
-\emph{Step 1: the difference.} Let $h=g-f$; it vanishes except at points
-$p_1,\dots,p_m$, and $\abs h\le H$ for some $H>0$.
-
-\emph{Step 2: $h$ is integrable with integral $0$.} Let $\eps>0$ and let $P$ have mesh
-$<\frac\eps{4mH}$. Each $p_j$ lies in at most two subintervals, and on the other
-subintervals $h=0$. So $\Usum(h,P)\le2m\cdot H\cdot\frac\eps{4mH}=\frac\eps2$ and likewise
-$\Lsum(h,P)\ge-\frac\eps2$. Hence $\Usum-\Lsum\le\eps$, $h$ is integrable, and $\int h\in[-\frac\eps2,\frac\eps2]$ for
-every $\eps$: $\int h=0$.
-
-\emph{Step 3.} $g=f+h$ is integrable with $\int g=\int f$ by linearity.
-
-\emph{Finitely many discontinuities.} A finite set has measure zero, so
+(a) A finite set has measure zero (Proposition~\ref*{book-integral:prop:measure-zero}), so
 Lebesgue's criterion applies.
+
+(b) Let $f(x)=\sin\frac1x$ for $0<x\le1$ and $f(0)=0$. It is bounded and continuous except at $0$. If $g$ were
+continuous on $[0,1]$ and equal to $f$ except at finitely many points, then $g=f$ on some $(0,r)$, and
+$g(\frac1{\pi/2+2k\pi})=1$, $g(\frac1{3\pi/2+2k\pi})=-1$ for large $k$; both sequences of points tend to $0$, so $g(0)$
+would be both $1$ and $-1$.
 
 % ---------------------------------------------------------------------
 \solution{integral:exr:products}
@@ -56,7 +50,7 @@ monotonicity, since $f\ge0$ elsewhere,
 $\int_a^bf\ge\int_Jf\ge\frac{f(c)}2\ell>0$: a contradiction. So $f=0$.
 
 For integrable $f$ it fails: $f=0$ except $f(a)=1$ has $\int f=0$ by
-Exercise~\ref*{book-integral:exr:finite-change}.
+Proposition~\ref*{book-integral:prop:finite-change}.
 
 % ---------------------------------------------------------------------
 \solution{integral:exr:mean-value}

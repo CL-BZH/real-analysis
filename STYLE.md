@@ -47,6 +47,7 @@ Each exercise has a solution in `book/solutions/NN-slug.tex`, introduced by
 | Laczkovich & Sós | M. Laczkovich and V. T. Sós, *Real Analysis: Foundations and Functions of One Variable*, Springer (UTM), 2015 |
 | Ross | K. A. Ross, *Elementary Analysis*, 2nd edition, Springer (UTM), 2013 |
 | Zorich | V. A. Zorich, *Mathematical Analysis I*, 2nd edition, Springer, 2015 |
+| Candelpergher | B. Candelpergher, *Calcul intégral*, Cassini (Enseignement des mathématiques), Paris, 2009 (cited for summable families and series as integrals) |
 
 The `sources` box at the end of a chapter gives section numbers for Sasane
 and Abbott, and chapter (or section) numbers for the others.

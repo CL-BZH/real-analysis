@@ -248,14 +248,53 @@ $-\abs f\le f\le\abs f$ and (ii), $-\int\abs f\le\int f\le\int\abs f$.
 
 (iv) For partitions $P$ of $[a,b]$ containing $c$, write $P=P_1\cup P_2$ with $P_1,P_2$
 the parts in $[a,c]$ and $[c,b]$; then $\Usum(f,P)=\Usum(f,P_1)+\Usum(f,P_2)$, and the same for
-$\Lsum$. Since adding $c$ to a partition only helps (\cref{integral:lem:refinement}),
-the criterion for $[a,b]$ holds if and only if it holds for $[a,c]$ and $[c,b]$,
-and the integrals add.
+$\Lsum$. Adding $c$ to a partition only decreases $\Usum-\Lsum$ (\cref{integral:lem:refinement}), so in Riemann's
+criterion we may restrict to partitions containing $c$.
+\begin{itemize}
+  \item If $f\in\Riem[a,b]$ and $\Usum(f,P)-\Lsum(f,P)<\eps$ with $c\in P$, then
+        $\bigl(\Usum(f,P_1)-\Lsum(f,P_1)\bigr)+\bigl(\Usum(f,P_2)-\Lsum(f,P_2)\bigr)<\eps$, and both terms are $\ge0$, so
+        each is $<\eps$: $f\in\Riem[a,c]$ and $f\in\Riem[c,b]$.
+  \item Conversely, choose $P_1$ for $[a,c]$ and $P_2$ for $[c,b]$ with differences $<\frac\eps2$, and let
+        $P=P_1\cup P_2$; its difference is $<\eps$.
+  \item For such $P$, both $\int_a^bf$ and $\int_a^cf+\int_c^bf$ lie in
+        $[\Lsum(f,P_1)+\Lsum(f,P_2),\,\Usum(f,P_1)+\Usum(f,P_2)]=[\Lsum(f,P),\Usum(f,P)]$, an interval of length $<\eps$.
+        As $\eps$ is arbitrary, they are equal.
+\end{itemize}
 \end{proof}
 
 With the convention $\int_b^a=-\int_a^b$, (iv) holds for any order of $a,b,c$ in an
-interval where $f$ is integrable. Changing $f$ at finitely many points changes
-neither integrability nor the integral (\cref{integral:exr:finite-change}).
+interval where $f$ is integrable.
+
+\begin{definition}[Step function]
+\label{integral:def:step}
+A function $s\colon[a,b]\to\R$ is a \emph{step function} if there are a partition $a=x_0<x_1<\dots<x_n=b$ and real
+numbers $c_1,\dots,c_n$ with $s=c_k$ on each open interval $(x_{k-1},x_k)$. (The values at the $x_k$ are arbitrary.)
+\end{definition}
+
+\begin{proposition}[Finite changes and step functions]
+\label{integral:prop:finite-change}
+\begin{enumerate}
+  \item If $f\in\Riem[a,b]$ and $g$ differs from $f$ at finitely many points, then $g\in\Riem[a,b]$ and
+        $\int_a^bg=\int_a^bf$.
+  \item A step function $s$ as in \cref{integral:def:step} is integrable, and $\int_a^bs=\sum_{k=1}^nc_k(x_k-x_{k-1})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) \emph{Step 1: the difference.} Let $h=g-f$; it vanishes except at points $p_1,\dots,p_m$ (if $m=0$ there is
+nothing to prove), and $\abs h\le H$ for some $H>0$.
+
+\emph{Step 2: $h$ is integrable with integral $0$.} Let $\eps>0$ and let $P$ cut $[a,b]$ into subintervals of
+length $<\frac\eps{4mH}$. Each $p_j$ lies in at most two subintervals, and on the other subintervals $h=0$.
+So $\Usum(h,P)\le2m\cdot H\cdot\frac\eps{4mH}=\frac\eps2$ and likewise $\Lsum(h,P)\ge-\frac\eps2$. Hence
+$\Usum(h,P)-\Lsum(h,P)\le\eps$, $h$ is integrable, and $\int h\in[-\frac\eps2,\frac\eps2]$ for every $\eps$: $\int h=0$.
+
+\emph{Step 3.} $g=f+h$ is integrable with $\int g=\int f$ by linearity.
+
+(ii) On $[x_{k-1},x_k]$, $s$ differs from the constant $c_k$ at most at the two endpoints, so by (i)
+$s\in\Riem[x_{k-1},x_k]$ with integral $c_k(x_k-x_{k-1})$. By additivity (iv), $s\in\Riem[a,b]$ and the integrals
+add.
+\end{proof}
 
 % =====================================================================
 \section{The fundamental theorem of calculus}
@@ -276,9 +315,9 @@ $F(b)-F(a)=\sum_{k=1}^n\bigl(F(x_k)-F(x_{k-1})\bigr)$.
 $F(x_k)-F(x_{k-1})=F'(t_k)\Delta x_k=f(t_k)\Delta x_k$ for some $t_k\in(x_{k-1},x_k)$,
 and $m_k\le f(t_k)\le M_k$.
 
-\emph{Step 3: squeeze.} So $\Lsum(f,P)\le F(b)-F(a)\le\Usum(f,P)$ for every $P$. Since the
-integral is the only number with this property
-(\cref{integral:thm:criterion}), $F(b)-F(a)=\int_a^bf$.
+\emph{Step 3: squeeze.} So $\Lsum(f,P)\le F(b)-F(a)\le\Usum(f,P)$ for every $P$. A number $A$ with this property
+satisfies $\underline{\int}f\le A\le\overline{\int}f$ (take the supremum of the lower sums and the infimum of the
+upper sums), and these are equal to $\int_a^bf$ since $f$ is integrable; so $F(b)-F(a)=\int_a^bf$.
 \end{proof}
 
 \begin{theorem}[Fundamental theorem of calculus, part 2]
@@ -335,9 +374,11 @@ continuous on an interval containing $\varphi([a,b])$, then
 \begin{proof}
 (i) $(uv)'=u'v+uv'$ is continuous, hence integrable; apply
 \cref{integral:thm:ftc1} to $uv$ and use linearity.
-(ii) Let $F(y)=\int_{\varphi(a)}^yf$; by \cref{integral:thm:ftc2}, $F'=f$. By the
-chain rule $(F\circ\varphi)'=f(\varphi)\varphi'$, which is continuous. By
-\cref{integral:thm:ftc1}, the left side is $F(\varphi(b))-F(\varphi(a))$, the right side.
+(ii) $\varphi$ is continuous, so $\varphi([a,b])=[c,d]$ is a compact interval (extreme and intermediate value
+theorems). If $c=d$, $\varphi$ is constant, $\varphi'=0$, and both sides are $0$. Otherwise let $F(y)=\int_c^yf$ on
+$[c,d]$; by \cref{integral:thm:ftc2}, $F'=f$ on $[c,d]$ (one-sided at $c$ and $d$). By the chain rule
+$(F\circ\varphi)'=f(\varphi)\varphi'$, which is continuous. By \cref{integral:thm:ftc1}, the left side is
+$F(\varphi(b))-F(\varphi(a))$, which equals $\int_{\varphi(a)}^{\varphi(b)}f$ by additivity, in whatever order $\varphi(a)$ and $\varphi(b)$ lie.
 \end{proof}
 
 \begin{keyidea}
@@ -396,6 +437,23 @@ when the limit exists, and say the improper integral \emph{converges}.
 Similarly, if $f\in\Riem[c,b]$ for all $c\in(a,b]$ but $f$ is unbounded near $a$, then
 $\int_a^bf=\lim_{c\to a^+}\int_c^bf$.
 \end{definition}
+
+\begin{lemma}[Absolute convergence]
+\label{integral:lem:absolute}
+Let $f\in\Riem[a,c]$ for every $c>a$. If $\int_a^\infty\abs f$ converges, then $\int_a^\infty f$ converges and
+$\bigl|\int_a^\infty f\bigr|\le\int_a^\infty\abs f$.
+\end{lemma}
+
+\begin{proof}
+By \cref{integral:thm:properties}, $\abs f$ and $f+\abs f$ are in $\Riem[a,c]$ for every $c$. Since $0\le f+\abs f\le2\abs f$,
+the function $c\mapsto\int_a^c(f+\abs f)$ is increasing and bounded by $2\int_a^\infty\abs f$, so it has a limit as $c\to\infty$
+(the argument of \cref{sequences:thm:monotone}, with $c$ in place of $n$). Subtracting $\int_a^c\abs f$, the integral
+$\int_a^cf$ has a limit. The inequality follows from $\bigl|\int_a^cf\bigr|\le\int_a^c\abs f\le\int_a^\infty\abs f$.
+\end{proof}
+
+The improper integral $\int_a^\infty f$ \emph{converges absolutely} if $\int_a^\infty\abs f$ converges, and
+\emph{converges conditionally} if $\int_a^\infty f$ converges but $\int_a^\infty\abs f$ does not. The two-sided integral
+$\int_{-\infty}^\infty f$ is $\int_{-\infty}^0f+\int_0^\infty f$ when both converge, with $\int_{-\infty}^0f=\lim_{c\to\infty}\int_{-c}^0f$.
 
 \begin{example}[Powers]
 \label{integral:ex:powers}
@@ -486,7 +544,9 @@ zero has measure zero. The Cantor set has measure zero.
 \begin{proof}
 \emph{Union.} Let $A=\bigcup_kA_k$ with each $A_k$ of measure zero, and $\eps>0$. Cover
 $A_k$ by open intervals of total length $<\frac\eps{2^k}$. All these intervals
-together (countably many) cover $A$, with total length $<\sum_k\frac\eps{2^k}=\eps$.
+together (countably many) cover $A$. Their lengths form a family of non-negative numbers indexed by a
+countable set, whose sum is the sum of the block sums (\cref{series:thm:blocks}), hence $<\sum_k\frac\eps{2^k}=\eps$;
+by \cref{series:thm:enumeration} this is the total length along any enumeration of the intervals.
 
 \emph{Countable sets.} A point is covered by one interval of length $<\eps$; use
 the union statement.
@@ -524,7 +584,7 @@ finitely many, covered by intervals of total length $<\frac\eps4$. Enlarging the
 bad closed subintervals of Step~1 to open intervals of total length $<\frac{3\eps}4$,
 we cover $D_\alpha$ with total length $<\eps$.
 
-\emph{($\Leftarrow$)} Let $\abs f\le M$, $\eps>0$, and $\alpha=\frac\eps{4(b-a)}$.
+\emph{($\Leftarrow$)} Let $\abs f\le M$ with $M>0$ (enlarge $M$ if needed), $\eps>0$, and $\alpha=\frac\eps{4(b-a)}$.
 
 \emph{Step 1: cover the bad set.} $D_\alpha\subseteq D$ has measure zero, so it is covered
 by open intervals of total length $<\frac\eps{4M}$. Since $D_\alpha$ is compact,
@@ -573,8 +633,9 @@ $\int_0^\infty f=\sum_{n\ge0}a_n$. Likewise $\int_0^\infty\abs f$ converges if a
 \end{proposition}
 
 \begin{proof}
-\emph{Step 1: the integral function.} $f$ is a step function, so it is integrable on
-every $[0,c]$. For $n\le c<n+1$, additivity gives
+\emph{Step 1: the integral function.} On $[k,k+1]$, $f$ is a step function equal to $a_k$ except at $k+1$, and on
+$[n,c]$ with $n\le c<n+1$ it is the constant $a_n$. By \cref{integral:prop:finite-change}(ii) and additivity
+(\cref{integral:thm:properties}(iv)), $f\in\Riem[0,c]$ for every $c>0$, and for $n\le c<n+1$
 \[
   F(c)=\int_0^cf=\sum_{k<n}a_k+(c-n)\,a_n=s_{n-1}+(c-n)\,a_n,
 \]
@@ -637,16 +698,16 @@ no order; absolute only & summable family $\sum_{i\in I}u_i$ & Lebesgue integral
 \end{tabular}
 \end{center}
 
-\paragraph{The last row.} In the measure theory book the Lebesgue integral of
-$f\ge0$ is defined as a supremum of integrals of simple functions lying below $f$,
-just as $\sum_{i\in I}u_i$ is a supremum of finite sums; and $f$ is integrable when
+\paragraph{The last row.} In the measure theory book the Lebesgue integral of a
+measurable $f\ge0$ is defined as a supremum of integrals of simple functions lying below $f$,
+just as $\sum_{i\in I}u_i$ is a supremum of finite sums; and a measurable $f$ is integrable when
 $\int\abs f<\infty$, so there is no conditionally integrable function, as there is
 no conditionally summable family. Two theorems proved there close the
 square:
 \begin{itemize}
   \item for $f\in\Riem[a,c]$ for every $c>a$, $f$ is Lebesgue integrable on $[a,\infty)$ if and only if
-        $\int_a^\infty\abs f$ converges, and then the two integrals are equal: the integral
-        version of \cref{series:cor:summable};
+        $\int_a^\infty\abs f$ converges, and then its Lebesgue integral over $[a,\infty)$ equals the improper integral
+        $\int_a^\infty f$, which converges by \cref{integral:lem:absolute}: the integral version of \cref{series:cor:summable};
   \item a family $(u_i)_{i\in I}$ is summable if and only if $i\mapsto u_i$ is integrable for the counting
         measure on $I$, with the same value (\cref{series:rem:counting}).
 \end{itemize}
@@ -660,8 +721,8 @@ its terms, an improper integral along the exhaustion of $[a,\infty)$ by the inte
 $[a,c]$. When the convergence is conditional, other exhaustions give other
 limits (\cref{integral:exr:exhaustion}), which is Riemann's rearrangement
 theorem for integrals. The symmetric sums $\sum_{n=-N}^N$ of \cref{series:ex:integers}
-correspond to the principal value $\lim_{c\to\infty}\int_{-c}^cf$: for $f(x)=x$ it is $0$, but
-$\int_{-\infty}^\infty x\dd x$ does not exist in any other sense.
+correspond to the principal value $\lim_{c\to\infty}\int_{-c}^cf$: for $f(x)=x$ it is $0$, but neither $\int_0^\infty x\dd x$ nor
+$\int_{-\infty}^0x\dd x$ converges, and $\int_{-c}^{2c}x\dd x=\frac32c^2\to\infty$.
 
 \paragraph{Where the analogy stops.} The comparison concerns the order of
 summation only. The Lebesgue integral also integrates functions that are not
@@ -671,7 +732,9 @@ finite family has a sum, and the only difficulty with sums is the infinite
 number of terms. The Lebesgue integral repairs two defects of the Riemann
 integral, the dependence on an order and the restriction to nearly
 continuous functions (\cref{integral:thm:lebesgue}); summable families illustrate
-only the first.
+only the first. It removes the dependence on an order by giving up conditional convergence: the $f$ of
+\cref{integral:ex:conditional} and $\frac{\sin x}x$ on $[1,\infty)$ have improper Riemann integrals but are not
+Lebesgue integrable.
 
 \begin{keyidea}
 Series are to summable families what improper Riemann integrals are to
@@ -723,11 +786,11 @@ Using the partition of $[0,1]$ into $n$ equal parts and
 $\sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}6$, show directly that $\int_0^1x^2\dd x=\frac13$.
 \end{exercise}
 
-\begin{exercise}[Finitely many changes]
+\begin{exercise}[Finitely many discontinuities]
 \label{integral:exr:finite-change}
-Let $f\in\Riem[a,b]$ and let $g$ differ from $f$ at finitely many points. Show that
-$g\in\Riem[a,b]$ and $\int g=\int f$. Deduce that a bounded function with finitely
-many discontinuities is integrable.
+(a) Using \cref{integral:thm:lebesgue}, show that a bounded function on $[a,b]$ with finitely many discontinuities
+is integrable. (b) Give an example of such a function that does not differ at finitely many points from a
+continuous function on $[a,b]$, so that \cref{integral:prop:finite-change}(i) does not apply.
 \end{exercise}
 
 \begin{exercise}[Products and compositions]
@@ -783,8 +846,8 @@ Decide which converge: (a) $\int_0^\infty\frac{\dd x}{1+x^2}$; (b) $\int_0^1\fra
 \begin{exercise}[Intervals do not have measure zero]
 \label{integral:exr:interval-measure}
 Show that $[a,b]$ (with $a<b$) does not have measure zero. \hint{reduce to a finite
-cover by compactness and use the covering lemma of
-\cref{topology:exr:nowhere-dense}(c).} Deduce that $\R\setminus\Q$ does not have
+cover by compactness, and show by induction on their number that finitely many intervals covering $[a,b]$
+have total length at least $b-a$.} Deduce that $\R\setminus\Q$ does not have
 measure zero, and again that Dirichlet's function is not integrable.
 \end{exercise}
 
@@ -800,5 +863,6 @@ derivative; its discontinuities form a set of positive measure.)
 \label{integral:exr:exhaustion}
 Let $f$ be the function of \cref{integral:ex:conditional} and $T\in\R$. Construct sets
 $E_1\subseteq E_2\subseteq\cdots$, each a finite union of intervals $[n,n+1]$, with $\bigcup_kE_k=[0,\infty)$ and
-$\int_{E_k}f\to T$. \hint{\cref{series:thm:riemann}.}
+$\int_{E_k}f\to T$, where $\int_Ef$ is the sum of the integrals of $f$ over the intervals $[n,n+1]$ making up $E$.
+\hint{\cref{series:thm:riemann}.}
 \end{exercise}

@@ -339,7 +339,9 @@ $\abs{\frac{f(x)}{g(x)}-L}<\eps$.
 
 \begin{example}[Using the rule]
 \label{derivative:ex:lhopital}
-$\lim_{x\to0}\frac{\sqrt{1+x}-1}{x}=\lim_{x\to0}\frac{\frac1{2\sqrt{1+x}}}1=\frac12$. The rule
+$\lim_{x\to0}\frac{\sqrt{1+x}-1}{x}=\lim_{x\to0}\frac{\frac1{2\sqrt{1+x}}}1=\frac12$, where $(\sqrt{1+x})'=\frac1{2\sqrt{1+x}}$ by
+the inverse rule for $\sqrt t$, the inverse of $t\mapsto t^2$ (\cref{derivative:thm:inverse}), and the chain rule
+(\cref{derivative:thm:chain}). The rule
 can be applied repeatedly, as long as the hypotheses hold at each stage.
 \end{example}
 
@@ -352,6 +354,9 @@ If $f'$ is differentiable, its derivative is $f''$, and so on: $f^{(n)}$ is the
 $n$-th derivative. $f$ is of \emph{class $C^n$} on $I$ if $f^{(n)}$ exists and is
 continuous on $I$, and $C^\infty$ if this holds for every $n$.
 
+Let $f$ be defined on an interval $I$ and $x_0\in I$. We say $f$ is \emph{$n$ times differentiable at $x_0$} if
+$f',\dots,f^{(n-1)}$ exist on $I\cap(x_0-r,x_0+r)$ for some $r>0$ and $f^{(n-1)}$ is differentiable at $x_0$.
+
 \begin{definition}[Taylor polynomial]
 \label{derivative:def:taylor}
 If $f$ is $n$ times differentiable at $x_0$, its \emph{Taylor polynomial of
@@ -359,9 +364,18 @@ degree $n$} at $x_0$ is
 \[
   P_n(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k .
 \]
-It is the unique polynomial of degree $\le n$ with $P_n^{(k)}(x_0)=f^{(k)}(x_0)$ for
-$k=0,\dots,n$.
 \end{definition}
+
+\begin{lemma}[Matching derivatives]
+\label{derivative:lem:taylor}
+$P_n^{(j)}(x_0)=f^{(j)}(x_0)$ for $j=0,\dots,n$, and $P_n^{(n+1)}=0$.
+\end{lemma}
+
+\begin{proof}
+By induction on $j$, $\frac{\mathrm d^j}{\mathrm dx^j}(x-x_0)^k=k(k-1)\cdots(k-j+1)(x-x_0)^{k-j}$ for $j\le k$, and it is $0$ for $j>k$. At
+$x_0$ this is $k!$ if $j=k$ and $0$ if $j\ne k$. So in $P_n^{(j)}(x_0)$ only the term $k=j$ survives, and it equals
+$\frac{f^{(j)}(x_0)}{j!}\,j!=f^{(j)}(x_0)$. Every term has degree $\le n$, so its derivative of order $n+1$ is $0$.
+\end{proof}
 
 \begin{theorem}[Taylor's theorem with Lagrange remainder]
 \label{derivative:thm:taylor}
@@ -381,7 +395,7 @@ $f(x)=P_n(x)+M(x-x_0)^{n+1}$, and let
   g(t)=f(t)-P_n(t)-M(t-x_0)^{n+1}\qquad(t\in I).
 \]
 \emph{Step 2: many zeros.} $g^{(k)}(x_0)=0$ for $k=0,\dots,n$, because $P_n$ matches the
-derivatives of $f$ at $x_0$ and all derivatives of $(t-x_0)^{n+1}$ of order $\le n$
+derivatives of $f$ at $x_0$ (\cref{derivative:lem:taylor}) and all derivatives of $(t-x_0)^{n+1}$ of order $\le n$
 vanish at $x_0$. Also $g(x)=0$ by the choice of $M$.
 
 \emph{Step 3: Rolle, $n+1$ times.} Since $g(x_0)=g(x)=0$, Rolle gives $x_1$ strictly
@@ -389,7 +403,7 @@ between $x_0$ and $x$ with $g'(x_1)=0$. Since $g'(x_0)=g'(x_1)=0$, Rolle gives $
 between $x_0$ and $x_1$ with $g''(x_2)=0$. Continuing, we get $c=x_{n+1}$ between $x_0$
 and $x$ with $g^{(n+1)}(c)=0$.
 
-\emph{Step 4: read off $M$.} $P_n^{(n+1)}=0$ and the $(n+1)$-st derivative of
+\emph{Step 4: read off $M$.} $P_n^{(n+1)}=0$ (\cref{derivative:lem:taylor}) and the $(n+1)$-st derivative of
 $(t-x_0)^{n+1}$ is $(n+1)!$, so $0=g^{(n+1)}(c)=f^{(n+1)}(c)-(n+1)!M$.
 \end{proof}
 
@@ -414,8 +428,8 @@ remainder in Taylor's theorem need not tend to $0$.}
 
 \begin{example}[Estimating a remainder]
 \label{derivative:ex:remainder}
-For $f(x)=\sqrt{1+x}$ at $x_0=0$: $f'(x)=\frac12(1+x)^{-1/2}$ and
-$f''(x)=-\frac14(1+x)^{-3/2}$, so $P_1(x)=1+\frac x2$, and for $x>0$ the remainder
+For $f(x)=\sqrt{1+x}$ at $x_0=0$: $f'(x)=\frac12(1+x)^{-1/2}$ (\cref{derivative:ex:lhopital}) and, by the quotient
+rule, $f''(x)=-\frac14(1+x)^{-3/2}$, so $P_1(x)=1+\frac x2$, and for $x>0$ the remainder
 $\frac{f''(c)}2x^2$ lies in $[-\frac{x^2}8,0]$. Hence
 $1+\frac x2-\frac{x^2}8\le\sqrt{1+x}\le1+\frac x2$ for $x\ge0$.
 \end{example}
