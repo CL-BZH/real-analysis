@@ -19,7 +19,10 @@ You will learn:
   \item comparison, condensation, root and ratio tests, and the $p$-series;
   \item why $e=\sum\frac1{k!}$ and why $e$ is irrational;
   \item absolute and conditional convergence, and the alternating series test;
-  \item rearrangements (Riemann's theorem) and the Cauchy product.
+  \item rearrangements (Riemann's theorem) and the Cauchy product;
+  \item summable families: sums over any index set, without an order, which
+        can be cut into blocks; they are the first form of the Lebesgue
+        integral.
 \end{itemize}
 \prerequisites{\cref{ch:sequences}: limits, monotone convergence,
 $\limsup$, the Cauchy criterion.}
@@ -589,6 +592,218 @@ $\sum\eta_t^2<\infty$ (the accumulated noise stays bounded); $\eta_t=\frac1t$ is
 the textbook choice, by \cref{series:ex:harmonic,series:cor:p-series}.
 \end{mlthread}
 
+% =====================================================================
+\section{Summable families}
+\label{series:sec:summable}
+% =====================================================================
+
+A series is a sum taken in a given order, and
+\cref{series:thm:rearrange-absolute} says that for absolutely convergent
+series the order does not matter. This section turns that observation into
+a definition that never mentions an order. It applies to families indexed by
+any set (the integers $\Z$, the pairs $\N\times\N$, the primes), it handles
+double series and products of series in one stroke, and it is the
+integral of the measure theory book in its simplest form
+(\cref{series:rem:counting}).
+
+\begin{definition}[Sum of a non-negative family]
+\label{series:def:family-sum}
+Let $I$ be a set and $(u_i)_{i\in I}$ a family of elements of $[0,\infty]$. Its sum is
+\[
+  \sum_{i\in I}u_i=\sup\Bigl\{\sum_{i\in J}u_i:\ J\subseteq I\text{ finite}\Bigr\}\in[0,\infty].
+\]
+\end{definition}
+
+For finite $I$ this is the usual sum (take $J=I$). Directly from the
+definition, the sum increases with the family ($u_i\le v_i$ for all $i$ gives
+$\sum_Iu_i\le\sum_Iv_i$) and with the index set ($I'\subseteq I$ gives $\sum_{I'}u_i\le\sum_Iu_i$).
+
+\begin{proposition}[Countable support]
+\label{series:prop:countable-support}
+If $u_i\ge0$ and $\sum_{i\in I}u_i=S<\infty$, then $\{i:u_i>0\}$ is countable.
+\end{proposition}
+
+\begin{proof}
+For $n\ge1$, a finite set $J\subseteq\{i:u_i>\frac1n\}$ has $\frac{\#J}n<\sum_Ju_i\le S$, so $\#J<nS$:
+the set $\{i:u_i>\frac1n\}$ is finite. Then $\{i:u_i>0\}=\bigcup_n\{i:u_i>\frac1n\}$ is a countable
+union of finite sets.
+\end{proof}
+
+So only countable families matter, and for them the sum can be computed
+along any enumeration.
+
+\begin{theorem}[Sums along an enumeration]
+\label{series:thm:enumeration}
+Let $I$ be countably infinite and $\varphi\colon\N\to I$ a bijection.
+\begin{enumerate}
+  \item If $u_i\in[0,\infty]$, then $\sum_{i\in I}u_i=\sum_{n=1}^\infty u_{\varphi(n)}$, both sides in $[0,\infty]$.
+  \item For real $u_i$, $\sum_{i\in I}\abs{u_i}<\infty$ if and only if the series $\sum_nu_{\varphi(n)}$ converges
+        absolutely.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) \emph{Step 1: $\le$ one way.} Each partial sum $\sum_{n\le N}u_{\varphi(n)}$ is the sum over the finite set
+$\varphi(\{1,\dots,N\})$, so it is at most $\sum_Iu_i$. Letting $N\to\infty$,
+$\sum_nu_{\varphi(n)}\le\sum_Iu_i$.
+
+\emph{Step 2: $\le$ the other way.} A finite $J\subseteq I$ is contained in
+$\varphi(\{1,\dots,N\})$ for $N=\max\varphi^{-1}(J)$, so $\sum_Ju_i\le\sum_{n\le N}u_{\varphi(n)}\le\sum_nu_{\varphi(n)}$. Taking
+the supremum over $J$ gives $\sum_Iu_i\le\sum_nu_{\varphi(n)}$.
+
+(ii) Apply (i) to $\abs{u_i}$.
+\end{proof}
+
+\begin{definition}[Summable family]
+\label{series:def:summable}
+A family $(u_i)_{i\in I}$ of real numbers is \emph{summable} if $\sum_{i\in I}\abs{u_i}<\infty$. Its sum is
+then
+\[
+  \sum_{i\in I}u_i=\sum_{i\in I}u_i^+-\sum_{i\in I}u_i^-,\qquad u^+=\max(u,0),\quad u^-=\max(-u,0),
+\]
+where both sums on the right are finite because $u_i^\pm\le\abs{u_i}$. A complex family is
+summable if its real and imaginary parts are, with
+$\sum u_i=\sum\Re u_i+\mathrm i\sum\Im u_i$.
+\end{definition}
+
+\begin{corollary}[Summable means absolutely convergent]
+\label{series:cor:summable}
+Let $I$ be countably infinite, $(u_i)$ real and $\varphi\colon\N\to I$ a bijection. The family is summable if
+and only if $\sum_nu_{\varphi(n)}$ converges absolutely, and then $\sum_{i\in I}u_i=\sum_{n=1}^\infty u_{\varphi(n)}$. In
+particular the series has the same sum for every enumeration, and sums of
+summable families are linear: $\sum_I(\alpha u_i+\beta v_i)=\alpha\sum_Iu_i+\beta\sum_Iv_i$.
+\end{corollary}
+
+\begin{proof}
+The equivalence is \cref{series:thm:enumeration}(ii). The two series $\sum u^+_{\varphi(n)}$
+and $\sum u^-_{\varphi(n)}$ converge, so by the algebra of limits and
+\cref{series:thm:enumeration}(i),
+$\sum_nu_{\varphi(n)}=\sum_nu^+_{\varphi(n)}-\sum_nu^-_{\varphi(n)}=\sum_Iu^+_i-\sum_Iu^-_i$. Linearity follows by
+computing all three sums along the same enumeration.
+\end{proof}
+
+This recovers \cref{series:thm:rearrange-absolute}: two rearrangements of an
+absolutely convergent series are two enumerations of one summable family.
+It also explains Riemann's theorem: a conditionally convergent series is not
+a summable family at all, so its sum belongs to the order and not to the
+terms.
+
+\begin{example}[Sums over $\Z$]
+\label{series:ex:integers}
+Let $u_n=\frac1n$ for $n\in\Z\setminus\{0\}$. The symmetric sums $\sum_{n=-N}^Nu_n$ (with $u_0=0$) are all $0$,
+but $\sum_{n\in\Z}\abs{u_n}=\infty$: the family is not summable, and $\sum_{n=-M}^{2M}u_n=\sum_{n=M+1}^{2M}\frac1n$, which equals
+$1-\frac12+\dots-\frac1{2M}$, tends to $\log2$ (\cref{function-series:ex:log2}), not $0$. On the other hand $(\frac1{1+n^2})_{n\in\Z}$ is
+summable. The symmetric sums are those of Fourier series
+(\cref{ch:fourier}); they converge in cases where the family is not
+summable, exactly as a series can converge without converging absolutely.
+\end{example}
+
+The main tool is that a sum may be cut into blocks in any way.
+
+\begin{theorem}[Summing by blocks]
+\label{series:thm:blocks}
+Let $I=\bigcup_{k\in K}I_k$ with pairwise disjoint $I_k$.
+\begin{enumerate}
+  \item If $u_i\in[0,\infty]$, then $\displaystyle\sum_{i\in I}u_i=\sum_{k\in K}\Bigl(\sum_{i\in I_k}u_i\Bigr)$.
+  \item If $(u_i)_{i\in I}$ is summable, then each $(u_i)_{i\in I_k}$ is summable, the family of block sums
+        $s_k=\sum_{i\in I_k}u_i$ is summable, and $\sum_{i\in I}u_i=\sum_{k\in K}s_k$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Write $S$ for the left side and $T$ for the right side.
+
+\emph{Step 1: $S\le T$.} A finite $J\subseteq I$ meets only finitely many blocks, say those with
+$k\in K_0$. Then $\sum_Ju_i=\sum_{k\in K_0}\sum_{J\cap I_k}u_i\le\sum_{k\in K_0}\sum_{I_k}u_i\le T$. Take the supremum over $J$.
+
+\emph{Step 2: $T\le S$.} Let $K_0\subseteq K$ be finite and, for $k\in K_0$, let $J_k\subseteq I_k$ be finite. The union
+of the $J_k$ is a finite subset of $I$, so $\sum_{k\in K_0}\sum_{J_k}u_i\le S$. Taking the supremum over each
+$J_k$ in turn (the other terms fixed) gives $\sum_{k\in K_0}\sum_{I_k}u_i\le S$; taking the supremum over
+$K_0$ gives $T\le S$.
+
+(ii) \emph{Step 3: summability.} By (i) for $\abs{u_i}$, $\sum_K\bigl(\sum_{I_k}\abs{u_i}\bigr)=\sum_I\abs{u_i}<\infty$. So each
+$\sum_{I_k}\abs{u_i}$ is finite, and $\abs{s_k}\le\sum_{I_k}\abs{u_i}$ shows that $(s_k)$ is summable.
+
+\emph{Step 4: the value.} By definition $s_k=\sum_{I_k}u_i^+-\sum_{I_k}u_i^-$. Both families of block sums
+are summable, so by linearity (\cref{series:cor:summable}) and (i),
+$\sum_Ks_k=\sum_K\sum_{I_k}u_i^+-\sum_K\sum_{I_k}u_i^-=\sum_Iu_i^+-\sum_Iu_i^-=\sum_Iu_i$.
+\end{proof}
+
+\begin{corollary}[Double series]
+\label{series:cor:double}
+Let $(a_{mn})_{m,n\ge0}$ be real numbers.
+\begin{enumerate}
+  \item If $a_{mn}\ge0$, then $\sum_m\sum_na_{mn}=\sum_n\sum_ma_{mn}=\sum_{(m,n)\in\N^2}a_{mn}$, in $[0,\infty]$.
+  \item If $\sum_m\sum_n\abs{a_{mn}}<\infty$, the family is summable, and the two iterated sums and the
+        sum by diagonals $\sum_k\sum_{m+n=k}a_{mn}$ all equal $\sum_{(m,n)\in\N^2}a_{mn}$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Cut $\N^2$ into rows ($m$ fixed), into columns ($n$ fixed), or into diagonals
+($m+n=k$), and apply \cref{series:thm:blocks}; in (ii), part (i) applied to $\abs{a_{mn}}$ and
+rows gives summability.
+\end{proof}
+
+For the Cauchy product (\cref{series:thm:cauchy-product}) this gives a second
+proof: the family $(a_mb_n)$ is summable because $\sum_m\sum_n\abs{a_m}\abs{b_n}=\sum\abs{a_m}\sum\abs{b_n}$; its
+row sums give $\sum_ma_mB=AB$ and its diagonal sums give $\sum_kc_k$.
+
+\begin{pitfall}[Iterated sums of a non-summable family]
+\label{series:pit:double}
+Let $a_{mm}=1$ and $a_{m,m+1}=-1$ for $m\ge0$, and $a_{mn}=0$ otherwise
+(\cref{series:fig:double}). Each row sums to $1-1=0$, so $\sum_m\sum_na_{mn}=0$. Column $0$
+sums to $1$ and every other column to $-1+1=0$, so $\sum_n\sum_ma_{mn}=1$. Nothing is
+wrong with \cref{series:cor:double}: $\sum\abs{a_{mn}}=\infty$, the family is not summable, and
+its ``sum'' depends on the order, as for a conditionally convergent series.
+\end{pitfall}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.75]
+  \foreach \m in {0,...,4} \foreach \n in {0,...,4}{
+    \node[gray] at (\n,-\m) {$0$};}
+  \foreach \m in {0,...,4}{
+    \fill[white] (\m,-\m) circle (0.28);
+    \node[blue!70!black] at (\m,-\m) {$1$};}
+  \foreach \m in {0,...,3}{
+    \pgfmathtruncatemacro{\n}{\m+1}
+    \fill[white] (\n,-\m) circle (0.3);
+    \node[red!70!black] at (\n,-\m) {$-1$};}
+  \foreach \m in {0,...,4}{\node at (6.3,-\m) {$\to0$};}
+  \node at (0,-5.2) {$\downarrow$}; \node at (0,-5.8) {$1$};
+  \foreach \n in {1,...,4}{\node at (\n,-5.2) {$\downarrow$}; \node at (\n,-5.8) {$0$};}
+  \node[left] at (-0.6,0) {$m=0$};
+  \node[above] at (0,0.5) {$n=0$};
+  \node at (5,-2) {$\cdots$}; \node at (2,-4.6) {$\vdots$};
+\end{tikzpicture}
+\caption{The array of \cref{series:pit:double}: every row sums to $0$, the
+columns sum to $1,0,0,\dots$. Summing rows first gives $0$, columns first gives $1$.}
+\label{series:fig:double}
+\end{figure}
+
+\begin{keyidea}
+A summable family is a sum without an order. Summable is the same as
+absolutely convergent in one, equivalently every, enumeration; such sums can
+be reordered and cut into blocks at will. There is no ``conditionally
+summable'' family: conditional convergence is a property of an ordered sum.
+\end{keyidea}
+
+\begin{remark}[Towards the Lebesgue integral]
+\label{series:rem:counting}
+Give each element of $I$ the weight $1$ (the \emph{counting measure} on $I$). The
+sum $\sum_{i\in I}u_i$ of \cref{series:def:family-sum} is then exactly the Lebesgue
+integral of the function $i\mapsto u_i$: both are the supremum of what one gets
+from simple pieces lying below the function. Summable means integrable; the
+fact that $u$ is summable if and only if $\abs u$ is mirrors the fact that $f$ is
+Lebesgue integrable if and only if $\abs f$ is; \cref{series:thm:blocks} is countable
+additivity of the integral, \cref{series:cor:double} is the Fubini--Tonelli
+theorem for counting measure on $\N^2$, and \cref{series:pit:double} shows why
+Fubini needs integrability. \Cref{integral:sec:series-integrals}
+compares series and summable families with improper Riemann integrals and
+Lebesgue integrals.
+\end{remark}
+
 \begin{sources}
 \textbf{Sasane.} Section~6.1 (series, the term test, geometric and harmonic
 series) and Section~6.2 (absolute convergence; rearrangements in~6.2.1; the
@@ -596,7 +811,9 @@ comparison, ratio and root tests in~6.2.2).
 \textbf{Abbott.} Section~2.7 (properties of series, the tests, rearrangements
 of absolutely convergent series) and Section~2.8 (double sums and the Cauchy
 product); Section~2.1 opens the book with the rearrangement puzzle.
-\textbf{Others.} Tao, Chapter~7; Laczkovich \& S\'os, Chapter~7; Ross,
+\textbf{Others.} Tao, Chapter~7, and Section~8.2 for sums over infinite sets;
+Candelpergher, \emph{Calcul int\'egral}, Sections~3.8 and~6.2, for series as
+integrals for the counting measure; Laczkovich \& S\'os, Chapter~7; Ross,
 Sections~14--16; Zorich, Section~3.1.4.
 \end{sources}
 
@@ -615,6 +832,10 @@ Sections~14--16; Zorich, Section~3.1.4.
   \item Rearrangements and Cauchy products of absolutely convergent series
         behave as expected; a conditionally convergent series can be
         rearranged to any sum.
+  \item A family $(u_i)_{i\in I}$ is summable when $\sum_{i\in I}\abs{u_i}$, the supremum of its finite
+        sums, is finite. This is absolute convergence in any enumeration;
+        summable families can be summed by blocks (double series), and are
+        integrals for the counting measure.
 \end{itemize}
 \end{chaptersummary}
 
@@ -710,4 +931,27 @@ blocks of terms) gives a series with the same sum.
 into a divergent one.
 (c) Show that if $a_n\to0$ and the blocks have bounded length, then removing
 brackets preserves convergence.
+\end{exercise}
+
+\begin{exercise}[Summing over pairs]
+\label{series:exr:pairs}
+(a) Show that $\sum_{(m,n)\in\N^2}\frac1{m^2n^2}=\bigl(\sum_{n\ge1}\frac1{n^2}\bigr)^2$ (here $\N=\{1,2,\dots\}$).
+(b) Show that $\bigl(\frac1{(m+n)^s}\bigr)_{(m,n)\in\N^2}$ is summable if and only if $s>2$.
+\hint{cut $\N^2$ into the diagonals $m+n=k$.}
+(c) For $\abs a<1$, show that $(a^{\abs n})_{n\in\Z}$ is summable with sum $\frac{1+a}{1-a}$.
+\end{exercise}
+
+\begin{exercise}[Monotone convergence for sums]
+\label{series:exr:monotone}
+Let $u^{(k)}_i\in[0,\infty]$ with $u^{(1)}_i\le u^{(2)}_i\le\cdots$ and $u^{(k)}_i\to u_i$ for each $i\in I$. Show that
+$\sum_{i\in I}u^{(k)}_i\to\sum_{i\in I}u_i$. \hint{both sides are suprema; exchange them.}
+\end{exercise}
+
+\begin{exercise}[Dominated convergence for sums]
+\label{series:exr:tannery}
+Let $u^{(k)}_i\to u_i$ for each $i\in I$, and suppose $\abs{u^{(k)}_i}\le v_i$ for all $k$, with $(v_i)$ summable.
+(a) Show that $\sum_{i\in I}u^{(k)}_i\to\sum_{i\in I}u_i$ (Tannery's theorem). \hint{split $I$ into a finite
+set and a set on which $\sum v_i<\eps$.}
+(b) Apply it to $u^{(k)}_n=\binom kn\frac{x^n}{k^n}$ for $n\le k$ and $u^{(k)}_n=0$ for $n>k$ to show that
+$\bigl(1+\frac xk\bigr)^k\to\sum_{n\ge0}\frac{x^n}{n!}$ for every real $x$.
 \end{exercise}

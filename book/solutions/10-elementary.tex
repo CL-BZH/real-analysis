@@ -136,3 +136,20 @@ $\sum_{k\le n}\frac{x^k}{k!}$. By Taylor's theorem the remainder is
 $\frac{E(c)}{(n+1)!}x^{n+1}$ with $c$ between $0$ and $x$; as $E$ is increasing,
 $E(c)\le E(\abs x)=e^{\abs x}$. The bound tends to $0$ because
 $\frac{\abs x^{n+1}}{(n+1)!}\to0$ (Exercise~\ref*{book-sequences:exr:ratio}).
+
+% ---------------------------------------------------------------------
+\solution{elementary:exr:sinc}
+\emph{Convergence.} Integrating by parts (Corollary~\ref*{book-integral:cor:parts}) with $u=\frac1x$ and $v=-\cos x$,
+\[
+  \int_1^c\frac{\sin x}x\dd x=\cos1-\frac{\cos c}c-\int_1^c\frac{\cos x}{x^2}\dd x .
+\]
+As $c\to\infty$, $\frac{\cos c}c\to0$, and $\int_1^\infty\frac{\cos x}{x^2}\dd x$ converges: write $\frac{\cos x}{x^2}=g^+-g^-$ with $0\le g^\pm\le\frac1{x^2}$; each
+$c\mapsto\int_1^cg^\pm$ increases and is bounded by $\int_1^\infty\frac{\dd x}{x^2}=1$, so it has a limit. So the left side has a
+limit.
+
+\emph{Divergence of the absolute integral.} For $k\ge1$, on $[k\pi,(k+1)\pi]$ we have $\frac1x\ge\frac1{(k+1)\pi}$ and
+$\int_{k\pi}^{(k+1)\pi}\abs{\sin x}\dd x=2$, so $\int_{k\pi}^{(k+1)\pi}\frac{\abs{\sin x}}x\dd x\ge\frac2{(k+1)\pi}$. Summing over $1\le k<N$,
+$\int_\pi^{N\pi}\frac{\abs{\sin x}}x\dd x\ge\frac2\pi\sum_{k=2}^N\frac1k$, which tends to $\infty$.
+
+So, like $1-\frac12+\frac13-\cdots$, this improper integral converges only because positive and negative
+parts cancel, and $\frac{\sin x}x$ is not Lebesgue integrable on $[1,\infty)$.

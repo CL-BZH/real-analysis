@@ -473,3 +473,10 @@ Using only $E'=E$, $E(0)=1$ and Taylor's theorem with Lagrange remainder, show
 that $\abs{E(x)-\sum_{k=0}^n\frac{x^k}{k!}}\le\frac{\abs x^{n+1}}{(n+1)!}e^{\abs x}$, and deduce again that $E$ is the
 sum of its Taylor series.
 \end{exercise}
+
+\begin{exercise}[A conditionally convergent integral]
+\label{elementary:exr:sinc}
+Show that $\int_1^\infty\frac{\sin x}x\dd x$ converges but $\int_1^\infty\frac{\abs{\sin x}}x\dd x$ diverges.
+\hint{integrate by parts; on $[k\pi,(k+1)\pi]$, $\frac1x\ge\frac1{(k+1)\pi}$.} Compare with
+\cref{integral:sec:series-integrals}.
+\end{exercise}

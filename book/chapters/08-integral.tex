@@ -22,7 +22,9 @@ You will learn:
   \item both forms of the fundamental theorem of calculus, integration by
         parts and substitution;
   \item Riemann sums, improper integrals and the integral test;
-  \item sets of measure zero and Lebesgue's criterion.
+  \item sets of measure zero and Lebesgue's criterion;
+  \item how series, summable families, improper integrals and the Lebesgue
+        integral fit together.
 \end{itemize}
 \prerequisites{\cref{ch:continuity} (uniform continuity, oscillation) and
 \cref{ch:derivative} (the mean value theorem).}
@@ -549,6 +551,135 @@ the measure theory book removes this restriction by measuring sets more
 cleverly, and integrates Dirichlet's function (to $0$).
 \end{intuition}
 
+
+% =====================================================================
+\section{Series, summable families and the Lebesgue integral}
+\label{integral:sec:series-integrals}
+% =====================================================================
+
+Series and improper integrals are two ways of adding infinitely many
+contributions: a series adds infinitely many terms, an improper integral
+integrates over an unbounded interval. Both are limits taken in an order
+(partial sums, integrals over $[a,c]$ with $c\to\infty$), and both can converge
+conditionally. This section makes the comparison exact, and places the
+summable families of \cref{series:sec:summable} and the Lebesgue integral of
+the measure theory book on the same map.
+
+\begin{proposition}[A series is an improper integral]
+\label{integral:prop:series-integral}
+Let $(a_n)_{n\ge0}$ be real numbers and $f(x)=a_{\floor x}$ for $x\ge0$, the step function equal to $a_n$
+on $[n,n+1)$. Then $\int_0^\infty f$ converges if and only if $\sum_{n\ge0}a_n$ converges, and then
+$\int_0^\infty f=\sum_{n\ge0}a_n$. Likewise $\int_0^\infty\abs f$ converges if and only if $\sum\abs{a_n}$ does.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: the integral function.} $f$ is a step function, so it is integrable on
+every $[0,c]$. For $n\le c<n+1$, additivity gives
+\[
+  F(c)=\int_0^cf=\sum_{k<n}a_k+(c-n)\,a_n=s_{n-1}+(c-n)\,a_n,
+\]
+with $s_m$ the partial sums and $s_{-1}=0$. So $F$ is the broken line through the points
+$(n,s_{n-1})$ (\cref{integral:fig:series-integral}).
+
+\emph{Step 2: integral $\Rightarrow$ series.} If $F(c)\to L$ as $c\to\infty$, then $s_{n-1}=F(n)\to L$.
+
+\emph{Step 3: series $\Rightarrow$ integral.} If $s_n\to S$, then $a_n=s_n-s_{n-1}\to0$, and for $n\le c<n+1$,
+$\abs{F(c)-S}\le\abs{s_{n-1}-S}+\abs{a_n}$, which tends to $0$ as $c\to\infty$ (and so $n\to\infty$).
+
+\emph{Step 4: absolute values.} $\abs f$ is the step function of $(\abs{a_n})$; apply Steps 2 and 3 to it.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=5.5cm,xmin=0,xmax=8.3,ymin=-0.6,ymax=1.15,axis lines=left,
+  xtick={0,...,8},ytick={-0.5,0,0.6931,1},yticklabels={$-\frac12$,$0$,$\log2$,$1$},
+  legend style={at={(1.03,0.5)},anchor=west,font=\small,draw=none}]
+  \addplot[const plot,fill=blue!15,draw=blue!60!black] coordinates
+    {(0,1) (1,-0.5) (2,0.3333) (3,-0.25) (4,0.2) (5,-0.1667) (6,0.1429) (7,-0.125) (8,-0.125)} \closedcycle;
+  \addlegendentry{$f$}
+  \addplot[thick,red!70!black,mark=*,mark size=1.4pt] coordinates
+    {(0,0) (1,1.0000) (2,0.5000) (3,0.8333) (4,0.5833) (5,0.7833) (6,0.6167) (7,0.7595) (8,0.6345)};
+  \addlegendentry{$F(c)=\int_0^cf$}
+  \draw[dashed,gray] (axis cs:0,0.6931) -- (axis cs:8.3,0.6931);
+  \draw[gray] (axis cs:0,0) -- (axis cs:8.3,0);
+\end{axis}
+\end{tikzpicture}
+\caption{The step function of $a_n=\frac{(-1)^n}{n+1}$ and its integral function: $F$ passes
+through the partial sums $1,\frac12,\frac56,\dots$ at the integers and tends to $\log2$. The improper
+integral converges conditionally, like the series.}
+\label{integral:fig:series-integral}
+\end{figure}
+
+\begin{example}[A conditionally convergent improper integral]
+\label{integral:ex:conditional}
+For $f(x)=\frac{(-1)^{\floor x}}{\floor x+1}$, \cref{integral:prop:series-integral} and the alternating
+harmonic series give $\int_0^\infty f=1-\frac12+\frac13-\cdots=\log2$
+(\cref{function-series:ex:log2}), while $\int_0^\infty\abs f=\sum\frac1{n+1}=\infty$. A continuous example is
+$\int_1^\infty\frac{\sin x}x\dd x$ (\cref{elementary:exr:sinc}).
+\end{example}
+
+So everything said about series in \cref{ch:series} has a counterpart for
+improper integrals, and conversely. The table puts both next to the
+order-free notions.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{0.27\linewidth}p{0.3\linewidth}p{0.34\linewidth}@{}}
+\toprule
+ & sums & integrals over $[a,\infty)$ \\
+\midrule
+finitely many pieces & finite sums $\sum_{i\in J}u_i$ & $\int_a^cf$, $f\in\Riem[a,c]$ \\
+a limit in a given order & series $\lim_N\sum_{n\le N}a_n$ & improper integral $\lim_{c\to\infty}\int_a^cf$ \\
+conditional convergence & $1-\frac12+\frac13-\cdots$ & $\int_1^\infty\frac{\sin x}x\dd x$ \\
+no order; absolute only & summable family $\sum_{i\in I}u_i$ & Lebesgue integral $\int f\dd\lambda$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The last row.} In the measure theory book the Lebesgue integral of
+$f\ge0$ is defined as a supremum of integrals of simple functions lying below $f$,
+just as $\sum_{i\in I}u_i$ is a supremum of finite sums; and $f$ is integrable when
+$\int\abs f<\infty$, so there is no conditionally integrable function, as there is
+no conditionally summable family. Two theorems proved there close the
+square:
+\begin{itemize}
+  \item for $f\in\Riem[a,c]$ for every $c>a$, $f$ is Lebesgue integrable on $[a,\infty)$ if and only if
+        $\int_a^\infty\abs f$ converges, and then the two integrals are equal: the integral
+        version of \cref{series:cor:summable};
+  \item a family $(u_i)_{i\in I}$ is summable if and only if $i\mapsto u_i$ is integrable for the counting
+        measure on $I$, with the same value (\cref{series:rem:counting}).
+\end{itemize}
+With \cref{integral:prop:series-integral}, the analogy is an identity: for a sequence
+$(a_n)$ with step function $f$, the series $\sum a_n$ is the improper Riemann integral
+of $f$, and the sum of the family $(a_n)_{n\ge0}$ is the Lebesgue integral of $f$ (and the
+integral of $n\mapsto a_n$ for counting measure).
+
+\paragraph{Orders and exhaustions.} A series is computed along an enumeration of
+its terms, an improper integral along the exhaustion of $[a,\infty)$ by the intervals
+$[a,c]$. When the convergence is conditional, other exhaustions give other
+limits (\cref{integral:exr:exhaustion}), which is Riemann's rearrangement
+theorem for integrals. The symmetric sums $\sum_{n=-N}^N$ of \cref{series:ex:integers}
+correspond to the principal value $\lim_{c\to\infty}\int_{-c}^cf$: for $f(x)=x$ it is $0$, but
+$\int_{-\infty}^\infty x\dd x$ does not exist in any other sense.
+
+\paragraph{Where the analogy stops.} The comparison concerns the order of
+summation only. The Lebesgue integral also integrates functions that are not
+Riemann integrable on any interval, such as Dirichlet's function
+(\cref{integral:ex:dirichlet}), whose Lebesgue integral on $[0,1]$ is $0$. Nothing on the side of sums corresponds to this: every
+finite family has a sum, and the only difficulty with sums is the infinite
+number of terms. The Lebesgue integral repairs two defects of the Riemann
+integral, the dependence on an order and the restriction to nearly
+continuous functions (\cref{integral:thm:lebesgue}); summable families illustrate
+only the first.
+
+\begin{keyidea}
+Series are to summable families what improper Riemann integrals are to
+Lebesgue integrals: a limit taken in an order, which may converge only
+through cancellation, versus an order-free sum, which exists exactly when the
+sum of absolute values is finite. When both exist they are equal.
+\end{keyidea}
+
 \begin{sources}
 \textbf{Sasane.} Chapter~5: the definition through lower and upper sums
 (5.1), properties (5.2), the fundamental theorem (5.3), Riemann sums (5.4)
@@ -556,7 +687,8 @@ and improper integrals (5.5).
 \textbf{Abbott.} Chapter~7: the definition (7.2), discontinuities (7.3),
 properties (7.4), the fundamental theorem (7.5) and Lebesgue's criterion
 (7.6); Section~8.1 goes on to the generalised (gauge) integral.
-\textbf{Others.} Tao, Chapter~11; Laczkovich \& S\'os, Chapters~14, 15 and~19; Ross,
+\textbf{Others.} Tao, Chapter~11; Candelpergher, \emph{Calcul int\'egral},
+Section~3.8 (series as integrals); Laczkovich \& S\'os, Chapters~14, 15 and~19; Ross,
 Sections~32--34 and~36; Zorich, Chapter~6.
 \end{sources}
 
@@ -574,6 +706,11 @@ Sections~32--34 and~36; Zorich, Chapter~6.
         integrals extend the theory, and compare with series.
   \item A bounded function is integrable iff its discontinuities form a set of
         measure zero.
+  \item A series is an improper integral of a step function. Series and
+        improper integrals are limits in an order and may converge
+        conditionally; summable families and Lebesgue integrals are
+        order-free and exist exactly when the absolute values have a finite
+        sum or integral.
 \end{itemize}
 \end{chaptersummary}
 
@@ -657,4 +794,11 @@ Let $f$ be differentiable on $[a,b]$ with $f'$ bounded. Is $f'$ necessarily
 integrable? Show that it is if $f'$ has only countably many discontinuities.
 (Volterra constructed a differentiable function with bounded, non-integrable
 derivative; its discontinuities form a set of positive measure.)
+\end{exercise}
+
+\begin{exercise}[Exhaustions]
+\label{integral:exr:exhaustion}
+Let $f$ be the function of \cref{integral:ex:conditional} and $T\in\R$. Construct sets
+$E_1\subseteq E_2\subseteq\cdots$, each a finite union of intervals $[n,n+1]$, with $\bigcup_kE_k=[0,\infty)$ and
+$\int_{E_k}f\to T$. \hint{\cref{series:thm:riemann}.}
 \end{exercise}

@@ -139,3 +139,11 @@ measure zero (Proposition~\ref*{book-integral:prop:measure-zero}), so $f'$ is
 integrable by Lebesgue's criterion, and then
 $\int_a^bf'=f(b)-f(a)$ by the fundamental theorem
 (Theorem~\ref*{book-integral:thm:ftc1}).
+
+% ---------------------------------------------------------------------
+\solution{integral:exr:exhaustion}
+Let $a_n=\frac{(-1)^n}{n+1}$, so $f=a_n$ on $[n,n+1)$. The series $\sum a_n$ converges conditionally, so by
+Riemann's theorem (Theorem~\ref*{book-series:thm:riemann}) there is a bijection $\sigma\colon\N\to\{0,1,2,\dots\}$
+with $\sum_ja_{\sigma(j)}=T$. Let $E_k=\bigcup_{j\le k}[\sigma(j),\sigma(j)+1]$. The sets increase, and every $[n,n+1]$
+appears (at $k=\sigma^{-1}(n)$), so $\bigcup_kE_k=[0,\infty)$. The intervals overlap only at endpoints, so by
+additivity $\int_{E_k}f=\sum_{j\le k}\int_{\sigma(j)}^{\sigma(j)+1}f=\sum_{j\le k}a_{\sigma(j)}\to T$.
