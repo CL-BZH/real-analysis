@@ -1,0 +1,164 @@
+% Solutions to the exercises of Chapter 2: Constructing the Real Numbers
+\solchapter{ch:construction}{Constructing the Real Numbers}
+
+% ---------------------------------------------------------------------
+\solution{construction:exr:rational-cuts}
+(a) If $A=q^*$, then $\Q\setminus A=\{r\in\Q: r\ge q\}$, whose smallest
+element is $q$. Conversely, let $q$ be the smallest element of $\Q\setminus A$.
+\begin{itemize}
+  \item If $r<q$, then $r\notin\Q\setminus A$ (as $q$ is the smallest element
+        there), so $r\in A$. Hence $q^*\subseteq A$.
+  \item If $r\in A$, then $r<q$ by Lemma~\ref*{book-construction:lem:cut}(i),
+        since $q\notin A$. Hence $A\subseteq q^*$.
+\end{itemize}
+So $A=q^*$.
+
+(b) \emph{Products.} Let $p,q>0$; the cuts $p^*,q^*$ are positive.
+\begin{itemize}
+  \item $p^*q^*\subseteq(pq)^*$: an element of $p^*q^*$ satisfies $x<ab$ with
+        $0<a<p$ and $0<b<q$, so $x<ab<pq$.
+  \item $(pq)^*\subseteq p^*q^*$: let $x<pq$. If $x\le0$, then $x\in p^*q^*$. If
+        $0<x<pq$, choose a rational $\lambda$ with $\frac x{pq}<\lambda<1$ and
+        put $a=\lambda p$, so $0<a<p$. Since $\frac x{a}=\frac x{\lambda p}<q$, there
+        is a rational $b$ with $\frac xa<b<q$. Then $a\in p^*$, $b\in q^*$ are
+        positive and $x<ab$.
+\end{itemize}
+
+\emph{Negatives.} By definition, $r\in-(q^*)$ if and only if $-r-s\notin q^*$
+for some rational $s>0$, that is, $-r-s\ge q$, that is, $r\le-q-s$ for some
+$s>0$. This holds if and only if $r<-q$ (given $r<-q$, take $s=-q-r$).
+So $-(q^*)=\{r: r<-q\}=(-q)^*$.
+
+\emph{Other signs.} With the negatives, $\abs{q^*}=\abs q^*$, and the rule of
+signs gives $p^*q^*=(pq)^*$ for all rationals: for instance, if $p<0<q$, then
+$p^*q^*=-\bigl((-p)^*q^*\bigr)=-\bigl((-pq)^*\bigr)=(pq)^*$.
+
+% ---------------------------------------------------------------------
+\solution{construction:exr:sqrt2}
+The cut $S$ is positive ($1\in S$), so
+$SS=\{x\in\Q: x<ab\text{ for some positive }a,b\in S\}$.
+
+\emph{Step 1: $SS\subseteq2^*$.} Positive elements $a,b$ of $S$ satisfy
+$a^2<2$ and $b^2<2$. If, say, $a\le b$, then $ab\le b^2<2$. So every element of
+$SS$ is below $2$.
+
+\emph{Step 2: a good pair.} Let $0<x<2$ (elements $x\le0$ lie in $SS$
+anyway). Put $w=\min\bigl(1,\frac{2-x}6\bigr)>0$. By
+Lemma~\ref*{book-construction:lem:cut}(ii) there are $a\in S$ and
+$b\notin S$ with $b=a+w$.
+
+\emph{Step 3: bounds on $a$ and $b$.} Since $b\notin S$, $b>0$ and $b^2\ge2$,
+so $b>1$. If $a\le0$, then $b=a+w\le1$: impossible. So $a>0$, hence $a^2<2$ and
+$a<2$; therefore $b=a+w<3$.
+
+\emph{Step 4: $x<a\cdot a$.} We have
+$a^2=(b-w)^2\ge b^2-2bw>2-6w\ge2-(2-x)=x$. So $x<aa$ with $a$ a positive
+element of $S$, and $x\in SS$. Hence $2^*\subseteq SS$, and $SS=2^*$.
+
+% ---------------------------------------------------------------------
+\solution{construction:exr:signs}
+\emph{Step 1: signs and absolute values.} By
+Theorem~\ref*{book-construction:thm:addition}, $A<O$ implies
+$O=A+(-A)<O+(-A)=-A$, and similarly $A>O$ implies $-A<O$. Since $-A$ is the
+unique additive inverse of $A$, $-(-A)=A$. Write $\eps(A)=1,0,-1$ according as
+$A>O$, $A=O$, $A<O$, and for $\eps\in\{1,-1\}$ and a cut $X$ write $\eps X$
+for $X$ or $-X$. Then $A=\eps(A)\abs A$, $\abs{-A}=\abs A$, $\eps(-A)=-\eps(A)$,
+and the definition of the product reads
+\[
+  AB=\eps(A)\eps(B)\,\bigl(\abs A\abs B\bigr)\qquad(A,B\ne O),
+\]
+with $AB=O$ if $A=O$ or $B=O$. In particular $\abs{AB}=\abs A\abs B$ and
+$\eps(AB)=\eps(A)\eps(B)$, because $\abs A\abs B>O$ by
+Theorem~\ref*{book-construction:thm:multiplication}(i).
+
+\emph{Step 2: commutativity, unit, and a sign rule.}
+$AB=\eps(A)\eps(B)(\abs A\abs B)=\eps(B)\eps(A)(\abs B\abs A)=BA$.
+$AI=\eps(A)(\abs AI)=\eps(A)\abs A=A$, since $I>O$. And
+$(-A)B=\eps(-A)\eps(B)(\abs A\abs B)=-(AB)$; by commutativity also
+$A(-B)=-(AB)$. (All three hold trivially when a factor is $O$.)
+
+\emph{Step 3: associativity.} If a factor is $O$, both sides are $O$.
+Otherwise, by Step~1,
+$(AB)C=\eps(A)\eps(B)\eps(C)\bigl((\abs A\abs B)\abs C\bigr)$ and
+$A(BC)=\eps(A)\eps(B)\eps(C)\bigl(\abs A(\abs B\abs C)\bigr)$, which agree by
+associativity for positive cuts.
+
+\emph{Step 4: inverses.} For $A\ne O$ put $A^{-1}=\eps(A)\abs A^{-1}$, with
+$\abs A^{-1}$ given by Theorem~\ref*{book-construction:thm:multiplication}(ii).
+Then $AA^{-1}=\eps(A)^2(\abs A\abs A^{-1})=I$.
+
+\emph{Step 5: distributivity for $A>O$.} We need $A(B+C)=AB+AC$ for all
+$B,C$. If $B$ or $C$ is $O$ this is clear, so let $B,C\ne O$.
+\begin{itemize}
+  \item $B,C>O$: this is Theorem~\ref*{book-construction:thm:multiplication}(iii).
+  \item $B,C<O$: the cuts $B'=-B$, $C'=-C$ are positive and
+        $-(B'+C')=B+C$ (indeed $(B'+C')+(B+C)=O$ by commutativity and
+        associativity). By Step~2 and the previous case,
+        $A(B+C)=-(A(B'+C'))=-(AB'+AC')=(-AB')+(-AC')=AB+AC$.
+  \item $B>O>C$ (the case $C>O>B$ is symmetric). Let $D=B+C$. If $D\ge O$,
+        then $B=D+(-C)$ with $D,-C\ge O$, so $AB=AD+A(-C)=AD-AC$, and adding
+        $AC$ gives $AD=AB+AC$. If $D<O$, then $-C=(-D)+B$ with $-D,B>O$, so
+        $-AC=-AD+AB$, and adding $AD+AC$ gives $AD=AB+AC$.
+\end{itemize}
+
+\emph{Step 6: all $A$.} For $A=O$ both sides are $O$. For $A<O$, apply Step~5
+to $-A>O$ and use Step~2:
+$A(B+C)=-\bigl((-A)(B+C)\bigr)=-\bigl((-A)B+(-A)C\bigr)=-(-AB-AC)=AB+AC$.
+
+% ---------------------------------------------------------------------
+\solution{construction:exr:archimedes}
+Choose a rational $b\notin A$. By the Archimedean property of $\Q$ there is
+$n\in\N$ with $n>b$. Every $a\in A$ satisfies $a<b$
+(Lemma~\ref*{book-construction:lem:cut}(i)), hence $a<n$, so $A\subseteq n^*$.
+Moreover $b\in n^*\setminus A$, so $A\ne n^*$. Hence $A<n^*$.
+
+% ---------------------------------------------------------------------
+\solution{construction:exr:sup-cut}
+\emph{Supremum.} For $a\in A$, $a^*\subseteq A$ by (C2), and $a\in A\setminus a^*$;
+so $a^*<A$, and $A$ is an upper bound of $\{a^*: a\in A\}$. By
+Theorem~\ref*{book-construction:thm:complete} the supremum is the union
+$\bigcup_{a\in A}a^*=\{r: r<a\text{ for some }a\in A\}$. This union is
+contained in $A$ by (C2) and contains $A$ by (C3) (each $r\in A$ is below
+some larger $a\in A$). So $\sup A=A=x$.
+
+\emph{Infimum.} For $b\notin A$, every $a\in A$ satisfies $a<b$, so
+$A\subseteq b^*$: $x$ is a lower bound of $\{b^*: b\notin A\}$. Let $Y$ be a cut
+with $Y>A$; we show $Y$ is not a lower bound. Pick $q\in Y\setminus A$. Then
+$q^*$ belongs to the set, but $q\in Y\setminus q^*$, so $Y\not\le q^*$. Hence
+$x$ is the greatest lower bound: $\inf(\Q\setminus A)=x$.
+
+% ---------------------------------------------------------------------
+\solution{construction:exr:automorphisms}
+(a) The field $\R$ of cuts is a complete ordered field
+(Theorem~\ref*{book-construction:thm:exists}). By
+Theorem~\ref*{book-construction:thm:unique} with $F=\R$, there is exactly one
+isomorphism of ordered fields $\R\to\R$. The identity is one, so it is the
+only one.
+
+(b) \emph{Step 1: positives are squares.} If $x>0$, then $x=y^2$ with
+$y=\sqrt x\ne0$ (Theorem~\ref*{book-real-numbers:thm:roots}); if $y\ne0$, then
+$y^2>0$. So $x>0$ if and only if $x=y^2$ for some $y\ne0$.
+
+\emph{Step 2: $\phi$ preserves positivity.} Let $x>0$, $x=y^2$ with $y\ne0$.
+Then $\phi(x)=\phi(y)^2$, and $\phi(y)\ne0$ because $\phi$ is injective and
+$\phi(0)=0$. So $\phi(x)>0$.
+
+\emph{Step 3: $\phi$ preserves order.} If $x<y$, then
+$\phi(y)-\phi(x)=\phi(y-x)>0$. Conversely, if $\phi(x)<\phi(y)$, then neither
+$x=y$ nor $x>y$ is possible, so $x<y$. Thus $\phi$ is an isomorphism of
+ordered fields, and $\phi=\id$ by (a).
+
+% ---------------------------------------------------------------------
+\solution{construction:exr:non-archimedean}
+(a) The set $\{n_F\}$ is bounded above by $t$. Suppose it has a supremum
+$s$. Then $s-1<s$ is not an upper bound, so $n_F>s-1$ for some $n$, and
+$(n+1)_F=n_F+1>s$: a contradiction.
+
+(b) Since $0<n_F<t$, we get $\frac1{n_F}>\frac1t>0$, so the set is bounded
+below by the positive element $\frac1t$. Suppose it has an infimum $s$; then
+$s\ge\frac1t>0$. For every $n\ge1$, $\frac1{(2n)_F}\ge s$, that is,
+$\frac1{n_F}\ge2s$. So $2s$ is a lower bound, and $2s>s$: a contradiction.
+
+(c) By (a), $F$ fails the least upper bound property. Hence a complete
+ordered field has no element above all $n_F$, which is the Archimedean
+property (Theorem~\ref*{book-real-numbers:thm:archimedes}).

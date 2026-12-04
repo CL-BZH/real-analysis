@@ -1,0 +1,572 @@
+% Chapter 2: Constructing the Real Numbers
+\chapter{Constructing the Real Numbers}
+\label{ch:construction}
+\chaptersubtitle{Dedekind cuts, and why there is only one $\R$}
+
+\begin{chapterintro}
+\Cref{ch:real-numbers} assumed that a complete ordered field exists. This
+chapter builds one from the rational numbers, following Dedekind (1872): a
+real number is identified with the set of rationals that lie below it. The
+order is inclusion of sets, the supremum of a bounded family is its union,
+and completeness, the axiom that $\Q$ lacks, becomes almost a tautology. The
+field operations take more work. The chapter ends with the converse: every
+complete ordered field is a copy of the one we built, in exactly one way.
+So ``the'' real numbers are well defined, and the axioms of
+\cref{ch:real-numbers} describe them completely.
+
+You will learn:
+\begin{itemize}
+  \item what a Dedekind cut is, and how rational and irrational numbers
+        appear as cuts;
+  \item why the set of cuts, ordered by inclusion, has the least upper
+        bound property;
+  \item how addition, negatives, multiplication and inverses of cuts are
+        defined, and why they satisfy the field axioms;
+  \item why any two complete ordered fields are isomorphic, by a unique
+        isomorphism.
+\end{itemize}
+\prerequisites{\cref{ch:real-numbers}: field and order axioms,
+suprema, the Archimedean property. We take the ordered field $\Q$ as known,
+with its Archimedean property: for rationals $w>0$ and $x$ there is $n\in\N$
+with $nw>x$.}
+\end{chapterintro}
+
+% =====================================================================
+\section{Cuts}
+\label{construction:sec:cuts}
+% =====================================================================
+
+In \cref{real-numbers:fig:gap}, the number $\sqrt2$ was not a point of $\Q$,
+but it separated $\Q$ into two parts: the rationals below it and those above
+it. Dedekind's idea is to \emph{define} a real number as such a separation,
+or, more simply, as its lower part.
+
+\begin{definition}[Cut]
+\label{construction:def:cut}
+A \emph{cut} is a subset $A\subseteq\Q$ such that
+\begin{enumerate}[label=(C\arabic*)]
+  \item $A\ne\emptyset$ and $A\ne\Q$;
+  \item if $a\in A$ and $r\in\Q$ with $r<a$, then $r\in A$ ($A$ is closed
+        downwards);
+  \item $A$ has no largest element.
+\end{enumerate}
+We write $\R$ for the set of all cuts.
+\end{definition}
+
+\begin{example}[Rational and irrational cuts]
+\label{construction:ex:cuts}
+(i) For $q\in\Q$, the set $q^*=\{r\in\Q: r<q\}$ is a cut: it contains $q-1$,
+misses $q$, is closed downwards by transitivity of $<$, and has no largest
+element, because for $r<q$ the rational $\frac{r+q}2$ lies strictly between.
+Note that $q\notin q^*$: (C3) forces the cut of $q$ to stop just before $q$.
+
+(ii) The set $S=\{r\in\Q: r\le0\}\cup\{r\in\Q: r>0,\ r^2<2\}$ is a cut. It
+contains $1$ and misses $2$; it is closed downwards (if $0<r<a$ and $a^2<2$,
+then $r^2<a^2<2$); and it has no largest element: $1\in S$ exceeds every
+$a<1$, and for $a\in S$ with $a\ge1$ the first case of
+\cref{real-numbers:ex:no-sup-in-Q} gives a larger element $a+h\in S$. It is not of the form $q^*$, because
+$\Q\setminus S=\{r>0: r^2>2\}$ has no smallest element (second case of the
+same example), while $\Q\setminus q^*=\{r\ge q\}$ has the smallest element $q$.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=4]
+  \draw[->] (0.4,0) -- (2.1,0);
+  \draw[very thick,blue!70!black] (0.4,0) -- (1.41,0);
+  \draw[very thick,red!70!black] (1.425,0) -- (2.05,0);
+  \foreach \x/\l in {0.5/{\tfrac12},1/1,1.5/{\tfrac32},2/2}
+    \draw (\x,0.02) -- (\x,-0.02) node[below] {$\l$};
+  \node[blue!70!black,above] at (0.8,0.04) {$S$};
+  \node[red!70!black,above] at (1.75,0.04) {$\Q\setminus S$};
+  \draw[dashed] (1.4142,-0.12) -- (1.4142,0.12);
+\end{tikzpicture}
+\caption{The cut $S$ of \cref{construction:ex:cuts}(ii): it has no largest
+element, and its complement has no smallest element. The cut itself is the
+real number $\sqrt2$.}
+\label{construction:fig:cut}
+\end{figure}
+
+Two facts about cuts are used again and again.
+
+\begin{lemma}[Elements and non-elements]
+\label{construction:lem:cut}
+Let $A$ be a cut.
+\begin{enumerate}
+  \item If $a\in A$ and $b\in\Q\setminus A$, then $a<b$.
+  \item For every rational $w>0$ there are $a\in A$ and $b\in\Q\setminus A$ with
+        $b-a=w$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) If $b\le a$, then $b\in A$: by (C2) if $b<a$, trivially if $b=a$. So
+$b\notin A$ forces $a<b$.
+
+(ii) \emph{Step 1: a ladder.} Choose $a_0\in A$ and $b_0\notin A$ (C1), and
+consider the rationals $a_0+kw$, $k=0,1,2,\dots$ (\cref{construction:fig:ladder}).
+
+\emph{Step 2: the ladder leaves $A$.} By the Archimedean property of $\Q$
+there is $k$ with $kw>b_0-a_0$, that is $a_0+kw>b_0$. Then $a_0+kw\notin A$:
+otherwise $b_0<a_0+kw$ would give $b_0\in A$ by (C2).
+
+\emph{Step 3: the last rung in $A$.} Let $k_0$ be the least $k$ with
+$a_0+kw\notin A$ (well-ordering); $k_0\ge1$ since $a_0\in A$. Then
+$a=a_0+(k_0-1)w\in A$ and $b=a_0+k_0w\notin A$, and $b-a=w$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.3]
+  \draw[->] (-0.5,0) -- (8,0);
+  \draw[very thick,blue!70!black] (-0.5,0) -- (4.1,0);
+  \node[blue!70!black,above] at (1,0.1) {$A$};
+  \foreach \k in {0,...,6}{
+    \fill (0.2+1.1*\k,0) circle (1.4pt);}
+  \node[below] at (0.2,-0.05) {$a_0$};
+  \node[below] at (3.5,-0.05) {$a$};
+  \node[below] at (4.6,-0.05) {$b$};
+  \draw[decorate,decoration={brace,amplitude=3pt}] (3.5,0.3) -- (4.6,0.3)
+    node[midway,above=3pt] {$w$};
+  \draw[dashed] (4.1,-0.3) -- (4.1,0.6);
+\end{tikzpicture}
+\caption{\Cref{construction:lem:cut}(ii): rungs of step $w$ starting in $A$
+eventually leave $A$; the last rung inside and the first rung outside are
+$w$ apart.}
+\label{construction:fig:ladder}
+\end{figure}
+
+% =====================================================================
+\section{Order and completeness}
+\label{construction:sec:order}
+% =====================================================================
+
+\begin{definition}[Order of cuts]
+\label{construction:def:order}
+For cuts $A,B$, write $A<B$ if $A\subsetneq B$ ($A\subseteq B$ and $A\ne B$),
+and $A\le B$ if $A\subseteq B$.
+\end{definition}
+
+\begin{proposition}[Cuts are totally ordered]
+\label{construction:prop:total}
+For cuts $A,B$, exactly one of $A<B$, $A=B$, $B<A$ holds, and $<$ is
+transitive.
+\end{proposition}
+
+\begin{proof}
+Transitivity is that of strict inclusion. At most one of the three
+relations holds, by the definitions. It remains to show that if
+$A\not\subseteq B$ then $B\subseteq A$. Take $a\in A\setminus B$. For any
+$b\in B$, \cref{construction:lem:cut}(i) applied to the cut $B$ (with $b\in B$
+and $a\notin B$) gives $b<a$; then $b\in A$ by (C2) for $A$. So $B\subseteq A$,
+and $B\ne A$ because $a\in A\setminus B$.
+\end{proof}
+
+\begin{theorem}[Completeness]
+\label{construction:thm:complete}
+Every non-empty set $\mathcal A$ of cuts that is bounded above (by a cut $B$)
+has a supremum, namely the union $S=\bigcup_{A\in\mathcal A}A$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: $S$ is a cut.} $S$ is non-empty, since $\mathcal A$ is non-empty
+and its members are. $S\subseteq B$, because every $A\in\mathcal A$ satisfies
+$A\subseteq B$; so $S\ne\Q$. If $s\in S$ and $r<s$, then $s\in A$ for some
+$A\in\mathcal A$, so $r\in A\subseteq S$. If $s\in S$, say $s\in A$, then $A$
+contains some $s'>s$ (C3 for $A$), and $s'\in S$; so $S$ has no largest
+element.
+
+\emph{Step 2: $S$ is an upper bound.} $A\subseteq S$ for every $A\in\mathcal A$.
+
+\emph{Step 3: $S$ is the least upper bound.} If $C$ is an upper bound, then
+$A\subseteq C$ for every $A\in\mathcal A$, so $S\subseteq C$.
+\end{proof}
+
+\begin{intuition}
+With cuts, a supremum is just a union. The work that the completeness axiom
+saves in \cref{ch:real-numbers} has been moved into the definition: a cut is
+a ``downward closed'' set of rationals, and a union of such sets is again
+one.
+\end{intuition}
+
+% =====================================================================
+\section{Addition}
+\label{construction:sec:addition}
+% =====================================================================
+
+\begin{definition}[Sum, zero and negative of cuts]
+\label{construction:def:addition}
+For cuts $A,B$ let
+\[
+  A+B=\{a+b: a\in A,\ b\in B\},\qquad O=0^*=\{r\in\Q:r<0\},
+\]
+\[
+  -A=\{r\in\Q:\ \text{there is a rational }s>0\text{ with }-r-s\notin A\}.
+\]
+\end{definition}
+
+The definition of $-A$ deserves a word. We want $-A$ to consist of the
+rationals $r$ with $-r$ ``above $A$''. The naive choice $\{r: -r\notin A\}$
+fails when $\Q\setminus A$ has a least element $q$ (as for $A=q^*$): then
+$-q$ would be the largest element of the naive set, against (C3). Asking for
+$-r-s\notin A$ with some margin $s>0$ removes that element.
+
+\begin{lemma}[These are cuts]
+\label{construction:lem:add-cuts}
+If $A,B$ are cuts, so are $A+B$, $O$ and $-A$.
+\end{lemma}
+
+\begin{proof}
+\emph{$A+B$.} It is non-empty. Choose $a'\notin A$ and $b'\notin B$; for
+$a\in A$, $b\in B$, $a<a'$ and $b<b'$ (\cref{construction:lem:cut}(i)), so
+$a+b<a'+b'$, and $a'+b'\notin A+B$. If $r<a+b$, then $r-b<a$, so $r-b\in A$
+and $r=(r-b)+b\in A+B$. If $a+b\in A+B$, choose $a'\in A$ with $a'>a$; then
+$a'+b\in A+B$ is larger.
+
+\emph{$O$} is the cut $0^*$ of \cref{construction:ex:cuts}(i).
+
+\emph{$-A$.} Non-empty: take $b\notin A$ and $r=-b-1$; then $-r-1=b\notin A$, so
+$r\in-A$ (with $s=1$). Not $\Q$: for $a\in A$ and any $s>0$,
+$-(-a)-s=a-s<a$ lies in $A$, so $-a\notin-A$. Closed downwards: if $r\in-A$
+with margin $s$ and $r'<r$, then $-r'-s>-r-s$; since $-r-s\notin A$,
+$-r'-s\notin A$ by \cref{construction:lem:cut}(i), so $r'\in-A$. No largest
+element: if $r\in-A$ with margin $s$, then $r+\frac s2\in-A$ with margin
+$\frac s2$, because $-(r+\frac s2)-\frac s2=-r-s\notin A$.
+\end{proof}
+
+\begin{theorem}[Additive axioms]
+\label{construction:thm:addition}
+For all cuts $A,B,C$: $A+B=B+A$, $(A+B)+C=A+(B+C)$, $A+O=A$, $A+(-A)=O$, and
+$A<B$ implies $A+C<B+C$.
+\end{theorem}
+
+\begin{proof}
+\emph{Commutativity and associativity} hold element by element, since they
+hold in $\Q$: $\{a+b\}=\{b+a\}$ and $\{(a+b)+c\}=\{a+(b+c)\}$.
+
+\emph{Zero.} If $a\in A$ and $r<0$, then $a+r<a$, so $a+r\in A$: $A+O\subseteq A$.
+Conversely, for $a\in A$ choose $a'\in A$ with $a'>a$ (C3); then
+$a=a'+(a-a')$ with $a-a'\in O$. So $A\subseteq A+O$.
+
+\emph{Negatives, $A+(-A)\subseteq O$.} Let $a\in A$ and $r\in-A$ with margin $s$:
+$-r-s\notin A$, so $a<-r-s$ (\cref{construction:lem:cut}(i)), that is
+$a+r<-s<0$.
+
+\emph{Negatives, $O\subseteq A+(-A)$.} Let $p<0$ and $w=-\frac p2>0$. By
+\cref{construction:lem:cut}(ii) there are $a\in A$, $b\notin A$ with
+$b=a+w$. Let $r=-b-w$. Then $-r-w=b\notin A$, so $r\in-A$ with margin $w$, and
+$a+r=a-b-w=-2w=p$.
+
+\emph{Order.} If $A\subseteq B$, then $A+C\subseteq B+C$. If $A+C=B+C$, adding
+$-C$ and using the laws just proved gives $A=B$. So $A<B$ implies $A+C<B+C$.
+\end{proof}
+
+% =====================================================================
+\section{Multiplication}
+\label{construction:sec:multiplication}
+% =====================================================================
+
+Multiplication is defined first for positive cuts, where products of
+positive rationals behave well, and then extended by the rule of signs.
+A cut $A$ is \emph{positive} if $A>O$, that is, if $A$ contains a positive
+rational; then it contains all rationals $\le0$.
+
+\begin{definition}[Product of cuts]
+\label{construction:def:product}
+For positive cuts $A,B$ let
+\[
+  AB=\{p\in\Q:\ p<ab\text{ for some }a\in A,\ b\in B\text{ with }a>0,\ b>0\}.
+\]
+For arbitrary cuts, set $AO=OA=O$, and use the absolute value
+$\abs A=A$ if $A\ge O$, $\abs A=-A$ if $A<O$:
+\[
+  AB=\begin{cases}
+    \abs A\abs B & \text{if $A,B$ have the same sign},\\
+    -(\abs A\abs B) & \text{if they have opposite signs}.
+  \end{cases}
+\]
+The unit is $I=1^*=\{r\in\Q: r<1\}$.
+\end{definition}
+
+\begin{lemma}[A multiplicative ladder]
+\label{construction:lem:ratio}
+Let $A$ be a positive cut and $\rho>1$ rational. There are $a\in A$ with $a>0$
+and $b\notin A$ with $b=\rho a$.
+\end{lemma}
+
+\begin{proof}
+Choose $a_0\in A$ with $a_0>0$, and consider $a_0\rho^k$. By Bernoulli's
+inequality (\cref{real-numbers:exr:bernoulli}, valid in $\Q$),
+$\rho^k\ge1+k(\rho-1)$, which exceeds any given rational for large $k$; so
+some $a_0\rho^k$ is not in $A$. Let $k_0\ge1$ be the least such $k$, and take
+$a=a_0\rho^{k_0-1}$, $b=a_0\rho^{k_0}$.
+\end{proof}
+
+\begin{theorem}[Multiplicative axioms]
+\label{construction:thm:multiplication}
+For positive cuts $A,B,C$:
+\begin{enumerate}
+  \item $AB$ is a positive cut, $AB=BA$, $(AB)C=A(BC)$ and $AI=A$;
+  \item $A$ has an inverse: the set
+        $A^{-1}=\{p\in\Q: p\le0\}\cup\{p>0:\ \text{some }b\notin A\text{ has }b<\frac1p\}$
+        is a positive cut with $AA^{-1}=I$;
+  \item $A(B+C)=AB+AC$.
+\end{enumerate}
+With the rule of signs, the set $\R$ of all cuts is an ordered field.
+\end{theorem}
+
+\begin{proof}
+(i) \emph{$AB$ is a cut.} It contains all $p\le0$ and the positive number
+$\frac{ab}2$ for any positive $a\in A$, $b\in B$; so it is non-empty and
+positive. Choose $a'\notin A$, $b'\notin B$; every positive $a\in A$, $b\in B$
+satisfies $a<a'$, $b<b'$, so $ab<a'b'$, and $a'b'\notin AB$. It is closed
+downwards by definition. If $p\in AB$, $p<ab$, then $\frac{p+ab}2\in AB$ is
+larger. \emph{Commutativity and associativity} hold because they hold for the
+products $ab$ and $(ab)c$ in $\Q$; for associativity, $p\in(AB)C$ iff $p<qc$
+with $0<q<ab$, iff $p<abc$ for some positive $a,b,c$ in the three cuts (in
+one direction, for $p>0$ pick a rational $p'$ with $p<p'<abc$ and put
+$q=\frac{p'}c$, so that $0<q<ab$ and $p<qc$; in the other, $qc<abc$). \emph{Unit.} If $p<ab$ with $a\in A$ and $0<b<1$, then $p<a$, so
+$p\in A$: $AI\subseteq A$. If $a\in A$, $a>0$, choose $a'\in A$ with $a'>a$; then
+$a<a'\cdot b$ with $b=\frac{a+a'}{2a'}<1$ (as $a<a'$) and $a'b=\frac{a+a'}2>a$; so
+$a\in AI$. Non-positive elements of $A$ are in $AI$ as well.
+
+(ii) \emph{$A^{-1}$ is a positive cut.} It contains $0$ and also a positive
+rational: for $b\notin A$, $p=\frac1{2b}$ satisfies $b<\frac1p=2b$. It misses
+$\frac1a$ for any positive $a\in A$: if $b<a$ then $b\in A$. Closed downwards:
+if $0<p'<p$ and $b<\frac1p$, then $b<\frac1{p'}$. No largest element: if
+$b<\frac1p$, the rational $p'$ with $\frac1{p'}=\frac{b+\frac1p}2$ satisfies
+$p'>p$ and $b<\frac1{p'}$.
+
+\emph{$AA^{-1}\subseteq I$.} Let $a\in A$, $p\in A^{-1}$ be positive, with
+$b\notin A$, $b<\frac1p$. Then $a<b<\frac1p$, so $ap<1$; every element of
+$AA^{-1}$ is below such a product, hence below $1$.
+
+\emph{$I\subseteq AA^{-1}$.} Elements $q\le0$ are in every positive product.
+Let $0<q<1$. Choose a rational $\rho>1$ with $\rho^2<\frac1q$ (for instance
+$\rho=1+\frac t3$ if $t=\frac1q-1<3$, and $\rho=\frac32$ otherwise; in the first
+case $\rho^2=1+\frac{2t}3+\frac{t^2}9<1+t$). By \cref{construction:lem:ratio}
+take $a\in A$, $a>0$, and $b=\rho a\notin A$. Let $p=\frac1{\rho b}$; then
+$b<\rho b=\frac1p$, so $p\in A^{-1}$, and $ap=\frac a{\rho^2a}=\frac1{\rho^2}>q$.
+So $q\in AA^{-1}$.
+
+(iii) \emph{$A(B+C)\subseteq AB+AC$.} Let $p<a(b+c)$ with $a\in A$, $b+c\in B+C$
+positive. We may take $b,c>0$: replacing $b,c$ by larger elements of $B$ and
+$C$ only increases $a(b+c)$. Put $\delta=ab+ac-p>0$; then
+$p=(ab-\frac\delta2)+(ac-\frac\delta2)$ with $ab-\frac\delta2\in AB$ and
+$ac-\frac\delta2\in AC$.
+
+\emph{$AB+AC\subseteq A(B+C)$.} Let $x<a_1b$ and $y<a_2c$ with positive
+$a_1,a_2\in A$, $b\in B$, $c\in C$. With $a=\max(a_1,a_2)\in A$,
+$x+y<ab+ac=a(b+c)$, and $b+c\in B+C$ is positive; so $x+y\in A(B+C)$.
+
+\emph{The ordered field.} The axioms for arbitrary signs follow from (i)--(iii)
+by distinguishing the signs of the factors; we carry this out in
+\cref{construction:exr:signs}. The order axiom (O4) holds: if $A<B$ and $C>O$,
+then $B-A>O$, $(B-A)C>O$ by (i), and $BC-AC=(B-A)C>O$ by distributivity.
+\end{proof}
+
+\begin{theorem}[The real numbers exist]
+\label{construction:thm:exists}
+The set $\R$ of cuts, with the operations and order above, is a complete
+ordered field. The map $q\mapsto q^*$ from $\Q$ to $\R$ is injective and
+preserves sums, products and order.
+\end{theorem}
+
+\begin{proof}
+The field and order axioms are \cref{construction:thm:addition,construction:thm:multiplication}
+with \cref{construction:prop:total}, and completeness is
+\cref{construction:thm:complete}. For rationals, $p<q$ iff $p^*\subsetneq q^*$
+(the rational $p$ is in $q^*$ but not in $p^*$), so $q\mapsto q^*$ is injective
+and order-preserving. $(p+q)^*=p^*+q^*$: an element of $p^*+q^*$ is $a+b<p+q$;
+conversely, if $r<p+q$, then $r=(p-\frac\delta2)+(q-\frac\delta2)$ with
+$\delta=p+q-r>0$. The product is checked in the same way
+(\cref{construction:exr:rational-cuts}).
+\end{proof}
+
+From now on we identify $q$ with $q^*$, so that $\Q\subseteq\R$.
+
+% =====================================================================
+\section{Uniqueness}
+\label{construction:sec:uniqueness}
+% =====================================================================
+
+Another construction (by Cauchy sequences, Tao, Chapter~5; or by decimal
+expansions) gives a different set. It does not matter, because all complete
+ordered fields are the same up to renaming.
+
+\begin{definition}[Isomorphism of ordered fields]
+\label{construction:def:iso}
+An \emph{isomorphism} between ordered fields $F$ and $G$ is a bijection
+$\psi\colon F\to G$ with $\psi(x+y)=\psi(x)+\psi(y)$, $\psi(xy)=\psi(x)\psi(y)$,
+and $x<y\iff\psi(x)<\psi(y)$.
+\end{definition}
+
+In any ordered field $F$, the elements $n\cdot1_F=1_F+\dots+1_F$ are
+distinct (they increase, since $1_F>0$), and the map
+$\frac mn\mapsto\frac{m\cdot1_F}{n\cdot1_F}$ is a well-defined injective map
+$\Q\to F$ preserving sums, products and order. We write $q_F$ for the image
+of $q$. The proofs of \cref{real-numbers:thm:archimedes,real-numbers:thm:density}
+use only the axioms of a complete ordered field, so in a complete ordered
+field $F$ the rationals $q_F$ are dense.
+
+\begin{theorem}[Uniqueness of $\R$]
+\label{construction:thm:unique}
+Let $F$ be a complete ordered field. The map
+\[
+  \psi\colon F\to\R,\qquad \psi(x)=\{q\in\Q:\ q_F<x\}
+\]
+is an isomorphism of ordered fields, and it is the only one.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: $\psi(x)$ is a cut.} By the Archimedean property in $F$, some
+integers $m$ satisfy $m_F<x$ and some $n$ satisfy $n_F>x$; so $\psi(x)$ is
+neither empty nor all of $\Q$. It is closed downwards since $q\mapsto q_F$ is
+order-preserving. It has no largest element: if $q_F<x$, density gives a
+rational $q'$ with $q_F<q'_F<x$.
+
+\emph{Step 2: $\psi$ preserves order, hence is injective.} If $x<y$ in $F$,
+density gives $q$ with $x<q_F<y$, so $q\in\psi(y)\setminus\psi(x)$; and
+$\psi(x)\subseteq\psi(y)$ is clear. So $\psi(x)<\psi(y)$.
+
+\emph{Step 3: $\psi$ is onto.} Let $A$ be a cut. The set $\{a_F: a\in A\}$ is
+non-empty and bounded above in $F$ by $b_F$ for any $b\notin A$; let $x$ be its
+supremum in $F$. If $q\in A$, choose $a\in A$ with $a>q$; then
+$q_F<a_F\le x$, so $q\in\psi(x)$. If $q\in\psi(x)$, then $q_F<x$, so $q_F$ is not
+an upper bound, and $q_F<a_F$ for some $a\in A$; hence $q<a$ and $q\in A$. So
+$\psi(x)=A$.
+
+\emph{Step 4: sums.} If $q_F<x$ and $r_F<y$, then $(q+r)_F<x+y$: so
+$\psi(x)+\psi(y)\subseteq\psi(x+y)$. Conversely, let $p_F<x+y$. Then
+$p_F-y<x$, and density gives $q$ with $p_F-y<q_F<x$. Put $r=p-q$; then
+$r_F=p_F-q_F<y$. So $p=q+r$ with $q\in\psi(x)$, $r\in\psi(y)$.
+
+\emph{Step 5: products.} For $x,y>0$ the same argument works with quotients:
+if $0<p_F<xy$, choose $q$ with $\frac{p_F}y<q_F<x$, $q>0$, and put
+$r=\frac pq$, so $r_F<y$; together with the non-positive rationals (which
+lie in both sides) this gives $\psi(xy)=\psi(x)\psi(y)$. Other signs follow,
+since Step~4 gives $\psi(-x)=-\psi(x)$.
+
+\emph{Step 6: uniqueness of $\psi$.} Let $\chi\colon F\to\R$ be any isomorphism.
+It maps $1_F$ to $1$ (the unique unit), hence $n_F$ to $n$ and $q_F$ to $q$.
+For $x\in F$ and $q\in\Q$: $q<\chi(x)\iff q_F<x\iff q\in\psi(x)$, that is,
+$q<\psi(x)$. Two reals with the same rationals below them are equal (by
+density in $\R$), so $\chi(x)=\psi(x)$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.2]
+  \draw[->] (0,1.2) -- (7,1.2) node[right] {$F$};
+  \draw[->] (0,0) -- (7,0) node[right] {$\R$ (cuts)};
+  \fill (4.2,1.2) circle (1.5pt) node[above] {$x$};
+  \foreach \x in {0.5,1.3,2,2.6,3.1,3.6,3.9,4.05}
+    \fill[blue!70!black] (\x,1.2) circle (1pt);
+  \draw[very thick,blue!70!black] (0,0) -- (4.2,0);
+  \node[blue!70!black,below] at (2,-0.05) {$\psi(x)=\{q: q_F<x\}$};
+  \draw[->,dashed] (4.2,1.1) -- (4.2,0.1);
+  \node[right] at (4.25,0.6) {$\psi$};
+\end{tikzpicture}
+\caption{The isomorphism of \cref{construction:thm:unique}: an element $x$ of
+a complete ordered field $F$ is sent to the cut of rationals below it.}
+\label{construction:fig:iso}
+\end{figure}
+
+\begin{keyidea}
+Up to a unique renaming there is exactly one complete ordered field. Every
+statement about $\R$ in this book follows from the axioms of
+\cref{ch:real-numbers}; how $\R$ was built never matters again.
+\end{keyidea}
+
+\begin{mlthread}[Exact reals and floating point]
+The cut of a computable number such as $\sqrt2$ is decided by a program:
+given $q$, decide whether $q<\sqrt2$. Libraries for \emph{exact real
+arithmetic} represent a real number in this spirit, as a procedure
+producing rational approximations to any requested accuracy, and the
+operations of this chapter become operations on procedures. Floating-point
+arithmetic, used in all of machine learning, gives this up: every result is
+rounded to the nearest float, so $(a+b)+c$ and $a+(b+c)$ may differ, and the
+associativity proved in \cref{construction:thm:addition} fails. This is why
+summing the same gradients in a different order on a GPU can change the last
+digits of a training run.
+\end{mlthread}
+
+\begin{sources}
+\textbf{Sasane.} Section~1.8 is a remark on the construction of $\R$, without
+details. \textbf{Abbott.} Section~8.6 constructs $\R$ from $\Q$ by Dedekind
+cuts, as here, leaving most of the field axioms as exercises.
+\textbf{Others.} Tao, Chapters~2, 4 and~5, construct $\N$, $\Z$, $\Q$, and then
+$\R$ by Cauchy sequences of rationals; Ross, Section~6, sketches cuts and
+leaves the details to exercises; Laczkovich \& S\'os, Section~3.1, works with
+decimal expansions; Zorich, Sections~2.1 and~2.2.4, states the axioms and
+sketches the decimal and Dedekind models.
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item A cut is a non-empty, proper, downward closed set of rationals with no
+        largest element; rationals give the cuts $q^*$, and $\sqrt2$ is the cut
+        of rationals with $r\le0$ or $r^2<2$.
+  \item Cuts ordered by inclusion are totally ordered, and the supremum of a
+        bounded family is its union: completeness comes for free.
+  \item Sums are taken element-wise; negatives and inverses need a margin;
+        products are defined for positive cuts, then by the rule of signs.
+  \item Every complete ordered field is isomorphic to the field of cuts, by a
+        unique isomorphism $x\mapsto\{q: q<x\}$.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Rational cuts]
+\label{construction:exr:rational-cuts}
+(a) Show that a cut $A$ is of the form $q^*$ if and only if $\Q\setminus A$
+has a smallest element. (b) Show that $(pq)^*=p^*q^*$ for positive rationals
+$p,q$, and $(-q)^*=-(q^*)$ for every rational $q$.
+\end{exercise}
+
+\begin{exercise}[The square of $\sqrt2$]
+\label{construction:exr:sqrt2}
+Let $S$ be the cut of \cref{construction:ex:cuts}(ii). Show directly from
+the definition of the product that $SS=2^*$.
+\end{exercise}
+
+\begin{exercise}[All signs]
+\label{construction:exr:signs}
+Using \cref{construction:thm:multiplication} and the rule of signs, show that
+multiplication of arbitrary cuts is commutative and associative, that $I$ is
+a unit, that every non-zero cut has an inverse, and that $A(B+C)=AB+AC$ for
+all cuts. \hint{for distributivity, treat first $A>O$ and $B,C$ of any signs,
+using $(-B)+(-C)=-(B+C)$; then $A<O$.}
+\end{exercise}
+
+\begin{exercise}[Archimedes for cuts]
+\label{construction:exr:archimedes}
+Without using \cref{real-numbers:thm:archimedes}, show directly that for every
+cut $A$ there is $n\in\N$ with $A<n^*$.
+\end{exercise}
+
+\begin{exercise}[Supremum and infimum of a cut]
+\label{construction:exr:sup-cut}
+Let $A$ be a cut, viewed as the real number $x$. Show that, in $\R$,
+$x=\sup A=\inf(\Q\setminus A)$, where $A$ and $\Q\setminus A$ are viewed as
+sets of real numbers through $q\mapsto q^*$.
+\end{exercise}
+
+\begin{exercise}[Automorphisms of $\R$]
+\label{construction:exr:automorphisms}
+(a) Deduce from \cref{construction:thm:unique} that the only order-preserving
+field isomorphism $\R\to\R$ is the identity. (b) Show that every field
+isomorphism $\phi\colon\R\to\R$ preserves order, so is the identity.
+\hint{for (b), $x>0$ iff $x=y^2$ for some $y\ne0$.}
+\end{exercise}
+
+\begin{exercise}[A non-Archimedean field cannot be complete]
+\label{construction:exr:non-archimedean}
+Let $F$ be an ordered field containing an element $t$ with $t>n_F$ for all
+$n\in\N$. (a) Show directly that $\{n_F: n\in\N\}$ is bounded above but has no
+supremum in $F$. (b) Show that $\{\frac1{n_F}: n\ge1\}$ is bounded below by a
+positive element but has no infimum in $F$. (c) Conclude that $F$ is not
+complete, so completeness implies the Archimedean property.
+\end{exercise}

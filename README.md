@@ -59,7 +59,7 @@ Ross and Zorich. A dash means that the textbook does not treat the topic.
 |---|---|---|---|---|---|---|---|---|
 | | **Part I — Numbers** | | | | | | | |
 | 1 | The Real Numbers | drafted | 1.1–1.7, 1.9–1.10 | 1.1–1.6 | 3, 8 | 2, 3, 8 | 1–5 | 1, 2 |
-| 2 | Constructing the Real Numbers | planned | 1.8 | 8.6 | 2, 4, 5 | 3 | 6 | 2.1 |
+| 2 | Constructing the Real Numbers | drafted | 1.8 | 8.6 | 2, 4, 5 | 3.1 | 6 | 2.1, 2.2.4 |
 | | **Part II — Limits** | | | | | | | |
 | 3 | Sequences | planned | 2.1–2.6 | 2.2–2.6 | 6 | 4–6 | 7–12 | 3.1 |
 | 4 | Series | planned | 6.1–6.2 | 2.7–2.8 | 7 | 7 | 14–16 | 3.1 |
