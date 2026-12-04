@@ -1,0 +1,601 @@
+% Reading guide to Abbott, Chapter 3: Basic Topology of R
+\chapter{Basic Topology of \texorpdfstring{$\R$}{R}}
+\label{ab3}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\toprule
+Section & Topic & The book \\
+\midrule
+3.1 & discussion: the Cantor set & Section~\bookref{topology:sec:cantor} \\
+3.2 & open and closed sets, limit points, closure &
+  Section~\bookref{topology:sec:open-closed} \\
+3.3 & compact sets, Heine--Borel & Section~\bookref{topology:sec:compact} \\
+3.4 & perfect and connected sets & Section~\bookref{topology:sec:perfect-connected} \\
+3.5 & Baire's theorem & Section~\bookref{topology:sec:baire} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Abbott does differently}
+% =====================================================================
+
+\paragraph{The closure.} Abbott defines $\cl A=A\cup L$, with $L$ the set of limit points
+of $A$, and proves it is closed (his Theorem~3.2.12, Exercise~3.2.7). The book
+characterises $\cl A$ in Proposition~\bookref{topology:prop:closure}.
+
+\paragraph{Connectedness by sequences.} Abbott's Theorem~3.4.6 says a set is
+connected iff, however it is split into two non-empty disjoint pieces, a sequence
+in one piece converges to a point of the other. It is a reformulation of the
+definition by separated sets (Definition~\bookref{topology:def:connected}); see
+Exercise~3.4.6 below.
+
+\paragraph{$F_\sigma$ and $G_\delta$ sets.} Abbott introduces these classes and uses Baire's
+theorem to show that $\Q$ is not a $G_\delta$ set. The book proves the same fact as
+Corollary~\bookref{topology:cor:Q-not-G-delta}, without naming the classes.
+
+\paragraph{The proof of Baire's theorem.} Abbott proves the theorem for dense open sets and
+leaves the version for nowhere-dense sets to the reader. The book states both
+versions together (Theorem~\bookref{topology:thm:baire}).
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[``Countable'' means infinite in Abbott]
+Abbott calls a set countable when it is in bijection with $\N$, so finite sets are
+not countable for him. This matters in Exercise~3.2.10.
+\end{pitfall}
+
+\begin{pitfall}[Compact sets need not be intervals]
+Most compact sets in this chapter are far from intervals: $\{0\}\cup\{\frac1n\}$, the
+Cantor set, finite sets. Closed and bounded is all that is required.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\subsection*{Section 3.2}
+
+\begin{abexercise}{3.2.1}{}
+(a) Where does the proof that finite intersections of open sets are open use
+finiteness? (b) Give countably many open sets whose intersection is closed,
+non-empty and not $\R$.
+\end{abexercise}
+\solutionhead
+(a) For $x\in O_1\cap\dots\cap O_N$ choose $\eps_k$ with $\ball x{\eps_k}\subseteq O_k$; then $\eps=\min_k\eps_k>0$ works. For
+infinitely many sets the infimum of the $\eps_k$ may be $0$. (b) $O_n=(-\frac1n,1+\frac1n)$; the
+intersection is $[0,1]$.
+
+\begin{abexercise}{3.2.2}{}
+For $A=\{(-1)^n+\frac2n:n\in\N\}$ and $B=\Q\cap(0,1)$ find the limit points, whether the set is open or
+closed, the isolated points and the closure.
+\end{abexercise}
+\solutionhead
+$A=\{1,2,-\frac13,\frac32,-\frac35,\frac43,\dots\}$: the even terms $1+\frac2n$ decrease to $1$ and the odd terms
+$-1+\frac2n$ decrease to $-1$.
+\begin{itemize}
+  \item Limit points: $1$ and $-1$ only. Any other $x$ has a neighbourhood containing
+        finitely many terms, hence one avoiding all terms other than $x$.
+  \item $A$ is not open (it contains no interval), and not closed ($-1\notin A$, since
+        $\frac2n\ne0$).
+  \item Isolated points: every point of $A$ except $1$ (which is the term $n=1$ and a limit
+        point).
+  \item $\cl A=A\cup\{-1\}$.
+\end{itemize}
+For $B$: every point of $[0,1]$ is a limit point (density of $\Q$), and no other point is. $B$
+is neither open (every interval contains irrationals) nor closed ($0\notin B$). It has no
+isolated points, and $\cl B=[0,1]$.
+
+\begin{abexercise}{3.2.3}{Open, closed, or neither}
+(a) $\Q$; (b) $\N$; (c) $\{x:x\ne0\}$; (d) $\{1+\frac14+\dots+\frac1{n^2}\}$; (e) $\{1+\frac12+\dots+\frac1n\}$.
+\end{abexercise}
+\solutionhead
+(a) Neither: no neighbourhood of $0$ lies in $\Q$; $\sqrt2$ is a limit point not in $\Q$. (b)
+Closed, not open: it has no limit points; no neighbourhood of $1$ lies in $\N$. (c)
+Open, not closed: $\ball x{\abs x}$ avoids $0$; $0$ is a limit point not in the set. (d)
+Neither: no neighbourhood of $1$ lies in the set; the limit $\frac{\pi^2}6$ is a limit point
+exceeding every partial sum. (e) Closed, not open: the partial sums increase to $\infty$,
+so every bounded interval contains finitely many of them and there are no limit
+points; no neighbourhood of $1$ lies in the set.
+
+\begin{abexercise}{3.2.4}{}
+For $A$ non-empty and bounded above with $s=\sup A$: (a) $s\in\cl A$; (b) can an open set contain
+its supremum?
+\end{abexercise}
+\solutionhead
+(a) For every $\eps$, $s-\eps$ is not an upper bound, so $\ball s\eps$ meets $A$. By
+Proposition~\bookref{topology:prop:closure}, $s\in\cl A$. (b) No (for non-empty $O$ bounded
+above): if $s\in O$, then $(s,s+\eps)\subseteq O$ for some $\eps$, and $s$ is not an upper bound.
+
+\begin{abexercise}{3.2.5}{}
+$F$ is closed iff every Cauchy sequence in $F$ has its limit in $F$.
+\end{abexercise}
+\solutionhead
+Cauchy sequences are exactly the convergent sequences
+(Theorem~\bookref{sequences:thm:cauchy}). So the statement is: $F$ is closed iff every
+convergent sequence in $F$ has its limit in $F$, which is
+Proposition~\bookref{topology:prop:limit-point}.
+
+\begin{abexercise}{3.2.6}{True or false}
+(a) An open set containing $\Q$ is $\R$. (b) Nested intervals holds for nested non-empty
+closed sets. (c) Every non-empty open set contains a rational. (d) Every bounded
+infinite closed set contains a rational. (e) The Cantor set is closed.
+\end{abexercise}
+\solutionhead
+(a) False: $\R\setminus\{\sqrt2\}$. (b) False: $[n,\infty)$. (c) True: it contains an interval, and
+$\Q$ is dense. (d) False: $\{\sqrt2\}\cup\{\sqrt2+\frac1n:n\in\N\}$ is bounded, infinite, closed (its only
+limit point is $\sqrt2$) and irrational. (e) True: an intersection of closed sets.
+
+\begin{abexercise}{3.2.7}{Limit points}
+Let $L$ be the set of limit points of $A$. (a) $L$ is closed. (b) A limit point of $A\cup L$ is a
+limit point of $A$; deduce that $\cl A$ is closed.
+\end{abexercise}
+\solutionhead
+(b) contains (a). Let $x$ be a limit point of $A\cup L$ and $\eps>0$. Some $y\in A\cup L$ with $y\ne x$ lies in
+$\ball x\eps$. If $y\in A$, we are done. If $y\in L$, choose $\delta>0$ with $\ball y\delta\subseteq\ball x\eps$ and
+$\delta<\abs{x-y}$. As $y$ is a limit point of $A$, $\ball y\delta$ contains some $a\in A$, and $a\ne x$ because
+$x\notin\ball y\delta$. In both cases $\ball x\eps$ contains a point of $A$ other than $x$. So $x\in L$. Hence
+$L$ contains its limit points (since limit points of $L$ are limit points of $A\cup L$), and
+so does $\cl A=A\cup L$.
+
+\begin{abexercise}{3.2.8}{}
+With $A$ open and $B$ closed, classify: (a) $A\cup B$; (b) $A\setminus B$; (c) $(A^c\cup B)^c$; (d)
+$(A\cap B)\cup(A^c\cap B)$; (e) $(\cl A)^c\cap\cl{A^c}$.
+\end{abexercise}
+\solutionhead
+(a) Neither in general: $A=(0,1)$, $B=[1,2]$ gives $(0,2]$. (b) Open: $A\cap B^c$. (c) Open: it is
+$A\cap B^c$. (d) Closed: it is $B$. (e) Open: $(\cl A)^c\subseteq A^c\subseteq\cl{A^c}$, so the set is $(\cl A)^c$. (In
+special cases, such as $A=\emptyset$ or $\R$, sets may be both.)
+
+\begin{abexercise}{3.2.9}{De Morgan's laws}
+(a) $(\bigcup E_\lambda)^c=\bigcap E_\lambda^c$ and $(\bigcap E_\lambda)^c=\bigcup E_\lambda^c$. (b) Finite unions and arbitrary
+intersections of closed sets are closed.
+\end{abexercise}
+\solutionhead
+(a) $x\notin\bigcup E_\lambda$ iff $x\notin E_\lambda$ for every $\lambda$, iff $x\in\bigcap E_\lambda^c$. Apply this to the sets $E_\lambda^c$ and
+take complements for the second law. (b) If $F_\lambda$ are closed, the $F_\lambda^c$ are open
+(Theorem~\bookref{topology:thm:complement}), $\bigl(\bigcap F_\lambda\bigr)^c=\bigcup F_\lambda^c$ is open, so $\bigcap F_\lambda$ is closed.
+Likewise $(F_1\cup\dots\cup F_n)^c=F_1^c\cap\dots\cap F_n^c$ is open.
+
+\begin{abexercise}{3.2.10}{One of three}
+Which can exist: (i) a countable subset of $[0,1]$ with no limit points; (ii) a
+countable subset of $[0,1]$ with no isolated points; (iii) a set with uncountably
+many isolated points?
+\end{abexercise}
+\solutionhead
+(ii) exists: $\Q\cap[0,1]$. (i) cannot: an infinite subset of $[0,1]$ contains a sequence of
+distinct terms; by Bolzano--Weierstrass a subsequence converges, and its limit is a
+limit point. (iii) cannot: for each isolated point $x$ of $A$, choose rationals $p_x<x<q_x$
+with $(p_x,q_x)\cap A=\{x\}$. Distinct $x$ give distinct pairs $(p_x,q_x)$ (the interval determines
+$x$), so the isolated points inject into $\Q\times\Q$, a countable set.
+
+\begin{abexercise}{3.2.11}{Closure of a union}
+(a) $\cl{A\cup B}=\cl A\cup\cl B$. (b) Infinite unions?
+\end{abexercise}
+\solutionhead
+(a) $\cl A\cup\cl B$ is closed (finite union) and contains $A\cup B$, so it contains $\cl{A\cup B}$, the
+smallest such set. Conversely, $A\subseteq A\cup B$ gives $\cl A\subseteq\cl{A\cup B}$; likewise for $B$. (b) Only
+$\bigcup\cl{A_n}\subseteq\cl{\bigcup A_n}$ survives: with $A_n=\{r_n\}$ for an enumeration of $\Q$, the union of the
+closures is $\Q$, but the closure of the union is $\R$.
+
+\begin{abexercise}{3.2.12}{Splitting an uncountable set}
+For uncountable $A$, the set $B$ of $s$ for which both $\{x\in A:x<s\}$ and $\{x\in A:x>s\}$ are
+uncountable is non-empty and open.
+\end{abexercise}
+\solutionhead
+Write $A_{<s}=\{x\in A:x<s\}$ and $A_{>s}=\{x\in A:x>s\}$, and let $S=\{s:A_{<s}\text{ countable}\}$ (here
+``countable'' includes finite).
+\begin{itemize}
+  \item If $s\in S$ and $t<s$, then $t\in S$.
+  \item $S\ne\R$: otherwise $A=\bigcup_nA_{<n}$ would be countable.
+  \item So either $S=\emptyset$ or $S$ is non-empty and bounded above; in the second case let
+        $a=\sup S$. Then $A_{<a}=\bigcup_nA_{<a-1/n}$ is countable, so $S=(-\infty,a]$.
+\end{itemize}
+In the same way, $T=\{s:A_{>s}\text{ countable}\}$ is $\emptyset$ or $[b,\infty)$. If both $a$ and $b$ exist, then
+$a<b$: otherwise $A_{>a}\subseteq A_{>b}$ and $A=A_{<a}\cup(A\cap\{a\})\cup A_{>a}$ would be countable. Now $B$ is the
+complement of $S\cup T$, which is one of $\R$, $(-\infty,b)$, $(a,\infty)$, $(a,b)$ with $a<b$: in every case
+a non-empty open interval.
+
+\begin{abexercise}{3.2.13}{}
+The only sets that are both open and closed are $\R$ and $\emptyset$.
+\end{abexercise}
+\solutionhead
+Suppose $E$ is open and closed, $a\in E$, $b\notin E$; say $a<b$ (otherwise use infima). Let
+$s=\sup(E\cap[a,b])$. As $E\cap[a,b]$ is closed, $s\in E$ (Exercise~3.2.4), so $s<b$. As $E$ is open,
+$(s,s+\eps)\subseteq E$ for some $\eps$, which we may take with $s+\eps<b$. Then $s+\frac\eps2\in E\cap[a,b]$: a
+contradiction. (Book: Exercise~\bookref{topology:exr:clopen}.)
+
+\begin{abexercise}{3.2.14}{Interior}
+With $E^\circ$ the set of $x$ having a neighbourhood inside $E$: (a) $E$ is closed iff $\cl E=E$, and
+open iff $E^\circ=E$. (b) $(\cl E)^c=(E^c)^\circ$ and $(E^\circ)^c=\cl{E^c}$.
+\end{abexercise}
+\solutionhead
+(a) If $E$ is closed, it contains its limit points, so $\cl E=E$; conversely $\cl E$ is closed.
+$E$ is open iff every point has a neighbourhood in $E$, iff $E\subseteq E^\circ$; and always $E^\circ\subseteq E$. (b)
+$x\notin\cl E$ iff some $\ball x\eps$ misses $E$, iff some $\ball x\eps\subseteq E^c$, iff $x\in(E^c)^\circ$. Applying this to $E^c$
+gives $(\cl{E^c})^c=E^\circ$; take complements. (Book: Exercise~\bookref{topology:exr:interior}.)
+
+\begin{abexercise}{3.2.15}{$F_\sigma$ and $G_\delta$ sets}
+(a) $[a,b]$ is $G_\delta$. (b) $(a,b]$ is $G_\delta$ and $F_\sigma$. (c) $\Q$ is $F_\sigma$, $\I$ is $G_\delta$.
+\end{abexercise}
+\solutionhead
+(a) $[a,b]=\bigcap_n(a-\frac1n,b+\frac1n)$. (b) $(a,b]=\bigcap_n(a,b+\frac1n)=\bigcup_{n>1/(b-a)}[a+\frac1n,b]$. (c) With an
+enumeration $(r_n)$ of $\Q$: $\Q=\bigcup_n\{r_n\}$ and $\I=\bigcap_n(\R\setminus\{r_n\})$.
+
+\subsection*{Section 3.3}
+
+\begin{abexercise}{3.3.1}{}
+A non-empty compact $K$ contains $\sup K$ and $\inf K$.
+\end{abexercise}
+\solutionhead
+$K$ is bounded (Theorem~\bookref{topology:thm:heine-borel}), so $s=\sup K$ exists, and
+$s\in\cl K=K$ by Exercise~3.2.4. Likewise for $\inf K$.
+
+\begin{abexercise}{3.3.2}{Compact or not}
+(a) $\N$; (b) $\Q\cap[0,1]$; (c) the Cantor set; (d) $\{1+\frac1{2^2}+\dots+\frac1{n^2}\}$; (e) $\{1,\frac12,\frac23,\frac34,\dots\}$.
+\end{abexercise}
+\solutionhead
+(a) Not compact: $x_n=n$ has no convergent subsequence. (b) Not compact: the
+decimal truncations of $\frac1{\sqrt2}$ lie in the set, and every subsequence converges to
+$\frac1{\sqrt2}\notin\Q$. (c) Compact: closed and bounded. (d) Not compact: every subsequence of
+the partial sums converges to $\frac{\pi^2}6$, which is not a partial sum. (e) Compact: the
+only limit point is $1$, which belongs to the set; so it is closed and bounded.
+
+\begin{abexercise}{3.3.3}{}
+Closed and bounded sets are compact.
+\end{abexercise}
+\solutionhead
+A sequence in a bounded $K$ has a convergent subsequence (Bolzano--Weierstrass); as $K$
+is closed, its limit is in $K$ (Proposition~\bookref{topology:prop:limit-point}).
+
+\begin{abexercise}{3.3.4}{}
+With $K$ compact and $F$ closed, classify (a) $K\cap F$; (b) $F^c\cup K^c$; (c) $K\setminus F$; (d) $\cl{K\cap F^c}$.
+\end{abexercise}
+\solutionhead
+(a) Compact: closed and bounded. (b) It is $(K\cap F)^c$, which is open and unbounded,
+hence never compact; it is closed only when $K\cap F=\emptyset$. (c) Neither in general:
+$K=[0,1]$, $F=\{0\}$ gives $(0,1]$. (d) Compact: a closed subset of the compact $K$ (closures of
+subsets of $K$ stay in $K$).
+
+\begin{abexercise}{3.3.5}{True or false}
+(a) Arbitrary intersections of compact sets are compact. (b) Arbitrary unions are.
+(c) $A\cap K$ is compact for compact $K$. (d) Nested non-empty closed sets have non-empty
+intersection.
+\end{abexercise}
+\solutionhead
+(a) True: closed and bounded. (b) False: $\bigcup_n\{n\}=\N$. (c) False: $(0,1)\cap[0,1]$. (d) False:
+$F_n=[n,\infty)$.
+
+\begin{abexercise}{3.3.6}{Finite, compact, closed}
+Fill the blanks with finite, compact, or closed: (a) every non-empty \_\_ set has a
+maximum; (b) if $A,B$ are \_\_, so is $A+B$; (c) if every finite subfamily of a
+sequence of \_\_ sets $A_n$ has non-empty intersection, so does the whole family.
+\end{abexercise}
+\solutionhead
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & finite & compact & closed \\
+\midrule
+(a) & true & true (Exercise~3.3.1) & false: $\N$ \\
+(b) & true & true & false \\
+(c) & true & true & false: $A_n=[n,\infty)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+For (b), compact: if $a_n+b_n\in A+B$, pass to a subsequence with $a_{n_k}\to a\in A$, then to a further
+one with $b_{n_{k_j}}\to b\in B$; the sum tends to $a+b\in A+B$. Closed: $A=\N$ and
+$B=\{-n+\frac1n:n\ge2\}$ are closed, but $A+B$ contains $\frac1n$ and not $0$ (its elements are
+$m-n+\frac1n$, never $0$). For (c), finite: if $\bigcap A_n=\emptyset$, each $x\in A_1$ misses some $A_{n_x}$, and the
+finite subfamily $A_1$, $A_{n_x}$ ($x\in A_1$) has empty intersection. Compact: the sets
+$B_n=A_1\cap\dots\cap A_n$ are nested, non-empty and compact, so
+Proposition~\bookref{topology:prop:nested} applies.
+
+\begin{abexercise}{3.3.7}{$C+C=[0,2]$}
+(a) For every $s\in[0,2]$ and $n$ there are $x_n,y_n\in C_n$ with $x_n+y_n=s$. (b) Produce $x,y\in C$ with
+$x+y=s$.
+\end{abexercise}
+\solutionhead
+(a) We show $C_n+C_n=[0,2]$ by induction. $C_0+C_0=[0,2]$. Since
+$C_{n+1}=\frac13C_n\cup\bigl(\frac23+\frac13C_n\bigr)$,
+\[
+C_{n+1}+C_{n+1}=\tfrac13(C_n+C_n)\cup\bigl(\tfrac23+\tfrac13(C_n+C_n)\bigr)\cup\bigl(\tfrac43+\tfrac13(C_n+C_n)\bigr),
+\]
+which by hypothesis is $[0,\frac23]\cup[\frac23,\frac43]\cup[\frac43,2]=[0,2]$.
+(b) $(x_n)\subseteq[0,1]$, so a subsequence $x_{n_k}\to x$, and $y_{n_k}=s-x_{n_k}\to y=s-x$. For fixed $m$, $x_{n_k}\in C_m$
+once $n_k\ge m$, and $C_m$ is closed, so $x\in C_m$; hence $x\in C$, and likewise $y\in C$. (Book:
+Exercise~\bookref{topology:exr:cantor-sum}.)
+
+\begin{abexercise}{3.3.8}{Distance between sets}
+For non-empty compact $K,L$ let $d=\inf\{\abs{x-y}:x\in K,y\in L\}$. (a) If $K\cap L=\emptyset$, then $d=\abs{x_0-y_0}>0$ for
+some $x_0\in K$, $y_0\in L$. (b) $d=0$ is possible for disjoint closed sets.
+\end{abexercise}
+\solutionhead
+(a) Take $x_n\in K$, $y_n\in L$ with $\abs{x_n-y_n}\to d$. Pass to a subsequence with $x_{n_k}\to x_0\in K$, then to
+a further one along which $y\to y_0\in L$. Then $\abs{x_0-y_0}=d$, and $d>0$ because $x_0\ne y_0$. (b)
+$K=\N$ and $L=\{n+\frac1n:n\ge2\}$: both closed (no limit points), disjoint, and $d=0$.
+
+\begin{abexercise}{3.3.9}{Heine--Borel by bisection}
+If $K$ is closed and bounded, every open cover has a finite subcover: (a) build
+nested $I_n$, with $\abs{I_n}\to0$, such that $I_n\cap K$ has no finite subcover; (b) find $x\in K\cap\bigcap I_n$;
+(c) conclude.
+\end{abexercise}
+\solutionhead
+(a) Suppose no finite subcover exists, and let $I_0\supseteq K$ be a closed interval. If
+$I_n\cap K$ has no finite subcover, bisect $I_n$; at least one closed half $I_{n+1}$ has the
+same property (otherwise the union of the two finite subcovers would cover
+$I_n\cap K$). Then $\abs{I_n}=2^{-n}\abs{I_0}$. (b) Each $K\cap I_n$ is non-empty (the empty set is finitely
+covered), compact, and nested; by Proposition~\bookref{topology:prop:nested} some $x$ lies in
+all of them. (c) $x\in O_{\lambda_0}$ for some $\lambda_0$, and $\ball x\eps\subseteq O_{\lambda_0}$ for some $\eps$. Choose $n$ with $\abs{I_n}<\eps$;
+since $x\in I_n$, $I_n\subseteq\ball x\eps\subseteq O_{\lambda_0}$, so $I_n\cap K$ is covered by one set: a contradiction.
+
+\begin{abexercise}{3.3.10}{Heine--Borel by a supremum}
+For an open cover of $[a,b]$, let $S$ be the set of $x\in[a,b]$ such that $[a,x]$ is finitely
+covered. (a) $s=\sup S$ exists. (b) $s=b$ and $b\in S$. (c) Extend to closed bounded $K$.
+\end{abexercise}
+\solutionhead
+(a) $a\in S$, and $S\subseteq[a,b]$. (b) $s\in[a,b]$ lies in some $O_{\lambda_0}$, with $\ball s\eps\subseteq O_{\lambda_0}$. Some
+$x\in S$ satisfies $x>s-\eps$, and $[a,x]$ is covered by finitely many sets; adding $O_{\lambda_0}$
+covers $[a,t]$ for every $t\in[a,b]$ with $t<s+\eps$, so every such $t$ is in $S$. If $s<b$, then
+$t=\min(s+\frac\eps2,b)$ is in $S$ and exceeds $s$: a contradiction. So $s=b$, and taking $t=b$ shows
+$b\in S$. (c) If $K\subseteq[a,b]$ is closed, add the open set $K^c$
+to the cover. It now covers $[a,b]$; take a finite subcover and drop $K^c$: what is left
+covers $K$.
+
+\begin{abexercise}{3.3.11}{Covers without finite subcovers}
+For each non-compact set in Exercise~3.3.2, give an open cover with no finite
+subcover.
+\end{abexercise}
+\solutionhead
+(a) $\N$: $O_n=(-1,n)$; a finite subfamily is contained in $(-1,N)$. (b) $\Q\cap[0,1]$: with
+$\alpha=\frac1{\sqrt2}$, $O_n=\R\setminus[\alpha-\frac1n,\alpha+\frac1n]$. They cover (no rational equals $\alpha$), but a finite
+subfamily misses the rationals of $(\alpha-\frac1N,\alpha+\frac1N)\cap[0,1]$. (d) With $s=\frac{\pi^2}6$,
+$O_n=(-\infty,s-\frac1n)$: every partial sum is $<s$, but a finite subfamily is
+$(-\infty,s-\frac1N)$, which misses the partial sums close to $s$.
+
+\begin{abexercise}{3.3.12}{}
+Without Bolzano--Weierstrass, every bounded infinite set has a limit point.
+\end{abexercise}
+\solutionhead
+Let $A\subseteq[-M,M]$ be infinite without limit points. Every $x\in[-M,M]$ then has $\eps_x>0$ with
+$\ball x{\eps_x}\cap A\subseteq\{x\}$. These neighbourhoods cover $[-M,M]$; by Heine--Borel (proved in
+Exercise~3.3.10 without sequences), finitely many cover it. Each contains at most one
+point of $A$, so $A$ is finite: a contradiction.
+
+\begin{abexercise}{3.3.13}{Clompact sets}
+Which sets have the property that every cover by closed sets has a finite
+subcover?
+\end{abexercise}
+\solutionhead
+Exactly the finite sets. Finite sets clearly have the property. If $A$ has it, the
+cover of $A$ by the closed singletons $\{x\}$, $x\in A$, has a finite subcover, so $A$ is finite.
+
+\subsection*{Section 3.4}
+
+\begin{abexercise}{3.4.1}{}
+For $P$ perfect and $K$ compact, is $P\cap K$ always compact? Always perfect?
+\end{abexercise}
+\solutionhead
+Always compact: closed and bounded. Not always perfect: $[0,1]\cap[1,2]=\{1\}$ has an isolated
+point.
+
+\begin{abexercise}{3.4.2}{}
+Is there a perfect set of rational numbers?
+\end{abexercise}
+\solutionhead
+Only $\emptyset$: a non-empty perfect set is uncountable (Theorem~\bookref{topology:thm:perfect}),
+and $\Q$ is countable.
+
+\begin{abexercise}{3.4.3}{The Cantor set has no isolated points}
+For $x\in C$ and each $n$, find $x_n\in C$, $x_n\ne x$, with $\abs{x-x_n}\le3^{-n}$.
+\end{abexercise}
+\solutionhead
+$x\in C_n$, so $x$ lies in one of its intervals, of length $3^{-n}$. Both endpoints of that interval
+belong to $C$ (endpoints are never removed), and at least one of them differs from $x$;
+call it $x_n$. Then $\abs{x-x_n}\le3^{-n}$, so $x$ is a limit point of $C$.
+
+\begin{abexercise}{3.4.4}{Removing middle fourths}
+Repeat the Cantor construction removing the open middle fourth of each interval. (a)
+Is the result compact? Perfect? (b) Compute its length and dimension.
+\end{abexercise}
+\solutionhead
+\begin{center}
+\begin{tikzpicture}
+\draw[line width=2.2pt,bookaccent] (0.0000,-0.0) -- (10.0000,-0.0);
+\node[left,font=\small] at (-0.15,-0.0) {$K_0$};
+\draw[line width=2.2pt,bookaccent] (0.0000,-0.5) -- (3.7500,-0.5);
+\draw[line width=2.2pt,bookaccent] (6.2500,-0.5) -- (10.0000,-0.5);
+\node[left,font=\small] at (-0.15,-0.5) {$K_1$};
+\draw[line width=2.2pt,bookaccent] (0.0000,-1.0) -- (1.4062,-1.0);
+\draw[line width=2.2pt,bookaccent] (2.3438,-1.0) -- (3.7500,-1.0);
+\draw[line width=2.2pt,bookaccent] (6.2500,-1.0) -- (7.6562,-1.0);
+\draw[line width=2.2pt,bookaccent] (8.5938,-1.0) -- (10.0000,-1.0);
+\node[left,font=\small] at (-0.15,-1.0) {$K_2$};
+\draw[line width=2.2pt,bookaccent] (0.0000,-1.5) -- (0.5273,-1.5);
+\draw[line width=2.2pt,bookaccent] (0.8789,-1.5) -- (1.4062,-1.5);
+\draw[line width=2.2pt,bookaccent] (2.3438,-1.5) -- (2.8711,-1.5);
+\draw[line width=2.2pt,bookaccent] (3.2227,-1.5) -- (3.7500,-1.5);
+\draw[line width=2.2pt,bookaccent] (6.2500,-1.5) -- (6.7773,-1.5);
+\draw[line width=2.2pt,bookaccent] (7.1289,-1.5) -- (7.6562,-1.5);
+\draw[line width=2.2pt,bookaccent] (8.5938,-1.5) -- (9.1211,-1.5);
+\draw[line width=2.2pt,bookaccent] (9.4727,-1.5) -- (10.0000,-1.5);
+\node[left,font=\small] at (-0.15,-1.5) {$K_3$};
+\draw[line width=2.2pt,bookaccent] (0.0000,-2.0) -- (0.1978,-2.0);
+\draw[line width=2.2pt,bookaccent] (0.3296,-2.0) -- (0.5273,-2.0);
+\draw[line width=2.2pt,bookaccent] (0.8789,-2.0) -- (1.0767,-2.0);
+\draw[line width=2.2pt,bookaccent] (1.2085,-2.0) -- (1.4062,-2.0);
+\draw[line width=2.2pt,bookaccent] (2.3438,-2.0) -- (2.5415,-2.0);
+\draw[line width=2.2pt,bookaccent] (2.6733,-2.0) -- (2.8711,-2.0);
+\draw[line width=2.2pt,bookaccent] (3.2227,-2.0) -- (3.4204,-2.0);
+\draw[line width=2.2pt,bookaccent] (3.5522,-2.0) -- (3.7500,-2.0);
+\draw[line width=2.2pt,bookaccent] (6.2500,-2.0) -- (6.4478,-2.0);
+\draw[line width=2.2pt,bookaccent] (6.5796,-2.0) -- (6.7773,-2.0);
+\draw[line width=2.2pt,bookaccent] (7.1289,-2.0) -- (7.3267,-2.0);
+\draw[line width=2.2pt,bookaccent] (7.4585,-2.0) -- (7.6562,-2.0);
+\draw[line width=2.2pt,bookaccent] (8.5938,-2.0) -- (8.7915,-2.0);
+\draw[line width=2.2pt,bookaccent] (8.9233,-2.0) -- (9.1211,-2.0);
+\draw[line width=2.2pt,bookaccent] (9.4727,-2.0) -- (9.6704,-2.0);
+\draw[line width=2.2pt,bookaccent] (9.8022,-2.0) -- (10.0000,-2.0);
+\node[left,font=\small] at (-0.15,-2.0) {$K_4$};
+\end{tikzpicture}
+\end{center}
+Each interval of $K_n$ is replaced by its two outer pieces of relative length $\frac38$, so $K_n$ has
+$2^n$ intervals of length $(\frac38)^n$, and $K=\bigcap K_n$.
+(a) $K$ is compact (an intersection of closed sets inside $[0,1]$) and non-empty
+(it contains $0$). It is perfect: the argument of Exercise~3.4.3 applies with $(\frac38)^n$
+in place of $3^{-n}$.
+(b) At step $n$ we remove $2^{n-1}$ intervals of length $\frac14(\frac38)^{n-1}$, in total
+$\sum_{n\ge1}\frac14(\frac34)^{n-1}=1$: the length of $K$ is $0$. Magnifying $K$ by $\frac83$ produces two copies of
+$K$, so its dimension $d$ satisfies $(\frac83)^d=2$, that is $d=\frac{\log2}{\log(8/3)}\approx0.707$ (compare
+$\frac{\log2}{\log3}\approx0.631$ for $C$).
+
+\begin{abexercise}{3.4.5}{}
+If $A\subseteq U$ and $B\subseteq V$ with $U,V$ disjoint open sets, then $A$ and $B$ are separated.
+\end{abexercise}
+\solutionhead
+Let $x\in B$. Then $x\in V$, an open set disjoint from $A$; it is a neighbourhood of $x$ missing $A$,
+so $x\notin\cl A$. Hence $\cl A\cap B=\emptyset$; symmetrically $A\cap\cl B=\emptyset$.
+
+\begin{abexercise}{3.4.6}{Connectedness by sequences}
+$E$ is connected iff for every partition $E=A\cup B$ into non-empty disjoint sets, some
+sequence in one of them converges to a point of the other.
+\end{abexercise}
+\solutionhead
+By Proposition~\bookref{topology:prop:closure}, a point of $B$ is the limit of a sequence in $A$
+iff it lies in $\cl A\cap B$. So the condition says: for every such partition, $\cl A\cap B\ne\emptyset$ or
+$A\cap\cl B\ne\emptyset$, that is, $A$ and $B$ are not separated. Since a decomposition $E=A\cup B$ into
+non-empty separated sets is automatically a partition (separated sets are
+disjoint), this says precisely that $E$ is not disconnected.
+
+\begin{abexercise}{3.4.7}{Totally disconnected sets}
+$E$ is totally disconnected if any two distinct points of $E$ lie in different pieces of
+some splitting of $E$ into separated sets. (a) $\Q$ is. (b) Is $\I$?
+\end{abexercise}
+\solutionhead
+(a) For rationals $x<y$, pick an irrational $z\in(x,y)$ and let $A=\Q\cap(-\infty,z)$, $B=\Q\cap(z,\infty)$. Then
+$\Q=A\cup B$, $\cl A\subseteq(-\infty,z]$ misses $B$, and $\cl B\subseteq[z,\infty)$ misses $A$. (b) Yes: the same argument with
+a rational $z$ between two irrationals.
+
+\begin{abexercise}{3.4.8}{The Cantor set is totally disconnected}
+(a) For $x<y$ in $C$, some $C_N$ has $x$ and $y$ in different intervals. (b) Conclude.
+\end{abexercise}
+\solutionhead
+(a) Choose $N$ with $3^{-N}<y-x$: an interval of $C_N$ is too short to contain both. (b) Since
+the intervals of $C_N$ are disjoint and closed, some $z\in(x,y)$ is not in $C_N$, hence not in $C$.
+Then $A=C\cap(-\infty,z)$ and $B=C\cap(z,\infty)$ are separated (as in Exercise~3.4.7), $C=A\cup B$, $x\in A$,
+$y\in B$.
+
+\begin{abexercise}{3.4.9}{A closed set of irrationals}
+With $(r_n)$ an enumeration of $\Q$, $O=\bigcup_n\ball{r_n}{2^{-n}}$ and $F=O^c$: (a) $F$ is closed,
+non-empty, irrational. (b) Does $F$ contain intervals? Is it totally disconnected?
+(c) Is $F$ perfect? Can we build a non-empty perfect set of irrationals?
+\end{abexercise}
+\solutionhead
+(a) $F$ is closed (complement of an open set) and contains no $r_n$. It is non-empty: if
+$[0,3]\subseteq O$, by Heine--Borel finitely many of the intervals $\ball{r_n}{2^{-n}}$ would cover $[0,3]$.
+Finitely many open intervals covering $[a,b]$ have total length $>b-a$ (induction on
+their number: the interval $(c,d)$ containing $a$ either reaches past $b$, or the others
+cover $[d,b]$). But the total length is at most $\sum_n2^{1-n}=2<3$.
+(b) No intervals: every interval contains a rational, which lies in $O$. Totally
+disconnected: as in Exercise~3.4.7(b), using a rational between two points of $F$.
+(c) The construction does not decide it: whether $F$ has isolated points depends on
+the enumeration. But a perfect set of irrationals exists. Let $K_0=[0,1]$. Given $K_{n-1}$, a
+union of $2^{n-1}$ disjoint closed intervals, replace each by two disjoint closed
+subintervals of length $<2^{-n}$, neither containing $r_n$. Then $K=\bigcap K_n$ is compact, non-empty
+(Proposition~\bookref{topology:prop:nested}), and contains no rational. It is perfect: if
+$x\in K$ and $J$ is the interval of $K_n$ containing $x$, the two intervals of $K_{n+1}$ inside $J$ both
+contain points of $K$ (again by the nested property), and one of them misses $x$; so $K$ has
+a point other than $x$ within $2^{-n}$ of $x$.
+
+\subsection*{Section 3.5}
+
+\begin{abexercise}{3.5.1}{}
+$A$ is $G_\delta$ iff $A^c$ is $F_\sigma$.
+\end{abexercise}
+\solutionhead
+$\bigl(\bigcap O_n\bigr)^c=\bigcup O_n^c$, and $O$ is open iff $O^c$ is closed; and conversely.
+
+\begin{abexercise}{3.5.2}{Finite or countable}
+(a) The \_\_ union of $F_\sigma$ sets is $F_\sigma$. (b) The \_\_ intersection of $F_\sigma$ sets is $F_\sigma$. (c)
+The \_\_ union of $G_\delta$ sets is $G_\delta$. (d) The \_\_ intersection of $G_\delta$ sets is $G_\delta$.
+\end{abexercise}
+\solutionhead
+(a) Countable: a countable union of countable unions is a countable union. (b) Finite:
+$\bigl(\bigcup_iA_i\bigr)\cap\bigl(\bigcup_jB_j\bigr)=\bigcup_{i,j}(A_i\cap B_j)$, and induction. Countable fails: open sets are $F_\sigma$
+(every open set is a countable union of closed intervals), and $\I=\bigcap_n(\R\setminus\{r_n\})$ is not
+$F_\sigma$ (Exercise~3.5.6). (c) Finite, by (b) and Exercise~3.5.1. (d) Countable.
+
+\begin{abexercise}{3.5.3}{}
+(Repeats Exercise~3.2.15.)
+\end{abexercise}
+\solutionhead
+See Exercise~3.2.15.
+
+\begin{abexercise}{3.5.4}{Baire's theorem}
+If $G_1,G_2,\dots$ are dense open sets, $\bigcap G_n\ne\emptyset$: build nested closed intervals $I_n\subseteq G_n$.
+\end{abexercise}
+\solutionhead
+$G_1$ is non-empty and open, so it contains a closed interval $I_1=[a_1,b_1]$ with $a_1<b_1$. Given
+$I_n$ with $a_n<b_n$: $G_{n+1}$ is dense, so it meets $(a_n,b_n)$ at some $x$; the set $G_{n+1}\cap(a_n,b_n)$ is
+open, so it contains $[x-\delta,x+\delta]$ for some $\delta>0$; let $I_{n+1}$ be this interval. Working
+with the open interval $(a_n,b_n)$ and keeping $\delta>0$ ensures that every $I_n$ has non-empty
+interior, so the construction never stalls. The intervals are nested, so some $x$
+lies in all of them, hence in every $G_n$.
+
+\begin{abexercise}{3.5.5}{}
+$\R$ is not a countable union of closed sets containing no non-empty open interval.
+\end{abexercise}
+\solutionhead
+If $\R=\bigcup F_n$, the sets $G_n=F_n^c$ are open, and dense because no interval lies in $F_n$. By
+Exercise~3.5.4, $\bigcap G_n\ne\emptyset$; but $\bigcap G_n=\bigl(\bigcup F_n\bigr)^c=\emptyset$.
+
+\begin{abexercise}{3.5.6}{}
+Deduce that $\I$ is not $F_\sigma$ and $\Q$ is not $G_\delta$.
+\end{abexercise}
+\solutionhead
+If $\I=\bigcup F_n$ with $F_n$ closed, each $F_n\subseteq\I$ contains no interval. Then
+$\R=\bigcup_nF_n\cup\bigcup_n\{r_n\}$ is a countable union of closed sets without intervals, contradicting
+Exercise~3.5.5. By Exercise~3.5.1, $\Q=\I^c$ is not $G_\delta$.
+
+\begin{abexercise}{3.5.7}{}
+Construct a set that is neither $F_\sigma$ nor $G_\delta$.
+\end{abexercise}
+\solutionhead
+$E=\bigl(\Q\cap(-\infty,0)\bigr)\cup\bigl(\I\cap(0,\infty)\bigr)$.
+\begin{itemize}
+  \item If $E$ were $F_\sigma$, so would be $E\cap[\frac1n,n]$ (finite intersection, Exercise~3.5.2(b)),
+        hence $\I\cap(0,\infty)=\bigcup_nE\cap[\frac1n,n]$; by the reflection $x\mapsto-x$ (which maps closed sets to closed
+        sets), $\I\cap(-\infty,0)$ too; and then $\I$, their union: impossible.
+  \item If $E$ were $G_\delta$, so would be $E\cap(-\infty,0)=\Q\cap(-\infty,0)$ (open sets are $G_\delta$); reflecting,
+        $\Q\cap(0,\infty)$ too; and $\{0\}=\bigcap(-\frac1n,\frac1n)$. A finite union of $G_\delta$ sets is $G_\delta$, so $\Q$
+        would be $G_\delta$: impossible.
+\end{itemize}
+
+\begin{abexercise}{3.5.8}{}
+$E$ is nowhere dense iff the complement of $\cl E$ is dense.
+\end{abexercise}
+\solutionhead
+$\cl E$ contains no non-empty open interval iff every such interval meets $(\cl E)^c$, iff $(\cl E)^c$
+is dense.
+
+\begin{abexercise}{3.5.9}{Dense or nowhere dense}
+(a) $\Q\cap[0,5]$; (b) $\{\frac1n\}$; (c) $\I$; (d) the Cantor set.
+\end{abexercise}
+\solutionhead
+(a) Neither: its closure $[0,5]$ is not $\R$ but contains intervals. (b) Nowhere dense: the
+closure $\{0\}\cup\{\frac1n\}$ contains no interval. (c) Dense. (d) Nowhere dense: it is closed, and
+contains no interval since $C\subseteq C_n$, whose intervals have length $3^{-n}$.
+
+\begin{abexercise}{3.5.10}{Baire's theorem, general form}
+Finish the proof that $\R$ is not a countable union of nowhere-dense sets.
+\end{abexercise}
+\solutionhead
+If $\R=\bigcup E_n$, then also $\R=\bigcup\cl{E_n}$, and each $\cl{E_n}$ is closed with no interior interval.
+This contradicts Exercise~3.5.5. (Book: Theorem~\bookref{topology:thm:baire}.)

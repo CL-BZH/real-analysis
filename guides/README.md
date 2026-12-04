@@ -15,7 +15,7 @@ and does not explain the theory again (that is the job of the book in
 | Guide | Textbook | Exercises | Status |
 | --- | --- | --- | --- |
 | `sasane/` | Amol Sasane, *The How and Why of One Variable Calculus*, Wiley, 2015 | Sasane solves all his exercises at the end of his book; the guide lists every exercise, says what it asks and where the material is in the book, and points to his solutions | Chapters 1–6, drafted |
-| `abbott/` | Stephen Abbott, *Understanding Analysis*, 2nd edition, Springer, 2015 | Abbott gives no solutions; the guide solves every exercise in full | Chapters 1–2 drafted; Chapters 3–8 in progress |
+| `abbott/` | Stephen Abbott, *Understanding Analysis*, 2nd edition, Springer, 2015 | Abbott gives no solutions; the guide solves every exercise in full | Chapters 1–3 drafted; Chapters 4–8 in progress |
 
 A guide reads the chapter and result numbers of the book from
 `book/main.aux`; its Makefile builds the book first.
