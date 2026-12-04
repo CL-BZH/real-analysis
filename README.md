@@ -63,7 +63,7 @@ Ross and Zorich. A dash means that the textbook does not treat the topic.
 | | **Part II — Limits** | | | | | | | |
 | 3 | Sequences | drafted | 2.1–2.6 | 2.2–2.6 | 6 | 4–6 | 7–12 | 3.1 |
 | 4 | Series | drafted | 6.1–6.2 | 2.1, 2.7–2.8 | 7 | 7 | 14–16 | 3.1.4 |
-| 5 | The Topology of the Real Line | planned | 1.6 | 3 | 9.1 | — | 13 | 2.3 |
+| 5 | The Topology of the Real Line | drafted | 1.6 | 3 | 9.1 | — | 13 | 2.3 |
 | | **Part III — The Calculus of One Variable** | | | | | | | |
 | 6 | Limits of Functions and Continuity | planned | 3 | 4 | 9 | 9, 10 | 17–20 | 3.2, 4 |
 | 7 | The Derivative | planned | 4 | 5 | 10 | 12, 13 | 28–31 | 5.1–5.4 |

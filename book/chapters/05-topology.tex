@@ -1,0 +1,678 @@
+% Chapter 5: The Topology of the Real Line
+\chapter{The Topology of the Real Line}
+\label{ch:topology}
+\chaptersubtitle{Open, closed, compact and connected sets}
+
+\begin{chapterintro}
+The theorems of the next chapters (a continuous function on $[a,b]$ attains
+its maximum, takes every intermediate value, is uniformly continuous) depend
+on properties of the \emph{set} $[a,b]$ rather than on the function. This
+chapter isolates those properties. Open and closed sets describe nearness;
+compactness (closed and bounded) is what makes $[a,b]$ special; connectedness
+(being an interval) is what makes the intermediate value theorem work. The
+Cantor set shows how strange a closed set can be, and Baire's theorem shows
+that $\R$ cannot be built from countably many ``thin'' pieces.
+
+You will learn:
+\begin{itemize}
+  \item open and closed sets, limit points and closures, and the structure of
+        open subsets of $\R$;
+  \item three equivalent forms of compactness: sequential, closed and
+        bounded, and finite subcovers (Heine--Borel);
+  \item the Cantor set: compact, uncountable, and of total length zero;
+  \item perfect and connected sets, and Baire's category theorem.
+\end{itemize}
+\prerequisites{\cref{ch:sequences}: limits, Bolzano--Weierstrass;
+\cref{ch:real-numbers}: nested intervals, countable and uncountable sets.}
+\end{chapterintro}
+
+This chapter stays inside $\R$. The same notions in general metric and
+topological spaces are the subject of the topology book of this series;
+here every proof can use the order and the completeness of $\R$.
+
+% =====================================================================
+\section{Open and closed sets}
+\label{topology:sec:open-closed}
+% =====================================================================
+
+\begin{definition}[Open set]
+\label{topology:def:open}
+A set $O\subseteq\R$ is \emph{open} if for every $x\in O$ there is $\eps>0$ with
+$\ball x\eps=(x-\eps,x+\eps)\subseteq O$.
+\end{definition}
+
+\begin{example}[Open sets]
+\label{topology:ex:open}
+$\R$ and $\emptyset$ are open (the second vacuously). Every open interval
+$(a,b)$ is open: for $x\in(a,b)$ take $\eps=\min(x-a,b-x)$
+(\cref{topology:fig:open}); likewise $(a,\infty)$ and $(-\infty,b)$. The interval
+$[0,1)$ is not open: no interval $(-\eps,\eps)$ lies inside it.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.3]
+  \draw[->] (-0.5,0) -- (8.5,0);
+  \draw[very thick,blue!70!black] (0,0) -- (8,0);
+  \draw[blue!70!black,fill=white] (0,0) circle (2.5pt) node[below=3pt] {$a$};
+  \draw[blue!70!black,fill=white] (8,0) circle (2.5pt) node[below=3pt] {$b$};
+  \fill (2,0) circle (1.6pt) node[below=3pt] {$x$};
+  \draw[red!70!black,thick] (0.3,0.25) -- (3.7,0.25);
+  \draw[red!70!black] (0.3,0.15) -- (0.3,0.35) (3.7,0.15) -- (3.7,0.35);
+  \node[red!70!black,above] at (2,0.3) {$\ball x\eps$};
+  \fill (6.8,0) circle (1.6pt) node[below=3pt] {$y$};
+  \draw[red!70!black,thick] (5.8,0.25) -- (7.8,0.25);
+  \draw[red!70!black] (5.8,0.15) -- (5.8,0.35) (7.8,0.15) -- (7.8,0.35);
+\end{tikzpicture}
+\caption{An open interval is open: every point has a small interval around it
+that stays inside. Points near an end need smaller intervals.}
+\label{topology:fig:open}
+\end{figure}
+
+\begin{proposition}[Unions and intersections of open sets]
+\label{topology:prop:open}
+Any union of open sets is open. Any finite intersection of open sets is
+open.
+\end{proposition}
+
+\begin{proof}
+\emph{Unions.} If $x\in\bigcup_\lambda O_\lambda$, then $x\in O_{\lambda_0}$ for some
+$\lambda_0$, and some $\ball x\eps\subseteq O_{\lambda_0}\subseteq\bigcup O_\lambda$.
+
+\emph{Finite intersections.} Let $x\in O_1\cap\dots\cap O_n$. For each $i$
+choose $\eps_i>0$ with $\ball x{\eps_i}\subseteq O_i$, and let
+$\eps=\min(\eps_1,\dots,\eps_n)>0$. Then $\ball x\eps\subseteq O_i$ for every $i$.
+\end{proof}
+
+The minimum of infinitely many positive numbers may be $0$:
+$\bigcap_n(-\frac1n,\frac1n)=\{0\}$ is not open.
+
+\begin{definition}[Limit point, closed set, closure]
+\label{topology:def:closed}
+Let $A\subseteq\R$. A point $x\in\R$ is a \emph{limit point} of $A$ if every
+$\ball x\eps$ contains a point of $A$ other than $x$. A point of $A$ that is not
+a limit point is \emph{isolated}. The set $A$ is \emph{closed} if it contains
+all its limit points. The \emph{closure} of $A$ is $\cl A=A\cup A'$, where $A'$
+is the set of limit points of $A$.
+\end{definition}
+
+\begin{proposition}[Limit points and sequences]
+\label{topology:prop:limit-point}
+$x$ is a limit point of $A$ if and only if $x=\lim a_n$ for some sequence of
+points $a_n\in A$ with $a_n\ne x$. Consequently, $A$ is closed if and only if
+every convergent sequence of points of $A$ has its limit in $A$.
+\end{proposition}
+
+\begin{proof}
+\emph{($\Rightarrow$)} For each $n$ choose $a_n\in A\cap\ball x{1/n}$ with $a_n\ne x$;
+then $\abs{a_n-x}<\frac1n$, so $a_n\to x$.
+
+\emph{($\Leftarrow$)} Given $\eps>0$, all $a_n$ with $n$ large lie in $\ball x\eps$,
+and they are points of $A$ different from $x$.
+
+\emph{The consequence.} Suppose $A$ is closed and $a_n\in A$, $a_n\to x$. If
+$a_n=x$ for some $n$, then $x\in A$. Otherwise $x$ is a limit point by the
+first part, so $x\in A$. Conversely, if every limit of a sequence in $A$ is in
+$A$, then every limit point, being such a limit, is in $A$.
+\end{proof}
+
+\begin{theorem}[Closed sets are complements of open sets]
+\label{topology:thm:complement}
+A set $F\subseteq\R$ is closed if and only if $\R\setminus F$ is open.
+Consequently, arbitrary intersections and finite unions of closed sets are
+closed.
+\end{theorem}
+
+\begin{proof}
+\emph{($\Rightarrow$)} Let $F$ be closed and $x\notin F$. Then $x$ is not a limit
+point of $F$, so some $\ball x\eps$ contains no point of $F$ (other than $x$,
+which is not in $F$ anyway): $\ball x\eps\subseteq\R\setminus F$.
+
+\emph{($\Leftarrow$)} Let $\R\setminus F$ be open and $x$ a limit point of $F$. If $x\notin F$,
+some $\ball x\eps\subseteq\R\setminus F$, so $\ball x\eps$ contains no point of $F$: then
+$x$ is not a limit point. Hence $x\in F$.
+
+The consequence follows from \cref{topology:prop:open} and De Morgan's laws
+(\cref{sets:sec:sets}).
+\end{proof}
+
+\begin{example}[Closed and not closed]
+\label{topology:ex:closed}
+(i) $[a,b]$ is closed: its complement $(-\infty,a)\cup(b,\infty)$ is open.
+(ii) $\{\frac1n:n\in\N\}$ is not closed: $0$ is a limit point not in the set;
+adding it gives a closed set. Every point $\frac1n$ is isolated.
+(iii) $\Q$ is neither open nor closed, and $\cl\Q=\R$, by density of $\Q$ and
+of the irrationals (\cref{real-numbers:thm:density}).
+(iv) $\R$ and $\emptyset$ are both open and closed. We shall see that they are
+the only such sets (\cref{topology:exr:clopen}).
+\end{example}
+
+\begin{pitfall}
+``Closed'' is not the opposite of ``open''. Most sets, like $[0,1)$ or $\Q$,
+are neither, and $\R$ and $\emptyset$ are both.
+\end{pitfall}
+
+\begin{proposition}[The closure]
+\label{topology:prop:closure}
+For every $A\subseteq\R$, $\cl A$ is closed, and it is the smallest closed set
+containing $A$. A point $x$ lies in $\cl A$ if and only if every $\ball x\eps$
+meets $A$, if and only if $x$ is the limit of a sequence in $A$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: characterisation.} If $x\in A$ or $x\in A'$, every $\ball x\eps$
+meets $A$. Conversely, if every $\ball x\eps$ meets $A$ and $x\notin A$, the points
+met are different from $x$, so $x\in A'$. The sequence version follows as in
+\cref{topology:prop:limit-point} (constant sequence if $x\in A$).
+
+\emph{Step 2: closed.} Let $x\notin\cl A$. By Step~1, some $\ball x\eps$ misses $A$.
+Every $y\in\ball x\eps$ has a ball $\ball y\delta\subseteq\ball x\eps$ (take
+$\delta=\eps-\abs{y-x}$), which also misses $A$; so $y\notin\cl A$. Hence the
+complement of $\cl A$ is open.
+
+\emph{Step 3: smallest.} If $F\supseteq A$ is closed, every limit point of $A$ is a
+limit point of $F$, hence in $F$. So $\cl A\subseteq F$.
+\end{proof}
+
+\begin{theorem}[Open subsets of $\R$]
+\label{topology:thm:open-structure}
+Every open set $O\subseteq\R$ is a union of countably many pairwise disjoint
+open intervals (possibly unbounded).
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: the component of a point.} For $x\in O$, let $I_x$ be the union
+of all open intervals $J$ with $x\in J\subseteq O$ (there is one, since $O$ is open).
+$I_x$ is open, contained in $O$, and it is an interval: if $u<v<w$ with $u,w\in I_x$,
+say $u\in J_1$ and $w\in J_2$, then $v\in[u,x]\subseteq J_1$ if $v\le x$, and
+$v\in[x,w]\subseteq J_2$ if $v>x$. An open interval-shaped set is an open
+interval $(a,b)$ with $a=\inf I_x\ge-\infty$ and $b=\sup I_x\le\infty$.
+
+\emph{Step 2: components are disjoint or equal.} If $z\in I_x\cap I_y$, then
+$I_x\cup I_y$ is an open interval (by the argument of Step~1, both contain $z$)
+containing $x$ and contained in $O$, so $I_x\cup I_y\subseteq I_x$. Likewise
+$I_x\cup I_y\subseteq I_y$. So $I_x=I_y$.
+
+\emph{Step 3: countably many.} $O$ is the union of the distinct sets $I_x$.
+Each contains a rational (\cref{real-numbers:thm:density}); assigning to each
+component a rational in it is injective, because components are disjoint.
+Since $\Q$ is countable, there are countably many components.
+\end{proof}
+
+There is no such description of closed sets: the Cantor set below is closed
+but contains no interval at all.
+
+% =====================================================================
+\section{Compact sets}
+\label{topology:sec:compact}
+% =====================================================================
+
+\begin{definition}[Compact set]
+\label{topology:def:compact}
+A set $K\subseteq\R$ is \emph{compact} if every sequence in $K$ has a subsequence
+converging to a point of $K$.
+\end{definition}
+
+\begin{definition}[Open cover]
+\label{topology:def:cover}
+An \emph{open cover} of $A\subseteq\R$ is a family $\{O_\lambda\}_{\lambda\in\Lambda}$ of open
+sets with $A\subseteq\bigcup_\lambda O_\lambda$. A \emph{finite subcover} is a finite
+subfamily that still covers $A$.
+\end{definition}
+
+\begin{theorem}[Heine--Borel]
+\label{topology:thm:heine-borel}
+For $K\subseteq\R$ the following are equivalent:
+\begin{enumerate}
+  \item $K$ is compact;
+  \item $K$ is closed and bounded;
+  \item every open cover of $K$ has a finite subcover.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(i)$\Rightarrow$(ii).} \emph{Bounded:} otherwise choose $x_n\in K$ with
+$\abs{x_n}>n$. Every subsequence is unbounded, so none converges
+(\cref{sequences:prop:bounded}). \emph{Closed:} if $x_n\in K$ and $x_n\to x$, some
+subsequence converges to a point of $K$; it also converges to $x$
+(\cref{sequences:prop:subsequence}), so $x\in K$. Apply
+\cref{topology:prop:limit-point}.
+
+\emph{(ii)$\Rightarrow$(i).} A sequence in $K$ is bounded, so it has a convergent
+subsequence (\cref{sequences:thm:bw}); its limit is in $K$ because $K$ is closed.
+
+\emph{(ii)$\Rightarrow$(iii).} Let $\{O_\lambda\}$ be an open cover of $K$ and suppose no
+finite subfamily covers $K$.
+
+\emph{Step 1: halve.} $K\subseteq I_1=[-M,M]$ for some $M$. If both $K\cap$(left half)
+and $K\cap$(right half) had finite subcovers, so would $K$. So one half, $I_2$,
+has the property that $K\cap I_2$ has no finite subcover. Repeating gives closed
+intervals $I_1\supseteq I_2\supseteq\cdots$ of lengths $2M/2^{n-1}$, with $K\cap I_n$
+not finitely covered, in particular non-empty.
+
+\emph{Step 2: a limit point in $K$.} Choose $x_n\in K\cap I_n$. By nested
+intervals there is $x\in\bigcap I_n$, and $\abs{x_n-x}\le2M/2^{n-1}\to0$. As $K$ is
+closed, $x\in K$.
+
+\emph{Step 3: contradiction.} $x\in O_{\lambda_0}$ for some $\lambda_0$, and
+$\ball x\eps\subseteq O_{\lambda_0}$ for some $\eps>0$. For $n$ with $2M/2^{n-1}<\eps$, the
+interval $I_n$ contains $x$ and has length $<\eps$, so $I_n\subseteq\ball x\eps\subseteq O_{\lambda_0}$:
+the single set $O_{\lambda_0}$ covers $K\cap I_n$. This contradicts Step~1.
+
+\emph{(iii)$\Rightarrow$(ii).} \emph{Bounded:} the sets $(-n,n)$ cover $K$; a finite
+subcover is a single $(-N,N)\supseteq K$. \emph{Closed:} let $x$ be a limit point of
+$K$ with $x\notin K$. The open sets $O_n=\R\setminus[x-\frac1n,x+\frac1n]$ cover $\R\setminus\{x\}\supseteq K$.
+They increase with $n$, so a finite subcover is a single $O_N$, and then
+$K\cap\ball x{1/N}=\emptyset$: $x$ is not a limit point. Contradiction.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.2]
+  \draw[->] (-0.6,0) -- (8.6,0);
+  \draw[very thick] (0,0) -- (8,0);
+  \fill (0,0) circle (1.6pt) node[below=3pt] {$0$};
+  \fill (8,0) circle (1.6pt) node[below=3pt] {$1$};
+  \foreach \a/\b/\y in {-0.4/1.6/0.3,1.2/3.0/0.55,2.6/4.6/0.3,4.1/5.8/0.55,5.4/7.0/0.3,6.6/8.5/0.55}{
+    \draw[blue!70!black,thick] (\a,\y) -- (\b,\y);
+    \draw[blue!70!black,fill=white] (\a,\y) circle (2pt);
+    \draw[blue!70!black,fill=white] (\b,\y) circle (2pt);}
+  \foreach \k in {1,...,6}{
+    \pgfmathsetmacro{\c}{8/\k}
+    \pgfmathsetmacro{\y}{-0.3-0.2*\k}
+    \draw[red!70!black,thick] (\c,\y) -- (8.5,\y);
+    \draw[red!70!black,fill=white] (\c,\y) circle (2pt);}
+  \node[blue!70!black,right] at (8.6,0.45) {cover of $[0,1]$};
+  \node[red!70!black,right] at (8.6,-0.9) {$(\frac1n,2)$, $n\le6$};
+\end{tikzpicture}
+\caption{Above: six open intervals cover $[0,1]$; Heine--Borel says that some
+finitely many intervals of any open cover will do. Below: the sets
+$(\frac1n,2)$ cover $(0,1]$ but no finitely many of them do, because $(0,1]$ is
+not closed.}
+\label{topology:fig:cover}
+\end{figure}
+
+\begin{keyidea}
+Compactness turns ``for each point, something local'' into ``something
+global'' by keeping only finitely many of the local pieces. This is the
+mechanism behind every theorem of the form ``continuous on $[a,b]$ implies
+bounded, attains its maximum, is uniformly continuous''.
+\end{keyidea}
+
+\begin{proposition}[Nested compact sets]
+\label{topology:prop:nested}
+If $K_1\supseteq K_2\supseteq\cdots$ are non-empty compact sets, then
+$\bigcap_nK_n\ne\emptyset$.
+\end{proposition}
+
+\begin{proof}
+Choose $x_n\in K_n$. All $x_n$ lie in $K_1$, so a subsequence $x_{n_k}\to x\in K_1$.
+For fixed $m$, the terms with $n_k\ge m$ lie in $K_m$, which is closed, so
+$x\in K_m$. Hence $x\in\bigcap K_m$.
+\end{proof}
+
+% =====================================================================
+\section{The Cantor set}
+\label{topology:sec:cantor}
+% =====================================================================
+
+\begin{definition}[Cantor set]
+\label{topology:def:cantor}
+Let $C_0=[0,1]$, and obtain $C_{n+1}$ from $C_n$ by removing the open middle
+third of each of its intervals:
+$C_{n+1}=\frac13C_n\cup\bigl(\frac23+\frac13C_n\bigr)$. The \emph{Cantor set} is
+$C=\bigcap_{n\ge0}C_n$.
+\end{definition}
+
+By induction, $C_n$ is a union of $2^n$ disjoint closed intervals of length
+$3^{-n}$ (\cref{topology:fig:cantor}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[xscale=10,yscale=0.5]
+  \foreach \row/\y in {0/0,1/-1,2/-2,3/-3,4/-4,5/-5}{
+    \node[left] at (-0.02,\y) {$C_{\row}$};}
+  \draw[line width=3pt] (0,0) -- (1,0);
+  \foreach \a in {0,2}{\draw[line width=3pt] (\a/3,-1) -- (\a/3+1/3,-1);}
+  \foreach \a in {0,2,6,8}{\draw[line width=3pt] (\a/9,-2) -- (\a/9+1/9,-2);}
+  \foreach \a in {0,2,6,8,18,20,24,26}{\draw[line width=3pt] (\a/27,-3) -- (\a/27+1/27,-3);}
+  \foreach \a in {0,2,6,8,18,20,24,26,54,56,60,62,72,74,78,80}{
+    \draw[line width=3pt] (\a/81,-4) -- (\a/81+1/81,-4);}
+  \foreach \a in {0,2,6,8,18,20,24,26,54,56,60,62,72,74,78,80,
+                  162,164,168,170,180,182,186,188,216,218,222,224,234,236,240,242}{
+    \draw[line width=3pt] (\a/243,-5) -- (\a/243+1/243,-5);}
+  \node[below] at (0,-5.3) {$0$}; \node[below] at (1,-5.3) {$1$};
+  \node[below] at (1/3,-5.3) {$\frac13$}; \node[below] at (2/3,-5.3) {$\frac23$};
+\end{tikzpicture}
+\caption{The first stages $C_0,\dots,C_5$ of the Cantor set. $C_n$ consists of
+$2^n$ intervals of length $3^{-n}$; their total length $(\frac23)^n$ tends to $0$.}
+\label{topology:fig:cantor}
+\end{figure}
+
+\begin{theorem}[Properties of the Cantor set]
+\label{topology:thm:cantor}
+\begin{enumerate}
+  \item $C$ is compact and non-empty; it contains $0$, $1$ and all endpoints
+        of the intervals of every $C_n$.
+  \item $C$ contains no interval of positive length.
+  \item $C$ is uncountable.
+  \item $C$ has no isolated points.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Each $C_n$ is a finite union of closed intervals, so closed, and
+bounded; hence so is the intersection (\cref{topology:thm:complement}). An
+endpoint of an interval of $C_n$ is an endpoint of an interval of $C_{n+1}$
+(removing a middle third keeps the ends), hence lies in every later $C_m$ and
+in $C$.
+
+(ii) Suppose $[a,b]\subseteq C$ with $a<b$, and fix $n$. If $a$ and $b$ were in
+different intervals of $C_n$, one of the removed open gaps between them would
+lie in $[a,b]$ but not in $C_n$; so $[a,b]$ lies in a single interval of $C_n$,
+and $b-a\le3^{-n}$. As $n$ is arbitrary, $b-a=0$: a contradiction.
+
+(iii) \emph{Step 1: addresses.} For a sequence $\sigma=(\sigma_1,\sigma_2,\dots)$ of $0$s and
+$1$s, let $J_0=[0,1]$ and let $J_n$ be the left ($\sigma_n=0$) or right ($\sigma_n=1$)
+interval of $C_n$ inside $J_{n-1}$. By nested intervals,
+$\bigcap_nJ_n=\{x_\sigma\}$, and $x_\sigma\in C$.
+
+\emph{Step 2: injective.} If $\sigma\ne\tau$, let $n$ be the first index with
+$\sigma_n\ne\tau_n$. Then $x_\sigma$ and $x_\tau$ lie in different, disjoint intervals of
+$C_n$, so $x_\sigma\ne x_\tau$.
+
+\emph{Step 3: uncountable.} The set of $0$--$1$ sequences is in bijection with
+$\Pow(\N)$ (a sequence is the indicator of the set where it equals $1$),
+which is uncountable by \cref{real-numbers:thm:cantor}. So $C$ is uncountable.
+
+(iv) Let $x\in C$ and $\eps>0$. Choose $n$ with $3^{-n}<\eps$. The point $x$ lies in
+an interval of $C_n$ of length $3^{-n}$; its two endpoints are in $C$ by (i),
+at distance $<\eps$ from $x$, and at least one of them differs from $x$.
+\end{proof}
+
+\begin{intuition}
+The removed intervals have total length
+$\frac13+\frac29+\frac4{27}+\cdots=\frac13\sum_{k\ge0}(\frac23)^k=1$: in terms of length,
+everything was removed. Yet uncountably many points remain, as many as in
+$[0,1]$. Points of $C$ are exactly those with a ternary expansion using only
+the digits $0$ and $2$ (\cref{topology:exr:ternary}); the address $\sigma$ above
+reads off these digits, with $2$ written as $1$.
+\end{intuition}
+
+% =====================================================================
+\section{Perfect and connected sets}
+\label{topology:sec:perfect-connected}
+% =====================================================================
+
+\begin{definition}[Perfect set]
+\label{topology:def:perfect}
+A set is \emph{perfect} if it is closed and has no isolated points.
+\end{definition}
+
+$[a,b]$ and the Cantor set are perfect; finite sets and $\Z$ are closed but not
+perfect.
+
+\begin{theorem}[Perfect sets are uncountable]
+\label{topology:thm:perfect}
+Every non-empty perfect set $P\subseteq\R$ is uncountable.
+\end{theorem}
+
+\begin{proof}
+Suppose $P=\{x_1,x_2,x_3,\dots\}$ is countable (a finite non-empty set has
+isolated points, so $P$ is infinite).
+
+\emph{Step 1: the first interval.} Pick $y_1\in P$ with $y_1\ne x_1$ ($P$ is
+infinite) and a closed interval $I_1$ with $y_1$ in its interior and
+$x_1\notin I_1$.
+
+\emph{Step 2: shrink, avoiding $x_{n+1}$.} Suppose $I_n$ is a closed interval with a
+point $y_n\in P$ in its interior. Since $y_n$ is a limit point of $P$, the
+interior of $I_n$ contains infinitely many points of $P$; pick one,
+$y_{n+1}$, different from $x_{n+1}$. Choose a closed interval $I_{n+1}$ inside the
+interior of $I_n$, with $y_{n+1}$ in its interior and $x_{n+1}\notin I_{n+1}$ (make it
+short enough).
+
+\emph{Step 3: contradiction.} The sets $K_n=I_n\cap P$ are compact (closed and
+bounded), non-empty ($y_n\in K_n$) and nested. By
+\cref{topology:prop:nested} some $x\in\bigcap K_n\subseteq P$. But $x\ne x_n$ for every $n$,
+because $x\in I_n$ and $x_n\notin I_n$. So $x\notin P$: a contradiction.
+\end{proof}
+
+\begin{definition}[Connected set]
+\label{topology:def:connected}
+Two sets $A,B\subseteq\R$ are \emph{separated} if $\cl A\cap B=\emptyset$ and $A\cap\cl B=\emptyset$. A
+set $E$ is \emph{disconnected} if $E=A\cup B$ with $A,B$ non-empty and separated,
+and \emph{connected} otherwise.
+\end{definition}
+
+\begin{theorem}[Connected sets are intervals]
+\label{topology:thm:connected}
+A set $E\subseteq\R$ is connected if and only if it is an interval, that is,
+whenever $a<c<b$ with $a,b\in E$, also $c\in E$.
+\end{theorem}
+
+\begin{proof}
+\emph{(Connected $\Rightarrow$ interval.)} Suppose $a<c<b$, $a,b\in E$, $c\notin E$. Put
+$A=E\cap(-\infty,c)$ and $B=E\cap(c,\infty)$. They are non-empty ($a\in A$, $b\in B$),
+$E=A\cup B$, and $\cl A\subseteq(-\infty,c]$, $\cl B\subseteq[c,\infty)$ (these are closed sets
+containing $A$, $B$). Since $c\notin E$, $\cl A\cap B=\emptyset=A\cap\cl B$: $E$ is
+disconnected.
+
+\emph{(Interval $\Rightarrow$ connected.)} Let $E$ be an interval and suppose
+$E=A\cup B$ with $A,B$ non-empty and separated. Pick $a\in A$ and $b\in B$; say
+$a<b$ (otherwise exchange the roles).
+
+\emph{Step 1: a last point of $A$.} $[a,b]\subseteq E$. Let
+$s=\sup(A\cap[a,b])$. Then $s\in[a,b]\subseteq E$ and $s\in\cl A$
+(\cref{real-numbers:prop:approx} gives points of $A$ arbitrarily close to $s$).
+
+\emph{Step 2: $s\in A$.} As $\cl A\cap B=\emptyset$, $s\notin B$, so $s\in A$. Hence $s\ne b$, that
+is, $s<b$.
+
+\emph{Step 3: contradiction.} As $A\cap\cl B=\emptyset$, $s\notin\cl B$, so some $\ball s\delta$
+misses $B$. The points of $(s,\min(s+\delta,b))$ lie in $E$ but not in $B$, so they
+lie in $A\cap[a,b]$, and they exceed $s$: this contradicts the definition of $s$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.2]
+  \draw[->] (-0.5,0) -- (8.5,0);
+  \draw[very thick,blue!70!black] (0,0) -- (3,0);
+  \draw[very thick,blue!70!black] (3.4,0) -- (4.3,0);
+  \draw[very thick,red!70!black] (5,0) -- (8,0);
+  \fill[blue!70!black] (0,0) circle (1.5pt) node[below=3pt] {$a$};
+  \fill[red!70!black] (8,0) circle (1.5pt) node[below=3pt] {$b$};
+  \fill (4.3,0) circle (1.5pt) node[below=3pt] {$s$};
+  \draw[dashed] (4.3,-0.4) -- (4.3,0.4);
+  \node[blue!70!black,above] at (2,0.1) {$A$};
+  \node[red!70!black,above] at (6.5,0.1) {$B$};
+  \node at (4.65,0.35) {?};
+\end{tikzpicture}
+\caption{Proof of \cref{topology:thm:connected}: if an interval were split into
+separated pieces $A\ni a$ and $B\ni b$, the last point $s$ of $A$ before $b$
+could belong to neither.}
+\label{topology:fig:connected}
+\end{figure}
+
+% =====================================================================
+\section{Baire's theorem}
+\label{topology:sec:baire}
+% =====================================================================
+
+\begin{definition}[Dense, nowhere dense]
+\label{topology:def:dense}
+A set $A\subseteq\R$ is \emph{dense} if $\cl A=\R$, that is, every non-empty open
+interval meets $A$. It is \emph{nowhere dense} if $\cl A$ contains no non-empty
+open interval.
+\end{definition}
+
+$\Q$ is dense; $\Z$, $\{\frac1n\}$ and the Cantor set are nowhere dense.
+
+\begin{theorem}[Baire category theorem]
+\label{topology:thm:baire}
+If $O_1,O_2,\dots$ are dense open subsets of $\R$, then $\bigcap_nO_n$ is dense.
+Equivalently, no non-empty open interval (in particular not $\R$) is a
+countable union of nowhere dense sets.
+\end{theorem}
+
+\begin{proof}
+Let $J$ be a non-empty open interval; we find a point of $\bigcap O_n$ in $J$.
+
+\emph{Step 1: the first interval.} $J\cap O_1$ is open (\cref{topology:prop:open})
+and non-empty ($O_1$ is dense), so it contains a closed interval $I_1$ of
+positive length.
+
+\emph{Step 2: the next ones.} Given $I_n$, its interior is a non-empty open
+interval, which meets the dense open set $O_{n+1}$ in a non-empty open set.
+That set contains a closed interval $I_{n+1}$ of positive length.
+
+\emph{Step 3: a common point.} The intervals are nested, so some $x$ lies in all
+$I_n$, hence in $J$ and in every $O_n$.
+
+\emph{Equivalence.} A set $O$ is dense and open if and only if $\R\setminus O$ is
+closed and nowhere dense (a closed set is nowhere dense when it contains no
+open interval, that is, when its complement meets every open interval).
+If a non-empty open interval $J$ were $\bigcup A_n$ with $A_n$ nowhere dense, the
+sets $O_n=\R\setminus\cl{A_n}$ would be dense and open with
+$J\cap\bigcap O_n=J\setminus\bigcup\cl{A_n}=\emptyset$, against the first form. Conversely, if
+$\bigcap O_n$ missed $J$, then $J=\bigcup_n(J\setminus O_n)$ would be a countable union of
+the nowhere dense sets $J\setminus O_n\subseteq\R\setminus O_n$.
+\end{proof}
+
+\begin{corollary}[$\Q$ is not a countable intersection of open sets]
+\label{topology:cor:Q-not-G-delta}
+There are no open sets $O_n$ with $\Q=\bigcap_nO_n$.
+\end{corollary}
+
+\begin{proof}
+Suppose there were. Each $O_n\supseteq\Q$ is dense. Enumerate $\Q=\{q_1,q_2,\dots\}$; the
+sets $U_n=\R\setminus\{q_n\}$ are open and dense. Then the countable family
+$O_1,U_1,O_2,U_2,\dots$ consists of dense open sets, and its intersection is
+$\Q\setminus\Q=\emptyset$, against \cref{topology:thm:baire}.
+\end{proof}
+
+This will show in \cref{ch:continuity} that no function is continuous at
+exactly the rational points.
+
+\begin{mlthread}[Compact parameter sets]
+In optimisation one often restricts the parameters to a closed bounded set:
+weights clipped to $[-c,c]$, probabilities in a simplex, a learning rate
+searched over $[10^{-5},10^{-1}]$. The reason is compactness. On a compact set,
+a continuous loss attains its minimum (\cref{ch:continuity}), and every
+sequence of iterates has a convergent subsequence, so ``the algorithm
+approaches some limit point'' is guaranteed even when convergence of the
+whole sequence is not. On an open or unbounded set, a minimising sequence can
+run off to the boundary or to infinity.
+\end{mlthread}
+
+\begin{sources}
+\textbf{Sasane.} Section~1.6 (intervals); compactness enters through the
+extreme value theorem in Section~3.4.
+\textbf{Abbott.} Chapter~3: the Cantor set (3.1), open and closed sets (3.2),
+compact sets (3.3), perfect and connected sets (3.4), Baire's theorem (3.5).
+\textbf{Others.} Tao, Section~9.1; Ross, Section~13 (in metric spaces);
+Zorich, Section~2.3 (nested intervals, finite covering and limit point lemmas).
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item Open sets contain a small interval around each of their points;
+        closed sets contain their limit points, equivalently the limits of
+        their convergent sequences; the two notions are complementary.
+  \item Every open subset of $\R$ is a countable disjoint union of open
+        intervals.
+  \item Compact $\iff$ closed and bounded $\iff$ every open cover has a finite
+        subcover (Heine--Borel).
+  \item The Cantor set is compact, perfect, uncountable, contains no interval
+        and has total length zero.
+  \item Non-empty perfect sets are uncountable; the connected subsets of $\R$
+        are exactly the intervals; a countable intersection of dense open sets
+        is dense (Baire).
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Open, closed, both or neither]
+\label{topology:exr:classify}
+For each set decide whether it is open, closed, both or neither, and find
+its limit points and closure: (a) $[0,1)$; (b) $\Z$;
+(c) $\{\frac1n:n\in\N\}\cup\{0\}$; (d) $\Q\cap[0,1]$;
+(e) $\bigcup_{n\ge1}(\frac1{n+1},\frac1n)$.
+\end{exercise}
+
+\begin{exercise}[Infinite intersections and unions]
+\label{topology:exr:infinite}
+Give an example of countably many open sets whose intersection is closed
+and not open, and of countably many closed sets whose union is open and not
+closed.
+\end{exercise}
+
+\begin{exercise}[Interior and closure]
+\label{topology:exr:interior}
+The \emph{interior} $\interior A$ of $A$ is the set of $x$ with $\ball x\eps\subseteq A$ for
+some $\eps>0$. (a) Show that $\interior A$ is the largest open subset of $A$ and
+that $\R\setminus\interior A=\cl{\R\setminus A}$. (b) Show that
+$\cl{A\cup B}=\cl A\cup\cl B$ and $\cl{A\cap B}\subseteq\cl A\cap\cl B$, and give an example
+of strict inclusion.
+\end{exercise}
+
+\begin{exercise}[Only two clopen sets]
+\label{topology:exr:clopen}
+Show that the only subsets of $\R$ that are both open and closed are $\emptyset$
+and $\R$. \hint{use \cref{topology:thm:connected}.}
+\end{exercise}
+
+\begin{exercise}[Limit points form a closed set]
+\label{topology:exr:limit-points}
+Show that for every $A\subseteq\R$, the set $A'$ of limit points of $A$ is closed.
+\end{exercise}
+
+\begin{exercise}[Operations on compact sets]
+\label{topology:exr:compact-ops}
+Let $K,L\subseteq\R$ be compact. Show that $K\cup L$, $K\cap L$ and
+$K+L=\{x+y:x\in K,\ y\in L\}$ are compact. Is $F+G$ closed when $F,G$ are only
+closed? \hint{try $\N$ and $\{-n+\frac1n:n\ge2\}$.}
+\end{exercise}
+
+\begin{exercise}[Covers without finite subcovers]
+\label{topology:exr:covers}
+Give explicit open covers without finite subcovers of (a) $(0,1)$;
+(b) $\N$; (c) $\{\frac1n:n\in\N\}$.
+\end{exercise}
+
+\begin{exercise}[Nearest points]
+\label{topology:exr:nearest}
+Let $F\subseteq\R$ be closed and non-empty, and $x\in\R$. Show that there is $y\in F$
+with $\abs{x-y}=\inf\{\abs{x-z}:z\in F\}$. Show that this fails for some non-closed
+$F$.
+\end{exercise}
+
+\begin{exercise}[Ternary expansions]
+\label{topology:exr:ternary}
+Show that $x\in[0,1]$ lies in the Cantor set if and only if
+$x=\sum_{k\ge1}t_k3^{-k}$ with all $t_k\in\{0,2\}$. Deduce that $\frac14\in C$, although
+$\frac14$ is not an endpoint of any interval of any $C_n$.
+\end{exercise}
+
+\begin{exercise}[{$C+C=[0,2]$}]
+\label{topology:exr:cantor-sum}
+Show that $C+C=\{x+y:x,y\in C\}=[0,2]$. \hint{with \cref{topology:exr:ternary},
+$\frac12(C+C)$ is the set of $\sum s_k3^{-k}$ with $s_k\in\{0,1,2\}$.}
+\end{exercise}
+
+\begin{exercise}[Nowhere dense sets]
+\label{topology:exr:nowhere-dense}
+(a) Show that a finite union of nowhere dense sets is nowhere dense.
+(b) Show that a countable union of nowhere dense sets can be dense.
+(c) Show that a closed set of total length zero in the sense of the Cantor
+set (for every $\eps>0$ it is covered by finitely many intervals of total
+length $<\eps$) is nowhere dense.
+\end{exercise}
+
+\begin{exercise}[Irrationals are not a countable union of closed sets]
+\label{topology:exr:irrationals}
+Show that $\R\setminus\Q$ is not a countable union of closed sets.
+\end{exercise}
