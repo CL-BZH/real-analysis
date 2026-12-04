@@ -1,0 +1,584 @@
+% Reading guide to Abbott, Chapter 7: The Riemann Integral
+\chapter{The Riemann Integral}
+\label{ab7}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\toprule
+Section & Topic & The book \\
+\midrule
+7.1 & discussion: how should integration be defined? & \bookch{ch:integral} \\
+7.2 & upper and lower sums, the definition & Section~\bookref{integral:sec:darboux} \\
+7.3 & integrating functions with discontinuities & Section~\bookref{integral:sec:integrable} \\
+7.4 & properties of the integral & Section~\bookref{integral:sec:properties} \\
+7.5 & the fundamental theorem of calculus & Section~\bookref{integral:sec:ftc} \\
+7.6 & Lebesgue's criterion; a non-integrable derivative & Section~\bookref{integral:sec:lebesgue} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Abbott does differently}
+% =====================================================================
+
+\paragraph{Riemann sums later.} Abbott defines the integral by Darboux sums only and
+proves the equivalence with Riemann's definition in Section~8.1. The book proves it
+in the same chapter (Theorem~\bookref{integral:thm:riemann-sums}).
+
+\paragraph{Lebesgue's criterion through $\alpha$-continuity.} Abbott organises the proof
+around the closed sets $D^\alpha$ of Section~4.6 (Exercises~7.6.6--7.6.12). The book uses
+oscillation on subintervals (Lemma~\bookref{integral:lem:oscillation},
+Theorem~\bookref{integral:thm:lebesgue}); the sets are the same.
+
+\paragraph{The logarithm.} Abbott defines $\log$ as $\int_1^x\frac{\dd t}t$ in Exercise~7.5.8; the book
+defines it as the inverse of $\exp$ (Definition~\bookref{elementary:def:log}).
+
+\paragraph{A non-integrable derivative.} Abbott builds a differentiable function whose
+bounded derivative is discontinuous on a Cantor set of positive measure
+(Exercises~7.6.14--7.6.18). The book leaves the question as
+Exercise~\bookref{integral:exr:volterra}.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Bounded functions only]
+Riemann integrability is defined for bounded functions. Statements such as
+Exercise~7.3.5(b) or 7.6.13(b) are true only with this standing assumption.
+\end{pitfall}
+
+\begin{pitfall}[Measure zero versus content zero]
+Content zero uses finitely many intervals, measure zero countably many. $\Q\cap[0,1]$ has
+measure zero but not content zero (its closure is $[0,1]$).
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\subsection*{Section 7.2}
+
+\begin{abexercise}{7.2.1}{}
+Explain why $U(f)\ge L(f,P)$, and prove $L(f)\le U(f)$.
+\end{abexercise}
+\solutionhead
+For any partitions $P,Q$, $L(f,P)\le L(f,P\cup Q)\le U(f,P\cup Q)\le U(f,Q)$
+(Lemma~\bookref{integral:lem:refinement}). So $L(f,P)$ is a lower bound of the upper sums, hence
+$L(f,P)\le U(f)$. Then $U(f)$ is an upper bound of the lower sums, so $L(f)\le U(f)$.
+
+\begin{abexercise}{7.2.2}{}
+For $f=\frac1x$ on $[1,4]$ and $P=\{1,\frac32,2,4\}$: (a) $L$, $U$, $U-L$; (b) add the point $3$; (c) find $P'$
+with $U-L<\frac25$.
+\end{abexercise}
+\solutionhead
+$f$ is decreasing, so on each subinterval the supremum is at the left end and the
+infimum at the right end.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9cm,height=5.5cm,xmin=0.8,xmax=4.2,ymin=0,ymax=1.1,axis lines=left,
+  xtick={1,1.5,2,4},xticklabels={$1$,$\frac32$,$2$,$4$},ytick={0.25,0.5,1}]
+  \fill[blue!12] (axis cs:1,0) rectangle (axis cs:1.5,1);
+  \fill[blue!12] (axis cs:1.5,0) rectangle (axis cs:2,0.6667);
+  \fill[blue!12] (axis cs:2,0) rectangle (axis cs:4,0.5);
+  \fill[blue!35] (axis cs:1,0) rectangle (axis cs:1.5,0.6667);
+  \fill[blue!35] (axis cs:1.5,0) rectangle (axis cs:2,0.5);
+  \fill[blue!35] (axis cs:2,0) rectangle (axis cs:4,0.25);
+  \addplot[thick,black,domain=1:4,samples=80] {1/x};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+(a) $U=\frac12\cdot1+\frac12\cdot\frac23+2\cdot\frac12=\frac{11}6$, $L=\frac12\cdot\frac23+\frac12\cdot\frac12+2\cdot\frac14=\frac{13}{12}$, and $U-L=\frac34$ (the light
+area in the picture). (b) $[2,4]$ splits into $[2,3]$ and $[3,4]$:
+$U=\frac12+\frac13+\frac12+\frac13=\frac53$, $L=\frac13+\frac14+\frac13+\frac14=\frac76$, and $U-L=\frac12$. (c) For a
+decreasing function and equal steps $h$, $U-L=(f(1)-f(4))h=\frac34h$. With $h=\frac12$,
+$P'=\{1,\frac32,2,\frac52,3,\frac72,4\}$ gives $U-L=\frac38<\frac25$.
+
+\begin{abexercise}{7.2.3}{Sequential criterion}
+(a) $f$ is integrable iff $U(f,P_n)-L(f,P_n)\to0$ for some $(P_n)$, and then $\int f=\lim U(f,P_n)$. (b) For
+$f(x)=x$ and $P_n$ the uniform partition of $[0,1]$, compute $U$ and $L$. (c) Compute $\int_0^1x$.
+\end{abexercise}
+\solutionhead
+(a) If $f$ is integrable, take $P_n$ with $U-L<\frac1n$ (Theorem~\bookref{integral:thm:criterion}).
+Conversely the criterion applies. Since $L(f,P_n)\le\int f\le U(f,P_n)$, both sums tend to $\int f$.
+(b) $U(f,P_n)=\sum_{k=1}^n\frac kn\cdot\frac1n=\frac{n+1}{2n}$ and $L(f,P_n)=\sum_{k=0}^{n-1}\frac kn\cdot\frac1n=\frac{n-1}{2n}$. (c) $U-L=\frac1n\to0$, and
+$\int_0^1x\dd x=\lim\frac{n+1}{2n}=\frac12$.
+
+\begin{abexercise}{7.2.4}{}
+If $L(g,P)=U(g,P)$ for some $P$, describe $g$.
+\end{abexercise}
+\solutionhead
+$\sum(M_k-m_k)\Delta x_k=0$ with every term $\ge0$, so $M_k=m_k$: $g$ is constant on each closed subinterval.
+Adjacent subintervals share an endpoint, so $g$ is constant, $g=c$, on $[a,b]$. It is integrable
+with $\int_a^bg=c(b-a)$.
+
+\begin{abexercise}{7.2.5}{}
+A uniform limit of integrable functions is integrable.
+\end{abexercise}
+\solutionhead
+$f$ is bounded ($\abs f\le\abs{f_N}+1$ for suitable $N$). Given $\eps$, take $N$ with $\abs{f_N-f}<\frac\eps{3(b-a)}$ and $P$ with
+$U(f_N,P)-L(f_N,P)<\frac\eps3$. On each subinterval the supremum and infimum of $f$ are within
+$\frac\eps{3(b-a)}$ of those of $f_N$, so
+$U(f,P)-L(f,P)\le U(f_N,P)-L(f_N,P)+\frac{2\eps}3<\eps$.
+
+\begin{abexercise}{7.2.6}{Riemann's definition}
+If $f$ satisfies Riemann's definition with value $A$, it is integrable.
+\end{abexercise}
+\solutionhead
+Let $\delta$ serve $\frac\eps4$ and $P$ have mesh $<\delta$. Choose tags with $f(c_k)>M_k-\frac\eps{4(b-a)}$; then
+$U(f,P)<R(f,P)+\frac\eps4<A+\frac\eps2$. Choosing tags near the infima, $L(f,P)>A-\frac\eps2$. So $U(f,P)-L(f,P)<\eps$.
+(Book: Theorem~\bookref{integral:thm:riemann-sums}.)
+
+\begin{abexercise}{7.2.7}{}
+Increasing functions on $[a,b]$ are integrable.
+\end{abexercise}
+\solutionhead
+For the uniform partition into $n$ parts, $M_k=f(x_k)$ and $m_k=f(x_{k-1})$, so the difference telescopes:
+$U-L=\frac{b-a}n\bigl(f(b)-f(a)\bigr)\to0$. (Book: Theorem~\bookref{integral:thm:monotone}.)
+
+\subsection*{Section 7.3}
+
+\begin{abexercise}{7.3.1}{}
+$h=1$ on $[0,1)$, $h(1)=2$: (a) $L(h,P)=1$; (b) $U<1+\frac1{10}$; (c) $U<1+\eps$.
+\end{abexercise}
+\solutionhead
+(a) Every subinterval contains points where $h=1$, and $h\ge1$. (c) With $P=\{0,1-\frac\eps2,1\}$,
+$U=(1-\frac\eps2)+2\cdot\frac\eps2=1+\frac\eps2$. (b) is the case $\eps=\frac1{10}$.
+
+\begin{abexercise}{7.3.2}{Thomae's function}
+(a) $L(t,P)=0$; (b) the size of $D_{\eps/2}=\{t\ge\frac\eps2\}$; (c) a partition with $U(t,P)<\eps$.
+\end{abexercise}
+\solutionhead
+(a) Every subinterval contains irrationals. (b) Finite: its points are rationals $\frac mn\in[0,1]$
+with $n\le\frac2\eps$. (c) Enclose its $N$ points in subintervals of total length $<\frac\eps2$; there $t\le1$.
+Elsewhere $t<\frac\eps2$. So $U<\frac\eps2+\frac\eps2\cdot1=\eps$, and $\int_0^1t=0$. (Book:
+Example~\bookref{integral:ex:thomae}.)
+
+\begin{abexercise}{7.3.3}{}
+$f=\ind_{\{1/n:n\in\N\}}$ is integrable on $[0,1]$; find $\int f$.
+\end{abexercise}
+\solutionhead
+$L(f,P)=0$. Given $\eps$, let $[0,\frac\eps2]$ be the first subinterval: it contributes at most $\frac\eps2$. The
+finitely many points $\frac1n>\frac\eps2$ fit in subintervals of total length $<\frac\eps2$, and $f=0$ on the rest.
+So $U<\eps$, and $\int_0^1f=0$.
+
+\begin{abexercise}{7.3.4}{Compositions}
+(a) $g\circ f$ need not be integrable. (b) If $f$ is increasing and $g$ integrable? (c) If $f$ is
+integrable and $g$ increasing?
+\end{abexercise}
+\solutionhead
+(a) and (c): $f=t$ Thomae's function and $g=\ind_{(0,\infty)}$, which is increasing and integrable. Since
+$t(x)>0$ exactly for rational $x$, $g\circ t$ is Dirichlet's function on $[0,1]$: not integrable. So (c)
+is false.
+
+(b) Also false. Let $c$ be the Cantor function (Exercise~6.2.12) and $\varphi(x)=x+c(x)$, a continuous
+strictly increasing bijection $[0,1]\to[0,2]$. Put $f=\varphi^{-1}\colon[0,2]\to[0,1]$, increasing, and $g=\ind_C$,
+integrable (Exercise~7.3.9). Then $g\circ f=\ind_{\varphi(C)}$.
+\begin{itemize}
+  \item $c$ is constant on each interval removed from $[0,1]$, so $\varphi$ maps it onto an interval
+        of the same length. These images are disjoint, have total length $1$, and fill
+        $[0,2]\setminus\varphi(C)$.
+  \item $\varphi(C)$ is closed with empty interior (a homeomorphic image of $C$), so $\ind_{\varphi(C)}$ is
+        discontinuous at every point of $\varphi(C)$.
+  \item $\varphi(C)$ does not have measure zero: a cover by open intervals of total length $<1$,
+        together with the removed images (total length $1$), would cover $[0,2]$ with total
+        length $<2$, which is impossible (Exercise~\bookref{integral:exr:interval-measure}).
+\end{itemize}
+By Lebesgue's criterion (Section~7.6), $g\circ f$ is not integrable.
+
+\begin{abexercise}{7.3.5}{}
+(a) $f_n\to f$ pointwise, each $f_n$ with finitely many discontinuities, $f$ not integrable. (b)
+The same with uniform convergence. (c) $h_n\to h$ uniformly, no $h_n$ integrable, $h$ integrable.
+\end{abexercise}
+\solutionhead
+(a) $f_n=\ind_{\{r_1,\dots,r_n\}}$, $(r_k)$ an enumeration of $\Q\cap[0,1]$: the limit is Dirichlet's function. (b)
+Impossible for bounded $g_n$: each is integrable, and so is the uniform limit
+(Exercise~7.2.5). (If unbounded functions are allowed, the constant sequence $g_n=g$ with
+$g(x)=\frac1x$, $g(0)=0$, works trivially.) (c) $h_n=h+\frac1nD$ with $h$ integrable and $D$ Dirichlet's
+function: if $h_n$ were integrable, so would be $D=n(h_n-h)$.
+
+\begin{abexercise}{7.3.6}{}
+With $g_n=\ind_{\{r_n\}}$: is $G=\sum g_n$ integrable? Is $F=\sum\frac{g_n}n$?
+\end{abexercise}
+\solutionhead
+$G=\ind_{\Q\cap[0,1]}$ is Dirichlet's function: no. $F(r_n)=\frac1n$ and $F=0$ at irrationals. Yes: as for
+Thomae's function, $\{F\ge\frac\eps2\}$ is finite, so $\int_0^1F=0$.
+
+\begin{abexercise}{7.3.7}{}
+(a) Changing an integrable $f$ at finitely many points keeps it integrable. (b) Not at
+countably many.
+\end{abexercise}
+\solutionhead
+(a) $g-f$ is non-zero at finitely many points; as in Exercise~7.3.1 it is integrable with
+integral $0$; so $g=f+(g-f)$ is integrable (Exercise~\bookref{integral:exr:finite-change}). (b)
+$f=0$ and $g$ Dirichlet's function.
+
+\begin{abexercise}{7.3.8}{}
+$H=\sum2^{-n}\ind_{(r_n,1]}$ is integrable, although discontinuous at every rational.
+\end{abexercise}
+\solutionhead
+$H$ is increasing (each term is), so integrable (Exercise~7.2.7). At $r_n$ the term $2^{-n}\ind_{(r_n,1]}$
+jumps by $2^{-n}$ and all other terms are increasing, so $H(x)-H(r_n)\ge2^{-n}$ for $x>r_n$: $H$ is
+discontinuous at $r_n$.
+
+\begin{abexercise}{7.3.9}{Content zero}
+(a) If the discontinuities of bounded $f$ form a set of content zero, $f$ is integrable. (b)
+Finite sets have content zero. (c) So does $C$. (d) $\ind_C$ is integrable; find the integral.
+\end{abexercise}
+\solutionhead
+(a) Let $\abs f\le M$ and cover the discontinuity set by open intervals $O_1,\dots,O_N$ of total length
+$<\frac\eps{4M}$. Then $[a,b]\setminus\bigcup O_i$ is a finite union of closed intervals $J$, on each of which $f$ is
+continuous, hence integrable: choose partitions of the $J$'s with total $U-L<\frac\eps2$. Together
+with the endpoints of the $O_i$, they form a partition of $[a,b]$. Its subintervals inside some
+$\cl{O_i}$ contribute at most $2M\cdot\frac\eps{4M}=\frac\eps2$ to $U-L$, and the others less than $\frac\eps2$.
+(b) Around each of the $N$ points put an interval of length $\frac\eps N$.
+(c) $C\subseteq C_n$, a union of $2^n$ intervals of length $3^{-n}$; enlarge each to an open interval of length
+$2\cdot3^{-n}$; the total length $2(\frac23)^n$ tends to $0$.
+(d) $\ind_C$ is discontinuous exactly on $C$ ($C$ is closed and contains no interval), which
+has content zero, so it is integrable. Every subinterval contains points off $C$, so
+$L(\ind_C,P)=0$, and $\int_0^1\ind_C=0$.
+
+\subsection*{Section 7.4}
+
+\begin{abexercise}{7.4.1}{}
+(a) $M-m\ge M'-m'$ for $f$ and $\abs f$. (b) $\abs f$ is integrable. (c) $\abs{\int f}\le\int\abs f$.
+\end{abexercise}
+\solutionhead
+(a) For $x,y\in A$, $\abs{f(x)}-\abs{f(y)}\le\abs{f(x)-f(y)}\le M-m$; take the supremum over $x,y$. (b) By (a),
+$U(\abs f,P)-L(\abs f,P)\le U(f,P)-L(f,P)$. (c) $-\abs f\le f\le\abs f$ and the integral is order-preserving.
+
+\begin{abexercise}{7.4.2}{}
+(a) Signs of $\int_0^{-1}g+\int_0^1g$, $\int_1^0g+\int_0^1g$, $\int_1^{-2}g+\int_0^1g$ for $g=x^3$. (b) $\int_a^bf=\int_a^cf+\int_c^bf$ when
+$b\le a\le c$.
+\end{abexercise}
+\solutionhead
+(a) With $\int_u^v=-\int_v^u$ and $\int_u^vx^3=\frac{v^4-u^4}4$: (i) $\frac14+\frac14>0$; (ii) $-\frac14+\frac14=0$; (iii)
+$\frac{16-1}4+\frac14=4>0$. (b) $\int_b^c=\int_b^a+\int_a^c$ (ordered additivity), so
+$\int_a^b=-\int_b^a=\int_a^c-\int_b^c=\int_a^c+\int_c^b$.
+
+\begin{abexercise}{7.4.3}{True or false}
+(a) $\abs f$ integrable implies $f$ integrable. (b) $g\ge0$ integrable, positive at infinitely many
+points, has $\int g>0$. (c) The same for continuous $g$ positive at one point.
+\end{abexercise}
+\solutionhead
+(a) False: $f=1$ on $\Q$, $-1$ elsewhere. (b) False: $\ind_{\{1/n\}}$ (Exercise~7.3.3). (c) True: $g>\frac{g(y_0)}2$ on an
+interval of some length $\ell>0$ in $[a,b]$, so $\int g\ge\frac{\ell g(y_0)}2>0$.
+
+\begin{abexercise}{7.4.4}{}
+If $f>0$ on $[a,b]$ and $f$ is integrable, then $\int f>0$.
+\end{abexercise}
+\solutionhead
+$\int f\ge0$; suppose $\int f=0$. Then $U(f,P)<b-a$ for some $P$, so some subinterval $I_1$ has $\sup_{I_1}f<1$; and
+$0\le\int_{I_1}f\le\int_a^bf=0$. Repeating inside $I_1$, we get nested closed intervals $I_n$ of positive length
+with $\sup_{I_n}f<\frac1n$. A point $x$ in all of them has $f(x)\le0$: a contradiction.
+
+\begin{abexercise}{7.4.5}{}
+(a) $U(f+g,P)\le U(f,P)+U(g,P)$, sometimes strictly; the lower version. (b) Prove
+$\int(f+g)=\int f+\int g$.
+\end{abexercise}
+\solutionhead
+(a) On each subinterval $\sup(f+g)\le\sup f+\sup g$. Strict: $f=x$, $g=-x$ on $[0,1]$, $P=\{0,1\}$: $0<1+0$. For lower
+sums, $L(f+g,P)\ge L(f,P)+L(g,P)$. (b) For a common refinement $P$ with $U-L<\frac\eps2$ for $f$ and for $g$,
+\[
+L(f,P)+L(g,P)\le L(f+g,P)\le U(f+g,P)\le U(f,P)+U(g,P).
+\]
+So $f+g$ is integrable, and its integral and $\int f+\int g$ both lie in an interval of length $<\eps$.
+
+\begin{abexercise}{7.4.6}{Products}
+(a) $\abs{f(x)^2-f(y)^2}\le2M\abs{f(x)-f(y)}$. (b) $f^2$ is integrable. (c) $fg$ is integrable.
+\end{abexercise}
+\solutionhead
+(a) $\abs{f(x)+f(y)}\le2M$. (b) By (a) and Lemma~\bookref{integral:lem:oscillation}, the oscillation of $f^2$ on
+each subinterval is at most $2M$ times that of $f$: $U(f^2,P)-L(f^2,P)\le2M(U(f,P)-L(f,P))$. (c)
+$fg=\frac12\bigl((f+g)^2-f^2-g^2\bigr)$.
+
+\begin{abexercise}{7.4.7}{}
+(a) $f_n\to0$ pointwise with $\int f_n$ divergent. (b) $g_n\ge0$, $\int g_n\to0$, $g_n(x)\not\to0$ for every $x$.
+\end{abexercise}
+\solutionhead
+(a) $f_n=(-1)^nn\,\ind_{(0,1/n)}$: $f_n(x)\to0$ for each $x$, but $\int f_n=(-1)^n$. (b) Enumerate the intervals
+$[\frac k{2^m},\frac{k+1}{2^m}]$, $m\ge0$, $0\le k<2^m$, by increasing $m$, and let $g_n$ be the indicators. Then $\int g_n\to0$, but
+every $x$ lies in one interval of each generation, so $g_n(x)=1$ infinitely often.
+
+\begin{abexercise}{7.4.8}{}
+$H=\sum2^{-n}\ind_{(2^{-n},1]}$: show $H$ is integrable and find $\int_0^1H$.
+\end{abexercise}
+\solutionhead
+The series converges uniformly ($M$-test), so $H$ is integrable and the integral passes
+through the sum: $\int_0^1H=\sum2^{-n}(1-2^{-n})=1-\frac13=\frac23$.
+
+\begin{abexercise}{7.4.9}{}
+If $\abs{g_n},\abs g\le M$, $g_n\to g$ pointwise and uniformly on each $[0,\alpha]$, $\alpha<1$, then $\int_0^1g_n\to\int_0^1g$.
+\end{abexercise}
+\solutionhead
+$\abs{\int_0^1(g_n-g)}\le\alpha\sup_{[0,\alpha]}\abs{g_n-g}+2M(1-\alpha)$. Choose $\alpha$ with $2M(1-\alpha)<\frac\eps2$, then $n$ large.
+
+\begin{abexercise}{7.4.10}{}
+If $g$ is integrable on $[0,1]$ and continuous at $0$, then $\int_0^1g(x^n)\dd x\to g(0)$.
+\end{abexercise}
+\solutionhead
+$g(x^n)$ is integrable by Lebesgue's criterion: its discontinuities lie in $\{0\}$ together with
+the image of $D_g$ under $y\mapsto y^{1/n}$, which is Lipschitz on each $[\eta,1]$ and so preserves measure
+zero. On $[0,\alpha]$, $x^n\le\alpha^n\to0$, so $g(x^n)\to g(0)$ uniformly there (continuity at $0$). With $\abs g\le M$,
+$\abs{\int_0^1(g(x^n)-g(0))}\le\alpha\sup_{[0,\alpha]}\abs{g(x^n)-g(0)}+2M(1-\alpha)$, and we conclude as in Exercise~7.4.9.
+(Pointwise convergence fails at $x=1$, which does not matter.)
+
+\begin{abexercise}{7.4.11}{}
+What goes wrong if the integral of every bounded $f$ is defined as $U(f)$?
+\end{abexercise}
+\solutionhead
+Linearity fails. With $D$ Dirichlet's function on $[0,1]$: $U(D)=1$, $U(1-D)=1$, but $U(D+(1-D))=1\ne2$; and
+$U(-D)=0\ne-U(D)$.
+
+\subsection*{Section 7.5}
+
+\begin{abexercise}{7.5.1}{}
+$F(x)=\int_{-1}^xf$ for (a) $f=\abs x$; (b) $f=1$ ($x<0$), $2$ ($x\ge0$).
+\end{abexercise}
+\solutionhead
+(a) $F(x)=\frac{1-x^2}2$ for $x\le0$ and $\frac{1+x^2}2$ for $x\ge0$: continuous and differentiable everywhere, with
+$F'=\abs x$ everywhere ($f$ is continuous). (b) $F(x)=x+1$ for $x\le0$ and $1+2x$ for $x\ge0$: continuous
+everywhere, differentiable except at $0$ (one-sided derivatives $1$ and $2$), $F'=f$ for $x\ne0$.
+
+\begin{abexercise}{7.5.2}{True or false}
+(a) Derivatives are continuous. (b) Continuous functions are derivatives. (c) If
+$H=\int_a^xh$ is differentiable at $c$, $h$ is continuous at $c$.
+\end{abexercise}
+\solutionhead
+(a) False: $x^2\sin\frac1x$. (b) True: $g=H'$ with $H(x)=\int_a^xg$ (Theorem~\bookref{integral:thm:ftc2}). (c)
+False: $h=\ind_{\{c\}}$ gives $H\equiv0$.
+
+\begin{abexercise}{7.5.3}{}
+What exactly does the proof of $\int_a^bf=F(b)-F(a)$ use?
+\end{abexercise}
+\solutionhead
+It applies the mean value theorem to $F$ on each subinterval of a partition. So it needs
+$F$ continuous on $[a,b]$ and $F'=f$ on $(a,b)$; even finitely many exceptions are harmless (add
+them to every partition). (Book: Theorem~\bookref{integral:thm:ftc1}.)
+
+\begin{abexercise}{7.5.4}{}
+If $f$ is continuous and $\int_a^xf=0$ for all $x$, then $f=0$; not for discontinuous $f$.
+\end{abexercise}
+\solutionhead
+$F(x)=\int_a^xf\equiv0$, so $f=F'=0$. Counterexample: $f=\ind_{\{a\}}$.
+
+\begin{abexercise}{7.5.5}{}
+If $f_n\to f$ pointwise and continuous $f_n'\to g$ uniformly, then $f'=g$.
+\end{abexercise}
+\solutionhead
+$f_n(x)-f_n(a)=\int_a^xf_n'\to\int_a^xg$ by uniform convergence; so $f(x)=f(a)+\int_a^xg$. As $g$ is continuous
+(uniform limit), $f'=g$.
+
+\begin{abexercise}{7.5.6}{Integration by parts}
+(a) Prove it for $h,k$ with continuous derivatives. (b) Weaken the hypothesis.
+\end{abexercise}
+\solutionhead
+(a) $(hk)'=h'k+hk'$ is continuous; integrate it with the fundamental theorem. (b) It is enough
+that $h,k$ be differentiable on $[a,b]$ with $h',k'$ integrable: then $h'k$ and $hk'$ are integrable
+(Exercise~7.4.6), and the fundamental theorem only needs an integrable derivative.
+(Book: Corollary~\bookref{integral:cor:parts}.)
+
+\begin{abexercise}{7.5.7}{}
+Deduce $\int_a^bf=F(b)-F(a)$ for continuous $f$ from $(\int_a^xf)'=f$.
+\end{abexercise}
+\solutionhead
+$G(x)=\int_a^xf$ satisfies $G'=f=F'$, so $F-G$ is constant and $F(b)-F(a)=G(b)-G(a)=\int_a^bf$.
+
+\begin{abexercise}{7.5.8}{Logarithm and Euler's constant}
+$L(x)=\int_1^x\frac{\dd t}t$: (a) $L(1)$, $L'$; (b) $L(xy)=L(x)+L(y)$; (c) $L(\frac xy)=L(x)-L(y)$; (d)
+$\gamma_n=\sum_{k\le n}\frac1k-L(n)$ converges; (e) $L(2)=1-\frac12+\frac13-\cdots$.
+\end{abexercise}
+\solutionhead
+(a) $L(1)=0$, $L'(x)=\frac1x$ (fundamental theorem; $\frac1t$ is continuous). (b) $g(x)=L(xy)$ has $g'=\frac1x=L'$, so
+$g-L$ is constant, equal to $g(1)-L(1)=L(y)$. (c) $L(\frac xy)+L(y)=L(x)$.
+(d) $\gamma_n-\gamma_{n+1}=\int_n^{n+1}\bigl(\frac1t-\frac1{n+1}\bigr)\dd t\ge0$, and $\sum_{k\le n}\frac1k\ge\sum_{k\le n}\int_k^{k+1}\frac{\dd t}t=L(n+1)\ge L(n)$, so $\gamma_n\ge0$. A
+decreasing sequence bounded below converges.
+(e) $\gamma_{2n}-\gamma_n=\sum_{k=n+1}^{2n}\frac1k-L(2)\to0$, and $\sum_{k=n+1}^{2n}\frac1k=1-\frac12+\dots-\frac1{2n}$ (both equal
+$H_{2n}-H_n$). So the even partial sums tend to $L(2)$, and the odd ones differ from them by
+$\frac1{2n+1}\to0$.
+
+\begin{abexercise}{7.5.9}{Total variation}
+For $C^1$ functions, $Vf=\int_a^b\abs{f'}$.
+\end{abexercise}
+\solutionhead
+(a) $\abs{f(x_k)-f(x_{k-1})}=\abs{\int_{x_{k-1}}^{x_k}f'}\le\int_{x_{k-1}}^{x_k}\abs{f'}$; summing, every variation sum is $\le\int_a^b\abs{f'}$. (b)
+By the mean value theorem $\sum\abs{f(x_k)-f(x_{k-1})}=\sum\abs{f'(t_k)}\Delta x_k\ge L(\abs{f'},P)$; the supremum over
+$P$ of the lower sums is $\int\abs{f'}$. (Book: Theorem~\bookref{variation:thm:c1}.)
+
+\begin{abexercise}{7.5.10}{Change of variable}
+For $g$ with continuous $g'$ and continuous $f$: (a) why are $f$ and $(f\circ g)g'$ derivatives? (b)
+$\int_a^bf(g(x))g'(x)\dd x=\int_{g(a)}^{g(b)}f$.
+\end{abexercise}
+\solutionhead
+(a) Continuous functions are derivatives: $F(x)=\int_c^xf$ has $F'=f$; and $(F\circ g)'=(f\circ g)g'$ by the
+chain rule. (b) The fundamental theorem applied to $F\circ g$: the left side is
+$F(g(b))-F(g(a))=\int_{g(a)}^{g(b)}f$.
+
+\begin{abexercise}{7.5.11}{}
+(a) If integrable $f$ has a jump at $c$, $F=\int_a^xf$ is not differentiable at $c$. (b) A continuous
+monotone function not differentiable on a dense set.
+\end{abexercise}
+\solutionhead
+(a) Let $L^\pm=\lim_{x\to c^\pm}f$. For small $h>0$, $f$ is within $\eps$ of $L^+$ on $(c,c+h)$, so
+$\frac{F(c+h)-F(c)}h=\frac1h\int_c^{c+h}f$ is within $\eps$ of $L^+$: the right derivative is $L^+$. Likewise the left derivative is
+$L^-\ne L^+$. (b) Let $h=\sum2^{-n}\ind_{(r_n,\infty)}$ (Exercise~6.4.10), increasing with a jump at every rational, and
+$F(x)=\int_0^xh$. $F$ is continuous and increasing ($h\ge0$), and by (a) not differentiable at any
+rational.
+
+\subsection*{Section 7.6}
+
+\begin{abexercise}{7.6.1}{}
+(Repeats Exercise~7.3.2.)
+\end{abexercise}
+\solutionhead
+See Exercise~7.3.2.
+
+\begin{abexercise}{7.6.2}{}
+$h=\ind_C$: (a) discontinuous exactly on $C$; (b) integrable.
+\end{abexercise}
+\solutionhead
+(a) $C$ contains no interval, so each $c\in C$ is a limit of points where $h=0$; $C^c$ is open, so $h=0$
+near each of its points. (b) Exercise~7.3.9(d).
+
+\begin{abexercise}{7.6.3}{}
+Countable sets have measure zero.
+\end{abexercise}
+\solutionhead
+Cover $a_n$ by an open interval of length $\eps2^{-n}$; the total is $\eps$. (Book:
+Proposition~\bookref{integral:prop:measure-zero}.)
+
+\begin{abexercise}{7.6.4}{}
+The Cantor set has measure zero.
+\end{abexercise}
+\solutionhead
+It has content zero (Exercise~7.3.9(c)).
+
+\begin{abexercise}{7.6.5}{}
+Unions of two, and of countably many, sets of measure zero have measure zero.
+\end{abexercise}
+\solutionhead
+Cover $A_k$ by countably many open intervals of total length $\le\eps2^{-k}$. All these intervals
+together form a countable family covering $\bigcup A_k$. Any finitely many of them have total
+length at most $\sum_k\eps2^{-k}=\eps$, so in any enumeration the series of lengths has partial sums
+$\le\eps$, hence sum $\le\eps$. (For two sets take $\frac\eps2$ each.)
+
+\begin{abexercise}{7.6.6}{}
+$\alpha<\alpha'$ implies $D^{\alpha'}\subseteq D^\alpha$.
+\end{abexercise}
+\solutionhead
+As Exercise~4.6.9.
+
+\begin{abexercise}{7.6.7}{}
+(a) $D^\alpha\subseteq D$. (b) $D=\bigcup_nD^{1/n}$.
+\end{abexercise}
+\solutionhead
+As Exercises~4.6.10 and 4.6.11.
+
+\begin{abexercise}{7.6.8}{}
+$D^\alpha$ is closed.
+\end{abexercise}
+\solutionhead
+As Exercise~4.6.8.
+
+\begin{abexercise}{7.6.9}{}
+If $D$ has measure zero, $D^\alpha$ is covered by finitely many disjoint open intervals of total
+length $<\frac\eps{4M}$.
+\end{abexercise}
+\solutionhead
+$D^\alpha\subseteq D$ has measure zero, and it is compact (closed and bounded). Cover it by countably
+many open intervals of total length $<\frac\eps{4M}$, extract a finite subcover, and merge
+overlapping intervals: the union of two overlapping open intervals is an open interval
+no longer than the sum of their lengths.
+
+\begin{abexercise}{7.6.10}{}
+$f$ is uniformly $\alpha$-continuous on $K=[a,b]\setminus\bigcup G_n$.
+\end{abexercise}
+\solutionhead
+$K$ is compact and $f$ is $\alpha$-continuous at each $x\in K$, with some $\delta_x$. The neighbourhoods $\ball x{\delta_x/2}$
+cover $K$; take a finite subcover at $x_1,\dots,x_m$ and $\delta=\min\frac{\delta_{x_i}}2$. If $x,y\in K$ and $\abs{x-y}<\delta$, then
+$x\in\ball{x_i}{\delta_{x_i}/2}$ for some $i$, so $x,y\in\ball{x_i}{\delta_{x_i}}$ and $\abs{f(x)-f(y)}<\alpha$. (As in Exercise~4.4.14.)
+
+\begin{abexercise}{7.6.11}{}
+Finish: a partition with $U-L\le\eps$.
+\end{abexercise}
+\solutionhead
+Use the endpoints of the $G_n$ and cut the closed intervals making up $K$ into pieces of
+length $<\delta$. Subintervals lying in some $\cl{G_n}$ have total length $<\frac\eps{4M}$ and oscillation $\le2M$:
+they contribute less than $\frac\eps2$. The others lie in $K$ and are shorter than $\delta$, so the oscillation
+there is $\le\alpha=\frac\eps{2(b-a)}$; they contribute at most $\frac\eps2$.
+
+\begin{abexercise}{7.6.12}{}
+If $f$ is integrable: (a) $D^\alpha$ has measure zero (even content zero); (b) so does $D$.
+\end{abexercise}
+\solutionhead
+(a) Take $P$ with $U-L<\frac{\alpha\eps}2$. A point of $D^\alpha$ is either a partition point (finitely many) or
+interior to a subinterval on which $M_k-m_k\ge\alpha$. Call those subintervals bad. Then
+$\alpha\sum_{\text{bad}}\Delta x_k\le U-L<\frac{\alpha\eps}2$, so the bad subintervals have total length $<\frac\eps2$. Slightly enlarged
+open intervals around them and small intervals around the partition points cover $D^\alpha$
+with total length $<\eps$. The cover is finite. (b) $D=\bigcup_nD^{1/n}$ is a countable union of sets of measure
+zero (Exercise~7.6.5).
+
+\begin{abexercise}{7.6.13}{}
+(a) $fg$ is integrable. (b) $f\circ g$ is integrable for continuous $f$.
+\end{abexercise}
+\solutionhead
+(a) $D_{fg}\subseteq D_f\cup D_g$, a set of measure zero; $fg$ is bounded. (b) Assume $f$ continuous on a closed
+interval containing the range of $g$, so that $f\circ g$ is bounded. Then $D_{f\circ g}\subseteq D_g$. (The
+boundedness matters: $g(x)=x$ on $(0,1]$, $g(0)=1$, and $f=\frac1x$ on $(0,1]$ give the unbounded $f\circ g$.)
+(Book: Exercise~\bookref{integral:exr:products}.)
+
+\begin{abexercise}{7.6.14}{}
+$g=x^2\sin\frac1x$ for $x>0$, $0$ for $x\le0$: (a) $g'(0)$; (b) $g'$; (c) $g'$ takes every value in $[-1,1]$
+near $0$.
+\end{abexercise}
+\solutionhead
+(a) $\abs{g(x)/x}\le\abs x$: $g'(0)=0$. (b) $g'(x)=2x\sin\frac1x-\cos\frac1x$ for $x>0$ and $0$ for $x<0$. (c) On $(0,\delta)$,
+$x_k=\frac1{2k\pi}$ gives $g'(x_k)=-1$ and $y_k=\frac1{(2k+1)\pi}$ gives $g'(y_k)=1$; by Darboux's theorem $g'$ takes every value
+in $[-1,1]$ between them. So $g'$ is not continuous at $0$.
+
+\begin{abexercise}{7.6.15}{}
+(a) $\lim f_n(c)$ for $c\in C$; (b) why $\lim f_n(x)$ exists off $C$.
+\end{abexercise}
+\solutionhead
+(a) $0$: every $f_n$ vanishes on $C_n\supseteq C$. (b) $x\notin C$ lies in an interval removed at some step $m$, and
+$f_n(x)=f_m(x)$ for $n\ge m$.
+
+\begin{abexercise}{7.6.16}{}
+(a) $f'$ exists off $C$. (b) $\abs{f(x)}\le(x-c)^2$ for $c\in C$, so $f'(c)=0$. (c) $f'$ is discontinuous at every
+point of $C$.
+\end{abexercise}
+\solutionhead
+(a) On a removed open interval, $f=f_m$, which is differentiable. (b) If $x\in C$, $f(x)=0$. Otherwise $x$
+lies in a removed interval $(u,v)$ with $u,v\in C$, where by construction
+$\abs{f(x)}\le\min\bigl((x-u)^2,(v-x)^2\bigr)$; since $c\notin(u,v)$, $\abs{x-c}\ge\min(x-u,v-x)$. Hence $\abs{f(x)-f(c)}\le(x-c)^2$, and
+$f'(c)=0$. (c) $c$ lies in an interval $J$ of $C_n$, of length $3^{-n}$; the middle third of $J$ is removed at
+step $n+1$. Near its left end $u$, $f$ is a copy of $g(x-u)$, so $f'$ takes the value $1$ at points within
+$3^{-n}$ of $c$. As $n$ is arbitrary while $f'(c)=0$, $f'$ is discontinuous at $c$.
+
+\begin{abexercise}{7.6.17}{}
+Why is this $f'$ integrable?
+\end{abexercise}
+\solutionhead
+$f'$ is bounded (the copies of $g'$ satisfy $\abs{g'}\le3$ on $(0,1)$, and the splicing keeps $f'$ bounded),
+and its discontinuities lie in $C$, which has measure zero.
+
+\begin{abexercise}{7.6.18}{A fat Cantor set}
+Removing $2^{n-1}$ intervals of length $3^{-(n+1)}$ at step $n$, the total length of $C_n$ does not tend
+to $0$. Find its limit.
+\end{abexercise}
+\solutionhead
+The removed total is $\sum_{n\ge1}2^{n-1}3^{-(n+1)}=\frac19\sum_{n\ge1}(\frac23)^{n-1}=\frac13$, so the lengths tend to $\frac23$. (The
+construction is possible: each interval of $C_{n-1}$ has length at least $\frac23\cdot2^{1-n}>3^{-(n+1)}$.)
+
+\begin{abexercise}{7.6.19}{}
+An integrable $f$ and a continuous $g$ with $f\circ g$ not integrable.
+\end{abexercise}
+\solutionhead
+Let $K$ be the fat Cantor set of Exercise~7.6.18, $g(x)$ the distance from $x$ to $K$ (continuous,
+Exercise~4.3.12), and $f=\ind_{\{0\}}$ (integrable). Then $f\circ g=\ind_K$, which is discontinuous at every
+point of $K$ ($K$ contains no interval). $K$ does not have measure zero: a cover of $K$ by intervals of
+total length $<\frac23$, together with the removed intervals (total $\frac13$), would cover $[0,1]$ with total
+length $<1$. By Lebesgue's criterion $f\circ g$ is not integrable.
