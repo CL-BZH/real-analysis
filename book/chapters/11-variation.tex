@@ -1,0 +1,606 @@
+% Chapter 11: Bounded Variation and the Riemann--Stieltjes Integral
+\chapter{Bounded Variation and the Riemann--Stieltjes Integral}
+\label{ch:variation}
+\chaptersubtitle{How far a function travels, and integrating against it}
+
+\begin{chapterintro}
+The total variation of $f$ on $[a,b]$ measures the total vertical distance
+travelled by its graph, up and down. Functions with finite variation are
+exactly the differences of two increasing functions (Jordan), they are the
+functions with rectifiable graphs, and they are the right integrators for the
+Riemann--Stieltjes integral $\int f\dd\alpha$, in which the length $\Delta x$ of a
+subinterval is replaced by the increment $\Delta\alpha$. That integral treats sums
+and integrals on the same footing; in probability it is how expectations
+$\int g\dd F$ are written for an arbitrary distribution function $F$.
+
+You will learn:
+\begin{itemize}
+  \item the total variation, its properties, and Jordan's decomposition;
+  \item the variation and the arc length of $C^1$ functions as integrals;
+  \item the Riemann--Stieltjes integral for increasing and for bounded
+        variation integrators;
+  \item how it reduces to $\int fg'$ for $C^1$ integrators and to sums for step
+        integrators, and its integration by parts formula.
+\end{itemize}
+\prerequisites{\cref{ch:integral} (Darboux sums, Riemann sums) and
+\cref{ch:continuity} (monotone functions).}
+\end{chapterintro}
+
+% =====================================================================
+\section{Functions of bounded variation}
+\label{variation:sec:bv}
+% =====================================================================
+
+\begin{definition}[Total variation]
+\label{variation:def:variation}
+For $f\colon[a,b]\to\R$ and a partition $P=\{x_0<\dots<x_n\}$ let
+$V(f,P)=\sum_{k=1}^n\abs{f(x_k)-f(x_{k-1})}$. The \emph{total variation} of $f$ on
+$[a,b]$ is $\TV ab f=\sup_PV(f,P)\in[0,\infty]$, and $f$ is of \emph{bounded variation}
+if $\TV abf<\infty$.
+\end{definition}
+
+By the triangle inequality, adding a point to $P$ can only increase $V(f,P)$,
+just as for upper sums (\cref{variation:fig:variation}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10.5cm,height=6cm,xmin=0,xmax=4.2,ymin=-0.6,ymax=2.5,
+  axis lines=left,xtick={0,4},xticklabels={$a$,$b$},ytick=\empty]
+  \addplot[very thick,domain=0:4,samples=120] {sin(deg(2*x))+0.3*x};
+  \addplot[only marks,mark=*,mark size=1.6pt,blue!70!black] coordinates
+    {(0,0) (0.8,1.2396) (2.3,-0.3037) (4,2.1894)};
+  \draw[blue!70!black,->,thick] (axis cs:4.1,0) -- (axis cs:4.1,1.2396);
+  \draw[red!70!black,->,thick] (axis cs:4.1,1.2396) -- (axis cs:4.1,-0.3037);
+  \draw[blue!70!black,->,thick] (axis cs:4.15,-0.3037) -- (axis cs:4.15,2.1894);
+  \draw[dashed,gray] (axis cs:0,0) -- (axis cs:4.1,0);
+  \draw[dashed,gray] (axis cs:0.8,1.2396) -- (axis cs:4.1,1.2396);
+  \draw[dashed,gray] (axis cs:2.3,-0.3037) -- (axis cs:4.15,-0.3037);
+  \draw[dashed,gray] (axis cs:4,2.1894) -- (axis cs:4.15,2.1894);
+\end{axis}
+\end{tikzpicture}
+\caption{The total variation adds up all rises (blue) and falls (red) of the
+graph. Here, with the partition through the turning points, $V(f,P)=\TV abf$.}
+\label{variation:fig:variation}
+\end{figure}
+
+\begin{example}[Variation]
+\label{variation:ex:examples}
+(i) If $f$ is monotone, every $V(f,P)$ telescopes to $\abs{f(b)-f(a)}$, so
+$\TV abf=\abs{f(b)-f(a)}$.
+(ii) If $f$ is $L$-Lipschitz, $V(f,P)\le L\sum\Delta x_k=L(b-a)$.
+(iii) Dirichlet's function has infinite variation on any interval: alternate
+rational and irrational points.
+(iv) $f(x)=x\sin\frac1x$ ($f(0)=0$) is continuous on $[0,1]$ but not of bounded
+variation: at the points $x_k=\frac1{(k+\frac12)\pi}$ it takes the values
+$\pm x_k$ with alternating signs, so a partition containing $x_n<\dots<x_1$ has
+$V(f,P)\ge\sum_{k=1}^{n-1}(x_k+x_{k+1})\ge\frac1{2\pi}\sum_{k=1}^{n-1}\frac1k\to\infty$
+(\cref{variation:fig:xsin}).
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=5.5cm,xmin=0,xmax=1,ymin=-0.35,ymax=0.9,
+  axis lines=middle,xtick={0.5,1},ytick=\empty]
+  \addplot[blue!70!black,thick] coordinates {
+    (0.0040,-0.0039) (0.0040,0.0025) (0.0041,0.0001) (0.0041,-0.0028)
+    (0.0042,0.0041) (0.0042,-0.0033) (0.0042,0.0005) (0.0043,0.0028)
+    (0.0043,-0.0043) (0.0044,0.0030) (0.0044,0.0006) (0.0045,-0.0038)
+    (0.0045,0.0042) (0.0046,-0.0011) (0.0046,-0.0030) (0.0046,0.0046)
+    (0.0047,-0.0019) (0.0047,-0.0027) (0.0048,0.0048) (0.0048,-0.0019)
+    (0.0049,-0.0031) (0.0049,0.0048) (0.0050,-0.0011) (0.0050,-0.0041)
+    (0.0051,0.0044) (0.0051,0.0008) (0.0052,-0.0051) (0.0052,0.0027)
+    (0.0053,0.0035) (0.0053,-0.0049) (0.0054,-0.0007) (0.0054,0.0054)
+    (0.0055,-0.0021) (0.0056,-0.0045) (0.0056,0.0041) (0.0057,0.0030)
+    (0.0057,-0.0053) (0.0058,-0.0012) (0.0058,0.0058) (0.0059,-0.0003)
+    (0.0060,-0.0059) (0.0060,0.0015) (0.0061,0.0057) (0.0061,-0.0023)
+    (0.0062,-0.0056) (0.0063,0.0028) (0.0063,0.0056) (0.0064,-0.0029)
+    (0.0064,-0.0058) (0.0065,0.0026) (0.0066,0.0062) (0.0066,-0.0019)
+    (0.0067,-0.0066) (0.0068,0.0008) (0.0068,0.0068) (0.0069,0.0008)
+    (0.0070,-0.0068) (0.0071,-0.0028) (0.0071,0.0060) (0.0072,0.0049)
+    (0.0073,-0.0042) (0.0073,-0.0067) (0.0074,0.0014) (0.0075,0.0075)
+    (0.0076,0.0022) (0.0076,-0.0065) (0.0077,-0.0057) (0.0078,0.0034)
+    (0.0079,0.0078) (0.0079,0.0013) (0.0080,-0.0071) (0.0081,-0.0059)
+    (0.0082,0.0032) (0.0083,0.0083) (0.0084,0.0028) (0.0084,-0.0063)
+    (0.0085,-0.0077) (0.0086,0.0004) (0.0087,0.0081) (0.0088,0.0064)
+    (0.0089,-0.0028) (0.0090,-0.0089) (0.0090,-0.0051) (0.0091,0.0043)
+    (0.0092,0.0092) (0.0093,0.0044) (0.0094,-0.0051) (0.0095,-0.0095)
+    (0.0096,-0.0044) (0.0097,0.0051) (0.0098,0.0098) (0.0099,0.0052)
+    (0.0100,-0.0043) (0.0101,-0.0100) (0.0102,-0.0068) (0.0103,0.0025)
+    (0.0104,0.0097) (0.0105,0.0087) (0.0106,0.0004) (0.0107,-0.0084)
+    (0.0108,-0.0105) (0.0109,-0.0043) (0.0110,0.0053) (0.0111,0.0110)
+    (0.0113,0.0085) (0.0114,-0.0003) (0.0115,-0.0089) (0.0116,-0.0114)
+    (0.0117,-0.0059) (0.0118,0.0036) (0.0120,0.0109) (0.0121,0.0111)
+    (0.0122,0.0041) (0.0123,-0.0056) (0.0124,-0.0119) (0.0126,-0.0110)
+    (0.0127,-0.0036) (0.0128,0.0061) (0.0129,0.0124) (0.0131,0.0117)
+    (0.0132,0.0045) (0.0133,-0.0052) (0.0135,-0.0122) (0.0136,-0.0130)
+    (0.0137,-0.0070) (0.0139,0.0025) (0.0140,0.0110) (0.0142,0.0141)
+    (0.0143,0.0106) (0.0144,0.0021) (0.0146,-0.0075) (0.0147,-0.0138)
+    (0.0149,-0.0141) (0.0150,-0.0083) (0.0152,0.0011) (0.0153,0.0102)
+    (0.0155,0.0152) (0.0156,0.0141) (0.0158,0.0075) (0.0159,-0.0021)
+    (0.0161,-0.0110) (0.0163,-0.0159) (0.0164,-0.0151) (0.0166,-0.0089)
+    (0.0168,0.0006) (0.0169,0.0099) (0.0171,0.0160) (0.0173,0.0169)
+    (0.0174,0.0123) (0.0176,0.0037) (0.0178,-0.0061) (0.0180,-0.0141)
+    (0.0182,-0.0180) (0.0183,-0.0167) (0.0185,-0.0105) (0.0187,-0.0012)
+    (0.0189,0.0085) (0.0191,0.0159) (0.0193,0.0192) (0.0195,0.0175)
+    (0.0197,0.0113) (0.0199,0.0021) (0.0201,-0.0076) (0.0203,-0.0157)
+    (0.0205,-0.0201) (0.0207,-0.0198) (0.0209,-0.0150) (0.0211,-0.0068)
+    (0.0213,0.0030) (0.0215,0.0122) (0.0217,0.0190) (0.0219,0.0219)
+    (0.0221,0.0204) (0.0224,0.0148) (0.0226,0.0062) (0.0228,-0.0036)
+    (0.0230,-0.0129) (0.0233,-0.0199) (0.0235,-0.0233) (0.0237,-0.0227)
+    (0.0240,-0.0181) (0.0242,-0.0104) (0.0245,-0.0008) (0.0247,0.0090)
+    (0.0250,0.0174) (0.0252,0.0232) (0.0255,0.0255) (0.0257,0.0239)
+    (0.0260,0.0187) (0.0262,0.0108) (0.0265,0.0013) (0.0268,-0.0086)
+    (0.0270,-0.0173) (0.0273,-0.0238) (0.0276,-0.0273) (0.0278,-0.0272)
+    (0.0281,-0.0237) (0.0284,-0.0172) (0.0287,-0.0085) (0.0290,0.0013)
+    (0.0293,0.0110) (0.0296,0.0196) (0.0299,0.0260) (0.0302,0.0297)
+    (0.0305,0.0301) (0.0308,0.0274) (0.0311,0.0217) (0.0314,0.0138)
+    (0.0317,0.0045) (0.0320,-0.0055) (0.0323,-0.0150) (0.0326,-0.0231)
+    (0.0330,-0.0292) (0.0333,-0.0328) (0.0336,-0.0334) (0.0340,-0.0311)
+    (0.0343,-0.0262) (0.0347,-0.0190) (0.0350,-0.0101) (0.0354,-0.0004)
+    (0.0357,0.0095) (0.0361,0.0187) (0.0364,0.0267) (0.0368,0.0327)
+    (0.0372,0.0364) (0.0375,0.0375) (0.0379,0.0360) (0.0383,0.0320)
+    (0.0387,0.0258) (0.0391,0.0178) (0.0394,0.0086) (0.0398,-0.0012)
+    (0.0402,-0.0111) (0.0406,-0.0204) (0.0410,-0.0286) (0.0415,-0.0351)
+    (0.0419,-0.0397) (0.0423,-0.0421) (0.0427,-0.0422) (0.0431,-0.0400)
+    (0.0436,-0.0357) (0.0440,-0.0294) (0.0444,-0.0216) (0.0449,-0.0126)
+    (0.0453,-0.0029) (0.0458,0.0070) (0.0463,0.0167) (0.0467,0.0258)
+    (0.0472,0.0337) (0.0477,0.0402) (0.0481,0.0451) (0.0486,0.0481)
+    (0.0491,0.0490) (0.0496,0.0480) (0.0501,0.0450) (0.0506,0.0402)
+    (0.0511,0.0338) (0.0516,0.0261) (0.0521,0.0173) (0.0526,0.0078)
+    (0.0532,-0.0021) (0.0537,-0.0120) (0.0542,-0.0216) (0.0548,-0.0306)
+    (0.0553,-0.0387) (0.0559,-0.0455) (0.0564,-0.0510) (0.0570,-0.0550)
+    (0.0576,-0.0573) (0.0581,-0.0580) (0.0587,-0.0569) (0.0593,-0.0542)
+    (0.0599,-0.0499) (0.0605,-0.0442) (0.0611,-0.0373) (0.0617,-0.0293)
+    (0.0623,-0.0204) (0.0630,-0.0109) (0.0636,-0.0011) (0.0642,0.0089)
+    (0.0649,0.0187) (0.0655,0.0282) (0.0662,0.0372) (0.0668,0.0454)
+    (0.0675,0.0526) (0.0682,0.0588) (0.0689,0.0638) (0.0695,0.0675)
+    (0.0702,0.0699) (0.0709,0.0709) (0.0717,0.0705) (0.0724,0.0687)
+    (0.0731,0.0656) (0.0738,0.0613) (0.0746,0.0557) (0.0753,0.0492)
+    (0.0761,0.0417) (0.0768,0.0334) (0.0776,0.0245) (0.0784,0.0151)
+    (0.0792,0.0053) (0.0799,-0.0046) (0.0807,-0.0146) (0.0816,-0.0244)
+    (0.0824,-0.0340) (0.0832,-0.0432) (0.0840,-0.0518) (0.0849,-0.0598)
+    (0.0857,-0.0671) (0.0866,-0.0735) (0.0874,-0.0791) (0.0883,-0.0836)
+    (0.0892,-0.0871) (0.0901,-0.0896) (0.0910,-0.0910) (0.0919,-0.0913)
+    (0.0928,-0.0905) (0.0937,-0.0887) (0.0947,-0.0859) (0.0956,-0.0821)
+    (0.0966,-0.0774) (0.0975,-0.0718) (0.0985,-0.0653) (0.0995,-0.0582)
+    (0.1005,-0.0504) (0.1015,-0.0420) (0.1025,-0.0331) (0.1035,-0.0239)
+    (0.1046,-0.0143) (0.1056,-0.0044) (0.1067,0.0055) (0.1078,0.0155)
+    (0.1088,0.0255) (0.1099,0.0353) (0.1110,0.0450) (0.1121,0.0544)
+    (0.1133,0.0635) (0.1144,0.0721) (0.1155,0.0803) (0.1167,0.0880)
+    (0.1178,0.0951) (0.1190,0.1016) (0.1202,0.1075) (0.1214,0.1127)
+    (0.1226,0.1171) (0.1239,0.1209) (0.1251,0.1239) (0.1264,0.1261)
+    (0.1276,0.1276) (0.1289,0.1283) (0.1302,0.1283) (0.1315,0.1274)
+    (0.1328,0.1259) (0.1341,0.1236) (0.1355,0.1207) (0.1368,0.1170)
+    (0.1382,0.1127) (0.1396,0.1077) (0.1410,0.1022) (0.1424,0.0961)
+    (0.1438,0.0894) (0.1452,0.0823) (0.1467,0.0747) (0.1482,0.0666)
+    (0.1496,0.0582) (0.1511,0.0495) (0.1526,0.0404) (0.1542,0.0311)
+    (0.1557,0.0216) (0.1573,0.0118) (0.1588,0.0020) (0.1604,-0.0080)
+    (0.1620,-0.0181) (0.1637,-0.0281) (0.1653,-0.0382) (0.1669,-0.0483)
+    (0.1686,-0.0582) (0.1703,-0.0681) (0.1720,-0.0778) (0.1737,-0.0874)
+    (0.1755,-0.0967) (0.1772,-0.1059) (0.1790,-0.1148) (0.1808,-0.1234)
+    (0.1826,-0.1318) (0.1844,-0.1398) (0.1863,-0.1475) (0.1881,-0.1549)
+    (0.1900,-0.1619) (0.1919,-0.1685) (0.1938,-0.1748) (0.1958,-0.1806)
+    (0.1977,-0.1860) (0.1997,-0.1910) (0.2017,-0.1956) (0.2037,-0.1998)
+    (0.2057,-0.2035) (0.2078,-0.2068) (0.2099,-0.2096) (0.2120,-0.2120)
+    (0.2141,-0.2139) (0.2162,-0.2154) (0.2184,-0.2165) (0.2206,-0.2171)
+    (0.2228,-0.2172) (0.2250,-0.2170) (0.2273,-0.2163) (0.2295,-0.2152)
+    (0.2318,-0.2136) (0.2342,-0.2117) (0.2365,-0.2093) (0.2389,-0.2066)
+    (0.2412,-0.2035) (0.2437,-0.1999) (0.2461,-0.1961) (0.2486,-0.1918)
+    (0.2510,-0.1872) (0.2536,-0.1823) (0.2561,-0.1770) (0.2587,-0.1714)
+    (0.2612,-0.1655) (0.2639,-0.1593) (0.2665,-0.1529) (0.2692,-0.1461)
+    (0.2718,-0.1391) (0.2746,-0.1318) (0.2773,-0.1242) (0.2801,-0.1164)
+    (0.2829,-0.1084) (0.2857,-0.1002) (0.2886,-0.0918) (0.2915,-0.0832)
+    (0.2944,-0.0744) (0.2973,-0.0654) (0.3003,-0.0563) (0.3033,-0.0470)
+    (0.3063,-0.0376) (0.3094,-0.0280) (0.3125,-0.0183) (0.3156,-0.0085)
+    (0.3188,0.0014) (0.3219,0.0114) (0.3252,0.0215) (0.3284,0.0317)
+    (0.3317,0.0420) (0.3350,0.0523) (0.3384,0.0627) (0.3418,0.0731)
+    (0.3452,0.0836) (0.3486,0.0941) (0.3521,0.1046) (0.3556,0.1151)
+    (0.3592,0.1257) (0.3628,0.1363) (0.3664,0.1469) (0.3701,0.1574)
+    (0.3738,0.1680) (0.3775,0.1785) (0.3813,0.1891) (0.3851,0.1996)
+    (0.3889,0.2101) (0.3928,0.2205) (0.3968,0.2309) (0.4007,0.2413)
+    (0.4047,0.2516) (0.4088,0.2619) (0.4129,0.2721) (0.4170,0.2823)
+    (0.4212,0.2924) (0.4254,0.3024) (0.4296,0.3124) (0.4339,0.3223)
+    (0.4383,0.3321) (0.4427,0.3419) (0.4471,0.3516) (0.4516,0.3612)
+    (0.4561,0.3707) (0.4606,0.3801) (0.4652,0.3895) (0.4699,0.3988)
+    (0.4746,0.4080) (0.4793,0.4171) (0.4841,0.4261) (0.4890,0.4350)
+    (0.4939,0.4438) (0.4988,0.4526) (0.5038,0.4612) (0.5088,0.4697)
+    (0.5139,0.4782) (0.5191,0.4865) (0.5242,0.4948) (0.5295,0.5030)
+    (0.5348,0.5110) (0.5401,0.5190) (0.5455,0.5269) (0.5510,0.5346)
+    (0.5565,0.5423) (0.5621,0.5499) (0.5677,0.5574) (0.5734,0.5648)
+    (0.5791,0.5721) (0.5849,0.5792) (0.5907,0.5863) (0.5966,0.5933)
+    (0.6026,0.6002) (0.6086,0.6070) (0.6147,0.6138) (0.6209,0.6204)
+    (0.6271,0.6269) (0.6333,0.6333) (0.6397,0.6397) (0.6461,0.6459)
+    (0.6525,0.6521) (0.6591,0.6581) (0.6657,0.6641) (0.6723,0.6700)
+    (0.6790,0.6758) (0.6858,0.6815) (0.6927,0.6871) (0.6996,0.6926)
+    (0.7066,0.6981) (0.7137,0.7034) (0.7208,0.7087) (0.7280,0.7139)
+    (0.7353,0.7190) (0.7426,0.7240) (0.7501,0.7290) (0.7576,0.7339)
+    (0.7651,0.7387) (0.7728,0.7434) (0.7805,0.7480) (0.7883,0.7526)
+    (0.7962,0.7571) (0.8042,0.7615) (0.8122,0.7658) (0.8203,0.7701)
+    (0.8285,0.7743) (0.8368,0.7784) (0.8452,0.7825) (0.8537,0.7865)
+    (0.8622,0.7904) (0.8708,0.7943) (0.8795,0.7980) (0.8883,0.8018)
+    (0.8972,0.8054) (0.9062,0.8090) (0.9152,0.8126) (0.9244,0.8161)
+    (0.9336,0.8195) (0.9430,0.8228) (0.9524,0.8261) (0.9619,0.8294)
+    (0.9715,0.8325) (0.9813,0.8357) (0.9911,0.8387)};
+  \addplot[dashed,gray,domain=0:1] {x};
+  \addplot[dashed,gray,domain=0:1] {-x};
+\end{axis}
+\end{tikzpicture}
+\caption{$x\sin\frac1x$ oscillates between $\pm x$ infinitely often near $0$; the
+heights of the oscillations add up like the harmonic series, so the variation
+is infinite.}
+\label{variation:fig:xsin}
+\end{figure}
+
+\begin{proposition}[Properties of the variation]
+\label{variation:prop:properties}
+Let $f,g$ be of bounded variation on $[a,b]$.
+\begin{enumerate}
+  \item $f$ is bounded: $\abs{f(x)}\le\abs{f(a)}+\TV abf$.
+  \item $f+g$ and $cf$ are of bounded variation, with
+        $\TV ab{f+g}\le\TV abf+\TV abg$ and $\TV ab{cf}=\abs c\TV abf$.
+  \item For $a<c<b$, $\TV abf=\TV acf+\TV cbf$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Use the partition $\{a,x,b\}$: $\abs{f(x)-f(a)}\le\TV abf$.
+(ii) Termwise triangle inequality, then take suprema.
+
+(iii) \emph{$\le$.} For any $P$, $V(f,P)\le V(f,P\cup\{c\})$, and the latter splits into a
+sum over a partition of $[a,c]$ and one of $[c,b]$, hence is at most
+$\TV acf+\TV cbf$. \emph{$\ge$.} For partitions $P_1$ of $[a,c]$ and $P_2$ of $[c,b]$,
+$P_1\cup P_2$ is a partition of $[a,b]$ with $V(f,P_1)+V(f,P_2)=V(f,P_1\cup P_2)\le\TV abf$; take
+suprema over $P_1$ and $P_2$.
+\end{proof}
+
+\begin{theorem}[Jordan decomposition]
+\label{variation:thm:jordan}
+$f\colon[a,b]\to\R$ is of bounded variation if and only if $f=g-h$ with $g,h$
+increasing. One can take $g(x)=\TV axf$ and $h=g-f$.
+\end{theorem}
+
+\begin{proof}
+\emph{($\Leftarrow$)} For any $P$,
+$\sum\abs{\Delta f_k}\le\sum\Delta g_k+\sum\Delta h_k=g(b)-g(a)+h(b)-h(a)$.
+
+\emph{($\Rightarrow$)} Let $g(x)=\TV axf$ (with $g(a)=0$). For $x<y$, by
+\cref{variation:prop:properties}(iii), $g(y)-g(x)=\TV xyf\ge\abs{f(y)-f(x)}$. So
+$g$ is increasing, and $h(y)-h(x)=g(y)-g(x)-(f(y)-f(x))\ge0$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=9cm,height=6.5cm,xmin=0,xmax=4,ymin=-0.6,ymax=5.6,
+  axis lines=left,xtick={0,4},xticklabels={$a$,$b$},ytick={0},
+  legend style={font=\small,at={(1.03,1)},anchor=north west}]
+  \addplot[very thick] coordinates {
+    (0.00,0.000) (0.08,0.183) (0.16,0.363) (0.24,0.534) (0.32,0.693)
+    (0.40,0.837) (0.48,0.963) (0.56,1.068) (0.64,1.150) (0.72,1.207)
+    (0.80,1.240) (0.88,1.246) (0.96,1.228) (1.04,1.185) (1.12,1.120)
+    (1.20,1.035) (1.28,0.933) (1.36,0.817) (1.44,0.691) (1.52,0.557)
+    (1.60,0.422) (1.68,0.287) (1.76,0.159) (1.84,0.039) (1.92,-0.067)
+    (2.00,-0.157) (2.08,-0.227) (2.16,-0.276) (2.24,-0.301) (2.32,-0.301)
+    (2.40,-0.276) (2.48,-0.226) (2.56,-0.150) (2.64,-0.051) (2.72,0.069)
+    (2.80,0.209) (2.88,0.364) (2.96,0.533) (3.04,0.710) (3.12,0.893)
+    (3.20,1.077) (3.28,1.257) (3.36,1.431) (3.44,1.594) (3.52,1.743)
+    (3.60,1.874) (3.68,1.984) (3.76,2.073) (3.84,2.137) (3.92,2.176)
+    (4.00,2.189)};
+  \addplot[thick,blue!70!black] coordinates {
+    (0.00,0.000) (0.08,0.183) (0.16,0.363) (0.24,0.534) (0.32,0.693)
+    (0.40,0.837) (0.48,0.963) (0.56,1.068) (0.64,1.150) (0.72,1.207)
+    (0.80,1.240) (0.88,1.248) (0.96,1.266) (1.04,1.309) (1.12,1.373)
+    (1.20,1.458) (1.28,1.560) (1.36,1.677) (1.44,1.803) (1.52,1.936)
+    (1.60,2.072) (1.68,2.206) (1.76,2.335) (1.84,2.455) (1.92,2.561)
+    (2.00,2.651) (2.08,2.721) (2.16,2.770) (2.24,2.795) (2.32,2.801)
+    (2.40,2.826) (2.48,2.877) (2.56,2.953) (2.64,3.051) (2.72,3.172)
+    (2.80,3.311) (2.88,3.467) (2.96,3.635) (3.04,3.813) (3.12,3.995)
+    (3.20,4.179) (3.28,4.360) (3.36,4.534) (3.44,4.697) (3.52,4.845)
+    (3.60,4.976) (3.68,5.087) (3.76,5.175) (3.84,5.240) (3.92,5.279)
+    (4.00,5.292)};
+  \addplot[thick,red!70!black] coordinates {
+    (0.00,0.000) (0.08,0.000) (0.16,0.000) (0.24,0.000) (0.32,0.000)
+    (0.40,0.000) (0.48,0.000) (0.56,0.000) (0.64,0.000) (0.72,0.000)
+    (0.80,0.000) (0.88,0.001) (0.96,0.038) (1.04,0.124) (1.12,0.253)
+    (1.20,0.423) (1.28,0.627) (1.36,0.859) (1.44,1.113) (1.52,1.379)
+    (1.60,1.651) (1.68,1.919) (1.76,2.177) (1.84,2.415) (1.92,2.628)
+    (2.00,2.807) (2.08,2.948) (2.16,3.046) (2.24,3.096) (2.32,3.103)
+    (2.40,3.103) (2.48,3.103) (2.56,3.103) (2.64,3.103) (2.72,3.103)
+    (2.80,3.103) (2.88,3.103) (2.96,3.103) (3.04,3.103) (3.12,3.103)
+    (3.20,3.103) (3.28,3.103) (3.36,3.103) (3.44,3.103) (3.52,3.103)
+    (3.60,3.103) (3.68,3.103) (3.76,3.103) (3.84,3.103) (3.92,3.103)
+    (4.00,3.103)};
+  \legend{$f$,$g=V_a^x(f)$,$h=g-f$}
+\end{axis}
+\end{tikzpicture}
+\caption{Jordan decomposition of $f(x)=\sin2x+0.3x$: $g$ accumulates all
+movement of $f$, $h=g-f$ accumulates only the falls; both increase, and
+$f=g-h$.}
+\label{variation:fig:jordan}
+\end{figure}
+
+\begin{corollary}[Regularity of bounded variation functions]
+\label{variation:cor:regularity}
+A function of bounded variation on $[a,b]$ is Riemann integrable, has one-sided
+limits at every point, and has at most countably many discontinuities.
+\end{corollary}
+
+\begin{proof}
+Each property holds for increasing functions
+(\cref{integral:thm:monotone,continuity:prop:monotone-limits,continuity:thm:monotone-countable})
+and passes to differences.
+\end{proof}
+
+\begin{theorem}[Variation of a $C^1$ function]
+\label{variation:thm:c1}
+If $f$ is $C^1$ on $[a,b]$, then $\TV abf=\int_a^b\abs{f'}$.
+\end{theorem}
+
+\begin{proof}
+\emph{$\le$.} For any $P$, $\abs{f(x_k)-f(x_{k-1})}=\abs{\int_{I_k}f'}\le\int_{I_k}\abs{f'}$; sum over $k$.
+
+\emph{$\ge$.} By the mean value theorem, $V(f,P)=\sum\abs{f'(t_k)}\Delta x_k$ for some
+$t_k\in I_k$: a Riemann sum of the continuous function $\abs{f'}$. As the mesh tends
+to $0$ these sums tend to $\int\abs{f'}$ (\cref{integral:thm:riemann-sums}), and each
+is $\le\TV abf$.
+\end{proof}
+
+\begin{definition}[Arc length of a graph]
+\label{variation:def:length}
+The \emph{length} of the graph of $f$ on $[a,b]$ is the supremum over partitions of
+the lengths $\Lambda(f,P)=\sum_k\sqrt{(\Delta x_k)^2+(\Delta f_k)^2}$ of inscribed polygons. The
+graph is \emph{rectifiable} if this is finite.
+\end{definition}
+
+\begin{proposition}[Rectifiable graphs]
+\label{variation:prop:length}
+The graph of $f$ is rectifiable if and only if $f$ is of bounded variation. If
+$f$ is $C^1$, its length is $\int_a^b\sqrt{1+f'(x)^2}\dd x$.
+\end{proposition}
+
+\begin{proof}
+\emph{Rectifiable.} $\abs{\Delta f_k}\le\sqrt{\Delta x_k^2+\Delta f_k^2}\le\Delta x_k+\abs{\Delta f_k}$, so
+$V(f,P)\le\Lambda(f,P)\le(b-a)+V(f,P)$.
+
+\emph{Length.} By the mean value theorem $\Lambda(f,P)=\sum\sqrt{1+f'(t_k)^2}\,\Delta x_k$, a
+Riemann sum of a continuous function. Adding points to $P$ increases
+$\Lambda(f,P)$ (triangle inequality), so the supremum equals the limit as the mesh
+tends to $0$, which is the integral.
+\end{proof}
+
+% =====================================================================
+\section{The Riemann--Stieltjes integral}
+\label{variation:sec:stieltjes}
+% =====================================================================
+
+\begin{definition}[Riemann--Stieltjes integral, increasing integrator]
+\label{variation:def:stieltjes}
+Let $\alpha$ be increasing on $[a,b]$ and $f$ bounded. For a partition $P$ put
+$\Delta\alpha_k=\alpha(x_k)-\alpha(x_{k-1})\ge0$ and
+\[
+  \Lsum(f,\alpha,P)=\sum_km_k\Delta\alpha_k,\qquad\Usum(f,\alpha,P)=\sum_kM_k\Delta\alpha_k .
+\]
+$f$ is \emph{integrable with respect to $\alpha$} if $\sup_P\Lsum(f,\alpha,P)=\inf_P\Usum(f,\alpha,P)$; the
+common value is $\int_a^bf\dd\alpha$.
+\end{definition}
+
+For $\alpha(x)=x$ this is the Riemann integral. The refinement lemma and
+Riemann's criterion (\cref{integral:lem:refinement,integral:thm:criterion})
+hold with the same proofs, since they only use $\Delta\alpha_k\ge0$.
+
+\begin{theorem}[Continuous functions are Stieltjes integrable]
+\label{variation:thm:continuous}
+Let $\alpha$ be increasing and $f$ continuous on $[a,b]$. Then $\int_a^bf\dd\alpha$ exists, and
+for every tagged partition the Riemann--Stieltjes sum
+$S(f,\alpha,P,t)=\sum_kf(t_k)\Delta\alpha_k$ tends to it as the mesh of $P$ tends to $0$.
+\end{theorem}
+
+\begin{proof}
+Let $\eps>0$ and choose $\delta$ by uniform continuity with $\abs{f(s)-f(t)}<\eps$ when
+$\abs{s-t}<\delta$. For $P$ of mesh $<\delta$, $M_k-m_k\le\eps$, so
+$\Usum(f,\alpha,P)-\Lsum(f,\alpha,P)\le\eps(\alpha(b)-\alpha(a))$. Both the integral and every sum
+$S(f,\alpha,P,t)$ lie in $[\Lsum(f,\alpha,P),\Usum(f,\alpha,P)]$, so they differ by at most
+$\eps(\alpha(b)-\alpha(a))$.
+\end{proof}
+
+\begin{definition}[Integrators of bounded variation]
+\label{variation:def:bv-integrator}
+Let $\alpha$ be of bounded variation and $f$ continuous on $[a,b]$. Write
+$\alpha=\alpha_1-\alpha_2$ with $\alpha_1,\alpha_2$ increasing (\cref{variation:thm:jordan}), and set
+$\int_a^bf\dd\alpha=\int_a^bf\dd\alpha_1-\int_a^bf\dd\alpha_2$.
+\end{definition}
+
+This does not depend on the decomposition: by \cref{variation:thm:continuous},
+$\int f\dd\alpha_i$ is the limit of the sums $S(f,\alpha_i,P,t)$, and
+$S(f,\alpha_1,P,t)-S(f,\alpha_2,P,t)=S(f,\alpha,P,t)$. So $\int f\dd\alpha$ is the limit of the
+Riemann--Stieltjes sums $S(f,\alpha,P,t)$ as the mesh tends to $0$, whatever the
+decomposition.
+
+\begin{theorem}[Properties of the Stieltjes integral]
+\label{variation:thm:properties}
+Let $f,g$ be continuous and $\alpha,\beta$ of bounded variation on $[a,b]$.
+\begin{enumerate}
+  \item $\int f\dd\alpha$ is linear in $f$ and in $\alpha$, and additive over intervals.
+  \item $\bigl|\int_a^bf\dd\alpha\bigr|\le\max\abs f\cdot\TV ab\alpha$.
+  \item If $\alpha$ is $C^1$, then $\int_a^bf\dd\alpha=\int_a^bf(x)\alpha'(x)\dd x$.
+  \item If $\alpha=\ind_{[c,b]}$ with $a<c\le b$ (a unit jump at $c$), then $\int_a^bf\dd\alpha=f(c)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All four follow from the description of $\int f\dd\alpha$ as the limit of
+$S(f,\alpha,P,t)$ as the mesh tends to $0$.
+
+(i) The sums are linear in $f$ and in $\alpha$; for additivity use partitions
+containing the intermediate point.
+
+(ii) $\abs{S(f,\alpha,P,t)}\le\max\abs f\sum\abs{\Delta\alpha_k}\le\max\abs f\cdot\TV ab\alpha$.
+
+(iii) By the mean value theorem, $\Delta\alpha_k=\alpha'(s_k)\Delta x_k$ with $s_k\in I_k$. Hence
+\[
+  \Bigl|S(f,\alpha,P,t)-\sum_kf(t_k)\alpha'(t_k)\Delta x_k\Bigr|
+  \le\max\abs f\sum_k\abs{\alpha'(s_k)-\alpha'(t_k)}\Delta x_k ,
+\]
+which tends to $0$ with the mesh by uniform continuity of $\alpha'$; and the second
+sum is a Riemann sum of $f\alpha'$, which tends to $\int f\alpha'$.
+
+(iv) Only the subinterval $I_k$ with $x_{k-1}<c\le x_k$ has $\Delta\alpha_k\ne0$, and there
+$\Delta\alpha_k=1$. So $S(f,\alpha,P,t)=f(t_k)$ with $t_k\in I_k$, which tends to $f(c)$ as the mesh
+tends to $0$, by continuity of $f$.
+\end{proof}
+
+\begin{example}[Sums as integrals]
+\label{variation:ex:sums}
+If $\alpha$ is a step function with jumps $p_1,\dots,p_m$ at points $c_1<\dots<c_m$ in
+$(a,b]$, then $\alpha=\alpha(a)+\sum_ip_i\ind_{[c_i,b]}$ and by (i) and (iv),
+$\int_a^bf\dd\alpha=\sum_ip_if(c_i)$. If moreover $\alpha$ has a $C^1$ part, the integral
+combines a sum and an ordinary integral. A single formula covers discrete,
+continuous and mixed situations.
+\end{example}
+
+\begin{theorem}[Integration by parts]
+\label{variation:thm:parts}
+If $f$ and $\alpha$ are continuous and of bounded variation on $[a,b]$, then
+\[
+  \int_a^bf\dd\alpha+\int_a^b\alpha\dd f=f(b)\alpha(b)-f(a)\alpha(a).
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: a telescoping identity.} For any partition,
+\[
+  \sum_kf(x_k)\bigl(\alpha(x_k)-\alpha(x_{k-1})\bigr)+\sum_k\alpha(x_{k-1})\bigl(f(x_k)-f(x_{k-1})\bigr)
+  =\sum_k\bigl(f(x_k)\alpha(x_k)-f(x_{k-1})\alpha(x_{k-1})\bigr),
+\]
+and the right side is $f(b)\alpha(b)-f(a)\alpha(a)$.
+
+\emph{Step 2: limits.} The first sum is $S(f,\alpha,P,t)$ with right endpoints as
+tags, the second is $S(\alpha,f,P,t')$ with left endpoints. As the mesh tends to $0$,
+they tend to $\int f\dd\alpha$ and $\int\alpha\dd f$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=5.5cm,xmin=-0.2,xmax=1.2,ymin=0,ymax=1.15,
+  axis lines=left,xtick={0,0.5,1},ytick={0.25,0.75,1}]
+  \addplot[very thick,blue!70!black,domain=-0.2:0] {0};
+  \addplot[very thick,blue!70!black,domain=0:0.5] {0.5*x};
+  \addplot[very thick,blue!70!black,domain=0.5:1] {0.5+0.5*x};
+  \addplot[very thick,blue!70!black,domain=1:1.2] {1};
+  \draw[blue!70!black,fill=white] (axis cs:0.5,0.25) circle (2pt);
+  \fill[blue!70!black] (axis cs:0.5,0.75) circle (2pt);
+  \draw[<->,red!70!black] (axis cs:0.53,0.25) -- node[right] {jump $\frac12$}
+    (axis cs:0.53,0.75);
+\end{axis}
+\end{tikzpicture}
+\caption{The distribution function $F$ of a random variable that equals $\frac12$
+with probability $\frac12$ and is otherwise uniform on $[0,1]$. Its expectation is
+$\int_0^1x\dd F=\frac12\cdot\frac12+\int_0^1x\cdot\frac12\dd x=\frac12$
+(\cref{variation:exr:expectation}).}
+\label{variation:fig:cdf}
+\end{figure}
+
+\begin{mlthread}[Distribution functions and total variation]
+For a random variable $X$ with distribution function $F(x)=P(X\le x)$, which is
+increasing, $\mathbb E[g(X)]=\int g\dd F$ for continuous $g$ (on an interval carrying all
+the mass): the Stieltjes integral handles discrete, continuous and mixed
+distributions with one formula. Total variation also appears directly in
+machine learning: the \emph{total variation regulariser} $\sum_k\abs{u_{k}-u_{k-1}}$, the
+discrete $V(u,P)$, is used in signal and image denoising because it penalises
+oscillation while allowing jumps (edges); and in one dimension the
+Wasserstein-$1$ distance between two distributions is $\int\abs{F-G}\dd x$.
+\end{mlthread}
+
+\begin{sources}
+\textbf{Sasane} and \textbf{Abbott} do not treat these topics.
+\textbf{Others.} Laczkovich \& S\'os, Chapters~17 (functions of bounded
+variation) and~18 (the Stieltjes integral); Ross, Section~35
+(Riemann--Stieltjes integrals); Zorich, Section~6.4, for arc length. Apostol's
+\emph{Mathematical Analysis}, Chapters~6--7, treats both topics in full.
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item $\TV abf$ is the supremum of $\sum\abs{\Delta f_k}$; it is additive over intervals.
+        Monotone and Lipschitz functions have bounded variation; $x\sin\frac1x$ does
+        not.
+  \item $f$ has bounded variation iff it is a difference of increasing
+        functions; then it is integrable, has one-sided limits, and countably
+        many discontinuities.
+  \item For $C^1$ functions, $\TV abf=\int\abs{f'}$ and the graph has length
+        $\int\sqrt{1+f'^2}$.
+  \item $\int f\dd\alpha$ replaces $\Delta x$ by $\Delta\alpha$; it exists for continuous $f$ and bounded
+        variation $\alpha$, equals $\int f\alpha'$ for $C^1$ integrators and a sum for step
+        integrators, and satisfies an integration by parts formula.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Computing variations]
+\label{variation:exr:compute}
+Compute (a) $\TV{-1}2{x^2}$; (b) $\TV{-1}1{\sgn}$; (c) $\TV0{2\pi}{\sin}$. (d) Show
+that Thomae's function is not of bounded variation on $[0,1]$.
+\end{exercise}
+
+\begin{exercise}[Differentiable but not of bounded variation]
+\label{variation:exr:not-bv}
+Show that $x^2\sin\frac1x$ ($0$ at $0$) is of bounded variation on $[0,1]$, but that
+$x^2\sin\frac1{x^2}$ ($0$ at $0$) is differentiable on $[0,1]$ without being of
+bounded variation.
+\end{exercise}
+
+\begin{exercise}[Products and quotients]
+\label{variation:exr:products}
+Let $f,g$ be of bounded variation on $[a,b]$. Show that $fg$ is of bounded
+variation, and that $\frac1f$ is if $\abs f\ge c>0$.
+\end{exercise}
+
+\begin{exercise}[Continuity of the variation function]
+\label{variation:exr:continuity}
+Let $f$ be of bounded variation and continuous on $[a,b]$. Show that
+$x\mapsto\TV axf$ is continuous. Deduce that $f$ is a difference of two continuous
+increasing functions.
+\end{exercise}
+
+\begin{exercise}[A catenary]
+\label{variation:exr:catenary}
+Show that the graph of $\cosh$ on $[0,a]$ has length $\sinh a$.
+\end{exercise}
+
+\begin{exercise}[Integrating against the floor function]
+\label{variation:exr:floor}
+For continuous $f$ on $[0,n]$, show that $\int_0^nf\dd\floor x=\sum_{k=1}^nf(k)$.
+\end{exercise}
+
+\begin{exercise}[A change of variable]
+\label{variation:exr:change}
+Compute $\int_0^1x\dd(x^2)$ and $\int_0^2x^2\dd\floor x$, and check
+\cref{variation:thm:parts} on $\int_0^1x\dd(x^2)$.
+\end{exercise}
+
+\begin{exercise}[Abel summation]
+\label{variation:exr:abel}
+Let $a_1,a_2,\dots$ be real, $A(t)=\sum_{n\le t}a_n$, and $f$ be $C^1$ on $[1,N]$. Show
+directly that
+$\sum_{n=1}^Na_nf(n)=A(N)f(N)-\int_1^NA(t)f'(t)\dd t$. \hint{$A$ is constant on each
+$[n,n+1)$.} Deduce $\sum_{n\le N}\frac1n=\log N+1-\int_1^N\frac{t-\floor t}{t^2}\dd t$.
+\end{exercise}
+
+\begin{exercise}[An expectation]
+\label{variation:exr:expectation}
+Let $F$ be the function of \cref{variation:fig:cdf}: $F(x)=\frac x2$ for $0\le x<\frac12$ and
+$F(x)=\frac12+\frac x2$ for $\frac12\le x\le1$. Compute $\int_0^1x\dd F$ and $\int_0^1x^2\dd F$, and
+interpret them as moments of a random variable.
+\end{exercise}
+
+\begin{exercise}[Monotone integrands]
+\label{variation:exr:monotone}
+Let $\alpha$ be continuous and increasing and $f$ increasing on $[a,b]$. Show that $f$ is
+integrable with respect to $\alpha$. Show by an example that $\int f\dd\alpha$ may fail to
+exist if $f$ and $\alpha$ jump at the same point.
+\end{exercise}

@@ -71,7 +71,7 @@ Ross and Zorich. A dash means that the textbook does not treat the topic.
 | 9 | Sequences and Series of Functions | drafted | 2.7, 3.5, 6.3 | 6 | 14–15 | — | 23–27 | — |
 | 10 | The Elementary Functions | drafted | 5.6 | 6.6 | 15 | 11 | 37 | 5.5–5.6 |
 | | **Part IV — Further Topics** | | | | | | | |
-| 11 | Bounded Variation and the Riemann–Stieltjes Integral | planned | — | — | — | 18 | 35 | — |
+| 11 | Bounded Variation and the Riemann–Stieltjes Integral | drafted | — | — | — | 17–18 | 35 | 6.4 |
 | 12 | Fourier Series | planned | — | 8.5 | 16 | — | — | — |
 | 13 | The Gamma Function and Stirling's Formula | planned | — | 8.3–8.4 | — | 15 | — | — |
 | | **Appendix** | | | | | | | |
