@@ -1,0 +1,732 @@
+% Reading guide to Abbott, Chapter 2: Sequences and Series
+\chapter{Sequences and Series}
+\label{ab2}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\toprule
+Section & Topic & The book \\
+\midrule
+2.1 & discussion: rearrangements and double sums & Section~\bookref{series:sec:rearrangements} \\
+2.2 & the limit of a sequence & Definition~\bookref{sequences:def:limit},
+  Proposition~\bookref{sequences:prop:unique} \\
+2.3 & algebraic and order limit theorems & Theorems~\bookref{sequences:thm:algebra},
+  \bookref{sequences:thm:order}, \bookref{sequences:thm:squeeze} \\
+2.4 & monotone convergence; first series; Cauchy condensation &
+  Theorem~\bookref{sequences:thm:monotone},
+  Theorem~\bookref{series:thm:condensation} \\
+2.5 & subsequences and Bolzano--Weierstrass & Theorem~\bookref{sequences:thm:bw} \\
+2.6 & the Cauchy criterion & Theorem~\bookref{sequences:thm:cauchy} \\
+2.7 & properties of series: tests, absolute convergence, rearrangements &
+  Sections~\bookref{series:sec:convergence}--\bookref{series:sec:rearrangements} \\
+2.8 & double sums and the Cauchy product & Theorem~\bookref{series:thm:cauchy-product} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Abbott does differently}
+% =====================================================================
+
+\paragraph{Series inside the sequence chapter.} Abbott develops series in the same
+chapter as sequences, using each new completeness principle (monotone
+convergence, Cauchy criterion) as soon as it is available. The book gives series
+their own chapter (\bookch{ch:series}).
+
+\paragraph{Five faces of completeness.} Abbott's exercises (2.4.4, 2.5.4, 2.6.7)
+prove the equivalence of the axiom of completeness, nested intervals (with
+Archimedes), monotone convergence, Bolzano--Weierstrass and the Cauchy
+criterion. The book states this equivalence in a key-idea box after
+Theorem~\bookref{sequences:thm:cauchy} and proves one direction in
+Exercise~\bookref{sequences:exr:mct-lub}.
+
+\paragraph{$\limsup$ as an exercise.} Abbott defines $\limsup$ in Exercise~2.4.7. The
+book gives it Section~\bookref{sequences:sec:limsup}.
+
+\paragraph{Double sums.} Abbott proves Fubini's theorem for absolutely convergent
+double series (Theorem~2.8.1) and deduces the Cauchy product. The book proves the
+Cauchy product directly by a square-minus-triangle estimate
+(Theorem~\bookref{series:thm:cauchy-product}).
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Functions used before they are defined]
+Exercises 2.2.2(c), 2.4.8(c) and 2.7.2(b) use $\sin$ and $\log$ before they are
+defined (in the book, \bookch{ch:elementary}). Only $\abs{\sin x}\le1$ and
+$\log(xy)=\log x+\log y$, with $\log$ increasing and unbounded, are needed.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\subsection*{Section 2.2}
+
+\begin{abexercise}{2.2.1}{Reversed quantifiers}
+Call $(x_n)$ \emph{vercongent} to $x$ if some $\eps>0$ satisfies $\abs{x_n-x}<\eps$ for all $n$ (from any
+$N$ on). Give examples; can a divergent sequence verconge, or verconge to two
+values? What does the definition describe?
+\end{abexercise}
+\solutionhead
+Taking $N=1$, $(x_n)$ verconges to $x$ iff $\abs{x_n-x}<\eps$ for all $n$ and some $\eps$, that is, iff
+$(x_n)$ is bounded. So $(-1)^n$ verconges to $0$ (with $\eps=2$) although it diverges, and every
+bounded sequence verconges to every real number. The definition describes
+bounded sequences.
+
+\begin{abexercise}{2.2.2}{Limits from the definition}
+(a) $\frac{2n+1}{5n+4}\to\frac25$; (b) $\frac{2n^2}{n^3+3}\to0$; (c) $\frac{\sin(n^2)}{n^{1/3}}\to0$.
+\end{abexercise}
+\solutionhead
+Let $\eps>0$. (a) $\abs{\frac{2n+1}{5n+4}-\frac25}=\frac3{5(5n+4)}<\frac3{25n}$; take $N>\frac3{25\eps}$.
+(b) $\frac{2n^2}{n^3+3}<\frac2n$; take $N>\frac2\eps$. (c) $\abs{\frac{\sin(n^2)}{n^{1/3}}}\le n^{-1/3}<\eps$ for $n>\eps^{-3}$; take
+$N>\eps^{-3}$.
+
+\begin{abexercise}{2.2.3}{Disproving statements}
+What would disprove: (a) every college has a student at least seven feet tall;
+(b) every college has a professor giving only A's and B's; (c) some college has
+only students at least six feet tall?
+\end{abexercise}
+\solutionhead
+(a) A college all of whose students are under seven feet. (b) A college in which
+every professor gives at least one student a grade other than A or B. (c) That
+every college has at least one student under six feet.
+
+\begin{abexercise}{2.2.4}{Examples}
+(a) Infinitely many ones, not converging to $1$. (b) Infinitely many ones,
+converging to something else. (c) A divergent sequence containing, for each $n$, $n$
+consecutive ones.
+\end{abexercise}
+\solutionhead
+(a) $(1,0,1,0,\dots)$. (b) Impossible: if $x_n\to a$ and infinitely many $x_n=1$, then for every
+$\eps$ some $x_n=1$ satisfies $\abs{1-a}<\eps$, so $a=1$. (c) $1,0,1,1,0,1,1,1,0,\dots$ (a zero after each run
+of ones of increasing length); it has infinitely many $0$s and $1$s, so it diverges.
+
+\begin{abexercise}{2.2.5}{Integer parts}
+Find and verify the limits of (a) $\floor{5/n}$, (b) $\floor{(12+4n)/(3n)}$; comment on ``smaller
+$\eps$ needs larger $N$''.
+\end{abexercise}
+\solutionhead
+(a) For $n\ge6$, $0<\frac5n<1$, so $a_n=0$: the limit is $0$, and $N=6$ works for every $\eps$.
+(b) $\frac{12+4n}{3n}=\frac43+\frac4n$, which lies in $(1,2)$ for $n\ge13$; so $a_n=1$ for $n\ge13$, the limit is
+$1$, and $N=13$ works for every $\eps$. For eventually constant sequences $N$ does not grow
+as $\eps$ shrinks: ``may have to be larger'' is a possibility, not a rule.
+
+\begin{abexercise}{2.2.6}{Uniqueness of limits}
+Prove that a sequence has at most one limit.
+\end{abexercise}
+\solutionhead
+See Proposition~\bookref{sequences:prop:unique}: if $a_n\to a$, $a_n\to b$ and $a\ne b$, take $\eps=\frac{\abs{a-b}}2$;
+for $n$ beyond both indices, $\abs{a-b}\le\abs{a-a_n}+\abs{a_n-b}<\abs{a-b}$.
+
+\begin{abexercise}{2.2.7}{Eventually and frequently}
+(a) Is $(-1)^n$ eventually or frequently in $\{1\}$? (b) Which implies which? (c)
+Rephrase convergence with one of these words. (d) If infinitely many terms equal $2$,
+is the sequence eventually, or frequently, in $(1.9,2.1)$?
+\end{abexercise}
+\solutionhead
+(a) Frequently, not eventually. (b) Eventually implies frequently. (c) $x_n\to x$ iff for every
+$\eps>0$ the sequence is eventually in $\ball x\eps$. (d) Frequently, yes; eventually, not
+necessarily ($2,0,2,0,\dots$).
+
+\begin{abexercise}{2.2.8}{Zero-heavy sequences}
+Call $(x_n)$ zero-heavy if some $M$ has, for every $N$, a zero among $x_N,\dots,x_{N+M}$. (a) Is
+$(0,1,0,1,\dots)$ zero-heavy? (b) Must a zero-heavy sequence have infinitely many
+zeros? (c) Conversely? (d) Negate the definition.
+\end{abexercise}
+\solutionhead
+(a) Yes, with $M=1$. (b) Yes: for every $N$ there is a zero at an index $\ge N$. (c) No: put zeros
+exactly at the squares $n=k^2$; the gaps $2k$ between them are unbounded. (d) For every $M$
+there is $N$ such that $x_n\ne0$ for all $N\le n\le N+M$.
+
+\subsection*{Section 2.3}
+
+\begin{abexercise}{2.3.1}{Square roots}
+Let $x_n\ge0$. (a) If $x_n\to0$ then $\sqrt{x_n}\to0$. (b) If $x_n\to x$ then $\sqrt{x_n}\to\sqrt x$.
+\end{abexercise}
+\solutionhead
+(a) Given $\eps$, choose $N$ with $x_n<\eps^2$ for $n\ge N$; then $\sqrt{x_n}<\eps$. (b) $x\ge0$ by the order limit
+theorem. If $x=0$ use (a). If $x>0$,
+$\abs{\sqrt{x_n}-\sqrt x}=\frac{\abs{x_n-x}}{\sqrt{x_n}+\sqrt x}\le\frac{\abs{x_n-x}}{\sqrt x}$, which is $<\eps$ once $\abs{x_n-x}<\eps\sqrt x$.
+(Book: Exercise~\bookref{sequences:exr:abs-sqrt}.)
+
+\begin{abexercise}{2.3.2}{Without the algebraic limit theorem}
+If $x_n\to2$, show from the definition that (a) $\frac{2x_n-1}3\to1$; (b) $\frac1{x_n}\to\frac12$.
+\end{abexercise}
+\solutionhead
+(a) $\abs{\frac{2x_n-1}3-1}=\frac23\abs{x_n-2}$; choose $N$ with $\abs{x_n-2}<\frac{3\eps}2$ for $n\ge N$.
+(b) Choose $N_1$ with $\abs{x_n-2}<1$ for $n\ge N_1$; then $x_n>1$ and
+$\abs{\frac1{x_n}-\frac12}=\frac{\abs{x_n-2}}{2x_n}<\frac{\abs{x_n-2}}2$. Choose $N_2$ with $\abs{x_n-2}<2\eps$; take $N=\max(N_1,N_2)$.
+
+\begin{abexercise}{2.3.3}{Squeeze theorem}
+If $x_n\le y_n\le z_n$ and $x_n,z_n\to l$, then $y_n\to l$.
+\end{abexercise}
+\solutionhead
+Given $\eps$, for $n$ large $l-\eps<x_n\le y_n\le z_n<l+\eps$. (Book:
+Theorem~\bookref{sequences:thm:squeeze}.)
+
+\begin{abexercise}{2.3.4}{Computing limits}
+For $a_n\to0$: (a) $\frac{1+2a_n}{1+3a_n-4a_n^2}$; (b) $\frac{(a_n+2)^2-4}{a_n}$; (c) $\frac{2/a_n+3}{1/a_n+5}$.
+\end{abexercise}
+\solutionhead
+(a) $\frac{1+0}{1+0-0}=1$. (b) The expression equals $a_n+4\to4$. (c) Multiply by $a_n$:
+$\frac{2+3a_n}{1+5a_n}\to2$.
+
+\begin{abexercise}{2.3.5}{Shuffled sequences}
+$(x_1,y_1,x_2,y_2,\dots)$ converges iff $(x_n)$ and $(y_n)$ converge to the same limit.
+\end{abexercise}
+\solutionhead
+If $z_k\to L$ and $\abs{z_k-L}<\eps$ for $k\ge K$, then for $n\ge K$ both $x_n=z_{2n-1}$ and $y_n=z_{2n}$ are within $\eps$ of
+$L$. Conversely, if $\abs{x_n-L}<\eps$ for $n\ge N_1$ and $\abs{y_n-L}<\eps$ for $n\ge N_2$, then $\abs{z_k-L}<\eps$ for
+$k\ge2\max(N_1,N_2)$.
+
+\begin{abexercise}{2.3.6}{}
+Find $\lim(n-\sqrt{n^2+2n})$.
+\end{abexercise}
+\solutionhead
+$n-\sqrt{n^2+2n}=\frac{-2n}{n+\sqrt{n^2+2n}}=\frac{-2}{1+\sqrt{1+2/n}}\to\frac{-2}{1+1}=-1$, using
+$\sqrt{1+2/n}\to1$ (Exercise~2.3.1).
+
+\begin{abexercise}{2.3.7}{Examples or impossibility}
+(a) Divergent $x_n,y_n$ with convergent sum. (b) $x_n$ convergent, $y_n$ divergent, sum
+convergent. (c) Convergent $b_n\ne0$ with $\frac1{b_n}$ divergent. (d) Unbounded $a_n$, convergent
+$b_n$, bounded $a_n-b_n$. (e) $a_nb_n$ and $a_n$ convergent, $b_n$ not.
+\end{abexercise}
+\solutionhead
+(a) $x_n=n$, $y_n=-n$. (b) Impossible: $y_n=(x_n+y_n)-x_n$ would converge. (c) $b_n=\frac1n$.
+(d) Impossible: $a_n=(a_n-b_n)+b_n$ is bounded. (e) $a_n=0$, $b_n=(-1)^n$.
+
+\begin{abexercise}{2.3.8}{Polynomials}
+(a) If $x_n\to x$ and $p$ is a polynomial, $p(x_n)\to p(x)$. (b) Give $f$ and $x_n\to x$ with $f(x_n)$
+convergent but not to $f(x)$.
+\end{abexercise}
+\solutionhead
+(a) By the algebraic limit theorem, $x_n^k\to x^k$ (induction on $k$), and finite linear
+combinations of convergent sequences converge to the combination of the limits.
+(b) $f=\ind_{\{0\}}$, $x_n=\frac1n$: $f(x_n)=0\to0\ne1=f(0)$.
+
+\begin{abexercise}{2.3.9}{Bounded times null}
+(a) If $(a_n)$ is bounded and $b_n\to0$, then $a_nb_n\to0$; why not use the algebraic
+limit theorem? (b) What if $b_n\to b\ne0$? (c) Use (a) for the product rule when $a=0$.
+\end{abexercise}
+\solutionhead
+(a) If $\abs{a_n}\le M$ ($M>0$), choose $N$ with $\abs{b_n}<\frac\eps M$; then $\abs{a_nb_n}<\eps$. The algebraic
+limit theorem needs both sequences to converge. (b) Then $a_nb_n$ converges iff $a_n$
+does: eventually $b_n\ne0$ and $a_n=\frac{a_nb_n}{b_n}$. (c) If $a_n\to0$ and $b_n\to b$, then $(b_n)$ is
+bounded, so $a_nb_n\to0=0\cdot b$ by (a).
+
+\begin{abexercise}{2.3.10}{True or false}
+(a) $a_n-b_n\to0$ implies $\lim a_n=\lim b_n$. (b) $b_n\to b$ implies $\abs{b_n}\to\abs b$. (c) $a_n\to a$ and
+$b_n-a_n\to0$ imply $b_n\to a$. (d) $a_n\to0$ and $\abs{b_n-b}\le a_n$ imply $b_n\to b$.
+\end{abexercise}
+\solutionhead
+(a) False: $a_n=b_n=n$ (neither limit exists). (b) True: $\bigl|\abs{b_n}-\abs b\bigr|\le\abs{b_n-b}$.
+(c) True: $b_n=(b_n-a_n)+a_n\to0+a$. (d) True: $\abs{b_n-b}\le a_n<\eps$ for large $n$.
+
+\begin{abexercise}{2.3.11}{Ces\`aro means}
+(a) If $x_n\to x$, the averages converge to $x$. (b) The converse fails.
+\end{abexercise}
+\solutionhead
+See Exercise~\bookref{sequences:exr:cesaro} and its solution: split the average
+into the first $N_1$ terms (which contribute $\frac Cn\to0$) and the rest (each within
+$\frac\eps2$). For (b), $x_n=(-1)^n$.
+
+\begin{abexercise}{2.3.12}{Inherited properties}
+If $a_n\to a$: (a) each $a_n$ an upper bound of $B$ implies $a$ is; (b) each $a_n\notin(0,1)$ implies
+$a\notin(0,1)$; (c) each $a_n$ rational implies $a$ rational?
+\end{abexercise}
+\solutionhead
+(a) True: for $b\in B$, $a_n\ge b$ for all $n$, so $a\ge b$ (order limit theorem). (b) True: if
+$a\in(0,1)$, the neighbourhood $\ball a\eps$ with $\eps=\min(a,1-a)$ lies in $(0,1)$ and contains $a_n$ for
+large $n$. (c) False: the decimal truncations $1,1.4,1.41,\dots$ of $\sqrt2$.
+
+\begin{abexercise}{2.3.13}{Iterated limits}
+(a) For $a_{mn}=\frac m{m+n}$, compute both iterated limits. With the double limit
+$\lim_{m,n}a_{mn}=a$ (for $m,n\ge N$, $\abs{a_{mn}-a}<\eps$): (b) study $\frac1{m+n}$ and $\frac{mn}{m^2+n^2}$; (c) find an
+example with a double limit but no iterated limits; (d) if the double limit is $a$
+and $\lim_na_{mn}=b_m$, then $b_m\to a$; (e) if all three exist they agree.
+\end{abexercise}
+\solutionhead
+(a) $\lim_n\lim_m\frac m{m+n}=\lim_n1=1$ and $\lim_m\lim_n\frac m{m+n}=\lim_m0=0$.
+(b) $\frac1{m+n}\le\frac1{2N}$ for $m,n\ge N$: the double limit is $0$, and both iterated limits are $0$.
+For $\frac{mn}{m^2+n^2}$, both iterated limits are $0$ (for fixed $m$ the terms tend to $0$), but there
+is no double limit: $m=n$ gives $\frac12$, while $m=N$, $n=N^2$ gives $\frac{N^3}{N^2+N^4}\to0$.
+(c) $a_{mn}=\frac{(-1)^m}n+\frac{(-1)^n}m$: $\abs{a_{mn}}\le\frac2N$ for $m,n\ge N$, so the double limit is $0$; but for
+fixed $m$, $a_{mn}$ oscillates between values near $\pm\frac1m$, so $\lim_na_{mn}$ does not exist, and
+likewise the other.
+(d) Given $\eps$, take $N$ with $\abs{a_{mn}-a}<\frac\eps2$ for $m,n\ge N$. For $m\ge N$, let $n\to\infty$:
+$\abs{b_m-a}\le\frac\eps2<\eps$.
+(e) By (d) applied to rows and (by symmetry) to columns, both iterated limits equal
+$a$.
+
+\subsection*{Section 2.4}
+
+\begin{abexercise}{2.4.1}{A recursion}
+$x_1=3$, $x_{n+1}=\frac1{4-x_n}$. (a) It converges. (b) $\lim x_{n+1}=\lim x_n$. (c) Find the limit.
+\end{abexercise}
+\solutionhead
+(a) $x_2=1$. By induction, $0<x_{n+1}\le x_n\le3$: if $0<x_n\le3$ then $4-x_n\ge1$, so $0<x_{n+1}\le1\le3$;
+and if $x_{n+1}\le x_n$, then $4-x_{n+1}\ge4-x_n>0$ and $x_{n+2}\le x_{n+1}$. Decreasing and bounded
+below: it converges (monotone convergence). (b) $(x_{n+1})$ is a subsequence (a tail).
+(c) $L=\frac1{4-L}$, so $L^2-4L+1=0$ and $L=2\pm\sqrt3$. Since $x_n\le1$ for $n\ge2$, $L=2-\sqrt3$.
+
+\begin{abexercise}{2.4.2}{Limits of recursions}
+(a) For $y_1=1$, $y_{n+1}=3-y_n$, what is wrong with ``$y=3-y$, so $y=\frac32$''? (b) For
+$y_{n+1}=3-\frac1{y_n}$, can the method be used?
+\end{abexercise}
+\solutionhead
+(a) The sequence is $1,2,1,2,\dots$, which diverges; the argument assumes a limit
+exists. (b) Yes, after proving convergence: $y_1=1$, $y_2=2$; the map $t\mapsto3-\frac1t$ is
+increasing on $(0,\infty)$, so $1\le y_n\le y_{n+1}<3$ by induction. The limit satisfies $L=3-\frac1L$,
+$L^2-3L+1=0$, and $L\ge1$ gives $L=\frac{3+\sqrt5}2$.
+
+\begin{abexercise}{2.4.3}{Nested radicals}
+(a) $\sqrt2,\sqrt{2+\sqrt2},\dots$ converges; find the limit. (b) Same for $\sqrt2,\sqrt{2\sqrt2},\dots$.
+\end{abexercise}
+\solutionhead
+(a) The limit is $2$: Exercise~\bookref{sequences:exr:recursive}. (b) $x_1=\sqrt2$, $x_{n+1}=\sqrt{2x_n}$.
+If $x_n<2$ then $x_{n+1}<2$ and $\frac{x_{n+1}}{x_n}=\sqrt{\frac2{x_n}}>1$: increasing, bounded by $2$. The limit
+satisfies $L=\sqrt{2L}$ with $L\ge\sqrt2$, so $L=2$.
+
+\begin{abexercise}{2.4.4}{Monotone convergence as an axiom}
+Without the axiom of completeness, use monotone convergence to prove (a) the
+Archimedean property, (b) nested intervals.
+\end{abexercise}
+\solutionhead
+(a) If $n\le M$ for all $n$, the increasing bounded sequence $(n)$ converges to some $L$; then
+$1=(n+1)-n\to L-L=0$: a contradiction. So for every $x$ some $n>x$; then $\frac1n<y$ for any
+$y>0$ (take $n>\frac1y$).
+(b) Let $[a_n,b_n]$ be nested. $(a_n)$ increases and is bounded by $b_1$; $(b_n)$ decreases and is
+bounded below by $a_1$; let $a=\lim a_n$. For fixed $n$, $a_k\le b_n$ for all $k$ (if $k\ge n$,
+$a_k\le b_k\le b_n$; if $k<n$, $a_k\le a_n\le b_n$), so $a\le b_n$; and $a_n\le a$. Hence $a\in\bigcap[a_n,b_n]$. (The order
+limit theorem does not use completeness.)
+
+\begin{abexercise}{2.4.5}{Square roots}
+$x_1=2$, $x_{n+1}=\frac12(x_n+\frac2{x_n})$: (a) $x_n^2\ge2$, $x_n$ decreases, $x_n\to\sqrt2$; (b) adapt to $\sqrt c$.
+\end{abexercise}
+\solutionhead
+(a) Example~\bookref{sequences:ex:babylonian}. (b) $x_{n+1}=\frac12(x_n+\frac c{x_n})$ with $x_1>0$ and
+$x_1^2\ge c$ (e.g.\ $x_1=c+1$): the same computations give $x_{n+1}^2-c=\frac14(x_n-\frac c{x_n})^2\ge0$ and
+$x_n-x_{n+1}=\frac{x_n^2-c}{2x_n}\ge0$, so $x_n\to L$ with $L^2=c$, $L>0$.
+
+\begin{abexercise}{2.4.6}{Arithmetic--geometric mean}
+(a) $\sqrt{xy}\le\frac{x+y}2$. (b) For $0\le x_1\le y_1$, $x_{n+1}=\sqrt{x_ny_n}$, $y_{n+1}=\frac{x_n+y_n}2$: both converge to
+the same limit.
+\end{abexercise}
+\solutionhead
+(a) $\frac{x+y}2-\sqrt{xy}=\frac12(\sqrt x-\sqrt y)^2\ge0$. (b) By (a), $x_n\le y_n$ for all $n$. Then
+$x_{n+1}=\sqrt{x_ny_n}\ge x_n$ and $y_{n+1}=\frac{x_n+y_n}2\le y_n$, and $x_1\le x_n\le y_n\le y_1$. Both are monotone and
+bounded, so $x_n\to x$, $y_n\to y$; and $y=\frac{x+y}2$ forces $x=y$.
+
+\begin{abexercise}{2.4.7}{Limit superior}
+For bounded $(a_n)$: (a) $y_n=\sup_{k\ge n}a_k$ converges; (b) define $\liminf$; (c)
+$\liminf\le\limsup$, sometimes strictly; (d) equality iff $\lim a_n$ exists.
+\end{abexercise}
+\solutionhead
+(a) $(y_n)$ decreases (sup over a smaller set) and is bounded below. (b)
+$\liminf a_n=\lim\inf_{k\ge n}a_k$; the infima increase and are bounded above, so the limit
+exists. (c) $\inf_{k\ge n}a_k\le y_n$; take limits. Strict for $(-1)^n$: $-1<1$. (d)
+Proposition~\bookref{sequences:prop:limsup}(iii): if $a_n\to a$, given $\eps$ the tails lie in
+$(a-\eps,a+\eps)$, so both $y_n$ and the tail infima are within $\eps$ of $a$; conversely, the
+squeeze theorem with $\inf_{k\ge n}a_k\le a_n\le y_n$.
+
+\begin{abexercise}{2.4.8}{Partial sums}
+(a) $\sum\frac1{2^n}$; (b) $\sum\frac1{n(n+1)}$; (c) $\sum\log\frac{n+1}n$.
+\end{abexercise}
+\solutionhead
+(a) $s_n=1-2^{-n}\to1$. (b) $s_n=1-\frac1{n+1}\to1$. (c) $s_n=\log(n+1)\to\infty$: divergent.
+
+\begin{abexercise}{2.4.9}{Condensation, other direction}
+If $\sum2^nb_{2^n}$ diverges (with $b_n\ge0$ decreasing), so does $\sum b_n$.
+\end{abexercise}
+\solutionhead
+Grouping in blocks ending at powers of $2$ and bounding each term by the last term
+of its block, $s_{2^k}\ge\frac12(b_1+2b_2+\dots+2^kb_{2^k})$ (Step~2 of the proof of
+Theorem~\bookref{series:thm:condensation}). The right side is unbounded, hence so is
+$(s_n)$.
+
+\begin{abexercise}{2.4.10}{Infinite products}
+For $\prod(1+a_n)$ with $a_n\ge0$: (a) partial products for $a_n=\frac1n$; first terms for $a_n=\frac1{n^2}$. (b)
+The product converges iff $\sum a_n$ does (use $1+x\le3^x$).
+\end{abexercise}
+\solutionhead
+(a) $\prod_{n\le m}\frac{n+1}n=m+1\to\infty$. For $a_n=\frac1{n^2}$: $2,\ 2.5,\ 2.78,\ 2.95,\ 3.07,\dots$, increasing
+slowly; the conjecture is convergence (to $\frac{\sinh\pi}\pi\approx3.68$).
+(b) The partial products $p_m$ increase. Expanding, $p_m\ge1+\sum_{n\le m}a_n$; so if $p_m$
+converges, the partial sums are bounded. Conversely,
+$1+x\le e^x\le3^x$ for $x\ge0$, so $p_m\le3^{\sum_{n\le m}a_n}\le3^{\sum a_n}$, bounded; monotone convergence.
+
+\subsection*{Section 2.5}
+
+\begin{abexercise}{2.5.1}{Subsequences}
+(a) A bounded subsequence with no convergent sub-subsequence. (b) No term $0$ or $1$,
+but subsequences converging to both. (c) Subsequences converging to every $\frac1k$.
+(d) The same, and to nothing else.
+\end{abexercise}
+\solutionhead
+(a) Impossible (Bolzano--Weierstrass). (b) $\frac12,\frac12,\frac13,\frac23,\frac14,\frac34,\dots$ (alternating $\frac1{k}$ and
+$1-\frac1k$). (c) $1;\ 1,\frac12;\ 1,\frac12,\frac13;\dots$, which contains each $\frac1k$ infinitely often. (d)
+Impossible: choosing increasing indices $n_k$ with $\abs{x_{n_k}-\frac1k}<\frac1k$ gives a subsequence
+converging to $0$, which is not in the set.
+
+\begin{abexercise}{2.5.2}{True or false}
+(a) If every proper subsequence converges, so does the sequence. (b) A divergent
+subsequence forces divergence. (c) A bounded divergent sequence has two
+subsequences with different limits. (d) A monotone sequence with a convergent
+subsequence converges.
+\end{abexercise}
+\solutionhead
+(a) True: $(x_2,x_3,\dots)$ converges, so $(x_n)$ does. (b) True: subsequences of convergent
+sequences converge. (c) True: some $x_{n_k}\to a$ (BW); as $x_n\not\to a$, there are $\eps>0$ and a
+subsequence staying at distance $\ge\eps$ from $a$; it has a convergent sub-subsequence,
+with limit $b$, $\abs{b-a}\ge\eps$. (d) True: say $(x_n)$ increases and $x_{n_k}\to L$. For each $n$,
+$x_n\le x_{n_k}$ when $n_k\ge n$, so $x_n\le L$; and for $n\ge n_K$ (where $x_{n_K}>L-\eps$),
+$L-\eps<x_n\le L$.
+
+\begin{abexercise}{2.5.3}{Associativity}
+(a) Regrouping a convergent series does not change its sum. (b) Why does this not
+contradict $(-1+1)+(-1+1)+\cdots=0\ne-1=-1+(1-1)+\cdots$?
+\end{abexercise}
+\solutionhead
+(a) The partial sums of the grouped series are $s_{n_1},s_{n_2},\dots$, a subsequence of
+$(s_n)$. (b) $\sum(-1)^n$ diverges; the proof needs convergence.
+
+\begin{abexercise}{2.5.4}{Nested intervals imply completeness}
+Assuming nested intervals and $2^{-n}\to0$, prove the axiom of completeness. Why is
+$2^{-n}\to0$ assumed?
+\end{abexercise}
+\solutionhead
+Let $E$ be non-empty and bounded above; pick $e\in E$, $a_1=e-1$ (not an upper bound) and
+an upper bound $b_1$. Bisect: keep the half $[a_{n+1},b_{n+1}]$ whose left end is not an upper
+bound and whose right end is. The intervals are nested with length
+$(b_1-a_1)2^{1-n}\to0$; let $x$ be in all of them. If $e'\in E$ with $e'>x$, some $b_n<e'$ (as $b_n-x\to0$),
+contradicting that $b_n$ is an upper bound; so $x$ is an upper bound. If $u<x$, some
+$a_n>u$, and $a_n$ is not an upper bound, so some $e'\in E$ exceeds $u$. Hence $x=\sup E$. The
+fact $2^{-n}\to0$ is equivalent to the Archimedean property, which was proved from
+completeness; assuming it avoids circularity (and it cannot be dropped:
+non-Archimedean fields have nested intervals with empty intersection only
+through infinitesimal lengths).
+
+\begin{abexercise}{2.5.5}{}
+If $(a_n)$ is bounded and all its convergent subsequences have limit $a$, then $a_n\to a$.
+\end{abexercise}
+\solutionhead
+Otherwise some $\eps>0$ and subsequence satisfy $\abs{a_{n_k}-a}\ge\eps$. It is bounded, so by
+Bolzano--Weierstrass it has a convergent subsequence, whose limit $b$ satisfies
+$\abs{b-a}\ge\eps$: a contradiction.
+
+\begin{abexercise}{2.5.6}{}
+Show that $b^{1/n}$ converges for $b\ge0$ and find the limit.
+\end{abexercise}
+\solutionhead
+For $b=0$ the limit is $0$; for $b=1$ it is $1$. If $b>1$, $b^{1/n}$ decreases and is $\ge1$, so it
+converges to some $L\ge1$; the subsequence $b^{1/(2n)}=\sqrt{b^{1/n}}$ tends to $L$ and to $\sqrt L$
+(Exercise~2.3.1), so $L=\sqrt L$, $L=1$. If $0<b<1$, $b^{1/n}$ increases and is $\le1$, with limit
+$L\ge b>0$, and the same argument gives $L=1$.
+
+\begin{abexercise}{2.5.7}{}
+Show $b^n\to0$ iff $-1<b<1$.
+\end{abexercise}
+\solutionhead
+If $\abs b<1$, $\abs{b^n}=\abs b^n\to0$ (Example~2.5.3, or
+Proposition~\bookref{sequences:prop:standard}), so $b^n\to0$. If $\abs b\ge1$, $\abs{b^n}\ge1$ for all $n$.
+
+\begin{abexercise}{2.5.8}{Peak terms}
+(a) Sequences with zero, one, two, and infinitely many peaks (the last not
+monotone). (b) Every sequence has a monotone subsequence; deduce
+Bolzano--Weierstrass.
+\end{abexercise}
+\solutionhead
+(a) $x_n=n$: no peaks. $2,0,\frac12,\frac23,\frac34,\dots$: one peak. $3,2,0,\frac12,\frac23,\dots$: two peaks.
+$1,0,\frac12,0,\frac13,0,\dots$: the terms $\frac1k$ are peaks; not monotone. (b)
+Exercise~\bookref{sequences:exr:peaks}.
+
+\begin{abexercise}{2.5.9}{}
+For bounded $(a_n)$ and $S=\{x: x<a_n\text{ for infinitely many }n\}$, some subsequence tends to
+$s=\sup S$.
+\end{abexercise}
+\solutionhead
+$S$ is non-empty (it contains $m-1$ for a lower bound $m$) and bounded by an upper bound $M$
+of the sequence. Fix $k$. Since $s-\frac1k$ is not an upper bound of $S$, some $x\in S$ exceeds it,
+so $a_n>s-\frac1k$ for infinitely many $n$. Since $s+\frac1k\notin S$, $a_n>s+\frac1k$ for only finitely many
+$n$. So infinitely many $n$ satisfy $\abs{a_n-s}\le\frac1k$; choose $n_k>n_{k-1}$ among them. Then
+$a_{n_k}\to s$.
+
+\subsection*{Section 2.6}
+
+\begin{abexercise}{2.6.1}{}
+Convergent sequences are Cauchy.
+\end{abexercise}
+\solutionhead
+Theorem~\bookref{sequences:thm:cauchy}: $\abs{x_m-x_n}\le\abs{x_m-x}+\abs{x-x_n}<\eps$ for $m,n\ge N$, where
+$\abs{x_n-x}<\frac\eps2$ for $n\ge N$.
+
+\begin{abexercise}{2.6.2}{Examples}
+(a) A non-monotone Cauchy sequence. (b) A Cauchy sequence with an unbounded
+subsequence. (c) A divergent monotone sequence with a Cauchy subsequence. (d)
+An unbounded sequence with a Cauchy subsequence.
+\end{abexercise}
+\solutionhead
+(a) $\frac{(-1)^n}n$. (b) Impossible: Cauchy sequences are bounded. (c) Impossible: a Cauchy
+subsequence converges, and a monotone sequence with a convergent subsequence
+converges (Exercise~2.5.2(d)). (d) $1,0,2,0,3,0,\dots$.
+
+\begin{abexercise}{2.6.3}{Sums and products of Cauchy sequences}
+Prove directly that $(x_n+y_n)$ and $(x_ny_n)$ are Cauchy.
+\end{abexercise}
+\solutionhead
+(a) $\abs{(x_n+y_n)-(x_m+y_m)}\le\abs{x_n-x_m}+\abs{y_n-y_m}$; take $N$ for $\frac\eps2$ for both. (b) Cauchy
+sequences are bounded, say by $M>0$; then
+$\abs{x_ny_n-x_my_m}\le\abs{x_n}\abs{y_n-y_m}+\abs{y_m}\abs{x_n-x_m}\le M(\abs{y_n-y_m}+\abs{x_n-x_m})$; take $N$ for $\frac\eps{2M}$.
+
+\begin{abexercise}{2.6.4}{Which are Cauchy?}
+For Cauchy $(a_n),(b_n)$: (a) $\abs{a_n-b_n}$; (b) $(-1)^na_n$; (c) $\floor{a_n}$.
+\end{abexercise}
+\solutionhead
+(a) Cauchy: $\bigl|\abs{a_n-b_n}-\abs{a_m-b_m}\bigr|\le\abs{a_n-a_m}+\abs{b_n-b_m}$. (b) Not always: $a_n=1$. (c)
+Not always: $a_n=1+\frac{(-1)^n}n$ gives $\floor{a_n}=1,0,1,0,\dots$ (from $n=2$ on).
+
+\begin{abexercise}{2.6.5}{Pseudo-Cauchy}
+Call $(s_n)$ pseudo-Cauchy if $\abs{s_{n+1}-s_n}\to0$. Which is true: (i) pseudo-Cauchy sequences are
+bounded; (ii) sums of pseudo-Cauchy sequences are pseudo-Cauchy?
+\end{abexercise}
+\solutionhead
+(i) False: $s_n=\sqrt n$ (Exercise~\bookref{sequences:exr:not-cauchy}). (ii) True:
+\[\abs{(x_{n+1}+y_{n+1})-(x_n+y_n)}\le\abs{x_{n+1}-x_n}+\abs{y_{n+1}-y_n}.\]
+
+\begin{abexercise}{2.6.6}{Quasi-increasing sequences}
+$(a_n)$ is quasi-increasing if for every $\eps$ there is $N$ with $a_n>a_m-\eps$ for $n>m\ge N$. (a) An
+example not eventually monotone; (b) a divergent one, not eventually monotone;
+(c) is there a monotone convergence theorem for them?
+\end{abexercise}
+\solutionhead
+(a) $a_n=\frac{(-1)^n}n$: for $n>m\ge N$, $a_n-a_m\ge-\frac1n-\frac1m>-\frac2N$.
+(b) $a_n=\sum_{k\le n}\frac1k+\frac{(-1)^n}n$: for $n>m$, $a_n-a_m\ge-\frac1n-\frac1m>-\frac2m$, so it is
+quasi-increasing; it tends to $\infty$; and $a_{n+1}-a_n=\frac1{n+1}(1+(-1)^{n+1})-\frac{(-1)^n}n$ is $-\frac1n<0$ for even $n$
+and positive for odd $n$, so it is not eventually monotone.
+(c) Yes: a bounded quasi-increasing sequence converges. Let $L=\limsup a_n$ and
+$\eps>0$; take $N$ from the definition. Infinitely many terms exceed $L-\eps$, so some $m\ge N$
+has $a_m>L-\eps$, and then $a_n>a_m-\eps>L-2\eps$ for $n>m$. Also $a_n<L+\eps$ for large $n$ (the tail
+suprema tend to $L$). So $\abs{a_n-L}<2\eps$ eventually.
+
+\begin{abexercise}{2.6.7}{Closing the circle}
+(a) Prove monotone convergence from Bolzano--Weierstrass without Archimedes. (b)
+Prove Bolzano--Weierstrass from the Cauchy criterion; where is Archimedes used?
+(c) Why can completeness not follow from Archimedes?
+\end{abexercise}
+\solutionhead
+(a) Let $(x_n)$ increase, bounded. By BW, $x_{n_k}\to L$. As in Exercise~2.5.2(d) (whose proof uses
+only the order limit theorem), $x_n\le L$ for all $n$, and $L-\eps<x_{n_K}\le x_n\le L$ for $n\ge n_K$.
+(b) For bounded $(x_n)\subseteq[-M,M]$, bisect, keeping halves containing infinitely many
+terms, and pick $x_{n_k}\in I_k$ with $n_k$ increasing. For $k,l\ge K$, $\abs{x_{n_k}-x_{n_l}}\le\abs{I_K}=\frac{2M}{2^{K-1}}$. To
+make this small one needs $2^{-K}\to0$, the Archimedean property. Then $(x_{n_k})$ is Cauchy, hence
+convergent. (c) $\Q$ is Archimedean but not complete.
+
+\subsection*{Section 2.7}
+
+\begin{abexercise}{2.7.1}{Three proofs of the alternating series test}
+For $a_n\downarrow0$ and $s_n=a_1-a_2+\cdots\pm a_n$: (a) $(s_n)$ is Cauchy; (b) use nested intervals;
+(c) use monotone convergence on $(s_{2n})$, $(s_{2n+1})$.
+\end{abexercise}
+\solutionhead
+(a) For $n>m$, $\abs{s_n-s_m}=a_{m+1}-a_{m+2}+a_{m+3}-\cdots\pm a_n$; grouping in pairs shows this is
+$\ge0$, and grouping after the first term shows it is $\le a_{m+1}$. As $a_{m+1}\to0$, $(s_n)$ is
+Cauchy.
+(b) The intervals $I_n=[s_{2n},s_{2n-1}]$ are nested ($s_{2n}\le s_{2n+2}\le s_{2n+1}\le s_{2n-1}$) with lengths
+$a_{2n}\to0$; their common point $S$ satisfies $\abs{s_k-S}\le a_{2n}$ for $k\ge2n$, so $s_k\to S$.
+(c) $(s_{2n})$ increases, $(s_{2n+1})$ decreases, $s_2\le s_{2n}\le s_{2n+1}\le s_1$; both converge, and their
+difference $a_{2n+1}\to0$. See Theorem~\bookref{series:thm:alternating}.
+
+\begin{abexercise}{2.7.2}{Convergence}
+(a) $\sum\frac1{2^n+n}$; (b) $\sum\frac{\sin n}{n^2}$; (c) $1-\frac34+\frac46-\frac58+\cdots$; (d) $1+\frac12-\frac13+\frac14+\frac15-\frac16+\cdots$;
+(e) $1-\frac1{2^2}+\frac13-\frac1{4^2}+\cdots$.
+\end{abexercise}
+\solutionhead
+(a) Converges: $\le2^{-n}$. (b) Converges absolutely: $\le\frac1{n^2}$. (c) Diverges: the terms
+$\pm\frac{n+1}{2n}$ do not tend to $0$. (d) Diverges: each group of three,
+$\frac1{3k-2}+\frac1{3k-1}-\frac1{3k}$, is $\ge\frac1{3k}$, so $s_{3k}\ge\frac13\sum_{j\le k}\frac1j$ is unbounded. (e) Diverges:
+$s_{2k}=\sum_{j\le k}\frac1{2j-1}-\sum_{j\le k}\frac1{(2j)^2}$, where the first sum is unbounded and the second
+is bounded.
+
+\begin{abexercise}{2.7.3}{Comparison test, two proofs}
+If $0\le a_n\le b_n$ and $\sum b_n$ converges, so does $\sum a_n$: (a) by the Cauchy criterion; (b) by
+monotone convergence.
+\end{abexercise}
+\solutionhead
+(a) $\sum_{k=m+1}^na_k\le\sum_{k=m+1}^nb_k<\eps$ for $n>m\ge N$. (b) The partial sums of $\sum a_n$ increase and are
+bounded by $\sum b_n$.
+
+\begin{abexercise}{2.7.4}{Examples}
+(a) Divergent $\sum x_n$, $\sum y_n$ with $\sum x_ny_n$ convergent. (b) Convergent $\sum x_n$, bounded $y_n$, divergent
+$\sum x_ny_n$. (c) $\sum x_n$, $\sum(x_n+y_n)$ convergent, $\sum y_n$ divergent. (d) $0\le x_n\le\frac1n$ with $\sum(-1)^nx_n$
+divergent.
+\end{abexercise}
+\solutionhead
+(a) $x_n=y_n=\frac1n$. (b) $x_n=\frac{(-1)^n}n$, $y_n=(-1)^n$. (c) Impossible: $\sum y_n=\sum(x_n+y_n)-\sum x_n$. (d)
+$x_n=\frac1n$ for even $n$, $0$ for odd $n$: the series is $\sum_k\frac1{2k}=\infty$.
+
+\begin{abexercise}{2.7.5}{$p$-series}
+Prove that $\sum\frac1{n^p}$ converges iff $p>1$.
+\end{abexercise}
+\solutionhead
+Corollary~\bookref{series:cor:p-series}: by condensation, compare with $\sum(2^{1-p})^n$, a
+geometric series converging iff $p>1$ (for $p\le0$ the terms do not tend to $0$).
+
+\begin{abexercise}{2.7.6}{Subvergent series}
+Call $\sum a_n$ subvergent if some subsequence of partial sums converges. True or
+false: (a) $(a_n)$ bounded implies subvergence; (b) convergent implies subvergent;
+(c) $\sum\abs{a_n}$ subvergent implies $\sum a_n$ subvergent; (d) subvergence implies $(a_n)$ has a
+convergent subsequence.
+\end{abexercise}
+\solutionhead
+(a) False: $a_n=1$. (b) True. (c) True: the partial sums of $\sum\abs{a_n}$ increase, so a
+convergent subsequence makes them bounded; then $\sum\abs{a_n}$ converges, $\sum a_n$ converges,
+and it subverges. (d) False: $1,-1,2,-2,3,-3,\dots$ has $s_{2k}=0$, but $\abs{a_n}\to\infty$.
+
+\begin{abexercise}{2.7.7}{}
+(a) If $a_n>0$ and $na_n\to l\ne0$, then $\sum a_n$ diverges. (b) If $a_n>0$ and $n^2a_n$ converges,
+$\sum a_n$ converges.
+\end{abexercise}
+\solutionhead
+(a) $l>0$, and $na_n>\frac l2$ for large $n$, so $a_n>\frac l{2n}$: divergence by comparison with the
+harmonic series. (b) $n^2a_n\le M$, so $a_n\le\frac M{n^2}$.
+
+\begin{abexercise}{2.7.8}{True or false}
+(a) $\sum a_n$ absolutely convergent implies $\sum a_n^2$ absolutely convergent. (b) $\sum a_n$ convergent
+and $(b_n)$ convergent imply $\sum a_nb_n$ convergent. (c) $\sum a_n$ conditionally convergent
+implies $\sum n^2a_n$ divergent.
+\end{abexercise}
+\solutionhead
+(a) True: eventually $\abs{a_n}\le1$, so $a_n^2\le\abs{a_n}$. (b) False: $a_n=b_n=\frac{(-1)^n}{\sqrt n}$. (c) True: if
+$\sum n^2a_n$ converged, $n^2a_n\to0$, so $\abs{a_n}\le\frac1{n^2}$ eventually and $\sum a_n$ would converge
+absolutely.
+
+\begin{abexercise}{2.7.9}{Ratio test}
+If $\abs{\frac{a_{n+1}}{a_n}}\to r<1$: (a) for $r<r'<1$, $\abs{a_{n+1}}\le r'\abs{a_n}$ eventually; (b) $\sum\abs{a_N}(r')^n$
+converges; (c) $\sum\abs{a_n}$ converges.
+\end{abexercise}
+\solutionhead
+(a) Take $\eps=r'-r$ in the definition of the limit. (b) It is geometric with ratio $r'<1$.
+(c) By induction $\abs{a_n}\le\abs{a_N}(r')^{n-N}$ for $n\ge N$; compare with (b) (up to the constant
+$(r')^{-N}$). See Theorem~\bookref{series:thm:ratio}.
+
+\begin{abexercise}{2.7.10}{Infinite products}
+(a) Does $\frac21\cdot\frac32\cdot\frac54\cdot\frac98\cdot\frac{17}{16}\cdots$ converge? (b) Does $\frac12\cdot\frac34\cdot\frac56\cdots$ converge, and to $0$?
+(c) The Wallis product converges.
+\end{abexercise}
+\solutionhead
+(a) It is $\prod_{n\ge0}(1+2^{-n})$, which converges by Exercise~2.4.10 since $\sum2^{-n}<\infty$.
+(b) The partial products $p_m$ are positive and decreasing, so they converge. Since
+$\frac{2n-1}{2n}<\frac{2n}{2n+1}$, $p_m^2<\prod_{n\le m}\frac{2n-1}{2n}\cdot\frac{2n}{2n+1}=\frac1{2m+1}$, so $p_m\to0$. (c) The factors are
+$\frac{(2n)^2}{(2n-1)(2n+1)}=1+\frac1{4n^2-1}$, and $\sum\frac1{4n^2-1}<\infty$. (Its value is $\frac\pi2$:
+Theorem~\bookref{gamma:thm:wallis}.)
+
+\begin{abexercise}{2.7.11}{}
+Find divergent $\sum a_n$, $\sum b_n$ with $\sum\min(a_n,b_n)$ convergent, even with $(a_n)$, $(b_n)$ positive
+and decreasing.
+\end{abexercise}
+\solutionhead
+Let $\sigma(n)=\frac1{n^2}$. Choose $0=N_0<N_1<N_2<\cdots$ with $N_k-N_{k-1}\ge(N_{k-1}+1)^2$, and let
+$c_k=\sigma(N_{k-1}+1)$. On the block $N_{k-1}<n\le N_k$, put $a_n=c_k$, $b_n=\sigma(n)$ if $k$ is odd, and
+$a_n=\sigma(n)$, $b_n=c_k$ if $k$ is even. Both sequences decrease: inside a block they are
+constant or decreasing; at a block boundary, $c_k=\sigma(N_{k-1}+1)\le\sigma(n)$ for every $n$ of the
+previous block, and $\sigma(n)\le c_k$ for every $n$ of the next block. Each constant block
+contributes $(N_k-N_{k-1})c_k\ge1$, so both series diverge. But $\min(a_n,b_n)=\sigma(n)$, since
+$c_k\ge\sigma(n)$ on block $k$; and $\sum\frac1{n^2}<\infty$.
+
+\begin{abexercise}{2.7.12}{Summation by parts}
+With $s_n=x_1+\dots+x_n$, $s_0=0$, show
+$\sum_{j=m}^nx_jy_j=s_ny_{n+1}-s_{m-1}y_m+\sum_{j=m}^ns_j(y_j-y_{j+1})$.
+\end{abexercise}
+\solutionhead
+$\sum_{j=m}^n(s_j-s_{j-1})y_j=\sum_{j=m}^ns_jy_j-\sum_{j=m-1}^{n-1}s_jy_{j+1}
+=s_ny_{n+1}-s_{m-1}y_m+\sum_{j=m}^ns_j(y_j-y_{j+1})$, after adding and subtracting $s_ny_{n+1}$.
+
+\begin{abexercise}{2.7.13}{Abel's test}
+If $\sum x_k$ converges and $y_1\ge y_2\ge\cdots\ge0$, then $\sum x_ky_k$ converges: (a)
+$\sum_{k\le n}x_ky_k=s_ny_{n+1}+\sum_{k\le n}s_k(y_k-y_{k+1})$; (b) conclude.
+\end{abexercise}
+\solutionhead
+(a) Exercise~2.7.12 with $m=1$. (b) $(s_k)$ converges, so $\abs{s_k}\le M$; then
+\[\textstyle\sum\abs{s_k(y_k-y_{k+1})}\le M\sum(y_k-y_{k+1})\le My_1,\]
+so the series converges absolutely. Also $(y_n)$
+decreases and is bounded below, so it converges, and $s_ny_{n+1}$ converges. Both
+terms of (a) converge.
+
+\begin{abexercise}{2.7.14}{Dirichlet's test}
+If the partial sums of $\sum x_k$ are bounded and $y_k\downarrow0$, then $\sum x_ky_k$ converges. (a)
+Compare with Abel's test and prove it. (b) Deduce the alternating series test.
+\end{abexercise}
+\solutionhead
+(a) Now $(s_k)$ is only bounded, but $y_k\to0$. In (a) of Exercise~2.7.13, $s_ny_{n+1}\to0$
+(bounded times null), and $\sum s_k(y_k-y_{k+1})$ still converges absolutely by the same
+estimate. (b) Take $x_k=(-1)^{k+1}$, whose partial sums are $0$ or $1$. (Book:
+Exercise~\bookref{series:exr:dirichlet}.)
+
+\subsection*{Section 2.8}
+
+\begin{abexercise}{2.8.1}{}
+For the array $a_{ij}=2^{i-j}$ ($j>i$), $-1$ ($j=i$), $0$ ($j<i$), compute $\lim_ns_{nn}$ for the square
+partial sums $s_{nn}=\sum_{i,j\le n}a_{ij}$.
+\end{abexercise}
+\solutionhead
+Row $i\le n$ contributes $-1+\sum_{j=i+1}^n2^{i-j}=-1+(1-2^{i-n})=-2^{i-n}$. Summing over $i$,
+$s_{nn}=-\sum_{i=1}^n2^{i-n}=-(2-2^{1-n})\to-2$. This is the column-first value; the row-first
+value is $0$.
+
+\begin{abexercise}{2.8.2}{}
+If $\sum_i\sum_j\abs{a_{ij}}$ converges (as an iterated series), so does $\sum_i\sum_ja_{ij}$.
+\end{abexercise}
+\solutionhead
+Each row $\sum_ja_{ij}$ converges absolutely, to some $r_i$ with $\abs{r_i}\le b_i=\sum_j\abs{a_{ij}}$; then $\sum r_i$
+converges absolutely by comparison with $\sum b_i$.
+
+\begin{abexercise}{2.8.3}{}
+With $t_{mn}=\sum_{i\le m,j\le n}\abs{a_{ij}}$: (a) $(t_{nn})$ converges; (b) $(s_{nn})$ converges.
+\end{abexercise}
+\solutionhead
+(a) $(t_{nn})$ increases and $t_{nn}\le\sum_{i\le n}b_i\le\sum_ib_i$. (b) For $n>m$, $s_{nn}-s_{mm}$ is a sum over the
+indices in $[1,n]^2\setminus[1,m]^2$, so $\abs{s_{nn}-s_{mm}}\le t_{nn}-t_{mm}$; $(t_{nn})$ is Cauchy, hence so is $(s_{nn})$.
+
+\begin{abexercise}{2.8.4}{}
+With $B=\sup t_{mn}$ and $S=\lim s_{nn}$: (a) $B-\frac\eps2<t_{mn}\le B$ for $m,n\ge N_1$; (b) $\abs{s_{mn}-S}<\eps$ for
+$m,n\ge N$.
+\end{abexercise}
+\solutionhead
+(a) Some $t_{m_0n_0}>B-\frac\eps2$, and $t_{mn}$ increases in each index; take $N_1=\max(m_0,n_0)$.
+(b) Take $N=N_1$. For $m,n,k\ge N_1$, $s_{mn}-s_{kk}$ is a signed sum of terms $a_{ij}$ with $(i,j)\notin[1,N_1]^2$
+and $i,j\le M=\max(m,n,k)$, so $\abs{s_{mn}-s_{kk}}\le t_{MM}-t_{N_1N_1}<\frac\eps2$. Letting $k\to\infty$,
+$\abs{s_{mn}-S}\le\frac\eps2<\eps$.
+
+\begin{abexercise}{2.8.5}{}
+(a) For $m\ge N$, $\abs{r_1+\dots+r_m-S}\le\eps$; conclude $\sum_i\sum_ja_{ij}=S$. (b) The column-first
+sum is also $S$.
+\end{abexercise}
+\solutionhead
+(a) For fixed $m$, $s_{mn}=\sum_{i\le m}\sum_{j\le n}a_{ij}\to r_1+\dots+r_m$ as $n\to\infty$; since $\abs{s_{mn}-S}<\eps$ for
+$n\ge N$, the limit satisfies $\abs{r_1+\dots+r_m-S}\le\eps$. So $\sum r_i=S$. (b) Each column converges
+absolutely: $\sum_{i\le m}\abs{a_{ij}}\le t_{mj}\le B$. Call its sum $c_j$; then for fixed $n$,
+$s_{mn}\to c_1+\dots+c_n$ as $m\to\infty$, and the same argument gives $\sum c_j=S$.
+
+\begin{abexercise}{2.8.6}{Diagonal sums}
+With $d_k=\sum_{i+j=k}a_{ij}$: (a) $\sum d_k$ converges absolutely; (b) $\sum d_k=S$.
+\end{abexercise}
+\solutionhead
+(a) $\sum_{k\le K}\abs{d_k}\le\sum_{i+j\le K}\abs{a_{ij}}\le t_{KK}\le B$. (b) Let $D_K=\sum_{k\le K}d_k=\sum_{i+j\le K}a_{ij}$. For $K\ge2N_1$
+the triangle $\{i+j\le K\}$ contains $[1,N_1]^2$ and lies in $[1,K]^2$, so as in 2.8.4,
+$\abs{D_K-s_{N_1N_1}}\le B-t_{N_1N_1}<\frac\eps2$, and $\abs{s_{N_1N_1}-S}\le\frac\eps2$. So $D_K\to S$.
+
+\begin{abexercise}{2.8.7}{Cauchy product}
+If $\sum a_i=A$ and $\sum b_j=B$ converge absolutely, then (a) $\sum_i\sum_j\abs{a_ib_j}$ converges and (b) all
+ways of summing $a_ib_j$, including the Cauchy product, give $AB$.
+\end{abexercise}
+\solutionhead
+(a) $\sum_j\abs{a_ib_j}=\abs{a_i}\sum_j\abs{b_j}$, and $\sum_i\abs{a_i}\sum_j\abs{b_j}<\infty$. (b)
+$s_{nn}=\bigl(\sum_{i\le n}a_i\bigr)\bigl(\sum_{j\le n}b_j\bigr)\to AB$; by Theorem~2.8.1 and Exercise~2.8.6 the
+iterated sums and $\sum d_k$ all equal $\lim s_{nn}=AB$. (Book:
+Theorem~\bookref{series:thm:cauchy-product}.)
