@@ -63,11 +63,11 @@ applications.
 % =====================================================================
 
 \begin{pitfall}[Differentiation under the integral sign]
-Exercises 5.42 and~5.17 use differentiation under the integral sign
-formally. Justifying it needs uniform convergence of difference quotients
-(compare Theorem~\bookref{function-series:thm:integral}); in Exercise~5.17,
-where the integrand is continuous in both variables, one can instead expand
-$\sin(\lambda(x-t))$ by the addition formula and use the fundamental theorem.
+Exercise~5.42 uses differentiation under the integral sign formally (it says
+so). Justifying it needs uniform convergence of difference quotients (compare
+Theorem~\bookref{function-series:thm:integral}). In Exercise~5.17 one might be tempted to
+do the same; Sasane's solution avoids it by expanding $\sin(\lambda(x-t))$ with the
+addition formula and using the fundamental theorem.
 \end{pitfall}
 
 \begin{pitfall}[The Dirac ``function'']
@@ -91,14 +91,17 @@ No. & What is asked & In the book \\
 5.2 & $x$ on the rationals, $0$ elsewhere, is not integrable & Example~\bookref{integral:ex:dirichlet} \\
 5.3 & a discontinuous integrable function; $C[a,b]\subsetneq RI[a,b]$ & Exercise~\bookref{integral:exr:finite-change} \\
 5.4 & true or false: integrability versus continuity & Theorem~\bookref{integral:thm:lebesgue} \\
-5.5 & Riemann sums converge as the mesh tends to $0$ & Theorem~\bookref{integral:thm:riemann-sums} \\
+5.5 & true or false: mesh, refinements and the size of upper and lower sums &
+  Lemma~\bookref{integral:lem:refinement} \\
 5.6 & domain additivity & Theorem~\bookref{integral:thm:properties} \\
 5.7 & one (then finitely many) discontinuities do not spoil integrability &
   Exercise~\bookref{integral:exr:finite-change} \\
-5.8, 5.9 & $\max$, $\min$ and compositions of integrable functions & Exercise~\bookref{integral:exr:products} \\
+5.8 & $\max$ and $\min$ of integrable functions; a pointwise limit of integrable functions that is not integrable &
+  Theorem~\bookref{integral:thm:properties}, Example~\bookref{integral:ex:dirichlet} \\
+5.9 & non-integrable $f,g$ with $\abs f$, $f+g$, $fg$ integrable & Example~\bookref{integral:ex:dirichlet} \\
 5.10 & the integral mean value theorem with a weight & Exercise~\bookref{integral:exr:mean-value} \\
 5.11 & the Cantor set has length zero & Proposition~\bookref{integral:prop:measure-zero} \\
-5.12 & can continuity be replaced by integrability for $\int f^2=0\Rightarrow f=0$? &
+5.12 & can continuity be dropped in: $f\ge0$, $\int f=0\Rightarrow f=0$? &
   Exercise~\bookref{integral:exr:positive} \\
 5.13 & no integrable function behaves like Dirac's $\delta$ & Theorem~\bookref{variation:thm:properties} \\
 5.14, 5.15 & Leibniz's rule for variable limits & Exercise~\bookref{integral:exr:variable-limits} \\
@@ -107,14 +110,16 @@ No. & What is asked & In the book \\
 5.18 & work done in charging a capacitor & --- \\
 5.19 & $\sum\binom nk\frac1{k+1}$ by integrating the binomial theorem & --- \\
 5.20, 5.21 & extrema and limits of functions defined by integrals & Theorem~\bookref{integral:thm:ftc2} \\
-5.22, 5.27, 5.28, 5.30--5.32, 5.37 & computing integrals by parts or substitution & Corollary~\bookref{integral:cor:parts} \\
+5.22, 5.27, 5.28, 5.30--5.32 & computing integrals by parts or substitution & Corollary~\bookref{integral:cor:parts} \\
 5.23 & $\int_0^1x^m(1-x)^n\dd x=\frac{m!\,n!}{(m+n+1)!}$ & Exercise~\bookref{gamma:exr:beta} \\
-5.24, 5.25 & repeated integrals; Taylor's formula with integral remainder & Theorem~\bookref{derivative:thm:taylor} \\
+5.24, 5.25 & repeated integrals; Taylor's formula with integral remainder & compare
+  Theorem~\bookref{derivative:thm:taylor} (Lagrange remainder); proved with Corollary~\bookref{integral:cor:parts} \\
 5.26 & integrals of odd functions over symmetric intervals & Corollary~\bookref{integral:cor:parts} \\
-5.29 & the integral of a periodic function over a period does not depend on the start & Section~\bookref{fourier:sec:coefficients} \\
+5.29 & the integral of a periodic function over a period does not depend on the start &
+  Corollary~\bookref{integral:cor:parts} (substitution), Theorem~\bookref{integral:thm:properties} \\
 5.33--5.35 & limits of sums as Riemann sums & Exercise~\bookref{integral:exr:power-sums} \\
 5.36 & a numerical Riemann sum for $\int_0^{10}e^{-x^2}$ & Exercise~\bookref{integral:exr:riemann-error} \\
-5.38, 5.44--5.46 & convergence of improper integrals & Example~\bookref{integral:ex:powers},
+5.37, 5.38, 5.44--5.46 & convergence of improper integrals & Example~\bookref{integral:ex:powers},
   Exercise~\bookref{integral:exr:improper} \\
 5.39 & the gamma function: $\Gamma(1)=1$, $\Gamma(s+1)=s\Gamma(s)$, $\Gamma(n+1)=n!$ &
   Theorem~\bookref{gamma:thm:functional} \\
@@ -144,18 +149,18 @@ No. & What is asked & In the book \\
   Proposition~\bookref{fourier:prop:orthogonality} \\
 5.72 & fixed points of $\sin$ and $\cos$ & Corollary~\bookref{derivative:cor:mvt} \\
 5.73 & the addition formula for $\tan$ & Theorem~\bookref{elementary:thm:trig} \\
-5.74 & $\lim_m\lim_n\cos^{2n}(\pi m!x)$ is the indicator of $\Q$; $e\notin\Q$ &
+5.74 & $\lim_m\lim_n(\cos(2\pi m!x))^n$ is (essentially) the indicator of $\Q$; $e\notin\Q$ &
   Theorem~\bookref{series:thm:e-irrational} \\
 5.75 & a geometric picture of $\tan'=1+\tan^2$ & Theorem~\bookref{elementary:thm:arctan} \\
 5.76, 5.78 & $\int_0^1\frac{\dd t}{1+t^2}=\frac\pi4$; derivative of $\arcsin$ & Theorem~\bookref{elementary:thm:arctan} \\
 5.77 & $\int_0^{\pi/2}\frac{\dd x}{1+\tan^{\sqrt3}x}=\frac\pi4$ by symmetry & --- \\
-5.79 & polynomial bounds for $\sin$ and $\cos$ by integrating inequalities & Exercise~\bookref{elementary:exr:pi} \\
+5.79 & $\sin x\le x$ by integrating $\cos t\le1$; $\cos(\sin x)\ge\sin(\cos x)$ & Exercise~\bookref{elementary:exr:pi} \\
 5.80--5.83 & polar coordinates & --- \\
 5.84--5.87 & areas: ellipse, a region under a cubic, exhaustion for the disc, lemniscate & --- \\
 5.88--5.92 & volumes of revolution & --- \\
 5.93--5.95 & arc length: a parametrised curve, the cardioid, the ellipse &
   Proposition~\bookref{variation:prop:length} \\
-5.96 & $\sin\theta<\theta<\tan\theta$ from areas & --- \\
+5.96 & $\sin\theta\le\theta$ from the length of a circular arc & Proposition~\bookref{variation:prop:length} \\
 5.97--5.99 & surfaces of revolution; the catenary & Exercise~\bookref{variation:exr:catenary} \\
 \bottomrule
 \end{longtable}}
