@@ -52,7 +52,7 @@ The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
 ## Contents and concordance
 
-Sections of Sasane and of Abbott, and chapters of Tao, Laczkovich & Sós,
+Sections of Sasane and of Abbott, and chapters of Tao (II.n is *Analysis II*), Laczkovich & Sós,
 Ross and Zorich. A dash means that the textbook does not treat the topic.
 
 | | Chapter | Status | Sasane | Abbott | Tao | Laczkovich & Sós | Ross | Zorich |
@@ -67,12 +67,12 @@ Ross and Zorich. A dash means that the textbook does not treat the topic.
 | | **Part III — The Calculus of One Variable** | | | | | | | |
 | 6 | Limits of Functions and Continuity | drafted | 3 | 4 | 9 | 9, 10 | 17–20 | 3.2, 4 |
 | 7 | The Derivative | drafted | 4 | 5 | 10 | 12, 13 | 28–31 | 5.1–5.4 |
-| 8 | The Riemann Integral | drafted | 5.1–5.5 | 7 | 11 | 14–19 | 32–34, 36 | 6 |
-| 9 | Sequences and Series of Functions | drafted | 2.7, 3.5, 6.3 | 6 | 14–15 | — | 23–27 | — |
-| 10 | The Elementary Functions | drafted | 5.6 | 6.6 | 15 | 11 | 37 | 5.5–5.6 |
+| 8 | The Riemann Integral | drafted | 5.1–5.5 | 7 | 11 | 14, 15, 19 | 32–34, 36 | 6 |
+| 9 | Sequences and Series of Functions | drafted | 2.7, 3.5, 6.3 | 5.4, 6 | II.3–4 | — | 23–27 | — |
+| 10 | The Elementary Functions | drafted | 5.6 | 6.6 | II.4.5–4.7 | 11 | 37 | 5.5–5.6 |
 | | **Part IV — Further Topics** | | | | | | | |
-| 11 | Bounded Variation and the Riemann–Stieltjes Integral | drafted | — | — | — | 17–18 | 35 | 6.4 |
-| 12 | Fourier Series | planned | — | 8.5 | 16 | — | — | — |
+| 11 | Bounded Variation and the Riemann–Stieltjes Integral | drafted | — | — | — | 16.4, 17, 18 | 35 | 6.4 |
+| 12 | Fourier Series | drafted | — | 8.5 | II.5 | — | — | — |
 | 13 | The Gamma Function and Stirling's Formula | planned | — | 8.3–8.4 | — | 15 | — | — |
 | | **Appendix** | | | | | | | |
 | A | Logic, Sets and Functions | drafted | 1.9 | 1.2 | 3 | 2 | — | 1 |
