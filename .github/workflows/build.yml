@@ -30,11 +30,26 @@ jobs:
           root_file: solutions.tex
           working_directory: book
 
+      # The guides also read their numbers from book/main.aux.
+      - name: Compile the guide to Sasane
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: guides/sasane
+
+      - name: Compile the guide to Abbott
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: guides/abbott
+
       - name: Rename PDFs
         run: |
           mkdir -p out
           cp book/main.pdf out/Real_Analysis.pdf
           cp book/solutions.pdf out/Real_Analysis_Solutions.pdf
+          cp guides/sasane/main.pdf out/Guide_Sasane.pdf
+          cp guides/abbott/main.pdf out/Guide_Abbott.pdf
 
       - name: Upload PDFs as build artifact
         uses: actions/upload-artifact@v4

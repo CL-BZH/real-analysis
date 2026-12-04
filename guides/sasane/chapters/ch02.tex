@@ -1,0 +1,134 @@
+% Reading guide to Sasane, Chapter 2: Sequences
+\chapter{Sequences}
+\label{sa2}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\toprule
+Section & Topic & The book \\
+\midrule
+2.1 & limit of a sequence; uniqueness & Definition~\bookref{sequences:def:limit},
+  Proposition~\bookref{sequences:prop:unique} \\
+2.2 & bounded and monotone sequences; monotone convergence &
+  Proposition~\bookref{sequences:prop:bounded},
+  Theorem~\bookref{sequences:thm:monotone} \\
+2.3 & algebra of limits & Theorem~\bookref{sequences:thm:algebra} \\
+2.4 & sandwich theorem & Theorems~\bookref{sequences:thm:order},
+  \bookref{sequences:thm:squeeze} \\
+2.5 & subsequences, monotone subsequences, Bolzano--Weierstrass &
+  Proposition~\bookref{sequences:prop:subsequence},
+  Theorem~\bookref{sequences:thm:bw},
+  Exercise~\bookref{sequences:exr:peaks} \\
+2.6 & Cauchy sequences and completeness & Theorem~\bookref{sequences:thm:cauchy} \\
+2.7 & $(\ast)$ pointwise versus uniform convergence &
+  Definition~\bookref{function-series:def:uniform},
+  Theorem~\bookref{function-series:thm:continuity} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Sasane does differently}
+% =====================================================================
+
+\paragraph{Bolzano--Weierstrass via monotone subsequences.} Sasane proves that
+every sequence has a monotone subsequence (the ``peak'' argument) and deduces
+Bolzano--Weierstrass from monotone convergence. The book proves
+Bolzano--Weierstrass by bisection and nested intervals
+(Theorem~\bookref{sequences:thm:bw}) and leaves the peak argument as
+Exercise~\bookref{sequences:exr:peaks}.
+
+\paragraph{$\limsup$ in exercises.} Upper and lower limits appear in Sasane's
+Exercises~2.10, 2.15 and~2.21. The book gives them a section
+(Section~\bookref{sequences:sec:limsup}) because the root test and the radius
+of convergence need them.
+
+\paragraph{Uniform convergence early.} Sasane's starred Section~2.7 introduces
+pointwise and uniform convergence of sequences of functions right after
+sequences of numbers. The book postpones the topic to
+\bookch{ch:function-series}, after continuity, derivatives and integrals,
+so that the interchange theorems can be proved at the same time.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[$\sin n$ before the definition of $\sin$]
+Several exercises (2.6, 2.28) use $\sin n$ as an example of a bounded sequence.
+In Sasane's book $\sin$ is defined only in Section~5.6; in the book, in
+\bookch{ch:elementary}. Only $\abs{\sin n}\le1$ is used, so nothing circular
+happens.
+\end{pitfall}
+
+\begin{pitfall}[Exercise 2.11]
+The exercise asks whether $\lim(1+\frac1n)^n=(1+\lim\frac1n)^n=1$ is justified. It is
+not: the exponent moves with $n$, while the algebra of limits only treats a
+fixed number of factors. The limit is $e$ (Example~\bookref{sequences:ex:e}).
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+{\small
+\begin{longtable}{@{}>{\raggedright}p{0.12\linewidth}p{0.47\linewidth}p{0.33\linewidth}@{}}
+\toprule
+No. & What is asked & In the book \\
+\midrule
+\endhead
+2.1 & can the limit be a term of the sequence; if no term equals the limit, the terms take infinitely many values &
+  Definition~\bookref{sequences:def:limit} \\
+2.2 & divergent sequences satisfying weakened forms of the definition of $a_n\to1$ &
+  Definition~\bookref{sequences:def:limit} \\
+2.3 & a sequence in $S$ converging to $\sup S$ & Proposition~\bookref{real-numbers:prop:approx} \\
+2.4 & a limit of non-negative terms is non-negative & Theorem~\bookref{sequences:thm:order} \\
+2.5 & which statements are the negation of ``$a_n\to L$'' & Definition~\bookref{sequences:def:limit} \\
+2.6 & bounded times $\frac1n$ tends to $0$; $\frac{\sin n}n$ & Theorem~\bookref{sequences:thm:squeeze} \\
+2.7 & Ces\`aro means of a convergent sequence converge, not conversely &
+  Exercise~\bookref{sequences:exr:cesaro} \\
+2.8 & filling in the proof that a bounded decreasing sequence converges &
+  Theorem~\bookref{sequences:thm:monotone} \\
+2.9 & a recursive product sequence is bounded and decreasing & Theorem~\bookref{sequences:thm:monotone} \\
+2.10 & the tail infima and suprema are monotone and converge ($\liminf$, $\limsup$) &
+  Definition~\bookref{sequences:def:limsup} \\
+2.11 & is $\lim(1+\frac1n)^n=1$ justified by the algebra of limits? & Example~\bookref{sequences:ex:e} \\
+2.12 & limit of a quotient built from a convergent and a bounded sequence & Theorem~\bookref{sequences:thm:algebra} \\
+2.13 & square roots of a convergent sequence & Exercise~\bookref{sequences:exr:abs-sqrt} \\
+2.14 & $\sqrt{n^2+n}-n\to\frac12$ & Exercise~\bookref{sequences:exr:by-definition} \\
+2.15 & limits preserve $\le$; $\liminf\le\limsup$ & Theorem~\bookref{sequences:thm:order},
+  Proposition~\bookref{sequences:prop:limsup} \\
+2.16 & $\frac{n!}{n^n}\to0$ & Exercise~\bookref{sequences:exr:ratio} \\
+2.17 & $\frac{1^k+\dots+n^k}{n^{k+2}}\to0$ & Theorem~\bookref{sequences:thm:squeeze} \\
+2.18 & Bernoulli's inequality and $n^{1/n}\to1$ & Proposition~\bookref{sequences:prop:standard} \\
+2.19 & a limit of terms in $(a,b)$ lies in $[a,b]$, not necessarily in $(a,b)$ &
+  Theorem~\bookref{sequences:thm:order} \\
+2.20 & if $\abs{b_n-a_n}<\frac1n$ and $a_n$ converges, so does $b_n$, to the same limit &
+  Theorem~\bookref{sequences:thm:squeeze} \\
+2.21 & a bounded sequence converges iff $\liminf=\limsup$ & Proposition~\bookref{sequences:prop:limsup} \\
+2.22 & recognising subsequences & Definition~\bookref{sequences:def:subsequence} \\
+2.23 & a digit-product sequence: which digits occur infinitely often & --- \\
+2.24 & the limit of the sequence of Exercise~2.9 & Theorem~\bookref{sequences:thm:algebra} \\
+2.25 & true or false: subsequences of convergent, divergent, bounded sequences &
+  Proposition~\bookref{sequences:prop:subsequence}, Theorem~\bookref{sequences:thm:bw} \\
+2.26 & if $a_n\not\to L$, a subsequence stays $\eps$ away from $L$ & Definition~\bookref{sequences:def:limit} \\
+2.27 & $a_{n+1}=\sqrt{2+a_n}$ increases to $2$ & Exercise~\bookref{sequences:exr:recursive} \\
+2.28 & convergent subsequences of $\sin n$ and of the fractional parts of $n\alpha$ &
+  Theorem~\bookref{sequences:thm:bw} \\
+2.29 & a bounded sequence all of whose convergent subsequences have the same limit converges &
+  Proposition~\bookref{sequences:prop:limsup} \\
+2.30 & for a Cauchy sequence, $a_{n+1}-a_n\to0$ & Exercise~\bookref{sequences:exr:not-cauchy} \\
+2.31 & true or false: Cauchy, convergent and bounded sequences & Theorem~\bookref{sequences:thm:cauchy} \\
+2.32 & Cauchy sequences and their subsequence $(a_{2n})$ & Definition~\bookref{sequences:def:cauchy} \\
+2.33 & uniform convergence via $\sup_I\abs{f_n-f}\to0$ & Definition~\bookref{function-series:def:uniform} \\
+2.34 & $\frac x{1+nx}$ on $[0,1]$ converges uniformly & Exercise~\bookref{function-series:exr:which} \\
+2.35 & $x^n$ on $(0,1)$: pointwise but not uniform & Example~\bookref{function-series:ex:powers} \\
+2.36 & continuous functions converging pointwise to a discontinuous limit &
+  Theorem~\bookref{function-series:thm:continuity} \\
+2.37 & iterated limits need not commute; derivatives of a uniformly convergent sequence &
+  Theorem~\bookref{function-series:thm:derivative} \\
+\bottomrule
+\end{longtable}}

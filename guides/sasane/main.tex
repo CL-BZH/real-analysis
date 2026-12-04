@@ -1,0 +1,83 @@
+% =====================================================================
+%  Reading guide to Sasane, The How and Why of One Variable Calculus
+%  Chapter and result numbers of the book "Real Analysis" are read
+%  from ../../book/main.aux: build the book first.
+%  Build:  make      (or: latexmk -pdf main.tex)
+% =====================================================================
+\documentclass[11pt,a4paper,openany]{book}
+\usepackage{xr-hyper}
+\input{../../tex/packages}
+\input{../../tex/style}
+\usepackage{longtable}
+\externaldocument[book-]{../../book/main}
+
+% A reference to the book "Real Analysis": \bookref{label} prints the
+% number of the chapter, section or result; \bookch{label} prints "Chapter n".
+\newcommand{\bookref}[1]{\ref*{book-#1}}
+\newcommand{\bookch}[1]{Chapter~\ref*{book-#1}}
+
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+
+\title{\Huge\bfseries Reading Guide\\[0.4em]
+  \Large Amol Sasane, \emph{The How and Why of One Variable Calculus}\\[0.3em]
+  \large Wiley, 2015\\[1.2em]
+  \normalsize a companion to the book \emph{Real Analysis}}
+\author{Christophe Louargant}
+\date{\today}
+
+\begin{document}
+\frontmatter
+\maketitle
+
+\chapter*{How to use this guide}
+\addcontentsline{toc}{chapter}{How to use this guide}
+
+This guide follows the six chapters of Amol Sasane's \emph{The How and Why of
+One Variable Calculus}, keeping his chapter and section numbers. It does not
+explain the theory again: that is the job of the book \emph{Real Analysis},
+referred to below as \emph{the book}. For each chapter it has four parts.
+\begin{itemize}
+  \item \textbf{Where it is in the book}: a table matching each section to the
+        chapters and results of the book.
+  \item \textbf{What Sasane does differently}: definitions, proof strategies,
+        notation, order of results.
+  \item \textbf{Points to watch}: conventions that differ from the book, and
+        places to read carefully.
+  \item \textbf{Exercises}: Sasane solves all his exercises in the last part of
+        his book (``Solutions'', arranged by chapter). The guide therefore does
+        not solve them again. It lists them, each described in our own words
+        and referred to by his number (Exercise~2.12 is the twelfth exercise of
+        his Chapter~2), and points to the place in the book where the same
+        result is proved or used, or to the closest exercise of the book.
+        Exercises that ask for a computer plot, or that are pure computation,
+        are marked ``---'' in the last column.
+\end{itemize}
+
+\paragraph{Notation.} Sasane writes $\N=\{1,2,3,\dots\}$, as the book does, and
+$P$ for the set of positive reals in the order axioms. His $RI[a,b]$ is the
+book's $\Riem[a,b]$; his $S(f,P)$ and $s(f,P)$ (upper and lower sums) are
+$\Usum(f,P)$ and $\Lsum(f,P)$; his upper and lower integrals $\overline S(f)$,
+$\underline S(f)$ are the book's $\overline\int f$ and $\underline\int f$. He calls a
+closed bounded interval $[a,b]$ a \emph{compact interval}. Starred sections and
+exercises (marked $(\ast)$) are optional in his book.
+
+\paragraph{The overall difference.} Sasane's book is a first rigorous course in
+calculus: it proves everything about functions on intervals, with many
+pictures and applications (areas, volumes, arc length), and defines $\log$ as an
+integral. The book \emph{Real Analysis} covers the same ground in
+Chapters~\bookref{ch:real-numbers}--\bookref{ch:elementary}, adds the
+construction of $\R$, the topology of the real line, sequences of functions and
+the topics of Part~IV, and defines the elementary functions by power series.
+
+\tableofcontents
+
+\mainmatter
+\include{chapters/ch01}
+\include{chapters/ch02}
+\include{chapters/ch03}
+\include{chapters/ch04}
+\include{chapters/ch05}
+\include{chapters/ch06}
+
+\backmatter
+\end{document}

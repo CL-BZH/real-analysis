@@ -1,0 +1,139 @@
+% Reading guide to Sasane, Chapter 1: The real numbers
+\chapter{The Real Numbers}
+\label{sa1}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\toprule
+Section & Topic & The book \\
+\midrule
+1.1 & the number line; $\sqrt2\notin\Q$ (an ``origami'' proof) &
+  Theorem~\bookref{real-numbers:thm:sqrt2} \\
+1.2 & field axioms & Definition~\bookref{real-numbers:def:field},
+  Proposition~\bookref{real-numbers:prop:algebra} \\
+1.3 & order axioms through a set $P$ of positive numbers &
+  Definition~\bookref{real-numbers:def:ordered-field},
+  Proposition~\bookref{real-numbers:prop:order} \\
+1.4 & bounds, $\sup$ and $\inf$, the least upper bound property, Archimedes,
+      density of $\Q$ & Definitions~\bookref{real-numbers:def:sup},
+  \bookref{real-numbers:def:complete},
+  Theorems~\bookref{real-numbers:thm:archimedes},
+  \bookref{real-numbers:thm:density} \\
+1.5 & $n$-th roots and rational powers & Theorem~\bookref{real-numbers:thm:roots},
+  Exercise~\bookref{real-numbers:exr:rational-powers} \\
+1.6 & intervals; open and compact intervals &
+  Definition~\bookref{topology:def:open}, Example~\bookref{topology:ex:open} \\
+1.7 & absolute value, distance, triangle inequality &
+  Definition~\bookref{real-numbers:def:abs},
+  Theorem~\bookref{real-numbers:thm:triangle} \\
+1.8 & $(\ast)$ remark on the construction of $\R$ & \bookch{ch:construction} \\
+1.9 & functions, graphs, polynomials and rational functions &
+  Section~\bookref{sets:sec:functions} \\
+1.10 & $(\ast)$ countable and uncountable sets &
+  Section~\bookref{real-numbers:sec:countable} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Sasane does differently}
+% =====================================================================
+
+\paragraph{Order through positive numbers.} Sasane's order axioms postulate a
+set $P$ of positive numbers closed under sums and products, with trichotomy;
+$a<b$ then means $b-a\in P$. The book postulates the relation $<$ directly
+(Definition~\bookref{real-numbers:def:ordered-field}). The two are equivalent:
+given $<$, put $P=\{x:x>0\}$.
+
+\paragraph{Construction only sketched.} Section~1.8 tells the story of $\N$, $\Z$,
+$\Q$ and $\R$ without proofs. The book proves in \bookch{ch:construction} that
+Dedekind cuts form a complete ordered field and that any two complete ordered
+fields are isomorphic, which justifies speaking of \emph{the} real numbers.
+
+\paragraph{Intervals rather than open sets.} Sasane works with intervals
+throughout his book: continuity, differentiability and integrals are defined
+for functions on intervals. The book introduces open, closed and compact
+subsets of $\R$ in \bookch{ch:topology}, and states continuity for functions on
+arbitrary subsets of $\R$.
+
+\paragraph{Cardinality.} Sasane's Section~1.10 proves that $\Q$ is countable and $\R$
+is not, by a decimal diagonal argument. The book uses nested intervals for $\R$
+(Theorem~\bookref{real-numbers:thm:R-uncountable}) and adds Cantor's theorem
+on power sets (Theorem~\bookref{real-numbers:thm:cantor}).
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Compact intervals]
+Sasane calls $[a,b]$ a \emph{compact interval} from the start, as a name. In the
+book, \emph{compact} is a property of sets (Definition~\bookref{topology:def:compact}),
+and the closed bounded intervals are compact by the Heine--Borel theorem
+(Theorem~\bookref{topology:thm:heine-borel}).
+\end{pitfall}
+
+\begin{pitfall}[Countable sets]
+Sasane's ``countable'' means countably \emph{infinite}. In the book a countable set
+may be finite (Definition~\bookref{real-numbers:def:countable}).
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+Sasane solves every exercise in his ``Solutions'' section. The table describes
+each one and points to the related place in the book.
+
+{\small
+\begin{longtable}{@{}>{\raggedright}p{0.12\linewidth}p{0.47\linewidth}p{0.33\linewidth}@{}}
+\toprule
+No. & What is asked & In the book \\
+\midrule
+\endhead
+1.1 & locating $-\frac{11}6$ and $\sqrt3$ on the number line by ruler-and-compass constructions & --- \\
+1.2 & the rational zeros theorem, and irrationality of surds such as $\sqrt2+\sqrt3$ &
+  Exercise~\bookref{real-numbers:exr:sqrt} \\
+1.3 & from the field axioms: uniqueness of additive inverses, $(-1)a=-a$, $(-1)(-1)=1$ &
+  Proposition~\bookref{real-numbers:prop:algebra},
+  Exercise~\bookref{real-numbers:exr:field-rules} \\
+1.4 & from the order axioms: $a^2\ge0$, and $x^2+1=0$ has no real solution &
+  Proposition~\bookref{real-numbers:prop:order} \\
+1.5 & bounds, $\sup$, $\inf$, $\max$, $\min$ of $(0,1]$, $[0,1]$, $(0,1)$ &
+  Definition~\bookref{real-numbers:def:sup} \\
+1.6 & an increasing sequence bounded above has a least upper bound for its terms &
+  Theorem~\bookref{sequences:thm:monotone} \\
+1.7 & $\inf S=-\sup(-S)$; greatest lower bounds exist & Proposition~\bookref{real-numbers:prop:inf} \\
+1.8 & $\sup(\alpha S)=\alpha\sup S$ and $\inf(\alpha S)=\alpha\inf S$ for $\alpha>0$ &
+  Exercise~\bookref{real-numbers:exr:sup-ops} \\
+1.9 & $A\subseteq B$ implies $\sup A\le\sup B$ & Exercise~\bookref{real-numbers:exr:sups} \\
+1.10 & $\inf S\le\sup S$, with equality exactly for singletons & Exercise~\bookref{real-numbers:exr:sups} \\
+1.11 & $\sup(A\cup B)=\max(\sup A,\sup B)$ & Exercise~\bookref{real-numbers:exr:sup-ops} \\
+1.12 & true or false: statements about upper bounds and suprema &
+  Proposition~\bookref{real-numbers:prop:approx} \\
+1.13 & $\sup(A+B)=\sup A+\sup B$ & Exercise~\bookref{real-numbers:exr:sup-ops} \\
+1.14 & for positive $S$: $S^{-1}$ is bounded iff $\inf S>0$, and then $\sup S^{-1}=\frac1{\inf S}$ &
+  Exercise~\bookref{real-numbers:exr:sup-product} \\
+1.15 & bounds, $\sup$, $\inf$, $\max$, $\min$ of $\{\frac1n\}$, $\{\frac n{n+1}\}$, $\{(-1)^n(1+\frac1n)\}$ &
+  Example~\bookref{real-numbers:ex:sup} \\
+1.16 & the infimum of $(xy-1)^2+x^2$ over $\R^2$ is $0$ but is not attained & --- \\
+1.17 & density of the irrationals & Theorem~\bookref{real-numbers:thm:density} \\
+1.18 & $(a,b)$ contains a neighbourhood of each of its points; $[a,b]$ does not &
+  Example~\bookref{topology:ex:open} \\
+1.19 & $\bigcap_n(0,\frac1n)=\emptyset$, $\bigcap_n(-\frac1n,\frac1n)=\{0\}$, and similar unions &
+  Exercise~\bookref{topology:exr:infinite} \\
+1.20 & $S$ is bounded iff $\abs x\le M$ on $S$ for some $M$ & Definition~\bookref{real-numbers:def:bounds} \\
+1.21 & the reverse triangle inequality & Theorem~\bookref{real-numbers:thm:triangle} \\
+1.22 & the triangle inequality for $n$ terms, and when equality holds &
+  Theorem~\bookref{real-numbers:thm:triangle} \\
+1.23 & $\max(a,b)=\frac12(a+b+\abs{a-b})$ and the analogue for $\min$ &
+  Exercise~\bookref{continuity:exr:max} \\
+1.24 & evaluating sums, products and compositions of two quadratics & --- \\
+1.25 & $x\mapsto x\abs x$ is a bijection of $\R$ & Definition~\bookref{sets:def:bijective} \\
+1.26 & graphs of $f(x+1)$, $f(2x)$, $f(-x)$ and so on from the graph of $f$ & --- \\
+1.27 & computer plot of an even polynomial, and why it is symmetric & --- \\
+\bottomrule
+\end{longtable}}

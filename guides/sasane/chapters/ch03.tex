@@ -1,0 +1,136 @@
+% Reading guide to Sasane, Chapter 3: Continuity
+\chapter{Continuity}
+\label{sa3}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\toprule
+Section & Topic & The book \\
+\midrule
+3.1 & $\eps$--$\delta$ continuity at a point of an interval & Definition~\bookref{continuity:def:continuous} \\
+3.2 & sequential characterisation; sums, products, quotients, compositions &
+  Theorem~\bookref{continuity:thm:characterisations},
+  Proposition~\bookref{continuity:prop:operations} \\
+3.3 & intermediate value theorem; continuous inverses; images of intervals &
+  Theorems~\bookref{continuity:thm:ivt}, \bookref{continuity:thm:inverse},
+  Corollary~\bookref{continuity:cor:interval-image} \\
+3.4 & extreme value theorem & Theorem~\bookref{continuity:thm:evt} \\
+3.5 & uniform limits of continuous functions & Theorem~\bookref{function-series:thm:continuity} \\
+3.6 & uniform continuity; continuous on $[a,b]$ implies uniformly continuous &
+  Definition~\bookref{continuity:def:uniform},
+  Theorem~\bookref{continuity:thm:uniform} \\
+3.7 & limits of functions, one-sided limits, limits at infinity &
+  Definitions~\bookref{continuity:def:limit}, \bookref{continuity:def:one-sided},
+  Theorem~\bookref{continuity:thm:sequential} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Sasane does differently}
+% =====================================================================
+
+\paragraph{Continuity before limits.} Sasane defines continuity first and limits
+of functions only at the end of the chapter (3.7), with $c$ an interior point of
+an interval. The book defines functional limits first, at any limit point of an
+arbitrary domain, and characterises continuity by them
+(Theorem~\bookref{continuity:thm:characterisations}).
+
+\paragraph{Proofs through sequences.} The extreme value theorem and uniform
+continuity on $[a,b]$ are proved, in both texts, with Bolzano--Weierstrass. The
+book adds the open-cover form of compactness
+(Theorem~\bookref{topology:thm:heine-borel}) and the oscillation, which leads to
+the theorem that the set of discontinuities is a countable union of closed sets
+(Theorem~\bookref{continuity:thm:discontinuity-set}).
+
+\paragraph{The interval property.} Sasane proves that a set with the
+``interval property'' is an interval and deduces that continuous images of
+intervals are intervals. The book phrases this with connectedness
+(Theorem~\bookref{topology:thm:connected}).
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Domains are intervals]
+Sasane's functions are defined on intervals, so every point of the domain is a
+limit point. In the book a domain may have isolated points, where every function
+is continuous (Theorem~\bookref{continuity:thm:characterisations}(iii)).
+\end{pitfall}
+
+\begin{pitfall}[Exercise 3.25]
+The pancake cut uses areas, which Sasane defines only in Chapter~5. The argument
+needs the area of the part on one side of a line to depend continuously on the
+position of the line; this is intuitive, and it can be justified once areas are
+integrals.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+{\small
+\begin{longtable}{@{}>{\raggedright}p{0.12\linewidth}p{0.47\linewidth}p{0.33\linewidth}@{}}
+\toprule
+No. & What is asked & In the book \\
+\midrule
+\endhead
+3.1, 3.7 & $x^2$ is continuous, by $\eps$--$\delta$ and by sequences & Example~\bookref{continuity:ex:square} \\
+3.2, 3.14 & additive functions: continuous at one point implies continuous; then linear &
+  Exercise~\bookref{continuity:exr:additive} \\
+3.3 & $\abs{f(x)}\le M\abs x$ implies continuity at $0$ & Exercise~\bookref{continuity:exr:squeeze} \\
+3.4 & the indicator of the irrationals is nowhere continuous & Example~\bookref{continuity:ex:thomae} \\
+3.5 & positivity persists near a point of continuity & Definition~\bookref{continuity:def:continuous} \\
+3.6 & $<$ may be replaced by $\le$ in the definition & Definition~\bookref{continuity:def:continuous} \\
+3.8 & strict monotonicity extends to an endpoint of continuity & Proposition~\bookref{continuity:prop:monotone-limits} \\
+3.9 & a continuous function vanishing on $\Q$ vanishes everywhere & Theorem~\bookref{continuity:thm:characterisations} \\
+3.10 & a function preserving divergent sequences is injective & --- \\
+3.11 & equivalence of $\eps$--$\delta$ and sequential continuity & Theorem~\bookref{continuity:thm:characterisations} \\
+3.12 & $x$ on $\Q$, $-x$ off $\Q$: continuous only at $0$ & Exercise~\bookref{continuity:exr:squeeze} \\
+3.13 & Thomae's function & Example~\bookref{continuity:ex:thomae} \\
+3.15 & continuous solutions of $f(x)+f(2x)=0$ & --- \\
+3.16 & a continuous function that does not preserve Cauchy sequences &
+  Exercise~\bookref{continuity:exr:extension} \\
+3.17 & values at limit points are determined by values along sequences &
+  Theorem~\bookref{continuity:thm:characterisations} \\
+3.18 & $\frac{x^2}{1+x^2}$ is continuous & Example~\bookref{continuity:ex:continuous} \\
+3.19 & a limit of a composition involving absolute values & Proposition~\bookref{continuity:prop:operations} \\
+3.20 & true or false: continuity of compositions and of their factors & Proposition~\bookref{continuity:prop:operations} \\
+3.21 & $x\sin\frac1x$ is continuous & Exercise~\bookref{elementary:exr:discontinuous-derivative} \\
+3.22 & $\max(f,g)$ is continuous & Exercise~\bookref{continuity:exr:max} \\
+3.23 & a continuous self-map of $[0,1]$ has a fixed point & Example~\bookref{continuity:ex:roots} \\
+3.24 & a mean-value-type point for a continuous function & Theorem~\bookref{continuity:thm:ivt} \\
+3.25 & cutting a pancake in two equal halves by a line & Theorem~\bookref{continuity:thm:ivt} \\
+3.26 & existence of a solution of a polynomial-trigonometric equation & Theorem~\bookref{continuity:thm:ivt} \\
+3.27 & the hiker is at the same place at the same time on both days & Theorem~\bookref{continuity:thm:ivt} \\
+3.28 & a cubic has a root in $[-1,2]$ & Theorem~\bookref{continuity:thm:ivt} \\
+3.29 & a continuous function without zeros on $[a,b]$ has constant sign & Theorem~\bookref{continuity:thm:ivt} \\
+3.30 & a continuous image of $\R$ unbounded in both directions is $\R$ & Corollary~\bookref{continuity:cor:interval-image} \\
+3.31 & the graph of $f$ meets some line $y=mx$, $m\in\Z\setminus\{0\}$, over $[0,1]$ & Theorem~\bookref{continuity:thm:ivt} \\
+3.32 & no continuous $f$ swaps rationals and irrationals & Corollary~\bookref{continuity:cor:interval-image} \\
+3.33 & $\frac1{1+x^2}$ on $[0,\infty)$: image and inverse & Theorem~\bookref{continuity:thm:inverse} \\
+3.34 & continuous maps from intervals onto given intervals, or why none exists &
+  Corollary~\bookref{continuity:cor:interval-image}, Theorem~\bookref{continuity:thm:compact-image} \\
+3.35 & continuous periodic functions are bounded & Exercise~\bookref{continuity:exr:periodic} \\
+3.36 & the running maximum $f^*(x)=\max_{[a,x]}f$ is continuous & Theorem~\bookref{continuity:thm:evt} \\
+3.37 & a positive continuous function on $[a,b]$ is bounded away from $0$ & Theorem~\bookref{continuity:thm:evt} \\
+3.38 & which statements about a continuous $f\colon[0,3]\to[3,9]$ always hold & Theorem~\bookref{continuity:thm:ivt} \\
+3.39 & an average of values is a value & Theorem~\bookref{continuity:thm:ivt} \\
+3.40 & $\frac1x$ is not uniformly continuous on $(0,1)$ & Example~\bookref{continuity:ex:not-uniform} \\
+3.41 & $\abs x$ is uniformly continuous & Definition~\bookref{continuity:def:lipschitz} \\
+3.42 & Lipschitz implies uniformly continuous & Definition~\bookref{continuity:def:lipschitz} \\
+3.43 & uniformly continuous maps preserve Cauchy sequences & Exercise~\bookref{continuity:exr:extension} \\
+3.44 & sums and products of uniformly continuous functions & Exercise~\bookref{continuity:exr:which-uniform} \\
+3.45 & which quantifier orders express continuity & Definition~\bookref{continuity:def:uniform} \\
+3.46 & removable singularities of rational functions & Definition~\bookref{continuity:def:limit} \\
+3.47 & a limit exists iff both one-sided limits exist and agree & Definition~\bookref{continuity:def:one-sided} \\
+3.48 & computing limits, including $\floor x$ and $x^x$ & Corollary~\bookref{continuity:cor:algebra} \\
+3.49 & limits at infinity of quotients of polynomials & Definition~\bookref{continuity:def:one-sided} \\
+3.50 & true or false: limits of $\frac x{x+a}$ & Corollary~\bookref{continuity:cor:algebra} \\
+3.51 & partial fraction expansion of a rational function & --- \\
+\bottomrule
+\end{longtable}}

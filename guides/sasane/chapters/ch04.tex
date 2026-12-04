@@ -1,0 +1,139 @@
+% Reading guide to Sasane, Chapter 4: Differentiation
+\chapter{Differentiation}
+\label{sa4}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\toprule
+Section & Topic & The book \\
+\midrule
+4 (intro) & the derivative; differentiable implies continuous; sum, product, quotient rules &
+  Definition~\bookref{derivative:def:derivative},
+  Corollary~\bookref{derivative:cor:continuous},
+  Theorem~\bookref{derivative:thm:rules} \\
+4.1 & differentiable inverse theorem & Theorem~\bookref{derivative:thm:inverse} \\
+4.2 & chain rule & Theorem~\bookref{derivative:thm:chain} \\
+4.3 & higher derivatives; one-sided derivatives at endpoints &
+  Section~\bookref{derivative:sec:taylor} \\
+4.4 & tangent and normal lines, implicit curves, Newton--Raphson & Example~\bookref{sequences:ex:babylonian} \\
+4.5 & local extrema and $f'=0$ & Theorem~\bookref{derivative:thm:fermat} \\
+4.6 & mean value, Rolle's and Cauchy's theorems; monotonicity &
+  Theorems~\bookref{derivative:thm:rolle}, \bookref{derivative:thm:mvt},
+  \bookref{derivative:thm:cauchy-mvt}, Corollary~\bookref{derivative:cor:mvt} \\
+4.7 & Taylor's formula & Theorem~\bookref{derivative:thm:taylor} \\
+4.8 & convex functions & Definition~\bookref{derivative:def:convex},
+  Theorem~\bookref{derivative:thm:convex} \\
+4.9 & l'H\^opital's rule, $\frac00$ form & Theorem~\bookref{derivative:thm:lhopital} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Sasane does differently}
+% =====================================================================
+
+\paragraph{The chain rule.} Sasane proves the chain rule with an auxiliary
+function that equals the difference quotient of the outer function where
+$f(x)\ne f(c)$ and its derivative otherwise. The book uses Carath\'eodory's
+factorisation $f(x)-f(c)=\varphi(x)(x-c)$ (Lemma~\bookref{derivative:lem:caratheodory}),
+which handles the chain rule and the inverse rule in the same way. The two
+proofs are the same idea.
+
+\paragraph{Trigonometric functions used early.} Sasane's examples and exercises
+differentiate $\sin$, $\cos$, $\tan$ before their definition in his Section~5.6,
+assuming the formulas $\sin'=\cos$ and $\cos'=-\sin$. The book proves these from
+the power series in \bookch{ch:elementary}.
+
+\paragraph{Darboux's theorem.} Sasane does not prove that derivatives have the
+intermediate value property; the book does (Theorem~\bookref{derivative:thm:darboux}).
+
+\paragraph{Applications.} Sasane spends time on tangent lines, implicit curves,
+Newton--Raphson, optimisation problems and curve sketching. The book keeps
+these to Example~\bookref{sequences:ex:babylonian} and the exercises, and
+adds the descent lemma of gradient descent
+(Exercise~\bookref{derivative:exr:descent}).
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Implicit differentiation]
+Exercises 4.33--4.36 differentiate curves given implicitly, assuming that $y$ is a
+differentiable function of $x$ near the point. That this is legitimate is the
+implicit function theorem, which belongs to several-variable calculus (the
+advanced calculus book of this series).
+\end{pitfall}
+
+\begin{pitfall}[Exercise 4.71]
+The quoted computation applies l'H\^opital's rule a second time to a quotient
+that is no longer of the form $\frac00$; the correct limit is obtained after one
+application.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+{\small
+\begin{longtable}{@{}>{\raggedright}p{0.12\linewidth}p{0.47\linewidth}p{0.33\linewidth}@{}}
+\toprule
+No. & What is asked & In the book \\
+\midrule
+\endhead
+4.1 & derivative of $x^2+1$ from the definition & Example~\bookref{derivative:ex:powers} \\
+4.2 & differentiability at $c>0$ through the quotients $\frac{f(kc)-f(c)}{k-1}$ & Definition~\bookref{derivative:def:derivative} \\
+4.3, 4.21 & derivatives of even functions are odd, and conversely & Theorem~\bookref{derivative:thm:chain} \\
+4.4 & linear approximation of relativistic mass & --- \\
+4.5 & differentiation is local & Definition~\bookref{derivative:def:derivative} \\
+4.6 & $x^2$ on $\Q$, $0$ elsewhere: differentiable only at $0$ & Exercise~\bookref{derivative:exr:one-point} \\
+4.7 & symmetric difference quotients; the converse fails & Definition~\bookref{derivative:def:derivative} \\
+4.8 & $x^2\sin\frac1x$ is differentiable with discontinuous derivative &
+  Exercise~\bookref{elementary:exr:discontinuous-derivative} \\
+4.9 & true or false: continuity versus differentiability & Corollary~\bookref{derivative:cor:continuous} \\
+4.10, 4.11 & product rule for three factors; derivative of a $2\times2$ determinant & Theorem~\bookref{derivative:thm:rules} \\
+4.12 & where a cubic has zero or positive derivative & Corollary~\bookref{derivative:cor:mvt} \\
+4.13 & the truncated exponential series has no repeated real root & Theorem~\bookref{derivative:thm:rules} \\
+4.14, 4.15, 4.18 & derivatives of trigonometric expressions & Theorem~\bookref{derivative:thm:chain} \\
+4.16, 4.17 & derivatives of inverse functions & Theorem~\bookref{derivative:thm:inverse} \\
+4.19, 4.20 & sums like $\sum\binom nkk^2$ by differentiating generating polynomials & --- \\
+4.22, 4.23 & tables of compositions and their derivatives & Theorem~\bookref{derivative:thm:chain} \\
+4.24 & solving for $g$ from relations between $f$, $f'$ and $g$ & Theorem~\bookref{derivative:thm:chain} \\
+4.25 & $f(xy)=f(x)+f(y)$ and differentiable at $1$ implies differentiable everywhere & Theorem~\bookref{elementary:thm:log} \\
+4.26, 4.27 & second derivatives of products and compositions & Theorem~\bookref{derivative:thm:rules} \\
+4.28 & $k$-th derivatives of $(x-a)^{-n}$ and $\frac1{x^2-1}$ & Section~\bookref{derivative:sec:taylor} \\
+4.29 & $x\abs x$ is differentiable once but not twice & Exercise~\bookref{derivative:exr:definition} \\
+4.30--4.36 & tangent lines, implicit curves & --- \\
+4.37--4.39 & Newton--Raphson: $\sqrt2$, a quartic, and a case where it fails &
+  Example~\bookref{sequences:ex:babylonian} \\
+4.40--4.42 & optimisation: distance to a parabola, a trigonometric maximum, Snell's law &
+  Theorem~\bookref{derivative:thm:fermat} \\
+4.43 & chords of a parabola and the mean value point & Theorem~\bookref{derivative:thm:mvt} \\
+4.44 & equivalent forms of the mean value theorem & Theorem~\bookref{derivative:thm:mvt} \\
+4.45 & $\abs{\cos a-\cos b}\le\abs{a-b}$ & Corollary~\bookref{derivative:cor:mvt} \\
+4.46 & $\abs{f'}\le1$ and $f(\pm a)=\pm a$ force $f(0)=0$ & Corollary~\bookref{derivative:cor:mvt} \\
+4.47 & if $f$ and $f'$ have limits at $\infty$, the limit of $f'$ is $0$ & Theorem~\bookref{derivative:thm:mvt} \\
+4.48 & a limit of $f'$ at $c$ is $f'(c)$ & Exercise~\bookref{derivative:exr:nonvanishing} \\
+4.49 & bounded derivative implies uniformly continuous & Exercise~\bookref{derivative:exr:lipschitz} \\
+4.50, 4.51 & zeros of polynomials and of derivatives via Rolle & Theorem~\bookref{derivative:thm:rolle} \\
+4.52 & exactly two solutions of $x^2=x\sin x+\cos x$ & Theorem~\bookref{derivative:thm:rolle} \\
+4.53 & is there $f$ with $f''>0$, $f'(-1)=\frac12$, $f'(0)=0$? & Theorem~\bookref{derivative:thm:convex} \\
+4.54 & $\abs{f(x)-f(y)}\le(x-y)^2$ forces $f$ constant & Corollary~\bookref{derivative:cor:mvt} \\
+4.55 & $f'(x)=\frac{f(x+n)-f(x)}n$ for all $n$ forces $f$ affine & Theorem~\bookref{derivative:thm:mvt} \\
+4.56 & the oscillator $y''+y=0$: energy and uniqueness & Lemma~\bookref{elementary:lem:harmonic} \\
+4.57 & fixed points when $f'\ne1$ & Theorem~\bookref{derivative:thm:rolle} \\
+4.58, 4.72 & $\frac{\sin x-x}{x^3}\to-\frac16$ by Taylor and by l'H\^opital &
+  Theorems~\bookref{derivative:thm:taylor}, \bookref{derivative:thm:lhopital} \\
+4.59 & Landau's $o$-notation and Taylor's formula & Theorem~\bookref{derivative:thm:taylor} \\
+4.60--4.62 & convexity of $\abs x$; epigraphs; true or false on convexity & Definition~\bookref{derivative:def:convex} \\
+4.63, 4.64, 4.67, 4.69 & optimisation problems & Theorem~\bookref{derivative:thm:fermat} \\
+4.65 & Cauchy--Schwarz from a non-negative quadratic & Exercise~\bookref{integral:exr:cauchy-schwarz} \\
+4.66 & Jensen's inequality and the AM--GM inequality & Exercise~\bookref{derivative:exr:jensen} \\
+4.68, 4.70 & curve sketching; reading $f$ from the graph of $f'$ & Corollary~\bookref{derivative:cor:mvt} \\
+4.71 & a wrong use of l'H\^opital's rule & Theorem~\bookref{derivative:thm:lhopital} \\
+4.73--4.75 & limits by l'H\^opital's rule & Theorem~\bookref{derivative:thm:lhopital} \\
+\bottomrule
+\end{longtable}}

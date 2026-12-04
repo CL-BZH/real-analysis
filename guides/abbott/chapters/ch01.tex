@@ -1,0 +1,617 @@
+% Reading guide to Abbott, Chapter 1: The Real Numbers
+\chapter{The Real Numbers}
+\label{ab1}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\toprule
+Section & Topic & The book \\
+\midrule
+1.1 & discussion: $\sqrt2$ is irrational & Theorem~\bookref{real-numbers:thm:sqrt2} \\
+1.2 & sets, functions, triangle inequality, logic, induction &
+  Appendix~\bookref{ch:sets}, Theorem~\bookref{real-numbers:thm:triangle} \\
+1.3 & the axiom of completeness; suprema and infima &
+  Definitions~\bookref{real-numbers:def:sup}, \bookref{real-numbers:def:complete},
+  Proposition~\bookref{real-numbers:prop:approx} \\
+1.4 & nested intervals, Archimedes, density of $\Q$, existence of $\sqrt2$ &
+  Theorems~\bookref{real-numbers:thm:nested}, \bookref{real-numbers:thm:archimedes},
+  \bookref{real-numbers:thm:density}, \bookref{real-numbers:thm:roots} \\
+1.5 & cardinality; $\Q$ countable, $\R$ uncountable &
+  Section~\bookref{real-numbers:sec:countable} \\
+1.6 & Cantor's diagonal argument and Cantor's theorem &
+  Theorem~\bookref{real-numbers:thm:cantor} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Abbott does differently}
+% =====================================================================
+
+\paragraph{The axioms.} Abbott takes $\R$ to be an ordered field containing $\Q$
+with the axiom of completeness, without listing the field and order axioms in
+detail; he constructs $\R$ by cuts only in Section~8.6. The book lists the
+axioms (Definitions~\bookref{real-numbers:def:field},
+\bookref{real-numbers:def:ordered-field}) and constructs $\R$ in
+\bookch{ch:construction}.
+
+\paragraph{Nested intervals first.} Abbott derives the nested interval property
+from completeness and then the Archimedean property; he uses nested intervals to
+prove that $\R$ is uncountable. The book proves the Archimedean property first
+and nested intervals afterwards (Theorems~\bookref{real-numbers:thm:archimedes},
+\bookref{real-numbers:thm:nested}); the uncountability proof is the same.
+
+\paragraph{Cardinality in more depth.} Abbott's exercises develop the
+Schr\"oder--Bernstein theorem, algebraic numbers, and $\Pow(\N)\sim\R$. The book
+proves Cantor's theorem (Theorem~\bookref{real-numbers:thm:cantor}) and leaves
+interval cardinality to Exercise~\bookref{real-numbers:exr:interval-card}.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Countable means infinite]
+Abbott calls $A$ countable if $\N\sim A$, so countable sets are infinite, and he says
+``at most countable'' for finite or countable. In the book, finite sets are
+countable (Definition~\bookref{real-numbers:def:countable}).
+\end{pitfall}
+
+\begin{pitfall}[Decimal expansions]
+Several arguments in Sections~1.5--1.6 use decimal expansions of reals, whose
+existence and (non-)uniqueness Abbott takes for granted. The book proves
+existence in Exercise~\bookref{series:exr:decimal}; a number has two expansions
+exactly when one of them ends in $0$s and the other in $9$s.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\subsection*{Section 1.2}
+
+\begin{abexercise}{1.2.1}{Irrational roots}
+(a) Show that $\sqrt3$ is irrational. Does the same argument show that $\sqrt6$ is
+irrational? (b) Where does the proof that $\sqrt2$ is irrational fail if we try to
+apply it to $\sqrt4$?
+\end{abexercise}
+\solutionhead
+(a) Suppose $\sqrt3=\frac pq$ in lowest terms. Then $p^2=3q^2$, so $3\mid p^2$, and since $3$ is
+prime, $3\mid p$. Write $p=3r$: then $9r^2=3q^2$, $q^2=3r^2$, so $3\mid q$, contradicting lowest
+terms. For $\sqrt6$: $p^2=6q^2$ gives $2\mid p^2$, hence $2\mid p$; with $p=2r$, $4r^2=6q^2$, so
+$2r^2=3q^2$, hence $2\mid3q^2$, $2\mid q$: again a contradiction. The argument works for
+any $n$ divisible by some prime exactly once.
+
+(b) From $p^2=4q^2$ one gets $2\mid p$, $p=2r$, $4r^2=4q^2$, so $r^2=q^2$: there is no
+reason for $2$ to divide $q$, and no contradiction ($\sqrt4=\frac21$).
+
+\begin{abexercise}{1.2.2}{}
+Show that no rational $r$ satisfies $2^r=3$.
+\end{abexercise}
+\solutionhead
+Since $2^r>1$ requires $r>0$, write $r=\frac pq$ with $p,q\in\N$. Then $2^p=3^q$; the left side
+is even and the right side is odd: impossible.
+
+\begin{abexercise}{1.2.3}{True or false about sets}
+(a) A decreasing sequence of infinite sets has infinite intersection.
+(b) A decreasing sequence of finite non-empty sets has finite non-empty
+intersection. (c) $A\cap(B\cup C)=(A\cap B)\cup C$. (d) $A\cap(B\cap C)=(A\cap B)\cap C$.
+(e) $A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$.
+\end{abexercise}
+\solutionhead
+(a) False: $A_n=\{n,n+1,n+2,\dots\}$ has empty intersection. (b) True: the
+cardinalities $\abs{A_n}$ form a non-increasing sequence of positive integers, so
+they are eventually constant, say from $N$ on; a smaller set with the same finite
+number of elements is equal, so $A_n=A_N$ for $n\ge N$, and $\bigcap A_n=A_N$, which is finite and
+non-empty. (c) False: $A=\emptyset$, $C=\{1\}$ gives $\emptyset$ on the left and $\{1\}$ on the
+right. (d) True: both sides are the elements in all three sets. (e) True: $x$
+is in the left side iff $x\in A$ and ($x\in B$ or $x\in C$), iff ($x\in A$ and $x\in B$) or ($x\in A$
+and $x\in C$).
+
+\begin{abexercise}{1.2.4}{}
+Find infinitely many pairwise disjoint infinite sets $A_1,A_2,\dots$ with union $\N$.
+\end{abexercise}
+\solutionhead
+Let $A_i$ be the set of $n\in\N$ divisible by $2^{i-1}$ but not by $2^i$, that is
+$A_i=\{2^{i-1}m: m\text{ odd}\}$. Every $n$ is $2^{k}m$ with $m$ odd for exactly one $k\ge0$, so the
+$A_i$ partition $\N$, and each is infinite.
+
+\begin{abexercise}{1.2.5}{De Morgan's laws}
+For $A,B\subseteq\R$: (a) $(A\cap B)^c\subseteq A^c\cup B^c$; (b) the reverse inclusion; (c)
+$(A\cup B)^c=A^c\cap B^c$.
+\end{abexercise}
+\solutionhead
+(a) If $x\notin A\cap B$, then $x\notin A$ or $x\notin B$, so $x\in A^c\cup B^c$. (b) If $x\in A^c$, then $x\notin A$,
+so $x\notin A\cap B$; likewise for $B^c$. (c) $x\notin A\cup B$ iff $x\notin A$ and $x\notin B$, iff $x\in A^c\cap B^c$; both
+inclusions follow.
+
+\begin{abexercise}{1.2.6}{The triangle inequality}
+(a) Prove $\abs{a+b}\le\abs a+\abs b$ when $a,b$ have the same sign. (b) Prove it in general
+from $(a+b)^2\le(\abs a+\abs b)^2$. (c) Show $\abs{a-b}\le\abs{a-c}+\abs{c-d}+\abs{d-b}$. (d) Show
+$\bigl|\abs a-\abs b\bigr|\le\abs{a-b}$.
+\end{abexercise}
+\solutionhead
+(a) If $a,b\ge0$, $\abs{a+b}=a+b=\abs a+\abs b$; if $a,b\le0$, $\abs{a+b}=-a-b=\abs a+\abs b$: equality.
+
+(b) $(a+b)^2=a^2+2ab+b^2\le\abs a^2+2\abs a\abs b+\abs b^2=(\abs a+\abs b)^2$, since $ab\le\abs{ab}$. Both
+$\abs{a+b}$ and $\abs a+\abs b$ are non-negative, and $0\le u\le v$ follows from $u^2\le v^2$ for $u,v\ge0$.
+
+(c) Apply the triangle inequality twice:
+$\abs{a-b}\le\abs{a-c}+\abs{c-b}\le\abs{a-c}+\abs{c-d}+\abs{d-b}$.
+
+(d) $\abs a=\abs{(a-b)+b}\le\abs{a-b}+\abs b$, so $\abs a-\abs b\le\abs{a-b}$; exchanging $a,b$,
+$\abs b-\abs a\le\abs{a-b}$.
+
+\begin{abexercise}{1.2.7}{Images of sets}
+For $f(A)=\{f(x):x\in A\}$: (a) with $f(x)=x^2$, $A=[0,2]$, $B=[1,4]$, compare $f(A\cap B)$ with
+$f(A)\cap f(B)$, and $f(A\cup B)$ with $f(A)\cup f(B)$. (b) Find $A,B$ with $f(A\cap B)\ne f(A)\cap f(B)$.
+(c) Show $g(A\cap B)\subseteq g(A)\cap g(B)$ always. (d) Relate $g(A\cup B)$ and $g(A)\cup g(B)$.
+\end{abexercise}
+\solutionhead
+(a) $f(A)=[0,4]$, $f(B)=[1,16]$, $f(A\cap B)=f([1,2])=[1,4]=f(A)\cap f(B)$, and
+$f(A\cup B)=f([0,4])=[0,16]=f(A)\cup f(B)$.
+(b) $A=[-1,0]$, $B=[0,1]$: $f(A\cap B)=\{0\}$, $f(A)\cap f(B)=[0,1]$.
+(c) If $y=g(x)$ with $x\in A\cap B$, then $y\in g(A)$ and $y\in g(B)$.
+(d) $g(A\cup B)=g(A)\cup g(B)$ always: $y=g(x)$ with $x\in A\cup B$ iff $y\in g(A)$ or $y\in g(B)$.
+
+\begin{abexercise}{1.2.8}{Injective and surjective maps}
+Give examples or show impossibility: (a) $f\colon\N\to\N$ one-to-one, not onto; (b)
+onto, not one-to-one; (c) $f\colon\N\to\Z$ one-to-one and onto.
+\end{abexercise}
+\solutionhead
+(a) $f(n)=n+1$ misses $1$. (b) $f(1)=1$ and $f(n)=n-1$ for $n\ge2$: onto, and $f(1)=f(2)$.
+(c) $f(n)=\frac n2$ for even $n$, $f(n)=-\frac{n-1}2$ for odd $n$: the values are
+$0,1,-1,2,-2,\dots$, each integer exactly once.
+
+\begin{abexercise}{1.2.9}{Preimages}
+For $f^{-1}(B)=\{x\in D: f(x)\in B\}$: (a) with $f(x)=x^2$, $A=[0,4]$, $B=[-1,1]$, compute
+$f^{-1}(A)$, $f^{-1}(B)$ and check the behaviour with $\cap$ and $\cup$. (b) Show that
+$g^{-1}(A\cap B)=g^{-1}(A)\cap g^{-1}(B)$ and $g^{-1}(A\cup B)=g^{-1}(A)\cup g^{-1}(B)$ for every $g$.
+\end{abexercise}
+\solutionhead
+(a) $f^{-1}(A)=[-2,2]$, $f^{-1}(B)=[-1,1]$. Also $A\cap B=[0,1]$ and $f^{-1}(A\cap B)=[-1,1]$,
+which equals $f^{-1}(A)\cap f^{-1}(B)$; $A\cup B=[-1,4]$, $f^{-1}(A\cup B)=[-2,2]=f^{-1}(A)\cup f^{-1}(B)$.
+(b) $x\in g^{-1}(A\cap B)$ iff $g(x)\in A$ and $g(x)\in B$, iff $x\in g^{-1}(A)\cap g^{-1}(B)$; the same with
+``or'' for unions.
+
+\begin{abexercise}{1.2.10}{Inequalities with $\eps$}
+True or false: (a) $a<b$ iff $a<b+\eps$ for every $\eps>0$; (b) $a<b$ if $a<b+\eps$ for every
+$\eps>0$; (c) $a\le b$ iff $a<b+\eps$ for every $\eps>0$.
+\end{abexercise}
+\solutionhead
+(a) False: for $a=b$ the right side holds and the left fails. (b) False, by the
+same example. (c) True. If $a\le b$, then $a<b+\eps$. Conversely, if $a>b$, take $\eps=a-b$: then
+$a<b+\eps=a$ fails.
+
+\begin{abexercise}{1.2.11}{Negations}
+Negate, without ``not'': (a) for all $a<b$ there is $n$ with $a+\frac1n<b$; (b) some $x>0$
+satisfies $x<\frac1n$ for all $n$; (c) between two distinct reals there is a rational.
+\end{abexercise}
+\solutionhead
+(a) There exist $a<b$ such that $a+\frac1n\ge b$ for all $n\in\N$. (The original is true, by
+Archimedes.) (b) For every $x>0$ there is $n$ with $x\ge\frac1n$. (The negation is true.)
+(c) There exist two distinct reals with no rational between them. (The original is
+true, by density.)
+
+\begin{abexercise}{1.2.12}{Induction}
+Let $y_1=6$ and $y_{n+1}=\frac{2y_n-6}3$. Show (a) $y_n>-6$ and (b) $(y_n)$ is decreasing.
+\end{abexercise}
+\solutionhead
+(a) $y_1=6>-6$; if $y_n>-6$, then $2y_n-6>-18$ and $y_{n+1}>-6$.
+(b) $y_2=2<y_1$. If $y_{n+1}<y_n$, then $2y_{n+1}-6<2y_n-6$, so $y_{n+2}<y_{n+1}$.
+(Directly: $y_{n+1}-y_n=\frac{-y_n-6}3<0$ by (a).)
+
+\begin{abexercise}{1.2.13}{De Morgan for many sets}
+(a) Prove $(A_1\cup\dots\cup A_n)^c=A_1^c\cap\dots\cap A_n^c$ by induction. (b) Give sets $B_i$ with
+$\bigcap_{i\le n}B_i\ne\emptyset$ for every $n$ but $\bigcap_{i=1}^\infty B_i=\emptyset$. (c) Prove
+$(\bigcup_{i=1}^\infty A_i)^c=\bigcap_{i=1}^\infty A_i^c$ directly.
+\end{abexercise}
+\solutionhead
+(a) The case $n=2$ is Exercise~1.2.5(c). If the claim holds for $n$, then
+$(A_1\cup\dots\cup A_{n+1})^c=\bigl((A_1\cup\dots\cup A_n)\cup A_{n+1}\bigr)^c=(A_1\cup\dots\cup A_n)^c\cap A_{n+1}^c$, and the
+induction hypothesis finishes.
+(b) $B_i=\{i,i+1,\dots\}$, or $B_i=(0,\frac1i)$ (Exercise~1.4.3).
+(c) $x\notin\bigcup A_i$ iff $x\notin A_i$ for every $i$, iff $x\in\bigcap A_i^c$.
+
+\subsection*{Section 1.3}
+
+\begin{abexercise}{1.3.1}{Infima}
+(a) Define the greatest lower bound. (b) State and prove the analogue of
+Lemma~1.3.8 for infima.
+\end{abexercise}
+\solutionhead
+(a) $i=\inf A$ if $i$ is a lower bound of $A$ ($i\le a$ for all $a\in A$) and every lower bound
+$\ell$ satisfies $\ell\le i$.
+(b) \emph{Claim:} a lower bound $i$ of $A$ is $\inf A$ iff for every $\eps>0$ some $a\in A$ has
+$a<i+\eps$. If $i=\inf A$ and $\eps>0$, then $i+\eps>i$ is not a lower bound, so some $a<i+\eps$.
+Conversely, if the condition holds and $\ell>i$ were a lower bound, take $\eps=\ell-i$: some
+$a<i+\eps=\ell$, a contradiction. (Book: Proposition~\bookref{real-numbers:prop:approx}.)
+
+\begin{abexercise}{1.3.2}{Examples}
+Give, or prove impossible: (a) $B$ with $\inf B\ge\sup B$; (b) a finite set containing its
+infimum but not its supremum; (c) a bounded subset of $\Q$ containing its supremum
+but not its infimum.
+\end{abexercise}
+\solutionhead
+(a) $B=\{1\}$: $\inf B=\sup B=1$. (b) Impossible: a non-empty finite set has a largest
+element, which is its supremum. (c) $\{r\in\Q:\sqrt2<r\le2\}$: its supremum $2$ belongs to it,
+its infimum $\sqrt2$ does not (it is irrational).
+
+\begin{abexercise}{1.3.3}{Infima from suprema}
+(a) For $A$ non-empty and bounded below, let $B$ be its set of lower bounds. Show
+$\sup B=\inf A$. (b) Why does completeness not need to assert the existence of
+infima?
+\end{abexercise}
+\solutionhead
+(a) $B$ is non-empty, and every $a\in A$ is an upper bound of $B$; so $s=\sup B$ exists and
+$s\le a$ for all $a\in A$: $s$ is a lower bound of $A$, i.e.\ $s\in B$. Any lower bound $\ell$ of $A$ lies
+in $B$, so $\ell\le s$. Hence $s=\inf A$. (b) Part (a) produces infima from suprema.
+
+\begin{abexercise}{1.3.4}{Suprema of unions}
+Let $A_k$ be non-empty and bounded above. (a) Find $\sup(A_1\cup A_2)$ and
+$\sup\bigcup_{k\le n}A_k$. (b) Does this extend to infinite unions?
+\end{abexercise}
+\solutionhead
+(a) $\sup(A_1\cup A_2)=\max(\sup A_1,\sup A_2)$: the maximum $m$ is an upper bound of the union,
+and any upper bound of the union bounds each $A_i$, hence is $\ge\sup A_i$, hence $\ge m$. By
+induction $\sup\bigcup_{k\le n}A_k=\max_{k\le n}\sup A_k$.
+(b) Only if the union is bounded: then $\sup\bigcup A_k=\sup_k\sup A_k$ (same proof), but the
+maximum may not be attained. If the $\sup A_k$ are unbounded (e.g.\ $A_k=\{k\}$), the union
+has no supremum.
+
+\begin{abexercise}{1.3.5}{Scaling}
+For $cA=\{ca:a\in A\}$: (a) $\sup(cA)=c\sup A$ for $c\ge0$; (b) the case $c<0$.
+\end{abexercise}
+\solutionhead
+(a) For $c=0$ both sides are $0$. For $c>0$: $ca\le c\sup A$ for $a\in A$, so $c\sup A$ is an upper
+bound; if $u$ is an upper bound of $cA$, then $\frac uc$ bounds $A$, so $\sup A\le\frac uc$, $c\sup A\le u$.
+(b) For $c<0$, $\sup(cA)=c\inf A$ (and $cA$ is bounded above iff $A$ is bounded below), by
+the same argument with inequalities reversed.
+
+\begin{abexercise}{1.3.6}{Sums}
+For non-empty sets bounded above, show $\sup(A+B)=\sup A+\sup B$: (a) $s+t$ is an upper
+bound; (b) for an upper bound $u$ of $A+B$ and fixed $a$, $t\le u-a$; (c) conclude; (d)
+reprove with Lemma~1.3.8.
+\end{abexercise}
+\solutionhead
+(a) $a+b\le s+t$. (b) For every $b\in B$, $a+b\le u$, so $u-a$ bounds $B$ and $t\le u-a$. (c) Then
+$a\le u-t$ for all $a$, so $s\le u-t$, i.e.\ $s+t\le u$. So $s+t$ is the least upper bound.
+(d) Given $\eps>0$, pick $a>s-\frac\eps2$ and $b>t-\frac\eps2$; then $a+b>s+t-\eps$. With (a), Lemma~1.3.8
+gives $s+t=\sup(A+B)$. (Book: Exercise~\bookref{real-numbers:exr:sup-ops}.)
+
+\begin{abexercise}{1.3.7}{}
+If an upper bound $a$ of $A$ belongs to $A$, then $a=\sup A$.
+\end{abexercise}
+\solutionhead
+Every upper bound $b$ satisfies $b\ge a$ because $a\in A$. So $a$ is the least upper bound.
+
+\begin{abexercise}{1.3.8}{Computing suprema and infima}
+(a) $\{\frac mn:m<n\}$; (b) $\{\frac{(-1)^m}n\}$; (c) $\{\frac n{3n+1}\}$; (d) $\{\frac m{m+n}\}$.
+\end{abexercise}
+\solutionhead
+(a) $\sup=1$, $\inf=0$. (b) $\sup=1$ (at $m$ even, $n=1$), $\inf=-1$. (c) $\inf=\frac14$ (at $n=1$),
+$\sup=\frac13$ (the terms increase to $\frac13$). (d) $\sup=1$, $\inf=0$, neither attained.
+
+\begin{abexercise}{1.3.9}{}
+(a) If $\sup A<\sup B$, some $b\in B$ is an upper bound for $A$. (b) This may fail if only
+$\sup A\le\sup B$.
+\end{abexercise}
+\solutionhead
+(a) $\sup A$ is less than $\sup B$, so it is not an upper bound of $B$: some $b\in B$ has $b>\sup A\ge a$
+for all $a\in A$. (b) $A=B=(0,1)$: no element of $B$ bounds $A$.
+
+\begin{abexercise}{1.3.10}{The cut property}
+If $A,B$ are non-empty, disjoint, $A\cup B=\R$, and $a<b$ for all $a\in A$, $b\in B$, then some $c$
+has $x\le c$ on $A$ and $x\ge c$ on $B$. (a) Prove it from completeness. (b) Prove
+completeness from it. (c) Show it fails in $\Q$.
+\end{abexercise}
+\solutionhead
+(a) $A$ is bounded above by any $b\in B$; let $c=\sup A$. Then $x\le c$ on $A$, and each $b\in B$ is an
+upper bound of $A$, so $c\le b$.
+(b) Let $E$ be non-empty and bounded above. Let $B$ be the set of upper bounds of $E$ and
+$A=\R\setminus B$. $B\ne\emptyset$; $A\ne\emptyset$ (if $e\in E$, then $e-1\in A$). If $a\in A$ and $b\in B$, then $a$ is not an
+upper bound, so some $e>a$, and $b\ge e>a$. The cut property gives $c$. If $c\in A$, some
+$e\in E$ exceeds $c$, and $\frac{c+e}2\in A$ (it is $<e$) but $>c$: impossible. So $c\in B$ is an upper bound,
+and $c\le b$ for all $b\in B$: $c=\sup E$.
+(c) In $\Q$, $A=\{r: r\le0\text{ or }r^2<2\}$, $B=\{r>0:r^2>2\}$: no rational $c$ separates them (it
+would be $\sqrt2$).
+
+\begin{abexercise}{1.3.11}{True or false}
+(a) $A\subseteq B$ bounded non-empty implies $\sup A\le\sup B$. (b) $\sup A<\inf B$ implies some $c$
+lies strictly between all of $A$ and all of $B$. (c) The converse of (b).
+\end{abexercise}
+\solutionhead
+(a) True: $\sup B$ bounds $B\supseteq A$. (b) True: $c=\frac{\sup A+\inf B}2$. (c) False: $A=(0,1)$,
+$B=(1,2)$, $c=1$ works, but $\sup A=\inf B$.
+
+\subsection*{Section 1.4}
+
+\begin{abexercise}{1.4.1}{Rationals and irrationals}
+(a) $\Q$ is closed under $+$ and $\times$. (b) For $a\in\Q$, $t\in\I$: $a+t\in\I$, and $at\in\I$ if $a\ne0$.
+(c) Is $\I$ closed under $+$, $\times$?
+\end{abexercise}
+\solutionhead
+(a) $\frac pq+\frac rs=\frac{ps+qr}{qs}$ and $\frac pq\cdot\frac rs=\frac{pr}{qs}$. (b) If $a+t=r\in\Q$, then $t=r-a\in\Q$; if
+$at=r$ with $a\ne0$, then $t=\frac ra\in\Q$. (c) No: $\sqrt2+(-\sqrt2)=0$, $\sqrt2\cdot\sqrt2=2$. Sums and
+products of irrationals may be rational or irrational ($\sqrt2+\sqrt2$, $\sqrt2\sqrt3$ are
+irrational).
+
+\begin{abexercise}{1.4.2}{}
+If $s+\frac1n$ is an upper bound of $A$ and $s-\frac1n$ is not, for every $n$, then $s=\sup A$.
+\end{abexercise}
+\solutionhead
+\emph{Upper bound:} if $a>s$ for some $a\in A$, choose $n$ with $\frac1n<a-s$; then $s+\frac1n<a$ is
+not an upper bound. \emph{Least:} if $u<s$ were an upper bound, choose $\frac1n<s-u$; then
+$s-\frac1n>u$ would be an upper bound. Both contradict the hypotheses.
+
+\begin{abexercise}{1.4.3}{}
+Show $\bigcap_n(0,\frac1n)=\emptyset$.
+\end{abexercise}
+\solutionhead
+If $x>0$, the Archimedean property gives $n$ with $\frac1n<x$, so $x\notin(0,\frac1n)$; and $x\le0$
+lies in no $(0,\frac1n)$.
+
+\begin{abexercise}{1.4.4}{}
+For $a<b$ show $\sup(\Q\cap[a,b])=b$.
+\end{abexercise}
+\solutionhead
+$b$ is an upper bound. If $u<b$, density gives a rational $r$ with $\max(a,u)<r<b$; then
+$r\in T$ and $r>u$, so $u$ is not an upper bound.
+
+\begin{abexercise}{1.4.5}{Density of irrationals}
+Using Exercise~1.4.1, show that between $a<b$ there is an irrational, by considering
+$a-\sqrt2$ and $b-\sqrt2$.
+\end{abexercise}
+\solutionhead
+Choose a rational $r$ with $a-\sqrt2<r<b-\sqrt2$. Then $t=r+\sqrt2\in\I$ (Exercise~1.4.1(b)) and
+$a<t<b$.
+
+\begin{abexercise}{1.4.6}{Dense sets}
+Which are dense ($p\in\Z$, $q\in\N$): (a) $\frac pq$ with $q\le10$; (b) $\frac pq$ with $q$ a power of $2$;
+(c) $\frac pq$ with $10\abs p\ge q$?
+\end{abexercise}
+\solutionhead
+(a) Not dense: all elements are multiples of $\frac1{2520}$ ($=\frac1{\operatorname{lcm}(1,\dots,10)}$), so
+$(0,\frac1{2520})$ contains none. (b) Dense: given $a<b$, choose $k$ with $2^{-k}<b-a$, then the
+integer $p$ with $p-1\le2^ka<p$ gives $a<\frac p{2^k}\le a+2^{-k}<b$. (c) Not dense: the
+condition means $\abs{\frac pq}\ge\frac1{10}$, so $(-\frac1{10},\frac1{10})$ contains none.
+
+\begin{abexercise}{1.4.7}{}
+In the proof that $\alpha=\sup\{t:t^2<2\}$ satisfies $\alpha^2=2$, rule out $\alpha^2>2$.
+\end{abexercise}
+\solutionhead
+Suppose $\alpha^2>2$ ($\alpha\ge1$ since $1\in T$). For $n\in\N$,
+$(\alpha-\frac1n)^2>\alpha^2-\frac{2\alpha}n$. Choose $n$ with $\frac{2\alpha}n<\alpha^2-2$ and $\frac1n<\alpha$; then $(\alpha-\frac1n)^2>2$, so
+$\alpha-\frac1n>0$ is larger than every $t\in T$ (if $t\ge\alpha-\frac1n>0$ then $t^2\ge(\alpha-\frac1n)^2>2$). It is a
+smaller upper bound: contradiction. (Book: Example~\bookref{real-numbers:ex:no-sup-in-Q}.)
+
+\begin{abexercise}{1.4.8}{Examples or impossibility}
+(a) Disjoint $A,B$ with $\sup A=\sup B$, neither containing its supremum. (b) Nested
+open intervals with finite non-empty intersection. (c) Nested unbounded closed
+intervals with empty intersection. (d) Closed bounded intervals, any finitely
+many of which intersect, with empty total intersection.
+\end{abexercise}
+\solutionhead
+(a) $A=\Q\cap(0,1)$, $B=\I\cap(0,1)$. (b) $J_n=(-\frac1n,\frac1n)$, intersection $\{0\}$. (c)
+$L_n=[n,\infty)$. (d) Impossible: put $J_N=\bigcap_{n\le N}I_n$; each is a non-empty closed bounded
+interval (an intersection of finitely many closed intervals that is non-empty is a
+closed interval), and they are nested; by the nested interval property
+$\bigcap_NJ_N=\bigcap_nI_n\ne\emptyset$.
+
+\subsection*{Section 1.5}
+
+\begin{abexercise}{1.5.1}{Subsets of countable sets}
+Complete the proof that an infinite subset $A$ of a countable $B$ is countable: with
+$f\colon\N\to B$ a bijection, $n_1=\min\{n: f(n)\in A\}$ and $g(1)=f(n_1)$, continue
+inductively.
+\end{abexercise}
+\solutionhead
+Having $n_1<\dots<n_k$, let $n_{k+1}=\min\{n>n_k: f(n)\in A\}$, which exists because
+$f^{-1}(A)$ is infinite; put $g(k+1)=f(n_{k+1})$. The $n_k$ increase strictly, so $g$ is
+one-to-one. It is onto: if $a\in A$, $a=f(m)$, and $m\in f^{-1}(A)$; the $n_k$ list $f^{-1}(A)$ in
+increasing order, so $m=n_k$ for some $k$ (at most $m$ steps are needed), and $a=g(k)$.
+
+\begin{abexercise}{1.5.2}{}
+Find the flaw in a proof that $\Q$ is uncountable by nested intervals avoiding
+$r_1,r_2,\dots$.
+\end{abexercise}
+\solutionhead
+The nested interval property holds in $\R$: the intersection contains a \emph{real}
+number $x$, which is not any $r_n$, so $x$ is irrational. There is no contradiction
+with $\Q=\{r_n\}$. In $\Q$ itself the nested interval property fails.
+
+\begin{abexercise}{1.5.3}{Unions of countable sets}
+(a) Prove that $A_1\cup A_2$ is countable when $A_1,A_2$ are (using $B_2=A_2\setminus A_1$), then
+finite unions. (b) Why does induction not give countable unions? (c) Use the
+diagonal array to prove that countable unions of countable sets are countable.
+\end{abexercise}
+\solutionhead
+(a) $A_1\cup A_2=A_1\cup B_2$, a disjoint union. If $B_2$ is finite, $\{b_1,\dots,b_k\}$, and
+$A_1=\{a_1,a_2,\dots\}$, list $b_1,\dots,b_k,a_1,a_2,\dots$. If $B_2$ is infinite, it is countable
+(Exercise~1.5.1), $B_2=\{b_1,b_2,\dots\}$, and $a_1,b_1,a_2,b_2,\dots$ lists the union without
+repetition. Induction gives finite unions.
+(b) Induction proves the statement for every finite $n$, never for the union of
+infinitely many sets.
+(c) Write $A_n=\{a_{n1},a_{n2},\dots\}$ (we may assume the $A_n$ disjoint and infinite, as in
+(a); finite pieces are handled the same way). The array assigns to the position
+$(n,k)$ a unique natural number, each natural number occurring once; reading
+$a_{nk}$ in the order of these numbers lists $\bigcup A_n$, giving a bijection with $\N$.
+
+\begin{abexercise}{1.5.4}{Intervals}
+(a) $(a,b)\sim\R$. (b) $(a,\infty)\sim\R$. (c) $[0,1)\sim(0,1)$.
+\end{abexercise}
+\solutionhead
+(a) $x\mapsto\frac x{1-\abs x}$ is a bijection $(-1,1)\to\R$ with inverse $y\mapsto\frac y{1+\abs y}$: if
+$y=\frac x{1-\abs x}$, then $\abs y=\frac{\abs x}{1-\abs x}$ gives $\abs x=\frac{\abs y}{1+\abs y}$, and $x$ has the sign of $y$.
+Compose with the affine bijection $x\mapsto\frac{2x-a-b}{b-a}$ from $(a,b)$ onto $(-1,1)$.
+(b) $x\mapsto t-\frac1t$ with $t=x-a>0$: for each $y\in\R$, the equation $t-\frac1t=y$, that is
+$t^2-yt-1=0$, has exactly one positive root $t=\frac{y+\sqrt{y^2+4}}2$. So this is a bijection
+$(a,\infty)\to\R$. (c) Map $0\mapsto\frac12$, $\frac1n\mapsto\frac1{n+1}$ for $n\ge2$, and $x\mapsto x$ otherwise.
+
+\begin{abexercise}{1.5.5}{Equivalence relation}
+Show that $\sim$ is reflexive, symmetric and transitive.
+\end{abexercise}
+\solutionhead
+The identity gives $A\sim A$; the inverse of a bijection is a bijection; the composition
+of bijections $A\to B\to C$ is a bijection.
+
+\begin{abexercise}{1.5.6}{Disjoint open intervals}
+(a) A countable family of disjoint open intervals. (b) An uncountable one?
+\end{abexercise}
+\solutionhead
+(a) $(n,n+1)$, $n\in\N$. (b) None exists: each interval contains a rational; choosing one
+in each gives a one-to-one map into $\Q$, since the intervals are disjoint.
+
+\begin{abexercise}{1.5.7}{The square and the interval}
+(a) A one-to-one map $(0,1)\to S=(0,1)^2$. (b) Using decimal expansions, a one-to-one
+map $S\to(0,1)$; is it onto?
+\end{abexercise}
+\solutionhead
+(a) $x\mapsto(x,\frac12)$. (b) Use for each number its expansion not ending in $9$s. Map
+$(.a_1a_2\ldots,.b_1b_2\ldots)$ to $.a_1b_1a_2b_2\ldots$. Different pairs give different digit
+sequences; the image sequence does not end in $9$s (else both would), so different
+sequences give different numbers: one-to-one. It is not onto: e.g.\ $.1909090\ldots$ would
+need $b=.999\ldots$, excluded. Schr\"oder--Bernstein (Exercise~1.5.11) gives $(0,1)\sim S$.
+
+\begin{abexercise}{1.5.8}{}
+If every finite sum of elements of a set $B$ of positive reals is at most $2$, then $B$ is
+finite or countable.
+\end{abexercise}
+\solutionhead
+$B_n=B\cap[\frac1n,\infty)$ has at most $2n$ elements (more would sum to more than $2$). So
+$B=\bigcup_nB_n$ is a countable union of finite sets, hence finite or countable.
+
+\begin{abexercise}{1.5.9}{Algebraic numbers}
+(a) $\sqrt2$, $\sqrt[3]2$, $\sqrt3+\sqrt2$ are algebraic. (b) The roots of integer polynomials
+of degree $n$ form a countable set. (c) The algebraic numbers are countable;
+what about the transcendental ones?
+\end{abexercise}
+\solutionhead
+(a) Roots of $x^2-2$, $x^3-2$, and $x^4-10x^2+1$ (if $x=\sqrt3+\sqrt2$, then $x^2=5+2\sqrt6$ and
+$(x^2-5)^2=24$). (b) Integer polynomials of degree $n$ correspond to tuples in $\Z^{n+1}$, a
+countable set (finite products of countable sets are countable, by
+Exercise~1.5.3); each has at most $n$ roots; a countable union of finite sets is
+countable. (c) The union over $n$ is countable. Since $\R$ is uncountable, the
+transcendental numbers form an uncountable set; in particular they exist.
+
+\begin{abexercise}{1.5.10}{}
+(a) If $C\subseteq[0,1]$ is uncountable, $C\cap[a,1]$ is uncountable for some $a\in(0,1)$. (b) With $A$
+the set of such $a$ and $\alpha=\sup A$, is $C\cap[\alpha,1]$ uncountable? (c) Does (a) hold for
+``infinite''?
+\end{abexercise}
+\solutionhead
+(a) $C\subseteq\{0\}\cup\bigcup_n(C\cap[\frac1n,1])$; if every $C\cap[\frac1n,1]$ were countable, $C$ would be. (b)
+Not necessarily. $A$ is an interval $(0,\alpha)$ or $(0,\alpha]$. If $C=[0,\frac12]$, then $\alpha=\frac12$ and
+$C\cap[\frac12,1]=\{\frac12\}$. (In general $C\cap(\alpha,1]$ is countable: it is the union of $C\cap[\alpha+\frac1n,1]$.)
+(c) No: $C=\{\frac1n:n\in\N\}\cup\{0\}$ is infinite, but $C\cap[a,1]$ is finite for every $a>0$.
+
+\begin{abexercise}{1.5.11}{Schr\"oder--Bernstein}
+Given one-to-one $f\colon X\to Y$ and $g\colon Y\to X$, build a bijection: (a) why a partition
+$X=A\cup A'$, $Y=B\cup B'$ with $f(A)=B$, $g(B')=A'$ suffices; (b) with $A_1=X\setminus g(Y)$ and
+$A_{n+1}=g(f(A_n))$, the $A_n$ are disjoint, as are the $f(A_n)$; (c) $A=\bigcup A_n$, $B=\bigcup f(A_n)$:
+$f(A)=B$; (d) $g(Y\setminus B)=X\setminus A$.
+\end{abexercise}
+\solutionhead
+(a) Define $h=f$ on $A$ and $h=g^{-1}$ on $A'$ ($g$ maps $B'$ bijectively onto $A'$). Then $h$
+is a bijection $A\to B$ and $A'\to B'$, hence $X\to Y$.
+(b) $A_1$ is disjoint from $g(Y)\supseteq A_{n+1}$ for all $n$. If $A_m\cap A_n=\emptyset$ for some $m\ne n$, then
+$A_{m+1}\cap A_{n+1}=g(f(A_m))\cap g(f(A_n))=g(f(A_m\cap A_n))=\emptyset$, since $g\circ f$ is one-to-one. By induction
+all are disjoint; then $f(A_n)$ are disjoint, $f$ being one-to-one. (If $A_1=\emptyset$, $g$ is onto
+and $g^{-1}$ is the bijection.)
+(c) By definition, $f(A)=\bigcup f(A_n)=B$.
+(d) If $x\in X\setminus A$, then $x\notin A_1$, so $x=g(y)$; if $y\in B$, say $y\in f(A_n)$, then $x\in A_{n+1}$,
+impossible; so $y\in B'$. Conversely, if $y\in B'$ and $g(y)\in A$, then $g(y)\notin A_1$, so $g(y)\in A_{n+1}=g(f(A_n))$,
+and $y\in f(A_n)\subseteq B$ ($g$ is one-to-one): impossible. So $g(B')=A'$.
+
+\subsection*{Section 1.6}
+
+\begin{abexercise}{1.6.1}{}
+$(0,1)$ is uncountable iff $\R$ is.
+\end{abexercise}
+\solutionhead
+$(0,1)\sim\R$ (Exercise~1.5.4), and $\sim$ preserves countability.
+
+\begin{abexercise}{1.6.2}{The diagonal argument}
+For $x=.b_1b_2\ldots$ with $b_n=2$ unless $a_{nn}=2$, in which case $b_n=3$: (a) $x\ne f(1)$; (b)
+$x\ne f(n)$; (c) conclude.
+\end{abexercise}
+\solutionhead
+(a), (b) $x$ and $f(n)$ differ in the $n$-th digit. Since $x$ uses only the digits $2,3$, its
+expansion is its only expansion (it does not end in $0$s or $9$s), so a different
+digit means a different number. (c) $x\in(0,1)$ is not in the range of $f$,
+contradicting surjectivity: $(0,1)$ is uncountable.
+
+\begin{abexercise}{1.6.3}{Objections}
+Rebut: (a) the same argument would show $\Q\cap(0,1)$ uncountable; (b) double
+expansions such as $.5=.4999\ldots$ cause trouble.
+\end{abexercise}
+\solutionhead
+(a) The constructed $x$ need not be rational (its digits need not be eventually
+periodic), so it need not be on a list of the rationals: no contradiction. (b) We
+choose the expansion of each $f(m)$ arbitrarily (say, not ending in $9$s); $x$ has a unique
+expansion since its digits are $2$s and $3$s, so differing in a digit really means
+being different.
+
+\begin{abexercise}{1.6.4}{Binary sequences}
+The set $S$ of all $0$--$1$ sequences is uncountable.
+\end{abexercise}
+\solutionhead
+Given $f\colon\N\to S$, define $b_n=1-(f(n))_n$. The sequence $b$ differs from $f(n)$ in place $n$, so
+it is not in the range: no $f$ is onto.
+
+\begin{abexercise}{1.6.5}{Power sets}
+(a) List $\Pow(\{a,b,c\})$. (b) A set with $n$ elements has $2^n$ subsets.
+\end{abexercise}
+\solutionhead
+(a) $\emptyset,\{a\},\{b\},\{c\},\{a,b\},\{a,c\},\{b,c\},\{a,b,c\}$. (b) A subset is determined by
+choosing, for each element, in or out: $2^n$ choices (or induct: adding an element
+doubles the number of subsets).
+
+\begin{abexercise}{1.6.6}{Maps into the power set}
+(a) Two one-to-one maps $\{a,b,c\}\to\Pow$; (b) one for $\{1,2,3,4\}$; (c) why none is onto.
+\end{abexercise}
+\solutionhead
+(a) $x\mapsto\{x\}$; and $a\mapsto\{a,b\}$, $b\mapsto\emptyset$, $c\mapsto\{a,b,c\}$. (b) $n\mapsto\{1,\dots,n\}$. (c) $\Pow$ has $8$
+(resp.\ $16$) elements, more than the $3$ (resp.\ $4$) elements of the domain.
+
+\begin{abexercise}{1.6.7}{}
+Compute $B=\{x: x\notin f(x)\}$ for the maps of Exercise~1.6.6.
+\end{abexercise}
+\solutionhead
+For $x\mapsto\{x\}$: $B=\emptyset$, not a value. For the second map: $a\in f(a)$, $b\notin f(b)$, $c\in f(c)$, so
+$B=\{b\}$, not a value. For $n\mapsto\{1,\dots,n\}$: every $n\in f(n)$, $B=\emptyset$, not a value.
+
+\begin{abexercise}{1.6.8}{Cantor's theorem}
+With $B=f(a')$: (a) $a'\in B$ is impossible; (b) $a'\notin B$ is impossible.
+\end{abexercise}
+\solutionhead
+(a) If $a'\in B$, then by definition of $B$, $a'\notin f(a')=B$. (b) If $a'\notin B=f(a')$, then $a'$
+satisfies the defining condition, so $a'\in B$. (Book: Theorem~\bookref{real-numbers:thm:cantor}.)
+
+\begin{abexercise}{1.6.9}{}
+Show $\Pow(\N)\sim\R$.
+\end{abexercise}
+\solutionhead
+\emph{$\Pow(\N)\to(0,1)$ one-to-one.} Send $A$ to $\frac12+x_A$ with $x_A=\sum_{n\in A}10^{-n}$, the number
+with decimal digits $1$ at the positions in $A$ and $0$ elsewhere. If $A\ne T$, let $N$ be
+the least element of one but not the other, say $N\in A$; then
+$x_A-x_T\ge10^{-N}-\sum_{n>N}10^{-n}=10^{-N}-\frac19 10^{-N}>0$. So the map is one-to-one, with values
+in $[\frac12,\frac12+\frac19]\subseteq(0,1)$.
+\emph{$(0,1)\to\Pow(\N)$ one-to-one.} Send $x$ to the set of positions of the digit $1$ in its
+binary expansion not ending in $1$s; different numbers have different such
+expansions.
+By Schr\"oder--Bernstein, $\Pow(\N)\sim(0,1)\sim\R$.
+
+\begin{abexercise}{1.6.10}{Counting}
+(a) Functions $\{0,1\}\to\N$; (b) functions $\N\to\{0,1\}$; (c) is there an uncountable
+antichain in $\Pow(\N)$?
+\end{abexercise}
+\solutionhead
+(a) Countable: such a function is a pair $(f(0),f(1))\in\N\times\N$. (b) Uncountable: these are
+the $0$--$1$ sequences (Exercise~1.6.4), $\sim\Pow(\N)$. (c) Yes. Identify $\N$ with $\N\times\{0,1\}$ and send each subset $S\subseteq\N$ to
+$A_S=(S\times\{0\})\cup((\N\setminus S)\times\{1\})$. If $S\ne T$, neither $A_S\subseteq A_T$ nor $A_T\subseteq A_S$ (an element of
+$S\setminus T$ gives $(n,0)\in A_S\setminus A_T$, and $(n,1)\in A_T\setminus A_S$). This antichain is indexed by $\Pow(\N)$,
+which is uncountable.

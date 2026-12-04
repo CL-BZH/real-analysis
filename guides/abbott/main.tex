@@ -1,0 +1,85 @@
+% =====================================================================
+%  Reading guide to Abbott, Understanding Analysis
+%  Chapter and result numbers of the book "Real Analysis" are read
+%  from ../../book/main.aux: build the book first.
+%  Build:  make      (or: latexmk -pdf main.tex)
+% =====================================================================
+\documentclass[11pt,a4paper,openany]{book}
+\usepackage{xr-hyper}
+\input{../../tex/packages}
+\input{../../tex/style}
+\usepackage{longtable}
+\externaldocument[book-]{../../book/main}
+
+% A reference to the book "Real Analysis": \bookref{label} prints the
+% number of the chapter, section or result; \bookch{label} prints "Chapter n".
+\newcommand{\bookref}[1]{\ref*{book-#1}}
+\newcommand{\bookch}[1]{Chapter~\ref*{book-#1}}
+
+% An exercise of Abbott solved in full, restated in our words:
+%   \begin{abexercise}{1.2.7}{Title} ... \end{abexercise}
+%   \solutionhead ...
+\newtcolorbox{abexercise}[2]{bookbox=bookdef,
+  title={#1\ifstrempty{#2}{}{\ (#2)}}}
+\newcommand{\solutionhead}{\par\smallskip\noindent\textbf{Solution.}\ }
+\newcommand{\I}{\mathbf I}   % Abbott's set of irrational numbers
+
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+
+\title{\Huge\bfseries Reading Guide\\[0.4em]
+  \Large Stephen Abbott, \emph{Understanding Analysis}\\[0.3em]
+  \large Second edition, Springer, 2015\\[1.2em]
+  \normalsize a companion to the book \emph{Real Analysis}}
+\author{Christophe Louargant}
+\date{\today}
+
+\begin{document}
+\frontmatter
+\maketitle
+
+\chapter*{How to use this guide}
+\addcontentsline{toc}{chapter}{How to use this guide}
+
+This guide follows Stephen Abbott's \emph{Understanding Analysis} (second
+edition), keeping his chapter and section numbers. It does not explain the
+theory again: that is the job of the book \emph{Real Analysis}, referred to
+below as \emph{the book}. For each chapter of Abbott it has four parts.
+\begin{itemize}
+  \item \textbf{Where it is in the book}: a table matching each section to the
+        chapters and results of the book.
+  \item \textbf{What Abbott does differently}: definitions, proof strategies,
+        notation, order of results.
+  \item \textbf{Points to watch}: conventions that differ from the book, and
+        places to read carefully.
+  \item \textbf{Exercises}: Abbott gives no solutions. The guide solves every
+        exercise in full. Each is restated in our own words and referred to by
+        his number (Exercise~2.3.4 is the fourth exercise of his
+        Section~2.3). Results of Abbott are cited by his numbers
+        (Theorem~2.5.5); results of the book by ``the book''. Some of Abbott's
+        exercises ask the reader to complete a proof in the text; the guide
+        then recalls what is being proved.
+\end{itemize}
+
+\paragraph{Notation.} Abbott writes $\N=\{1,2,3,\dots\}$, as the book does, $\I$ for
+the set of irrational numbers, $V_\eps(a)$ for the $\eps$-neighbourhood $(a-\eps,a+\eps)$
+(the book's $\ball a\eps$), $\overline A$ for the closure, $A^\circ$ for the interior,
+$(a_n)\to a$ for convergence, and $f\colon A\to\R$ for functions on subsets $A$ of $\R$,
+as the book does. His Riemann integral is defined through upper and lower
+sums, as in the book; his $U(f,P)$ and $L(f,P)$ are the book's $\Usum(f,P)$ and
+$\Lsum(f,P)$.
+
+\paragraph{The overall difference.} Abbott opens each chapter with a
+``Discussion'' section that raises the question the chapter answers, and
+closes it with an ``Epilogue''. The material is close to the book's Parts~I--III;
+Abbott's Chapter~8 (gauge integral, metric spaces, Euler's sum, the factorial
+function, Fourier series, the construction of $\R$) corresponds to the book's
+Part~IV and \bookch{ch:construction}, while metric spaces are left to the
+topology book of the series.
+
+\tableofcontents
+
+\mainmatter
+\include{chapters/ch01}
+
+\backmatter
+\end{document}
