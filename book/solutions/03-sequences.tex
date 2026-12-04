@@ -1,0 +1,212 @@
+% Solutions to the exercises of Chapter 3: Sequences
+\solchapter{ch:sequences}{Sequences}
+
+% ---------------------------------------------------------------------
+\solution{sequences:exr:by-definition}
+In each part let $\eps>0$ (or $M\in\R$ in (d)); the Archimedean property
+provides the $N$ chosen.
+
+(a) \emph{Scratch work.} $\abs{\frac{3n^2+1}{n^2+5}-3}=\frac{14}{n^2+5}<\frac{14}n$.
+\emph{Proof.} Choose $N>\frac{14}\eps$. For $n\ge N$,
+$\abs{\frac{3n^2+1}{n^2+5}-3}<\frac{14}n\le\frac{14}N<\eps$.
+
+(b) Choose $N>\frac1{\eps^2}$. For $n\ge N$, $n>\frac1{\eps^2}$, so
+$\sqrt n>\frac1\eps$ (square roots preserve order) and $\frac1{\sqrt n}<\eps$.
+
+(c) Multiplying and dividing by $\sqrt{n+1}+\sqrt n$,
+\[
+  0<\sqrt{n+1}-\sqrt n=\frac1{\sqrt{n+1}+\sqrt n}<\frac1{\sqrt n}.
+\]
+With $N$ as in (b), the right-hand side is below $\eps$ for $n\ge N$.
+
+(d) For $n\ge1$, $n+1\le2n$, so $\frac{n^2}{n+1}\ge\frac{n^2}{2n}=\frac n2$. Choose
+$N>2M$; for $n\ge N$, $\frac{n^2}{n+1}\ge\frac n2>M$.
+
+% ---------------------------------------------------------------------
+\solution{sequences:exr:abs-sqrt}
+(a) By the reverse triangle inequality
+(Theorem~\ref*{book-real-numbers:thm:triangle}),
+$\bigl|\abs{x_n}-\abs x\bigr|\le\abs{x_n-x}$, so the $N$ that works for $x_n\to x$
+works for $\abs{x_n}\to\abs x$. For $x_n=(-1)^n$, $\abs{x_n}=1$ converges, but
+$(x_n)$ diverges (Example~\ref*{book-sequences:ex:alternating}).
+
+(b) By Theorem~\ref*{book-sequences:thm:order}, $x\ge0$. Let $\eps>0$.
+
+\emph{Case $x=0$.} Choose $N$ with $x_n<\eps^2$ for $n\ge N$. Then
+$\sqrt{x_n}<\eps$.
+
+\emph{Case $x>0$.} For all $n$,
+\[
+  \abs{\sqrt{x_n}-\sqrt x}=\frac{\abs{x_n-x}}{\sqrt{x_n}+\sqrt x}
+  \le\frac{\abs{x_n-x}}{\sqrt x}.
+\]
+Choose $N$ with $\abs{x_n-x}<\eps\sqrt x$ for $n\ge N$.
+
+% ---------------------------------------------------------------------
+\solution{sequences:exr:cesaro}
+(a) \emph{Step 1: split the average.} Let $\eps>0$ and choose $N_1$ with
+$\abs{x_k-x}<\frac\eps2$ for $k\ge N_1$. Put $C=\sum_{k<N_1}\abs{x_k-x}$. For
+$n\ge N_1$,
+\[
+  \abs{\sigma_n-x}=\Bigl|\frac1n\sum_{k=1}^n(x_k-x)\Bigr|
+  \le\frac Cn+\frac1n\sum_{k=N_1}^n\abs{x_k-x}
+  \le\frac Cn+\frac\eps2.
+\]
+\emph{Step 2: choose $N$.} Choose $N\ge N_1$ with $\frac CN<\frac\eps2$. For
+$n\ge N$, $\abs{\sigma_n-x}<\eps$.
+
+(b) For $x_n=(-1)^n$, $\sigma_n=-\frac1n$ for odd $n$ and $\sigma_n=0$ for even
+$n$, so $\sigma_n\to0$, while $(x_n)$ diverges.
+
+% ---------------------------------------------------------------------
+\solution{sequences:exr:recursive}
+\emph{Step 1: bounded by $2$.} $x_1=\sqrt2<2$, and if $0<x_n<2$ then
+$0<x_{n+1}=\sqrt{2+x_n}<\sqrt4=2$. By induction $0<x_n<2$ for all $n$.
+
+\emph{Step 2: increasing.}
+$x_{n+1}^2-x_n^2=2+x_n-x_n^2=(2-x_n)(1+x_n)>0$ by Step~1; since both terms
+are positive, $x_{n+1}>x_n$.
+
+\emph{Step 3: the limit.} By Theorem~\ref*{book-sequences:thm:monotone},
+$x_n\to L$ with $\sqrt2\le L\le2$. Squaring the recursion,
+$x_{n+1}^2=2+x_n$; letting $n\to\infty$ gives $L^2=2+L$, that is
+$(L-2)(L+1)=0$. Since $L>0$, $L=2$.
+
+% ---------------------------------------------------------------------
+\solution{sequences:exr:ratio}
+(a) \emph{Step 1: a geometric bound.} Choose $q$ with $L<q<1$. With tolerance
+$q-L$, there is $N$ with $\frac{x_{n+1}}{x_n}<q$ for $n\ge N$. By induction,
+$x_n\le x_Nq^{n-N}$ for $n\ge N$.
+
+\emph{Step 2: squeeze.} $0<x_n\le(x_Nq^{-N})q^n$, and $q^n\to0$
+(Proposition~\ref*{book-sequences:prop:standard}(i)); so $x_n\to0$.
+
+(b) For $x_n=\frac{a^n}{n!}$, $\frac{x_{n+1}}{x_n}=\frac a{n+1}\to0<1$. For
+$x_n=\frac{n!}{n^n}$,
+\[
+  \frac{x_{n+1}}{x_n}=\frac{(n+1)!}{(n+1)^{n+1}}\cdot\frac{n^n}{n!}
+  =\Bigl(\frac n{n+1}\Bigr)^n=\frac1{(1+\frac1n)^n}\to\frac1e<1,
+\]
+by Example~\ref*{book-sequences:ex:e} (where $e\ge2$). Part (a) applies to both.
+
+(c) Choose $q$ with $1<q<L$, and $N$ with $\frac{x_{n+1}}{x_n}>q$ for $n\ge N$. Then
+$x_n\ge x_Nq^{n-N}$ for $n\ge N$. By Bernoulli's inequality
+$q^{n-N}\ge1+(n-N)(q-1)$, which exceeds any given $M$ for large $n$. So
+$x_n\to\infty$.
+
+% ---------------------------------------------------------------------
+\solution{sequences:exr:peaks}
+(a) \emph{Infinitely many peaks.} List them as $m_1<m_2<\cdots$. Since $m_k$ is a
+peak and $m_{k+1}>m_k$, $x_{m_k}\ge x_{m_{k+1}}$. So $(x_{m_k})$ is decreasing.
+
+\emph{Finitely many peaks.} Choose $n_1$ larger than every peak. Since $n_1$ is
+not a peak, there is $n_2>n_1$ with $x_{n_2}>x_{n_1}$. Since $n_2$ is also larger
+than every peak, it is not a peak, so there is $n_3>n_2$ with $x_{n_3}>x_{n_2}$.
+Continuing by induction gives a strictly increasing subsequence.
+
+(b) A bounded sequence has a monotone subsequence by (a). That subsequence is
+bounded, so it converges by Theorem~\ref*{book-sequences:thm:monotone}.
+
+% ---------------------------------------------------------------------
+\solution{sequences:exr:limsup-sum}
+\emph{Step 1: tails.} Let $u_n=\sup_{k\ge n}x_k$ and $v_n=\sup_{k\ge n}y_k$. For
+$k\ge n$, $x_k+y_k\le u_n+v_n$, so $w_n=\sup_{k\ge n}(x_k+y_k)\le u_n+v_n$.
+
+\emph{Step 2: limits.} By Theorems~\ref*{book-sequences:thm:algebra}
+and~\ref*{book-sequences:thm:order},
+$\limsup(x_n+y_n)=\lim w_n\le\lim u_n+\lim v_n$.
+
+\emph{Strict inequality.} For $x_n=(-1)^n$ and $y_n=-(-1)^n$,
+$\limsup(x_n+y_n)=0<2=\limsup x_n+\limsup y_n$.
+
+\emph{Equality if $y_n\to y$.} Then $\limsup y_n=y$ and $\limsup(-y_n)=-y$
+(Proposition~\ref*{book-sequences:prop:limsup}(iii)). Applying the
+inequality to $x_n=(x_n+y_n)+(-y_n)$ gives
+$\limsup x_n\le\limsup(x_n+y_n)-y$, which is the reverse inequality.
+
+% ---------------------------------------------------------------------
+\solution{sequences:exr:subseq-limits}
+\emph{Step 1: infinitely many rationals near $x$.} Every interval $(a,b)$ with
+$a<b$ contains infinitely many rationals: by density
+(Theorem~\ref*{book-real-numbers:thm:density}) choose $q_1\in(a,b)$, then
+$q_2\in(q_1,b)$, and so on. For $x\in[0,1]$ and $k\in\N$, the set
+$(x-\frac1k,x+\frac1k)\cap[0,1]$ contains such an interval, so it contains
+$r_n$ for infinitely many $n$.
+
+\emph{Step 2: the subsequence.} Choose $n_1$ with $\abs{r_{n_1}-x}<1$. Having
+chosen $n_{k-1}$, only finitely many indices are $\le n_{k-1}$, so by Step~1
+there is $n_k>n_{k-1}$ with $\abs{r_{n_k}-x}<\frac1k$. Then $r_{n_k}\to x$.
+
+\emph{Step 3: upper and lower limits.} All $r_n$ lie in $[0,1]$, so every
+subsequential limit lies in $[0,1]$ (Theorem~\ref*{book-sequences:thm:order});
+and $1$ and $0$ are subsequential limits by Step~2. By
+Proposition~\ref*{book-sequences:prop:limsup}(ii), $\limsup r_n=1$ and
+$\liminf r_n=0$.
+
+% ---------------------------------------------------------------------
+\solution{sequences:exr:fixed-point}
+\emph{Step 1: contractive.}
+$\abs{x_{n+2}-x_{n+1}}=\abs{f(x_{n+1})-f(x_n)}\le c\abs{x_{n+1}-x_n}$, so by
+Proposition~\ref*{book-sequences:prop:contractive} $x_n\to x$ for some $x$.
+
+\emph{Step 2: $x$ is fixed.} $\abs{f(x_n)-f(x)}\le c\abs{x_n-x}\to0$, so
+$x_{n+1}=f(x_n)\to f(x)$. But $x_{n+1}\to x$, so $f(x)=x$ by uniqueness of
+limits.
+
+\emph{Step 3: uniqueness.} If also $f(y)=y$, then
+$\abs{x-y}=\abs{f(x)-f(y)}\le c\abs{x-y}$, so $(1-c)\abs{x-y}\le0$ and $x=y$.
+
+\emph{Examples.} For $f(x)=\frac12x+1$, $c=\frac12$ and the fixed point solves
+$x=\frac12x+1$: $x=2$. For the second map, first
+\[
+  \Bigl|\frac1{1+x^2}-\frac1{1+y^2}\Bigr|
+  =\frac{\abs{x-y}\abs{x+y}}{(1+x^2)(1+y^2)}\le\abs{x-y},
+\]
+because $\abs{x+y}\le\abs x+\abs y\le\frac{1+x^2}2+\frac{1+y^2}2
+\le1+x^2+y^2\le(1+x^2)(1+y^2)$ (using $\abs x\le\frac{1+x^2}2$, which is
+$(\abs x-1)^2\ge0$). Hence
+$\abs{f(x)-f(y)}\le\frac13(\abs{x-y}+\abs{x-y})=\frac23\abs{x-y}$. The iteration
+converges to the unique solution of $3x=x+\frac1{1+x^2}$, that is,
+$2x^3+2x-1=0$; numerically $x\approx0.424$.
+
+% ---------------------------------------------------------------------
+\solution{sequences:exr:mct-lub}
+The proofs of Theorems~\ref*{book-sequences:thm:algebra}
+and~\ref*{book-sequences:thm:order} and of
+Proposition~\ref*{book-sequences:prop:standard}(i) use only the axioms of an
+ordered field and the Archimedean property, so they hold in $F$ once (a) is
+proved. The hypothesis also applies to decreasing sequences bounded below,
+by passing to negatives.
+
+(a) Suppose some $t\in F$ satisfies $n_F\le t$ for all $n$. Then $(n_F)$ is
+increasing and bounded above, so it converges to some $L$. With tolerance
+$\frac12$ there is $N$ with $\abs{n_F-L}<\frac12$ for $n\ge N$; then
+$1=(N+1)_F-N_F\le\abs{(N+1)_F-L}+\abs{L-N_F}<1$: a contradiction. So $F$ is
+Archimedean.
+
+(b) Let $S\subseteq F$ be non-empty and bounded above.
+
+\emph{Step 1: start.} Pick $s\in S$ and an upper bound $b_1$, and put $a_1=s-1$;
+$a_1$ is not an upper bound of $S$.
+
+\emph{Step 2: bisect.} Given $a_k$ (not an upper bound) and $b_k$ (an upper
+bound), let $m=\frac{a_k+b_k}2$. If $m$ is an upper bound, put $a_{k+1}=a_k$,
+$b_{k+1}=m$; otherwise $a_{k+1}=m$, $b_{k+1}=b_k$. Then $a_k\le a_{k+1}$,
+$b_{k+1}\le b_k$, and $b_k-a_k=\frac{b_1-a_1}{2^{k-1}}$. Also $a_k<b_k$: some
+$s'\in S$ exceeds $a_k$, and $s'\le b_k$.
+
+\emph{Step 3: limits.} $(a_k)$ is increasing and bounded above by $b_1$, and
+$(b_k)$ is decreasing and bounded below by $a_1$, so $a_k\to a$ and $b_k\to b$.
+Since $b_k-a_k\to0$ by (a) and Proposition~\ref*{book-sequences:prop:standard}(i),
+$a=b$.
+
+\emph{Step 4: $a=\sup S$.} If $s'\in S$, then $s'\le b_k$ for all $k$, so $s'\le b=a$:
+$a$ is an upper bound. If $u<a$, then $a_k>u$ for some $k$, and since $a_k$ is
+not an upper bound some $s'\in S$ has $s'>a_k>u$: $u$ is not an upper bound.
+
+% ---------------------------------------------------------------------
+\solution{sequences:exr:not-cauchy}
+Let $x_n=\sqrt n$. By Exercise~\ref*{book-sequences:exr:by-definition}(c),
+$x_{n+1}-x_n\to0$. But $(x_n)$ is not bounded (given $M$, $\sqrt n>M$ for
+$n>M^2$), and Cauchy sequences are bounded (Step~1 in the proof of
+Theorem~\ref*{book-sequences:thm:cauchy}). So $(x_n)$ is not Cauchy.
