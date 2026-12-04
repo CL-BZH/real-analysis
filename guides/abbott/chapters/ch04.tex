@@ -1,0 +1,626 @@
+% Reading guide to Abbott, Chapter 4: Functional Limits and Continuity
+\chapter{Functional Limits and Continuity}
+\label{ab4}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\toprule
+Section & Topic & The book \\
+\midrule
+4.1 & discussion: Dirichlet and Thomae functions & Example~\bookref{continuity:ex:thomae} \\
+4.2 & functional limits, sequential criterion & Section~\bookref{continuity:sec:limits} \\
+4.3 & continuity & Section~\bookref{continuity:sec:continuity} \\
+4.4 & continuity on compact sets, uniform continuity &
+  Section~\bookref{continuity:sec:compact} \\
+4.5 & the intermediate value theorem & Section~\bookref{continuity:sec:ivt} \\
+4.6 & sets of discontinuity, monotone functions &
+  Sections~\bookref{continuity:sec:monotone}, \bookref{continuity:sec:discontinuity} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Abbott does differently}
+% =====================================================================
+
+\paragraph{Connectedness first.} Abbott proves that continuous images of connected
+sets are connected (Theorem~4.5.2) and gets the intermediate value theorem as a
+corollary (Exercise~4.5.1); the book proves the theorem directly by a supremum
+argument (Theorem~\bookref{continuity:thm:ivt}).
+
+\paragraph{$\alpha$-continuity instead of oscillation.} To show that $D_f$ is an $F_\sigma$ set,
+Abbott uses ``$\alpha$-continuity'' (Exercises~4.6.8--4.6.11). The book uses the
+oscillation $\osc_f$ (Definition~\bookref{continuity:def:oscillation}): $f$ is $\alpha$-continuous at
+$x$ exactly when $\osc_f(x)<\alpha$, so Abbott's $D_f^\alpha$ is $\{x:\osc_f(x)\ge\alpha\}$.
+
+\paragraph{Inverse functions.} Abbott's Exercise~4.5.8 asks for continuity of the inverse
+of an injective continuous function on $[a,b]$; the book proves it for strictly
+monotone functions on any interval (Theorem~\bookref{continuity:thm:inverse}).
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[The point $c$ is excluded]
+In $\lim_{x\to c}f(x)$ the value $f(c)$ plays no role, and $c$ need not be in the domain;
+it only has to be a limit point of it. Exercises 4.2.6(b) and 4.3.4 turn on this.
+\end{pitfall}
+
+\begin{pitfall}[Largest $\delta$]
+Exercises 4.2.2 and 4.2.4 ask for the \emph{largest} admissible $\delta$, which is a
+property of the function and the point, not of a particular proof.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\subsection*{Section 4.2}
+
+\begin{abexercise}{4.2.1}{Algebraic limit theorem for functions}
+Prove $\lim(f+g)=L+M$ and $\lim fg=LM$ (a) from the sequential criterion and (b)
+directly from the $\eps$--$\delta$ definition.
+\end{abexercise}
+\solutionhead
+\emph{By sequences.} Let $x_n\to c$ with $x_n\ne c$. By the sequential criterion
+(Theorem~\bookref{continuity:thm:sequential}), $f(x_n)\to L$ and $g(x_n)\to M$, so
+$f(x_n)+g(x_n)\to L+M$ and $f(x_n)g(x_n)\to LM$ by the algebraic limit theorem for
+sequences. Apply the criterion again.
+
+\emph{Sum, directly.} Choose $\delta_1,\delta_2$ with $\abs{f(x)-L}<\frac\eps2$ for $0<\abs{x-c}<\delta_1$ and
+$\abs{g(x)-M}<\frac\eps2$ for $0<\abs{x-c}<\delta_2$; take $\delta=\min(\delta_1,\delta_2)$.
+
+\emph{Product, directly.} Write
+$\abs{fg-LM}\le\abs f\,\abs{g-M}+\abs M\,\abs{f-L}$. Choose $\delta_0$ with $\abs{f(x)-L}<1$, hence
+$\abs{f(x)}<\abs L+1$, for $0<\abs{x-c}<\delta_0$; $\delta_1$ with $\abs{g(x)-M}<\frac\eps{2(\abs L+1)}$; $\delta_2$ with
+$\abs{f(x)-L}<\frac\eps{2(\abs M+1)}$. For $\delta=\min(\delta_0,\delta_1,\delta_2)$, $\abs{fg-LM}<\frac\eps2+\frac\eps2$.
+
+\begin{abexercise}{4.2.2}{Largest $\delta$}
+For $\eps$ given: (a) $\lim_{x\to3}(5x-6)=9$, $\eps=1$; (b) $\lim_{x\to4}\sqrt x=2$, $\eps=1$; (c)
+$\lim_{x\to\pi}\floor x=3$, $\eps=1$; (d) the same with $\eps=0.01$.
+\end{abexercise}
+\solutionhead
+(a) $\abs{5x-15}<1$ iff $\abs{x-3}<\frac15$: $\delta=\frac15$. (b) $\abs{\sqrt x-2}<1$ iff $1<x<9$; the largest interval
+centred at $4$ inside $(1,9)$ has $\delta=3$. (c) $\abs{\floor x-3}<1$ iff $\floor x=3$, iff $x\in[3,4)$; as
+$\pi-3<4-\pi$, $\delta=\pi-3$. (d) The same condition, so again $\delta=\pi-3$.
+
+\begin{abexercise}{4.2.3}{Thomae's function}
+(a) Three sequences tending to $1$ avoiding $1$; (b) the limits of $t$ along them;
+(c) $\lim_{x\to1}t(x)$.
+\end{abexercise}
+\solutionhead
+(a) $x_n=1+\frac1n$, $y_n=1+\frac{\sqrt2}n$, $z_n=1-\frac1{(n+1)!}$. (b) $t(x_n)=\frac1n\to0$ ($\frac{n+1}n$ is in
+lowest terms), $t(y_n)=0$, $t(z_n)=\frac1{(n+1)!}\to0$. (c) The limit is $0$. Given $\eps>0$, the
+points $x\in[0,2]$ with $t(x)\ge\eps$ are rationals $\frac mn$ with $n\le\frac1\eps$: finitely many. Let $\delta\le1$
+be the distance from $1$ to the nearest of them other than $1$. For $0<\abs{x-1}<\delta$,
+$\abs{t(x)}<\eps$.
+
+\begin{abexercise}{4.2.4}{A wrong limit}
+For the false claim $\lim_{x\to10}\frac1{\floor x}=\frac1{10}$: (a) the largest $\delta$ for $\eps=\frac12$; (b) for $\eps=\frac1{50}$;
+(c) the largest $\eps$ with no $\delta$.
+\end{abexercise}
+\solutionhead
+On $[k,k+1)$ the function equals $\frac1k$.
+(a) $\abs{\frac1k-\frac1{10}}<\frac12$ holds for every $k\ge2$ (it is $\frac25$ for $k=2$) and fails for $k=1$. The
+condition holds on $[2,\infty)$, so $\delta=8$.
+(b) $\abs{\frac1k-\frac1{10}}<\frac1{50}$ holds for $k=9,\dots,12$ and fails for $k=8$ ($\frac1{40}$) and $k=13$
+($\frac3{130}$). The good set is $[9,13)$, and $\delta=1$.
+(c) For $\eps>\frac1{90}$, $\delta=1$ works, since on $(9,11)$ the values are $\frac19$ and $\frac1{10}$. For
+$\eps\le\frac1{90}=\frac19-\frac1{10}$, every punctured neighbourhood of $10$ contains points of $[9,10)$, where
+the error is $\frac1{90}$. So the largest failing $\eps$ is $\frac1{90}$.
+
+\begin{abexercise}{4.2.5}{From the definition}
+(a) $\lim_{x\to2}(3x+4)=10$; (b) $\lim_{x\to0}x^3=0$; (c) $\lim_{x\to2}(x^2+x-1)=5$; (d) $\lim_{x\to3}\frac1x=\frac13$.
+\end{abexercise}
+\solutionhead
+(a) $\abs{3x-6}=3\abs{x-2}$: $\delta=\frac\eps3$. (b) $\abs{x^3}<\eps$ when $\abs x<\eps^{1/3}$: $\delta=\eps^{1/3}$. (c)
+$\abs{x^2+x-6}=\abs{x-2}\abs{x+3}$, and $\abs{x+3}<6$ if $\abs{x-2}<1$: $\delta=\min(1,\frac\eps6)$. (d)
+$\abs{\frac1x-\frac13}=\frac{\abs{x-3}}{3\abs x}$, and $\abs x>2$ if $\abs{x-3}<1$: $\delta=\min(1,6\eps)$.
+
+\begin{abexercise}{4.2.6}{True or false}
+(a) A smaller $\delta$ also works. (b) If $a$ is in the domain, $\lim_{x\to a}f=f(a)$. (c)
+$\lim3(f-2)^2=3(L-2)^2$. (d) If $\lim f=0$, then $\lim fg=0$ for every $g$.
+\end{abexercise}
+\solutionhead
+(a) True: the condition is required on a smaller set. (b) False: $f=\ind_{\{a\}}$ has limit
+$0\ne f(a)$. (c) True: algebraic limit theorem. (d) False: $f(x)=x$, $g(x)=\frac1x$ ($g(0)=0$): $fg=1$
+off $0$.
+
+\begin{abexercise}{4.2.7}{}
+If $\abs f\le M$ and $\lim_{x\to c}g=0$, then $\lim_{x\to c}fg=0$.
+\end{abexercise}
+\solutionhead
+Choose $\delta$ with $\abs{g(x)}<\frac\eps M$ for $0<\abs{x-c}<\delta$; then $\abs{f(x)g(x)}<\eps$.
+
+\begin{abexercise}{4.2.8}{Limits}
+(a) $\lim_{x\to2}\frac{\abs{x-2}}{x-2}$; (b) $\lim_{x\to7/4}\frac{\abs{x-2}}{x-2}$; (c) $\lim_{x\to0}(-1)^{\floor{1/x}}$; (d)
+$\lim_{x\to0}\sqrt[3]x\,(-1)^{\floor{1/x}}$.
+\end{abexercise}
+\solutionhead
+(a) Does not exist: $2+\frac1n$ gives $1$, $2-\frac1n$ gives $-1$. (b) $-1$: the function is $-1$ on $(-\infty,2)$.
+(c) Does not exist: $x_n=\frac1{2n}$ gives $1$, $y_n=\frac1{2n+1}$ gives $-1$. (d) $0$: bounded times a function
+tending to $0$ (Exercise~4.2.7).
+
+\begin{abexercise}{4.2.9}{Infinite limits}
+(a) $\lim_{x\to0}\frac1{x^2}=\infty$. (b) Define $\lim_{x\to\infty}f=L$; show $\lim_{x\to\infty}\frac1x=0$. (c) Define
+$\lim_{x\to\infty}f=\infty$; example.
+\end{abexercise}
+\solutionhead
+(a) Given $M>0$, $\delta=\frac1{\sqrt M}$: $0<\abs x<\delta$ gives $\frac1{x^2}>M$. (b) For every $\eps>0$ there is $M$ with
+$\abs{f(x)-L}<\eps$ whenever $x>M$. For $\frac1x$, take $M=\frac1\eps$. (c) For every $M$ there is $N$ with
+$f(x)>M$ whenever $x>N$. Example: $f(x)=x$, $N=M$.
+
+\begin{abexercise}{4.2.10}{One-sided limits}
+(a) Define $\lim_{x\to a^+}f=L$ and $\lim_{x\to a^-}f=M$. (b) $\lim_{x\to a}f=L$ iff both one-sided limits
+equal $L$.
+\end{abexercise}
+\solutionhead
+(a) $\lim_{x\to a^+}f=L$: for every $\eps$ some $\delta$ gives $\abs{f(x)-L}<\eps$ when $0<x-a<\delta$. The left
+limit uses $0<a-x<\delta$. (Definition~\bookref{continuity:def:one-sided}.) (b) The two-sided
+$\delta$ works on each side. Conversely, if $\delta_1,\delta_2$ serve the two sides, $\delta=\min(\delta_1,\delta_2)$ serves
+$0<\abs{x-a}<\delta$.
+
+\begin{abexercise}{4.2.11}{Squeeze theorem}
+If $f\le g\le h$ and $f,h\to L$ at $c$, then $g\to L$.
+\end{abexercise}
+\solutionhead
+For $0<\abs{x-c}<\min(\delta_f,\delta_h)$, $L-\eps<f(x)\le g(x)\le h(x)<L+\eps$. (Book:
+Exercise~\bookref{continuity:exr:squeeze}.)
+
+\subsection*{Section 4.3}
+
+\begin{abexercise}{4.3.1}{Cube root}
+$g(x)=\sqrt[3]x$ is continuous at $0$ and at every $c\ne0$.
+\end{abexercise}
+\solutionhead
+At $0$: $\abs{\sqrt[3]x}<\eps$ for $\abs x<\eps^3$. At $c\ne0$, let $a=\sqrt[3]x$, $b=\sqrt[3]c$. Then
+$a^2+ab+b^2=(a+\frac b2)^2+\frac34b^2\ge\frac34b^2$, so
+\[
+\abs{a-b}=\frac{\abs{x-c}}{a^2+ab+b^2}\le\frac{4\abs{x-c}}{3c^{2/3}},
+\]
+and $\delta=\frac34c^{2/3}\eps$ works.
+
+\begin{abexercise}{4.3.2}{Variations on the definition}
+For $f\colon\R\to\R$, with $\delta=1$, $\delta=\eps$, or some $\delta\in(0,\eps)$ in place of ``some $\delta$'': (a)
+onetinuous functions; (b) equaltinuous but nowhere onetinuous; (c) lesstinuous but
+nowhere equaltinuous; (d) lesstinuous versus continuous.
+\end{abexercise}
+\solutionhead
+(a) Onetinuity at $c$ forces $f(x)=f(c)$ for $\abs{x-c}<1$ (the inequality holds for every $\eps$).
+Onetinuous everywhere means locally constant, hence constant; constants work.
+(b) $f(x)=x$: $\abs{x-c}<\eps$ gives $\abs{f(x)-f(c)}<\eps$; it is not locally constant anywhere.
+(c) $f(x)=2x$: $\delta=\frac\eps2<\eps$ works, but $\delta=\eps$ does not (take $x=c+\frac34\eps$).
+(d) The two notions coincide: lesstinuous implies continuous, and if $\delta$ works for $\eps$
+then so does $\min(\delta,\frac\eps2)<\eps$.
+
+\begin{abexercise}{4.3.3}{Composition}
+If $f$ is continuous at $c$ and $g$ at $f(c)$, then $g\circ f$ is continuous at $c$: (a) by $\eps$--$\delta$;
+(b) by sequences.
+\end{abexercise}
+\solutionhead
+(a) Given $\eps$, choose $\eta$ with $\abs{g(y)-g(f(c))}<\eps$ for $\abs{y-f(c)}<\eta$, then $\delta$ with $\abs{f(x)-f(c)}<\eta$
+for $\abs{x-c}<\delta$. (b) If $x_n\to c$, then $f(x_n)\to f(c)$, hence $g(f(x_n))\to g(f(c))$.
+
+\begin{abexercise}{4.3.4}{Limits of compositions}
+With $\lim_{x\to p}f=q$ and $\lim_{x\to q}g=r$: (a) $\lim_{x\to p}g(f(x))$ may differ from $r$; (b) it equals
+$r$ if $f,g$ are continuous; (c) is continuity of $f$ alone, or $g$ alone, enough?
+\end{abexercise}
+\solutionhead
+(a) $f\equiv0$, $g=\ind_{\{0\}}$, $p=q=0$: $\lim_{x\to0}g=0$, but $g(f(x))=1$. (b) Then $q=f(p)$, $r=g(q)$, and
+$g\circ f$ is continuous at $p$. (c) $f$ alone: no, (a) has $f$ continuous. $g$ alone: yes. Now
+$r=g(q)$; given $\eps$, take $\eta$ with $\abs{g(y)-r}<\eps$ for $\abs{y-q}<\eta$, and $\delta$ with $\abs{f(x)-q}<\eta$
+for $0<\abs{x-p}<\delta$. (The value $y=q$ is now allowed.)
+
+\begin{abexercise}{4.3.5}{}
+Every function is continuous at an isolated point of its domain.
+\end{abexercise}
+\solutionhead
+Choose $\delta$ with $\ball c\delta\cap A=\{c\}$. Then $\abs{x-c}<\delta$, $x\in A$ forces $x=c$, and $\abs{f(x)-f(c)}=0<\eps$.
+
+\begin{abexercise}{4.3.6}{Examples}
+(a) $f,g$ discontinuous at $0$ with $fg$, $f+g$ continuous. (b) $f$ continuous, $g$ not,
+$f+g$ continuous. (c) $f$ continuous, $g$ not, $fg$ continuous. (d) $f$ discontinuous
+with $f+\frac1f$ continuous. (e) $f$ discontinuous with $f^3$ continuous.
+\end{abexercise}
+\solutionhead
+With $D=\ind_\Q$ Dirichlet's function: (a) $f=D$, $g=1-D$: $f+g=1$, $fg=0$. (b) Impossible:
+$g=(f+g)-f$. (c) $f=0$, $g=D$. (d) $f=2$ on $\Q$, $f=\frac12$ elsewhere: $f+\frac1f=\frac52$. (e)
+Impossible: $f=\sqrt[3]{f^3}$ is continuous by Exercises~4.3.1 and~4.3.3.
+
+\begin{abexercise}{4.3.7}{Dirichlet and Thomae}
+(a) Dirichlet's function is nowhere continuous. (b) Thomae's function is
+discontinuous at rationals and (c) continuous at irrationals.
+\end{abexercise}
+\solutionhead
+(a) At any $c$, take rationals $x_n\to c$ and irrationals $y_n\to c$: $D(x_n)=1$, $D(y_n)=0$, so they
+cannot both tend to $D(c)$ (Theorem~\bookref{continuity:thm:characterisations}). (b) At
+$c=\frac mn$, $t(c)=\frac1n>0$, while irrationals $y_k\to c$ have $t(y_k)=0$. (c) At irrational $c$, as in
+Exercise~4.2.3, the set $\{x\in(c-1,c+1):t(x)\ge\eps\}$ is finite and does not contain $c$; let $\delta$
+be the distance from $c$ to it. For $\abs{x-c}<\delta$, $\abs{t(x)-t(c)}=t(x)<\eps$. (Book:
+Example~\bookref{continuity:ex:thomae}.)
+
+\begin{abexercise}{4.3.8}{True or false}
+For continuous $g\colon\R\to\R$: (a) $g\ge0$ on $(-\infty,1)$ implies $g(1)\ge0$; (b) $g=0$ on $\Q$ implies $g=0$;
+(c) $g(x_0)>0$ implies $g>0$ at uncountably many points.
+\end{abexercise}
+\solutionhead
+(a) True: $g(1)=\lim g(1-\frac1n)\ge0$. (b) True: every $x$ is a limit of rationals $r_n$, and
+$g(x)=\lim g(r_n)=0$. (c) True: with $\eps=g(x_0)$, some interval $(x_0-\delta,x_0+\delta)$ has $g>0$.
+
+\begin{abexercise}{4.3.9}{}
+If $h$ is continuous, $K=\{x:h(x)=0\}$ is closed.
+\end{abexercise}
+\solutionhead
+If $x_n\in K$ and $x_n\to x$, then $h(x)=\lim h(x_n)=0$, so $x\in K$.
+
+\begin{abexercise}{4.3.10}{Maxima}
+(a) The maximum of finitely many continuous functions is continuous. (b) For
+$f_n(x)=\min(1,n\abs x)$, compute $h=\sup_nf_n$.
+\end{abexercise}
+\solutionhead
+(a) The function $\max(f,g)=\frac12(f+g+\abs{f-g})$ is continuous
+(Exercise~\bookref{continuity:exr:max}). Induct, using
+\[\max(f_1,\dots,f_n)=\max\bigl(\max(f_1,\dots,f_{n-1}),f_n\bigr).\] (b) $h(0)=0$, and for $x\ne0$, $f_n(x)=1$
+once $n\ge\frac1{\abs x}$, so $h(x)=1$. The supremum of infinitely many continuous functions
+can be discontinuous.
+
+\begin{abexercise}{4.3.11}{Contraction mapping theorem}
+Let $\abs{f(x)-f(y)}\le c\abs{x-y}$ with $0<c<1$. (a) $f$ is continuous. (b) The iterates $y_{n+1}=f(y_n)$
+form a Cauchy sequence. (c) Its limit $y$ is the unique fixed point. (d) Iterates from
+any $x$ converge to $y$.
+\end{abexercise}
+\solutionhead
+(a) $\delta=\eps$ (uniformly). (b) By induction $\abs{y_{k+1}-y_k}\le c^{k-1}\abs{y_2-y_1}$, so for $m>n$,
+\[
+\abs{y_m-y_n}\le\sum_{k=n}^{m-1}c^{k-1}\abs{y_2-y_1}\le\frac{c^{n-1}}{1-c}\abs{y_2-y_1}\to0.
+\]
+(c) By continuity, $f(y)=\lim f(y_n)=\lim y_{n+1}=y$. If also $f(z)=z$, then
+$\abs{y-z}=\abs{f(y)-f(z)}\le c\abs{y-z}$, so $y=z$. (d) Let $x_1=x$ and $x_{n+1}=f(x_n)$. Then
+\[\abs{x_{n+1}-y}=\abs{f(x_n)-f(y)}\le c\abs{x_n-y},\]
+so $\abs{x_n-y}\le c^{n-1}\abs{x-y}\to0$.
+
+\begin{abexercise}{4.3.12}{Distance to a closed set}
+For non-empty closed $F$, $g(x)=\inf\{\abs{x-a}:a\in F\}$ is continuous, and $g(x)\ne0$ for $x\notin F$.
+\end{abexercise}
+\solutionhead
+For $a\in F$, $g(x)\le\abs{x-a}\le\abs{x-y}+\abs{y-a}$; taking the infimum over $a$, $g(x)\le\abs{x-y}+g(y)$.
+By symmetry $\abs{g(x)-g(y)}\le\abs{x-y}$, so $g$ is continuous (Lipschitz). If $x\notin F$, some
+$\ball x\eps$ misses the closed set $F$, so $\abs{x-a}\ge\eps$ for all $a\in F$ and $g(x)\ge\eps>0$.
+
+\begin{abexercise}{4.3.13}{Additive functions}
+If $f(x+y)=f(x)+f(y)$: (a) $f(0)=0$, $f(-x)=-f(x)$; (b) $f(r)=kr$ for $r\in\Q$, $k=f(1)$; (c) if $f$ is
+continuous at $0$, $f(x)=kx$.
+\end{abexercise}
+\solutionhead
+(a) $f(0)=f(0)+f(0)$; $f(x)+f(-x)=f(0)=0$. (b) By induction $f(nx)=nf(x)$, so $f(n)=nk$; then
+$f(-n)=-nk$. For $r=\frac mn$, $nf(r)=f(m)=mk$. (c) $f(y)-f(x)=f(y-x)\to f(0)=0$ as $y\to x$, so $f$ is
+continuous everywhere; for $x=\lim r_n$ with $r_n$ rational, $f(x)=\lim kr_n=kx$. (Book:
+Exercise~\bookref{continuity:exr:additive}.)
+
+\begin{abexercise}{4.3.14}{Prescribed sets of discontinuity}
+(a) For closed $F$, a function discontinuous exactly on $F$. (b) For open $O$, one
+discontinuous exactly on $O$.
+\end{abexercise}
+\solutionhead
+(a) Let $f=1$ on $(F\setminus F^\circ)\cup(F^\circ\cap\Q)$ and $f=0$ elsewhere.
+\begin{itemize}
+  \item On the open set $F^c$, $f=0$: continuous.
+  \item On the open set $F^\circ$, $f$ is Dirichlet's function: discontinuous.
+  \item At $x\in F\setminus F^\circ$, $f(x)=1$, but every neighbourhood of $x$ meets $F^c$, where $f=0$:
+        discontinuous.
+\end{itemize}
+(b) If $O=\R$ take Dirichlet's $D$; if $O=\emptyset$ take $0$. Otherwise let $d(x)$ be the distance from $x$
+to the closed set $O^c$ (Exercise~4.3.12) and $g=d\cdot D$. At $x\notin O$, $g(x)=0$ and
+$\abs{g(y)}\le d(y)\le\abs{y-x}$: continuous. At $x\in O$, $d$ is continuous with $d(x)>0$, so $g$ takes
+values near $d(x)$ at rationals and $0$ at irrationals near $x$: discontinuous.
+
+\subsection*{Section 4.4}
+
+\begin{abexercise}{4.4.1}{The cube}
+(a) $x^3$ is continuous; (b) it is not uniformly continuous on $\R$; (c) it is on
+bounded sets.
+\end{abexercise}
+\solutionhead
+(a) A product of continuous functions. (b) $x_n=n$, $y_n=n+\frac1n$: $\abs{x_n-y_n}\to0$, while
+$y_n^3-x_n^3\ge3n^2\cdot\frac1n=3n\ge3$. (c) On $A\subseteq[-M,M]$,
+$\abs{x^3-y^3}=\abs{x-y}\abs{x^2+xy+y^2}\le3M^2\abs{x-y}$; take $\delta=\frac\eps{3M^2}$.
+
+\begin{abexercise}{4.4.2}{Uniform continuity on $(0,1)$}
+(a) $\frac1x$; (b) $\sqrt{x^2+1}$; (c) $x\sin\frac1x$.
+\end{abexercise}
+\solutionhead
+(a) No: $x_n=\frac1n$, $y_n=\frac1{n+1}$ are close, but the values differ by $1$. (b) Yes: it is
+continuous on the compact $[0,1]$ (Theorem~\bookref{continuity:thm:uniform}). (c) Yes: it
+extends continuously to $[0,1]$ by $0$ at $0$, since $\abs{x\sin\frac1x}\le\abs x$.
+
+\begin{abexercise}{4.4.3}{}
+$\frac1{x^2}$ is uniformly continuous on $[1,\infty)$ but not on $(0,1]$.
+\end{abexercise}
+\solutionhead
+On $[1,\infty)$: $\abs{\frac1{x^2}-\frac1{y^2}}=\abs{x-y}\frac{x+y}{x^2y^2}=\abs{x-y}\bigl(\frac1{xy^2}+\frac1{x^2y}\bigr)\le2\abs{x-y}$. On $(0,1]$: $\frac1n$ and
+$\frac1{n+1}$ have values $n^2$ and $(n+1)^2$, which differ by at least $3$.
+
+\begin{abexercise}{4.4.4}{True or false}
+(a) Continuous $f>0$ on $[a,b]$ makes $\frac1f$ bounded. (b) Uniformly continuous $f$ on bounded
+$A$ has bounded range. (c) If $f(K)$ is compact for compact $K$, $f$ is continuous.
+\end{abexercise}
+\solutionhead
+(a) True: $f$ attains a minimum $m>0$ (Theorem~\bookref{continuity:thm:evt}), and $\frac1f\le\frac1m$.
+(b) True: take $\delta$ for $\eps=1$, and cut an interval containing $A$ into finitely many pieces of
+length $<\delta$. Pick one point $a_i\in A$ in each piece meeting $A$. Every $a\in A$ is within $\delta$
+of some $a_i$, so $\abs{f(a)}<\max_i\abs{f(a_i)}+1$. (c) False: $f=\ind_{(0,\infty)}$ maps every set into $\{0,1\}$.
+
+\begin{abexercise}{4.4.5}{}
+If $g$ is uniformly continuous on $(a,b]$ and on $[b,c)$, it is on $(a,c)$.
+\end{abexercise}
+\solutionhead
+Given $\eps$, let $\delta_1,\delta_2$ serve $\frac\eps2$ on $(a,b]$ and $[b,c)$, and $\delta=\min(\delta_1,\delta_2)$. Let $\abs{x-y}<\delta$. If
+both lie on one side, $\abs{g(x)-g(y)}<\frac\eps2$. If $x<b<y$, then $\abs{x-b},\abs{y-b}<\delta$, so
+$\abs{g(x)-g(y)}\le\abs{g(x)-g(b)}+\abs{g(b)-g(y)}<\eps$.
+
+\begin{abexercise}{4.4.6}{Cauchy sequences}
+(a) Continuous $f$ on $(0,1)$ and Cauchy $(x_n)$ with $(f(x_n))$ not Cauchy. (b) The same with $f$
+uniformly continuous. (c) The same with $f$ continuous on $[0,\infty)$.
+\end{abexercise}
+\solutionhead
+(a) $f(x)=\frac1x$, $x_n=\frac1{n+1}$. (b) Impossible: Exercise~4.4.13(a). (c) Impossible: $x_n\to x\in[0,\infty)$
+(a closed set), so $f(x_n)\to f(x)$, a convergent hence Cauchy sequence.
+
+\begin{abexercise}{4.4.7}{}
+$\sqrt x$ is uniformly continuous on $[0,\infty)$.
+\end{abexercise}
+\solutionhead
+For $x\ge y\ge0$, $\sqrt x\le\sqrt y+\sqrt{x-y}$ (square both sides). So $\abs{\sqrt x-\sqrt y}\le\sqrt{\abs{x-y}}$, and $\delta=\eps^2$
+works.
+
+\begin{abexercise}{4.4.8}{Ranges}
+Continuous functions (a) on $[0,1]$ with range $(0,1)$; (b) on $(0,1)$ with range $[0,1]$; (c) on
+$(0,1]$ with range $(0,1)$.
+\end{abexercise}
+\solutionhead
+(a) Impossible: the range would be compact
+(Theorem~\bookref{continuity:thm:compact-image}). (b) $f=0$ on $(0,\frac13]$, $f(x)=3x-1$ on $[\frac13,\frac23]$,
+$f=1$ on $[\frac23,1)$. (c) $f(x)=\frac12+\frac12(1-x)\sin\frac1x$. Its values lie in $(0,1)$, since $\abs{(1-x)\sin\frac1x}<1$.
+The range is an interval (Corollary~\bookref{continuity:cor:interval-image}). It contains
+values as close to $0$ and to $1$ as we like (at $x=\frac1{2k\pi\pm\pi/2}$), so it is $(0,1)$.
+
+\begin{abexercise}{4.4.9}{Lipschitz functions}
+(a) Lipschitz functions are uniformly continuous. (b) Is the converse true?
+\end{abexercise}
+\solutionhead
+(a) $\delta=\frac\eps M$. (b) No: $\sqrt x$ on $[0,1]$ is uniformly continuous (it is continuous on a compact
+set), but $\frac{\sqrt x-0}{x-0}=\frac1{\sqrt x}$ is unbounded.
+
+\begin{abexercise}{4.4.10}{}
+For uniformly continuous $f,g$, which of $f+g$, $fg$, $\frac fg$, $f\circ g$ are uniformly
+continuous?
+\end{abexercise}
+\solutionhead
+$f+g$: yes ($\frac\eps2$ for each). $fg$: not necessarily, $f(x)=g(x)=x$ on $\R$
+(Exercise~4.4.1 with $x^2$: $x_n=n$, $y_n=n+\frac1n$ give $y_n^2-x_n^2>2$). $\frac fg$: not necessarily,
+$f=1$, $g(x)=x$ on $(0,1)$. $f\circ g$: yes, as in Exercise~4.3.3(a) with uniform $\delta$'s.
+
+\begin{abexercise}{4.4.11}{Topological continuity}
+$g\colon\R\to\R$ is continuous iff $g^{-1}(O)$ is open for every open $O$.
+\end{abexercise}
+\solutionhead
+If $g$ is continuous and $x\in g^{-1}(O)$, choose $\eps$ with $\ball{g(x)}\eps\subseteq O$ and $\delta$ with $g(\ball x\delta)\subseteq\ball{g(x)}\eps$;
+then $\ball x\delta\subseteq g^{-1}(O)$. Conversely, given $c$ and $\eps$, $g^{-1}(\ball{g(c)}\eps)$ is open and
+contains $c$, so it contains some $\ball c\delta$. (Book: Exercise~\bookref{continuity:exr:open}.)
+
+\begin{abexercise}{4.4.12}{Preimages}
+For continuous $f\colon\R\to\R$: is $f^{-1}(B)$ (a) finite for finite $B$; (b) compact for compact $B$; (c)
+bounded for bounded $B$; (d) closed for closed $B$?
+\end{abexercise}
+\solutionhead
+(a), (b), (c) False: $f\equiv0$ and $B=\{0\}$ give $f^{-1}(B)=\R$. (d) True:
+$f^{-1}(F)^c=f^{-1}(F^c)$ is open.
+
+\begin{abexercise}{4.4.13}{Continuous extension}
+(a) Uniformly continuous functions preserve Cauchy sequences. (b) Continuous $g$ on
+$(a,b)$ is uniformly continuous iff it extends continuously to $[a,b]$.
+\end{abexercise}
+\solutionhead
+(a) Given $\eps$, take $\delta$ from uniform continuity and $N$ with $\abs{x_n-x_m}<\delta$ for $n,m\ge N$.
+(b) If $g$ extends continuously to $[a,b]$, the extension is uniformly continuous
+(Theorem~\bookref{continuity:thm:uniform}), and so is $g$. Conversely, let $x_n\to a$ in $(a,b)$.
+By (a), $(g(x_n))$ is Cauchy, so it converges, to $L$ say. Another sequence $y_n\to a$ gives
+the same limit, because the interleaved sequence $x_1,y_1,x_2,y_2,\dots$ also tends to $a$ and its
+images converge. Set $g(a)=L$; then $g(x_n)\to g(a)$ for every sequence $x_n\to a$ in $[a,b]$, which
+is continuity at $a$. The same at $b$. (Book: Exercise~\bookref{continuity:exr:extension}.)
+
+\begin{abexercise}{4.4.14}{Uniform continuity by open covers}
+Prove that continuous functions on compact sets are uniformly continuous, using
+finite subcovers.
+\end{abexercise}
+\solutionhead
+Let $\eps>0$. For $x\in K$ choose $\delta_x$ with $\abs{f(y)-f(x)}<\frac\eps2$ for $y\in K$, $\abs{y-x}<\delta_x$. The sets
+$\ball x{\delta_x/2}$ cover $K$; take a finite subcover centred at $x_1,\dots,x_n$, and let
+$\delta=\min_i\frac{\delta_{x_i}}2$. If $x,y\in K$ and $\abs{x-y}<\delta$, then $\abs{x-x_i}<\frac{\delta_{x_i}}2$ for some $i$, and
+$\abs{y-x_i}<\delta+\frac{\delta_{x_i}}2\le\delta_{x_i}$. Hence $\abs{f(x)-f(y)}\le\abs{f(x)-f(x_i)}+\abs{f(x_i)-f(y)}<\eps$.
+
+\subsection*{Section 4.5}
+
+\begin{abexercise}{4.5.1}{}
+Deduce the intermediate value theorem from the preservation of connected sets.
+\end{abexercise}
+\solutionhead
+$[a,b]$ is connected, so $f([a,b])$ is connected, hence an interval
+(Theorem~\bookref{topology:thm:connected}). It contains $f(a)$ and $f(b)$, so every $L$
+between them: $L=f(c)$ for some $c\in[a,b]$.
+
+\begin{abexercise}{4.5.2}{Examples}
+Continuous functions: (a) on an open interval, with range a closed interval; (b) on a
+closed interval, with range an open interval; (c) on an open interval, with range an
+unbounded closed set other than $\R$; (d) on $\R$, with range $\Q$.
+\end{abexercise}
+\solutionhead
+(a) The function of Exercise~4.4.8(b): range $[0,1]$. (b) Impossible: the range is compact.
+(c) On $(0,1)$, $f(x)=\frac1x$ for $x\le\frac12$ and $f(x)=2$ for $x\ge\frac12$: range $[2,\infty)$. (d)
+Impossible: the range is an interval; an interval with two points contains
+irrationals, and a one-point range is not $\Q$.
+
+\begin{abexercise}{4.5.3}{}
+An increasing function on $[a,b]$ with the intermediate value property is continuous.
+\end{abexercise}
+\solutionhead
+Let $c\in[a,b)$ and $L^+=\inf_{x>c}f(x)$, which is the right limit
+(Proposition~\bookref{continuity:prop:monotone-limits}); $f(c)\le L^+\le f(b)$. If $f(c)<L^+$, pick
+$y\in(f(c),L^+)$. By the intermediate value property on $[c,b]$ there is $x$ with $f(x)=y$; then
+$x\ne c$, so $x>c$ and $f(x)\ge L^+>y$: a contradiction. So $f(c^+)=f(c)$. In the same way $f(c^-)=f(c)$
+for $c\in(a,b]$, and $f$ is continuous.
+
+\begin{abexercise}{4.5.4}{}
+For continuous $g$ on an interval, the set of points where $g$ fails to be injective is
+empty or uncountable.
+\end{abexercise}
+\solutionhead
+Suppose $g(x)=g(y)$ with $x<y$. If $g$ is constant on $[x,y]$, all of $[x,y]$ is in the set.
+Otherwise some $z\in(x,y)$ has, say, $g(z)>g(x)$. For each $w\in(g(x),g(z))$ the intermediate value
+theorem gives $s\in(x,z)$ and $t\in(z,y)$ with $g(s)=g(t)=w$, so $s$ is in the set. Different $w$
+give different $s$; there are uncountably many $w$.
+
+\begin{abexercise}{4.5.5}{Two proofs of the intermediate value theorem}
+With $f(a)<0<f(b)$, find $c$ with $f(c)=0$: (a) using $c=\sup\{x:f(x)\le0\}$; (b) by nested
+intervals.
+\end{abexercise}
+\solutionhead
+(a) Let $K=\{x\in[a,b]:f(x)\le0\}$ and $c=\sup K$. If $f(c)<0$, then $c<b$ and $f<0$ on some $[c,c+\delta)$,
+which puts points of $K$ beyond $c$. If $f(c)>0$, then $f>0$ on some $(c-\delta,c]$, so $K\subseteq[a,c-\delta]$
+and $c$ is not the least upper bound. Hence $f(c)=0$. (Compare the book's proof of
+Theorem~\bookref{continuity:thm:ivt}.) (b) Let $I_0=[a,b]$. Bisect, keeping the half
+$[a_{n+1},b_{n+1}]$ with $f(a_{n+1})\le0\le f(b_{n+1})$ (the midpoint value decides which). The
+intervals are nested with lengths $\to0$; their common point $c$ is the limit of $(a_n)$ and of
+$(b_n)$, so $f(c)\le0$ and $f(c)\ge0$.
+
+\begin{abexercise}{4.5.6}{Horizontal chords}
+For continuous $f$ on $[0,1]$ with $f(0)=f(1)$: (a) some $\abs{x-y}=\frac12$ has $f(x)=f(y)$; (b) the same
+with $\frac1n$; (c) not with $h=\frac25$.
+\end{abexercise}
+\solutionhead
+(a) $h(x)=f(x+\frac12)-f(x)$ on $[0,\frac12]$ has $h(0)+h(\frac12)=f(1)-f(0)=0$, so it changes sign or
+vanishes at an end: the intermediate value theorem gives a zero. (b) $h(x)=f(x+\frac1n)-f(x)$
+on $[0,1-\frac1n]$ satisfies $\sum_{k=0}^{n-1}h(\frac kn)=f(1)-f(0)=0$; some $h(\frac kn)\ge0$ and some $h(\frac jn)\le0$, and
+a zero lies between them. (c) Let $f(x)=\sin^2\frac{5\pi x}2-x$. Then $f(0)=0=f(1)$, and since
+$\sin^2\frac{5\pi x}2$ has period $\frac25$, $f(x+\frac25)-f(x)=-\frac25\ne0$ for every $x$: the graph shifted left by
+$\frac25$ lies exactly $\frac25$ below the original.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9cm,height=5.5cm,xmin=0,xmax=1.05,ymin=-1.45,ymax=1.0,
+  axis lines=middle,xtick={0.4,0.6,1},xticklabels={$\frac25$,$\frac35$,$1$},ytick={-1,0.5},
+  legend style={at={(0.02,0.02)},anchor=south west,font=\small,draw=none,fill=none}]
+  \addplot[thick,blue!70!black,domain=0:1,samples=200] {sin(deg(5*pi*x/2))^2-x};
+  \addlegendentry{$f(x)$}
+  \addplot[thick,dashed,red!70!black,domain=0:0.6,samples=150] {sin(deg(5*pi*(x+0.4)/2))^2-x-0.4};
+  \addlegendentry{$f(x+\frac25)$}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+(Book: Exercise~\bookref{continuity:exr:chord}.)
+
+\begin{abexercise}{4.5.7}{Fixed points}
+Continuous $f\colon[0,1]\to[0,1]$ has a fixed point.
+\end{abexercise}
+\solutionhead
+$g(x)=f(x)-x$ has $g(0)\ge0\ge g(1)$; it vanishes somewhere.
+
+\begin{abexercise}{4.5.8}{Inverse functions}
+If $f$ is continuous and injective on $[a,b]$, then $f^{-1}$ is continuous.
+\end{abexercise}
+\solutionhead
+Let $y_n\to y$ in $f([a,b])$, $x_n=f^{-1}(y_n)$, $x=f^{-1}(y)$. If $x_n\not\to x$, some $\eps>0$ and subsequence satisfy
+$\abs{x_{n_k}-x}\ge\eps$. By Bolzano--Weierstrass a further subsequence converges to some $x'\in[a,b]$,
+with $\abs{x'-x}\ge\eps$. By continuity $f(x')=\lim y_{n_k}=y=f(x)$, contradicting injectivity. (The book
+proves a version for monotone functions on any interval:
+Theorem~\bookref{continuity:thm:inverse}.)
+
+\subsection*{Section 4.6}
+
+\begin{abexercise}{4.6.1}{}
+Construct $f$ with (a) $D_f=\Z^c$; (b) $D_f=(0,1]$.
+\end{abexercise}
+\solutionhead
+With $D$ Dirichlet's function: (a) $f(x)=d(x)D(x)$, $d(x)$ the distance from $x$ to $\Z$: Exercise~4.3.14(b)
+with $O=\Z^c$. (b) $f(x)=xD(x)$ on $[0,1]$, $f=0$ elsewhere. It is continuous at $0$ ($\abs f\le\abs x$) and
+off $[0,1]$ (locally $0$). At $x\in(0,1]$, rationals near $x$ give values near $x>0$ and irrationals
+give $0$.
+
+\begin{abexercise}{4.6.2}{}
+For $A=\{a_1,a_2,\dots\}$ countable, $f(a_n)=\frac1n$ and $f=0$ off $A$. Find $D_f$.
+\end{abexercise}
+\solutionhead
+$D_f=A$. At $a_n$: every neighbourhood is uncountable, so it contains points outside $A$,
+where $f=0$, while $f(a_n)=\frac1n$. At $x\notin A$: given $\eps$, only the finitely many $a_n$ with $n\le\frac1\eps$
+have $f\ge\eps$; none equals $x$, so some $\ball x\delta$ avoids them, and $\abs{f(y)-f(x)}<\eps$ there.
+
+\begin{abexercise}{4.6.3}{}
+Define $\lim_{x\to c^-}f(x)=L$.
+\end{abexercise}
+\solutionhead
+For every $\eps>0$ some $\delta>0$ gives $\abs{f(x)-L}<\eps$ whenever $x\in A$ and $0<c-x<\delta$.
+
+\begin{abexercise}{4.6.4}{}
+$\lim_{x\to c}f=L$ iff both one-sided limits are $L$.
+\end{abexercise}
+\solutionhead
+Exercise~4.2.10(b).
+
+\begin{abexercise}{4.6.5}{}
+Monotone functions have only jump discontinuities.
+\end{abexercise}
+\solutionhead
+Let $f$ increase. By Proposition~\bookref{continuity:prop:monotone-limits} both one-sided
+limits exist, with $f(c^-)\le f(c)\le f(c^+)$. If they are equal, the limit exists and equals $f(c)$, so $f$
+is continuous at $c$. Hence a discontinuity is never removable or essential: it is a
+jump, $f(c^-)<f(c^+)$.
+
+\begin{abexercise}{4.6.6}{}
+The jumps of a monotone function correspond injectively to rationals; so $D_f$ is
+countable or finite.
+\end{abexercise}
+\solutionhead
+For each jump $c$ of an increasing $f$ choose a rational $q(c)\in(f(c^-),f(c^+))$. If $c<d$, then
+$f(c^+)\le f(\frac{c+d}2)\le f(d^-)$, so the open intervals are disjoint and $q$ is injective; it is a bijection
+onto its image, a subset of $\Q$. (Book: Theorem~\bookref{continuity:thm:monotone-countable}.)
+
+\begin{abexercise}{4.6.7}{}
+(a) The discontinuity sets $\R$, $\R\setminus\{0\}$, $\Q$ of Section 4.1 are $F_\sigma$. (b) So are those of
+Exercise~4.6.1.
+\end{abexercise}
+\solutionhead
+(a) $\R$ is closed, and $\R\setminus\{0\}=\bigcup_n\bigl([-n,-\frac1n]\cup[\frac1n,n]\bigr)$; $\Q=\bigcup_n\{r_n\}$. (b)
+$\Z^c=\bigcup_{k\in\Z}\bigcup_{n\ge3}[k+\frac1n,k+1-\frac1n]$ (countably many closed sets) and $(0,1]=\bigcup_n[\frac1n,1]$.
+
+\begin{abexercise}{4.6.8}{}
+$D_f^\alpha$, the set where $f$ is not $\alpha$-continuous, is closed.
+\end{abexercise}
+\solutionhead
+Its complement is open. If $f$ is $\alpha$-continuous at $x$ with $\delta$, and $\abs{x'-x}<\delta$, put
+$\delta'=\delta-\abs{x'-x}$. Then $\ball{x'}{\delta'}\subseteq\ball x\delta$, so $\abs{f(y)-f(z)}<\alpha$ for $y,z\in\ball{x'}{\delta'}$: $f$ is $\alpha$-continuous at $x'$.
+
+\begin{abexercise}{4.6.9}{}
+If $\alpha<\alpha'$, then $D_f^{\alpha'}\subseteq D_f^\alpha$.
+\end{abexercise}
+\solutionhead
+$\alpha$-continuity at $x$ implies $\alpha'$-continuity, since $\abs{f(y)-f(z)}<\alpha<\alpha'$.
+
+\begin{abexercise}{4.6.10}{}
+Continuity at $x$ implies $\alpha$-continuity; hence $D_f^\alpha\subseteq D_f$.
+\end{abexercise}
+\solutionhead
+Take $\delta$ with $\abs{f(y)-f(x)}<\frac\alpha2$ for $\abs{y-x}<\delta$. For $y,z\in\ball x\delta$,
+$\abs{f(y)-f(z)}\le\abs{f(y)-f(x)}+\abs{f(x)-f(z)}<\alpha$.
+
+\begin{abexercise}{4.6.11}{}
+If $f$ is discontinuous at $x$, it is not $\alpha$-continuous for some $\alpha$; hence
+$D_f=\bigcup_nD_f^{1/n}$.
+\end{abexercise}
+\solutionhead
+Discontinuity gives $\eps_0$ such that every $\ball x\delta$ contains $y$ with $\abs{f(y)-f(x)}\ge\eps_0$. With $z=x$,
+this shows $f$ is not $\eps_0$-continuous at $x$. For $\frac1n\le\eps_0$, $x\in D_f^{\eps_0}\subseteq D_f^{1/n}$
+(Exercise~4.6.9). With Exercise~4.6.10, $D_f=\bigcup_nD_f^{1/n}$, a countable union of closed sets
+(Exercise~4.6.8). (Book: Theorem~\bookref{continuity:thm:discontinuity-set}.)
