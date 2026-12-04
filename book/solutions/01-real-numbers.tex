@@ -1,0 +1,231 @@
+% Solutions to the exercises of Chapter 1: The Real Numbers
+\solchapter{ch:real-numbers}{The Real Numbers}
+
+% ---------------------------------------------------------------------
+\solution{real-numbers:exr:field-rules}
+(a) Since $(-x)+x=x+(-x)=0$, the element $x$ is an additive inverse of $-x$.
+By uniqueness of inverses (Proposition~\ref*{book-real-numbers:prop:algebra}(i)),
+$-(-x)=x$.
+
+(b) Since $x^{-1}x=1$, $x$ is a multiplicative inverse of $x^{-1}$, so
+$(x^{-1})^{-1}=x$ by uniqueness.
+
+(c) First, $(bd)^{-1}=b^{-1}d^{-1}$, because $(bd)(b^{-1}d^{-1})=(bb^{-1})(dd^{-1})=1$.
+Then, by distributivity,
+\[
+  \frac{ad+bc}{bd}=(ad+bc)b^{-1}d^{-1}=ab^{-1}(dd^{-1})+cd^{-1}(bb^{-1})
+  =\frac ab+\frac cd.
+\]
+
+(d) Multiplying $x<y$ by $x\ge0$ gives $x^2\le xy$ (equality if $x=0$, strict
+inequality by (O4) if $x>0$). Multiplying $x<y$ by $y>0$ gives $xy<y^2$. By
+transitivity, $x^2<y^2$.
+
+(e) Suppose $x>y$ and put $\eps=\frac{x-y}2>0$. The hypothesis gives
+$x\le y+\eps=\frac{x+y}2$, that is $2x\le x+y$, that is $x\le y$: a
+contradiction. So $x\le y$.
+
+% ---------------------------------------------------------------------
+\solution{real-numbers:exr:sqrt}
+(a) \emph{$\sqrt3$.} Suppose $\sqrt3=\frac mn$ with $m,n\in\N$ and $n$ minimal.
+Then $m^2=3n^2$. If $m=3k\pm1$, then $m^2=9k^2\pm6k+1$ is not divisible by
+$3$; so $m=3k$. Then $9k^2=3n^2$, $n^2=3k^2$, and by the same argument $n=3l$.
+Then $\sqrt3=\frac kl$ with $l<n$: a contradiction.
+
+\emph{$\sqrt6$.} If $\sqrt6=\frac mn$, $n$ minimal, then $m^2=6n^2$ is even, so
+$m=2k$ (squares of odd numbers are odd). Then $4k^2=6n^2$, $2k^2=3n^2$, so
+$3n^2$ is even; since $3$ is odd, $n^2$ is even and $n=2l$. Then
+$\sqrt6=\frac kl$ with $l<n$: a contradiction.
+
+(b) Suppose $\sqrt n=\frac pq$ with $p,q\in\N$ and $q$ minimal. Since $n$ is
+not a perfect square, there is $k\in\N\cup\{0\}$ with $k^2<n<(k+1)^2$, hence
+$k<\sqrt n<k+1$. Put
+\[
+  q'=p-kq,\qquad p'=nq-kp .
+\]
+These are integers. Since $p=q\sqrt n$, $q'=q(\sqrt n-k)$, and
+$0<\sqrt n-k<1$ gives $0<q'<q$. Moreover
+\[
+  \frac{p'}{q'}=\frac{nq-kq\sqrt n}{q\sqrt n-kq}=\frac{\sqrt n(\sqrt n-k)}{\sqrt n-k}=\sqrt n,
+\]
+so $p'=q'\sqrt n>0$. Thus $\sqrt n=\frac{p'}{q'}$ with $q'\in\N$, $q'<q$:
+a contradiction with the minimality of $q$.
+
+% ---------------------------------------------------------------------
+\solution{real-numbers:exr:sups}
+(a) $A=\{\frac n{n+1}\}$. Since $\frac n{n+1}=1-\frac1{n+1}$ increases with $n$,
+the least element is $\frac12$ (for $n=1$): $\inf A=\min A=\frac12$. Every
+element is $<1$. Given $\eps>0$, choose $n>\frac1\eps$ (Archimedes); then
+$1-\frac1{n+1}>1-\frac1n>1-\eps$. So $\sup A=1$, which is not attained: no
+maximum.
+
+(b) $B=\{-1,\frac12,-\frac13,\frac14,\dots\}$. For even $n\ge2$,
+$\frac1n\le\frac12$; for odd $n$, the element is negative. So $\frac12$ is an
+upper bound in $B$: $\sup B=\max B=\frac12$. For odd $n$, $-\frac1n\ge-1$; for
+even $n$ the element is positive. So $-1$ is a lower bound in $B$:
+$\inf B=\min B=-1$.
+
+(c) $C=\{x:x^2<3\}=(-\sqrt3,\sqrt3)$, since for $x\ge0$, $x^2<3\iff x<\sqrt3$
+(squares are increasing on $[0,\infty)$), and $C$ is symmetric. Upper bound:
+$x\ge\sqrt3$ gives $x^2\ge3$, so every element of $C$ is $<\sqrt3$.
+Approximation: given $\eps>0$, the number $x=\max(\sqrt3-\frac\eps2,0)$ lies in
+$C$ and $x>\sqrt3-\eps$. So $\sup C=\sqrt3$, not a maximum; by symmetry
+$\inf C=-\sqrt3$, not a minimum.
+
+(d) $D=\{\frac1m+\frac1n\}$. Every element is $\le1+1=2$, attained at
+$m=n=1$: $\sup D=\max D=2$. Every element is $>0$. Given $\eps>0$, choose
+$n>\frac2\eps$ and $m=n$: $\frac2n<\eps$. So $\inf D=0$, not attained.
+
+% ---------------------------------------------------------------------
+\solution{real-numbers:exr:sup-ops}
+Write $\alpha=\sup A$, $\beta=\sup B$.
+
+(a) For $a\in A$, $b\in B$, $a+b\le\alpha+\beta$: $\alpha+\beta$ is an upper
+bound of $A+B$. Given $\eps>0$, the approximation property gives $a\in A$ with
+$a>\alpha-\frac\eps2$ and $b\in B$ with $b>\beta-\frac\eps2$; then
+$a+b>\alpha+\beta-\eps$. Hence $\sup(A+B)=\alpha+\beta$.
+
+(b) If $c=0$, $cA=\{0\}$ and both sides are $0$. If $c>0$: $ca\le c\alpha$ for
+all $a$, and given $\eps>0$ there is $a>\alpha-\frac\eps c$, so
+$ca>c\alpha-\eps$; hence $\sup(cA)=c\alpha$. If $c<0$ (and $A$ bounded, with
+$\gamma=\inf A$): $a\ge\gamma$ gives $ca\le c\gamma$, so $c\gamma$ is an upper
+bound of $cA$. Given $\eps>0$, the approximation property for infima (apply
+Proposition~\ref*{book-real-numbers:prop:approx} to $-A$) gives $a<\gamma+\frac\eps{\abs c}$,
+so $ca>c\gamma-\eps$. Hence $\sup(cA)=c\inf A$.
+
+(c) $\sup B$ is an upper bound of $B\supseteq A$, hence of $A$; so
+$\sup A\le\sup B$.
+
+% ---------------------------------------------------------------------
+\solution{real-numbers:exr:sup-product}
+Let $\alpha=\sup A>0$ and $\beta=\sup B>0$.
+
+\emph{Upper bound.} For $a\in A$, $b\in B$: $0<a\le\alpha$, $0<b\le\beta$, so
+$ab\le\alpha b\le\alpha\beta$.
+
+\emph{Approximation.} Let $\eps>0$ and $\delta=\min\bigl(\alpha,\beta,\frac\eps{\alpha+\beta}\bigr)>0$.
+Choose $a\in A$ with $a>\alpha-\delta\ge0$ and $b\in B$ with $b>\beta-\delta\ge0$.
+Then
+\[
+  ab>(\alpha-\delta)(\beta-\delta)=\alpha\beta-\delta(\alpha+\beta)+\delta^2
+  >\alpha\beta-\delta(\alpha+\beta)\ge\alpha\beta-\eps .
+\]
+Hence $\sup(AB)=\alpha\beta$.
+
+\emph{Counterexample without positivity.} $A=B=\{-1,-2\}$: $AB=\{1,2,4\}$ has
+supremum $4$, while $\sup A\sup B=(-1)(-1)=1$.
+
+% ---------------------------------------------------------------------
+\solution{real-numbers:exr:rational-powers}
+Integer powers in a field obey $x^{j}x^{k}=x^{j+k}$ and $(x^j)^k=x^{jk}$ for
+$x\ne0$ and $j,k\in\Z$ (induction). We use these and the uniqueness of
+positive roots (Theorem~\ref*{book-real-numbers:thm:roots}): if $x,y>0$ and $x^N=y^N$
+for some $N\in\N$, then $x=y$.
+
+(a) Let $x=(a^{1/n})^m$ and $y=(a^{1/q})^p$, both positive. Since $mq=np$,
+\[
+  x^{nq}=\bigl((a^{1/n})^n\bigr)^{mq}=a^{mq},\qquad
+  y^{nq}=\bigl((a^{1/q})^q\bigr)^{pn}=a^{pn}=a^{mq}.
+\]
+So $x=y$.
+
+(b) Write $r=\frac mN$, $s=\frac pN$ with a common denominator and put
+$b=a^{1/N}$. By (a), $a^r=b^m$, $a^s=b^p$, so $a^ra^s=b^{m+p}=a^{(m+p)/N}=a^{r+s}$.
+For the second law, write $r=\frac mn$, $s=\frac pq$ and $c=a^{1/(nq)}$. By (a),
+$a^r=c^{qm}$. The positive number $c^m$ satisfies $(c^m)^q=c^{qm}=a^r$, so
+$(a^r)^{1/q}=c^m$, and $(a^r)^s=(c^m)^p=c^{mp}=a^{mp/(nq)}=a^{rs}$.
+
+(c) Let $t=s-r=\frac pq>0$. Then $a^{1/q}>1$: otherwise $a=(a^{1/q})^q\le1$.
+So $a^t=(a^{1/q})^p>1$, and $a^s=a^ra^t>a^r$ since $a^r>0$.
+
+% ---------------------------------------------------------------------
+\solution{real-numbers:exr:bernoulli}
+\emph{Induction.} For $n=1$ both sides equal $1+x$. If $(1+x)^n\ge1+nx$, then,
+since $1+x\ge0$,
+\[
+  (1+x)^{n+1}=(1+x)^n(1+x)\ge(1+nx)(1+x)=1+(n+1)x+nx^2\ge1+(n+1)x .
+\]
+
+\emph{Small powers.} Let $0<q<1$ and write $\frac1q=1+h$ with $h=\frac1q-1>0$.
+By Bernoulli, $\frac1{q^n}=(1+h)^n\ge1+nh>nh$. By the Archimedean property
+choose $n>\frac1{\eps h}$; then $\frac1{q^n}>\frac1\eps$, that is $q^n<\eps$.
+For example, with $q=0.9$, $h=\frac19$ and $\eps=0.01$, $n=901$ suffices
+(Bernoulli is far from sharp: $0.9^{44}\approx0.0097$ already).
+
+% ---------------------------------------------------------------------
+\solution{real-numbers:exr:archimedean-field}
+For $n\in\N$, $t-n=\frac{t-n}1$; the numerator has leading coefficient $1$
+and the denominator $1$, so $t-n>0$, that is $t>n$. Hence $\N$ is bounded
+above in $\R(t)$. Step~1 of the proof of
+Theorem~\ref*{book-real-numbers:thm:archimedes} used only completeness and the
+fact that $\N$ is inductive; it shows that in a complete ordered field $\N$
+is not bounded above. So $\R(t)$ is not complete. (Concretely, $\N$ is
+bounded above by $t$ but has no supremum: if $s$ were one, $s-1$ would not be
+an upper bound, so $n>s-1$ for some $n$, and $n+1>s$.)
+
+% ---------------------------------------------------------------------
+\solution{real-numbers:exr:countable-union}
+(a) Let $(A_k)_{k\in\N}$ be countable sets (a finite family is the case where
+$A_k=\emptyset$ for large $k$). Discard the empty ones. For each non-empty
+$A_k$ choose a surjection $f_k\colon\N\to A_k$ (a listing, with repetitions if
+$A_k$ is finite). Then $(k,j)\mapsto f_k(j)$ maps $\N\times\N$ (or the
+countable subset of pairs with $A_k\ne\emptyset$) onto $\bigcup_kA_k$. The
+image of a countable set is countable (Exercise~\ref*{book-real-numbers:exr:subset-countable}),
+so the union is countable. (Choosing infinitely many $f_k$ at once uses the
+axiom of countable choice, which we accept.)
+
+(b) Let $S_n=\N^n$ be the set of sequences of length $n$. $S_1=\N$ is
+countable, and $S_{n+1}=S_n\times\N$ is countable if $S_n$ is: a bijection
+$S_n\to\N$ gives a bijection $S_n\times\N\to\N\times\N$, and $\N\times\N$ is
+countable (Theorem~\ref*{book-real-numbers:thm:Q-countable}). By induction every
+$S_n$ is countable, and by (a) so is $\bigcup_nS_n$.
+
+(c) A non-zero polynomial with integer coefficients of degree $d$ is given
+by its coefficient vector in $\Z^{d+1}$; as in (b), $\Z^{d+1}$ is countable,
+so by (a) the set of all such polynomials is countable. Each has at most $d$
+real roots (a polynomial of degree $d$ with a root $r$ factors as $(x-r)$
+times a polynomial of degree $d-1$; induct). So the algebraic numbers are a
+countable union of finite sets, hence countable. Since $\R$ is uncountable
+(Theorem~\ref*{book-real-numbers:thm:R-uncountable}), some real number is not
+algebraic.
+
+% ---------------------------------------------------------------------
+\solution{real-numbers:exr:subset-countable}
+\emph{Subsets.} Let $B\subseteq A$ with $A$ countable. If $B$ is finite we are
+done. Otherwise $A$ is infinite; list it as $a_1,a_2,\dots$ (each element
+once). Define $n_1<n_2<\cdots$ recursively: $n_1$ is the least index with
+$a_{n_1}\in B$, and $n_{k+1}$ the least index $>n_k$ with $a_{n_{k+1}}\in B$; it
+exists because $B$ is infinite and only finitely many indices are $\le n_k$
+(well-ordering). Every element of $B$ is some $a_n$ and is reached as some
+$a_{n_k}$, so $k\mapsto a_{n_k}$ is a bijection $\N\to B$.
+
+\emph{Images.} Let $f\colon A\to C$ with $A$ countable, listed as $a_1,a_2,\dots$
+(or $a_1,\dots,a_N$). For $c\in f(A)$ let $g(c)$ be the least $n$ with
+$f(a_n)=c$. Then $g\colon f(A)\to\N$ is injective, so $f(A)$ is in bijection
+with the subset $g(f(A))$ of $\N$, which is countable by the first part.
+
+% ---------------------------------------------------------------------
+\solution{real-numbers:exr:interval-card}
+(a) Let $h(x)=\frac1{1-x}-\frac1x=\frac{2x-1}{x(1-x)}$ on $(0,1)$.
+
+\emph{Injective.} If $0<x<x'<1$, then $\frac1{1-x}<\frac1{1-x'}$ and
+$-\frac1x<-\frac1{x'}$, so $h(x)<h(x')$.
+
+\emph{Surjective.} Let $y\in\R$. If $y=0$, $h(\frac12)=0$. If $y\ne0$, the
+equation $h(x)=y$ is $yx^2+(2-y)x-1=0$; take
+\[
+  x=\frac{y-2+\sqrt{y^2+4}}{2y}.
+\]
+It solves the quadratic, and it lies in $(0,1)$. For $y>0$: the numerator is
+positive since $y^2+4>(y-2)^2$ (as $4y>0$), and $x<1$ iff
+$\sqrt{y^2+4}<y+2$ iff $y^2+4<y^2+4y+4$, true. For $y<0$: the numerator is
+negative since $y^2+4<(2-y)^2$ (as $4y<0$), so $x>0$; and $x<1$ iff (dividing
+by $2y<0$ reverses the inequality) $y-2+\sqrt{y^2+4}>2y$, iff
+$\sqrt{y^2+4}>y+2$, which holds if $y+2\le0$, and otherwise because
+$y^2+4>y^2+4y+4$.
+
+(b) Define $f\colon[0,1)\to(0,1)$ by $f(0)=\frac12$, $f(\frac1n)=\frac1{n+1}$ for
+$n\ge2$, and $f(x)=x$ for all other $x$. On the set $\{0,\frac12,\frac13,\dots\}$
+it is the bijection onto $\{\frac12,\frac13,\dots\}$ that shifts each point one
+step along the list; on the remaining points it is the identity. So $f$ is a
+bijection.

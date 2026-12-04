@@ -1,0 +1,173 @@
+% Appendix A: Logic, Sets and Functions
+\chapter{Logic, Sets and Functions}
+\label{ch:sets}
+\chaptersubtitle{The language of the book}
+
+\begin{chapterintro}
+This appendix fixes the language used throughout the book: statements and
+quantifiers, sets and their operations, functions, and the principle of
+induction in the form of the well-ordering of $\N$. It is a summary, not a
+course; Tao, Chapter~3, and Laczkovich \& S\'os, Chapter~2, give fuller
+accounts.
+
+You will find:
+\begin{itemize}
+  \item the logical connectives, quantifiers and their negation;
+  \item sets, subsets, unions, intersections, complements and products;
+  \item functions, images and preimages, injections, surjections and
+        bijections, inverses and compositions;
+  \item the well-ordering principle and strong induction.
+\end{itemize}
+\prerequisites{none.}
+\end{chapterintro}
+
+% =====================================================================
+\section{Statements and quantifiers}
+\label{sets:sec:logic}
+% =====================================================================
+
+A \emph{statement} is either true or false. From statements $P$ and $Q$ we
+form ``not $P$'' ($\neg P$), ``$P$ and $Q$'', ``$P$ or $Q$'' (true when at
+least one holds), and the implication ``if $P$ then $Q$'' ($P\Rightarrow Q$),
+which is false only when $P$ is true and $Q$ false. $P\Leftrightarrow Q$
+means that both implications hold. The implication $P\Rightarrow Q$ is
+equivalent to its \emph{contrapositive} $\neg Q\Rightarrow\neg P$, not to its
+converse $Q\Rightarrow P$.
+
+The quantifiers are ``for all'' ($\forall$) and ``there exists'' ($\exists$).
+Negation exchanges them:
+\[
+  \neg\bigl(\forall x\ P(x)\bigr)\iff\exists x\ \neg P(x),\qquad
+  \neg\bigl(\exists x\ P(x)\bigr)\iff\forall x\ \neg P(x).
+\]
+The order of quantifiers matters. ``For every $\eps>0$ there is $N$ such
+that \dots'' allows $N$ to depend on $\eps$; ``there is $N$ such that for
+every $\eps>0$ \dots'' does not. For example, the negation of ``for every
+$\eps>0$ there is $N$ such that for all $n\ge N$, $\abs{a_n-a}<\eps$'' is
+``there is $\eps>0$ such that for every $N$ there is $n\ge N$ with
+$\abs{a_n-a}\ge\eps$''.
+
+A \emph{proof by contradiction} of $P$ assumes $\neg P$ and derives a false
+statement. A \emph{proof by contraposition} of $P\Rightarrow Q$ proves
+$\neg Q\Rightarrow\neg P$.
+
+% =====================================================================
+\section{Sets}
+\label{sets:sec:sets}
+% =====================================================================
+
+We write $x\in A$ when $x$ is an element of $A$. $A\subseteq B$ means that
+every element of $A$ is in $B$, and $A=B$ means $A\subseteq B$ and
+$B\subseteq A$. The empty set is $\emptyset$. For sets $A,B$ and a family
+$(A_i)_{i\in I}$:
+\begin{gather*}
+  A\cup B=\{x: x\in A\text{ or }x\in B\},\qquad
+  A\cap B=\{x: x\in A\text{ and }x\in B\},\\
+  A\setminus B=\{x\in A: x\notin B\},\\
+  \bigcup_{i\in I}A_i=\{x:\exists i\in I,\ x\in A_i\},\qquad
+  \bigcap_{i\in I}A_i=\{x:\forall i\in I,\ x\in A_i\}.
+\end{gather*}
+When all sets are subsets of a fixed set $X$, the complement of $A$ is
+$A^c=X\setminus A$, and De~Morgan's laws hold:
+$\bigl(\bigcup_iA_i\bigr)^c=\bigcap_iA_i^c$ and
+$\bigl(\bigcap_iA_i\bigr)^c=\bigcup_iA_i^c$. (Proof: $x$ is not in the union
+iff it is in no $A_i$ iff it is in every $A_i^c$; the second law is the
+first applied to the complements.) The \emph{product} $A\times B$ is the set
+of ordered pairs $(a,b)$ with $a\in A$, $b\in B$, and the \emph{power set}
+$\Pow(X)$ is the set of all subsets of $X$.
+
+% =====================================================================
+\section{Functions}
+\label{sets:sec:functions}
+% =====================================================================
+
+\begin{definition}[Function]
+\label{sets:def:function}
+A \emph{function} (or map) $f\colon A\to B$ assigns to each $a\in A$ exactly
+one element $f(a)\in B$. $A$ is its \emph{domain} and $B$ its
+\emph{codomain}. For $E\subseteq A$ and $F\subseteq B$, the \emph{image} of
+$E$ is $f(E)=\{f(a): a\in E\}$ and the \emph{preimage} of $F$ is
+$f^{-1}(F)=\{a\in A: f(a)\in F\}$.
+\end{definition}
+
+\begin{definition}[Injective, surjective, bijective]
+\label{sets:def:bijective}
+$f\colon A\to B$ is \emph{injective} if $f(a)=f(a')$ implies $a=a'$;
+\emph{surjective} (onto) if $f(A)=B$; \emph{bijective} if it is both. The
+\emph{composition} of $f\colon A\to B$ and $g\colon B\to C$ is
+$g\circ f\colon A\to C$, $(g\circ f)(a)=g(f(a))$.
+\end{definition}
+
+\begin{proposition}[Inverse function]
+\label{sets:prop:inverse}
+$f\colon A\to B$ is bijective if and only if there is $g\colon B\to A$ with
+$g\circ f=\id_A$ and $f\circ g=\id_B$. Then $g$ is unique; it is written
+$f^{-1}$.
+\end{proposition}
+
+\begin{proof}
+If $f$ is bijective, for each $b\in B$ there is exactly one $a$ with
+$f(a)=b$ (one by surjectivity, at most one by injectivity); set $g(b)=a$.
+Then $f(g(b))=b$ and $g(f(a))=a$. Conversely, if such a $g$ exists,
+$f(a)=f(a')$ gives $a=g(f(a))=g(f(a'))=a'$, and every $b$ equals $f(g(b))$.
+If $g'$ is another such map, $g'=g'\circ(f\circ g)=(g'\circ f)\circ g=g$.
+\end{proof}
+
+Preimages behave well with all set operations:
+$f^{-1}\bigl(\bigcup_iF_i\bigr)=\bigcup_if^{-1}(F_i)$,
+$f^{-1}\bigl(\bigcap_iF_i\bigr)=\bigcap_if^{-1}(F_i)$,
+$f^{-1}(B\setminus F)=A\setminus f^{-1}(F)$. Images preserve unions but in
+general not intersections: for $f(x)=x^2$ on $\R$,
+$f(\{-1\}\cap\{1\})=\emptyset$ while $f(\{-1\})\cap f(\{1\})=\{1\}$.
+
+A \emph{sequence} in a set $A$ is a function $\N\to A$, $n\mapsto a_n$,
+written $(a_n)_{n\ge1}$ or $(a_n)$.
+
+% =====================================================================
+\section{Induction and well-ordering}
+\label{sets:sec:induction}
+% =====================================================================
+
+Induction (\cref{real-numbers:thm:induction}) is proved in
+\cref{ch:real-numbers} from the definition of $\N$ as the smallest inductive
+subset of $\R$. Two equivalent forms are used.
+
+\begin{theorem}[Strong induction]
+\label{sets:thm:strong-induction}
+Let $S\subseteq\N$ be such that, for every $n\in\N$, if
+$\{1,\dots,n-1\}\subseteq S$ then $n\in S$. Then $S=\N$.
+\end{theorem}
+
+\begin{proof}
+Let $T=\{n\in\N:\{1,\dots,n\}\subseteq S\}$. Then $1\in T$: the hypothesis
+with $n=1$ (where $\{1,\dots,0\}=\emptyset\subseteq S$) gives $1\in S$. If
+$n\in T$, then $\{1,\dots,n\}\subseteq S$, so the hypothesis gives $n+1\in S$,
+hence $n+1\in T$. By induction $T=\N$, and since $n\in T$ implies $n\in S$,
+$S=\N$.
+\end{proof}
+
+\begin{theorem}[Well-ordering]
+\label{sets:thm:well-ordering}
+Every non-empty subset of $\N$ has a least element. Consequently, every
+non-empty subset of $\Z$ that is bounded below has a least element.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: subsets of $\N$.} Let $E\subseteq\N$ have no least element; we
+show $E=\emptyset$. Let $S=\N\setminus E$. If $\{1,\dots,n-1\}\subseteq S$,
+then no element of $E$ is smaller than $n$, so $n\notin E$ (otherwise $n$
+would be the least element of $E$); that is, $n\in S$. By strong induction,
+$S=\N$, so $E=\emptyset$.
+
+\emph{Step 2: subsets of $\Z$.} If $E\subseteq\Z$ is non-empty and bounded
+below by an integer $k$ (a real lower bound $l$ can be replaced by an
+integer $k\le l$, by the Archimedean property), then $E'=\{m-k+1: m\in E\}$ is
+a non-empty subset of $\N$. Its least element $m_0-k+1$ gives the least
+element $m_0$ of $E$.
+\end{proof}
+
+\begin{sources}
+\textbf{Sasane.} Section~1.9 (functions). \textbf{Abbott.} Section~1.2
+(sets, functions, induction). \textbf{Others.} Tao, Chapter~3; Laczkovich
+\& S\'os, Chapter~2; Zorich, Chapter~1.
+\end{sources}

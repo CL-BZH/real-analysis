@@ -1,0 +1,27 @@
+% =====================================================================
+%  Real Analysis -- main file
+%  Build:  latexmk -pdf main.tex      (or: make)
+% =====================================================================
+\documentclass[11pt,a4paper,openany]{book}
+\input{../tex/packages}
+\input{../tex/style}
+
+% Build only some chapters:  make chapter CH=chapters/01-real-numbers
+\InputIfFileExists{includeonly.tex}{}{}
+
+\title{\Huge\bfseries Real Analysis\\[0.4em]
+  \Large Numbers, Limits and the Calculus of One Variable\\[0.3em]
+  \large a companion to Sasane and Abbott}
+\author{Christophe Louargant}
+\date{\today}
+
+\begin{document}
+\frontmatter
+\maketitle
+\input{frontmatter/preface}
+\tableofcontents
+
+\mainmatter
+\input{chapters}
+
+\end{document}

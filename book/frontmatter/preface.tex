@@ -1,0 +1,62 @@
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+
+This book is a course in the real analysis of one variable: the theory
+that makes calculus a branch of mathematics rather than a collection of
+rules. It starts from the axioms of the real numbers and builds, one proof
+at a time, the limits, series, continuous functions, derivatives and
+integrals that calculus uses without question. It ends with three topics
+that show the theory at work: functions of bounded variation and the
+Riemann--Stieltjes integral, Fourier series, and the Gamma function. The
+book is written to be read alongside two textbooks:
+\begin{itemize}
+  \item Amol Sasane, \emph{The How and Why of One Variable Calculus}
+        (Wiley, 2015), a careful first course from the real numbers to
+        power series, with complete solutions to its exercises;
+  \item Stephen Abbott, \emph{Understanding Analysis} (2nd edition,
+        Springer, 2015), the standard rigorous text on sequences, the
+        topology of the line, continuity, derivatives, uniform convergence
+        and the Riemann integral.
+\end{itemize}
+Terence Tao, \emph{Analysis I} (3rd edition, 2016), is the reference for
+the construction of the number systems; Mikl\'os Laczkovich and Vera
+T.~S\'os, \emph{Real Analysis: Foundations and Functions of One Variable}
+(Springer, 2015), and Vladimir A.~Zorich, \emph{Mathematical Analysis~I}
+(2nd edition, Springer, 2015), for the elementary functions and many
+examples; Kenneth A.~Ross, \emph{Elementary Analysis} (2nd edition,
+Springer, 2013), for the Riemann--Stieltjes integral.
+
+The book does not replace these texts. It explains each topic once, and a
+box headed \emph{In the textbooks} at the end of each chapter gives the
+matching sections, so that other accounts are always one step away.
+
+\paragraph{Prerequisites.} None beyond school algebra and the language of
+sets and functions, which Appendix~\ref{ch:sets} recalls. This book is the
+foundation of a series: \emph{Topology} generalises its fifth chapter to
+metric and topological spaces, \emph{Measure Theory} replaces the Riemann
+integral by the Lebesgue integral, \emph{Advanced Calculus for Machine
+Learning} goes to several variables, and \emph{Functional Analysis} and
+\emph{Complex Analysis} build on all of them. Remarks point to these books
+where a topic continues.
+
+\paragraph{Conventions.} Each chapter opens with its goals and
+prerequisites, and closes with a summary and exercises. Every result that
+is stated is proved, and proofs are written step by step: a proof longer
+than a few lines is cut into labelled steps, each saying what it proves
+before proving it, and every $\eps$--$N$ or $\eps$--$\delta$ argument says
+which $N$ or $\delta$ it chooses and why that choice works. A definition
+only defines: when it relies on a fact, the fact is stated and proved
+first. Every definition or result that has a picture comes with a figure.
+Worked examples give each computation first as an expression, then with
+the numbers. Boxes headed \emph{Machine learning} show where the
+mathematics is used in machine learning. Complete solutions to the
+exercises are in a separate volume, \emph{Real Analysis: Solutions to the
+Exercises}.
+
+\paragraph{Notation.} $\N=\{1,2,3,\dots\}$ is the set of natural numbers
+(without $0$), $\Z$, $\Q$ and $\R$ the integers, rationals and reals.
+Intervals are written $(a,b)$, $[a,b]$, $[a,b)$, and $\ball xr$ is the open
+interval $(x-r,x+r)$. $\Riem[a,b]$ is the set of Riemann integrable
+functions on $[a,b]$, and $\Lsum(f,P)$, $\Usum(f,P)$ are the lower and upper
+Darboux sums. A list of all macros is in the file \texttt{STYLE.md} of the
+repository.

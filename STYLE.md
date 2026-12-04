@@ -1,0 +1,137 @@
+# Style guide
+
+Conventions shared by the book and its solutions volume. All environments
+and macros are defined in `tex/style.tex`; the visual language is the one
+of the companion books of the series (*Topology*, *Measure Theory*,
+*Functional Analysis*, *Complex Analysis*). Documents use only the
+environments
+listed here.
+
+## Structure of a chapter of the book
+
+```latex
+\chapter{Title}
+\label{ch:slug}
+\chaptersubtitle{One-line subtitle}
+
+\begin{chapterintro}
+  One paragraph of motivation, then "You will learn" + itemize.
+  \prerequisites{...}
+\end{chapterintro}
+
+\section{...}   % motivation, definitions, results with proofs, examples
+
+\begin{sources} matching sections of the textbooks \end{sources}
+\begin{chaptersummary} itemize of the key results \end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+\begin{exercise} ... \hint{...} \end{exercise}
+```
+
+Labels are prefixed with the chapter slug: `slug:sec:...`, `slug:def:...`,
+`slug:thm:...`, `slug:ex:...`, `slug:fig:...`, `slug:exr:N`. Cross
+references use `\cref`.
+
+Each exercise has a solution in `book/solutions/NN-slug.tex`, introduced by
+`\solution{slug:exr:name}`; the solutions volume reads the numbers from
+`book/main.aux` (package `xr-hyper`, prefix `book-`).
+
+## The textbooks
+
+| Short name | Book |
+|---|---|
+| Sasane | A. Sasane, *The How and Why of One Variable Calculus*, Wiley, 2015 |
+| Abbott | S. Abbott, *Understanding Analysis*, 2nd edition, Springer (UTM), 2015 |
+| Tao | T. Tao, *Analysis I*, 3rd edition, Hindustan Book Agency / Springer, 2016 |
+| Laczkovich & Sós | M. Laczkovich and V. T. Sós, *Real Analysis: Foundations and Functions of One Variable*, Springer (UTM), 2015 |
+| Ross | K. A. Ross, *Elementary Analysis*, 2nd edition, Springer (UTM), 2013 |
+| Zorich | V. A. Zorich, *Mathematical Analysis I*, 2nd edition, Springer, 2015 |
+
+The `sources` box at the end of a chapter gives section numbers for Sasane
+and Abbott, and chapter (or section) numbers for the others.
+
+## Cross-references to the other books of the series
+
+This book is the foundation of the series: it assumes nothing beyond
+school algebra and the language of sets and functions. Later books
+(*Topology*, *Measure Theory*, *Functional Analysis*, *Complex Analysis*,
+*Advanced Calculus for Machine Learning*) may cite its results by name and
+number. Where a topic continues in another book (general metric spaces,
+the Lebesgue integral, several variables), a remark points there.
+
+## Environments
+
+| Environment | Use | Look |
+|---|---|---|
+| `theorem`, `proposition`, `lemma`, `corollary` | results that are proved | blue left bar |
+| `definition` | definitions | green left bar |
+| `example` | worked examples with numbers | orange left bar |
+| `remark` | side comments | unboxed |
+| `intuition` | what a definition or result says, in words | blue box "In words" |
+| `keyidea` | the one thing to remember from a section | purple box |
+| `pitfall` | common mistakes; misprints in a textbook | red box |
+| `mlthread` | where the mathematics shows up in machine learning | teal box |
+| `sources` | matching sections of the textbooks | brown box |
+| `chapterintro`, `chaptersummary`, `chapterplan` | chapter frame | shaded / grey |
+| `exercise` (+ `\hint`) | exercises of the book, numbered per chapter | plain |
+
+## Notation
+
+| Symbol | Macro | Meaning |
+|---|---|---|
+| $\mathbb N=\{1,2,3,\dots\}$ | `\N` | the natural numbers start at $1$ |
+| $\overline{\mathbb R}$ | `\Rext` | extended real line $[-\infty,\infty]$ |
+| $\lfloor x\rfloor$, $\lceil x\rceil$ | `\floor`, `\ceil` | integer parts |
+| $\operatorname{sgn}$, $\operatorname{osc}$ | `\sgn`, `\osc` | sign, oscillation |
+| $\mathcal R[a,b]$ | `\Riem[a,b]` | Riemann integrable functions on $[a,b]$ |
+| $L(f,P)$, $U(f,P)$ | `\Lsum`, `\Usum` | lower and upper Darboux sums |
+| $V_a^b(f)$ | `\TV{a}{b}{f}` | total variation |
+| $B(x;r)$ | `\ball{x}{r}` | open interval $(x-r,x+r)$ |
+
+Where the textbooks use other symbols, the chapter that introduces a notion
+gives the translation once.
+
+## Proofs and figures
+
+- Proofs are written step by step. A proof longer than a few lines is cut
+  into labelled steps (\emph{Step 1}, \emph{Step 2}, \dots), each saying
+  what it proves before proving it, and an $\varepsilon$-argument names the
+  $\varepsilon$, the $N$ or $\delta$ chosen, and why the choice works.
+- A figure accompanies every definition or result that has a picture: a
+  limit, a supremum, a continuity or uniform-continuity argument, a mean
+  value theorem, Darboux sums, a counterexample. Figures are drawn with
+  TikZ or pgfplots in the source, and are labelled `slug:fig:...`.
+
+## Writing
+
+- Explain before formalizing: motivation, then definition, then result
+  and proof, then a worked example with numbers.
+- Clarity before elegance, in the book and its solutions: every step of a
+  proof or computation is written out, including the ones a specialist
+  would skip; a reader should never have to guess a detail. When a short,
+  elegant argument and a longer, explicit one are both available, use the
+  explicit one (the short one may follow, as a remark). Rigour is never
+  traded for brevity or for readability: the explicit argument is a
+  complete proof.
+- A definition only defines. When a definition relies on a fact (the
+  defined object is a topology, a quantity does not depend on a choice, a
+  supremum is finite), the fact gets its own statement and proof, before
+  the definition or right after it, and the definition refers to it.
+- Every result that is stated is proved; a result that is only quoted is
+  attributed.
+- After a definition or a proof, say in words what it means.
+- Computations are written first as an expression, then with the numbers;
+  solutions restate the values they use.
+- Each figure and caption stands on its own: what is needed is redrawn,
+  and the caption says which earlier figure or example it relates to.
+- Data of figures that are read quantitatively are computed by a script in
+  `tools/`, not sketched by hand.
+- Results used by the other books of the series keep stable labels, so
+  that those books can cite them instead of proving them again.
+- Prose over bullet lists; lists only for genuinely parallel items.
+- In a titled list, the first item starts on the line after the title.
+- Nothing is copied from the textbooks: statements, proofs and exercises
+  are written in our own words, exercises are referred to by number, and a
+  textbook is cited where it is followed.
+- LaTeX sources are wrapped at 80 columns.

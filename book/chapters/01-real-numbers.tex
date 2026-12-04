@@ -1,0 +1,946 @@
+% Chapter 1: The Real Numbers
+\chapter{The Real Numbers}
+\label{ch:real-numbers}
+\chaptersubtitle{A complete ordered field}
+
+\begin{chapterintro}
+Calculus takes for granted that the number line has no holes: a curve that
+starts below the axis and ends above it crosses it, an increasing bounded
+quantity settles down to a value, a length always has a measure. The
+rational numbers do not have this property, as the irrationality of
+$\sqrt2$ shows. This chapter states the axioms that describe the real
+numbers: they form a field, the field is ordered, and the order is
+\emph{complete}, in the sense that every non-empty set that is bounded
+above has a least upper bound. Every theorem of the book rests on these
+axioms, and the completeness axiom is the one that does the work. The
+chapter derives its first consequences (the Archimedean property, the
+density of the rationals, the existence of roots) and ends by counting:
+the rationals can be listed in a sequence, the reals cannot.
+
+You will learn:
+\begin{itemize}
+  \item why the rational numbers have gaps, and how the completeness
+        axiom fills them;
+  \item the axioms of a complete ordered field and their elementary
+        consequences: rules of algebra, inequalities, the absolute value
+        and the triangle inequality;
+  \item suprema and infima, and how to prove that a number is a supremum;
+  \item the Archimedean property, the density of $\Q$ and of the
+        irrationals, the existence of $n$-th roots, nested intervals;
+  \item countable and uncountable sets: $\Q$ is countable, $\R$ is not,
+        and no set can be mapped onto its power set.
+\end{itemize}
+\prerequisites{the language of sets, functions and proofs recalled in
+\cref{ch:sets}.}
+\end{chapterintro}
+
+% =====================================================================
+\section{The rational numbers have gaps}
+\label{real-numbers:sec:gaps}
+% =====================================================================
+
+The rational numbers $\Q=\{m/n: m\in\Z,\ n\in\N\}$ are enough for every
+measurement anyone has ever made, and they are \emph{dense} on the line:
+between two rationals $p<q$ lies a third, for instance $\frac{p+q}2$. One
+might think they fill the line. They do not.
+
+\begin{theorem}[$\sqrt2$ is irrational]
+\label{real-numbers:thm:sqrt2}
+There is no rational number $q$ with $q^2=2$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: setting up a contradiction.} Suppose $q^2=2$ with $q\in\Q$.
+Since $(-q)^2=q^2$, we may assume $q>0$, and write $q=\frac mn$ with
+$m,n\in\N$. Among all such representations of $q$, choose one with $n$ as
+small as possible (a non-empty set of natural numbers has a least element,
+\cref{sets:thm:well-ordering}).
+
+\emph{Step 2: $m$ is even.} From $\frac{m^2}{n^2}=2$ we get $m^2=2n^2$, so
+$m^2$ is even. If $m$ were odd, $m=2k+1$, then $m^2=4k^2+4k+1$ would be odd.
+So $m$ is even: $m=2k$ with $k\in\N$.
+
+\emph{Step 3: $n$ is even.} Substituting, $4k^2=2n^2$, that is $n^2=2k^2$.
+By the argument of Step~2, $n$ is even: $n=2l$ with $l\in\N$.
+
+\emph{Step 4: the contradiction.} Then $q=\frac{2k}{2l}=\frac kl$ with
+$l<n$, against the choice of $n$ in Step~1. So no such $q$ exists.
+\end{proof}
+
+\begin{intuition}
+The square of a rational number is never $2$; but rationals can have
+squares as close to $2$ as we like ($1.4^2=1.96$, $1.41^2=1.9881$,
+$1.414^2=1.999396$, \dots). The point of the line where $\sqrt2$ should be
+is approached from both sides by rationals and is not one of them: $\Q$ has
+a \emph{gap} there (\cref{real-numbers:fig:gap}).
+\end{intuition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=5]
+  \draw[->] (0.9,0) -- (1.9,0);
+  \foreach \x/\l in {1/1,1.5/{\tfrac32},1.8/{\tfrac95}}
+    \draw (\x,0.02) -- (\x,-0.02) node[below] {$\l$};
+  \foreach \x in {1.3,1.38,1.4,1.41,1.414}
+    \fill[blue!70!black] (\x,0) circle (0.25pt);
+  \foreach \x in {1.5,1.43,1.42,1.415}
+    \fill[red!70!black] (\x,0) circle (0.25pt);
+  \draw[thick] (1.41421,0) circle (0.5pt);
+  \node[above] at (1.41421,0.03) {$\sqrt2$?};
+  \node[blue!70!black,align=center] at (1.2,0.12) {$q^2<2$};
+  \node[red!70!black,align=center] at (1.65,0.12) {$q^2>2$};
+\end{tikzpicture}
+\caption{The rationals with $q^2<2$ (blue) and those with $q^2>2$ (red)
+crowd towards the same point from both sides; no rational sits there.}
+\label{real-numbers:fig:gap}
+\end{figure}
+
+The set $A=\{q\in\Q: q>0,\ q^2<2\}$ makes the gap precise. It is bounded
+above (by $2$, say) but, as \cref{real-numbers:ex:no-sup-in-Q} will show, it
+has no \emph{least} upper bound in $\Q$. The real numbers are defined so
+that such a least upper bound always exists.
+
+% =====================================================================
+\section{The axioms of the real numbers}
+\label{real-numbers:sec:axioms}
+% =====================================================================
+
+We do not construct the real numbers in this chapter (that is the subject
+of \cref{ch:construction}). We describe them by their properties, and
+\emph{assume} that a set with these properties exists.
+
+\begin{definition}[Field]
+\label{real-numbers:def:field}
+A \emph{field} is a set $F$ with two operations $+$ and $\cdot$ and two
+distinct elements $0$ and $1$ such that, for all $x,y,z\in F$:
+\begin{enumerate}[label=(F\arabic*)]
+  \item $x+(y+z)=(x+y)+z$ and $x(yz)=(xy)z$ (associativity);
+  \item $x+y=y+x$ and $xy=yx$ (commutativity);
+  \item $x+0=x$ and $x\cdot1=x$ (neutral elements);
+  \item there is $-x\in F$ with $x+(-x)=0$, and, if $x\ne0$, there is
+        $x^{-1}\in F$ with $xx^{-1}=1$ (inverses);
+  \item $x(y+z)=xy+xz$ (distributivity).
+\end{enumerate}
+We write $x-y=x+(-y)$ and $\frac xy=xy^{-1}$.
+\end{definition}
+
+\begin{definition}[Ordered field]
+\label{real-numbers:def:ordered-field}
+An \emph{ordered field} is a field $F$ with a relation $<$ such that, for all
+$x,y,z\in F$:
+\begin{enumerate}[label=(O\arabic*)]
+  \item exactly one of $x<y$, $x=y$, $y<x$ holds (trichotomy);
+  \item if $x<y$ and $y<z$, then $x<z$ (transitivity);
+  \item if $x<y$, then $x+z<y+z$;
+  \item if $x<y$ and $0<z$, then $xz<yz$.
+\end{enumerate}
+We write $y>x$ for $x<y$, and $x\le y$ for ``$x<y$ or $x=y$''. An element
+$x$ is \emph{positive} if $x>0$ and \emph{negative} if $x<0$.
+\end{definition}
+
+The rationals $\Q$ form an ordered field; so does $\R$. The rules of
+algebra that every reader uses follow from these axioms. We prove a few, to
+show how, and list the others; their proofs are exercises in the same style
+(\cref{real-numbers:exr:field-rules}).
+
+\begin{proposition}[Rules of algebra]
+\label{real-numbers:prop:algebra}
+In a field, for all $x,y$:
+\begin{enumerate}
+  \item $0$ and $1$ are unique, and so are $-x$ and (for $x\ne0$) $x^{-1}$;
+  \item $0\cdot x=0$;
+  \item $(-1)x=-x$ and $(-x)(-y)=xy$;
+  \item if $xy=0$, then $x=0$ or $y=0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) If $0'$ is another neutral element for $+$, then $0'=0'+0=0$ (first
+using (F3) for $0$, then for $0'$, and (F2)). If $x+y=0$ and $x+y'=0$, then
+\[
+  y=y+0=y+(x+y')=(y+x)+y'=0+y'=y'.
+\]
+The same arguments, with $\cdot$ in place of $+$, give the uniqueness of $1$
+and of $x^{-1}$.
+
+(ii) By (F3) and (F5), $0\cdot x=(0+0)\cdot x=0\cdot x+0\cdot x$. Adding
+$-(0\cdot x)$ to both sides gives $0=0\cdot x$.
+
+(iii) By (F5) and (ii), $x+(-1)x=(1+(-1))x=0\cdot x=0$, so $(-1)x$ is an
+additive inverse of $x$, and equals $-x$ by (i). Then
+$(-x)(-y)=(-1)(-1)xy$, and $(-1)(-1)=-(-1)=1$ (the inverse of $-1$ is $1$,
+since $(-1)+1=0$).
+
+(iv) If $x\ne0$, multiply $xy=0$ by $x^{-1}$: $y=x^{-1}xy=x^{-1}\cdot0=0$.
+\end{proof}
+
+\begin{proposition}[Rules of inequalities]
+\label{real-numbers:prop:order}
+In an ordered field, for all $x,y,z,w$:
+\begin{enumerate}
+  \item $x>0$ if and only if $-x<0$;
+  \item if $x<y$ and $z<0$, then $xz>yz$;
+  \item $x^2>0$ for $x\ne0$; in particular $1>0$;
+  \item if $0<x<y$, then $0<\frac1y<\frac1x$;
+  \item if $x<y$ and $z<w$, then $x+z<y+w$; if $0\le x<y$ and $0\le z<w$,
+        then $xz<yw$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) If $x>0$, add $-x$ (O3): $0>-x$. Conversely, if $-x<0$, add $x$:
+$0<x$.
+
+(ii) By (i), $-z>0$, so by (O4) $x(-z)<y(-z)$, that is $-xz<-yz$; adding
+$xz+yz$ (O3) gives $yz<xz$.
+
+(iii) If $x>0$, then $x^2=x\cdot x>0\cdot x=0$ by (O4). If $x<0$, then by
+(ii) with $z=x$, $x\cdot x>0\cdot x=0$. Since $1\ne0$, $1=1^2>0$.
+
+(iv) $\frac1x\cdot x=1>0$; if $\frac1x<0$, then by (ii) $\frac1x\cdot
+x<0\cdot x=0$, a contradiction; so $\frac1x>0$, and likewise $\frac1y>0$.
+Multiplying $x<y$ by $\frac1{xy}>0$ gives $\frac1y<\frac1x$.
+
+(v) $x+z<y+z<y+w$ by (O3) twice, and (O2). For the product,
+$xz\le yz$ (with equality only if $z=0$) and $yz<yw$ since $y>0$; so
+$xz<yw$.
+\end{proof}
+
+\subsection{The natural numbers and induction}
+
+The numbers $1$, $1+1$, $1+1+1$, \dots\ are elements of the field; we now
+single them out without assuming anything about ``counting''.
+
+\begin{definition}[Inductive sets; natural numbers]
+\label{real-numbers:def:natural}
+A subset $S$ of an ordered field is \emph{inductive} if $1\in S$ and
+$x+1\in S$ whenever $x\in S$. The set $\N$ of \emph{natural numbers} is the
+intersection of all inductive subsets. Then $\Z=\N\cup\{0\}\cup(-\N)$ and
+$\Q=\{\frac mn: m\in\Z,\ n\in\N\}$.
+\end{definition}
+
+The intersection of inductive sets is inductive (each contains $1$ and is
+closed under $x\mapsto x+1$), so $\N$ is the \emph{smallest} inductive set.
+This is exactly the principle of induction.
+
+\begin{theorem}[Induction]
+\label{real-numbers:thm:induction}
+If $S\subseteq\N$, $1\in S$, and $n+1\in S$ whenever $n\in S$, then $S=\N$.
+\end{theorem}
+
+\begin{proof}
+$S$ is inductive, so $\N\subseteq S$ by the definition of $\N$ as the
+intersection of all inductive sets. With $S\subseteq\N$, $S=\N$.
+\end{proof}
+
+All the familiar facts about $\N$ follow by induction: every $n\in\N$
+satisfies $n\ge1$; $\N$ is closed under addition and multiplication; every
+non-empty subset of $\N$ has a least element (the well-ordering principle,
+\cref{sets:thm:well-ordering}). We use them freely.
+
+\subsection{The absolute value}
+
+\begin{definition}[Absolute value]
+\label{real-numbers:def:abs}
+In an ordered field, $\abs x=x$ if $x\ge0$ and $\abs x=-x$ if $x<0$. The
+\emph{distance} between $x$ and $y$ is $\abs{x-y}$.
+\end{definition}
+
+\begin{proposition}[Properties of the absolute value]
+\label{real-numbers:prop:abs}
+For all $x,y$ and every $r\ge0$:
+\begin{enumerate}
+  \item $\abs x\ge0$, with equality only for $x=0$; $\abs{-x}=\abs x$;
+        $-\abs x\le x\le\abs x$;
+  \item $\abs{xy}=\abs x\abs y$;
+  \item $\abs x\le r$ if and only if $-r\le x\le r$; likewise with $<$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) If $x\ge0$, $\abs x=x\ge0$; if $x<0$, $\abs x=-x>0$ by
+\cref{real-numbers:prop:order}(i). The other two claims are checked in the
+same two cases. (ii) In each of the four cases of signs of $x$ and $y$,
+both sides equal $\pm xy$ with the same sign; for instance, if $x<0\le y$,
+then $xy\le0$ and $\abs{xy}=-xy=(-x)y=\abs x\abs y$. (iii) If $x\ge0$,
+$\abs x\le r$ means $x\le r$, and $-r\le0\le x$ holds anyway; if $x<0$,
+$\abs x\le r$ means $-x\le r$, that is $x\ge-r$, and $x<0\le r$ holds anyway.
+\end{proof}
+
+\begin{theorem}[Triangle inequality]
+\label{real-numbers:thm:triangle}
+For all $x,y$: $\abs{x+y}\le\abs x+\abs y$ and $\bigl|\abs x-\abs y\bigr|\le\abs{x-y}$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: the first inequality.} By
+\cref{real-numbers:prop:abs}(i), $-\abs x\le x\le\abs x$ and
+$-\abs y\le y\le\abs y$. Adding (\cref{real-numbers:prop:order}(v), in the
+form with $\le$),
+\[
+  -(\abs x+\abs y)\le x+y\le\abs x+\abs y,
+\]
+and \cref{real-numbers:prop:abs}(iii) with $r=\abs x+\abs y$ gives
+$\abs{x+y}\le\abs x+\abs y$.
+
+\emph{Step 2: the second inequality.} Apply Step~1 to $x=(x-y)+y$:
+$\abs x\le\abs{x-y}+\abs y$, so $\abs x-\abs y\le\abs{x-y}$. Exchanging $x$
+and $y$, $\abs y-\abs x\le\abs{y-x}=\abs{x-y}$. The two together say
+$-\abs{x-y}\le\abs x-\abs y\le\abs{x-y}$, which is the claim by
+\cref{real-numbers:prop:abs}(iii).
+\end{proof}
+
+\begin{intuition}
+In terms of distances, $\abs{x-z}\le\abs{x-y}+\abs{y-z}$: going from $x$ to
+$z$ through $y$ is never shorter than going directly. On the line the
+detour is visible (\cref{real-numbers:fig:triangle}).
+\end{intuition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.2]
+  \draw[->] (-0.5,0) -- (6.5,0);
+  \foreach \x/\l in {0.5/x,4/z,5.5/y}
+    \fill (\x,0) circle (1.5pt) node[below=3pt] {$\l$};
+  \draw[<->,blue!70!black] (0.5,0.35) -- node[above] {$\abs{x-z}$} (4,0.35);
+  \draw[<->,red!70!black] (0.5,0.95) -- node[above] {$\abs{x-y}$} (5.5,0.95);
+  \draw[<->,red!70!black] (4,0.65) -- node[above] {$\abs{y-z}$} (5.5,0.65);
+\end{tikzpicture}
+\caption{The triangle inequality $\abs{x-z}\le\abs{x-y}+\abs{y-z}$ on the line:
+the detour through $y$ is at least as long as the direct path.}
+\label{real-numbers:fig:triangle}
+\end{figure}
+
+\begin{definition}[Neighbourhood]
+\label{real-numbers:def:ball}
+For $x$ in an ordered field and $r>0$, the \emph{open interval of centre $x$
+and radius $r$} is $\ball xr=\{y:\abs{y-x}<r\}=(x-r,x+r)$.
+\end{definition}
+
+% =====================================================================
+\section{Suprema, infima and the completeness axiom}
+\label{real-numbers:sec:sup}
+% =====================================================================
+
+\begin{definition}[Bounds]
+\label{real-numbers:def:bounds}
+Let $A$ be a subset of an ordered field. An element $u$ is an \emph{upper
+bound} of $A$ if $a\le u$ for every $a\in A$; then $A$ is \emph{bounded
+above}. Lower bounds and \emph{bounded below} are defined with $\ge$. A set
+is \emph{bounded} if it is bounded above and below. A \emph{maximum} of $A$
+is an upper bound of $A$ that belongs to $A$; a \emph{minimum} is a lower
+bound in $A$.
+\end{definition}
+
+A set has at most one maximum: if $m$ and $m'$ are both maxima, then
+$m\le m'$ (as $m\in A$ and $m'$ is an upper bound) and $m'\le m$, so
+$m=m'$. The interval $(0,1)$ is bounded above but has no maximum: for every
+$a\in(0,1)$, the number $\frac{a+1}2$ is in $(0,1)$ and larger than $a$. It
+does have a smallest upper bound, namely $1$.
+
+\begin{lemma}[A least upper bound is unique]
+\label{real-numbers:lem:sup-unique}
+If $s$ and $s'$ are both upper bounds of $A$, and both are $\le$ every upper
+bound of $A$, then $s=s'$.
+\end{lemma}
+
+\begin{proof}
+$s\le s'$ because $s'$ is an upper bound and $s$ is below every upper bound;
+$s'\le s$ for the same reason. By trichotomy, $s=s'$.
+\end{proof}
+
+\begin{definition}[Supremum and infimum]
+\label{real-numbers:def:sup}
+A \emph{supremum} (least upper bound) of $A$ is an upper bound $s$ of $A$
+such that $s\le u$ for every upper bound $u$ of $A$. By
+\cref{real-numbers:lem:sup-unique} there is at most one; it is written
+$\sup A$. Likewise, an \emph{infimum} (greatest lower bound) of $A$, written
+$\inf A$, is a lower bound that is $\ge$ every lower bound.
+\end{definition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.2]
+  \draw[->] (-0.5,0) -- (8,0);
+  \draw[very thick,blue!70!black] (0.5,0) -- (4,0);
+  \fill[blue!70!black] (0.5,0) circle (1.5pt);
+  \draw[blue!70!black,fill=white] (4,0) circle (1.5pt);
+  \node[blue!70!black,above] at (2.2,0.05) {$A$};
+  \draw[thick] (4,0.15) -- (4,-0.15) node[below] {$\sup A$};
+  \foreach \x in {5,6,7.2}
+    \draw[red!70!black] (\x,0.1) -- (\x,-0.1);
+  \node[red!70!black,above] at (6.1,0.1) {other upper bounds};
+  \draw[decorate,decoration={brace,amplitude=4pt,mirror}] (4,-0.55) -- (7.8,-0.55)
+    node[midway,below=4pt] {all upper bounds};
+\end{tikzpicture}
+\caption{The upper bounds of $A=[a,b)$ fill the interval $[b,\infty)$; the
+supremum is its left end $b$. Here $\sup A\notin A$: $A$ has no maximum.}
+\label{real-numbers:fig:sup}
+\end{figure}
+
+When $A$ has a maximum $m$, then $\sup A=m$: $m$ is an upper bound, and any
+upper bound $u$ satisfies $u\ge m$ because $m\in A$. The supremum is the
+right generalisation of the maximum to sets that have none.
+
+\begin{definition}[The completeness axiom; the real numbers]
+\label{real-numbers:def:complete}
+An ordered field is \emph{complete} if every non-empty subset that is
+bounded above has a supremum. The \emph{real numbers} $\R$ form a complete
+ordered field.
+\end{definition}
+
+That a complete ordered field exists is proved in \cref{ch:construction},
+where it is also shown that there is essentially only one: any two complete
+ordered fields are isomorphic by a unique map preserving $+$, $\cdot$ and
+$<$. Until then we take $\R$ as given.
+
+\begin{example}[$\Q$ is not complete]
+\label{real-numbers:ex:no-sup-in-Q}
+Let $A=\{q\in\Q: q>0,\ q^2<2\}$. It is non-empty ($1\in A$) and bounded
+above by $2$ (if $q\ge2$ then $q^2\ge4>2$). We show that $A$ has no
+supremum in $\Q$. Suppose $s\in\Q$ is one. Then $s\ge1>0$, and by
+\cref{real-numbers:thm:sqrt2} either $s^2<2$ or $s^2>2$.
+\begin{itemize}
+  \item If $s^2<2$, take $h=\frac{2-s^2}{2s+1}$, a positive rational with
+        $h<1$ (because $2-s^2\le1<2s+1$ since $s\ge1$). Then
+        $(s+h)^2=s^2+h(2s+h)<s^2+h(2s+1)=2$, so $s+h\in A$ and $s+h>s$: $s$
+        is not an upper bound.
+  \item If $s^2>2$, take $h=\frac{s^2-2}{2s}$, a positive rational with
+        $h<s$. Then $(s-h)^2=s^2-2sh+h^2>s^2-2sh=2$, so $s-h>0$ and every
+        $q\in A$ satisfies $q^2<2<(s-h)^2$, hence $q<s-h$. So $s-h$ is an
+        upper bound smaller than $s$, and $s$ is not the least one.
+\end{itemize}
+Both cases are impossible, so $A$ has no supremum in $\Q$.
+\end{example}
+
+The same computations, carried out in $\R$, show that $\sup A$ exists in
+$\R$ and that its square is $2$ (\cref{real-numbers:thm:roots}).
+
+\begin{proposition}[Infima from suprema]
+\label{real-numbers:prop:inf}
+In $\R$, every non-empty set that is bounded below has an infimum, and
+$\inf A=-\sup(-A)$, where $-A=\{-a: a\in A\}$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: $-A$ has a supremum.} If $l$ is a lower bound of $A$, then
+$-l\ge-a$ for all $a\in A$, so $-l$ is an upper bound of $-A$. Since $-A$
+is non-empty, $s=\sup(-A)$ exists by completeness.
+
+\emph{Step 2: $-s$ is the infimum of $A$.} For $a\in A$, $-a\le s$, so
+$a\ge-s$: $-s$ is a lower bound of $A$. If $l$ is any lower bound of $A$,
+then $-l$ is an upper bound of $-A$ (Step~1), so $s\le-l$, that is
+$l\le-s$. Hence $-s$ is the greatest lower bound.
+\end{proof}
+
+The definition of the supremum is hard to use directly. The following
+characterisation is the form in which it enters almost every proof.
+
+\begin{proposition}[Approximation property]
+\label{real-numbers:prop:approx}
+Let $A\subseteq\R$ be non-empty and $s$ an upper bound of $A$. Then
+$s=\sup A$ if and only if for every $\eps>0$ there is $a\in A$ with
+$a>s-\eps$.
+\end{proposition}
+
+\begin{proof}
+\emph{Only if.} Let $s=\sup A$ and $\eps>0$. Since $s-\eps<s$ and $s$ is the
+least upper bound, $s-\eps$ is not an upper bound. So some $a\in A$
+satisfies $a>s-\eps$.
+
+\emph{If.} Suppose the condition holds and let $u$ be an upper bound of $A$.
+We show $s\le u$. If not, $u<s$; put $\eps=s-u>0$. The condition gives
+$a\in A$ with $a>s-\eps=u$, contradicting that $u$ is an upper bound. So
+$s\le u$ for every upper bound $u$, and $s=\sup A$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.2]
+  \draw[->] (-0.5,0) -- (8,0);
+  \draw[very thick,blue!70!black] (0.5,0) -- (5,0);
+  \foreach \x in {5.25,5.5,5.62,5.7,5.75}
+    \fill[blue!70!black] (\x,0) circle (1.2pt);
+  \node[blue!70!black,above] at (2.7,0.05) {$A$};
+  \draw[thick] (6,0.2) -- (6,-0.2) node[below] {$s=\sup A$};
+  \draw[thick] (4.6,0.2) -- (4.6,-0.2) node[below] {$s-\eps$};
+  \fill[orange!80!black] (5.62,0) circle (2pt);
+  \node[orange!80!black,above] at (5.62,0.15) {$a$};
+  \draw[decorate,decoration={brace,amplitude=4pt}] (4.6,0.55) -- (6,0.55)
+    node[midway,above=4pt] {$\eps$};
+\end{tikzpicture}
+\caption{The approximation property: however small $\eps>0$ is, the
+interval $(s-\eps,s]$ contains a point $a$ of $A$.}
+\label{real-numbers:fig:approx}
+\end{figure}
+
+\begin{example}[Computing a supremum]
+\label{real-numbers:ex:sup}
+Let $A=\{1-\frac1n: n\in\N\}=\{0,\frac12,\frac23,\frac34,\dots\}$. We claim
+$\sup A=1$.
+\begin{itemize}
+  \item $1$ is an upper bound: $1-\frac1n<1$ because $\frac1n>0$.
+  \item Approximation: given $\eps>0$, we need $n$ with $1-\frac1n>1-\eps$,
+        that is $\frac1n<\eps$, that is $n>\frac1\eps$. Such an $n$ exists by
+        the Archimedean property (\cref{real-numbers:thm:archimedes} below,
+        whose proof does not use this example). For instance, for
+        $\eps=0.01$ take $n=101$: $1-\frac1{101}\approx0.9901>0.99$.
+\end{itemize}
+By \cref{real-numbers:prop:approx}, $\sup A=1$. Since $1\notin A$, $A$ has
+no maximum. Its infimum is $0$, which is also its minimum.
+\end{example}
+
+\begin{keyidea}
+To prove that $s=\sup A$: first check that $s$ is an upper bound, then, for
+an arbitrary $\eps>0$, exhibit an element of $A$ larger than $s-\eps$.
+\end{keyidea}
+
+\begin{definition}[Extended real line]
+\label{real-numbers:def:extended}
+The \emph{extended real line} is $\Rext=\R\cup\{-\infty,+\infty\}$, ordered
+by $-\infty<x<+\infty$ for every $x\in\R$. For $A\subseteq\R$ non-empty, we
+set $\sup A=+\infty$ if $A$ is not bounded above, $\inf A=-\infty$ if $A$ is
+not bounded below, and $\sup\emptyset=-\infty$, $\inf\emptyset=+\infty$.
+\end{definition}
+
+With these conventions every subset of $\R$ has a supremum and an infimum
+in $\Rext$. The symbols $\pm\infty$ are not real numbers, and no arithmetic
+is defined with them at this stage.
+
+\begin{mlthread}[Floating-point numbers and suprema]
+The numbers a computer stores are a finite set of rationals (for 64-bit
+floats, about $1.8\times10^{19}$ of them). A finite set always has a
+maximum, and has gaps everywhere: between $1$ and the next float there is a
+gap of $2^{-52}\approx2.2\times10^{-16}$, the \emph{machine epsilon}.
+Optimisation theory, however, is written with suprema and infima over
+$\R$: the loss of a model may have an infimum that no parameter attains
+(the logistic loss on separable data tends to $0$ as the weights grow,
+without reaching it). The distinction between $\inf$ and $\min$ is then
+the difference between ``training converges'' and ``training finds a
+minimiser''.
+\end{mlthread}
+
+% =====================================================================
+\section{First consequences of completeness}
+\label{real-numbers:sec:consequences}
+% =====================================================================
+
+\begin{theorem}[Archimedean property]
+\label{real-numbers:thm:archimedes}
+$\N$ is not bounded above in $\R$. Consequently, for every $x\in\R$ there is
+$n\in\N$ with $n>x$, and for every $\eps>0$ there is $n\in\N$ with
+$\frac1n<\eps$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: $\N$ is unbounded.} Suppose $\N$ is bounded above. It is
+non-empty, so $s=\sup\N$ exists. By \cref{real-numbers:prop:approx} with
+$\eps=1$, some $n\in\N$ satisfies $n>s-1$. Then $n+1\in\N$ (since $\N$ is
+inductive) and $n+1>s$, so $s$ is not an upper bound of $\N$: a
+contradiction.
+
+\emph{Step 2: the two consequences.} Since $x$ is not an upper bound of
+$\N$, some $n\in\N$ satisfies $n>x$. Given $\eps>0$, apply this to
+$x=\frac1\eps$: $n>\frac1\eps$, and multiplying by $\frac\eps n>0$ gives
+$\eps>\frac1n$.
+\end{proof}
+
+\begin{intuition}
+However small a positive length $\eps$ is, enough copies of it laid end to
+end exceed any given length. The axiom of completeness rules out
+``infinitely small'' positive numbers: there is no $\eps>0$ with
+$\eps<\frac1n$ for every $n$.
+\end{intuition}
+
+\begin{theorem}[Density of $\Q$]
+\label{real-numbers:thm:density}
+Between any two real numbers $a<b$ there is a rational number, and also an
+irrational number.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: choosing a fine grid.} By \cref{real-numbers:thm:archimedes}
+there is $n\in\N$ with $\frac1n<b-a$. The rationals $\frac mn$, $m\in\Z$,
+form a grid of step $\frac1n$, smaller than the length of $(a,b)$
+(\cref{real-numbers:fig:density}).
+
+\emph{Step 2: the first grid point after $a$.} We look for $m\in\Z$ with
+$m-1\le na<m$. The set $\{m\in\Z: m>na\}$ is non-empty
+(\cref{real-numbers:thm:archimedes}) and bounded below by $na$; since its
+elements are integers, it has a least element $m$ (by the well-ordering of
+$\N$ applied after a shift, \cref{sets:thm:well-ordering}). Then $m>na$,
+and $m-1\le na$ because $m-1$ is a smaller integer.
+
+\emph{Step 3: $\frac mn$ lies in $(a,b)$.} From $m>na$, $\frac mn>a$. From
+$m\le na+1$, $\frac mn\le a+\frac1n<a+(b-a)=b$.
+
+\emph{Step 4: an irrational.} Apply Steps~1--3 to $\frac a{\sqrt2}<\frac
+b{\sqrt2}$ (the number $\sqrt2$ exists by \cref{real-numbers:thm:roots}
+below, whose proof does not use this theorem). This gives $q\in\Q$ with
+$\frac a{\sqrt2}<q<\frac b{\sqrt2}$, and we may take $q\ne0$ (if $q=0$,
+apply Steps~1--3 again to $(0,\frac b{\sqrt2})$). Then $a<q\sqrt2<b$, and
+$q\sqrt2$ is irrational: if it were rational, so would be
+$\sqrt2=\frac{q\sqrt2}q$, against \cref{real-numbers:thm:sqrt2}.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.4]
+  \draw[->] (-0.3,0) -- (7.3,0);
+  \foreach \k in {0,...,9}
+    \draw (0.7*\k,0.08) -- (0.7*\k,-0.08);
+  \node[below] at (2.8,-0.1) {$\frac{m-1}n$};
+  \node[below] at (3.5,-0.1) {$\frac mn$};
+  \draw[very thick,blue!70!black] (3.05,0) -- (4.3,0);
+  \draw[blue!70!black] (3.05,0.15) -- (3.05,-0.15);
+  \draw[blue!70!black] (4.3,0.15) -- (4.3,-0.15);
+  \node[blue!70!black,above] at (3.05,0.15) {$a$};
+  \node[blue!70!black,above] at (4.3,0.15) {$b$};
+  \fill[orange!80!black] (3.5,0) circle (2pt);
+  \draw[decorate,decoration={brace,amplitude=3pt}] (4.2,0.45) -- (4.9,0.45)
+    node[midway,above=3pt] {$\frac1n<b-a$};
+\end{tikzpicture}
+\caption{Density of $\Q$: when the grid step $\frac1n$ is smaller than
+$b-a$, the first grid point $\frac mn$ to the right of $a$ cannot jump over
+$b$.}
+\label{real-numbers:fig:density}
+\end{figure}
+
+\begin{theorem}[Existence of $n$-th roots]
+\label{real-numbers:thm:roots}
+For every $a>0$ and $n\in\N$ there is a unique $x>0$ with $x^n=a$; it is
+written $\sqrt[n]a$ or $a^{1/n}$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: two facts about powers.} For $0<x<y$ we have $x^n<y^n$
+(induction on $n$, using \cref{real-numbers:prop:order}(v)). For
+$0<h\le1$ and $x>0$,
+\[
+  (x+h)^n-x^n=\sum_{k=1}^n\binom nk x^{n-k}h^k
+  \le h\sum_{k=1}^n\binom nk x^{n-k}=h\bigl((x+1)^n-x^n\bigr),
+\]
+using $h^k\le h$ for $k\ge1$ and the binomial theorem twice. Write
+$c(x)=(x+1)^n-x^n>0$.
+
+\emph{Step 2: uniqueness.} If $0<x<y$, then $x^n<y^n$ by Step~1, so at most
+one positive $x$ satisfies $x^n=a$.
+
+\emph{Step 3: the candidate.} Let $A=\{t>0: t^n<a\}$. It is non-empty:
+$t=\frac a{1+a}$ satisfies $0<t<1$ and $t<a$, so $t^n\le t<a$. It is bounded
+above by $1+a$: if $t\ge1+a$, then $t\ge1$ and $t^n\ge t>a$. Let $x=\sup A$;
+then $x\ge\frac a{1+a}>0$.
+
+\emph{Step 4: $x^n<a$ is impossible.} Suppose $x^n<a$. Choose
+$h=\min\bigl(1,\frac{a-x^n}{2c(x)}\bigr)>0$. By Step~1,
+$(x+h)^n\le x^n+hc(x)\le x^n+\frac{a-x^n}2<a$, so $x+h\in A$ with $x+h>x$:
+$x$ is not an upper bound of $A$. Contradiction.
+
+\emph{Step 5: $x^n>a$ is impossible.} Suppose $x^n>a$. The function
+$c(t)=(t+1)^n-t^n=\sum_{k=0}^{n-1}\binom nk t^k$ is increasing on $(0,\infty)$,
+since each term is. Choose
+\[
+  h=\min\Bigl(\frac x2,\ 1,\ \frac{x^n-a}{2c(x)}\Bigr)>0,\qquad y=x-h .
+\]
+Then $y\ge\frac x2>0$ and $0<h\le1$, so Step~1 at the point $y$ gives
+\[
+  x^n-y^n=(y+h)^n-y^n\le h\,c(y)\le h\,c(x)\le\frac{x^n-a}2,
+\]
+hence $y^n\ge\frac{x^n+a}2>a$. For $t\in A$, $t^n<a<y^n$, so $t<y$ (if $t\ge y$,
+Step~1 would give $t^n\ge y^n$). Thus $y$ is an upper bound of $A$ smaller than
+$x$. Contradiction.
+
+\emph{Step 6: conclusion.} By trichotomy, $x^n=a$.
+\end{proof}
+
+\begin{remark}
+The proof is \cref{real-numbers:ex:no-sup-in-Q} carried out in $\R$: there
+the supremum did not exist; here it exists, and Steps~4--5 show that it
+cannot have a square smaller or larger than $2$. For $a>0$ and $m\in\Z$,
+$n\in\N$, one defines $a^{m/n}=(a^{1/n})^m$; this does not depend on the
+representation of the fraction $\frac mn$ (\cref{real-numbers:exr:rational-powers}).
+Powers with real exponents are defined in \cref{ch:elementary}.
+\end{remark}
+
+\begin{theorem}[Nested intervals]
+\label{real-numbers:thm:nested}
+Let $I_n=[a_n,b_n]$ be closed bounded intervals with
+$I_1\supseteq I_2\supseteq I_3\supseteq\cdots$. Then
+$\bigcap_{n\ge1}I_n\ne\emptyset$. If moreover $\inf_n(b_n-a_n)=0$, the
+intersection is a single point.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: left ends are below right ends.} Nesting means
+$a_n\le a_{n+1}$ and $b_{n+1}\le b_n$. For any $m,n$, let $k=\max(m,n)$;
+then $a_m\le a_k\le b_k\le b_n$. So every $b_n$ is an upper bound of
+$A=\{a_m:m\in\N\}$.
+
+\emph{Step 2: a common point.} Let $x=\sup A$, which exists since $A$ is
+non-empty and bounded above by $b_1$. Then $a_n\le x$ for all $n$ (upper
+bound), and $x\le b_n$ for all $n$ (since each $b_n$ is an upper bound of
+$A$ by Step~1, and $x$ is the least one). So $x\in I_n$ for every $n$.
+
+\emph{Step 3: uniqueness.} If $x<y$ both lie in every $I_n$, then
+$b_n-a_n\ge y-x>0$ for all $n$, so $\inf_n(b_n-a_n)\ge y-x>0$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.3]
+  \foreach \a/\b/\y/\n in {0/7/0/1,1.2/6.1/0.4/2,2/5.2/0.8/3,2.9/4.9/1.2/4,3.3/4.4/1.6/5}{
+    \draw[thick] (\a,\y) -- (\b,\y);
+    \draw (\a,\y+0.08) -- (\a,\y-0.08);
+    \draw (\b,\y+0.08) -- (\b,\y-0.08);
+    \node[right] at (7.2,\y) {$I_{\n}$};}
+  \draw[dashed,red!70!black] (3.8,-0.3) -- (3.8,2);
+  \node[red!70!black,below] at (3.8,-0.3) {$x=\sup_n a_n$};
+\end{tikzpicture}
+\caption{Nested closed intervals: the left ends increase, the right ends
+decrease, and the supremum of the left ends lies in every interval.}
+\label{real-numbers:fig:nested}
+\end{figure}
+
+\begin{pitfall}
+Both hypotheses matter. The open intervals $(0,\frac1n)$ are nested and have
+empty intersection: a point $x>0$ in all of them would satisfy $x<\frac1n$
+for every $n$, against the Archimedean property. The closed unbounded
+intervals $[n,\infty)$ are nested and also have empty intersection. And in
+$\Q$ the theorem fails: the intervals $[a_n,b_n]\cap\Q$ with $a_n,b_n$
+rational decimal approximations of $\sqrt2$ from below and above have no
+common rational point.
+\end{pitfall}
+
+% =====================================================================
+\section{Countable and uncountable sets}
+\label{real-numbers:sec:countable}
+% =====================================================================
+
+\begin{definition}[Cardinality]
+\label{real-numbers:def:countable}
+Two sets $A$ and $B$ have the \emph{same cardinality} if there is a
+bijection $A\to B$. A set is \emph{finite} if it is empty or has the same
+cardinality as $\{1,\dots,n\}$ for some $n\in\N$; \emph{countably infinite}
+if it has the same cardinality as $\N$; \emph{countable} if it is finite or
+countably infinite; and \emph{uncountable} otherwise.
+\end{definition}
+
+A countably infinite set is one whose elements can be listed as
+$a_1,a_2,a_3,\dots$ with each element appearing exactly once. Subsets of
+countable sets are countable (\cref{real-numbers:exr:subset-countable}), and
+so is the image of a countable set under any map.
+
+\begin{theorem}[$\Q$ is countable]
+\label{real-numbers:thm:Q-countable}
+$\N\times\N$, $\Z$ and $\Q$ are countable.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: $\N\times\N$.} List the pairs $(i,j)$ by the diagonals
+$i+j=2,3,4,\dots$, and within a diagonal by increasing $i$
+(\cref{real-numbers:fig:zigzag}):
+\[
+  (1,1),\ (1,2),(2,1),\ (1,3),(2,2),(3,1),\ \dots
+\]
+The diagonal $i+j=d$ has $d-1$ pairs, so the pair $(i,j)$ appears at
+position $f(i,j)=\frac{(i+j-2)(i+j-1)}2+i$. Each pair appears exactly once,
+so $f$ is a bijection $\N\times\N\to\N$.
+
+\emph{Step 2: $\Z$.} The list $0,1,-1,2,-2,3,-3,\dots$ contains each integer
+once: $g(1)=0$, $g(2k)=k$, $g(2k+1)=-k$ is a bijection $\N\to\Z$.
+
+\emph{Step 3: $\Q$.} The map $\Z\times\N\to\Q$, $(m,n)\mapsto\frac mn$, is onto.
+Since $\Z\times\N$ is countable (Steps~1--2: $(k,n)\mapsto(g(k),n)$ is a
+bijection $\N\times\N\to\Z\times\N$), $\Q$ is the image of a countable set,
+hence countable; it is infinite since $\N\subseteq\Q$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \foreach \i in {1,...,5}
+    \foreach \j in {1,...,5}
+      \fill (\i,\j) circle (1.5pt);
+  \foreach \i in {1,...,5} \node[below] at (\i,0.6) {$\i$};
+  \foreach \j in {1,...,5} \node[left] at (0.6,\j) {$\j$};
+  \node at (3,0) {$i$};
+  \node at (0,3) {$j$};
+  \draw[->,blue!70!black,thick] (1,1) -- (1,2) -- (2,1) -- (1,3) -- (2,2)
+    -- (3,1) -- (1,4) -- (2,3) -- (3,2) -- (4,1) -- (1,5) -- (2,4) -- (3,3)
+    -- (4,2) -- (5,1);
+\end{tikzpicture}
+\caption{Listing $\N\times\N$ diagonal by diagonal: every pair $(i,j)$ is
+reached after finitely many steps.}
+\label{real-numbers:fig:zigzag}
+\end{figure}
+
+\begin{theorem}[$\R$ is uncountable]
+\label{real-numbers:thm:R-uncountable}
+No sequence $x_1,x_2,x_3,\dots$ of real numbers contains every point of
+$[0,1]$. In particular $[0,1]$ and $\R$ are uncountable.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: a nested sequence avoiding the $x_n$.} Divide $[0,1]$ into
+the three closed thirds $[0,\frac13]$, $[\frac13,\frac23]$, $[\frac23,1]$.
+At least one of them does not contain $x_1$ (a point lies in at most two
+of them); call it $I_1$. Divide $I_1$ into three closed thirds and choose
+one, $I_2$, that does not contain $x_2$. Continuing, we obtain closed
+intervals $I_1\supseteq I_2\supseteq\cdots$ with $x_n\notin I_n$ and length
+$3^{-n}$.
+
+\emph{Step 2: a point that is missed.} By \cref{real-numbers:thm:nested}
+there is $x\in\bigcap_nI_n\subseteq[0,1]$. For every $n$, $x\in I_n$ and
+$x_n\notin I_n$, so $x\ne x_n$. Hence $x$ is not in the sequence.
+
+\emph{Step 3: conclusion.} If $[0,1]$ were countable, it could be listed
+as a sequence (a finite set can be listed with repetitions), and Step~2
+would produce a point of $[0,1]$ missing from the list. So $[0,1]$ is
+uncountable, and so is $\R\supseteq[0,1]$ (a subset of a countable set is
+countable).
+\end{proof}
+
+\begin{theorem}[Cantor]
+\label{real-numbers:thm:cantor}
+For every set $X$, there is no surjection from $X$ onto its power set
+$\Pow(X)$.
+\end{theorem}
+
+\begin{proof}
+Let $f\colon X\to\Pow(X)$ be any map, and let $B=\{x\in X: x\notin f(x)\}$.
+Suppose $B=f(b)$ for some $b\in X$. If $b\in B$, then by definition of $B$,
+$b\notin f(b)=B$; if $b\notin B=f(b)$, then by definition of $B$, $b\in B$.
+Both cases are contradictory, so $B$ is not in the image of $f$, and $f$ is
+not onto.
+\end{proof}
+
+\begin{intuition}
+$f(x)$ is a set, and $B$ is built to disagree with $f(x)$ about the point
+$x$, for every $x$. This ``diagonal'' idea is the same as in
+\cref{real-numbers:thm:R-uncountable}, where the point $x$ was built to
+avoid $x_n$ at stage $n$. In particular $\Pow(\N)$ is uncountable, and
+there are infinitely many different infinite sizes:
+$\N,\Pow(\N),\Pow(\Pow(\N)),\dots$
+\end{intuition}
+
+\begin{sources}
+\textbf{Sasane.} Chapter~1: the number line (1.1), field and order axioms
+(1.2--1.3), the least upper bound property, the Archimedean property and
+density (1.4), rational powers (1.5), intervals and absolute value
+(1.6--1.7), functions (1.9) and cardinality (1.10). Section~1.8 on the
+construction of $\R$ corresponds to our \cref{ch:construction}.
+
+\textbf{Abbott.} Chapter~1: the irrationality of $\sqrt2$ (1.1), the
+axiom of completeness and the approximation property, called Lemma~1.3.8
+there (1.3), the Archimedean property, density and nested intervals (1.4),
+cardinality, countability of $\Q$ and uncountability of $\R$ (1.5), and
+Cantor's theorem (1.6). Abbott proves the uncountability of $\R$ with
+nested intervals, as we do, and again with decimal expansions.
+
+\textbf{Others.} Tao, Chapters~3 and~8 (sets and countability); Laczkovich
+\& S\'os, Chapters~2, 3 and~8; Ross, Sections~1--5; Zorich, Chapters~1
+and~2.
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item $\Q$ has gaps: $\sqrt2$ is irrational, and $\{q\in\Q:q^2<2\}$ has no
+        supremum in $\Q$.
+  \item $\R$ is a complete ordered field: every non-empty set bounded above
+        has a least upper bound.
+  \item $s=\sup A$ iff $s$ is an upper bound and every $s-\eps$ is exceeded
+        by an element of $A$.
+  \item Consequences of completeness: the Archimedean property, density of
+        $\Q$ and of the irrationals, $n$-th roots, nested intervals.
+  \item $\N\times\N$, $\Z$, $\Q$ are countable; $[0,1]$ and $\R$ are not;
+        no set maps onto its power set.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Rules of algebra]
+\label{real-numbers:exr:field-rules}
+Prove from the axioms of an ordered field: (a) $-(-x)=x$; (b) $(x^{-1})^{-1}=x$
+for $x\ne0$; (c) $\frac ab+\frac cd=\frac{ad+bc}{bd}$ for $b,d\ne0$;
+(d) if $0\le x<y$, then $x^2<y^2$; (e) if $x\le y+\eps$ for every $\eps>0$, then
+$x\le y$.
+\end{exercise}
+
+\begin{exercise}[Irrational roots]
+\label{real-numbers:exr:sqrt}
+(a) Show that $\sqrt3$ and $\sqrt6$ are irrational. (b) Show that if $n\in\N$
+is not the square of a natural number, then $\sqrt n$ is irrational.
+\hint{for (b), write $\sqrt n=\frac pq$ with $q$ minimal, and let $k$ be the
+integer with $k<\sqrt n<k+1$; consider $\frac{n q-kp}{p-kq}$.}
+\end{exercise}
+
+\begin{exercise}[Suprema and infima]
+\label{real-numbers:exr:sups}
+Find the supremum and infimum of each set, and say whether they are maxima
+or minima: (a) $\{\frac{n}{n+1}: n\in\N\}$; (b) $\{\frac{(-1)^n}n: n\in\N\}$;
+(c) $\{x\in\R: x^2<3\}$; (d) $\{\frac1m+\frac1n: m,n\in\N\}$. Prove each
+claim with \cref{real-numbers:prop:approx}.
+\end{exercise}
+
+\begin{exercise}[Operations on suprema]
+\label{real-numbers:exr:sup-ops}
+Let $A,B\subseteq\R$ be non-empty and bounded above, and $c\in\R$. Show that
+(a) $\sup(A+B)=\sup A+\sup B$, where $A+B=\{a+b:a\in A,b\in B\}$;
+(b) $\sup(cA)=c\sup A$ if $c\ge0$, and $\sup(cA)=c\inf A$ if $c<0$ (for $A$
+bounded); (c) if $A\subseteq B$, then $\sup A\le\sup B$.
+\end{exercise}
+
+\begin{exercise}[Supremum of a product]
+\label{real-numbers:exr:sup-product}
+Let $A,B$ be non-empty sets of positive numbers, bounded above, and
+$AB=\{ab: a\in A,b\in B\}$. Show that $\sup(AB)=\sup A\cdot\sup B$. Give an
+example showing that positivity is needed.
+\end{exercise}
+
+\begin{exercise}[Rational powers]
+\label{real-numbers:exr:rational-powers}
+Let $a>0$. (a) Show that if $\frac mn=\frac pq$ with $n,q\in\N$, then
+$(a^{1/n})^m=(a^{1/q})^p$. (b) Show that $a^ra^s=a^{r+s}$ and
+$(a^r)^s=a^{rs}$ for $r,s\in\Q$. (c) Show that if $a>1$ and $r<s$ are
+rational, then $a^r<a^s$.
+\end{exercise}
+
+\begin{exercise}[Bernoulli's inequality]
+\label{real-numbers:exr:bernoulli}
+Prove by induction that $(1+x)^n\ge1+nx$ for all $n\in\N$ and $x\ge-1$.
+Deduce that if $0<q<1$ and $\eps>0$, then $q^n<\eps$ for some $n$.
+\hint{write $\frac1q=1+h$ with $h>0$.}
+\end{exercise}
+
+\begin{exercise}[Completeness and the Archimedean property]
+\label{real-numbers:exr:archimedean-field}
+In the field $\R(t)$ of rational functions $p(t)/q(t)$ with real coefficients,
+declare $\frac pq>0$ when the leading coefficients of $p$ and $q$ have the
+same sign. Admitting that this makes $\R(t)$ an ordered field, show that
+the element $t$ is larger than every natural number. Deduce that $\R(t)$ is
+not complete.
+\end{exercise}
+
+\begin{exercise}[Countable unions]
+\label{real-numbers:exr:countable-union}
+(a) Show that a countable union of countable sets is countable. (b) Show
+that the set of all finite sequences of natural numbers is countable.
+(c) A real number is \emph{algebraic} if it is a root of a non-zero polynomial
+with integer coefficients. Show that the algebraic numbers are countable,
+and deduce that there exist real numbers that are not algebraic.
+\end{exercise}
+
+\begin{exercise}[Subsets of countable sets]
+\label{real-numbers:exr:subset-countable}
+Show that every subset of a countable set is countable, and that the image
+of a countable set under any map is countable.
+\end{exercise}
+
+\begin{exercise}[Intervals have the cardinality of $\R$]
+\label{real-numbers:exr:interval-card}
+(a) Give an explicit bijection $(0,1)\to\R$. (b) Give an explicit bijection
+$[0,1)\to(0,1)$. \hint{for (b), move the points $0,\frac12,\frac13,\dots$ one
+step along the list.}
+\end{exercise}
