@@ -1,0 +1,138 @@
+% Solutions to the exercises of Chapter 10: The Elementary Functions
+\solchapter{ch:elementary}{The Elementary Functions}
+
+% ---------------------------------------------------------------------
+\solution{elementary:exr:limit}
+For $x=0$ both sides are $1$. Let $x\ne0$; for $n>\abs x$, $1+\frac xn>0$, and
+\[
+  \log\Bigl(1+\frac xn\Bigr)^n=n\log\Bigl(1+\frac xn\Bigr)=x\cdot\frac{\log(1+h_n)}{h_n},
+  \qquad h_n=\frac xn\to0 .
+\]
+Since $\frac{\log(1+h)-\log1}h\to\log'(1)=1$, the right side tends to $x$. By continuity
+of $\exp$, $(1+\frac xn)^n=\exp\bigl(n\log(1+\frac xn)\bigr)\to e^x$.
+
+% ---------------------------------------------------------------------
+\solution{elementary:exr:log-growth}
+\emph{At infinity.} Put $x=e^t$, so $t\to\infty$ as $x\to\infty$:
+$\frac{\log x}{x^a}=\frac t{e^{at}}=\frac1a\cdot\frac s{e^s}$ with $s=at\to\infty$, and $\frac s{e^s}\to0$ by
+Proposition~\ref*{book-elementary:prop:growth}.
+
+\emph{At $0^+$.} With $y=\frac1x\to\infty$, $x^a\log x=-\frac{\log y}{y^a}\to0$ by the first part.
+
+% ---------------------------------------------------------------------
+\solution{elementary:exr:log-inequalities}
+\emph{Upper bound.} $\varphi(x)=x-\log(1+x)$ has $\varphi'(x)=\frac x{1+x}$, which is $\le0$ on
+$(-1,0]$ and $\ge0$ on $[0,\infty)$. So $\varphi$ is smallest at $0$, where $\varphi(0)=0$.
+
+\emph{Lower bound.} $\psi(x)=\log(1+x)-\frac x{1+x}$ has $\psi'(x)=\frac1{1+x}-\frac1{(1+x)^2}=\frac x{(1+x)^2}$,
+with the same sign pattern; so $\psi\ge\psi(0)=0$.
+
+\emph{Euler's constant.} Let $a_n=\sum_{k=1}^n\frac1k-\log n$. Then
+\[
+  a_{n+1}-a_n=\frac1{n+1}-\log\Bigl(1+\frac1n\Bigr)\le\frac1{n+1}-\frac{1/n}{1+1/n}=0,
+\]
+so $(a_n)$ decreases. And $\log(n+1)=\sum_{k=1}^n\log(1+\frac1k)\le\sum_{k=1}^n\frac1k$, so
+$a_n\ge\log(n+1)-\log n>0$. By monotone convergence, $a_n$ converges.
+
+% ---------------------------------------------------------------------
+\solution{elementary:exr:functional}
+\emph{Step 1: $f>0$.} $f(x)=f(\frac x2)^2\ge0$. If $f(x_0)=0$, then
+$f(x)=f(x_0)f(x-x_0)=0$ for all $x$, which is excluded.
+
+\emph{Step 2: additive.} $g=\log f$ is continuous and $g(x+y)=g(x)+g(y)$, so by
+Exercise~\ref*{book-continuity:exr:additive} $g(x)=cx$ with $c=g(1)=\log f(1)$.
+
+\emph{Step 3.} $f(x)=e^{cx}=e^{x\log a}=a^x$ with $a=f(1)$.
+
+% ---------------------------------------------------------------------
+\solution{elementary:exr:discontinuous-derivative}
+We use $\sin(\frac\pi2+2\pi n)=1$, $\sin(\frac{3\pi}2+2\pi n)=-1$, $\cos(2\pi n)=1$ and
+$\cos((2n+1)\pi)=-1$ (Theorem~\ref*{book-elementary:thm:pi}).
+
+(a) $\abs{g(x)}\le\abs x$, so $g$ is continuous at $0$; elsewhere it is a product and
+composition of continuous functions. The quotient $\frac{g(x)-g(0)}x=\sin\frac1x$ equals $1$
+at $x_n=\frac1{\pi/2+2\pi n}$ and $-1$ at $y_n=\frac1{3\pi/2+2\pi n}$; both sequences tend to $0$,
+so there is no limit (Corollary~\ref*{book-continuity:cor:algebra}).
+
+(b) \emph{At $0$.} $\abs{\frac{f(x)-f(0)}x}=\abs{x\sin\frac1x}\le\abs x\to0$, so $f'(0)=0$.
+\emph{Elsewhere.} By the rules, $f'(x)=2x\sin\frac1x-\cos\frac1x$ for $x\ne0$.
+\emph{Discontinuity.} $2x\sin\frac1x\to0$, while $\cos\frac1x$ is $1$ at $x=\frac1{2\pi n}$ and $-1$ at
+$x=\frac1{(2n+1)\pi}$. So $f'$ has no limit at $0$.
+
+% ---------------------------------------------------------------------
+\solution{elementary:exr:pi}
+\emph{Step 1: bracketing.} For $0<x\le2$, the terms $\frac{x^{2n}}{(2n)!}$ with $n\ge1$ decrease
+(ratio $\frac{x^2}{(2n+1)(2n+2)}\le\frac4{12}$), so the alternating series estimate applied to
+$\cos x-1$ gives
+\[
+  q(x)=1-\frac{x^2}2+\frac{x^4}{24}-\frac{x^6}{720}\le\cos x\le1-\frac{x^2}2+\frac{x^4}{24}.
+\]
+\emph{Step 2: $\cos1.6<0$.} The upper bound at $1.6$ is
+$1-1.28+0.2730\ldots=-0.0069\ldots<0$.
+
+\emph{Step 3: $\cos>0$ on $[0,1.5]$.} $q'(x)=-x\bigl(1-\frac{x^2}6+\frac{x^4}{120}\bigr)$, and
+$1-\frac u6+\frac{u^2}{120}>0$ for all $u$ (its discriminant $\frac1{36}-\frac1{30}$ is negative), so $q$
+decreases on $[0,\infty)$. And $q(1.5)=1-1.125+0.2109\ldots-0.0158\ldots=0.0701\ldots>0$. So
+$\cos x\ge q(x)>0$ on $[0,1.5]$.
+
+\emph{Step 4.} The first positive zero $\frac\pi2$ of $\cos$ lies in $(1.5,1.6)$, so
+$3<\pi<3.2$.
+
+% ---------------------------------------------------------------------
+\solution{elementary:exr:log2}
+Replacing $x$ by $-x$ in Theorem~\ref*{book-elementary:thm:log}(iv), for $\abs x<1$,
+$\log(1-x)=-\sum_{n\ge1}\frac{x^n}n$. At $x=\frac12$: $\log2=-\log\frac12=\sum_{n\ge1}\frac1{n2^n}$.
+
+\emph{Speed.} The tail after $N$ terms is
+$\sum_{n>N}\frac1{n2^n}\le\frac1{N+1}\sum_{n>N}2^{-n}=\frac1{(N+1)2^N}$, below $10^{-6}$ for $N=16$. For
+the alternating series the error is about $\frac1{N+1}$, which needs about a million
+terms. The new series is far better.
+
+% ---------------------------------------------------------------------
+\solution{elementary:exr:hyperbolic}
+\emph{Identity.} $\cosh^2x-\sinh^2x=\frac14\bigl((e^x+e^{-x})^2-(e^x-e^{-x})^2\bigr)=\frac14\cdot4=1$.
+
+\emph{Derivatives.} $(e^{-x})'=-e^{-x}$, so $\sinh'=\cosh$ and $\cosh'=\sinh$.
+
+\emph{Series.} Averaging the series of $e^x$ and $e^{-x}$:
+$\cosh x=\sum_{n\ge0}\frac{x^{2n}}{(2n)!}$ and $\sinh x=\sum_{n\ge0}\frac{x^{2n+1}}{(2n+1)!}$.
+
+\emph{Inverse.} $\sinh'=\cosh>0$, and $\sinh x\to\pm\infty$ as $x\to\pm\infty$, so $\sinh$ is a
+bijection of $\R$. If $y=\sinh x$, then $e^{2x}-2ye^x-1=0$, a quadratic in $e^x>0$ whose
+positive root is $e^x=y+\sqrt{y^2+1}$. So $x=\log\bigl(y+\sqrt{y^2+1}\bigr)$.
+
+% ---------------------------------------------------------------------
+\solution{elementary:exr:bump}
+(a) As in Theorem~\ref*{book-elementary:thm:smooth}: for $x>0$,
+$h^{(n)}(x)=P_n(\frac1x)e^{-1/x}$ for polynomials $P_n$, and $Q(\frac1x)e^{-1/x}\to0$ as $x\to0^+$
+(with $t=\frac1x$, $t^ke^{-t}\to0$). For $x<0$ all derivatives vanish. By induction
+$h^{(n)}(0)=0$: the right difference quotient of $h^{(n)}$ at $0$ is
+$\frac1xP_n(\frac1x)e^{-1/x}\to0$, and the left one is $0$.
+
+(b) The denominator is positive everywhere: if $x\le0$ then $h(1-x)>0$, and if
+$x>0$ then $h(x)>0$. A quotient of $C^\infty$ functions with non-vanishing
+denominator is $C^\infty$ (by the quotient rule and induction). For $x\le0$,
+$h(x)=0$ and $s(x)=0$; for $x\ge1$, $h(1-x)=0$ and $s(x)=1$.
+
+(c) $b(x)=s(x+2)\,s(2-x)$. For $\abs x\le1$, $x+2\ge1$ and $2-x\ge1$, so $b(x)=1$. For
+$x\ge2$, $s(2-x)=0$; for $x\le-2$, $s(x+2)=0$.
+
+% ---------------------------------------------------------------------
+\solution{elementary:exr:sigmoid}
+\emph{Derivative.} $\sigma'(x)=\frac{e^{-x}}{(1+e^{-x})^2}=\sigma(x)\cdot\frac{e^{-x}}{1+e^{-x}}=\sigma(x)\bigl(1-\sigma(x)\bigr)$.
+
+\emph{Symmetry.} $\sigma(-x)=\frac1{1+e^x}=\frac{e^{-x}}{e^{-x}+1}=1-\sigma(x)$.
+
+\emph{Bijection.} $\sigma'>0$, $\sigma(x)\to1$ as $x\to\infty$ and $\to0$ as $x\to-\infty$, so $\sigma$ maps $\R$
+onto $(0,1)$. Solving $p=\frac1{1+e^{-x}}$ gives $e^{-x}=\frac{1-p}p$, so $x=\log\frac p{1-p}$.
+
+\emph{Log-sum-exp.} Say $x\ge y$. Then $e^x\le e^x+e^y\le2e^x$; taking logarithms,
+$x\le\log(e^x+e^y)\le x+\log2$.
+
+% ---------------------------------------------------------------------
+\solution{elementary:exr:taylor-exp}
+All derivatives of $E$ equal $E$, so $E^{(k)}(0)=1$ and the Taylor polynomial is
+$\sum_{k\le n}\frac{x^k}{k!}$. By Taylor's theorem the remainder is
+$\frac{E(c)}{(n+1)!}x^{n+1}$ with $c$ between $0$ and $x$; as $E$ is increasing,
+$E(c)\le E(\abs x)=e^{\abs x}$. The bound tends to $0$ because
+$\frac{\abs x^{n+1}}{(n+1)!}\to0$ (Exercise~\ref*{book-sequences:exr:ratio}).
