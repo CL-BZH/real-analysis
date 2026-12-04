@@ -47,20 +47,21 @@ there is $\delta>0$ such that
 
 The condition $0<\abs{x-c}$ excludes $x=c$: the value $f(c)$, if defined at all,
 plays no role. Requiring $c$ to be a limit point guarantees that there are
-points $x$ to test, so that the limit is unique (\cref{continuity:fig:eps-delta}).
+points $x$ to test, so that the limit is unique (\cref{continuity:prop:unique-limit}; see also
+\cref{continuity:fig:eps-delta}).
 
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=10cm,height=6.5cm,xmin=0,xmax=3,ymin=0,ymax=3.2,
-  axis lines=left,xtick={1.15,1.5,1.85},xticklabels={$c-\delta$,$c$,$c+\delta$},
-  ytick={1.65,2,2.35},yticklabels={$L-\eps$,$L$,$L+\eps$}]
-  \fill[red!10] (axis cs:0,1.65) rectangle (axis cs:3,2.35);
-  \fill[blue!10] (axis cs:1.15,0) rectangle (axis cs:1.85,3.2);
-  \fill[violet!25] (axis cs:1.15,1.65) rectangle (axis cs:1.85,2.35);
-  \addplot[thick,domain=0.2:2.8,samples=80] {0.4*x^2+0.6*x+0.2};
-  \draw[dashed] (axis cs:1.5,0) -- (axis cs:1.5,2);
-  \draw[dashed] (axis cs:0,2) -- (axis cs:1.5,2);
+\begin{axis}[width=10cm,height=6.5cm,xmin=0.5,xmax=2.5,ymin=0.5,ymax=3.2,
+  axis lines=left,xtick={1.25,1.5,1.75},xticklabels={$c-\delta$,$c$,$c+\delta$},
+  ytick={1.5,2,2.5},yticklabels={$L-\eps$,$L$,$L+\eps$}]
+  \fill[red!10] (axis cs:0.5,1.5) rectangle (axis cs:2.5,2.5);
+  \fill[blue!10] (axis cs:1.25,0.5) rectangle (axis cs:1.75,3.2);
+  \fill[violet!25] (axis cs:1.25,1.5) rectangle (axis cs:1.75,2.5);
+  \addplot[thick,domain=0.55:2.5,samples=80] {0.4*x^2+0.6*x+0.2};
+  \draw[dashed] (axis cs:1.5,0.5) -- (axis cs:1.5,2);
+  \draw[dashed] (axis cs:0.5,2) -- (axis cs:1.5,2);
   \draw[fill=white] (axis cs:1.5,2) circle (2pt);
 \end{axis}
 \end{tikzpicture}
@@ -100,6 +101,17 @@ $0<\abs{x_n-c}<\frac1n$ and $\abs{f(x_n)-L}\ge\eps_0$. Then $x_n\to c$, $x_n\ne 
 $f(x_n)\not\to L$.
 \end{proof}
 
+\begin{proposition}[Uniqueness of limits]
+\label{continuity:prop:unique-limit}
+Let $c$ be a limit point of $A$. If $\lim_{x\to c}f(x)=L$ and $\lim_{x\to c}f(x)=L'$, then $L=L'$.
+\end{proposition}
+
+\begin{proof}
+Since $c$ is a limit point, there is a sequence $(x_n)$ in $A\setminus\{c\}$ with $x_n\to c$
+(\cref{topology:prop:limit-point}). By \cref{continuity:thm:sequential}, $f(x_n)\to L$ and $f(x_n)\to L'$, so
+$L=L'$ (\cref{sequences:prop:unique}).
+\end{proof}
+
 \begin{corollary}[Limit laws; divergence criterion]
 \label{continuity:cor:algebra}
 If $\lim_{x\to c}f(x)=L$ and $\lim_{x\to c}g(x)=M$, then $f+g$, $fg$ and $\frac fg$ (if
@@ -123,16 +135,32 @@ at $0$: $\sgn\frac1n\to1$ and $\sgn(-\frac1n)\to-1$.
 
 \begin{definition}[One-sided limits and limits at infinity]
 \label{continuity:def:one-sided}
-$\lim_{x\to c^+}f(x)=L$ means the definition above with $0<x-c<\delta$ (only $x$
-to the right of $c$); $\lim_{x\to c^-}$ uses $0<c-x<\delta$. We write
-$\lim_{x\to\infty}f(x)=L$ if for every $\eps>0$ there is $M$ with $\abs{f(x)-L}<\eps$ for
-all $x\in A$, $x>M$; and $\lim_{x\to c}f(x)=\infty$ if for every $M$ there is $\delta$
-with $f(x)>M$ for $0<\abs{x-c}<\delta$. Each has a sequential criterion, proved as
-above.
+Let $A_c^+=A\cap(c,\infty)$ and $A_c^-=A\cap(-\infty,c)$. If $c$ is a limit point of $A_c^+$, then
+$\lim_{x\to c^+}f(x)=L$ means that the restriction of $f$ to $A_c^+$ has limit $L$ at $c$, that is, for every
+$\eps>0$ there is $\delta>0$ with $\abs{f(x)-L}<\eps$ for all $x\in A$ with $0<x-c<\delta$. Symmetrically, if $c$ is a
+limit point of $A_c^-$, $\lim_{x\to c^-}f(x)=L$ uses $A_c^-$ and $0<c-x<\delta$. If $A$ is not bounded above, we write
+$\lim_{x\to\infty}f(x)=L$ if for every $\eps>0$ there is $M$ with $\abs{f(x)-L}<\eps$ for all $x\in A$, $x>M$. If $c$ is a limit
+point of $A$, we write $\lim_{x\to c}f(x)=\infty$ if for every $M$ there is $\delta>0$ with $f(x)>M$ for all $x\in A$ with
+$0<\abs{x-c}<\delta$.
 \end{definition}
 
-A two-sided limit at $c$ (with $c$ a limit point from both sides) exists if
-and only if both one-sided limits exist and are equal.
+Since a one-sided limit is the limit of a restriction, \cref{continuity:thm:sequential} applies to it:
+$\lim_{x\to c^+}f(x)=L$ if and only if $f(x_n)\to L$ for every sequence $(x_n)$ in $A_c^+$ with $x_n\to c$. The proof of
+\cref{continuity:thm:sequential} also gives sequential criteria for the other two notions (take $M=n$ in
+place of $\delta=\frac1n$ for limits at infinity, and the bound $M$ in place of $\eps$ for infinite limits).
+
+\begin{lemma}[Two sides make a limit]
+\label{continuity:lem:two-sided}
+Let $c$ be a limit point of both $A_c^+$ and $A_c^-$. Then $\lim_{x\to c}f(x)=L$ if and only if
+$\lim_{x\to c^+}f(x)=L$ and $\lim_{x\to c^-}f(x)=L$.
+\end{lemma}
+
+\begin{proof}
+If $\lim_{x\to c}f(x)=L$, the $\delta$ that works for all $x\in A$ with $0<\abs{x-c}<\delta$ works in particular for those
+on one side. Conversely, given $\eps>0$, let $\delta_+$ and $\delta_-$ work for the right and left limits, and put
+$\delta=\min(\delta_+,\delta_-)$. Every $x\in A$ with $0<\abs{x-c}<\delta$ lies in $A_c^+$ with $0<x-c<\delta_+$ or in $A_c^-$ with
+$0<c-x<\delta_-$, so $\abs{f(x)-L}<\eps$.
+\end{proof}
 
 % =====================================================================
 \section{Continuity}
@@ -341,7 +369,7 @@ depends on $\eps$ only, not on a base point.
 
 \begin{example}[Not uniformly continuous]
 \label{continuity:ex:not-uniform}
-(i) $f(x)=\frac1x$ on $(0,1)$. For $x_n=\frac1n$ and $y_n=\frac1{n+1}$,
+(i) $f(x)=\frac1x$ on $(0,1)$. For $x_n=\frac1{n+1}$ and $y_n=\frac1{n+2}$,
 $\abs{x_n-y_n}\to0$ but $\abs{f(x_n)-f(y_n)}=1$. So $\eps=1$ admits no $\delta$
 (\cref{continuity:fig:uniform}).
 (ii) $f(x)=x^2$ on $\R$. For $x_n=n+\frac1n$ and $y_n=n$, $\abs{x_n-y_n}\to0$ but
@@ -484,25 +512,36 @@ theorem to $g(x)=f(x)-x$, with $g(0)\ge0\ge g(1)$ (if either is $0$, we are done
 \label{continuity:sec:monotone}
 % =====================================================================
 
+\begin{definition}[Monotone function]
+\label{continuity:def:monotone}
+A function $f\colon A\to\R$ is \emph{increasing} if $x<y$ implies $f(x)\le f(y)$ for $x,y\in A$, \emph{strictly increasing} if
+$x<y$ implies $f(x)<f(y)$, \emph{decreasing} or \emph{strictly decreasing} with the inequalities reversed, and
+\emph{monotone} if it is increasing or decreasing.
+\end{definition}
+
 \begin{proposition}[One-sided limits of monotone functions]
 \label{continuity:prop:monotone-limits}
-Let $f$ be increasing on an open interval $I$ and $c\in I$. Then
-\[
-  f(c^-)=\lim_{x\to c^-}f(x)=\sup_{x<c}f(x),\qquad
-  f(c^+)=\lim_{x\to c^+}f(x)=\inf_{x>c}f(x)
-\]
-exist, and $f(c^-)\le f(c)\le f(c^+)$. So $f$ is continuous at $c$ if and only if
+Let $f$ be increasing on an interval $I$ and $c\in I$. If $c$ is not the left endpoint of $I$, then
+$f(c^-)=\lim_{x\to c^-}f(x)=\sup_{x<c}f(x)$ exists and $f(c^-)\le f(c)$; if $c$ is not the right endpoint, then
+$f(c^+)=\lim_{x\to c^+}f(x)=\inf_{x>c}f(x)$ exists and $f(c)\le f(c^+)$. The function $f$ is continuous at $c$ if
+and only if each of these one-sided limits that exists equals $f(c)$. At an interior point this means
 $f(c^-)=f(c^+)$.
 \end{proposition}
 
 \begin{proof}
-\emph{Step 1: the left limit.} The set $\{f(x):x\in I,\ x<c\}$ is bounded above by
-$f(c)$; let $s$ be its supremum, so $s\le f(c)$. Given $\eps>0$, some $x_0<c$ has
+\emph{Step 1: the left limit.} Let $c$ not be the left endpoint; then $I$ contains an interval $(c-r,c)$, so $c$ is
+a limit point of $I\cap(-\infty,c)$. The set $\{f(x):x\in I,\ x<c\}$ is bounded above by
+$f(c)$; let $s$ be its supremum, so $s\le f(c)$. Given $\eps>0$, some $x_0<c$ in $I$ has
 $f(x_0)>s-\eps$. For $x_0<x<c$, $s-\eps<f(x_0)\le f(x)\le s$. So $\delta=c-x_0$ works.
 
-\emph{Step 2.} The right limit is similar, and the inequalities are clear.
-If the one-sided limits agree, they equal $f(c)$ and the two-sided limit is
-$f(c)$.
+\emph{Step 2: the right limit} is similar, with $\inf$ and $f(c)\le f(c^+)$.
+
+\emph{Step 3: continuity.} If $f$ is continuous at $c$, the $\delta$ of the definition works on each side, so each
+existing one-sided limit is $f(c)$. Conversely, suppose they equal $f(c)$, and let $\eps>0$. Take $\delta_-$ for the
+left limit (if $c$ is not the left endpoint) and $\delta_+$ for the right limit (if $c$ is not the right endpoint),
+and let $\delta$ be the smaller of those that exist ($\delta=1$ if $I=\{c\}$). Each $x\in I$ with $\abs{x-c}<\delta$ is $c$, or lies on
+a side where a one-sided limit exists; in all cases $\abs{f(x)-f(c)}<\eps$. At an interior point, the
+inequalities $f(c^-)\le f(c)\le f(c^+)$ show that both equal $f(c)$ if and only if $f(c^-)=f(c^+)$.
 \end{proof}
 
 \begin{figure}[ht]
@@ -561,12 +600,12 @@ $g=f^{-1}$ is strictly increasing (if $y<y'$ and $g(y)\ge g(y')$, applying $f$ g
 $y\ge y'$).
 
 \emph{Step 2: an increasing function onto an interval has no jumps.} Let
-$y_0\in J$ be interior to $J$ and suppose $g(y_0^-)<g(y_0)$. For $y<y_0$, $g(y)\le g(y_0^-)$,
+$y_0\in J$ not be the left endpoint of $J$, and suppose $g(y_0^-)<g(y_0)$. For $y<y_0$, $g(y)\le g(y_0^-)$,
 and for $y\ge y_0$, $g(y)\ge g(y_0)$; so $g$ takes no value in $(g(y_0^-),g(y_0))$. But
 this interval lies between the values $g(y)$ for some $y<y_0$ and $g(y_0)$, hence
-inside the interval $I=g(J)$: a contradiction. The same argument applies to
-$g(y_0^+)$ and, with one side only, at endpoints of $J$. By
-\cref{continuity:prop:monotone-limits}, $g$ is continuous.
+inside the interval $I=g(J)$: a contradiction. So $g(y_0^-)=g(y_0)$. In the same way $g(y_0^+)=g(y_0)$ when $y_0$ is
+not the right endpoint of $J$. By \cref{continuity:prop:monotone-limits}, $g$ is continuous at $y_0$; this covers
+interior points and endpoints of $J$ alike.
 \end{proof}
 
 \begin{example}[Roots are continuous]
@@ -623,9 +662,9 @@ continuous at every rational and discontinuous at every irrational.
 
 \begin{proof}
 By \cref{continuity:prop:oscillation}, $D_f=\bigcup_{n\ge1}D_{1/n}$, a countable union of
-closed sets. If $D_f$ were $\R\setminus\Q$, the irrationals would be a countable union
-of closed sets, which they are not (\cref{topology:exr:irrationals}, a
-consequence of Baire's theorem).
+closed sets. If $D_f$ were $\R\setminus\Q$, then $\R\setminus\Q=\bigcup_nD_{1/n}$ with $D_{1/n}$ closed, and by
+De Morgan's laws $\Q=\bigcap_n(\R\setminus D_{1/n})$ would be a countable intersection of open sets. This
+contradicts \cref{topology:cor:Q-not-G-delta}.
 \end{proof}
 
 \begin{sources}

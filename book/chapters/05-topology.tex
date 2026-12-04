@@ -185,8 +185,11 @@ open intervals (possibly unbounded).
 of all open intervals $J$ with $x\in J\subseteq O$ (there is one, since $O$ is open).
 $I_x$ is open, contained in $O$, and it is an interval: if $u<v<w$ with $u,w\in I_x$,
 say $u\in J_1$ and $w\in J_2$, then $v\in[u,x]\subseteq J_1$ if $v\le x$, and
-$v\in[x,w]\subseteq J_2$ if $v>x$. An open interval-shaped set is an open
-interval $(a,b)$ with $a=\inf I_x\ge-\infty$ and $b=\sup I_x\le\infty$.
+$v\in[x,w]\subseteq J_2$ if $v>x$. Let $a=\inf I_x\ge-\infty$ and $b=\sup I_x\le\infty$. Then $I_x=(a,b)$. Indeed,
+if $a<v<b$, there are $u,w\in I_x$ with $u<v<w$ (by the approximation property of $\inf$ and $\sup$,
+or because $I_x$ is unbounded when $a=-\infty$ or $b=\infty$), so $v\in I_x$. And $a,b\notin I_x$: a point
+$y$ of the open set $I_x$ has $(y-\eps,y+\eps)\subseteq I_x$ for some $\eps>0$, so $y$ is neither the infimum
+nor the supremum of $I_x$.
 
 \emph{Step 2: components are disjoint or equal.} If $z\in I_x\cap I_y$, then
 $I_x\cup I_y$ is an open interval (by the argument of Step~1, both contain $z$)
@@ -318,14 +321,31 @@ $x\in K_m$. Hence $x\in\bigcap K_m$.
 
 \begin{definition}[Cantor set]
 \label{topology:def:cantor}
-Let $C_0=[0,1]$, and obtain $C_{n+1}$ from $C_n$ by removing the open middle
-third of each of its intervals:
-$C_{n+1}=\frac13C_n\cup\bigl(\frac23+\frac13C_n\bigr)$. The \emph{Cantor set} is
+Let $C_0=[0,1]$ and $C_{n+1}=\frac13C_n\cup\bigl(\frac23+\frac13C_n\bigr)$. The \emph{Cantor set} is
 $C=\bigcap_{n\ge0}C_n$.
 \end{definition}
 
-By induction, $C_n$ is a union of $2^n$ disjoint closed intervals of length
-$3^{-n}$ (\cref{topology:fig:cantor}).
+\begin{lemma}[The stages of the Cantor set]
+\label{topology:lem:cantor-stages}
+For every $n\ge0$, $C_n$ is the union of $2^n$ pairwise disjoint closed intervals of length $3^{-n}$, all
+contained in $[0,1]$, and $C_{n+1}$ is obtained from $C_n$ by removing the open middle third of each of
+these intervals (\cref{topology:fig:cantor}).
+\end{lemma}
+
+\begin{proof}
+Induction on $n$. For $n=0$: $C_0=[0,1]$ and $C_1=[0,\frac13]\cup[\frac23,1]$, which is $[0,1]$ without
+$(\frac13,\frac23)$.
+
+Suppose the statement holds for $n$. The maps $\sigma_0(x)=\frac x3$ and $\sigma_2(x)=\frac23+\frac x3$ are
+increasing bijections of $\R$; they send a closed interval of length $\ell$ to a closed interval of length
+$\frac\ell3$, and its open middle third to the open middle third of the image. They send $[0,1]$ into
+$[0,\frac13]$ and $[\frac23,1]$, which are disjoint. So $C_{n+1}=\sigma_0(C_n)\cup\sigma_2(C_n)$ is the union of
+$2\cdot2^n$ closed intervals of length $3^{-n-1}$ in $[0,1]$: two images under the same map are disjoint
+since the map is injective, and images under different maps lie in disjoint sets. Moreover, removing the
+middle thirds from the intervals of $C_n$ gives $C_{n+1}$; applying $\sigma_0$ and $\sigma_2$, removing the middle
+thirds from the intervals of $\sigma_0(C_n)\cup\sigma_2(C_n)=C_{n+1}$ gives
+$\sigma_0(C_{n+1})\cup\sigma_2(C_{n+1})=C_{n+2}$.
+\end{proof}
 
 \begin{figure}[ht]
 \centering
@@ -364,7 +384,7 @@ $2^n$ intervals of length $3^{-n}$; their total length $(\frac23)^n$ tends to $0
 (i) Each $C_n$ is a finite union of closed intervals, so closed, and
 bounded; hence so is the intersection (\cref{topology:thm:complement}). An
 endpoint of an interval of $C_n$ is an endpoint of an interval of $C_{n+1}$
-(removing a middle third keeps the ends), hence lies in every later $C_m$ and
+(removing a middle third keeps the ends, \cref{topology:lem:cantor-stages}), hence lies in every later $C_m$ and
 in $C$.
 
 (ii) Suppose $[a,b]\subseteq C$ with $a<b$, and fix $n$. If $a$ and $b$ were in
@@ -374,7 +394,8 @@ and $b-a\le3^{-n}$. As $n$ is arbitrary, $b-a=0$: a contradiction.
 
 (iii) \emph{Step 1: addresses.} For a sequence $\sigma=(\sigma_1,\sigma_2,\dots)$ of $0$s and
 $1$s, let $J_0=[0,1]$ and let $J_n$ be the left ($\sigma_n=0$) or right ($\sigma_n=1$)
-interval of $C_n$ inside $J_{n-1}$. By nested intervals,
+interval of $C_n$ inside $J_{n-1}$ (by \cref{topology:lem:cantor-stages}, $C_n\cap J_{n-1}$ consists of the two
+outer thirds of $J_{n-1}$). By nested intervals,
 $\bigcap_nJ_n=\{x_\sigma\}$, and $x_\sigma\in C$.
 
 \emph{Step 2: injective.} If $\sigma\ne\tau$, let $n$ be the first index with
@@ -409,7 +430,7 @@ reads off these digits, with $2$ written as $1$.
 A set is \emph{perfect} if it is closed and has no isolated points.
 \end{definition}
 
-$[a,b]$ and the Cantor set are perfect; finite sets and $\Z$ are closed but not
+$[a,b]$ (with $a<b$) and the Cantor set are perfect; finite sets and $\Z$ are closed but not
 perfect.
 
 \begin{theorem}[Perfect sets are uncountable]
