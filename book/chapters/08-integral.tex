@@ -390,6 +390,31 @@ they turn the computation of areas (limits of sums) into the search for
 antiderivatives (inverse differentiation).
 \end{keyidea}
 
+\begin{pitfall}[Substituting from right to left]
+\label{integral:pit:substitution}
+To compute $\int_{a'}^{b'}f(x)\dd x$ by putting $x=\varphi(t)$, \cref{integral:cor:parts}(ii) needs: points $a,b$ with
+$\varphi(a)=a'$ and $\varphi(b)=b'$; $\varphi$ continuously differentiable on $[a,b]$; and $f$ continuous on an interval
+containing the whole image $\varphi([a,b])$, which may be larger than $[a',b']$. Then
+$\int_{a'}^{b'}f(x)\dd x=\int_a^bf(\varphi(t))\varphi'(t)\dd t$. The map $\varphi$ need not be injective: the proof only compares
+$F\circ\varphi$ at $a$ and at $b$.
+\begin{itemize}
+  \item \emph{A non-injective $\varphi$ that works.} For $\int_0^1x\dd x=\frac12$, take $\varphi(t)=\sin t$ on $[0,\frac{5\pi}2]$: $\varphi(0)=0$ and
+        $\varphi(\frac{5\pi}2)=1$, although $\varphi$ goes up and down twice. Indeed
+        $\int_0^{5\pi/2}\sin t\cos t\dd t=\bigl[\frac{\sin^2t}2\bigr]_0^{5\pi/2}=\frac12$: the extra oscillations are integrated forwards and
+        then backwards, and cancel.
+  \item \emph{The image condition.} For $\int_0^1\sqrt x\dd x$ with $\varphi(t)=2t^2-t$ on $[0,1]$, the endpoints are right
+        ($\varphi(0)=0$, $\varphi(1)=1$), but $\varphi(\frac14)=-\frac18$, so $\sqrt{\varphi(t)}$ is not even defined near $t=\frac14$: the
+        corollary does not apply. A monotone $\varphi$ cannot do this, since its image is exactly the interval
+        between $a'$ and $b'$.
+  \item \emph{Simplifying the new integrand.} For $\int_0^1\sqrt{1-x^2}\dd x$ with $x=\sin t$, on $[0,\frac\pi2]$ we have
+        $\sqrt{1-\sin^2t}=\cos t$, and the integral is $\int_0^{\pi/2}\cos^2t\dd t=\frac\pi4$. On $[0,\frac{5\pi}2]$ the formula is still true,
+        but the integrand is $\abs{\cos t}\cos t$; writing $\cos^2t$ would give $\int_0^{5\pi/2}\cos^2t\dd t=\frac{5\pi}4$, which is wrong.
+\end{itemize}
+This is why one usually takes $\varphi$ strictly monotone, hence a bijection onto the interval between $a'$ and
+$b'$: then $a=\varphi^{-1}(a')$ and $b=\varphi^{-1}(b')$, the image condition holds automatically, and $t$ stays in one
+branch where the integrand simplifies safely. Bijectivity is convenient, not required.
+\end{pitfall}
+
 % =====================================================================
 \section{Riemann sums and improper integrals}
 \label{integral:sec:riemann-sums}
