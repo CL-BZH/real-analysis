@@ -229,7 +229,7 @@ discontinuous at every rational $r$: irrationals $x_n\to r$ give
 $t(x_n)=0\not\to t(r)>0$. It is continuous at every irrational $c$:
 
 \emph{Step 1.} Given $\eps>0$, only finitely many rationals in $(c-1,c+1)$ have
-denominator $q\le\frac1\eps$ (for each such $q$, at most $2q+1$ numerators fit).
+denominator $q\le\frac1\eps$ (\cref{continuity:fig:thomae-continuity}) (for each such $q$, at most $2q+1$ numerators fit).
 
 \emph{Step 2.} None of them equals $c$, so let $\delta>0$ be smaller than $1$ and
 than the distance from $c$ to each of them.
@@ -238,6 +238,37 @@ than the distance from $c$ to each of them.
 with denominator $q>\frac1\eps$ ($t(x)<\eps$). In both cases
 $\abs{t(x)-t(c)}=t(x)<\eps$.
 \end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=9.5cm,height=6.5cm,xmin=0.55,xmax=0.87,ymin=0,ymax=0.36,
+  axis lines=left,xtick={0.6,0.6667,0.75,0.8},
+  xticklabels={$\frac35$,$\frac23$,$\frac34$,$\frac45$},
+  ytick={0.18},yticklabels={$\eps$},clip=false]
+  \fill[green!12] (axis cs:0.6691,0) rectangle (axis cs:0.7451,0.36);
+  \draw[dashed,red!70!black] (axis cs:0.55,0.18) -- (axis cs:0.87,0.18);
+  \addplot[only marks,mark=*,mark size=0.7pt,blue!70!black] coordinates {(0.8333,0.1667) (0.5714,0.1429) (0.7143,0.1429) (0.8571,0.1429) (0.625,0.125) (0.5556,0.1111) (0.7778,0.1111) (0.7,0.1) (0.6364,0.0909) (0.7273,0.0909) (0.8182,0.0909) (0.5833,0.0833) (0.6154,0.0769) (0.6923,0.0769) (0.7692,0.0769) (0.8462,0.0769) (0.6429,0.0714) (0.7857,0.0714) (0.7333,0.0667) (0.8667,0.0667) (0.5625,0.0625) (0.6875,0.0625) (0.8125,0.0625) (0.5882,0.0588) (0.6471,0.0588) (0.7059,0.0588) (0.7647,0.0588) (0.8235,0.0588) (0.6111,0.0556) (0.7222,0.0556) (0.5789,0.0526) (0.6316,0.0526) (0.6842,0.0526) (0.7368,0.0526) (0.7895,0.0526) (0.8421,0.0526) (0.55,0.05) (0.65,0.05) (0.85,0.05) (0.619,0.0476) (0.7619,0.0476) (0.8095,0.0476) (0.5909,0.0455) (0.6818,0.0455) (0.7727,0.0455) (0.8636,0.0455) (0.5652,0.0435) (0.6087,0.0435) (0.6522,0.0435) (0.6957,0.0435) (0.7391,0.0435) (0.7826,0.0435) (0.8261,0.0435) (0.8696,0.0435) (0.7083,0.0417) (0.7917,0.0417) (0.56,0.04) (0.64,0.04) (0.68,0.04) (0.72,0.04) (0.76,0.04) (0.84,0.04) (0.5769,0.0385) (0.6538,0.0385) (0.7308,0.0385) (0.8077,0.0385) (0.5926,0.037) (0.6296,0.037) (0.7037,0.037) (0.7407,0.037) (0.8148,0.037) (0.8519,0.037) (0.6071,0.0357) (0.6786,0.0357) (0.8214,0.0357) (0.5517,0.0345) (0.5862,0.0345) (0.6207,0.0345) (0.6552,0.0345) (0.6897,0.0345) (0.7241,0.0345) (0.7586,0.0345) (0.7931,0.0345) (0.8276,0.0345) (0.8621,0.0345) (0.5667,0.0333) (0.6333,0.0333) (0.7667,0.0333) (0.5806,0.0323) (0.6129,0.0323) (0.6452,0.0323) (0.6774,0.0323) (0.7097,0.0323) (0.7419,0.0323) (0.7742,0.0323) (0.8065,0.0323) (0.8387,0.0323) (0.5938,0.0312) (0.6562,0.0312) (0.7188,0.0312) (0.7812,0.0312) (0.8438,0.0312) (0.5758,0.0303) (0.6061,0.0303) (0.697,0.0303) (0.7576,0.0303) (0.7879,0.0303) (0.8485,0.0303) (0.5588,0.0294) (0.6176,0.0294) (0.6765,0.0294) (0.7353,0.0294) (0.7941,0.0294) (0.8529,0.0294) (0.6286,0.0286) (0.6571,0.0286) (0.6857,0.0286) (0.7429,0.0286) (0.7714,0.0286) (0.8286,0.0286) (0.6389,0.0278) (0.6944,0.0278) (0.8056,0.0278) (0.8611,0.0278) (0.5676,0.027) (0.5946,0.027) (0.6216,0.027) (0.6486,0.027) (0.6757,0.027) (0.7027,0.027) (0.7297,0.027) (0.7568,0.027) (0.7838,0.027) (0.8108,0.027) (0.8378,0.027) (0.8649,0.027) (0.5526,0.0263) (0.6053,0.0263) (0.6579,0.0263) (0.7105,0.0263) (0.7632,0.0263) (0.8158,0.0263) (0.8684,0.0263) (0.5641,0.0256) (0.5897,0.0256) (0.641,0.0256) (0.7179,0.0256) (0.7436,0.0256) (0.7949,0.0256) (0.8205,0.0256) (0.575,0.025) (0.675,0.025) (0.725,0.025) (0.775,0.025) (0.825,0.025)};
+  \addplot[only marks,mark=*,mark size=2pt,red!75!black] coordinates {(0.6667,0.3333) (0.75,0.25) (0.6,0.2) (0.8,0.2)};
+  \draw[red!75!black,densely dotted] (axis cs:0.6,0) -- (axis cs:0.6,0.2);
+  \draw[red!75!black,densely dotted] (axis cs:0.6667,0) -- (axis cs:0.6667,0.3333);
+  \draw[red!75!black,densely dotted] (axis cs:0.75,0) -- (axis cs:0.75,0.25);
+  \draw[red!75!black,densely dotted] (axis cs:0.8,0) -- (axis cs:0.8,0.2);
+  \draw[thick,green!40!black] (axis cs:0.7071,0) -- (axis cs:0.7071,0.30);
+  \node[below,green!30!black] at (axis cs:0.7071,-0.035) {$c$};
+  \draw[<->,green!30!black] (axis cs:0.6691,0.32) -- node[above]{$\delta$} (axis cs:0.7071,0.32);
+  \draw[<->,green!30!black] (axis cs:0.7071,0.32) -- node[above]{$\delta$} (axis cs:0.7451,0.32);
+  \node[anchor=west,font=\small,red!70!black,align=left] at (axis cs:0.875,0.26) {$q\le\frac1\eps$:\\finitely many};
+  \node[anchor=west,font=\small,blue!70!black,align=left] at (axis cs:0.875,0.09) {$q>\frac1\eps$:\\below $\eps$};
+\end{axis}
+\end{tikzpicture}
+\caption{Thomae's function near the irrational point $c=\frac1{\sqrt2}\approx0.7071$, with $\eps=0.18$; all
+rationals with denominator $q\le40$ are drawn. Step~1: only finitely many points of the graph lie on or above
+the dashed line $y=\eps$ (red: here $\frac35,\frac23,\frac34,\frac45$, with $q\le5<\frac1\eps$). Step~2: $\delta$ is
+chosen smaller than the distance from $c$ to the nearest of them (here $\frac23$, at distance $0.0404$; we take
+$\delta=0.038$). Step~3: inside the green band every value is $0$ or a blue point below $\eps$.}
+\label{continuity:fig:thomae-continuity}
+\end{figure}
 
 \begin{figure}[ht]
 \centering
