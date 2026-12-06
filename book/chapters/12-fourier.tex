@@ -13,7 +13,8 @@ gives the classical answers: the partial sums are the best approximations in
 the mean square sense; they converge at points where the function is
 Lipschitz (Dirichlet); their averages converge uniformly for every
 continuous function (Fej\'er); and the coefficients carry all the energy of
-the function (Parseval). As a by-product, $\sum\frac1{n^2}=\frac{\pi^2}6$.
+the function (Parseval). As a by-product,
+$\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$.
 
 You will learn:
 \begin{itemize}
@@ -816,17 +817,18 @@ $M=N+\frac12$, the first integral tends to $0$. The second is treated in the sam
 way.
 \end{proof}
 
-\begin{example}[$\sum\frac1{n^2}=\frac{\pi^2}6$]
+\begin{example}[$\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$]
 \label{fourier:ex:basel}
 Let $f(x)=\abs x$ on $[-\pi,\pi]$, extended periodically; it is continuous and
 Lipschitz. It is even, so $b_n=0$; $a_0=\pi$, and for $n\ge1$, integrating by parts,
 $a_n=\frac2\pi\int_0^\pi x\cos nx\dd x=\frac2{\pi n^2}\bigl((-1)^n-1\bigr)$, which is $-\frac4{\pi n^2}$ for odd $n$
 and $0$ for even $n$. By Dirichlet's theorem at $x=0$,
 \[
-  0=\frac\pi2-\frac4\pi\sum_{k\ge0}\frac1{(2k+1)^2},\qquad\text{so}\qquad
-  \sum_{k\ge0}\frac1{(2k+1)^2}=\frac{\pi^2}8 .
+  0=\frac\pi2-\frac4\pi\sum_{k=0}^\infty\frac1{(2k+1)^2},\qquad\text{so}\qquad
+  \sum_{k=0}^\infty\frac1{(2k+1)^2}=\frac{\pi^2}8 .
 \]
-Writing $Z=\sum_{n\ge1}\frac1{n^2}$, the even terms contribute $\frac Z4$, so $\frac34Z=\frac{\pi^2}8$ and
+Writing $Z=\sum_{n=1}^\infty\frac1{n^2}$ (finite, \cref{series:cor:p-series}),
+the even terms contribute $\frac Z4$, so $\frac34Z=\frac{\pi^2}8$ and
 $Z=\frac{\pi^2}6$.
 \end{example}
 
@@ -965,7 +967,8 @@ uses it.
   \item $S_Nf$ is the best mean-square approximation of degree $\le N$; Bessel's
         inequality and the Riemann--Lebesgue lemma follow.
   \item $S_Nf(x)=\frac1\pi\int f(x+t)D_N(t)\dd t$, and $S_Nf(x)\to\frac12(f(x^+)+f(x^-))$ where $f$
-        is one-sidedly Lipschitz (Dirichlet). Example: $\sum\frac1{n^2}=\frac{\pi^2}6$.
+        is one-sidedly Lipschitz (Dirichlet). Example:
+        $\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$.
   \item Ces\`aro means $\sigma_Nf$ use the non-negative Fej\'er kernel and converge
         uniformly for continuous $f$; hence density, uniqueness and Parseval's
         identity.
@@ -985,14 +988,15 @@ $x=\frac\pi2$ that $1-\frac13+\frac15-\cdots=\frac\pi4$.
 \begin{exercise}[$\sum\frac1{n^4}$]
 \label{fourier:exr:zeta4}
 Apply Parseval's identity to $\abs x$ (\cref{fourier:ex:basel}) to show that
-$\sum_{n\ge1}\frac1{n^4}=\frac{\pi^4}{90}$.
+$\sum_{n=1}^\infty\frac1{n^4}=\frac{\pi^4}{90}$.
 \end{exercise}
 
 \begin{exercise}[Smoothness and decay]
 \label{fourier:exr:smoothness}
 Let $f$ be $2\pi$-periodic and $C^1$. (a) Show that the coefficients of $f'$ are
 $nb_n$ and $-na_n$. (b) Deduce, with Bessel and Cauchy--Schwarz, that
-$\sum(\abs{a_n}+\abs{b_n})<\infty$. (c) Conclude that the Fourier series of $f$ converges
+$\sum_{n=1}^\infty(\abs{a_n}+\abs{b_n})<\infty$. (c)
+Conclude that the Fourier series of $f$ converges
 uniformly to $f$. (d) If $f$ is $C^k$, show that $n^ka_n\to0$ and $n^kb_n\to0$.
 \end{exercise}
 
@@ -1000,7 +1004,7 @@ uniformly to $f$. (d) If $f$ is $C^k$, show that $n^ka_n\to0$ and $n^kb_n\to0$.
 \label{fourier:exr:parity}
 Show that if $f$ is even then $b_n=0$ and $a_n=\frac2\pi\int_0^\pi f\cos nx\dd x$, and state
 the analogue for odd $f$. Compute the Fourier series of $f(x)=x^2$ on $[-\pi,\pi]$
-and deduce $\sum\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}$.
+and deduce $\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}$.
 \end{exercise}
 
 \begin{exercise}[Lebesgue constants]

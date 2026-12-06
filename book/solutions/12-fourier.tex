@@ -9,7 +9,8 @@ for even $n$. Hence $f\sim\frac4\pi\sum_{k\ge0}\frac{\sin(2k+1)x}{2k+1}$.
 
 \emph{At $\frac\pi2$.} $f=1$ on $(0,\pi)$, so it is Lipschitz near $\frac\pi2$, and Dirichlet's
 theorem gives $S_Nf(\frac\pi2)\to1$. Since $\sin\bigl((2k+1)\frac\pi2\bigr)=(-1)^k$,
-$1=\frac4\pi\sum_{k\ge0}\frac{(-1)^k}{2k+1}$, that is, $1-\frac13+\frac15-\cdots=\frac\pi4$.
+$1=\frac4\pi\sum_{k=0}^\infty\frac{(-1)^k}{2k+1}$,
+that is, $1-\frac13+\frac15-\cdots=\frac\pi4$.
 
 % ---------------------------------------------------------------------
 \solution{fourier:exr:zeta4}
@@ -18,8 +19,12 @@ otherwise. Parseval's identity gives
 \[
   \frac{\pi^2}2+\frac{16}{\pi^2}\sum_{n\text{ odd}}\frac1{n^4}=\frac1\pi\int_{-\pi}^\pi x^2\dd x=\frac{2\pi^2}3,
 \]
-so $\sum_{n\text{ odd}}\frac1{n^4}=\frac{\pi^2}{16}\cdot\frac{\pi^2}6=\frac{\pi^4}{96}$. The even terms of $\sum\frac1{n^4}$ make up
-$\frac1{16}$ of the total, so $\sum\frac1{n^4}=\frac{16}{15}\cdot\frac{\pi^4}{96}=\frac{\pi^4}{90}$.
+so
+$\sum_{n\text{ odd}}\frac1{n^4}=\frac{\pi^2}{16}\cdot\frac{\pi^2}6=\frac{\pi^4}{96}$.
+The even terms of $\sum_{n=1}^\infty\frac1{n^4}$ make up $\frac1{16}$ of the
+total, so
+$\sum_{n=1}^\infty\frac1{n^4}
+=\frac{16}{15}\cdot\frac{\pi^4}{96}=\frac{\pi^4}{90}$.
 
 % ---------------------------------------------------------------------
 \solution{fourier:exr:smoothness}
@@ -29,7 +34,8 @@ bracket vanishing by periodicity. Similarly the sine coefficient of $f'$ is
 $-na_n$.
 
 (b) By Bessel's inequality for the continuous function $f'$,
-$\sum n^2(a_n^2+b_n^2)<\infty$. By the Cauchy--Schwarz inequality for finite sums
+$\sum_{n=1}^\infty n^2(a_n^2+b_n^2)<\infty$. By
+the Cauchy--Schwarz inequality for finite sums
 (proved like Exercise~\ref*{book-integral:exr:cauchy-schwarz}) and
 $(\abs{a_n}+\abs{b_n})^2\le2(a_n^2+b_n^2)$,
 \[
@@ -62,7 +68,8 @@ so $a_n=\frac{4(-1)^n}{n^2}$ and $x^2\sim\frac{\pi^2}3+4\sum_{n\ge1}\frac{(-1)^n
 
 \emph{At $0$.} The periodic extension is continuous ($(\pm\pi)^2$ agree) and
 Lipschitz near $0$, so by Dirichlet's theorem
-$0=\frac{\pi^2}3+4\sum\frac{(-1)^n}{n^2}$, that is, $\sum\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}$.
+$0=\frac{\pi^2}3+4\sum_{n=1}^\infty\frac{(-1)^n}{n^2}$, that is,
+$\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}$.
 
 % ---------------------------------------------------------------------
 \solution{fourier:exr:lebesgue-constants}

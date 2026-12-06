@@ -92,6 +92,15 @@ the Lebesgue integral, several variables), a remark points there.
 | $V_a^b(f)$ | `\TV{a}{b}{f}` | total variation |
 | $B(x;r)$ | `\ball{x}{r}` | open interval $(x-r,x+r)$ |
 
+Series and their sums are kept apart (Definition `series:def:series`). The
+series is written $\sum a_n$ or $\sum_{n\ge1}a_n$: it is the sequence of
+partial sums, and it is the series that "converges" or "diverges". The sum
+is written $\sum_{n=1}^\infty a_n$, and only once the series is known to
+converge; never "$\sum_{n=1}^\infty a_n$ converges". For non-negative terms
+$\sum_{n=1}^\infty a_n$ is always defined, in $[0,\infty]$, and
+$\sum_{n=1}^\infty a_n<\infty$ means that the series converges. A sum over an
+index set ($\sum_{i\in I}u_i$) is a family sum, Section `series:sec:summable`.
+
 Where the textbooks use other symbols, the chapter that introduces a notion
 gives the translation once.
 

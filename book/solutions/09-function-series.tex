@@ -44,7 +44,8 @@ $f_n(\frac1n)=1>\frac{n-1}n=f_{n-1}(\frac1n)$, and $f_n(\frac1{n-1})=\frac{n-2}{
 
 % ---------------------------------------------------------------------
 \solution{function-series:exr:m-test}
-\emph{First series.} On $[-1,1]$, $\abs{\frac{x^n}{n^2}}\le\frac1{n^2}$, and $\sum\frac1{n^2}<\infty$; by the
+\emph{First series.} On $[-1,1]$, $\abs{\frac{x^n}{n^2}}\le\frac1{n^2}$,
+and $\sum_{n=1}^\infty\frac1{n^2}<\infty$; by the
 $M$-test and Theorem~\ref*{book-function-series:thm:continuity}, the sum is
 continuous.
 
@@ -80,7 +81,8 @@ divergence.
 $(2n+1)^{-1/(2n+1)}\to1$. Hence $\limsup\abs{a_k}^{1/k}=1$, and $R=1$.
 
 \emph{Derivative.} By Theorem~\ref*{book-function-series:thm:power-derivative},
-for $\abs x<1$, $T'(x)=\sum_{n\ge0}(-1)^nx^{2n}=\frac1{1+x^2}$, a geometric series with ratio
+for $\abs x<1$, $T'(x)=\sum_{n=0}^\infty(-1)^nx^{2n}=\frac1{1+x^2}$,
+a geometric series with ratio
 $-x^2$.
 
 \emph{At $1$.} $\sum\frac{(-1)^n}{2n+1}$ converges by the alternating series test, so by
@@ -143,5 +145,5 @@ Theorem~\ref*{book-function-series:thm:integral} (applied on that interval,
 with the sign convention for $x<0$),
 \[
   \int_0^x\frac{\dd t}{1-t}=\lim_N\int_0^xs_N=\lim_N\sum_{n=0}^N\frac{x^{n+1}}{n+1}
-  =\sum_{n\ge1}\frac{x^n}n .
+  =\sum_{n=1}^\infty\frac{x^n}n .
 \]

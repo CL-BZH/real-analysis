@@ -14,7 +14,8 @@ for $N\ge3$
 \]
 \emph{Bound.} For $n\ge2$, $\frac1{n^2}\le\frac1{n(n-1)}$, so by comparison
 \[
-  \sum_{n\ge1}\frac1{n^2}\le1+\sum_{n\ge2}\frac1{(n-1)n}=1+\sum_{m\ge1}\frac1{m(m+1)}=2.
+  \sum_{n=1}^\infty\frac1{n^2}\le1+\sum_{n=2}^\infty\frac1{(n-1)n}
+  =1+\sum_{m=1}^\infty\frac1{m(m+1)}=2.
 \]
 
 % ---------------------------------------------------------------------
@@ -77,7 +78,8 @@ $\sum\frac1n$ diverges.
 (b) $0\le a_nb_n\le\frac12(a_n^2+b_n^2)$, and the right side is the general term
 of a convergent series (Proposition~\ref*{book-series:prop:linear}); apply
 comparison. For the last claim, take $\sqrt{a_n}$ and $\frac1n$ in place of
-$a_n$ and $b_n$: $\sum(\sqrt{a_n})^2=\sum a_n$ and $\sum\frac1{n^2}$ converge.
+$a_n$ and $b_n$: the series $\sum(\sqrt{a_n})^2$, which is $\sum a_n$, and
+$\sum\frac1{n^2}$ converge.
 
 % ---------------------------------------------------------------------
 \solution{series:exr:dirichlet}
@@ -105,15 +107,19 @@ gives $\abs{S-s_m}\le a_{m+1}$, which is the alternating series test in full.
 For $k\ge2$, $\frac1{k(k+1)}<\frac1{k^2}<\frac1{k(k-1)}$. Summing over $k>n$ and
 telescoping as in Exercise~\ref*{book-series:exr:telescoping},
 \[
-  \sum_{k>n}\frac1{k(k+1)}=\frac1{n+1},\qquad\sum_{k>n}\frac1{k(k-1)}=\frac1n .
+  \sum_{k=n+1}^\infty\frac1{k(k+1)}=\frac1{n+1},\qquad
+  \sum_{k=n+1}^\infty\frac1{k(k-1)}=\frac1n .
 \]
 The comparison test gives $\le$ at both ends; the inequalities are strict
-because, for instance, $\sum_{k>n}\bigl(\frac1{k^2}-\frac1{k(k+1)}\bigr)$ is a
+because, for instance,
+$\sum_{k\ge n+1}\bigl(\frac1{k^2}-\frac1{k(k+1)}\bigr)$ is a
 convergent series of positive terms, so its sum is positive.
 
 % ---------------------------------------------------------------------
 \solution{series:exr:rearrange}
-\emph{Step 1: two convergent series.} Let $S=\sum_{n\ge1}\frac{(-1)^{n+1}}n$. By
+\emph{Step 1: two convergent series.} The
+series $\sum\frac{(-1)^{n+1}}n$ converges
+(alternating series test); let $S=\sum_{n=1}^\infty\frac{(-1)^{n+1}}n$. By
 linearity, $\frac12S=\frac12-\frac14+\frac16-\frac18+\cdots$. Inserting a $0$
 before each term gives the series
 $0+\frac12+0-\frac14+0+\frac16+0-\frac18+\cdots$, whose partial sums are
@@ -169,7 +175,7 @@ $\sum_{k=1}^nd_k10^{-k}=\sum_{k=1}^n\bigl(m_k10^{-k}-m_{k-1}10^{-(k-1)}\bigr)=m_
 Since $x-10^{-n}<m_n10^{-n}\le x$, the partial sums tend to $x$.
 
 (b) The partial sums increase and are at most
-$\sum_{k\ge1}9\cdot10^{-k}=1$; they converge to a limit in $[0,1]$.
+$\sum_{k=1}^\infty9\cdot10^{-k}=1$; they converge to a limit in $[0,1]$.
 
 (c) \emph{Rational $\Rightarrow$ eventually periodic.} Let $x=\frac pq$ and
 $r_k=10^kx-m_k\in[0,1)$. Then $r_k=\frac{10^kp-qm_k}q$ is one of
@@ -183,10 +189,11 @@ $r_i=r_j$ with $i<j$; then the digits from position $i+1$ on repeat with
 period $j-i$.
 
 \emph{Eventually periodic $\Rightarrow$ rational.} Suppose $d_{k+p}=d_k$ for $k>m$.
-By (a), $y=10^mx-m_m=\sum_{k\ge1}d_{m+k}10^{-k}$. Splitting off the first $p$
+By (a), $y=10^mx-m_m=\sum_{k=1}^\infty d_{m+k}10^{-k}$.
+Splitting off the first $p$
 terms and using periodicity,
 \[
-  10^py=\sum_{k=1}^pd_{m+k}10^{p-k}+\sum_{j\ge1}d_{m+p+j}10^{-j}=D+y,
+  10^py=\sum_{k=1}^pd_{m+k}10^{p-k}+\sum_{j=1}^\infty d_{m+p+j}10^{-j}=D+y,
 \]
 where $D$ is an integer. Hence $y=\frac D{10^p-1}$ and $x=\frac{m_m+y}{10^m}$ are
 rational.
@@ -210,18 +217,24 @@ $\frac\eps{2L}$ in absolute value, so $\abs{s_n-S}<\frac\eps2+\frac\eps2=\eps$.
 \solution{series:exr:pairs}
 (a) The terms are non-negative. Summing by rows (Corollary~\ref*{book-series:cor:double}(i), with both indices shifted by one),
 \[
-  \sum_{(m,n)\in\N^2}\frac1{m^2n^2}=\sum_{m\ge1}\frac1{m^2}\Bigl(\sum_{n\ge1}\frac1{n^2}\Bigr)=\Bigl(\sum_{n\ge1}\frac1{n^2}\Bigr)^2 .
+  \sum_{(m,n)\in\N^2}\frac1{m^2n^2}
+  =\sum_{m=1}^\infty\frac1{m^2}\Bigl(\sum_{n=1}^\infty\frac1{n^2}\Bigr)
+  =\Bigl(\sum_{n=1}^\infty\frac1{n^2}\Bigr)^2 .
 \]
 
 (b) The diagonal $m+n=k$ ($k\ge2$) contains the $k-1$ pairs $(1,k-1),\dots,(k-1,1)$, all with term
 $k^{-s}$. By Theorem~\ref*{book-series:thm:blocks}(i) the sum of the family is
-$\sum_{k\ge2}(k-1)k^{-s}$. Since $\frac12k\le k-1\le k$ for $k\ge2$, this series converges if and only if
+$\sum_{k=2}^\infty(k-1)k^{-s}\in[0,\infty]$, which is finite if and only if
+the series $\sum_{k\ge2}(k-1)k^{-s}$ converges. Since
+$\frac12k\le k-1\le k$ for $k\ge2$, this series converges if and only if
 $\sum k^{1-s}$ does, that is, if and only if $s-1>1$ (Corollary~\ref*{book-series:cor:p-series};
 for $s\le1$ the terms do not even tend to $0$).
 
 (c) Cut $\Z$ into $\{0\}$, $\{1,2,\dots\}$ and $\{-1,-2,\dots\}$. For the absolute values,
-$\sum_{n\in\Z}\abs a^{\abs n}=1+2\sum_{n\ge1}\abs a^n=1+\frac{2\abs a}{1-\abs a}<\infty$, so the family is summable. By
-Theorem~\ref*{book-series:thm:blocks}(ii) its sum is $1+2\sum_{n\ge1}a^n=1+\frac{2a}{1-a}=\frac{1+a}{1-a}$.
+$\sum_{n\in\Z}\abs a^{\abs n}=1+2\sum_{n=1}^\infty\abs
+a^n=1+\frac{2\abs a}{1-\abs a}<\infty$, so the family is summable. By
+Theorem~\ref*{book-series:thm:blocks}(ii) its sum is
+$1+2\sum_{n=1}^\infty a^n=1+\frac{2a}{1-a}=\frac{1+a}{1-a}$.
 
 % ---------------------------------------------------------------------
 \solution{series:exr:monotone}
@@ -254,4 +267,5 @@ The first sum has finitely many terms, each tending to $0$, so the left side is 
   u^{(k)}_n=\frac{k(k-1)\cdots(k-n+1)}{n!}\cdot\frac{x^n}{k^n}=\frac{x^n}{n!}\prod_{j=0}^{n-1}\Bigl(1-\frac jk\Bigr)\to\frac{x^n}{n!}
 \]
 as $k\to\infty$, and $\abs{u^{(k)}_n}\le v_n=\frac{\abs x^n}{n!}$, which is summable (ratio test). By the binomial formula
-$\sum_nu^{(k)}_n=(1+\frac xk)^k$, and (a) gives the limit $\sum_n\frac{x^n}{n!}$.
+$\sum_{n=0}^\infty u^{(k)}_n=(1+\frac xk)^k$ (only the terms $n\le k$ are
+non-zero), and (a) gives the limit $\sum_{n=0}^\infty\frac{x^n}{n!}$.

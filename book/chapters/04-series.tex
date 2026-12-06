@@ -17,7 +17,7 @@ You will learn:
   \item the geometric series, the term test and the Cauchy criterion for
         series;
   \item comparison, condensation, root and ratio tests, and the $p$-series;
-  \item why $e=\sum\frac1{k!}$ and why $e$ is irrational;
+  \item why $e=\sum_{k=0}^\infty\frac1{k!}$ and why $e$ is irrational;
   \item absolute and conditional convergence, and the alternating series test;
   \item rearrangements (Riemann's theorem) and the Cauchy product;
   \item summable families: sums over any index set, without an order, which
@@ -35,25 +35,39 @@ $\limsup$, the Cauchy criterion.}
 
 \begin{definition}[Series]
 \label{series:def:series}
-Let $(a_n)$ be a sequence. The \emph{series} $\sum_{n=1}^\infty a_n$ is the
-sequence of \emph{partial sums} $s_n=a_1+\dots+a_n$. The series
-\emph{converges} to $S$, and we write $\sum_{n=1}^\infty a_n=S$, if $s_n\to S$;
-otherwise it \emph{diverges}. If $s_n\to\infty$ we write $\sum a_n=\infty$.
+Let $(a_n)_{n\ge1}$ be a sequence of real numbers. The \emph{series}
+$\sum a_n$, also written $\sum_{n\ge1}a_n$, is the sequence $(s_n)$ of its
+\emph{partial sums} $s_n=a_1+\dots+a_n$. The series \emph{converges} if
+$(s_n)$ converges, to a real number $S$; then $S$ is the \emph{sum} of the
+series, written $\sum_{n=1}^\infty a_n$ or $a_1+a_2+a_3+\cdots$. Otherwise
+the series \emph{diverges}.
 \end{definition}
 
-The symbol $\sum a_n$ thus stands both for the series and, when it converges,
-for its sum. Series starting at $n=0$ or elsewhere are treated in the same
-way; changing finitely many terms does not affect convergence (it changes
-the sum, of course). Indeed, for $n\ge N$,
-$s_n=s_{N-1}+\sum_{k=N}^na_k$, so $(s_n)$ converges if and only if the
-partial sums of the \emph{tail} $\sum_{k\ge N}a_k$ do, and then
-$\sum_{k\ge1}a_k=s_{N-1}+\sum_{k\ge N}a_k$; changing finitely many terms
-changes only $s_{N-1}$ for $N$ large.
+The two notations are kept apart. The series $\sum a_n$ always exists: it is
+a sequence. The sum $\sum_{n=1}^\infty a_n$ is a real number, and is written
+only once the series is known to converge; ``$\sum_{n=1}^\infty a_n$
+converges'' would use the number before knowing that it exists.
+
+There is one extension, for non-negative terms. If $a_n\ge0$ for all $n$,
+the partial sums increase, and we put
+$\sum_{n=1}^\infty a_n=\sup_ns_n\in[0,\infty]$. By
+\cref{sequences:thm:monotone}, this is the sum when the series converges,
+and it is $\infty$ exactly when the series diverges, in which case
+$s_n\to\infty$. So for non-negative terms, $\sum_{n=1}^\infty a_n<\infty$
+means that $\sum a_n$ converges.
+
+Series starting at $n=0$ or elsewhere are treated in the same way:
+$\sum_{n\ge0}a_n$ is the series and $\sum_{n=0}^\infty a_n$ its sum. Changing
+finitely many terms does not affect convergence (it changes the sum, of
+course). Indeed, for $n\ge N$, $s_n=s_{N-1}+\sum_{k=N}^na_k$, so $\sum a_n$
+converges if and only if its \emph{tail} $\sum_{k\ge N}a_k$ does, and then
+$\sum_{k=1}^\infty a_k=s_{N-1}+\sum_{k=N}^\infty a_k$; changing finitely many
+terms changes only $s_{N-1}$ for $N$ large.
 
 \begin{proposition}[Geometric series]
 \label{series:prop:geometric}
-For $\abs r<1$, $\sum_{n=0}^\infty r^n=\frac1{1-r}$. For $\abs r\ge1$ the series
-diverges.
+For $\abs r<1$ the series $\sum_{n\ge0}r^n$ converges, and
+$\sum_{n=0}^\infty r^n=\frac1{1-r}$. For $\abs r\ge1$ it diverges.
 \end{proposition}
 
 \begin{proof}
@@ -111,7 +125,8 @@ If $s_n\to S$, then also $s_{n-1}\to S$, so $a_n=s_n-s_{n-1}\to S-S=0$.
 
 \begin{example}[The harmonic series]
 \label{series:ex:harmonic}
-$\sum\frac1n=\infty$, although $\frac1n\to0$. Group the terms in blocks of
+$\sum_{n=1}^\infty\frac1n=\infty$: the series $\sum\frac1n$ diverges, although
+$\frac1n\to0$. Group the terms in blocks of
 lengths $1,2,4,8,\dots$:
 \[
   s_{2^k}=1+\tfrac12+\bigl(\tfrac13+\tfrac14\bigr)
@@ -130,7 +145,9 @@ convergence but, as the harmonic series shows, far from sufficient.
 
 \begin{proposition}[Linearity]
 \label{series:prop:linear}
-If $\sum a_n=A$ and $\sum b_n=B$, then $\sum(ca_n+b_n)=cA+B$ for every $c\in\R$.
+If $\sum a_n$ and $\sum b_n$ converge, then for every $c\in\R$ the series
+$\sum(ca_n+b_n)$ converges, and
+$\sum_{n=1}^\infty(ca_n+b_n)=c\sum_{n=1}^\infty a_n+\sum_{n=1}^\infty b_n$.
 \end{proposition}
 
 \begin{proof}
@@ -145,24 +162,28 @@ $\sum a_n,\sum b_n$; apply \cref{sequences:thm:algebra}.
 
 If $a_n\ge0$, the partial sums increase, so by \cref{sequences:thm:monotone}
 the series converges if and only if its partial sums are bounded; otherwise
-$\sum a_n=\infty$. All tests in this section rest on this remark.
+$\sum_{n=1}^\infty a_n=\infty$. All tests in this section rest on this
+remark.
 
 \begin{theorem}[Comparison test]
 \label{series:thm:comparison}
 Let $0\le a_n\le b_n$ for all $n$ (or for all $n$ from some point on).
 \begin{enumerate}
-  \item If $\sum b_n$ converges, so does $\sum a_n$, and $\sum a_n\le\sum b_n$ when the inequality holds
-        for all $n$.
+  \item If $\sum b_n$ converges, so does $\sum a_n$, and
+        $\sum_{n=1}^\infty a_n\le\sum_{n=1}^\infty b_n$ when the inequality
+        holds for all $n$.
   \item If $\sum a_n$ diverges, so does $\sum b_n$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(i) The partial sums satisfy $s_n\le t_n\le\sum b_k$, so $(s_n)$ is bounded and
+(i) The partial sums satisfy
+$s_n\le t_n\le\sum_{k=1}^\infty b_k$, so $(s_n)$ is bounded and
 converges, and $\lim s_n\le\lim t_n$ by \cref{sequences:thm:order}. (ii) is
 the contrapositive of (i). If the inequality only holds for $n\ge N$, apply
 this to the tails starting at $N$; a series converges if and only if its tail does, and only
-$\sum_{n\ge N}a_n\le\sum_{n\ge N}b_n$ survives (for instance $a_1=5$, $b_1=0$ and all other terms $0$).
+$\sum_{n=N}^\infty a_n\le\sum_{n=N}^\infty b_n$ survives
+(for instance $a_1=5$, $b_1=0$ and all other terms $0$).
 \end{proof}
 
 \begin{corollary}[Limit comparison test]
@@ -179,8 +200,8 @@ for $n\ge N$. Apply \cref{series:thm:comparison} to each inequality, with
 
 \begin{theorem}[Cauchy condensation test]
 \label{series:thm:condensation}
-Let $(a_n)$ be decreasing with $a_n\ge0$. Then $\sum_{n=1}^\infty a_n$ converges if
-and only if $\sum_{k=0}^\infty2^ka_{2^k}$ converges.
+Let $(a_n)$ be decreasing with $a_n\ge0$. Then $\sum a_n$ converges if
+and only if $\sum_{k\ge0}2^ka_{2^k}$ converges.
 \end{theorem}
 
 \begin{proof}
@@ -315,8 +336,8 @@ quotient of the terms tends to $1$).
 
 \begin{proposition}[$e$ as a series]
 \label{series:prop:e}
-$e=\sum_{k=0}^\infty\frac1{k!}$, and $0<e-\sum_{k=0}^n\frac1{k!}<\frac1{n\cdot n!}$ for
-$n\ge1$.
+The series $\sum_{k\ge0}\frac1{k!}$ converges, $e=\sum_{k=0}^\infty\frac1{k!}$,
+and $0<e-\sum_{k=0}^n\frac1{k!}<\frac1{n\cdot n!}$ for $n\ge1$.
 \end{proposition}
 
 \begin{proof}
@@ -372,7 +393,7 @@ $\sum a_n$ \emph{converges absolutely} if $\sum\abs{a_n}$ converges, and
 \begin{theorem}[Absolute convergence implies convergence]
 \label{series:thm:absolute}
 If $\sum\abs{a_n}$ converges, so does $\sum a_n$, and
-$\abs{\sum a_n}\le\sum\abs{a_n}$.
+$\abs{\sum_{n=1}^\infty a_n}\le\sum_{n=1}^\infty\abs{a_n}$.
 \end{theorem}
 
 \begin{proof}
@@ -388,8 +409,9 @@ by letting $n\to\infty$.
 \begin{theorem}[Alternating series test]
 \label{series:thm:alternating}
 Let $(a_n)$ be decreasing with $a_n\to0$ (so $a_n\ge0$). Then
-$\sum_{n=1}^\infty(-1)^{n+1}a_n=a_1-a_2+a_3-\cdots$ converges, and its sum $S$
-satisfies $\abs{S-s_n}\le a_{n+1}$ for every $n$.
+the series $\sum(-1)^{n+1}a_n$ converges, and its sum
+$S=\sum_{n=1}^\infty(-1)^{n+1}a_n=a_1-a_2+a_3-\cdots$ satisfies
+$\abs{S-s_n}\le a_{n+1}$ for every $n$.
 \end{theorem}
 
 \begin{proof}
@@ -443,14 +465,14 @@ The alternating harmonic series $\sum\frac{(-1)^{n+1}}n$ converges by
 
 \begin{definition}[Rearrangement]
 \label{series:def:rearrangement}
-A \emph{rearrangement} of $\sum a_n$ is a series $\sum_{k=1}^\infty a_{f(k)}$, where
+A \emph{rearrangement} of $\sum a_n$ is a series $\sum_ka_{f(k)}$, where
 $f\colon\N\to\N$ is a bijection.
 \end{definition}
 
 \begin{theorem}[Rearranging absolutely convergent series]
 \label{series:thm:rearrange-absolute}
-If $\sum a_n$ converges absolutely to $S$, every rearrangement converges
-absolutely to $S$.
+If $\sum a_n$ converges absolutely, every rearrangement converges
+absolutely, and has the same sum $S=\sum_{n=1}^\infty a_n$.
 \end{theorem}
 
 \begin{proof}
@@ -462,13 +484,13 @@ $f(1),\dots,f(m)$ are distinct, so $\sum_{k\le m}\abs{b_k}\le\sum_{j=1}^\infty\a
 The partial sums of $\sum\abs{b_k}$ are bounded.
 
 \emph{Step 2: a small tail.} Let $\eps>0$. Choose $N$ with
-$\sum_{j>N}\abs{a_j}<\frac\eps2$; then also
-$\abs{S-s_N}\le\sum_{j>N}\abs{a_j}<\frac\eps2$.
+$\sum_{j=N+1}^\infty\abs{a_j}<\frac\eps2$; then also
+$\abs{S-s_N}\le\sum_{j=N+1}^\infty\abs{a_j}<\frac\eps2$.
 
 \emph{Step 3: wait until $a_1,\dots,a_N$ have appeared.} Let
 $M=\max\{f^{-1}(1),\dots,f^{-1}(N)\}$. For $m\ge M$, the sum $t_m$ contains
 $a_1,\dots,a_N$, so $t_m-s_N$ is a sum of distinct terms $a_j$ with $j>N$, and
-$\abs{t_m-s_N}\le\sum_{j>N}\abs{a_j}<\frac\eps2$.
+$\abs{t_m-s_N}\le\sum_{j=N+1}^\infty\abs{a_j}<\frac\eps2$.
 
 \emph{Step 4: conclude.} For $m\ge M$, $\abs{t_m-S}\le\abs{t_m-s_N}+\abs{s_N-S}<\eps$.
 \end{proof}
@@ -550,13 +572,14 @@ $n$.
 
 \begin{theorem}[Cauchy product]
 \label{series:thm:cauchy-product}
-Let $\sum_{n\ge0}a_n=A$ and $\sum_{n\ge0}b_n=B$ converge absolutely, and put
-$c_n=\sum_{i=0}^na_ib_{n-i}$. Then $\sum_{n\ge0}c_n$ converges absolutely to $AB$.
+Let $\sum_{n\ge0}a_n$ and $\sum_{n\ge0}b_n$ converge absolutely, with sums
+$A$ and $B$, and put $c_n=\sum_{i=0}^na_ib_{n-i}$. Then $\sum_{n\ge0}c_n$
+converges absolutely, and $\sum_{n=0}^\infty c_n=AB$.
 \end{theorem}
 
 \begin{proof}
 Let $A_N,B_N,C_N$ be the partial sums up to index $N$, and
-$\alpha=\sum\abs{a_i}$, $\beta=\sum\abs{b_j}$.
+$\alpha=\sum_{i=0}^\infty\abs{a_i}$, $\beta=\sum_{j=0}^\infty\abs{b_j}$.
 
 \emph{Step 1: absolute convergence.}
 $\sum_{n\le N}\abs{c_n}\le\sum_{i+j\le N}\abs{a_i}\abs{b_j}\le\alpha\beta$.
@@ -564,10 +587,11 @@ $\sum_{n\le N}\abs{c_n}\le\sum_{i+j\le N}\abs{a_i}\abs{b_j}\le\alpha\beta$.
 \emph{Step 2: square minus triangle.} $A_NB_N$ is the sum of $a_ib_j$ over the
 square $0\le i,j\le N$, and $C_N$ over the triangle $i+j\le N$
 (\cref{series:fig:cauchy-product}). The difference is a sum over pairs with
-$i,j\le N$ and $i+j>N$; for these, $i>\frac N2$ or $j>\frac N2$. Hence
+$i,j\le N$ and $i+j>N$; for these, $i\ge K$ or $j\ge K$, where $K$ is the
+least integer $>\frac N2$. Hence
 \[
-  \abs{A_NB_N-C_N}\le\Bigl(\sum_{i>N/2}\abs{a_i}\Bigr)\beta
-  +\alpha\Bigl(\sum_{j>N/2}\abs{b_j}\Bigr).
+  \abs{A_NB_N-C_N}\le\Bigl(\sum_{i=K}^\infty\abs{a_i}\Bigr)\beta
+  +\alpha\Bigl(\sum_{j=K}^\infty\abs{b_j}\Bigr).
 \]
 \emph{Step 3: conclude.} The tails tend to $0$ as $N\to\infty$, so
 $C_N-A_NB_N\to0$, and $C_N\to AB$.
@@ -596,11 +620,13 @@ all have $i>\frac N2$ or $j>\frac N2$.}
 \begin{mlthread}[Discounting and step sizes]
 Two series run through reinforcement learning and stochastic optimisation.
 The discounted return $\sum_{t\ge0}\gamma^tr_t$ with rewards $\abs{r_t}\le R$ and
-$0\le\gamma<1$ converges absolutely by comparison with $R\sum\gamma^t=\frac R{1-\gamma}$,
+$0\le\gamma<1$ converges absolutely by comparison with $\sum R\gamma^t$, whose
+sum is $\frac R{1-\gamma}$,
 which is why the discount factor is there. And the Robbins--Monro conditions
 for stochastic gradient descent ask the step sizes $\eta_t>0$ to satisfy
-$\sum\eta_t=\infty$ (the iterates can travel any distance) and
-$\sum\eta_t^2<\infty$ (the accumulated noise stays bounded); $\eta_t=\frac1t$ is
+$\sum_{t=1}^\infty\eta_t=\infty$ (the iterates can travel any distance) and
+$\sum_{t=1}^\infty\eta_t^2<\infty$ (the accumulated
+noise stays bounded); $\eta_t=\frac1t$ is
 the textbook choice, by \cref{series:ex:harmonic,series:cor:p-series}.
 \end{mlthread}
 
@@ -700,12 +726,14 @@ Let $I$ be countably infinite and $\varphi\colon\N\to I$ a bijection.
 \begin{proof}
 (i) \emph{Step 1: $\le$ one way.} Each partial sum $\sum_{n\le N}u_{\varphi(n)}$ is the sum over the finite set
 $\varphi(\{1,\dots,N\})$, so it is at most $\sum_Iu_i$. Letting $N\to\infty$,
-$\sum_nu_{\varphi(n)}\le\sum_Iu_i$.
+$\sum_{n=1}^\infty u_{\varphi(n)}\le\sum_Iu_i$.
 
 \emph{Step 2: $\le$ the other way.} For $J=\emptyset$ the sum is $0$. A
 non-empty finite $J\subseteq I$ is contained in
-$\varphi(\{1,\dots,N\})$ for $N=\max\varphi^{-1}(J)$, so $\sum_Ju_i\le\sum_{n\le N}u_{\varphi(n)}\le\sum_nu_{\varphi(n)}$. Taking
-the supremum over $J$ gives $\sum_Iu_i\le\sum_nu_{\varphi(n)}$.
+$\varphi(\{1,\dots,N\})$ for $N=\max\varphi^{-1}(J)$, so
+$\sum_Ju_i\le\sum_{n\le N}u_{\varphi(n)}\le\sum_{n=1}^\infty u_{\varphi(n)}$.
+Taking the supremum over $J$ gives
+$\sum_Iu_i\le\sum_{n=1}^\infty u_{\varphi(n)}$.
 
 (ii) Apply (i) to $\abs{u_i}$.
 \end{proof}
@@ -775,7 +803,8 @@ particular the series has the same sum for every enumeration.
 The equivalence is \cref{series:thm:enumeration}(ii). The two series $\sum u^+_{\varphi(n)}$
 and $\sum u^-_{\varphi(n)}$ converge, so by the algebra of limits and
 \cref{series:thm:enumeration}(i),
-$\sum_nu_{\varphi(n)}=\sum_nu^+_{\varphi(n)}-\sum_nu^-_{\varphi(n)}=\sum_Iu^+_i-\sum_Iu^-_i$.
+$\sum_{n=1}^\infty u_{\varphi(n)}=\sum_{n=1}^\infty u^+_{\varphi(n)}
+-\sum_{n=1}^\infty u^-_{\varphi(n)}=\sum_Iu^+_i-\sum_Iu^-_i$.
 \end{proof}
 
 This recovers \cref{series:thm:rearrange-absolute}: two rearrangements of an
@@ -794,7 +823,7 @@ the partial sum $s_{2M}$ of the alternating harmonic series. These increase
 from $s_2=\frac12$ (Step~1 of the proof of \cref{series:thm:alternating}), so
 they do not tend to $0$ (their limit is $\log2$,
 \cref{function-series:ex:log2}). On the other hand $(\frac1{1+n^2})_{n\in\Z}$
-is summable: its finite sums are at most $1+2\sum_{n\ge1}\frac1{n^2}$.
+is summable: its finite sums are at most $1+2\sum_{n=1}^\infty\frac1{n^2}$.
 The symmetric sums are those of Fourier series
 (\cref{ch:fourier}); they converge in cases where the family is not
 summable, exactly as a series can converge without converging absolutely.
@@ -835,9 +864,20 @@ $\sum_Ks_k=\sum_K\sum_{I_k}u_i^+-\sum_K\sum_{I_k}u_i^-=\sum_Iu_i^+-\sum_Iu_i^-=\
 \label{series:cor:double}
 Let $\N_0=\{0,1,2,\dots\}$ and let $(a_{mn})_{(m,n)\in\N_0^2}$ be real numbers.
 \begin{enumerate}
-  \item If $a_{mn}\ge0$, then $\sum_m\sum_na_{mn}=\sum_n\sum_ma_{mn}=\sum_{(m,n)\in\N_0^2}a_{mn}$, in $[0,\infty]$.
-  \item If $\sum_m\sum_n\abs{a_{mn}}<\infty$, the family is summable, and the two iterated sums and the
-        sum by diagonals $\sum_k\sum_{m+n=k}a_{mn}$ all equal $\sum_{(m,n)\in\N_0^2}a_{mn}$.
+  \item If $a_{mn}\ge0$, then
+        $\sum_{m=0}^\infty\sum_{n=0}^\infty
+        a_{mn}=\sum_{n=0}^\infty\sum_{m=0}^\infty a_{mn}
+        =\sum_{(m,n)\in\N_0^2}a_{mn}$, in $[0,\infty]$.
+  \item If $\sum_{m=0}^\infty\sum_{n=0}^\infty\abs{a_{mn}}<\infty$,
+  the family is
+        summable. Every row series $\sum_na_{mn}$ and every column series
+        $\sum_ma_{mn}$ converges absolutely; so do the series of the row
+        sums, of the column sums, and of the diagonal sums
+        $\sum_{m+n=k}a_{mn}$; and the three sums
+        $\sum_{m=0}^\infty\sum_{n=0}^\infty a_{mn}$,
+        $\sum_{n=0}^\infty\sum_{m=0}^\infty a_{mn}$ and
+        $\sum_{k=0}^\infty\sum_{m+n=k}a_{mn}$ all equal
+        $\sum_{(m,n)\in\N_0^2}a_{mn}$.
 \end{enumerate}
 \end{corollary}
 
@@ -851,15 +891,20 @@ indexed by $\N_0$, which is enumerated by $n\mapsto n-1$), and the diagonals are
 \end{proof}
 
 For the Cauchy product (\cref{series:thm:cauchy-product}) this gives a second
-proof: the family $(a_mb_n)$ is summable because $\sum_m\sum_n\abs{a_m}\abs{b_n}=\sum\abs{a_m}\sum\abs{b_n}$; its
-row sums give $\sum_ma_mB=AB$ and its diagonal sums give $\sum_kc_k$.
+proof: the family $(a_mb_n)$ is summable because
+$\sum_{m=0}^\infty\sum_{n=0}^\infty\abs{a_m}\abs{b_n}
+=\sum_{m=0}^\infty\abs{a_m}\cdot\sum_{n=0}^\infty\abs{b_n}<\infty$; its row
+sums give $\sum_{m=0}^\infty a_mB=AB$ and its diagonal sums give
+$\sum_{k=0}^\infty c_k$.
 
 \begin{pitfall}[Iterated sums of a non-summable family]
 \label{series:pit:double}
 Let $a_{mm}=1$ and $a_{m,m+1}=-1$ for $m\ge0$, and $a_{mn}=0$ otherwise
-(\cref{series:fig:double}). Each row sums to $1-1=0$, so $\sum_m\sum_na_{mn}=0$. Column $0$
-sums to $1$ and every other column to $-1+1=0$, so $\sum_n\sum_ma_{mn}=1$. Nothing is
-wrong with \cref{series:cor:double}: $\sum\abs{a_{mn}}=\infty$, the family is not summable, and
+(\cref{series:fig:double}). Each row sums to $1-1=0$, so
+$\sum_{m=0}^\infty\sum_{n=0}^\infty a_{mn}=0$. Column $0$ sums to $1$ and
+every other column to $-1+1=0$, so $\sum_{n=0}^\infty\sum_{m=0}^\infty
+a_{mn}=1$. Nothing is wrong with \cref{series:cor:double}:
+$\sum_{(m,n)\in\N_0^2}\abs{a_{mn}}=\infty$, the family is not summable, and
 its ``sum'' depends on the order, as for a conditionally convergent series.
 \end{pitfall}
 
@@ -929,13 +974,16 @@ Sections~14--16; Zorich, Section~3.1.4.
 
 \begin{chaptersummary}
 \begin{itemize}
-  \item $\sum a_n=S$ means that the partial sums tend to $S$. The geometric
-        series $\sum r^n$ converges to $\frac1{1-r}$ iff $\abs r<1$; the term test and
-        the Cauchy criterion hold.
+  \item The series $\sum a_n$ is the sequence of its partial sums; when they
+        tend to a real number, that number is the sum
+        $\sum_{n=1}^\infty a_n$. The geometric series $\sum r^n$ converges,
+        to $\frac1{1-r}$, iff $\abs r<1$; the term test and the Cauchy
+        criterion hold.
   \item For $a_n\ge0$, convergence means bounded partial sums; comparison and
-        condensation give $\sum n^{-p}<\infty$ iff $p>1$.
+        condensation give $\sum_{n=1}^\infty n^{-p}<\infty$ iff $p>1$.
   \item The root and ratio tests compare with a geometric series. They give
-        $e=\sum\frac1{k!}$, and the tail estimate shows $e\notin\Q$.
+        $e=\sum_{k=0}^\infty\frac1{k!}$,
+        and the tail estimate shows $e\notin\Q$.
   \item Absolute convergence implies convergence; alternating series with
         decreasing terms tending to $0$ converge, with error at most the
         first omitted term.
@@ -955,7 +1003,7 @@ Sections~14--16; Zorich, Section~3.1.4.
 \begin{exercise}[Telescoping]
 \label{series:exr:telescoping}
 Find the sums of $\sum_{n\ge1}\frac1{n(n+1)}$ and $\sum_{n\ge2}\frac1{n^2-1}$. Deduce
-that $\sum\frac1{n^2}\le2$.
+that $\sum_{n=1}^\infty\frac1{n^2}\le2$.
 \end{exercise}
 
 \begin{exercise}[Which converge?]
@@ -1000,7 +1048,7 @@ test.
 
 \begin{exercise}[Tails of $\sum1/n^2$]
 \label{series:exr:tail}
-Show that $\frac1{n+1}<\sum_{k>n}\frac1{k^2}<\frac1n$ for $n\ge1$.
+Show that $\frac1{n+1}<\sum_{k=n+1}^\infty\frac1{k^2}<\frac1n$ for $n\ge1$.
 \hint{compare $\frac1{k^2}$ with $\frac1{k(k+1)}$ and $\frac1{k(k-1)}$.}
 \end{exercise}
 
@@ -1026,7 +1074,8 @@ $\abs{c_n}\ge\sum_{i=0}^n\frac2{n+2}$ using $\sqrt{(i+1)(n-i+1)}\le\frac{n+2}2$.
 \begin{exercise}[Decimal expansions]
 \label{series:exr:decimal}
 Let $x\in[0,1)$. Define $d_k=\floor{10^kx}-10\floor{10^{k-1}x}$ for $k\ge1$.
-(a) Show that $d_k\in\{0,1,\dots,9\}$ and that $x=\sum_{k\ge1}d_k10^{-k}$.
+(a) Show that $d_k\in\{0,1,\dots,9\}$, that $\sum_{k\ge1}d_k10^{-k}$
+converges and that $x=\sum_{k=1}^\infty d_k10^{-k}$.
 (b) Show conversely that every series $\sum d_k10^{-k}$ with digits in
 $\{0,\dots,9\}$ converges to a point of $[0,1]$.
 (c) Show that $x$ is rational if and only if its digit sequence is
@@ -1045,7 +1094,9 @@ brackets preserves convergence.
 
 \begin{exercise}[Summing over pairs]
 \label{series:exr:pairs}
-(a) Show that $\sum_{(m,n)\in\N^2}\frac1{m^2n^2}=\bigl(\sum_{n\ge1}\frac1{n^2}\bigr)^2$ (here $\N=\{1,2,\dots\}$).
+(a) Show that
+$\sum_{(m,n)\in\N^2}\frac1{m^2n^2}=\bigl(\sum_{n=1}^\infty\frac1{n^2}\bigr)^2$
+(here $\N=\{1,2,\dots\}$).
 (b) For rational $s$, show that $\bigl(\frac1{(m+n)^s}\bigr)_{(m,n)\in\N^2}$ is summable if and only if $s>2$.
 \hint{cut $\N^2$ into the diagonals $m+n=k$.}
 (c) For $\abs a<1$, show that $(a^{\abs n})_{n\in\Z}$ is summable with sum $\frac{1+a}{1-a}$.
@@ -1063,5 +1114,5 @@ Let $u^{(k)}_i\to u_i$ for each $i\in I$, and suppose $\abs{u^{(k)}_i}\le v_i$ f
 (a) Show that $\sum_{i\in I}u^{(k)}_i\to\sum_{i\in I}u_i$ (Tannery's theorem). \hint{split $I$ into a finite
 set and a set on which $\sum v_i<\eps$.}
 (b) Apply it to $u^{(k)}_n=\binom kn\frac{x^n}{k^n}$ for $n\le k$ and $u^{(k)}_n=0$ for $n>k$ to show that
-$\bigl(1+\frac xk\bigr)^k\to\sum_{n\ge0}\frac{x^n}{n!}$ for every real $x$.
+$\bigl(1+\frac xk\bigr)^k\to\sum_{n=0}^\infty\frac{x^n}{n!}$ for every real $x$.
 \end{exercise}

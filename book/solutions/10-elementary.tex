@@ -81,10 +81,12 @@ $3<\pi<3.2$.
 % ---------------------------------------------------------------------
 \solution{elementary:exr:log2}
 Replacing $x$ by $-x$ in Theorem~\ref*{book-elementary:thm:log}(iv), for $\abs x<1$,
-$\log(1-x)=-\sum_{n\ge1}\frac{x^n}n$. At $x=\frac12$: $\log2=-\log\frac12=\sum_{n\ge1}\frac1{n2^n}$.
+$\log(1-x)=-\sum_{n=1}^\infty\frac{x^n}n$. At $x=\frac12$:
+$\log2=-\log\frac12=\sum_{n=1}^\infty\frac1{n2^n}$.
 
 \emph{Speed.} The tail after $N$ terms is
-$\sum_{n>N}\frac1{n2^n}\le\frac1{N+1}\sum_{n>N}2^{-n}=\frac1{(N+1)2^N}$, below $10^{-6}$ for $N=16$. For
+$\sum_{n=N+1}^\infty\frac1{n2^n}\le\frac1{N+1}\sum_{n=N+1}^\infty2^{-n}
+=\frac1{(N+1)2^N}$, below $10^{-6}$ for $N=16$. For
 the alternating series the error after $N$ terms is at most $\frac1{N+1}$ and in fact about $\frac1{2N}$,
 which needs of the order of a million terms. The new series is far better.
 
@@ -95,7 +97,8 @@ which needs of the order of a million terms. The new series is far better.
 \emph{Derivatives.} $(e^{-x})'=-e^{-x}$, so $\sinh'=\cosh$ and $\cosh'=\sinh$.
 
 \emph{Series.} Averaging the series of $e^x$ and $e^{-x}$:
-$\cosh x=\sum_{n\ge0}\frac{x^{2n}}{(2n)!}$ and $\sinh x=\sum_{n\ge0}\frac{x^{2n+1}}{(2n+1)!}$.
+$\cosh x=\sum_{n=0}^\infty\frac{x^{2n}}{(2n)!}$ and
+$\sinh x=\sum_{n=0}^\infty\frac{x^{2n+1}}{(2n+1)!}$.
 
 \emph{Inverse.} $\sinh'=\cosh>0$, and $\sinh x\to\pm\infty$ as $x\to\pm\infty$, so $\sinh$ is a
 bijection of $\R$. If $y=\sinh x$, then $e^{2x}-2ye^x-1=0$, a quadratic in $e^x>0$ whose

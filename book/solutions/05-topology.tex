@@ -123,13 +123,16 @@ $a_{n+1}$.
 \emph{Step 2: points of $C$.} Let $x\in C$. For each $n$, $x$ lies in exactly one
 interval of $C_n$ (they are disjoint), and these intervals are nested, so
 they are $J_n$ for some address $\sigma$. Then $a_n\le x\le a_n+3^{-n}$, so
-$x=\lim a_n=\sum t_k3^{-k}$ with $t_k\in\{0,2\}$.
+$x=\lim a_n=\sum_{k=1}^\infty t_k3^{-k}$ with $t_k\in\{0,2\}$.
 
-\emph{Step 3: the converse.} Let $x=\sum t_k3^{-k}$ with $t_k\in\{0,2\}$, and define
-$\sigma_k=\frac{t_k}2$. The tail satisfies $0\le\sum_{k>n}t_k3^{-k}\le2\sum_{k>n}3^{-k}=3^{-n}$,
+\emph{Step 3: the converse.} Let $x=\sum_{k=1}^\infty t_k3^{-k}$
+with $t_k\in\{0,2\}$, and define
+$\sigma_k=\frac{t_k}2$. The tail satisfies
+$0\le\sum_{k=n+1}^\infty t_k3^{-k}\le2\sum_{k=n+1}^\infty3^{-k}=3^{-n}$,
 so $x\in[a_n,a_n+3^{-n}]=J_n\subseteq C_n$ for all $n$, and $x\in C$.
 
-\emph{Step 4: $\frac14$.} $\sum_{j\ge1}2\cdot3^{-2j}=2\cdot\frac{1/9}{1-1/9}=\frac14$, with digits
+\emph{Step 4: $\frac14$.}
+$\sum_{j=1}^\infty2\cdot3^{-2j}=2\cdot\frac{1/9}{1-1/9}=\frac14$, with digits
 $0,2,0,2,\dots$; so $\frac14\in C$. The endpoints of intervals of $C_n$ have the form
 $\frac m{3^n}$ (Step~1), and $\frac14=\frac m{3^n}$ would give $3^n=4m$, which is
 impossible since $3^n$ is odd.
@@ -139,16 +142,18 @@ impossible since $3^n$ is odd.
 \emph{$\subseteq$.} $C\subseteq[0,1]$, so $C+C\subseteq[0,2]$.
 
 \emph{$\supseteq$.} Let $z\in[0,2]$. The point $\frac z2\in[0,1]$ has a ternary expansion
-$\frac z2=\sum s_k3^{-k}$ with $s_k\in\{0,1,2\}$: for $\frac z2<1$ this is
+$\frac z2=\sum_{k=1}^\infty s_k3^{-k}$ with
+$s_k\in\{0,1,2\}$: for $\frac z2<1$ this is
 Exercise~\ref*{book-series:exr:decimal}(a) with $10$ replaced by $3$, and
-$1=\sum2\cdot3^{-k}$. Write each digit as an average of two digits in $\{0,2\}$:
+$1=\sum_{k=1}^\infty2\cdot3^{-k}$. Write each
+digit as an average of two digits in $\{0,2\}$:
 \[
   0=\tfrac{0+0}2,\qquad1=\tfrac{2+0}2,\qquad2=\tfrac{2+2}2,
 \]
 that is $s_k=\frac{t_k+u_k}2$ with $t_k,u_k\in\{0,2\}$. Then
-$x=\sum t_k3^{-k}$ and $y=\sum u_k3^{-k}$ lie in $C$
+$x=\sum_{k=1}^\infty t_k3^{-k}$ and $y=\sum_{k=1}^\infty u_k3^{-k}$ lie in $C$
 (Exercise~\ref*{book-topology:exr:ternary}), and
-$x+y=\sum(t_k+u_k)3^{-k}=2\sum s_k3^{-k}=z$.
+$x+y=\sum_{k=1}^\infty(t_k+u_k)3^{-k}=2\sum_{k=1}^\infty s_k3^{-k}=z$.
 
 % ---------------------------------------------------------------------
 \solution{topology:exr:nowhere-dense}

@@ -153,7 +153,8 @@ $\abs{f(x)-f(y)}=\abs{f(x')-f(y')}<\eps$.
 % ---------------------------------------------------------------------
 \solution{continuity:exr:jumps}
 \emph{Well defined and increasing.} The sum is over a subset of the terms of
-$\sum2^{-n}=1$; its partial sums are bounded, so it converges. For $x<y$,
+the series $\sum2^{-n}$, whose sum is $\sum_{n=1}^\infty2^{-n}=1$; it is a sum
+of non-negative terms bounded by $1$, so it is finite. For $x<y$,
 $f(y)-f(x)=\sum_{n:\,x\le c_n<y}2^{-n}\ge0$.
 
 \emph{Discontinuous at $c_k$.} For $y>c_k$, the index $k$ appears in
@@ -161,10 +162,11 @@ $f(y)-f(c_k)=\sum_{c_k\le c_n<y}2^{-n}$, so $f(y)-f(c_k)\ge2^{-k}$. Hence
 $f(c_k^+)\ge f(c_k)+2^{-k}$, and $f$ is not continuous at $c_k$.
 
 \emph{Continuous elsewhere.} Let $x\notin\{c_n\}$ and $\eps>0$. Choose $N$ with
-$\sum_{n>N}2^{-n}=2^{-N}<\eps$, and let $\delta>0$ be smaller than
+$\sum_{n=N+1}^\infty2^{-n}=2^{-N}<\eps$, and let $\delta>0$ be smaller than
 $\abs{x-c_1},\dots,\abs{x-c_N}$. If $\abs{y-x}<\delta$, then $\abs{f(y)-f(x)}$ is a sum of
 $2^{-n}$ over the $c_n$ lying between $x$ and $y$ (one endpoint included); none of
-$c_1,\dots,c_N$ is among them, so $\abs{f(y)-f(x)}\le\sum_{n>N}2^{-n}<\eps$.
+$c_1,\dots,c_N$ is among them, so
+$\abs{f(y)-f(x)}\le\sum_{n=N+1}^\infty2^{-n}<\eps$.
 
 With $(c_n)$ an enumeration of $\Q$, $f$ is increasing and discontinuous exactly
 on $\Q$ (a countable union of closed sets, in agreement with

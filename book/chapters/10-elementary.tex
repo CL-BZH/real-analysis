@@ -42,7 +42,9 @@ The series converges absolutely for every $x$
 $\infty$; by \cref{function-series:thm:power-derivative}, $E$ is differentiable,
 and differentiating term by term gives
 \[
-  E'(x)=\sum_{n\ge1}\frac{nx^{n-1}}{n!}=\sum_{n\ge0}\frac{x^n}{n!}=E(x),\qquad E(0)=1 .
+  E'(x)=\sum_{n=1}^\infty\frac{nx^{n-1}}{n!}
+  =\sum_{n=0}^\infty\frac{x^n}{n!}=E(x),
+  \qquad E(0)=1 .
 \]
 By \cref{derivative:exr:ode}, $E$ is the \emph{only} differentiable function
 with $f'=f$ and $f(0)=1$. Everything else follows.
@@ -69,7 +71,8 @@ $E'=E>0$ and $E''=E>0$: $E$ is strictly increasing and convex
 $E(-x)=\frac1{E(x)}\to0$. By the intermediate value theorem $E$ takes every value
 in $(0,\infty)$.
 
-(iv) $E(1)=\sum\frac1{n!}=e$ by \cref{series:prop:e}. By (i) and induction,
+(iv) $E(1)=\sum_{n=0}^\infty\frac1{n!}=e$ by
+\cref{series:prop:e}. By (i) and induction,
 $E(n)=e^n$ and $E(-n)=e^{-n}$. For $q=\frac mn$, $E(q)^n=E(m)=e^m$, and $E(q)>0$, so $E(q)$
 is the positive $n$-th root of $e^m$. So is $e^{m/n}=(e^{1/n})^m$, whose $n$-th power is $(e^{1/n})^{nm}=e^m$; by
 uniqueness of positive roots (\cref{real-numbers:thm:roots}), $E(q)=e^{m/n}$.
@@ -106,7 +109,8 @@ $\log\colon(0,\infty)\to\R$ is the inverse of $\exp\colon\R\to(0,\infty)$, which
         $(\log x)'=\frac1x$; it is concave.
   \item $\log(xy)=\log x+\log y$, $\log\frac1x=-\log x$, $\log1=0$, $\log e=1$.
   \item $\log x=\int_1^x\frac{\dd t}t$ for $x>0$.
-  \item $\log(1+x)=\sum_{n\ge1}\frac{(-1)^{n+1}}nx^n$ for $-1<x\le1$; in particular
+  \item for $-1<x\le1$ the series $\sum_{n\ge1}\frac{(-1)^{n+1}}nx^n$ converges
+        and $\log(1+x)=\sum_{n=1}^\infty\frac{(-1)^{n+1}}nx^n$; in particular
         $1-\frac12+\frac13-\frac14+\cdots=\log2$.
 \end{enumerate}
 \end{theorem}
@@ -309,7 +313,7 @@ $\tan=\frac{\sin}{\cos}$ is a strictly increasing bijection from $(-\frac\pi2,\f
 $\R$. Its inverse $\arctan$ is differentiable with
 $\arctan'x=\frac1{1+x^2}$, and
 \[
-  \arctan x=\sum_{n\ge0}\frac{(-1)^nx^{2n+1}}{2n+1}\quad(\abs x\le1),\qquad
+  \arctan x=\sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{2n+1}\quad(\abs x\le1),\qquad
   \frac\pi4=1-\frac13+\frac15-\frac17+\cdots .
 \]
 \end{theorem}
@@ -406,10 +410,12 @@ Chapter~11; Ross, Section~37; Zorich, Sections~5.5--5.6.
 
 \begin{chaptersummary}
 \begin{itemize}
-  \item $e^x=\sum\frac{x^n}{n!}$ is the unique solution of $f'=f$, $f(0)=1$; hence
+  \item $e^x=\sum_{n=0}^\infty\frac{x^n}{n!}$ is
+  the unique solution of $f'=f$, $f(0)=1$; hence
         $e^{x+y}=e^xe^y$, positivity, monotonicity, convexity and $e^x\gg x^k$.
   \item $\log$ is its inverse: $(\log x)'=\frac1x$, $\log x=\int_1^x\frac{\dd t}t$,
-        $\log(1+x)=\sum\frac{(-1)^{n+1}x^n}n$ and $\log2=1-\frac12+\frac13-\cdots$. Real powers are
+        $\log(1+x)=\sum_{n=1}^\infty\frac{(-1)^{n+1}x^n}n$
+        ($-1<x\le1$) and $\log2=1-\frac12+\frac13-\cdots$. Real powers are
         $a^x=e^{x\log a}$.
   \item $\sin,\cos$ are defined by series; $f''=-f$ gives the identities;
         $\frac\pi2$ is the first positive zero of $\cos$; $\arctan'x=\frac1{1+x^2}$ and
@@ -462,7 +468,8 @@ $\cos1.6<0$, and deduce that $3<\pi<3.2$.
 
 \begin{exercise}[Another series for $\log2$]
 \label{elementary:exr:log2}
-Show that $\log2=\sum_{n\ge1}\frac1{n2^n}$. \hint{$-\log(1-x)=\sum\frac{x^n}n$.} Which series
+Show that $\log2=\sum_{n=1}^\infty\frac1{n2^n}$.
+\hint{$-\log(1-x)=\sum_{n=1}^\infty\frac{x^n}n$.} Which series
 gives $\log2$ to six decimals with fewer terms, this one or $1-\frac12+\frac13-\cdots$?
 \end{exercise}
 

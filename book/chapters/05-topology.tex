@@ -413,7 +413,8 @@ at distance $<\eps$ from $x$, and at least one of them differs from $x$.
 
 \begin{intuition}
 The removed intervals have total length
-$\frac13+\frac29+\frac4{27}+\cdots=\frac13\sum_{k\ge0}(\frac23)^k=1$: in terms of length,
+$\frac13+\frac29+\frac4{27}+\cdots=\frac13\sum_{k=0}^\infty(\frac23)^k=1$:
+in terms of length,
 everything was removed. Yet uncountably many points remain, as many as in
 $[0,1]$. Points of $C$ are exactly those with a ternary expansion using only
 the digits $0$ and $2$ (\cref{topology:exr:ternary}); the address $\sigma$ above
@@ -680,14 +681,16 @@ $F$.
 \begin{exercise}[Ternary expansions]
 \label{topology:exr:ternary}
 Show that $x\in[0,1]$ lies in the Cantor set if and only if
-$x=\sum_{k\ge1}t_k3^{-k}$ with all $t_k\in\{0,2\}$. Deduce that $\frac14\in C$, although
+$x=\sum_{k=1}^\infty t_k3^{-k}$ with all
+$t_k\in\{0,2\}$. Deduce that $\frac14\in C$, although
 $\frac14$ is not an endpoint of any interval of any $C_n$.
 \end{exercise}
 
 \begin{exercise}[{$C+C=[0,2]$}]
 \label{topology:exr:cantor-sum}
 Show that $C+C=\{x+y:x,y\in C\}=[0,2]$. \hint{with \cref{topology:exr:ternary},
-$\frac12(C+C)$ is the set of $\sum s_k3^{-k}$ with $s_k\in\{0,1,2\}$.}
+$\frac12(C+C)$ is the set of the sums
+$\sum_{k=1}^\infty s_k3^{-k}$ with $s_k\in\{0,1,2\}$.}
 \end{exercise}
 
 \begin{exercise}[Nowhere dense sets]

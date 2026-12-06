@@ -601,8 +601,9 @@ exact dividing line is a notion of size.
 
 \begin{definition}[Measure zero]
 \label{integral:def:measure-zero}
-A set $A\subseteq\R$ has \emph{measure zero} if for every $\eps>0$ there are countably
-many open intervals $J_1,J_2,\dots$ covering $A$ with $\sum_n\abs{J_n}<\eps$.
+A set $A\subseteq\R$ has \emph{measure zero} if for every $\eps>0$ there is a
+sequence of open intervals $J_1,J_2,\dots$ (some of them possibly empty)
+covering $A$ with $\sum_{n=1}^\infty\abs{J_n}<\eps$.
 \end{definition}
 
 \begin{proposition}[Sets of measure zero]
@@ -615,7 +616,8 @@ zero has measure zero. The Cantor set has measure zero.
 \emph{Union.} Let $A=\bigcup_kA_k$ with each $A_k$ of measure zero, and $\eps>0$. Cover
 $A_k$ by open intervals of total length $<\frac\eps{2^k}$. All these intervals
 together (countably many) cover $A$. Their lengths form a family of non-negative numbers indexed by a
-countable set, whose sum is the sum of the block sums (\cref{series:thm:blocks}), hence $<\sum_k\frac\eps{2^k}=\eps$;
+countable set, whose sum is the sum of the block sums
+(\cref{series:thm:blocks}), hence $<\sum_{k=1}^\infty\frac\eps{2^k}=\eps$;
 by \cref{series:thm:enumeration} this is the total length along any enumeration of the intervals.
 
 \emph{Countable sets.} A point is covered by one interval of length $<\eps$; use
@@ -727,7 +729,8 @@ summable families of \cref{series:sec:summable} and the Lebesgue integral of
 \label{integral:prop:series-integral}
 Let $(a_n)_{n\ge0}$ be real numbers and $f(x)=a_{\floor x}$ for $x\ge0$, the step function equal to $a_n$
 on $[n,n+1)$. Then $\int_0^\infty f$ converges if and only if $\sum_{n\ge0}a_n$ converges, and then
-$\int_0^\infty f=\sum_{n\ge0}a_n$. Likewise $\int_0^\infty\abs f$ converges if and only if $\sum\abs{a_n}$ does.
+$\int_0^\infty f=\sum_{n=0}^\infty a_n$. Likewise
+$\int_0^\infty\abs f$ converges if and only if $\sum\abs{a_n}$ does.
 \end{proposition}
 
 \begin{proof}
@@ -774,7 +777,8 @@ integral converges conditionally, like the series.}
 \label{integral:ex:conditional}
 For $f(x)=\frac{(-1)^{\floor x}}{\floor x+1}$, \cref{integral:prop:series-integral} and the alternating
 harmonic series give $\int_0^\infty f=1-\frac12+\frac13-\cdots=\log2$
-(\cref{function-series:ex:log2}), while $\int_0^\infty\abs f=\sum\frac1{n+1}=\infty$. A continuous example is
+(\cref{function-series:ex:log2}), while $\int_0^\infty\abs
+f=\sum_{n=0}^\infty\frac1{n+1}=\infty$. A continuous example is
 $\int_1^\infty\frac{\sin x}x\dd x$ (\cref{elementary:exr:sinc}).
 \end{example}
 

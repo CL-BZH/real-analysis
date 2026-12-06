@@ -4,7 +4,8 @@
 \chaptersubtitle{Uniform convergence, power series and approximation}
 
 \begin{chapterintro}
-Functions are often defined as limits: $e^x=\sum\frac{x^n}{n!}$, Fourier series,
+Functions are often defined as limits:
+$e^x=\sum_{n=0}^\infty\frac{x^n}{n!}$, Fourier series,
 solutions of differential equations by iteration, neural networks of
 growing width. To know that such a limit is continuous, or to integrate and
 differentiate it term by term, the right notion of convergence is
@@ -252,7 +253,8 @@ differentiated term by term if the series of derivatives converges uniformly
 
 \begin{theorem}[Weierstrass $M$-test]
 \label{function-series:thm:m-test}
-If $\abs{f_n(x)}\le M_n$ for all $x\in A$ and $\sum M_n<\infty$, then $\sum f_n$ converges
+If $\abs{f_n(x)}\le M_n$ for all $x\in A$ and the
+series $\sum M_n$ converges, then $\sum f_n$ converges
 uniformly (and absolutely) on $A$.
 \end{theorem}
 
@@ -287,7 +289,8 @@ $\limsup\abs{a_nx^n}^{1/n}=\abs x\limsup\abs{a_n}^{1/n}=\frac{\abs x}R$
 diverges if $\abs x>R$.
 
 \emph{Step 2: uniformity.} For $r<R$ and $\abs x\le r$, $\abs{a_nx^n}\le\abs{a_n}r^n=M_n$, and
-$\sum M_n<\infty$ by Step~1. The $M$-test gives uniform convergence on $[-r,r]$, and
+$\sum M_n$ converges by Step~1. The $M$-test
+gives uniform convergence on $[-r,r]$, and
 \cref{function-series:thm:continuity} gives continuity there. Given
 $x\in(-R,R)$, choose $r$ with $\abs x<r<R$: the sum is continuous on
 $[-r,r]$, and $x$ is an interior point of $[-r,r]$, so the sum is
@@ -317,8 +320,10 @@ happen.}
 
 \begin{theorem}[Term-by-term differentiation]
 \label{function-series:thm:power-derivative}
-If $f(x)=\sum a_nx^n$ has radius $R>0$, then $f$ is differentiable on $(-R,R)$ with
-$f'(x)=\sum_{n\ge1}na_nx^{n-1}$, and this series also has radius $R$. Consequently $f$
+Let $\sum a_nx^n$ have radius $R>0$, and $f(x)=\sum_{n=0}^\infty a_nx^n$ for
+$\abs x<R$. Then the derived series $\sum_{n\ge1}na_nx^{n-1}$ also has
+radius $R$, and $f$ is differentiable on $(-R,R)$ with
+$f'(x)=\sum_{n=1}^\infty na_nx^{n-1}$. Consequently $f$
 is $C^\infty$ on $(-R,R)$ and $a_n=\frac{f^{(n)}(0)}{n!}$.
 \end{theorem}
 
@@ -331,16 +336,18 @@ $n$, so the two $\limsup$s agree.
 \emph{Step 2: differentiate.} Let $\abs{x_0}<r<R$. On $[-r,r]$ the derived series
 converges uniformly (\cref{function-series:thm:radius}), and the original
 series converges at $0$. By \cref{function-series:thm:derivative} applied to
-the partial sums, $f'=\sum na_nx^{n-1}$ on $[-r,r]$, in particular at $x_0$.
+the partial sums, $f'(x)=\sum_{n=1}^\infty na_nx^{n-1}$
+on $[-r,r]$, in particular at $x_0$.
 
-\emph{Step 3: iterate.} Repeating, $f^{(k)}(x)=\sum_{n\ge k}n(n-1)\cdots(n-k+1)a_nx^{n-k}$;
+\emph{Step 3: iterate.} Repeating,
+$f^{(k)}(x)=\sum_{n=k}^\infty n(n-1)\cdots(n-k+1)a_nx^{n-k}$;
 at $x=0$ only the term $n=k$ survives: $f^{(k)}(0)=k!\,a_k$.
 \end{proof}
 
 \begin{theorem}[Abel's theorem]
 \label{function-series:thm:abel}
 If $\sum a_n$ converges, then $\sum a_nx^n$ converges uniformly on $[0,1]$. In
-particular $\lim_{x\to1^-}\sum a_nx^n=\sum a_n$.
+particular $\lim_{x\to1^-}\sum_{n=0}^\infty a_nx^n=\sum_{n=0}^\infty a_n$.
 \end{theorem}
 
 \begin{proof}
@@ -364,12 +371,15 @@ on $[0,1]$, so the sum is continuous there
 
 \begin{example}[The alternating harmonic series again]
 \label{function-series:ex:log2}
-For $\abs x<1$ let $L(x)=\sum_{n\ge1}\frac{(-1)^{n+1}}nx^n$; the radius of convergence is $1$, since
-$(\frac1n)^{1/n}\to1$ (\cref{sequences:prop:standard}). By \cref{function-series:thm:power-derivative},
-$L'(x)=\sum_{n\ge1}(-1)^{n+1}x^{n-1}=\frac1{1+x}$. Since
+The power series $\sum_{n\ge1}\frac{(-1)^{n+1}}nx^n$ has radius $1$, since
+$(\frac1n)^{1/n}\to1$ (\cref{sequences:prop:standard}). For $\abs x<1$ let
+$L(x)=\sum_{n=1}^\infty\frac{(-1)^{n+1}}nx^n$. By
+\cref{function-series:thm:power-derivative},
+$L'(x)=\sum_{n=1}^\infty(-1)^{n+1}x^{n-1}=\frac1{1+x}$. Since
 $\sum\frac{(-1)^{n+1}}n$ converges (\cref{series:thm:alternating}), Abel's
 theorem gives
-$\sum\frac{(-1)^{n+1}}n=\lim_{x\to1^-}L(x)$. In \cref{ch:elementary} we identify $L(x)=\log(1+x)$,
+$\sum_{n=1}^\infty\frac{(-1)^{n+1}}n=\lim_{x\to1^-}L(x)$.
+In \cref{ch:elementary} we identify $L(x)=\log(1+x)$,
 and obtain $1-\frac12+\frac13-\cdots=\log2$.
 \end{example}
 
@@ -398,7 +408,7 @@ $\sum_kp_{n,k}(x)=1$, $\sum_kk\,p_{n,k}(x)=nx$, and $\sum_k(k-nx)^2p_{n,k}(x)=nx
 The first is the binomial theorem (\cref{real-numbers:lem:binomial}) for
 $(x+(1-x))^n$. For the second, use $k\binom nk=n\binom{n-1}{k-1}$ for
 $1\le k\le n$ (the term $k=0$ vanishes):
-$\sum_kk\,p_{n,k}(x)=nx\sum_{k\ge1}\binom{n-1}{k-1}x^{k-1}(1-x)^{n-k}=nx$, by
+$\sum_kk\,p_{n,k}(x)=nx\sum_{k=1}^n\binom{n-1}{k-1}x^{k-1}(1-x)^{n-k}=nx$, by
 the binomial theorem for the power $n-1$ (if $n=1$ the sum is the single
 term $1$). Similarly, for $n\ge2$,
 $k(k-1)\binom nk=n(n-1)\binom{n-2}{k-2}$ for $2\le k\le n$ gives
@@ -1075,7 +1085,8 @@ integrates uniform limits.
         it converges (Abel).
   \item Bernstein polynomials converge uniformly to any continuous function
         on $[0,1]$ (Weierstrass).
-  \item $\sum(\frac34)^n\phi(4^nx)$ is continuous and nowhere differentiable.
+  \item $\sum_{n=0}^\infty(\frac34)^n\phi(4^nx)$
+  is continuous and nowhere differentiable.
 \end{itemize}
 \end{chaptersummary}
 
@@ -1104,8 +1115,10 @@ Show by examples that Dini's theorem fails if (a) $K$ is not compact,
 
 \begin{exercise}[Continuous sums]
 \label{function-series:exr:m-test}
-Show that $\sum_{n\ge1}\frac{x^n}{n^2}$ is continuous on $[-1,1]$ and that
-$\sum_{n\ge1}\frac1{n^2+x^2}$ is continuous and differentiable on $\R$.
+Show that the series $\sum_{n\ge1}\frac{x^n}{n^2}$ converges on $[-1,1]$ and
+that its sum is continuous there, and that the series
+$\sum_{n\ge1}\frac1{n^2+x^2}$ converges on $\R$ and that its sum is
+continuous and differentiable on $\R$.
 \end{exercise}
 
 \begin{exercise}[Radii]
@@ -1118,14 +1131,19 @@ $\sum n!\,x^n$; (d) $\sum_{n\ge1}\frac{x^n}{n2^n}$;
 
 \begin{exercise}[A series for $\frac\pi4$]
 \label{function-series:exr:arctan}
-Let $T(x)=\sum_{n\ge0}\frac{(-1)^nx^{2n+1}}{2n+1}$. Show that $T$ has radius $1$, that
-$T'(x)=\frac1{1+x^2}$ on $(-1,1)$, and that $T(1)=\lim_{x\to1^-}T(x)=1-\frac13+\frac15-\cdots$.
+Show that the power series $\sum_{n\ge0}\frac{(-1)^nx^{2n+1}}{2n+1}$ has
+radius $1$ and converges at $x=1$. Let
+$T(x)=\sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{2n+1}$ for $-1<x\le1$. Show that
+$T'(x)=\frac1{1+x^2}$ on $(-1,1)$, and that
+$T(1)=\lim_{x\to1^-}T(x)=1-\frac13+\frac15-\cdots$.
 (In \cref{ch:elementary}, $T=\arctan$ and the sum is $\frac\pi4$.)
 \end{exercise}
 
 \begin{exercise}[Uniqueness of power series]
 \label{function-series:exr:uniqueness}
-Suppose $\sum a_nx^n=\sum b_nx^n$ for all $x$ in some interval $(-r,r)$, $r>0$. Show
+Suppose that the power series $\sum a_nx^n$ and $\sum b_nx^n$ converge on
+some interval $(-r,r)$, $r>0$, and that
+$\sum_{n=0}^\infty a_nx^n=\sum_{n=0}^\infty b_nx^n$ there. Show
 that $a_n=b_n$ for all $n$.
 \end{exercise}
 
@@ -1151,6 +1169,8 @@ Lipschitz bound.}
 
 \begin{exercise}[Integrating term by term]
 \label{function-series:exr:term-integration}
-Using $\frac1{1-t}=\sum t^n$ and \cref{function-series:thm:integral}, show that for
-$\abs x<1$, $\int_0^x\frac{\dd t}{1-t}=\sum_{n\ge1}\frac{x^n}n$.
+Using $\frac1{1-t}=\sum_{n=0}^\infty t^n$ ($\abs t<1$) and
+\cref{function-series:thm:integral}, show that for $\abs x<1$ the series
+$\sum_{n\ge1}\frac{x^n}n$ converges and
+$\int_0^x\frac{\dd t}{1-t}=\sum_{n=1}^\infty\frac{x^n}n$.
 \end{exercise}
