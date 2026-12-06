@@ -31,23 +31,43 @@ You will learn:
 
 \begin{proposition}[Euler's integral converges]
 \label{gamma:prop:converges}
-For every $x>0$ the improper integral $\Gamma(x)=\int_0^\infty t^{x-1}e^{-t}\dd t$ converges,
-and $\Gamma(x)>0$.
+Let $x>0$. The limits $\lim_{\eps\to0^+}\int_\eps^1t^{x-1}e^{-t}\dd t$ and
+$\lim_{R\to\infty}\int_1^Rt^{x-1}e^{-t}\dd t$ exist, and their sum is
+positive.
 \end{proposition}
 
 \begin{proof}
-The integrand is positive and continuous on $(0,\infty)$, so each piece converges
-if and only if it is bounded.
+\emph{Step 1: monotone limits.} The integrand is positive and continuous on
+$(0,\infty)$, so $\int_\eps^1$ increases as $\eps$ decreases and $\int_1^R$
+increases with $R$. An increasing bounded function has a limit (the argument
+of \cref{sequences:thm:monotone}, with $\eps$ or $R$ in place of $n$), so it
+suffices to bound both integrals.
 
-\emph{Near $0$.} On $(0,1]$, $t^{x-1}e^{-t}\le t^{x-1}$, and for $0<\eps<1$,
+\emph{Step 2: near $0$.} On $(0,1]$,
+$t^{x-1}e^{-t}\le t^{x-1}$, and for $0<\eps<1$,
 $\int_\eps^1t^{x-1}\dd t=\frac{1-\eps^x}x\le\frac1x$, since $\frac{t^x}x$ has derivative $t^{x-1}$ (\cref{elementary:prop:powers}) and
 \cref{integral:thm:ftc1} applies.
 
-\emph{Near $\infty$.} Let $k\in\N$ with $k\ge x$. With $s=\frac t2\ge1$,
-$t^{x-1}e^{-t/2}=2^{x-1}s^{x-1}e^{-s}\le2^{x-1}s^ke^{-s}$, which tends to $0$ by \cref{elementary:prop:growth}. A continuous
-function on $[1,\infty)$ with limit $0$ is bounded, so $t^{x-1}e^{-t}\le Ce^{-t/2}$ for $t\ge1$, and
-$\int_1^\infty e^{-t/2}\dd t=2e^{-1/2}$.
+\emph{Step 3: near $\infty$.} Let $k\in\N$ with $k\ge x$. For $t\ge2$, with
+$s=\frac t2\ge1$,
+$t^{x-1}e^{-t/2}=2^{x-1}s^{x-1}e^{-s}\le2^{x-1}s^ke^{-s}$, which tends to $0$
+as $t\to\infty$ by \cref{elementary:prop:growth}. So $t^{x-1}e^{-t/2}$, which
+is continuous on $[1,\infty)$, is at most $1$ beyond some $T\ge1$, and is
+bounded on $[1,T]$ by the extreme value theorem; say it is at most $C$ on
+$[1,\infty)$. Then $t^{x-1}e^{-t}\le Ce^{-t/2}$ for $t\ge1$, and
+$\int_1^Re^{-t/2}\dd t\le2e^{-1/2}$.
+
+\emph{Step 4: positivity.} The second limit is at least
+$\int_1^2t^{x-1}e^{-t}\dd t$, which is at least the minimum of the integrand
+on $[1,2]$, a positive number (\cref{continuity:thm:evt}); the first is
+$\ge0$.
 \end{proof}
+
+\begin{definition}[Gamma function]
+\label{gamma:def:gamma}
+For $x>0$, $\Gamma(x)=\int_0^\infty t^{x-1}e^{-t}\dd t$ is the sum of the two
+limits of \cref{gamma:prop:converges}; so $\Gamma(x)>0$.
+\end{definition}
 
 \begin{theorem}[Functional equation]
 \label{gamma:thm:functional}
@@ -59,7 +79,10 @@ On $[\eps,R]$, integration by parts with $u=t^x$, $v=-e^{-t}$ gives
 \[
   \int_\eps^Rt^xe^{-t}\dd t=\bigl[-t^xe^{-t}\bigr]_\eps^R+x\int_\eps^Rt^{x-1}e^{-t}\dd t .
 \]
-As $\eps\to0^+$ and $R\to\infty$ the bracket tends to $0$, which gives the equation.
+As $\eps\to0^+$ and $R\to\infty$ the bracket tends to $0$:
+$\eps^xe^{-\eps}\le\eps^x=e^{x\log\eps}\to0$, and for $R\ge1$ and $k\in\N$
+with $k\ge x$, $R^xe^{-R}\le R^ke^{-R}\to0$ (\cref{elementary:prop:growth}).
+This gives the equation.
 $\Gamma(1)=\lim_R\int_0^Re^{-t}\dd t=\lim_R(1-e^{-R})=1$, and induction gives $\Gamma(n+1)=n!$.
 \end{proof}
 
@@ -115,7 +138,10 @@ $\frac1x$), and has its minimum near $x=1.46$.}
 \begin{definition}[Log-convexity]
 \label{gamma:def:log-convex}
 A positive function $f$ on an interval is \emph{logarithmically convex} if $\log f$ is
-convex, that is, $f\bigl(\lambda x+(1-\lambda)y\bigr)\le f(x)^\lambda f(y)^{1-\lambda}$ for $\lambda\in[0,1]$.
+convex, that is, $f\bigl(\lambda x+(1-\lambda)y\bigr)\le
+f(x)^\lambda f(y)^{1-\lambda}$ for all $x,y$ in
+the interval and $\lambda\in[0,1]$ (apply $\exp$, which is increasing, to the
+convexity inequality for $\log f$).
 \end{definition}
 
 A log-convex function is convex (by the inequality between weighted
@@ -126,8 +152,15 @@ $(0,\infty)$.
 \begin{lemma}[H\"older's inequality]
 \label{gamma:lem:holder}
 Let $p,q>1$ with $\frac1p+\frac1q=1$, and $f,g\ge0$ integrable on $[a,b]$ with $f^p,g^q$
-integrable. Then $\int fg\le\bigl(\int f^p\bigr)^{1/p}\bigl(\int g^q\bigr)^{1/q}$. The same holds for
-convergent improper integrals of non-negative functions.
+integrable. Then
+$\int fg\le\bigl(\int f^p\bigr)^{1/p}\bigl(\int g^q\bigr)^{1/q}$.
+Moreover, let
+$\alpha<\beta$, with $\alpha\in\R\cup\{-\infty\}$
+and $\beta\in\R\cup\{\infty\}$. If
+$f,g\ge0$ are integrable on every closed bounded interval
+$[c,d]\subset(\alpha,\beta)$ and the improper integrals $\int_\alpha^\beta f^p$
+and $\int_\alpha^\beta g^q$ converge, then $\int_\alpha^\beta fg$ converges and
+the same inequality holds.
 \end{lemma}
 
 \begin{proof}
@@ -141,8 +174,16 @@ $\int fg=0$; similarly if $B=0$. Otherwise
 apply Step~1 to $\frac{f(x)}A$ and $\frac{g(x)}B$ and integrate:
 $\frac{\int fg}{AB}\le\frac1p+\frac1q=1$.
 
-\emph{Step 3: improper integrals.} Apply the inequality on $[\eps,R]$ and let
-$\eps\to0^+$, $R\to\infty$.
+\emph{Step 3: improper integrals.} For $[c,d]\subset(\alpha,\beta)$,
+\[
+  \int_c^dfg\le\Bigl(\int_c^df^p\Bigr)^{1/p}\Bigl(\int_c^dg^q\Bigr)^{1/q}
+  \le\Bigl(\int_\alpha^\beta
+  f^p\Bigr)^{1/p}\Bigl(\int_\alpha^\beta g^q\Bigr)^{1/q},
+\]
+since $\int_c^df^p$ increases as $[c,d]$ grows ($f^p\ge0$). The left side
+also increases as $c$ decreases and $d$ increases, and is bounded, so it has
+a limit as $c\to\alpha^+$ and $d\to\beta^-$ (the argument of
+\cref{sequences:thm:monotone}), which satisfies the same bound.
 \end{proof}
 
 \begin{theorem}[$\Gamma$ is log-convex]
@@ -282,7 +323,12 @@ $\frac{n+1}n=\frac{1+u}{1-u}$ and $n+\frac12=\frac1{2u}$, so
 \[
   d_n-d_{n+1}=\Bigl(n+\frac12\Bigr)\log\frac{n+1}n-1=\frac1{2u}\log\frac{1+u}{1-u}-1 .
 \]
-By \cref{elementary:thm:log}(iv), $\log\frac{1+u}{1-u}=2\bigl(u+\frac{u^3}3+\frac{u^5}5+\cdots\bigr)$ for $0<u<1$, so
+By \cref{elementary:thm:log}(iv) with $x=u$ and $x=-u$,
+$\log(1+u)=u-\frac{u^2}2+\frac{u^3}3-\cdots$ and
+$\log(1-u)=-u-\frac{u^2}2-\frac{u^3}3-\cdots$; subtracting these two
+convergent series term by term,
+$\log\frac{1+u}{1-u}=2\bigl(u+\frac{u^3}3+\frac{u^5}5+\cdots\bigr)$ for
+$0<u<1$, so
 \[
   d_n-d_{n+1}=\frac{u^2}3+\frac{u^4}5+\frac{u^6}7+\cdots .
 \]

@@ -43,12 +43,21 @@ $0<r_m<\frac1{12m}$.
 \emph{Step 2: expand.} Let $k=k_n$; for $n$ large, $1\le k\le n-1$, and $k,n-k\to\infty$.
 The terms $-m$ cancel ($-n+k+(n-k)=0$), so
 \begin{align*}
-  \log\binom nk&=n\log n-k\log k-(n-k)\log(n-k)+O(\log n)\\
-  &=-k\log\frac kn-(n-k)\log\frac{n-k}n+O(\log n).
+  \log\binom nk&=n\log n-k\log k-(n-k)\log(n-k)+\rho_n\\
+  &=-k\log\frac kn-(n-k)\log\frac{n-k}n+\rho_n,
 \end{align*}
-\emph{Step 3: divide by $n$.} With $q_n=\frac kn\to p$,
-$\frac1n\log\binom nk=-q_n\log q_n-(1-q_n)\log(1-q_n)+O\bigl(\frac{\log n}n\bigr)$, which tends to
-$-p\log p-(1-p)\log(1-p)$ by continuity.
+where $\rho_n=\frac12\log\frac n{2\pi k(n-k)}+r_n-r_k-r_{n-k}$.
+
+\emph{Step 3: the remainder.} Since $n-1\le k(n-k)\le\frac{n^2}4$, for $n\ge2$
+the number $\frac n{2\pi k(n-k)}$ lies in $[\frac2{\pi n},\frac1\pi]$, so its
+logarithm has absolute value at most $\log\frac{\pi n}2$. Each $r_m$ lies in
+$(0,\frac1{12})$, so $\abs{r_n-r_k-r_{n-k}}<\frac14$. Hence
+$\abs{\rho_n}\le\frac12\log\frac{\pi n}2+\frac14$, and
+$\frac{\rho_n}n\to0$ (Exercise~\ref*{book-elementary:exr:log-growth}).
+
+\emph{Step 4: divide by $n$.} With $q_n=\frac kn\to p$,
+$\frac1n\log\binom nk=-q_n\log q_n-(1-q_n)\log(1-q_n)+\frac{\rho_n}n$, which
+tends to $-p\log p-(1-p)\log(1-p)$ by continuity.
 
 % ---------------------------------------------------------------------
 \solution{gamma:exr:beta}
@@ -65,7 +74,9 @@ $B(x,y+1)=\int t^{x-1}(1-t)^{y-1}(1-t)\dd t=B(x,y)-B(x+1,y)$. Hence
 $B(x+1,y)\bigl(1+\frac xy\bigr)=\frac xyB(x,y)$, that is $B(x+1,y)=\frac x{x+y}B(x,y)$.
 
 (b) For $x_1,x_2>0$ and $\lambda\in(0,1)$, the integrand at $\lambda x_1+(1-\lambda)x_2$ is
-$\bigl(t^{x_1-1}(1-t)^{y-1}\bigr)^\lambda\bigl(t^{x_2-1}(1-t)^{y-1}\bigr)^{1-\lambda}$. H\"older's inequality with
+$\bigl(t^{x_1-1}(1-t)^{y-1}\bigr)^\lambda\bigl(t^{x_2-1}(1-t)^{y-1}\bigr)^{1-\lambda}$.
+H\"older's inequality
+(Lemma~\ref*{book-gamma:lem:holder}, in its improper form on $(0,1)$) with
 $p=\frac1\lambda$ and $q=\frac1{1-\lambda}$ gives
 \[
   B(\lambda x_1+(1-\lambda)x_2,y)\le B(x_1,y)^\lambda B(x_2,y)^{1-\lambda}.

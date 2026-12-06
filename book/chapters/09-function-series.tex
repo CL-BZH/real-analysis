@@ -98,8 +98,8 @@ is not (\cref{function-series:fig:powers}).
 \end{axis}
 \end{tikzpicture}
 \caption{$x^n$ for $n=1,2,4,\dots,32$ converges pointwise to a discontinuous
-limit (red). Near $1$ the graphs never enter the band of width $\frac12$ around
-$0$.}
+limit (red). Near $1$ the graphs never enter the band of half-width
+$\frac12$ around $0$.}
 \label{function-series:fig:powers}
 \end{figure}
 
@@ -150,6 +150,9 @@ because $g_n$ decreases; and $\bigcap K_n=\emptyset$ because $g_n(x)\to0$. By
 \cref{topology:prop:nested}, some $K_N$ is empty, and then $0\le g_n<\eps$ on $K$ for all
 $n\ge N$.
 \end{proof}
+
+The same holds for increasing sequences $f_1\le f_2\le\cdots$: apply the
+theorem to $(-f_n)$ and $-f$.
 
 % =====================================================================
 \section{Integrals and derivatives of limits}
@@ -210,7 +213,11 @@ $f_n-f_m$ on the interval between $x_0$ and $x$,
 \[
   \abs{(f_n-f_m)(x)}\le\abs{(f_n-f_m)(x_0)}+(b-a)\norm{f_n'-f_m'}_\infty .
 \]
-Both terms are small for $m,n$ large, uniformly in $x$; by
+Let $\eps>0$. Choose $N$ with $\abs{f_n(x_0)-f_m(x_0)}<\frac\eps2$ and
+$\norm{f_n'-f_m'}_\infty<\frac\eps{2(b-a)}$ for $m,n\ge N$ (the first because
+$(f_n(x_0))$ converges, hence is Cauchy; the second by
+\cref{function-series:thm:cauchy} for $(f_n')$). Then
+$\abs{(f_n-f_m)(x)}<\eps$ for all $x$ and $m,n\ge N$, and by
 \cref{function-series:thm:cauchy}, $f_n\to f$ uniformly.
 
 \emph{Step 2: difference quotients are uniformly close.} Fix $c$ and $\eps>0$. Choose $N$
@@ -272,21 +279,26 @@ and its sum is continuous on $(-R,R)$.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: root test.} $\limsup\abs{a_nx^n}^{1/n}=\abs x\limsup\abs{a_n}^{1/n}=\frac{\abs x}R$. By
+\emph{Step 1: root test.} For $x=0$ the series reduces to $a_0$. Let
+$x\ne0$; then
+$\limsup\abs{a_nx^n}^{1/n}=\abs x\limsup\abs{a_n}^{1/n}=\frac{\abs x}R$
+(with $\abs x\cdot\infty=\infty$ and $\frac{\abs x}0=\infty$). By
 \cref{series:thm:root}, the series converges absolutely if $\abs x<R$ and
 diverges if $\abs x>R$.
 
 \emph{Step 2: uniformity.} For $r<R$ and $\abs x\le r$, $\abs{a_nx^n}\le\abs{a_n}r^n=M_n$, and
 $\sum M_n<\infty$ by Step~1. The $M$-test gives uniform convergence on $[-r,r]$, and
-\cref{function-series:thm:continuity} gives continuity there. Every point of
-$(-R,R)$ lies in some $[-r,r]$ with $r<R$.
+\cref{function-series:thm:continuity} gives continuity there. Given
+$x\in(-R,R)$, choose $r$ with $\abs x<r<R$: the sum is continuous on
+$[-r,r]$, and $x$ is an interior point of $[-r,r]$, so the sum is
+continuous at $x$ as a function on $(-R,R)$.
 \end{proof}
 
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[scale=1.2]
   \draw[->] (-4.3,0) -- (4.3,0);
-  \draw[line width=4pt,green!40] (-2.5,0) -- (2.5,0);
+  \draw[line width=4pt,green!40] (-3.2,0) -- (3.2,0);
   \draw[line width=2pt,blue!60] (-1.8,0) -- (1.8,0);
   \draw[line width=4pt,red!30] (-4.2,0) -- (-3.2,0);
   \draw[line width=4pt,red!30] (3.2,0) -- (4.2,0);
@@ -354,7 +366,9 @@ on $[0,1]$, so the sum is continuous there
 \label{function-series:ex:log2}
 For $\abs x<1$ let $L(x)=\sum_{n\ge1}\frac{(-1)^{n+1}}nx^n$; the radius of convergence is $1$, since
 $(\frac1n)^{1/n}\to1$ (\cref{sequences:prop:standard}). By \cref{function-series:thm:power-derivative},
-$L'(x)=\sum_{n\ge1}(-1)^{n+1}x^{n-1}=\frac1{1+x}$. By Abel's theorem,
+$L'(x)=\sum_{n\ge1}(-1)^{n+1}x^{n-1}=\frac1{1+x}$. Since
+$\sum\frac{(-1)^{n+1}}n$ converges (\cref{series:thm:alternating}), Abel's
+theorem gives
 $\sum\frac{(-1)^{n+1}}n=\lim_{x\to1^-}L(x)$. In \cref{ch:elementary} we identify $L(x)=\log(1+x)$,
 and obtain $1-\frac12+\frac13-\cdots=\log2$.
 \end{example}
@@ -368,8 +382,10 @@ and obtain $1-\frac12+\frac13-\cdots=\log2$.
 \label{function-series:def:bernstein}
 For $f\colon[0,1]\to\R$ and $n\in\N$, the \emph{Bernstein polynomial} is
 \[
-  B_nf(x)=\sum_{k=0}^nf\Bigl(\frac kn\Bigr)p_{n,k}(x),\qquad p_{n,k}(x)=\binom nkx^k(1-x)^{n-k}.
+  B_nf(x)=\sum_{k=0}^nf\Bigl(\frac kn\Bigr)p_{n,k}(x),\qquad
+  p_{n,k}(x)=\binom nkx^k(1-x)^{n-k},
 \]
+with $0^0=1$ at $x=0$ and $x=1$ (\cref{real-numbers:def:powers}).
 \end{definition}
 
 \begin{lemma}[Three identities]
@@ -379,10 +395,14 @@ $\sum_kp_{n,k}(x)=1$, $\sum_kk\,p_{n,k}(x)=nx$, and $\sum_k(k-nx)^2p_{n,k}(x)=nx
 \end{lemma}
 
 \begin{proof}
-The first is the binomial theorem for $(x+(1-x))^n$. For the second, use
-$k\binom nk=n\binom{n-1}{k-1}$:
-$\sum_kk\,p_{n,k}(x)=nx\sum_k\binom{n-1}{k-1}x^{k-1}(1-x)^{n-k}=nx$. Similarly
-$k(k-1)\binom nk=n(n-1)\binom{n-2}{k-2}$ gives $\sum_kk(k-1)p_{n,k}=n(n-1)x^2$. Then
+The first is the binomial theorem (\cref{real-numbers:lem:binomial}) for
+$(x+(1-x))^n$. For the second, use $k\binom nk=n\binom{n-1}{k-1}$ for
+$1\le k\le n$ (the term $k=0$ vanishes):
+$\sum_kk\,p_{n,k}(x)=nx\sum_{k\ge1}\binom{n-1}{k-1}x^{k-1}(1-x)^{n-k}=nx$, by
+the binomial theorem for the power $n-1$ (if $n=1$ the sum is the single
+term $1$). Similarly, for $n\ge2$,
+$k(k-1)\binom nk=n(n-1)\binom{n-2}{k-2}$ for $2\le k\le n$ gives
+$\sum_kk(k-1)p_{n,k}=n(n-1)x^2$; for $n=1$ both sides are $0$. Then
 \[
   \sum_k(k-nx)^2p_{n,k}=\bigl(n(n-1)x^2+nx\bigr)-2nx\cdot nx+n^2x^2=nx(1-x).\qedhere
 \]
@@ -502,8 +522,10 @@ $B_nf(x)$ is an expectation: if $S_n$ is the number of heads in $n$ tosses of a
 coin with bias $x$, then $B_nf(x)=\mathbb E\bigl[f(\frac{S_n}n)\bigr]$, and the proof above is
 Chebyshev's inequality for $\frac{S_n}n$, whose variance is $\frac{x(1-x)}n$. The theorem
 is the ancestor of the \emph{universal approximation theorems} for neural
-networks: a one-hidden-layer network with a non-polynomial activation can
-approximate any continuous function on a compact set uniformly. Such
+networks: a one-hidden-layer network with a continuous non-polynomial
+activation can approximate any continuous function on a compact set
+uniformly (Cybenko, 1989, for sigmoidal activations; Leshno, Lin, Pinkus
+and Schocken, 1993, in general). Such
 theorems guarantee that a good approximation exists; they say nothing about
 how many units are needed or whether training finds it.
 \end{mlthread}
@@ -516,6 +538,9 @@ how many units are needed or whether training finds it.
 Let $\phi(x)$ be the distance from $x$ to the nearest even integer: $\phi(x)=\abs x$ on
 $[-1,1]$, extended with period $2$. It is continuous, $0\le\phi\le1$, linear with
 slope $\pm1$ between consecutive integers, and $\abs{\phi(s)-\phi(t)}\le\abs{s-t}$.
+Indeed, if $e$ is an even integer nearest to $t$, then
+$\phi(s)\le\abs{s-e}\le\abs{s-t}+\abs{t-e}=\abs{s-t}+\phi(t)$; exchange $s$
+and $t$.
 
 \begin{theorem}[Weierstrass-type function]
 \label{function-series:thm:nowhere}
@@ -555,7 +580,7 @@ limit: $g$ is not differentiable at $x$.
 \begin{tikzpicture}
 \begin{axis}[width=11cm,height=6cm,xmin=0,xmax=1,ymin=0,ymax=2.6,
   axis lines=left,xtick={0,0.5,1},ytick={1,2},
-  legend style={font=\small,at={(0.98,0.98)},anchor=north east}]
+  legend style={font=\small,at={(0.02,0.98)},anchor=north west}]
   \addplot[green!50!black] coordinates {
     (0.0000,0.0000) (0.0017,0.0017) (0.0033,0.0033) (0.0050,0.0050)
     (0.0067,0.0067) (0.0083,0.0083) (0.0100,0.0100) (0.0117,0.0117)
@@ -1028,7 +1053,8 @@ convergence and continuity (3.5), power series (6.3).
 differentiation (6.3), series of functions and the $M$-test (6.4), power
 series and Abel's theorem (6.5), Taylor series (6.6), Weierstrass
 approximation (6.7); the nowhere-differentiable function is Section~5.4.
-\textbf{Others.} Tao, \emph{Analysis~II}, Chapter~3 (uniform convergence,
+\textbf{Others.} Tao, \emph{Analysis~II} (3rd edition, Hindustan Book
+Agency / Springer, 2016), Chapter~3 (uniform convergence,
 Weierstrass approximation) and Chapter~4 (power series); Ross,
 Sections~23--27 and~38 (continuous nowhere-differentiable functions); Abbott's Section~7.4 also
 integrates uniform limits.
@@ -1085,7 +1111,8 @@ $\sum_{n\ge1}\frac1{n^2+x^2}$ is continuous and differentiable on $\R$.
 \begin{exercise}[Radii]
 \label{function-series:exr:radii}
 Find the radius of convergence, and the behaviour at $\pm R$, of
-(a) $\sum nx^n$; (b) $\sum\frac{x^n}{n!}$; (c) $\sum n!\,x^n$; (d) $\sum\frac{x^n}{n2^n}$;
+(a) $\sum nx^n$; (b) $\sum\frac{x^n}{n!}$; (c)
+$\sum n!\,x^n$; (d) $\sum_{n\ge1}\frac{x^n}{n2^n}$;
 (e) $\sum x^{n^2}$.
 \end{exercise}
 
