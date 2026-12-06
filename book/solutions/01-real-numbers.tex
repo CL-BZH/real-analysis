@@ -37,8 +37,11 @@ $m=2k$ (squares of odd numbers are odd). Then $4k^2=6n^2$, $2k^2=3n^2$, so
 $3n^2$ is even; since $3$ is odd, $n^2$ is even and $n=2l$. Then
 $\sqrt6=\frac kl$ with $l<n$: a contradiction.
 
-(b) Suppose $\sqrt n=\frac pq$ with $p,q\in\N$ and $q$ minimal. Since $n$ is
-not a perfect square, there is $k\in\N\cup\{0\}$ with $k^2<n<(k+1)^2$, hence
+(b) Suppose $\sqrt n=\frac pq$ with $p,q\in\N$ and $q$ minimal. The set
+$\{j\in\N:j^2>n\}$ contains $n+1$, so it has a least element $j$
+(well-ordering); $j\ne1$ since $1\le n$. Put $k=j-1\in\N$: then $k^2\le n$
+by minimality of $j$, and $n<(k+1)^2$; and $k^2\ne n$ because $n$ is not a
+perfect square. So $k^2<n<(k+1)^2$, hence
 $k<\sqrt n<k+1$. Put
 \[
   q'=p-kq,\qquad p'=nq-kp .

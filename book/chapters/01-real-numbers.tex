@@ -54,10 +54,17 @@ There is no rational number $q$ with $q^2=2$.
 Since $(-q)^2=q^2$, we may assume $q>0$, and write $q=\frac mn$ with
 $m,n\in\N$. Among all such representations of $q$, choose one with $n$ as
 small as possible (a non-empty set of natural numbers has a least element,
-\cref{sets:thm:well-ordering}).
+\cref{sets:thm:well-ordering}; its proof, and the arithmetic of $\N$ used
+below, rest on \cref{real-numbers:lem:naturals}, which does not use the
+present theorem).
 
 \emph{Step 2: $m$ is even.} From $\frac{m^2}{n^2}=2$ we get $m^2=2n^2$, so
-$m^2$ is even. If $m$ were odd, $m=2k+1$, then $m^2=4k^2+4k+1$ would be odd.
+$m^2$ is even. Every natural number is even or odd, that is, of the form
+$2k$ or $2k-1$ with $k\in\N$ (the set of such numbers contains $1=2\cdot1-1$,
+and with $2k-1$ and $2k$ it contains $2k$ and $2k+1=2(k+1)-1$), and not
+both ($2k=2j-1$ would give $2(j-k)=1$, but an integer $t$ has $2t\le0$ if
+$t\le0$ and $2t\ge2$ if $t\ge1$). If $m$ were odd, $m=2k-1$, then
+$m^2=4k^2-4k+1=2(2k^2-2k+1)-1$ would be odd, with $2k^2-2k+1=2k(k-1)+1\in\N$.
 So $m$ is even: $m=2k$ with $k\in\N$.
 
 \emph{Step 3: $n$ is even.} Substituting, $4k^2=2n^2$, that is $n^2=2k^2$.
@@ -138,7 +145,9 @@ We write $y>x$ for $x<y$, and $x\le y$ for ``$x<y$ or $x=y$''. An element
 $x$ is \emph{positive} if $x>0$ and \emph{negative} if $x<0$.
 \end{definition}
 
-The rationals $\Q$ form an ordered field; so does $\R$. The rules of
+The rationals $\Q$, with their usual operations and order, form an ordered
+field; the real numbers of \cref{real-numbers:ax:reals} will be another. The
+rules of
 algebra that every reader uses follow from these axioms. We prove a few, to
 show how, and list the others; their proofs are exercises in the same style
 (\cref{real-numbers:exr:field-rules}).
@@ -191,14 +200,16 @@ In an ordered field, for all $x,y,z,w$:
 (i) If $x>0$, add $-x$ (O3): $0>-x$. Conversely, if $-x<0$, add $x$:
 $0<x$.
 
-(ii) By (i), $-z>0$, so by (O4) $x(-z)<y(-z)$, that is $-xz<-yz$; adding
+(ii) Adding $-z$ to $z<0$ (O3) gives $0<-z$, so
+by (O4) $x(-z)<y(-z)$, that is $-xz<-yz$; adding
 $xz+yz$ (O3) gives $yz<xz$.
 
 (iii) If $x>0$, then $x^2=x\cdot x>0\cdot x=0$ by (O4). If $x<0$, then by
 (ii) with $z=x$, $x\cdot x>0\cdot x=0$. Since $1\ne0$, $1=1^2>0$.
 
 (iv) $\frac1x\cdot x=1>0$; if $\frac1x<0$, then by (ii) $\frac1x\cdot
-x<0\cdot x=0$, a contradiction; so $\frac1x>0$, and likewise $\frac1y>0$.
+x<0\cdot x=0$, a contradiction; and $\frac1x\ne0$, since
+$\frac1x\cdot x=1\ne0$; so $\frac1x>0$, and likewise $\frac1y>0$.
 Multiplying $x<y$ by $\frac1{xy}>0$ gives $\frac1y<\frac1x$.
 
 (v) $x+z<y+z<y+w$ by (O3) twice, and (O2). For the product,
@@ -275,6 +286,80 @@ numerators are in $\Z$ and all denominators in $\N$, by (ii) and the first part 
 For $n\in\N$ we write $\{1,\dots,n\}=\{k\in\N:k\le n\}$ (and $\{1,\dots,0\}=\emptyset$). Every non-empty subset of
 $\N$ has a least element (the well-ordering principle, \cref{sets:thm:well-ordering}).
 
+\begin{lemma}[Increasing indices]
+\label{real-numbers:lem:indices}
+If $n_1<n_2<n_3<\cdots$ are natural numbers, then $n_k\ge k$ for every
+$k\in\N$.
+\end{lemma}
+
+\begin{proof}
+$n_1\ge1$ by \cref{real-numbers:lem:naturals}(i). If $n_k\ge k$, then
+$n_{k+1}>n_k$ gives $n_{k+1}\ge n_k+1\ge k+1$, by
+\cref{real-numbers:lem:naturals}(iv). Induction concludes.
+\end{proof}
+
+Powers and finite sums are defined by recursion on $n$. That a recursion
+of this kind defines a value for every $n\in\N$ is the recursion theorem,
+proved by induction (Tao, Section~2.1).
+
+\begin{definition}[Powers, sums, factorials]
+\label{real-numbers:def:powers}
+In a field, for every $x$: $x^0=1$, $x^1=x$ and $x^{n+1}=x^n\cdot x$ for
+$n\in\N$; for $x\ne0$ and $n\in\N$, $x^{-n}=(x^{-1})^n$. For elements
+$a_1,a_2,\dots$: $\sum_{k=1}^1a_k=a_1$ and
+$\sum_{k=1}^{n+1}a_k=\sum_{k=1}^na_k+a_{n+1}$; sums $\sum_{k=m}^na_k$ over
+other ranges of integers are defined in the same way, and an empty sum is
+$0$. Finally $0!=1$, $(n+1)!=n!\,(n+1)$, and for integers $0\le k\le n$,
+$\binom nk=\frac{n!}{k!\,(n-k)!}$.
+\end{definition}
+
+The usual rules for finite sums (splitting a sum, multiplying it by a
+constant, adding two sums term by term, shifting the index) follow from the
+definition by induction on the number of terms (Tao, Section~7.1); we use
+them freely.
+
+\begin{lemma}[Laws of exponents]
+\label{real-numbers:lem:exponents}
+In a field, for all $x,y$ and $j,k\in\N$:
+$x^jx^k=x^{j+k}$, $(x^j)^k=x^{jk}$ and $(xy)^k=x^ky^k$. If $x,y\ne0$, then
+$x^k\ne0$, $x^{-k}=(x^k)^{-1}$, and the three laws hold for all
+$j,k\in\Z$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: natural exponents.} Fix $j$ and argue by induction on $k$.
+For $k=1$ the three laws are $x^jx=x^{j+1}$ (the definition), $x^j=x^j$ and
+$xy=xy$. If they hold for $k$, then
+$x^jx^{k+1}=(x^jx^k)x=x^{j+k}x=x^{j+k+1}$;
+$(x^j)^{k+1}=(x^j)^kx^j=x^{jk}x^j=x^{jk+j}$ by the first law; and
+$(xy)^{k+1}=(xy)^kxy=x^ky^kxy=x^{k+1}y^{k+1}$ by commutativity.
+
+\emph{Step 2: inverses.} Let $x,y\ne0$. By induction, $x^k\ne0$: if
+$x^k\ne0$, then $x^{k+1}=x^kx\ne0$ by \cref{real-numbers:prop:algebra}(iv).
+By Step~1, $x^k(x^{-1})^k=(xx^{-1})^k=1^k=1$ (and $1^k=1$ by induction), so
+$x^{-k}=(x^k)^{-1}$ by uniqueness of inverses. The same holds for $k=0$
+($1^{-1}=1$) and, for $k=-i$ with $i\in\N$, since
+$x^{-k}=x^i=\bigl((x^i)^{-1}\bigr)^{-1}=(x^k)^{-1}$. Also
+$(ab)^{-1}=a^{-1}b^{-1}$ for $a,b\ne0$, since
+$ab\cdot a^{-1}b^{-1}=1$.
+
+\emph{Step 3: integer exponents.} Let $x,y\ne0$. Exponent $0$ is trivial in
+all three laws, so let $i,l\in\N$.
+\begin{itemize}
+  \item First law, mixed signs: $x^ix^{-l}=x^i(x^l)^{-1}$. If $i\ge l$,
+        $x^i=x^{i-l}x^l$ by Step~1 (or $i=l$), so this is $x^{i-l}$; if
+        $i<l$, $x^l=x^ix^{l-i}$, so this is $(x^{l-i})^{-1}=x^{i-l}$. Both
+        negative: $x^{-i}x^{-l}=(x^{-1})^i(x^{-1})^l=(x^{-1})^{i+l}
+        =x^{-i-l}$.
+  \item Second law: $(x^{-i})^l=\bigl((x^{-1})^i\bigr)^l=(x^{-1})^{il}
+        =x^{-il}$; and for any $j\in\Z$,
+        $(x^j)^{-l}=\bigl((x^j)^l\bigr)^{-1}=(x^{jl})^{-1}=x^{-jl}$, using
+        the case $l\in\N$ just proved and Step~2.
+  \item Third law: $(xy)^{-l}=\bigl((xy)^l\bigr)^{-1}=(x^ly^l)^{-1}
+        =x^{-l}y^{-l}$ by Step~2. \qedhere
+\end{itemize}
+\end{proof}
+
 \begin{lemma}[Bernoulli's inequality]
 \label{real-numbers:lem:bernoulli}
 In an ordered field, $(1+x)^n\ge1+nx$ for every $n\in\N$ and every $x\ge-1$.
@@ -283,6 +368,34 @@ In an ordered field, $(1+x)^n\ge1+nx$ for every $n\in\N$ and every $x\ge-1$.
 \begin{proof}
 For $n=1$ both sides are $1+x$. If $(1+x)^n\ge1+nx$, then, since $1+x\ge0$,
 $(1+x)^{n+1}=(1+x)^n(1+x)\ge(1+nx)(1+x)=1+(n+1)x+nx^2\ge1+(n+1)x$.
+\end{proof}
+
+\begin{lemma}[Binomial theorem]
+\label{real-numbers:lem:binomial}
+In a field, for all $a,b$ and $n\in\N$,
+$(a+b)^n=\sum_{k=0}^n\binom nka^kb^{n-k}$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: Pascal's rule.} For $1\le k\le n$,
+\[
+  \binom n{k-1}+\binom nk
+  =\frac{n!\,k}{k!\,(n+1-k)!}+\frac{n!\,(n+1-k)}{k!\,(n+1-k)!}
+  =\frac{(n+1)!}{k!\,(n+1-k)!}=\binom{n+1}k,
+\]
+using $k!=(k-1)!\,k$ and $(n+1-k)!=(n-k)!\,(n+1-k)$.
+
+\emph{Step 2: induction on $n$.} For $n=1$ the right side is
+$\binom10b+\binom11a=a+b$. If the formula holds for $n$, then
+\[
+  (a+b)^{n+1}=\sum_{k=0}^n\binom nka^{k+1}b^{n-k}
+  +\sum_{k=0}^n\binom nka^kb^{n+1-k}
+  =\sum_{k=1}^{n+1}\binom n{k-1}a^kb^{n+1-k}
+  +\sum_{k=0}^n\binom nka^kb^{n+1-k}.
+\]
+The term $k=n+1$ (only in the first sum) is $a^{n+1}=\binom{n+1}{n+1}a^{n+1}$,
+the term $k=0$ (only in the second) is $b^{n+1}=\binom{n+1}0b^{n+1}$, and for
+$1\le k\le n$ the two terms add up to $\binom{n+1}ka^kb^{n+1-k}$ by Step~1.
 \end{proof}
 
 \subsection{The absolute value}
@@ -322,8 +435,8 @@ For all $x,y$: $\abs{x+y}\le\abs x+\abs y$ and $\bigl|\abs x-\abs y\bigr|\le\abs
 \begin{proof}
 \emph{Step 1: the first inequality.} By
 \cref{real-numbers:prop:abs}(i), $-\abs x\le x\le\abs x$ and
-$-\abs y\le y\le\abs y$. Adding (\cref{real-numbers:prop:order}(v), in the
-form with $\le$),
+$-\abs y\le y\le\abs y$. Adding (if $a\le b$ and $c\le d$, then
+$a+c\le b+c\le b+d$, by (O3) or equality at each step, and (O2)),
 \[
   -(\abs x+\abs y)\le x+y\le\abs x+\abs y,
 \]
@@ -358,10 +471,21 @@ the detour through $y$ is at least as long as the direct path.}
 \label{real-numbers:fig:triangle}
 \end{figure}
 
-\begin{definition}[Neighbourhood]
+\begin{definition}[Intervals]
+\label{real-numbers:def:intervals}
+In an ordered field, for $a\le b$: $(a,b)=\{x:a<x<b\}$,
+$[a,b]=\{x:a\le x\le b\}$, $[a,b)=\{x:a\le x<b\}$ and
+$(a,b]=\{x:a<x\le b\}$; and $(a,\infty)=\{x:x>a\}$,
+$[a,\infty)=\{x:x\ge a\}$, $(-\infty,b)=\{x:x<b\}$,
+$(-\infty,b]=\{x:x\le b\}$.
+\end{definition}
+
+\begin{definition}[Open interval of centre $x$]
 \label{real-numbers:def:ball}
 For $x$ in an ordered field and $r>0$, the \emph{open interval of centre $x$
-and radius $r$} is $\ball xr=\{y:\abs{y-x}<r\}=(x-r,x+r)$.
+and radius $r$} is $\ball xr=\{y:\abs{y-x}<r\}$. By
+\cref{real-numbers:prop:abs}(iii), applied to $y-x$, it is the interval
+$(x-r,x+r)$.
 \end{definition}
 
 % =====================================================================
@@ -476,8 +600,9 @@ supremum in $\Q$. Suppose $s\in\Q$ is one. Then $s\ge1>0$, and by
 Both cases are impossible, so $A$ has no supremum in $\Q$.
 \end{example}
 
-The same computations, carried out in $\R$, show that $\sup A$ exists in
-$\R$ and that its square is $2$ (\cref{real-numbers:thm:roots}).
+In $\R$ the set $A$ has a supremum, by completeness. The same computations,
+applied to $\{t\in\R:t>0,\ t^2<2\}$, show that the supremum of that set has
+square $2$ (\cref{real-numbers:thm:roots}).
 
 \begin{proposition}[Infima from suprema]
 \label{real-numbers:prop:inf}
@@ -522,13 +647,13 @@ $s\le u$ for every upper bound $u$, and $s=\sup A$.
 \begin{tikzpicture}[scale=1.2]
   \draw[->] (-0.5,0) -- (8,0);
   \draw[very thick,blue!70!black] (0.5,0) -- (5,0);
-  \foreach \x in {5.25,5.5,5.62,5.7,5.75}
-    \fill[blue!70!black] (\x,0) circle (1.2pt);
+  \foreach \k in {2,...,40}
+    \fill[blue!70!black] ({6-1.5/\k},0) circle (1.2pt);
   \node[blue!70!black,above] at (2.7,0.05) {$A$};
   \draw[thick] (6,0.2) -- (6,-0.2) node[below] {$s=\sup A$};
   \draw[thick] (4.6,0.2) -- (4.6,-0.2) node[below] {$s-\eps$};
-  \fill[orange!80!black] (5.62,0) circle (2pt);
-  \node[orange!80!black,above] at (5.62,0.15) {$a$};
+  \fill[orange!80!black] (5.625,0) circle (2pt);
+  \node[orange!80!black,above] at (5.625,0.15) {$a$};
   \draw[decorate,decoration={brace,amplitude=4pt}] (4.6,0.55) -- (6,0.55)
     node[midway,above=4pt] {$\eps$};
 \end{tikzpicture}
@@ -562,8 +687,9 @@ an arbitrary $\eps>0$, exhibit an element of $A$ larger than $s-\eps$.
 \label{real-numbers:def:extended}
 The \emph{extended real line} is $\Rext=\R\cup\{-\infty,+\infty\}$, ordered
 by $-\infty<x<+\infty$ for every $x\in\R$. For $A\subseteq\R$ non-empty, we
-set $\sup A=+\infty$ if $A$ is not bounded above, $\inf A=-\infty$ if $A$ is
-not bounded below, and $\sup\emptyset=-\infty$, $\inf\emptyset=+\infty$.
+set $\sup A=+\infty$ if $A$ is not bounded above, and $\inf A=-\infty$ if
+$A$ is not bounded below. Moreover $\sup\emptyset=-\infty$ and
+$\inf\emptyset=+\infty$.
 \end{definition}
 
 With these conventions every subset of $\R$ has a supremum and an infimum
@@ -660,8 +786,10 @@ $\sqrt2=\frac{q\sqrt2}q$, against \cref{real-numbers:thm:sqrt2}.
   \node[blue!70!black,above] at (3.05,0.15) {$a$};
   \node[blue!70!black,above] at (4.3,0.15) {$b$};
   \fill[orange!80!black] (3.5,0) circle (2pt);
-  \draw[decorate,decoration={brace,amplitude=3pt}] (4.2,0.45) -- (4.9,0.45)
-    node[midway,above=3pt] {$\frac1n<b-a$};
+  \draw[decorate,decoration={brace,amplitude=3pt}] (0.7,0.3) -- (1.4,0.3)
+    node[midway,above=3pt] {$\frac1n$};
+  \draw[decorate,decoration={brace,amplitude=3pt}] (3.05,0.65) -- (4.3,0.65)
+    node[midway,above=3pt] {$b-a$};
 \end{tikzpicture}
 \caption{Density of $\Q$: when the grid step $\frac1n$ is smaller than
 $b-a$, the first grid point $\frac mn$ to the right of $a$ cannot jump over
@@ -684,8 +812,10 @@ multiplying out and cancelling the telescoping terms gives
 \]
 since each of the $n$ terms of the sum is at most $y^{n-1}$. Hence, for $0<h\le1$ and $x>0$,
 \[
-  (x+h)^n-x^n\le n(x+h)^{n-1}h\le h\,c(x),\qquad c(x)=n(x+1)^{n-1}>0 .
+  (x+h)^n-x^n\le n(x+h)^{n-1}h\le h\,c(x),\qquad c(x)=n(x+1)^{n-1}>0 ,
 \]
+using $(x+h)^{n-1}\le(x+1)^{n-1}$ (an equality if $n=1$, where both sides
+are $1$; otherwise the first fact applied to the power $n-1$).
 
 \emph{Step 2: uniqueness.} If $0<x<y$, then $x^n<y^n$ by Step~1, so at most
 one positive $x$ satisfies $x^n=a$.
@@ -701,7 +831,8 @@ $(x+h)^n\le x^n+hc(x)\le x^n+\frac{a-x^n}2<a$, so $x+h\in A$ with $x+h>x$:
 $x$ is not an upper bound of $A$. Contradiction.
 
 \emph{Step 5: $x^n>a$ is impossible.} Suppose $x^n>a$. The function
-$c(t)=n(t+1)^{n-1}$ is increasing on $(0,\infty)$ (Step~1 applied to the power $n-1$). Choose
+$c(t)=n(t+1)^{n-1}$ is non-decreasing on $(0,\infty)$ (constant if $n=1$;
+otherwise Step~1 applied to the power $n-1$). Choose
 \[
   h=\min\Bigl(\frac x2,\ 1,\ \frac{x^n-a}{2c(x)}\Bigr)>0,\qquad y=x-h .
 \]
@@ -729,7 +860,8 @@ Let $a>0$, $m,p\in\Z$ and $n,q\in\N$ with $\frac mn=\frac pq$. Then $(a^{1/n})^m
 \end{lemma}
 
 \begin{proof}
-Integer powers obey $x^jx^k=x^{j+k}$ and $(x^j)^k=x^{jk}$ for $x\ne0$ and $j,k\in\Z$ (induction). Let
+Integer powers obey $x^jx^k=x^{j+k}$ and $(x^j)^k=x^{jk}$ for $x\ne0$ and
+$j,k\in\Z$ (\cref{real-numbers:lem:exponents}). Let
 $x=(a^{1/n})^m$ and $y=(a^{1/q})^p$, both positive. Since $mq=np$,
 $x^{nq}=\bigl((a^{1/n})^n\bigr)^{mq}=a^{mq}$ and $y^{nq}=\bigl((a^{1/q})^q\bigr)^{pn}=a^{pn}=a^{mq}$. Positive $nq$-th roots are
 unique (\cref{real-numbers:thm:roots}), so $x=y$.
@@ -743,7 +875,7 @@ For $a>0$ and $r=\frac mn$ with $m\in\Z$, $n\in\N$, $a^r=(a^{1/n})^m$; by
 
 \begin{theorem}[Nested intervals]
 \label{real-numbers:thm:nested}
-Let $I_n=[a_n,b_n]$ be closed bounded intervals with
+Let $I_n=[a_n,b_n]$, with $a_n\le b_n$, be closed bounded intervals with
 $I_1\supseteq I_2\supseteq I_3\supseteq\cdots$. Then
 $\bigcap_{n\ge1}I_n\ne\emptyset$. If moreover $\inf_n(b_n-a_n)=0$, the
 intersection is a single point.
@@ -782,13 +914,35 @@ decrease, and the supremum of the left ends lies in every interval.}
 
 \begin{pitfall}
 Both hypotheses matter. The open intervals $(0,\frac1n)$ are nested and have
-empty intersection: a point $x>0$ in all of them would satisfy $x<\frac1n$
+empty intersection (\cref{real-numbers:fig:nested-open}):
+a point $x>0$ in all of them would satisfy $x<\frac1n$
 for every $n$, against the Archimedean property. The closed unbounded
 intervals $[n,\infty)$ are nested and also have empty intersection. And in
 $\Q$ the theorem fails: the intervals $[a_n,b_n]\cap\Q$ with $a_n,b_n$
 rational decimal approximations of $\sqrt2$ from below and above have no
 common rational point.
 \end{pitfall}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.3]
+  \draw[->] (-0.4,-0.3) -- (7.5,-0.3);
+  \draw (0,-0.22) -- (0,-0.38) node[below] {$0$};
+  \draw (6,-0.22) -- (6,-0.38) node[below] {$1$};
+  \foreach \n/\y/\l in {1/0/1,2/0.4/\frac12,3/0.8/\frac13,4/1.2/\frac14,
+    5/1.6/\frac15}{
+    \draw[thick] (0,\y) -- ({6/\n},\y);
+    \draw[fill=white] (0,\y) circle (1.5pt);
+    \draw[fill=white] ({6/\n},\y) circle (1.5pt);
+    \node[right] at ({6/\n+0.1},\y) {$(0,\l)$};}
+  \draw[dashed,red!70!black] (0,-0.3) -- (0,2);
+\end{tikzpicture}
+\caption{The open intervals $(0,\frac1n)$ are nested, but their
+intersection is empty: $0$ belongs to none of them (open circles), and any
+$x>0$ is left out as soon as $\frac1n\le x$. Compare the closed intervals of
+\cref{real-numbers:fig:nested}.}
+\label{real-numbers:fig:nested-open}
+\end{figure}
 
 % =====================================================================
 \section{Countable and uncountable sets}
@@ -807,6 +961,36 @@ countably infinite; and \emph{uncountable} otherwise.
 A countably infinite set is one whose elements can be listed as
 $a_1,a_2,a_3,\dots$ with each element appearing exactly once.
 
+\begin{lemma}[Finite sets]
+\label{real-numbers:lem:finite}
+\begin{enumerate}
+  \item Every subset of a finite set is finite.
+  \item $\N$ is not finite.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) \emph{Step 1: subsets of $\{1,\dots,n\}$.} By induction on $n$. For
+$n=1$ the subsets are $\emptyset$ and $\{1\}$, both finite. Let every subset
+of $\{1,\dots,n\}$ be finite and $B\subseteq\{1,\dots,n+1\}$. If $n+1\notin B$,
+then $B\subseteq\{1,\dots,n\}$ (no natural number lies strictly between $n$
+and $n+1$, \cref{real-numbers:lem:naturals}(iv)), so $B$ is finite. Otherwise
+$B'=B\setminus\{n+1\}\subseteq\{1,\dots,n\}$ is finite. If $B'=\emptyset$, then
+$B=\{n+1\}$ is in bijection with $\{1\}$. If $\varphi\colon B'\to\{1,\dots,k\}$
+is a bijection, extending it by $n+1\mapsto k+1$ gives a bijection
+$B\to\{1,\dots,k+1\}$.
+
+\emph{Step 2: general case.} If
+$\psi\colon A\to\{1,\dots,n\}$ is a bijection and
+$B\subseteq A$, then $\psi$ maps $B$ bijectively onto $\psi(B)$, which is finite
+by Step~1; composing bijections, $B$ is finite. (If $A=\emptyset$, so is $B$.)
+
+(ii) Let $\varphi\colon\{1,\dots,n\}\to\N$ be any map, and
+$s=\varphi(1)+\dots+\varphi(n)+1$. For each $k$, the other terms of $s$ are
+at least $1$, so $s>\varphi(k)$. Hence $s$ is not a value of $\varphi$, and no
+such map is onto.
+\end{proof}
+
 \begin{lemma}[Subsets and images]
 \label{real-numbers:lem:countable}
 Every subset of a countable set is countable, and the image of a countable set under any map is
@@ -814,10 +998,15 @@ countable.
 \end{lemma}
 
 \begin{proof}
-\emph{Subsets.} Let $B\subseteq A$ with $A$ countable; we may assume $B$ infinite, so $A$ is countably
-infinite, listed as $a_1,a_2,\dots$ (each element once). Let $n_1$ be the least index with $a_{n_1}\in B$
-and $n_{k+1}$ the least index $>n_k$ with $a_{n_{k+1}}\in B$ (well-ordering; it exists because $B$ is infinite
-and only finitely many indices are $\le n_k$). Then $n_1<n_2<\cdots$, so $n_k\ge k$, and $k\mapsto a_{n_k}$ is
+\emph{Subsets.} Let $B\subseteq A$ with $A$ countable; we may assume $B$
+infinite, so $A$ is not finite (\cref{real-numbers:lem:finite}(i)): it is
+countably infinite, listed as $a_1,a_2,\dots$ (each element
+once). Let $n_1$ be the least index with $a_{n_1}\in B$
+and $n_{k+1}$ the least index $>n_k$ with $a_{n_{k+1}}\in B$
+(well-ordering; it exists because otherwise $B$ would be contained
+in $\{a_1,\dots,a_{n_k}\}$, which is finite, and $B$ would be finite by
+\cref{real-numbers:lem:finite}(i)). Then $n_1<n_2<\cdots$, so $n_k\ge k$
+(\cref{real-numbers:lem:indices}), and $k\mapsto a_{n_k}$ is
 injective. It is onto $B$: if $a_n\in B$, let $k$ be least with $n_k\ge n$; then $n_{k-1}<n$ (or $k=1$), so $n_k$,
 the least index $>n_{k-1}$ with $a_{n_k}\in B$, is at most $n$; hence $n_k=n$.
 
@@ -850,7 +1039,8 @@ once: $g(1)=0$, $g(2k)=k$, $g(2k+1)=-k$ is a bijection $\N\to\Z$.
 \emph{Step 3: $\Q$.} The map $\Z\times\N\to\Q$, $(m,n)\mapsto\frac mn$, is onto.
 Since $\Z\times\N$ is countable (Steps~1--2: $(k,n)\mapsto(g(k),n)$ is a
 bijection $\N\times\N\to\Z\times\N$), $\Q$ is the image of a countable set,
-hence countable (\cref{real-numbers:lem:countable}); it is infinite since $\N\subseteq\Q$.
+hence countable (\cref{real-numbers:lem:countable}); it is infinite since
+$\N\subseteq\Q$ and $\N$ is not finite (\cref{real-numbers:lem:finite}).
 \end{proof}
 
 \begin{figure}[ht]

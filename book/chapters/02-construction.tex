@@ -347,7 +347,10 @@ larger. \emph{Commutativity and associativity} hold because they hold for the
 products $ab$ and $(ab)c$ in $\Q$; for associativity, $p\in(AB)C$ iff $p<qc$
 with $0<q<ab$, iff $p<abc$ for some positive $a,b,c$ in the three cuts (in
 one direction, for $p>0$ pick a rational $p'$ with $p<p'<abc$ and put
-$q=\frac{p'}c$, so that $0<q<ab$ and $p<qc$; in the other, $qc<abc$). \emph{Unit.} If $p<ab$ with $a\in A$ and $0<b<1$, then $p<a$, so
+$q=\frac{p'}c$, so that $0<q<ab$ and $p<qc$; in the other, $qc<abc$).
+In the same way, $p\in A(BC)$ iff $p<aq$ with $0<q<bc$, iff $p<abc$ for some
+positive $a,b,c$ in the three cuts; so $(AB)C=A(BC)$.
+\emph{Unit.} If $p<ab$ with $a\in A$ and $0<b<1$, then $p<a$, so
 $p\in A$: $AI\subseteq A$. If $a\in A$, $a>0$, choose $a'\in A$ with $a'>a$; then
 $a<a'\cdot b$ with $b=\frac{a+a'}{2a'}<1$ (as $a<a'$) and $a'b=\frac{a+a'}2>a$; so
 $a\in AI$. Non-positive elements of $A$ are in $AI$ as well.
@@ -450,7 +453,8 @@ preserves sums, products and order.
 \begin{proof}
 The field and order axioms are \cref{construction:thm:addition,construction:thm:multiplication,construction:prop:signs}
 with \cref{construction:prop:total}, and completeness is
-\cref{construction:thm:complete}. For rationals, $p<q$ iff $p^*\subsetneq q^*$
+\cref{construction:thm:complete}; the cuts $O=0^*$ and $I=1^*$ are distinct,
+since $0\in I\setminus O$. For rationals, $p<q$ iff $p^*\subsetneq q^*$
 (the rational $p$ is in $q^*$ but not in $p^*$), so $q\mapsto q^*$ is injective
 and order-preserving. $(p+q)^*=p^*+q^*$: an element of $p^*+q^*$ is $a+b<p+q$;
 conversely, if $r<p+q$, then $r=(p-\frac\delta2)+(q-\frac\delta2)$ with
@@ -498,8 +502,14 @@ $(mn)_F=m_Fn_F$ (as $(m(n+1))_F=(mn+m)_F=m_Fn_F+m_F$); and $n_F>0$ (as $1>0$ in 
 $n-m\in\N$ (\cref{real-numbers:lem:naturals}), so $n_F=m_F+(n-m)_F>m_F$.
 
 \emph{Step 2: $\Z$.} For $a,b\in\Z$, $(a+b)_F=a_F+b_F$ and $(ab)_F=a_Fb_F$. When $a,b\in\N$ this is
-Step~1; when one of them is $0$ it is clear; the other cases reduce to it by the sign rules of a field. For
-example, if $a>b>0$, Step~1 gives $(a-b)_F+b_F=a_F$, so $(a-b)_F=a_F-b_F$; and $((-a)b)_F=-(ab)_F=(-a)_Fb_F$.
+Step~1; when one of them is $0$ it is clear. For the other cases let
+$a,c\in\N$. Mixed signs: if $a>c$, Step~1 gives $(a-c)_F+c_F=a_F$, so
+$(a+(-c))_F=(a-c)_F=a_F-c_F=a_F+(-c)_F$; if $a=c$, both sides are $0$; if
+$a<c$, then $(a+(-c))_F=-(c-a)_F=-(c_F-a_F)=a_F+(-c)_F$. Two negatives:
+$((-a)+(-c))_F=-(a+c)_F=-a_F-c_F=(-a)_F+(-c)_F$. Products:
+$((-a)c)_F=-(ac)_F=(-a_F)c_F=(-a)_Fc_F$ and
+$((-a)(-c))_F=(ac)_F=a_Fc_F=(-a_F)(-c_F)$, by the sign rules of
+\cref{real-numbers:prop:algebra}.
 Also $a<b$ implies $a_F<b_F$, since $b-a\in\N$ and $b_F-a_F=(b-a)_F>0$.
 
 \emph{Step 3: $\Q$.} For $m,p\in\Z$, $n,q\in\N$ we have $\frac mn=\frac pq$ iff $mq=np$, iff $m_Fq_F=n_Fp_F$
@@ -510,8 +520,14 @@ $m_Fq_F<n_Fp_F$ iff $\frac{m_F}{n_F}<\frac{p_F}{q_F}$, because $n_F,q_F>0$. An o
 \end{proof}
 
 The proofs of \cref{real-numbers:thm:archimedes,real-numbers:thm:density}
-use only the axioms of a complete ordered field, so in a complete ordered
-field $F$ the rationals $q_F$ are dense.
+use only the axioms of a complete ordered field, so they hold in any complete
+ordered field $F$, for its natural numbers and rationals in the sense of
+\cref{real-numbers:def:natural}. These are the $n_F$ and the $q_F$: the set
+$\{n_F:n\in\N\}$ contains $1$ and is closed under $x\mapsto x+1$, so it is
+inductive, and by induction on $n$ each $n_F$ lies in every inductive subset
+of $F$; so it is the intersection of the inductive subsets. Hence the
+rationals $q_F$ are dense in $F$, and $F$ is Archimedean with respect to the
+$n_F$.
 
 \begin{theorem}[Uniqueness of $\R$]
 \label{construction:thm:unique}
@@ -531,7 +547,9 @@ rational $q'$ with $q_F<q'_F<x$.
 
 \emph{Step 2: $\psi$ preserves order, hence is injective.} If $x<y$ in $F$,
 density gives $q$ with $x<q_F<y$, so $q\in\psi(y)\setminus\psi(x)$; and
-$\psi(x)\subseteq\psi(y)$ is clear. So $\psi(x)<\psi(y)$.
+$\psi(x)\subseteq\psi(y)$ is clear. So $\psi(x)<\psi(y)$. Conversely, if
+$\psi(x)<\psi(y)$, then $x=y$ and $y<x$ are excluded (they would give
+$\psi(x)=\psi(y)$ or $\psi(y)<\psi(x)$), so $x<y$ by trichotomy.
 
 \emph{Step 3: $\psi$ is onto.} Let $A$ be a cut. The set $\{a_F: a\in A\}$ is
 non-empty and bounded above in $F$ by $b_F$ for any $b\notin A$; let $x$ be its

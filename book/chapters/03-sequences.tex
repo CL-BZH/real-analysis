@@ -58,7 +58,7 @@ tolerances usually need larger $N$.
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=11cm,height=5.5cm,xmin=0,xmax=31,ymin=0.3,ymax=1.75,
+\begin{axis}[width=11cm,height=5.5cm,xmin=0,xmax=31,ymin=-0.5,ymax=1.75,
   axis lines=left,xlabel={$n$},
   ytick={0.85,1,1.15},yticklabels={$x-\eps$,$x$,$x+\eps$},
   xtick={9},xticklabels={$N$}]
@@ -187,7 +187,7 @@ $n\ge N_1$.
 \emph{Step 2: the estimate.} For $n\ge N_1$,
 \[
   \abs{\frac1{y_n}-\frac1y}=\frac{\abs{y-y_n}}{\abs{y_n}\abs y}
-  <\frac2{\abs y^2}\abs{y_n-y}.
+  \le\frac2{\abs y^2}\abs{y_n-y}.
 \]
 \emph{Step 3: choose $N$.} Choose $N_2$ with
 $\abs{y_n-y}<\frac{\abs y^2\eps}2$ for $n\ge N_2$, and let $N=\max(N_1,N_2)$.
@@ -269,7 +269,7 @@ Then $a^{1/n}=1/(1/a)^{1/n}\to\frac11=1$ by the first case and
 \cref{sequences:thm:algebra}(iv).
 
 (iii) Write $n^{1/n}=1+h_n$ with $h_n\ge0$. For $n\ge2$, keeping one term of the
-binomial expansion,
+binomial expansion (\cref{real-numbers:lem:binomial}; all terms are $\ge0$),
 \[
   n=(1+h_n)^n\ge\binom n2h_n^2=\frac{n(n-1)}2h_n^2,
   \qquad\text{so}\qquad 0\le h_n\le\sqrt{\frac2{n-1}}.
@@ -278,7 +278,8 @@ Given $\eps>0$, the right-hand side is below $\eps$ once $n>1+\frac2{\eps^2}$.
 So $h_n\to0$.
 
 (iv) Write $\frac1{\abs q}=1+h$ with $h>0$ (the case $q=0$ is trivial). For
-$n\ge2k+2$, keeping the term of index $k+1$ in the binomial expansion, and
+$n\ge2k+2$, keeping the term of index $k+1$ in the binomial expansion
+(\cref{real-numbers:lem:binomial}; all terms are positive), and
 using $n-j\ge\frac n2$ for $j\le k$,
 \[
   (1+h)^n\ge\binom n{k+1}h^{k+1}
@@ -401,7 +402,8 @@ $x_{n+1}$ is where the tangent to the parabola at $x_n$ meets the axis.}
 Let $e_n=\bigl(1+\frac1n\bigr)^n$. Then $(e_n)$ is increasing and bounded above by
 $3$, so it converges. Its limit is the number $e$.
 
-\emph{Step 1: expand.} By the binomial theorem,
+\emph{Step 1: expand.} By the binomial
+theorem (\cref{real-numbers:lem:binomial}),
 \[
   e_n=\sum_{k=0}^n\binom nk\frac1{n^k}
   =\sum_{k=0}^n\frac1{k!}\Bigl(1-\frac1n\Bigr)\Bigl(1-\frac2n\Bigr)\cdots
@@ -444,8 +446,7 @@ linear convergence proof.
 \begin{definition}[Subsequence]
 \label{sequences:def:subsequence}
 If $(x_n)$ is a sequence and $n_1<n_2<n_3<\cdots$ are natural numbers, the
-sequence $(x_{n_k})_{k\ge1}$ is a \emph{subsequence} of $(x_n)$. By induction,
-$n_k\ge k$ for all $k$.
+sequence $(x_{n_k})_{k\ge1}$ is a \emph{subsequence} of $(x_n)$.
 \end{definition}
 
 \begin{proposition}[Subsequences of a convergent sequence]
@@ -455,7 +456,8 @@ If $x_n\to x$, every subsequence of $(x_n)$ converges to $x$.
 
 \begin{proof}
 Let $\eps>0$ and choose $N$ with $\abs{x_n-x}<\eps$ for $n\ge N$. For $k\ge N$ we
-have $n_k\ge k\ge N$, so $\abs{x_{n_k}-x}<\eps$.
+have $n_k\ge k\ge N$ (\cref{real-numbers:lem:indices}),
+so $\abs{x_{n_k}-x}<\eps$.
 \end{proof}
 
 So a sequence with two subsequences converging to different limits
@@ -542,7 +544,7 @@ Let $(x_n)$ be bounded, with $u_n$ and $\ell_n$ as in \cref{sequences:lem:tails}
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=11cm,height=6cm,xmin=0,xmax=31,ymin=-1.9,ymax=2.6,
+\begin{axis}[width=11cm,height=6cm,xmin=0,xmax=31,ymin=-2.8,ymax=2.6,
   axis lines=left,xlabel={$n$},ytick={1,-1},yticklabels={$\limsup$,$\liminf$},xtick=\empty]
   \addplot[only marks,mark=*,mark size=1.4pt,blue!70!black,samples at={1,...,30}]
     {(-1)^x*(1+1.5/x)};
@@ -553,7 +555,7 @@ Let $(x_n)$ be bounded, with $u_n$ and $\ell_n$ as in \cref{sequences:lem:tails}
   \draw[dashed] (axis cs:0,1) -- (axis cs:31,1);
   \draw[dashed] (axis cs:0,-1) -- (axis cs:31,-1);
   \node[red!70!black] at (axis cs:6,2.2) {$u_n=\sup_{k\ge n}x_k$};
-  \node[green!50!black] at (axis cs:6,-1.65) {$\ell_n=\inf_{k\ge n}x_k$};
+  \node[green!50!black] at (axis cs:8,-2.3) {$\ell_n=\inf_{k\ge n}x_k$};
 \end{axis}
 \end{tikzpicture}
 \caption{$x_n=(-1)^n(1+\frac{1.5}n)$: the tail suprema $u_n$ decrease to

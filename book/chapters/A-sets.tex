@@ -101,7 +101,8 @@ $g\circ f\colon A\to C$, $(g\circ f)(a)=g(f(a))$.
 \begin{proposition}[Inverse function]
 \label{sets:prop:inverse}
 $f\colon A\to B$ is bijective if and only if there is $g\colon B\to A$ with
-$g\circ f=\id_A$ and $f\circ g=\id_B$. Then $g$ is unique; it is written
+$g\circ f=\id_A$ and $f\circ g=\id_B$, where $\id_A\colon A\to A$,
+$a\mapsto a$, is the identity map of $A$. Then $g$ is unique; it is written
 $f^{-1}$.
 \end{proposition}
 
@@ -116,8 +117,12 @@ If $g'$ is another such map, $g'=g'\circ(f\circ g)=(g'\circ f)\circ g=g$.
 Preimages behave well with all set operations:
 $f^{-1}\bigl(\bigcup_iF_i\bigr)=\bigcup_if^{-1}(F_i)$,
 $f^{-1}\bigl(\bigcap_iF_i\bigr)=\bigcap_if^{-1}(F_i)$,
-$f^{-1}(B\setminus F)=A\setminus f^{-1}(F)$. Images preserve unions but in
-general not intersections: for $f(x)=x^2$ on $\R$,
+$f^{-1}(B\setminus F)=A\setminus f^{-1}(F)$. Each is checked element by
+element; for the first, $a\in f^{-1}\bigl(\bigcup_iF_i\bigr)$ iff
+$f(a)\in F_i$ for some $i$ iff $a\in\bigcup_if^{-1}(F_i)$. Images preserve
+unions ($b\in f\bigl(\bigcup_iE_i\bigr)$ iff $b=f(a)$ with $a\in E_i$ for
+some $i$ iff $b\in\bigcup_if(E_i)$) but in general
+not intersections: for $f(x)=x^2$ on $\R$,
 $f(\{-1\}\cap\{1\})=\emptyset$ while $f(\{-1\})\cap f(\{1\})=\{1\}$.
 
 A \emph{sequence} in a set $A$ is a function $\N\to A$, $n\mapsto a_n$,
