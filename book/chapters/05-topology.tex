@@ -430,7 +430,8 @@ reads off these digits, with $2$ written as $1$.
 A set is \emph{perfect} if it is closed and has no isolated points.
 \end{definition}
 
-$[a,b]$ (with $a<b$) and the Cantor set are perfect; finite sets and $\Z$ are closed but not
+$[a,b]$ (with $a<b$) and the Cantor set are perfect;
+non-empty finite sets and $\Z$ are closed but not
 perfect.
 
 \begin{theorem}[Perfect sets are uncountable]
@@ -443,13 +444,16 @@ Suppose $P=\{x_1,x_2,x_3,\dots\}$ is countable (a finite non-empty set has
 isolated points, so $P$ is infinite).
 
 \emph{Step 1: the first interval.} Pick $y_1\in P$ with $y_1\ne x_1$ ($P$ is
-infinite) and a closed interval $I_1$ with $y_1$ in its interior and
-$x_1\notin I_1$.
+infinite) and a closed interval $I_1=[c,d]$ with $c<y_1<d$ and
+$x_1\notin I_1$. (For a closed interval $[c,d]$ with $c<d$ we call $(c,d)$
+its \emph{interior}.)
 
 \emph{Step 2: shrink, avoiding $x_{n+1}$.} Suppose $I_n$ is a closed interval with a
-point $y_n\in P$ in its interior. Since $y_n$ is a limit point of $P$, the
-interior of $I_n$ contains infinitely many points of $P$; pick one,
-$y_{n+1}$, different from $x_{n+1}$. Choose a closed interval $I_{n+1}$ inside the
+point $y_n\in P$ in its interior. If $y_n\ne x_{n+1}$, put $y_{n+1}=y_n$.
+Otherwise, the interior of $I_n$ contains some $\ball{y_n}r$, and since
+$y_n$ is a limit point of $P$ (it is not isolated), $\ball{y_n}r$ contains
+a point $y_{n+1}\in P$ with $y_{n+1}\ne y_n=x_{n+1}$.
+Choose a closed interval $I_{n+1}$ inside the
 interior of $I_n$, with $y_{n+1}$ in its interior and $x_{n+1}\notin I_{n+1}$ (make it
 short enough).
 
@@ -523,10 +527,12 @@ could belong to neither.}
 
 \begin{definition}[Dense, nowhere dense]
 \label{topology:def:dense}
-A set $A\subseteq\R$ is \emph{dense} if $\cl A=\R$, that is, every non-empty open
-interval meets $A$. It is \emph{nowhere dense} if $\cl A$ contains no non-empty
-open interval.
+A set $A\subseteq\R$ is \emph{dense} if $\cl A=\R$. It is \emph{nowhere
+dense} if $\cl A$ contains no non-empty open interval.
 \end{definition}
+
+By \cref{topology:prop:closure}, $A$ is dense if and only if every non-empty
+open interval meets $A$.
 
 $\Q$ is dense; $\Z$, $\{\frac1n\}$ and the Cantor set are nowhere dense.
 

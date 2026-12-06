@@ -160,8 +160,10 @@ interval $J'$; and $J'\subseteq\cl B$, a contradiction. Induction gives finite u
 (b) Each singleton $\{q\}$ is nowhere dense, and $\Q=\bigcup_n\{q_n\}$ is dense.
 
 (c) \emph{Step 1: a covering lemma.} If
-$[a,b]\subseteq[c_1,d_1]\cup\dots\cup[c_m,d_m]$, then $\sum(d_j-c_j)\ge b-a$. By induction on
-$m$: some $[c_j,d_j]$ contains $b$. If $c_j\le a$, then $d_j-c_j\ge b-a$. Otherwise
+$[a,b]\subseteq[c_1,d_1]\cup\dots\cup[c_m,d_m]$ with $a\le b$, then
+$\sum(d_j-c_j)\ge b-a$. By induction on $m$: some $[c_j,d_j]$ contains $b$.
+For $m=1$, $[c_1,d_1]$ also contains $a$, so $c_1\le a$ and
+$d_1-c_1\ge b-a$. If $c_j\le a$, then $d_j-c_j\ge b-a$. Otherwise
 $[a,c_j)$ is covered by the other $m-1$ intervals, whose union is closed, so
 it also covers $[a,c_j]$; by induction their lengths add up to at least
 $c_j-a$, and the total is at least $(c_j-a)+(b-c_j)=b-a$.

@@ -44,7 +44,11 @@ otherwise it \emph{diverges}. If $s_n\to\infty$ we write $\sum a_n=\infty$.
 The symbol $\sum a_n$ thus stands both for the series and, when it converges,
 for its sum. Series starting at $n=0$ or elsewhere are treated in the same
 way; changing finitely many terms does not affect convergence (it changes
-the sum, of course).
+the sum, of course). Indeed, for $n\ge N$,
+$s_n=s_{N-1}+\sum_{k=N}^na_k$, so $(s_n)$ converges if and only if the
+partial sums of the \emph{tail} $\sum_{k\ge N}a_k$ do, and then
+$\sum_{k\ge1}a_k=s_{N-1}+\sum_{k\ge N}a_k$; changing finitely many terms
+changes only $s_{N-1}$ for $N$ large.
 
 \begin{proposition}[Geometric series]
 \label{series:prop:geometric}
@@ -230,9 +234,14 @@ hold for all real $p$.)
 \end{corollary}
 
 \begin{proof}
-If $p\le0$ the terms do not tend to $0$. If $p>0$, $a_n=n^{-p}$ is decreasing and
-positive, and $2^ka_{2^k}=2^k2^{-kp}=(2^{1-p})^k$. This geometric series
-converges if and only if $2^{1-p}<1$, that is, $p>1$
+If $p\le0$ the terms do not tend to $0$. Let $p>0$ and write $p=\frac mq$
+with $m,q\in\N$. For $0<x<y$ we have $x^{1/q}<y^{1/q}$ (otherwise Step~1 of
+\cref{real-numbers:thm:roots} would give $x\ge y$) and then
+$x^p=(x^{1/q})^m<(y^{1/q})^m=y^p$ by the same Step. So $n^p$ increases with
+$n$, and $a_n=n^{-p}=\frac1{n^p}$ is decreasing and positive. By the
+exponent rules for rational powers (\cref{real-numbers:exr:rational-powers}),
+$2^ka_{2^k}=2^k2^{-kp}=(2^{1-p})^k$, and $2^{1-p}<1=2^0$ if and only if
+$1-p<0$. So this geometric series converges if and only if $p>1$
 (\cref{series:prop:geometric}).
 \end{proof}
 
@@ -297,8 +306,9 @@ Apply the comparison test.
 \begin{example}[Using the tests]
 \label{series:ex:tests}
 (i) $\sum\frac{n^3}{2^n}$ converges: the ratio is
-$\frac{(n+1)^3}{2n^3}\to\frac12$. (ii) $\sum\frac{x^n}{n!}$ converges absolutely
-for every $x\in\R$: the ratio is $\frac{\abs x}{n+1}\to0$. (iii)
+$\frac{(n+1)^3}{2n^3}\to\frac12$. (ii) $\sum\frac{\abs x^n}{n!}$ converges for
+every $x\in\R$: for $x\ne0$ the ratio is $\frac{\abs x}{n+1}\to0$, and for
+$x=0$ only the first term is non-zero. (iii)
 $\sum\frac{n}{n^2+1}$ diverges, by limit comparison with $\sum\frac1n$ (the
 quotient of the terms tends to $1$).
 \end{example}
@@ -366,11 +376,12 @@ $\abs{\sum a_n}\le\sum\abs{a_n}$.
 \end{theorem}
 
 \begin{proof}
-By the triangle inequality,
-$\abs{a_{m+1}+\dots+a_n}\le\abs{a_{m+1}}+\dots+\abs{a_n}$. The right side is
-small for $n>m\ge N$ by the Cauchy criterion for $\sum\abs{a_n}$
-(\cref{series:thm:cauchy}), hence so is the left, and $\sum a_n$ converges by
-the same criterion. The inequality follows from $\abs{s_n}\le\sum_{k\le n}\abs{a_k}$
+Let $\eps>0$. By the Cauchy criterion for $\sum\abs{a_n}$
+(\cref{series:thm:cauchy}) there is $N$ with
+$\abs{a_{m+1}}+\dots+\abs{a_n}<\eps$ for $n>m\ge N$. By the triangle
+inequality, $\abs{a_{m+1}+\dots+a_n}\le\abs{a_{m+1}}+\dots+\abs{a_n}<\eps$
+for the same $m,n$, so $\sum a_n$ converges by the same criterion.
+The inequality follows from $\abs{s_n}\le\sum_{k\le n}\abs{a_k}$
 by letting $n\to\infty$.
 \end{proof}
 
@@ -610,9 +621,44 @@ integral of \emph{Measure Theory}, the companion book of this series, in its sim
 \emph{Conventions in $[0,\infty]$.} We set $a+\infty=\infty+a=\infty$ for $a\in[0,\infty]$, $c\cdot\infty=\infty$ for
 $c>0$ and $0\cdot\infty=0$, and $a\le\infty$ for all $a$. The supremum of a non-empty $A\subseteq[0,\infty]$ is
 $\infty$ if $\infty\in A$ or $A\cap\R$ is unbounded, and the real supremum of $A$ otherwise. With these
-conventions addition is monotone, $\sup(c+A)=c+\sup A$ and $\sup(cA)=c\sup A$ for $c\in[0,\infty)$, and an
-increasing sequence in $[0,\infty]$ has a limit, namely its supremum; each of these is checked by
-separating the case where $\infty$ occurs from the real case of \cref{ch:real-numbers,ch:sequences}.
+conventions every non-empty subset of $[0,\infty]$
+has a supremum in $[0,\infty]$. For an increasing
+sequence $(x_n)$ in $[0,\infty]$ we put $\lim x_n=\sup_nx_n$;
+when all $x_n$ are real this agrees with
+\cref{sequences:thm:monotone} if the
+sequence is bounded, and with $x_n\to\infty$
+(\cref{sequences:def:infinity}) if it is not. A
+series with terms in $[0,\infty]$ has increasing
+partial sums, and its sum is their limit in this sense.
+
+\begin{lemma}[{Order and suprema in $[0,\infty]$}]
+\label{series:lem:extended}
+Let $A\subseteq[0,\infty]$ be non-empty,
+$a,b\in[0,\infty]$ and $c\in[0,\infty]$.
+\begin{enumerate}
+  \item If $a\le b$, then $a+c\le b+c$.
+  \item $\sup(c+A)=c+\sup A$, where $c+A=\{c+x:x\in A\}$.
+  \item If $c<\infty$, then $\sup(cA)=c\sup A$, where $cA=\{cx:x\in A\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) If $b=\infty$ or $c=\infty$, the right side is $\infty$. Otherwise
+$a,b,c$ are real and this is (O3) (or an equality).
+
+(ii) If $c=\infty$, then $c+A=\{\infty\}$ and both sides are $\infty$. If
+$\sup A=\infty$, then $\infty\in A$, so $\infty\in c+A$, or $A\cap\R$ is
+unbounded, and then so is $(c+A)\cap\R$; both sides are $\infty$. Otherwise
+$c$ and all elements of $A$ are real, and $s=\sup A$ is real. Then $c+s$ is
+an upper bound of $c+A$; and if $u<c+s$, then $u-c<s$, so some $x\in A$
+has $x>u-c$, that is $c+x>u$. So $c+s=\sup(c+A)$.
+
+(iii) If $c=0$, then $cA=\{0\}$ and both sides are $0$. Let $0<c<\infty$. If
+$\sup A=\infty$, then $\infty\in cA$ or $(cA)\cap\R$ is unbounded, and both
+sides are $\infty$. Otherwise, with $s=\sup A$ real, $cs$ is an upper bound
+of $cA$, and if $u<cs$, then $\frac uc<s$, so some $x\in A$ has
+$x>\frac uc$, that is $cx>u$.
+\end{proof}
 
 \begin{definition}[Sum of a non-negative family]
 \label{series:def:family-sum}
@@ -656,7 +702,8 @@ Let $I$ be countably infinite and $\varphi\colon\N\to I$ a bijection.
 $\varphi(\{1,\dots,N\})$, so it is at most $\sum_Iu_i$. Letting $N\to\infty$,
 $\sum_nu_{\varphi(n)}\le\sum_Iu_i$.
 
-\emph{Step 2: $\le$ the other way.} A finite $J\subseteq I$ is contained in
+\emph{Step 2: $\le$ the other way.} For $J=\emptyset$ the sum is $0$. A
+non-empty finite $J\subseteq I$ is contained in
 $\varphi(\{1,\dots,N\})$ for $N=\max\varphi^{-1}(J)$, so $\sum_Ju_i\le\sum_{n\le N}u_{\varphi(n)}\le\sum_nu_{\varphi(n)}$. Taking
 the supremum over $J$ gives $\sum_Iu_i\le\sum_nu_{\varphi(n)}$.
 
@@ -682,7 +729,7 @@ $\max(\abs{\Re u},\abs{\Im u})\le\abs u\le\abs{\Re u}+\abs{\Im u}$, this holds i
 parts are summable, and one puts $\sum u_i=\sum\Re u_i+\mathrm i\sum\Im u_i$.)
 
 \begin{proposition}[Linearity]
-\label{series:prop:linear}
+\label{series:prop:family-linear}
 Let $I$ be any set.
 \begin{enumerate}
   \item If $u_i,v_i\in[0,\infty]$ and $c\in[0,\infty)$, then $\sum_I(u_i+v_i)=\sum_Iu_i+\sum_Iv_i$ and
@@ -698,9 +745,12 @@ supremum over $J$.
 
 \emph{Step 2: $\ge$.} For finite $J,J'\subseteq I$, monotonicity in the index set gives
 $\sum_Ju_i+\sum_{J'}v_i\le\sum_{J\cup J'}u_i+\sum_{J\cup J'}v_i=\sum_{J\cup J'}(u_i+v_i)\le\sum_I(u_i+v_i)$. Take the supremum over
-$J$ (with $J'$ fixed), then over $J'$, using $\sup(c+A)=c+\sup A$.
+$J$ (with $J'$ fixed), then over $J'$, using $\sup(c+A)=c+\sup A$
+(\cref{series:lem:extended}(ii), where $c$ may be $\infty$).
 
-\emph{Step 3: scalars.} $\sum_Jcu_i=c\sum_Ju_i$ for finite $J$, and $\sup(cA)=c\sup A$.
+\emph{Step 3: scalars.} $\sum_Jcu_i=c\sum_Ju_i$
+for finite $J$, and $\sup(cA)=c\sup A$
+(\cref{series:lem:extended}(iii)).
 
 (ii) \emph{Step 4: summability.} $\abs{\alpha u_i+\beta v_i}\le\abs\alpha\abs{u_i}+\abs\beta\abs{v_i}$, so by monotonicity and (i)
 \[
@@ -738,8 +788,14 @@ terms.
 \label{series:ex:integers}
 Let $u_n=\frac1n$ for $n\in\Z\setminus\{0\}$. The symmetric sums $\sum_{n=-N}^Nu_n$ (with $u_0=0$) are all $0$,
 but $\sum_{n\in\Z}\abs{u_n}=\infty$: the family is not summable, and $\sum_{n=-M}^{2M}u_n=\sum_{n=M+1}^{2M}\frac1n$. With $H_n=1+\frac12+\dots+\frac1n$, this is
-$H_{2M}-H_M=H_{2M}-2\bigl(\frac12+\frac14+\dots+\frac1{2M}\bigr)=1-\frac12+\dots-\frac1{2M}$, which tends to $\log2$ (\cref{function-series:ex:log2}), not $0$. On the other hand $(\frac1{1+n^2})_{n\in\Z}$ is
-summable. The symmetric sums are those of Fourier series
+$H_{2M}-H_M=H_{2M}-2\bigl(\frac12+\frac14+\dots+\frac1{2M}\bigr)
+=1-\frac12+\dots-\frac1{2M}$,
+the partial sum $s_{2M}$ of the alternating harmonic series. These increase
+from $s_2=\frac12$ (Step~1 of the proof of \cref{series:thm:alternating}), so
+they do not tend to $0$ (their limit is $\log2$,
+\cref{function-series:ex:log2}). On the other hand $(\frac1{1+n^2})_{n\in\Z}$
+is summable: its finite sums are at most $1+2\sum_{n\ge1}\frac1{n^2}$.
+The symmetric sums are those of Fourier series
 (\cref{ch:fourier}); they converge in cases where the family is not
 summable, exactly as a series can converge without converging absolutely.
 \end{example}
@@ -771,7 +827,7 @@ $K_0$ gives $T\le S$.
 $\sum_{I_k}\abs{u_i}$ is finite, and $\abs{s_k}\le\sum_{I_k}\abs{u_i}$ shows that $(s_k)$ is summable.
 
 \emph{Step 4: the value.} By definition $s_k=\sum_{I_k}u_i^+-\sum_{I_k}u_i^-$. Both families of block sums
-are summable, so by linearity (\cref{series:prop:linear}) and (i),
+are summable, so by linearity (\cref{series:prop:family-linear}) and (i),
 $\sum_Ks_k=\sum_K\sum_{I_k}u_i^+-\sum_K\sum_{I_k}u_i^-=\sum_Iu_i^+-\sum_Iu_i^-=\sum_Iu_i$.
 \end{proof}
 
@@ -826,7 +882,7 @@ its ``sum'' depends on the order, as for a conditionally convergent series.
   \node[above] at (0,0.5) {$n=0$};
   \node at (5,-2) {$\cdots$}; \node at (2,-4.6) {$\vdots$};
 \end{tikzpicture}
-\caption{The array of \cref{series:pit:double}: every row sums to $0$, the
+\caption{The array of the pitfall above: every row sums to $0$, the
 columns sum to $1,0,0,\dots$. Summing rows first gives $0$, columns first gives $1$.}
 \label{series:fig:double}
 \end{figure}
@@ -847,12 +903,14 @@ from simple pieces lying below the function. Summable means integrable; the
 fact that $u$ is summable if and only if $\abs u$ is mirrors the fact that a measurable $f$ is
 Lebesgue integrable if and only if $\abs f$ is; \cref{series:thm:blocks} is countable
 additivity of the integral, \cref{series:cor:double} is the Fubini--Tonelli
-theorem for counting measure on $\N_0^2$, and \cref{series:pit:double} shows why
+theorem for counting measure on $\N_0^2$, and the array of
+\cref{series:fig:double} shows why
 Fubini needs integrability. \Cref{integral:sec:series-integrals}
 compares series and summable families with improper Riemann integrals and
 Lebesgue integrals. In \emph{Measure Theory}, Chapter~6 (\emph{The Lebesgue Integral}) ends with a
 remark that sets these correspondences side by side, and Chapter~8 (\emph{Product Measures and
-Fubini--Tonelli}) uses the array of \cref{series:pit:double} as its counterexample for Fubini without
+Fubini--Tonelli}) uses the array of \cref{series:fig:double}
+as its counterexample for Fubini without
 integrability.
 \end{remark}
 
@@ -954,8 +1012,8 @@ Let $S=1-\frac12+\frac13-\frac14+\cdots$. Show that the rearrangement
 \]
 (two positive terms, then one negative) converges to $\frac32S$.
 \hint{add $S$ to $\frac12S=0+\frac12+0-\frac14+0+\frac16+0-\frac18+\cdots$ term by
-term; then check that the partial sums not ending a group of three also
-converge.}
+term; then delete the zeros: the partial sums of the rearrangement form a
+subsequence of those of the sum.}
 \end{exercise}
 
 \begin{exercise}[A divergent Cauchy product]
