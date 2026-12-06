@@ -93,7 +93,8 @@ polynomial $T=\frac{c_0}2+\sum_{n\le N}(c_n\cos nx+d_n\sin nx)$ with $\abs{f-T}<
 
 \emph{Step 3: algebraic approximation.} The power series of $\cos nx$ and $\sin nx$
 converge uniformly on $[0,\pi]$ (Theorem~\ref*{book-function-series:thm:radius},
-infinite radius). Replacing each of the $2N$ functions by a partial sum
+infinite radius). If $N=0$, $T$ is constant and $p=T$ will do. Otherwise,
+replacing each of the $2N$ functions by a partial sum
 within $\frac\eps{4N(1+\max(\abs{c_n},\abs{d_n}))}$ of it on $[0,\pi]$ gives a polynomial $p$ with
 $\abs{T-p}<\frac\eps2$, hence $\abs{f-p}<\eps$ on $[0,\pi]$. An affine change of variable gives any
 $[a,b]$.

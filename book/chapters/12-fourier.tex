@@ -29,8 +29,31 @@ You will learn:
 \end{chapterintro}
 
 Throughout, $f\colon\R\to\R$ is $2\pi$-periodic and Riemann integrable on $[-\pi,\pi]$.
-For such $f$, $\int_c^{c+2\pi}f=\int_{-\pi}^\pi f$ for every $c$ (split at the multiple of $2\pi$
-inside the interval and translate one piece). In this chapter an integral written without bounds is
+
+\begin{lemma}[Translation]
+\label{fourier:lem:translation}
+If $g\in\Riem[a+c,b+c]$, then $t\mapsto g(t+c)$ is in $\Riem[a,b]$ and
+$\int_a^bg(t+c)\dd t=\int_{a+c}^{b+c}g$.
+\end{lemma}
+
+\begin{proof}
+Translating a partition by $c$ ($x_k\mapsto x_k+c$) is a bijection between
+the partitions of $[a,b]$ and those of $[a+c,b+c]$. On $[x_{k-1},x_k]$ the
+function $t\mapsto g(t+c)$ takes exactly the values of $g$ on
+$[x_{k-1}+c,x_k+c]$, so corresponding lower sums are equal, and so are
+upper sums. Hence the lower integrals are equal, and so are the upper ones.
+\end{proof}
+
+By periodicity and this lemma, $f$ is integrable on every
+$[-\pi+2k\pi,\pi+2k\pi]$ ($k\in\Z$), with the same integral, hence on every
+bounded interval (\cref{integral:thm:properties}(iv)). Moreover
+$\int_c^{c+2\pi}f=\int_{-\pi}^\pi f$ for every $c$: if
+$-\pi+2k\pi\le c<\pi+2k\pi$, split $[c,c+2\pi]$ at $\pi+2k\pi$ and translate
+the piece $[\pi+2k\pi,c+2\pi]$ by $-2\pi$ onto $[-\pi+2k\pi,c]$; the two
+pieces then make up $[-\pi+2k\pi,\pi+2k\pi]$. The products $f(x)\cos nx$,
+$f(x)\sin nx$ and $f^2$ are integrable on $[-\pi,\pi]$
+(\cref{integral:exr:products}). In this
+chapter an integral written without bounds is
 over $[-\pi,\pi]$ (except in \cref{fourier:lem:riemann-lebesgue}, where it is over $[a,b]$), and we write
 $\norm f_2=\bigl(\int_{-\pi}^\pi f^2\bigr)^{1/2}$.
 
@@ -51,8 +74,12 @@ and $\int_{-\pi}^\pi\cos^2nx\dd x=\int_{-\pi}^\pi\sin^2nx\dd x=\pi$ for $n\ge1$.
 
 \begin{proof}
 \emph{Step 1: single cosines.} For an integer $k\ne0$,
-$\int_{-\pi}^\pi\cos kx\dd x=\bigl[\frac{\sin kx}k\bigr]_{-\pi}^\pi=0$, since $\sin k\pi=0$
-(\cref{elementary:thm:pi}); and $\int_{-\pi}^\pi\sin kx\dd x=0$ because $\sin$ is odd.
+$\int_{-\pi}^\pi\cos kx\dd x=\bigl[\frac{\sin kx}k\bigr]_{-\pi}^\pi=0$,
+since $\sin k\pi=0$:
+applying the shifts by $\frac\pi2$ of \cref{elementary:thm:pi} twice gives
+$\sin(x+\pi)=-\sin x$ and $\cos(x+\pi)=-\cos x$, so by induction
+$\sin k\pi=0$ and $\cos k\pi=(-1)^k$ for $k\ge0$, and for $k<0$ by
+parity. And $\int_{-\pi}^\pi\sin kx\dd x=0$ because $\sin$ is odd.
 
 \emph{Step 2: products.} The addition formulas give
 \begin{gather*}
@@ -83,7 +110,10 @@ orthogonality.
 
 \begin{example}[The sawtooth]
 \label{fourier:ex:sawtooth}
-Let $f(x)=x$ on $(-\pi,\pi]$, extended periodically. As $f$ is odd, $a_n=0$, and
+Let $f(x)=x$ on $(-\pi,\pi]$, extended periodically. As $f(-x)=-f(x)$ for
+$\abs x<\pi$, the integrand $f(x)\cos nx$ is odd except at the two points
+$\pm\pi$, which do not change the integral
+(\cref{integral:prop:finite-change}); so $a_n=0$, and
 integrating by parts,
 \[
   b_n=\frac1\pi\int_{-\pi}^\pi x\sin nx\dd x
@@ -507,8 +537,12 @@ $M\to\infty$ through real values.
 
 \begin{proof}
 \emph{Step 1: step functions.} On an interval $I=[c,d]$,
-$\abs{\int_c^d\sin Mt\dd t}=\frac{\abs{\cos Mc-\cos Md}}M\le\frac2M$. So if $s=\sum_{k=1}^nm_k\ind_{I_k}$
-is a step function, $\abs{\int s(t)\sin Mt\dd t}\le\frac{2n\max\abs{m_k}}M$.
+$\abs{\int_c^d\sin Mt\dd t}=\frac{\abs{\cos Mc-\cos Md}}M\le\frac2M$. So if
+$s$ is a step function equal to $m_k$ on the interior of $I_k$, for a
+partition of $[a,b]$ into $I_1,\dots,I_n$, then
+$\int s(t)\sin Mt\dd t=\sum_km_k\int_{I_k}\sin Mt\dd t$ (additivity and
+\cref{integral:prop:finite-change}), and
+$\abs{\int s(t)\sin Mt\dd t}\le\frac{2n\max\abs{m_k}}M$.
 
 \emph{Step 2: approximate.} Let $\eps>0$ and choose $P$ with $\Usum(g,P)-\Lsum(g,P)<\frac\eps2$.
 Let $s$ be the step function equal to $m_k$ on the interior of each $I_k$. Then
@@ -516,7 +550,9 @@ $s\le g$ there and $\int(g-s)=\int g-\Lsum(g,P)<\frac\eps2$.
 
 \emph{Step 3: combine.}
 $\abs{\int g\sin Mt}\le\int(g-s)+\abs{\int s\sin Mt}<\frac\eps2+\frac{2n\max\abs{m_k}}M$, which is
-below $\eps$ for $M$ large. The cosine is the same.
+below $\eps$ for $M>\frac{4n\max\abs{m_k}}\eps$
+(for every $M>0$ if all $m_k=0$).
+The cosine is the same.
 \end{proof}
 
 % =====================================================================
@@ -540,8 +576,8 @@ $\cos nx\cos nt+\sin nx\sin nt=\cos n(t-x)$:
   S_Nf(x)=\frac1\pi\int_{-\pi}^\pi f(t)\Bigl(\frac12+\sum_{n=1}^N\cos n(t-x)\Bigr)\dd t
   =\frac1\pi\int_{-\pi}^\pi f(x+u)D_N(u)\dd u,
 \]
-after substituting $t=x+u$ and using periodicity to move the interval back to
-$[-\pi,\pi]$.
+after substituting $t=x+u$ (\cref{fourier:lem:translation}) and using
+periodicity to move the interval back to $[-\pi,\pi]$.
 
 \emph{Step 2: closed form.} $2\sin\frac t2\cos nt=\sin(n+\frac12)t-\sin(n-\frac12)t$, so
 $2\sin\frac t2\,D_N(t)$ telescopes to $\sin(N+\frac12)t$.
@@ -847,12 +883,15 @@ If $f$ is continuous and $2\pi$-periodic, then $\sigma_Nf\to f$ uniformly on $\R
 \]
 \emph{Step 2: near $0$.} $f$ is uniformly continuous ($\R$ is covered by translates of
 the compact $[-\pi,\pi]$, as in \cref{continuity:exr:periodic}). Given $\eps>0$,
-choose $\delta$ with $\abs{f(x+t)-f(x)}<\frac\eps2$ for $\abs t<\delta$ and all $x$; this part of the
+choose $\delta\in(0,\pi]$ with $\abs{f(x+t)-f(x)}<\frac\eps2$
+for $\abs t<\delta$ and all $x$; this part of the
 integral is $<\frac\eps2\cdot\frac1\pi\int F_N=\frac\eps2$.
 
 \emph{Step 3: away from $0$.} With $\abs f\le M$, the part with $\delta\le\abs t\le\pi$ is at most
-$\frac1\pi\cdot2M\cdot2\pi\cdot\frac1{2(N+1)\sin^2(\delta/2)}$, which is $<\frac\eps2$ for $N$ large,
-independently of $x$.
+$\frac1\pi\cdot2M\cdot2\pi\cdot\frac1{2(N+1)\sin^2(\delta/2)}
+=\frac{2M}{(N+1)\sin^2(\delta/2)}$,
+which is $<\frac\eps2$ for
+$N+1>\frac{4M}{\eps\sin^2(\delta/2)}$, independently of $x$.
 \end{proof}
 
 \begin{corollary}[Density and uniqueness]
@@ -938,7 +977,7 @@ uses it.
 
 \begin{exercise}[A square wave]
 \label{fourier:exr:square}
-Let $f=\sgn$ on $(-\pi,\pi)$, extended periodically. Show that
+Let $f=\sgn$ on $(-\pi,\pi)$, with $f(\pi)=0$, extended periodically. Show that
 $f\sim\frac4\pi\sum_{k\ge0}\frac{\sin(2k+1)x}{2k+1}$, and deduce from Dirichlet's theorem at
 $x=\frac\pi2$ that $1-\frac13+\frac15-\cdots=\frac\pi4$.
 \end{exercise}

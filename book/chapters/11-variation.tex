@@ -36,11 +36,11 @@ You will learn:
 For $f\colon[a,b]\to\R$ and a partition $P=\{x_0<\dots<x_n\}$ let
 $V(f,P)=\sum_{k=1}^n\abs{f(x_k)-f(x_{k-1})}$. The \emph{total variation} of $f$ on
 $[a,b]$ is $\TV ab f=\sup_PV(f,P)\in[0,\infty]$, and $f$ is of \emph{bounded variation}
-if $\TV abf<\infty$.
+if $\TV abf<\infty$. For a partition we write $\Delta f_k=f(x_k)-f(x_{k-1})$.
 \end{definition}
 
 By the triangle inequality, adding a point to $P$ can only increase $V(f,P)$,
-just as for upper sums (\cref{variation:fig:variation}).
+just as for lower sums (\cref{variation:fig:variation}).
 
 \begin{figure}[ht]
 \centering
@@ -246,7 +246,10 @@ Let $f,g$ be of bounded variation on $[a,b]$.
 
 \begin{proof}
 (i) Use the partition $\{a,x,b\}$: $\abs{f(x)-f(a)}\le\TV abf$.
-(ii) Termwise triangle inequality, then take suprema.
+(ii) For every $P$, $V(f+g,P)\le V(f,P)+V(g,P)\le\TV abf+\TV abg$ by the
+triangle inequality term by term; take the supremum over $P$. Also
+$V(cf,P)=\abs c\,V(f,P)$ for every $P$, so the suprema satisfy
+$\TV ab{cf}=\abs c\TV abf$.
 
 (iii) \emph{$\le$.} For any $P$, $V(f,P)\le V(f,P\cup\{c\})$, and the latter splits into a
 sum over a partition of $[a,c]$ and one of $[c,b]$, hence is at most
@@ -258,15 +261,19 @@ suprema over $P_1$ and $P_2$.
 \begin{theorem}[Jordan decomposition]
 \label{variation:thm:jordan}
 $f\colon[a,b]\to\R$ is of bounded variation if and only if $f=g-h$ with $g,h$
-increasing. One can take $g(x)=\TV axf$ and $h=g-f$.
+increasing. One can take $g(a)=0$, $g(x)=\TV axf$ for $a<x\le b$, and
+$h=g-f$.
 \end{theorem}
 
 \begin{proof}
 \emph{($\Leftarrow$)} For any $P$,
 $\sum\abs{\Delta f_k}\le\sum\Delta g_k+\sum\Delta h_k=g(b)-g(a)+h(b)-h(a)$.
 
-\emph{($\Rightarrow$)} Let $g(x)=\TV axf$ (with $g(a)=0$). For $x<y$, by
-\cref{variation:prop:properties}(iii), $g(y)-g(x)=\TV xyf\ge\abs{f(y)-f(x)}$. So
+\emph{($\Rightarrow$)} Let $g$ be as in the statement. By
+\cref{variation:prop:properties}(iii) on $[a,b]$, $\TV axf\le\TV abf<\infty$ for
+$a<x<b$, so $g$ is real-valued and $f$ is of bounded variation on every
+$[a,y]$. For $a\le x<y\le b$, by \cref{variation:prop:properties}(iii) on
+$[a,y]$ (or directly if $x=a$), $g(y)-g(x)=\TV xyf\ge\abs{f(y)-f(x)}$. So
 $g$ is increasing, and $h(y)-h(x)=g(y)-g(x)-(f(y)-f(x))\ge0$.
 \end{proof}
 
@@ -316,8 +323,8 @@ $g$ is increasing, and $h(y)-h(x)=g(y)-g(x)-(f(y)-f(x))\ge0$.
 \end{axis}
 \end{tikzpicture}
 \caption{Jordan decomposition of $f(x)=\sin2x+0.3x$: $g$ accumulates all
-movement of $f$, $h=g-f$ accumulates only the falls; both increase, and
-$f=g-h$.}
+movement of $f$; $h=g-f$ increases only where $f$ falls, by twice the fall
+(here $2\times1.551=3.103$); both increase, and $f=g-h$.}
 \label{variation:fig:jordan}
 \end{figure}
 
@@ -353,6 +360,28 @@ The \emph{length} of the graph of $f$ on $[a,b]$ is the supremum over partitions
 the lengths $\Lambda(f,P)=\sum_k\sqrt{(\Delta x_k)^2+(\Delta f_k)^2}$ of inscribed polygons. The
 graph is \emph{rectifiable} if this is finite.
 \end{definition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10.5cm,height=6cm,xmin=0,xmax=4.2,ymin=-0.6,ymax=2.5,
+  axis lines=left,xtick={0,4},xticklabels={$a$,$b$},ytick=\empty]
+  \addplot[very thick,domain=0:4,samples=120] {sin(deg(2*x))+0.3*x};
+  % f(x) = sin 2x + 0.3x at x = 0,1,...,4 and at x = 0,0.5,...,4
+  \addplot[thick,blue!70!black,mark=*,mark size=1.4pt] coordinates
+    {(0,0) (1,1.2093) (2,-0.1568) (3,0.6206) (4,2.1894)};
+  \addplot[thick,dashed,red!70!black,mark=*,mark size=1.1pt] coordinates
+    {(0,0) (0.5,0.9915) (1,1.2093) (1.5,0.5911) (2,-0.1568) (2.5,-0.2089)
+     (3,0.6206) (3.5,1.7070) (4,2.1894)};
+\end{axis}
+\end{tikzpicture}
+\caption{Inscribed polygons for $f(x)=\sin2x+0.3x$ on $[0,4]$ (the function
+of \cref{variation:fig:variation}): with the partition into $4$ equal parts
+(blue) $\Lambda(f,P)\approx6.389$; with the refinement into $8$ parts (red,
+dashed) $\Lambda\approx6.712$. Refining can only lengthen the polygon, and
+the supremum is the length of the graph, $\approx6.886$.}
+\label{variation:fig:length}
+\end{figure}
 
 \begin{proposition}[Rectifiable graphs]
 \label{variation:prop:length}
@@ -402,7 +431,11 @@ $S(f,\alpha,P,t)=\sum_kf(t_k)\Delta\alpha_k$ tends to it as the mesh of $P$ tend
 \begin{proof}
 Let $\eps>0$ and choose $\delta$ by uniform continuity with $\abs{f(s)-f(t)}<\eps$ when
 $\abs{s-t}<\delta$. For $P$ of mesh $<\delta$, $M_k-m_k\le\eps$, so
-$\Usum(f,\alpha,P)-\Lsum(f,\alpha,P)\le\eps(\alpha(b)-\alpha(a))$. Both the integral and every sum
+$\Usum(f,\alpha,P)-\Lsum(f,\alpha,P)\le\eps(\alpha(b)-\alpha(a))$.
+As $\eps$ is arbitrary,
+Riemann's criterion (in its form for $\alpha$) shows that $\int_a^bf\dd\alpha$
+exists, and it lies in $[\Lsum(f,\alpha,P),\Usum(f,\alpha,P)]$
+for every $P$. Both the integral and every sum
 $S(f,\alpha,P,t)$ lie in $[\Lsum(f,\alpha,P),\Usum(f,\alpha,P)]$, so they differ by at most
 $\eps(\alpha(b)-\alpha(a))$.
 \end{proof}
@@ -515,8 +548,9 @@ $\int_0^1x\dd F=\frac12\cdot\frac12+\int_0^1x\cdot\frac12\dd x=\frac12$
 
 \begin{mlthread}[Distribution functions and total variation]
 For a random variable $X$ with distribution function $F(x)=P(X\le x)$, which is
-increasing, $\mathbb E[g(X)]=\int g\dd F$ for continuous $g$ (on an interval carrying all
-the mass): the Stieltjes integral handles discrete, continuous and mixed
+increasing, $\mathbb E[g(X)]=\int_a^bg\dd F$ for continuous $g$, on an
+interval $[a,b]$ with $F(a)=0$ and $F(b)=1$: the
+Stieltjes integral handles discrete, continuous and mixed
 distributions with one formula. Total variation also appears directly in
 machine learning: the \emph{total variation regulariser} $\sum_k\abs{u_{k}-u_{k-1}}$, the
 discrete $V(u,P)$, is used in signal and image denoising because it penalises
