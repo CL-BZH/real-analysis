@@ -67,6 +67,7 @@ the Lebesgue integral, several variables), a remark points there.
 |---|---|---|
 | `theorem`, `proposition`, `lemma`, `corollary` | results that are proved | blue left bar |
 | `definition` | definitions | green left bar |
+| `axiom` | assumptions taken without proof (only the existence of $\R$) | green left bar |
 | `example` | worked examples with numbers | orange left bar |
 | `remark` | side comments | unboxed |
 | `intuition` | what a definition or result says, in words | blue box "In words" |

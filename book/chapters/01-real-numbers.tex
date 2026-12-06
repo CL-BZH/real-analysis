@@ -429,17 +429,23 @@ When $A$ has a maximum $m$, then $\sup A=m$: $m$ is an upper bound, and any
 upper bound $u$ satisfies $u\ge m$ because $m\in A$. The supremum is the
 right generalisation of the maximum to sets that have none.
 
-\begin{definition}[The completeness axiom; the real numbers]
+\begin{definition}[Complete ordered field]
 \label{real-numbers:def:complete}
 An ordered field is \emph{complete} if every non-empty subset that is
-bounded above has a supremum. The \emph{real numbers} $\R$ form a complete
-ordered field.
+bounded above has a supremum.
 \end{definition}
 
-That a complete ordered field exists is proved in \cref{ch:construction},
-where it is also shown that there is essentially only one: any two complete
-ordered fields are isomorphic by a unique map preserving $+$, $\cdot$ and
-$<$. Until then we take $\R$ as given.
+\begin{axiom}[The completeness axiom]
+\label{real-numbers:ax:reals}
+There exists a complete ordered field. We fix one, write it $\R$, and call
+its elements the \emph{real numbers}.
+\end{axiom}
+
+The axiom is not an extra assumption in the long run: that a complete
+ordered field exists is proved in \cref{ch:construction}, where it is also
+shown that there is essentially only one: any two complete ordered fields
+are isomorphic by a unique map preserving $+$, $\cdot$ and $<$. Until then
+we take $\R$ as given.
 
 \begin{example}[$\Q$ is not complete]
 \label{real-numbers:ex:no-sup-in-Q}
