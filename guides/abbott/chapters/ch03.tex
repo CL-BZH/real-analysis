@@ -452,7 +452,8 @@ $2^n$ intervals of length $(\frac38)^n$, and $K=\bigcap K_n$.
 (it contains $0$). It is perfect: the argument of Exercise~3.4.3 applies with $(\frac38)^n$
 in place of $3^{-n}$.
 (b) At step $n$ we remove $2^{n-1}$ intervals of length $\frac14(\frac38)^{n-1}$, in total
-$\sum_{n\ge1}\frac14(\frac34)^{n-1}=1$: the length of $K$ is $0$. Magnifying $K$ by $\frac83$ produces two copies of
+$\sum_{n=1}^\infty\frac14(\frac34)^{n-1}=1$: the length of $K$
+is $0$. Magnifying $K$ by $\frac83$ produces two copies of
 $K$, so its dimension $d$ satisfies $(\frac83)^d=2$, that is $d=\frac{\log2}{\log(8/3)}\approx0.707$ (compare
 $\frac{\log2}{\log3}\approx0.631$ for $C$).
 
@@ -502,7 +503,7 @@ non-empty, irrational. (b) Does $F$ contain intervals? Is it totally disconnecte
 $[0,3]\subseteq O$, by Heine--Borel finitely many of the intervals $\ball{r_n}{2^{-n}}$ would cover $[0,3]$.
 Finitely many open intervals covering $[a,b]$ have total length $>b-a$ (induction on
 their number: the interval $(c,d)$ containing $a$ either reaches past $b$, or the others
-cover $[d,b]$). But the total length is at most $\sum_n2^{1-n}=2<3$.
+cover $[d,b]$). But the total length is at most $\sum_{n=1}^\infty2^{1-n}=2<3$.
 (b) No intervals: every interval contains a rational, which lies in $O$. Totally
 disconnected: as in Exercise~3.4.7(b), using a rational between two points of $F$.
 (c) Not from the construction alone: $F$ is closed, but nothing in it rules out isolated

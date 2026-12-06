@@ -33,9 +33,11 @@ The book proves it in the mean value section (Theorem~\bookref{derivative:thm:da
 book's Lemma~\bookref{derivative:lem:caratheodory}, which the book uses to prove the
 chain rule.
 
-\paragraph{The nowhere-differentiable function.} Abbott uses $g=\sum2^{-n}h(2^nx)$, where $h$ is
+\paragraph{The nowhere-differentiable function.} Abbott
+uses $g(x)=\sum_{n=0}^\infty2^{-n}h(2^nx)$, where $h$ is
 the distance to the nearest even integer; his proof is by parity of difference
-quotients. The book uses $\sum(\frac34)^n\phi(4^nx)$ and a direct estimate
+quotients. The book uses
+$\sum_{n=0}^\infty(\frac34)^n\phi(4^nx)$ and a direct estimate
 (Theorem~\bookref{function-series:thm:nowhere}), after uniform convergence. Abbott
 postpones the continuity of $g$ to Chapter~6.
 
@@ -322,7 +324,7 @@ claim. (Continuity of $f''$ at $a$ is not needed.)
 \subsection*{Section 5.4}
 
 Here $h$ is the distance to the nearest even integer: $h(x)=\abs x$ on $[-1,1]$, of period $2$, and
-$g(x)=\sum_{n\ge0}2^{-n}h(2^nx)$.
+$g(x)=\sum_{n=0}^\infty2^{-n}h(2^nx)$.
 
 \begin{abexercise}{5.4.1}{}
 Sketch $\frac12h(2x)$ on $[-2,3]$; describe $h_n(x)=2^{-n}h(2^nx)$.
@@ -377,7 +379,7 @@ $D=\{x\in[0,2]:g(x)=M\}$. (c) Is $D$ finite, countable or uncountable?
 $h(y)+\frac12h(2y)\le1$: by symmetry and periodicity take $y\in[0,1]$, where this is $2y$ for $y\le\frac12$
 and $y+(1-y)=1$ for $y\ge\frac12$. Grouping the terms of $g$ in pairs,
 \[
-g(x)=\sum_{k\ge0}4^{-k}\bigl[h(4^kx)+\tfrac12h(2\cdot4^kx)\bigr]\le\sum_k4^{-k}=\tfrac43.
+g(x)=\sum_{k=0}^\infty4^{-k}\bigl[h(4^kx)+\tfrac12h(2\cdot4^kx)\bigr]\le\sum_{k=0}^\infty4^{-k}=\tfrac43.
 \]
 (b) At $x=\frac23$: $2^n\cdot\frac23$ is $\frac23$ or $\frac43$ modulo $2$, so every $h(2^nx)=\frac23$ and
 $g(\frac23)=\frac23\cdot2=\frac43$. So $M=\frac43$, and $\frac23\in D$.
@@ -438,18 +440,21 @@ of integers, does not converge. By (a), $g'(x)$ does not exist.
 Does the argument work for $\sum2^{-n}h(3^nx)$? For $\sum3^{-n}h(2^nx)$?
 \end{abexercise}
 \solutionhead
-\emph{$f=\sum3^{-n}h(2^nx)$: no, and the conclusion fails.} The same computation gives
+\emph{$f(x)=\sum_{n=0}^\infty3^{-n}h(2^nx)$: no, and
+the conclusion fails.} The same computation gives
 $D_m=\sum_{n\le m}(\frac23)^n(\pm1)$, which converges. In fact $f$ is differentiable at every non-dyadic $x$:
 for $y$ near $x$,
 \[
-\frac{f(y)-f(x)}{y-x}=\sum_n\bigl(\tfrac23\bigr)^n\frac{h(2^ny)-h(2^nx)}{2^n(y-x)},
+\frac{f(y)-f(x)}{y-x}=\sum_{n=0}^\infty\bigl(\tfrac23\bigr)^n\frac{h(2^ny)-h(2^nx)}{2^n(y-x)},
 \]
 each fraction has absolute value $\le1$, and for fixed $n$ it equals the slope $\pm1$ of $h$ at $2^nx$
 once $y$ is close enough (as $2^nx$ is not an integer). Given $\eps$, choose $N$ with
-$\sum_{n>N}2(\frac23)^n<\eps$; for $y$ close to $x$ the first $N+1$ terms are exact, and the quotient is
-within $\eps$ of $\sum_n(\frac23)^n(\pm1)$.
+$\sum_{n=N+1}^\infty2(\frac23)^n<\eps$; for $y$ close to
+$x$ the first $N+1$ terms are exact, and the quotient is
+within $\eps$ of $\sum_{n=0}^\infty(\frac23)^n(\pm1)$.
 
-\emph{$g_3=\sum2^{-n}h(3^nx)$: the argument works with triadic points}, although the
+\emph{$g_3(x)=\sum_{n=0}^\infty2^{-n}h(3^nx)$: the
+argument works with triadic points}, although the
 quotients are no longer integers.
 \begin{itemize}
   \item \emph{Non-triadic $x$.} Let $x_m=\frac{p_m}{3^m}<x<y_m=\frac{p_m+1}{3^m}$ and $D_m=\frac{g_3(y_m)-g_3(x_m)}{3^{-m}}$. For $n<m$, the
@@ -457,7 +462,8 @@ quotients are no longer integers.
         no integer in its interior; $h$ has slope $\eps_n=\pm1$ there (the slope of $h$ at $3^nx$), and the term
         contributes $3^m2^{-n}\eps_n3^{n-m}=\eps_n(\frac32)^n$. For $n\ge m$, $3^nx_m=3^{n-m}p_m$ and $3^ny_m=3^{n-m}(p_m+1)$
         are integers with the parities of $p_m$ and $p_m+1$ ($3^{n-m}$ is odd), so $h$ changes by $\eps_m$, the slope
-        of $h$ on $[p_m,p_m+1]$; these terms contribute $3^m\sum_{n\ge m}2^{-n}\eps_m=2\eps_m(\frac32)^m$. Hence
+        of $h$ on $[p_m,p_m+1]$; these terms contribute
+        $3^m\sum_{n=m}^\infty2^{-n}\eps_m=2\eps_m(\frac32)^m$. Hence
         \[
           D_m=\sum_{n<m}\eps_n\bigl(\tfrac32\bigr)^n+2\eps_m\bigl(\tfrac32\bigr)^m,\qquad
           D_m-D_{m-1}=\bigl(\tfrac32\bigr)^{m-1}(3\eps_m-\eps_{m-1}),
@@ -470,7 +476,8 @@ quotients are no longer integers.
         increases on both sides of it (and decreases on both sides if odd), by $3^{n-m}$ for $n<m$ and by $1$
         for $n\ge m$ (an odd shift). With $\sigma=\pm1$ according to the parity of $p$,
         \[
-          \frac{\Delta_++\Delta_-}t=2\sigma\Bigl(\sum_{k\le n<m}\bigl(\tfrac32\bigr)^n+3^m\sum_{n\ge m}2^{-n}\Bigr),
+          \frac{\Delta_++\Delta_-}t=2\sigma\Bigl(\sum_{k\le
+          n<m}\bigl(\tfrac32\bigr)^n+3^m\sum_{n=m}^\infty2^{-n}\Bigr),
         \]
         of absolute value at least $2(\frac32)^{m-1}$. If $g_3'(x)=L$ existed, $\frac{\Delta_+}t\to L$ and $\frac{\Delta_-}t\to-L$, so this
         would tend to $0$.

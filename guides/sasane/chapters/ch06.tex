@@ -61,7 +61,9 @@ Theorem~6.14; book: Theorem~\bookref{function-series:thm:radius}). His ratio for
 \end{pitfall}
 
 \begin{pitfall}[Exercise 6.29]
-The exercise only shows $f'=g$, $g'=f$ and $f^2-g^2=1$ for $f=\sum\frac{x^{2n}}{(2n)!}$ and $g=\sum\frac{x^{2n+1}}{(2n+1)!}$. That
+The exercise only shows $f'=g$, $g'=f$ and $f^2-g^2=1$
+for $f(x)=\sum_{n=0}^\infty\frac{x^{2n}}{(2n)!}$ and
+$g(x)=\sum_{n=0}^\infty\frac{x^{2n+1}}{(2n+1)!}$. That
 they are $\cosh$ and $\sinh$ (his Exercise~5.59) follows at once from the exponential
 series: $f=\frac{e^x+e^{-x}}2$, $g=\frac{e^x-e^{-x}}2$.
 \end{pitfall}
@@ -78,7 +80,8 @@ No. & What is asked & In the book \\
 \endhead
 6.1, 6.4 & telescoping series with $\tan$ and $\cot$ & Exercise~\bookref{series:exr:telescoping} \\
 6.2 & a series in $\frac{2^n}{1+x^{2^n}}$ for $x>1$ & Theorem~\bookref{series:thm:comparison} \\
-6.3 & $\sum\frac1{F_{n-1}F_{n+1}}=1$ (Fibonacci) by telescoping & Exercise~\bookref{series:exr:telescoping} \\
+6.3 & $\sum_{n=2}^\infty\frac1{F_{n-1}F_{n+1}}=1$ (Fibonacci)
+by telescoping & Exercise~\bookref{series:exr:telescoping} \\
 6.25 & $\sum\frac1{F_n}$ converges, as $F_{n+1}>2F_{n-1}$ & Theorem~\bookref{series:thm:comparison} \\
 6.5 & $\sum\cos\frac1n$ diverges & Theorem~\bookref{series:thm:term-test} \\
 6.6 & decreasing summable terms satisfy $na_n\to0$ & Theorem~\bookref{series:thm:condensation} \\
@@ -89,10 +92,11 @@ No. & What is asked & In the book \\
 6.11--6.13 & alternating series $\sum\frac{(-1)^n}{n^s}$ ($s>0$), $\sum(-1)^n\frac{\sqrt n}{n+1}$, $\sum(-1)^n\sin\frac1n$ & Theorem~\bookref{series:thm:alternating} \\
 6.14 & inserting and removing brackets & Exercise~\bookref{series:exr:grouping} \\
 6.15 & ratio and root tests on examples & Theorems~\bookref{series:thm:ratio}, \bookref{series:thm:root} \\
-6.16 & $\sum\frac n{n^4+n^2+1}=\frac12$ by telescoping & Exercise~\bookref{series:exr:telescoping} \\
+6.16 & $\sum_{n=1}^\infty\frac n{n^4+n^2+1}=\frac12$ by
+telescoping & Exercise~\bookref{series:exr:telescoping} \\
 6.17 & convergence of $\sum a_n^{2014}$ implies that of $\sum a_n^{2015}$ & Exercise~\bookref{series:exr:squares} \\
 6.18 & true or false: absolute convergence and squares & Exercise~\bookref{series:exr:squares} \\
-6.19 & a trigonometric series with $\sum(\abs{a_n}+\abs{b_n})<\infty$ converges uniformly; plot of the square wave &
+6.19 & a trigonometric series with $\sum_{n=1}^\infty(\abs{a_n}+\abs{b_n})<\infty$ converges uniformly; plot of the square wave &
   Theorem~\bookref{function-series:thm:m-test} \\
 6.20, 6.21 & $\sum a_na_{n+1}$ and $\sum\frac{a_n}{1+a_n}$ for non-negative $a_n$ & Theorem~\bookref{series:thm:comparison} \\
 6.22 & $\ell^1\subsetneq\ell^2$ & Exercise~\bookref{series:exr:squares} \\
@@ -101,8 +105,11 @@ No. & What is asked & In the book \\
 6.26 & $\sum(\sqrt{1+n^2}-n)$ diverges & Corollary~\bookref{series:cor:limit-comparison} \\
 6.27 & $\sum\sin(\pi\sqrt{k^4+1})$ converges absolutely & Theorem~\bookref{series:thm:comparison} \\
 6.28 & radii of convergence in an example & Theorem~\bookref{function-series:thm:radius} \\
-6.29 & $f=\sum\frac{x^{2n}}{(2n)!}$, $g=\sum\frac{x^{2n+1}}{(2n+1)!}$: $f'=g$, $g'=f$, $f^2-g^2=1$ & Exercise~\bookref{elementary:exr:hyperbolic} \\
-6.30 & $\sum_{n\ge0}\frac{(n+1)^2}{n!}$ from the exponential series & Theorem~\bookref{function-series:thm:power-derivative} \\
+6.29 & $f(x)=\sum_{n=0}^\infty\frac{x^{2n}}{(2n)!}$,
+$g(x)=\sum_{n=0}^\infty\frac{x^{2n+1}}{(2n+1)!}$: $f'=g$, $g'=f$,
+$f^2-g^2=1$ & Exercise~\bookref{elementary:exr:hyperbolic} \\
+6.30 & $\sum_{n=0}^\infty\frac{(n+1)^2}{n!}$ from the exponential
+series & Theorem~\bookref{function-series:thm:power-derivative} \\
 6.31 & the power series method for $f'=2xf$ & Theorem~\bookref{function-series:thm:power-derivative} \\
 6.32 & $e^{-1/x^2}$ is smooth and not analytic & Theorem~\bookref{elementary:thm:smooth} \\
 \bottomrule

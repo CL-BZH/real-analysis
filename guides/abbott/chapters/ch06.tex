@@ -327,7 +327,8 @@ which is small for $n,m$ large: the sequence is uniformly Cauchy.
 \subsection*{Section 6.4}
 
 \begin{abexercise}{6.4.1}{$M$-test}
-If $\abs{f_n}\le M_n$ and $\sum M_n<\infty$, then $\sum f_n$ converges uniformly.
+If $\abs{f_n}\le M_n$ and $\sum M_n$ converges,
+then $\sum f_n$ converges uniformly.
 \end{abexercise}
 \solutionhead
 $\abs{\sum_{k=m+1}^nf_k(x)}\le\sum_{k=m+1}^nM_k<\eps$ for $n>m\ge N$, all $x$; apply the Cauchy criterion.
@@ -335,14 +336,15 @@ $\abs{\sum_{k=m+1}^nf_k(x)}\le\sum_{k=m+1}^nM_k<\eps$ for $n>m\ge N$, all $x$; a
 \begin{abexercise}{6.4.2}{True or false}
 (a) $\sum g_n$ uniformly convergent implies $g_n\to0$ uniformly. (b) $0\le f_n\le g_n$ with $\sum g_n$
 uniformly convergent implies $\sum f_n$ is. (c) Uniform convergence of $\sum f_n$ gives $M_n$ with
-$\abs{f_n}\le M_n$ and $\sum M_n<\infty$.
+$\abs{f_n}\le M_n$ and $\sum M_n$ convergent.
 \end{abexercise}
 \solutionhead
 (a) True: $g_n=s_n-s_{n-1}$ and $(s_n)$ is uniformly Cauchy. (b) True: $\sum_{m+1}^nf_k\le\sum_{m+1}^ng_k$; Cauchy
 criterion. (c) False: the constants $f_n=\frac{(-1)^n}n$.
 
 \begin{abexercise}{6.4.3}{}
-(a) $g=\sum2^{-n}\cos(2^nx)$ is continuous. (b) What does term-by-term differentiation give?
+(a) $g(x)=\sum_{n=0}^\infty2^{-n}\cos(2^nx)$ is continuous.
+(b) What does term-by-term differentiation give?
 \end{abexercise}
 \solutionhead
 (a) $M$-test with $M_n=2^{-n}$. (b) Nothing: the terms $\sin(2^nx)$ of the differentiated series do
@@ -358,7 +360,8 @@ divergence. On $[-a,a]$, $a<1$, the $M$-test with $a^{2n}$ gives uniform converg
 sum is continuous on each $[-a,a]$, hence on $(-1,1)$.
 
 \begin{abexercise}{6.4.5}{}
-(a) $\sum\frac{x^n}{n^2}$ is continuous on $[-1,1]$. (b) $\sum\frac{x^n}n$ is continuous at each $x_0\in(-1,1)$.
+(a) The sum of $\sum\frac{x^n}{n^2}$ is continuous on $[-1,1]$. (b)
+The sum of $\sum\frac{x^n}n$ is continuous at each $x_0\in(-1,1)$.
 \end{abexercise}
 \solutionhead
 (a) $M$-test with $\frac1{n^2}$. (b) Choose $\abs{x_0}<a<1$; on $[-a,a]$ the $M$-test with $a^n$ applies, and $x_0$
@@ -372,21 +375,24 @@ For $x>0$ the terms decrease to $0$ in absolute value and alternate: the series 
 its tail after $N$ terms is at most $\frac1{x+N}\le\frac1N$, uniformly in $x$. So $f$ is a uniform
 limit of continuous functions: continuous. The differentiated series
 $\sum(-1)^{n+1}\frac1{(x+n)^2}$ converges uniformly on $[a,\infty)$, $a>0$ ($M$-test with $\frac1{(a+n)^2}$),
-so $f$ is differentiable with $f'(x)=\sum_{n\ge0}\frac{(-1)^{n+1}}{(x+n)^2}$.
+so $f$ is differentiable with
+$f'(x)=\sum_{n=0}^\infty\frac{(-1)^{n+1}}{(x+n)^2}$.
 
 \begin{abexercise}{6.4.7}{}
-$f=\sum\frac{\sin kx}{k^3}$: (a) $f'$ exists and is continuous; (b) is $f$ twice differentiable?
+$f(x)=\sum_{k=1}^\infty\frac{\sin kx}{k^3}$: (a) $f'$
+exists and is continuous; (b) is $f$ twice differentiable?
 \end{abexercise}
 \solutionhead
-(a) $\sum\frac{\cos kx}{k^2}$ converges uniformly ($M$-test) and $f(0)$ converges, so $f'=\sum\frac{\cos kx}{k^2}$, a
+(a) $\sum\frac{\cos kx}{k^2}$ converges uniformly ($M$-test) and
+$f(0)$ converges, so $f'(x)=\sum_{k=1}^\infty\frac{\cos kx}{k^2}$, a
 uniform limit of continuous functions. (b) The theorem cannot be used near $0$: $-\sum\frac{\sin kx}k$ does
 not converge uniformly on any interval around $0$, because its sum is discontinuous at $0$
 (away from the multiples of $2\pi$ it does converge uniformly, and there $f$ is twice differentiable). In fact $f$ is not twice differentiable at $0$: the
-classical Fourier expansion $\sum\frac{\cos kx}{k^2}=\frac{\pi^2}6-\frac{\pi x}2+\frac{x^2}4$ on $[0,2\pi]$ (from the Fourier
+classical Fourier expansion $\sum_{k=1}^\infty\frac{\cos kx}{k^2}=\frac{\pi^2}6-\frac{\pi x}2+\frac{x^2}4$ on $[0,2\pi]$ (from the Fourier
 series of $x^2$, the book's Exercise~\bookref{fourier:exr:parity}, at $x-\pi$) shows that $f'$ is even, with right derivative $-\frac\pi2$ and left derivative $\frac\pi2$ at $0$.
 
 \begin{abexercise}{6.4.8}{}
-Study $f=\sum\frac{\sin(x/k)}k$.
+Study $f(x)=\sum_{k=1}^\infty\frac{\sin(x/k)}k$.
 \end{abexercise}
 \solutionhead
 $\abs{\frac{\sin(x/k)}k}\le\frac{\abs x}{k^2}$: the series converges uniformly on every $[-M,M]$, so $f$ is defined and
@@ -396,15 +402,18 @@ $[-M,M]$, so $f$ is twice differentiable. (The $j$-th derivative series is domin
 $f$ is infinitely differentiable.)
 
 \begin{abexercise}{6.4.9}{}
-$h=\sum\frac1{x^2+n^2}$: (a) continuous on $\R$; (b) differentiable with continuous derivative?
+$h(x)=\sum_{n=1}^\infty\frac1{x^2+n^2}$: (a) continuous
+on $\R$; (b) differentiable with continuous derivative?
 \end{abexercise}
 \solutionhead
 (a) $M$-test with $\frac1{n^2}$. (b) Yes. Since $x^2+n^2\ge2\abs xn$, the derivative terms satisfy
-$\abs{\frac{-2x}{(x^2+n^2)^2}}\le\frac1{n(x^2+n^2)}\le\frac1{n^3}$: uniform convergence on $\R$, so $h'=\sum\frac{-2x}{(x^2+n^2)^2}$ is
+$\abs{\frac{-2x}{(x^2+n^2)^2}}\le\frac1{n(x^2+n^2)}\le\frac1{n^3}$: uniform
+convergence on $\R$, so $h'(x)=\sum_{n=1}^\infty\frac{-2x}{(x^2+n^2)^2}$ is
 continuous.
 
 \begin{abexercise}{6.4.10}{}
-With $u_n=2^{-n}\ind_{(r_n,\infty)}$, $h=\sum u_n$ is monotone and continuous at every irrational.
+With $u_n=2^{-n}\ind_{(r_n,\infty)}$, $h=\sum_{n=1}^\infty u_n$
+is monotone and continuous at every irrational.
 \end{abexercise}
 \solutionhead
 $0\le u_n\le2^{-n}$: the series converges uniformly. Each $u_n$ is increasing, so $h$ is. At
@@ -421,7 +430,8 @@ $g(x)=x-\frac{x^2}2+\frac{x^3}3-\cdots$: (a) where defined and continuous; can i
 converges at $1$ (alternating series) and diverges at $-1$ (minus the harmonic series). On
 $(-1,1]$ it is continuous by Abel's theorem (Theorem~\bookref{function-series:thm:abel}). It
 diverges for $\abs x>1$: convergence at such $x$ would give absolute convergence on $(-\abs x,\abs x)\ni-1$.
-(b) On $(-1,1)$, $g'(x)=\sum(-1)^{n+1}x^{n-1}=\frac1{1+x}$ (so $g=\log(1+x)$). The differentiated series diverges at $1$;
+(b) On $(-1,1)$, $g'(x)=\sum_{n=1}^\infty(-1)^{n+1}x^{n-1}=\frac1{1+x}$
+(so $g=\log(1+x)$). The differentiated series diverges at $1$;
 nevertheless $g=\log(1+x)$ on $(-1,1]$ by Abel's theorem, so the left derivative $g'(1)=\frac12$ exists:
 term-by-term differentiation simply gives no information at the endpoint.
 
@@ -432,7 +442,8 @@ at $\pm1$.
 \end{abexercise}
 \solutionhead
 (a) $a_n=\frac1{n!}$. (b) Impossible: every power series converges at $0$. (c) $a_n=\frac1{n^2}$. (d)
-Impossible: absolute convergence at $1$ means $\sum\abs{a_n}<\infty$, which is absolute convergence at $-1$.
+Impossible: absolute convergence at $1$ means
+$\sum_{n=0}^\infty\abs{a_n}<\infty$, which is absolute convergence at $-1$.
 (e) $\sum_n\frac{(-1)^n}nx^{2n}$: at $\pm1$ it is $\sum\frac{(-1)^n}n$.
 
 \begin{abexercise}{6.5.3}{}
@@ -442,12 +453,15 @@ If $\sum a_nx_0^n$ converges absolutely, $\sum a_nx^n$ converges uniformly on $[
 $M$-test with $M_n=\abs{a_nx_0^n}$.
 
 \begin{abexercise}{6.5.4}{Term-by-term antiderivatives}
-(a) $F=\sum\frac{a_n}{n+1}x^{n+1}$ converges on $(-R,R)$ and $F'=f$. (b) Describe every $g$ with $g'=f$.
+(a) $\sum\frac{a_n}{n+1}x^{n+1}$ converges on $(-R,R)$, and its
+sum $F$ satisfies $F'=f$. (b) Describe every $g$ with $g'=f$.
 \end{abexercise}
 \solutionhead
-(a) $\abs{\frac{a_nx^{n+1}}{n+1}}\le\abs x\,\abs{a_nx^n}$, and $\sum a_nx^n$ converges absolutely on $(-R,R)$: so $F$ converges
+(a) $\abs{\frac{a_nx^{n+1}}{n+1}}\le\abs x\,\abs{a_nx^n}$, and $\sum a_nx^n$
+converges absolutely on $(-R,R)$: so the series of $F$ converges
 there; differentiating term by term (Theorem~\bookref{function-series:thm:power-derivative})
-gives $F'=f$. (b) $(g-F)'=0$ on an interval, so $g=g(0)+\sum\frac{a_n}{n+1}x^{n+1}$.
+gives $F'=f$. (b) $(g-F)'=0$ on an interval, so
+$g(x)=g(0)+\sum_{n=0}^\infty\frac{a_n}{n+1}x^{n+1}$.
 
 \begin{abexercise}{6.5.5}{}
 (a) $ns^{n-1}$ is bounded for $0<s<1$. (b) The differentiated series converges on $(-R,R)$.
@@ -458,11 +472,14 @@ converges absolutely at $t$. With $s=\frac{\abs x}t$,
 $\abs{na_nx^{n-1}}=ns^{n-1}\abs{a_n}t^{n-1}\le\frac Ct\abs{a_nt^n}$, a summable bound.
 
 \begin{abexercise}{6.5.6}{}
-Find $\sum\frac n{2^n}$ and $\sum\frac{n^2}{2^n}$.
+Find $\sum_{n=1}^\infty\frac n{2^n}$ and $\sum_{n=1}^\infty\frac{n^2}{2^n}$.
 \end{abexercise}
 \solutionhead
-Differentiating $\frac1{1-x}=\sum x^n$ gives $\sum nx^n=\frac x{(1-x)^2}$; differentiating again and multiplying by $x$,
-$\sum n^2x^n=\frac{x(1+x)}{(1-x)^3}$. At $x=\frac12$: $\sum\frac n{2^n}=2$ and $\sum\frac{n^2}{2^n}=6$.
+Differentiating $\frac1{1-x}=\sum_{n=0}^\infty x^n$
+($\abs x<1$) gives $\sum_{n=1}^\infty nx^n=\frac x{(1-x)^2}$;
+differentiating again and multiplying by $x$,
+$\sum_{n=1}^\infty n^2x^n=\frac{x(1+x)}{(1-x)^3}$. At $x=\frac12$:
+$\sum_{n=1}^\infty\frac n{2^n}=2$ and $\sum_{n=1}^\infty\frac{n^2}{2^n}=6$.
 
 \begin{abexercise}{6.5.7}{Ratio test for power series}
 With $L=\lim\abs{\frac{a_{n+1}}{a_n}}$: (a) convergence on $(-\frac1L,\frac1L)$; (b) on $\R$ if $L=0$; (c) the same with
@@ -478,29 +495,34 @@ suprema satisfy $s_n\abs x<r$, so $\abs{a_{k+1}x^{k+1}}\le r\abs{a_kx^k}$ for $k
 \end{abexercise}
 \solutionhead
 (a) Differentiating $k$ times and setting $x=0$: $k!a_k=f^{(k)}(0)=k!b_k$. (Book:
-Exercise~\bookref{function-series:exr:uniqueness}.) (b) $f'=\sum(n+1)a_{n+1}x^n$; by (a),
+Exercise~\bookref{function-series:exr:uniqueness}.)
+(b) $f'(x)=\sum_{n=0}^\infty(n+1)a_{n+1}x^n$; by (a),
 $(n+1)a_{n+1}=a_n$, and $a_0=1$, so $a_n=\frac1{n!}$.
 
 \begin{abexercise}{6.5.9}{}
-If $\sum a_n=A$, $\sum b_n=B$ and the Cauchy product $\sum d_n$ converges, then $\sum d_n=AB$.
+If $\sum a_n$ and $\sum b_n$ converge, with sums $A$ and $B$, and the
+Cauchy product $\sum d_n$ converges, then $\sum_{n=0}^\infty d_n=AB$.
 \end{abexercise}
 \solutionhead
 The three power series converge at $1$, hence absolutely on $(-1,1)$, where $f(x)g(x)=h(x)$ by
-Exercise~2.8.7. Abel's theorem gives, as $x\to1^-$, $f(x)\to A$, $g(x)\to B$ and $h(x)\to\sum d_n$; so $\sum d_n=AB$.
+Exercise~2.8.7. Abel's theorem gives, as $x\to1^-$, $f(x)\to A$, $g(x)\to B$
+and $h(x)\to\sum_{n=0}^\infty d_n$; so $\sum_{n=0}^\infty d_n=AB$.
 
 \begin{abexercise}{6.5.10}{}
 If $g(x_n)=0$ with $x_n\to0$, $x_n\ne0$, then $g\equiv0$.
 \end{abexercise}
 \solutionhead
 If not all $b_k$ vanish, let $b_m$ be the first non-zero one. Then $g(x)=x^mq(x)$, where
-$q(x)=\sum_kb_{m+k}x^k$ converges on $(-R,R)$ and is continuous with $q(0)=b_m\ne0$. So $q\ne0$, hence $g\ne0$,
+$q(x)=\sum_{k=0}^\infty b_{m+k}x^k$ (the series converges on $(-R,R)$)
+is continuous with $q(0)=b_m\ne0$. So $q\ne0$, hence $g\ne0$,
 on a punctured neighbourhood of $0$, contradicting $g(x_n)=0$. So all $b_k=0$.
 
 \begin{abexercise}{6.5.11}{Abel summability}
 (a) Convergent series are Abel-summable to their sum. (b) $\sum(-1)^n$ is Abel-summable.
 \end{abexercise}
 \solutionhead
-(a) Abel's theorem. (b) $\sum(-1)^nx^n=\frac1{1+x}\to\frac12$ as $x\to1^-$.
+(a) Abel's theorem. (b)
+$\sum_{n=0}^\infty(-1)^nx^n=\frac1{1+x}\to\frac12$ as $x\to1^-$.
 
 \subsection*{Section 6.6}
 
@@ -518,17 +540,20 @@ Taylor series, with their exact domains, of (a) $x\cos(x^2)$; (b) $\frac x{(1+4x
 \end{abexercise}
 \solutionhead
 (a) $\sum_n\frac{(-1)^nx^{4n+1}}{(2n)!}$, valid on $\R$.
-(b) Differentiate $\frac1{1+4x^2}=\sum(-4)^nx^{2n}$ ($\abs x<\frac12$): $\frac{-8x}{(1+4x^2)^2}=\sum_{n\ge1}2n(-4)^nx^{2n-1}$, so
-$\frac x{(1+4x^2)^2}=\sum_{n\ge1}(-1)^{n+1}n4^{n-1}x^{2n-1}$, valid exactly on $(-\frac12,\frac12)$; at $\abs x=\frac12$ the terms have
+(b) Differentiate $\frac1{1+4x^2}=\sum_{n=0}^\infty(-4)^nx^{2n}$ ($\abs
+x<\frac12$): $\frac{-8x}{(1+4x^2)^2}=\sum_{n=1}^\infty2n(-4)^nx^{2n-1}$, so
+$\frac x{(1+4x^2)^2}=\sum_{n=1}^\infty(-1)^{n+1}n4^{n-1}x^{2n-1}$, valid
+exactly on $(-\frac12,\frac12)$; at $\abs x=\frac12$ the terms have
 absolute value $\frac n2$.
-(c) $\sum_{n\ge1}\frac{(-1)^{n+1}x^{2n}}n$, from $\log(1+t)=\sum\frac{(-1)^{n+1}t^n}n$ on $(-1,1]$ with $t=x^2$: valid exactly on
+(c) $\sum_{n\ge1}\frac{(-1)^{n+1}x^{2n}}n$, from $\log(1+t)=\sum_{n=1}^\infty\frac{(-1)^{n+1}t^n}n$ on $(-1,1]$ with $t=x^2$: valid exactly on
 $[-1,1]$.
 
 \begin{abexercise}{6.6.3}{}
 Derive $a_n=\frac{f^{(n)}(0)}{n!}$.
 \end{abexercise}
 \solutionhead
-Differentiate $f=\sum a_kx^k$ term by term $n$ times and set $x=0$: only the term $k=n$ survives,
+Differentiate $f(x)=\sum_{k=0}^\infty a_kx^k$ term by term
+$n$ times and set $x=0$: only the term $k=n$ survives,
 giving $n!a_n$.
 
 \begin{abexercise}{6.6.4}{}
@@ -545,7 +570,8 @@ $c\in(0,1)$. (Book: Example~\bookref{function-series:ex:log2}.)
 Multiply the series of $e^x$ and $e^{-x}$.
 \end{abexercise}
 \solutionhead
-(a) $a_n=\frac1{n!}$, and $\abs{E_N(x)}\le e^R\frac{R^{N+1}}{(N+1)!}\to0$ uniformly on $[-R,R]$. (b) $\sum\frac{nx^{n-1}}{n!}=\sum\frac{x^{n-1}}{(n-1)!}$. (c)
+(a) $a_n=\frac1{n!}$, and $\abs{E_N(x)}\le e^R\frac{R^{N+1}}{(N+1)!}\to0$
+uniformly on $[-R,R]$. (b) $\sum_{n=1}^\infty\frac{nx^{n-1}}{n!}=\sum_{n=1}^\infty\frac{x^{n-1}}{(n-1)!}$. (c)
 The coefficient of $x^n$ in the product is $\sum_k\frac1{k!}\frac{(-1)^{n-k}}{(n-k)!}=\frac{(1-1)^n}{n!}$, which is $0$ for $n\ge1$; the
 product is $1$.
 
@@ -649,7 +675,8 @@ By induction, $f^{(n)}(x)=-\frac{1\cdot3\cdots(2n-3)}{2^n}(1-x)^{1/2-n}$ for $n\
 differentiation multiplies by $\frac{2n-1}2$). Divide $f^{(n)}(0)$ by $n!=\frac{2\cdot4\cdots2n}{2^n}$.
 
 \begin{abexercise}{6.7.5}{}
-(a) Cauchy's remainder (Exercise~6.6.9). (b) $\sqrt{1-x}=\sum a_nx^n$ on $(-1,1)$.
+(a) Cauchy's remainder (Exercise~6.6.9). (b)
+$\sqrt{1-x}=\sum_{n=0}^\infty a_nx^n$ on $(-1,1)$.
 \end{abexercise}
 \solutionhead
 (a) See Exercise~6.6.9. (b) With $c_N$ as in 6.6.10,
@@ -658,7 +685,8 @@ $\abs{\frac{x-c}{1-c}}\le\abs x$ in both cases $x>0$ and $x<0$ (it reduces to $c
 $(1-c)^{-1/2}\le(1-\abs x)^{-1/2}$. So $\abs{E_N(x)}\le\abs x^{N+1}(1-\abs x)^{-1/2}\to0$.
 
 \begin{abexercise}{6.7.6}{}
-(a) $c_n<\frac2{\sqrt{2n+1}}$. (b) $\sum\abs{a_n}<\infty$. (c) The expansion holds on $[-1,1]$.
+(a) $c_n<\frac2{\sqrt{2n+1}}$. (b) $\sum_{n=0}^\infty\abs{a_n}<\infty$.
+(c) The expansion holds on $[-1,1]$.
 \end{abexercise}
 \solutionhead
 (a) Since $\frac{2k-1}{2k}<\frac{2k}{2k+1}$, $c_n^2<\prod_{k\le n}\frac{2k-1}{2k}\cdot\frac{2k}{2k+1}=\frac1{2n+1}$; even $c_n<\frac1{\sqrt{2n+1}}$. (b) $\abs{a_n}=\frac{c_{n-1}}{2n}<\frac1{2n\sqrt{2n-1}}$,

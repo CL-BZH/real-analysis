@@ -605,7 +605,8 @@ Show $\Pow(\N)\sim\R$.
 \emph{$\Pow(\N)\to(0,1)$ one-to-one.} Send $A$ to $\frac12+x_A$ with $x_A=\sum_{n\in A}10^{-n}$, the number
 with decimal digits $1$ at the positions in $A$ and $0$ elsewhere. If $A\ne T$, let $N$ be
 the least element of one but not the other, say $N\in A$; then
-$x_A-x_T\ge10^{-N}-\sum_{n>N}10^{-n}=10^{-N}-\frac19 10^{-N}>0$. So the map is one-to-one, with values
+$x_A-x_T\ge10^{-N}-\sum_{n=N+1}^\infty10^{-n}=10^{-N}-\frac19
+10^{-N}>0$. So the map is one-to-one, with values
 in $[\frac12,\frac12+\frac19]\subseteq(0,1)$.
 \emph{$(0,1)\to\Pow(\N)$ one-to-one.} Send $x$ to the set of positions of the digit $1$ in its
 binary expansion not ending in $1$s; different numbers have different such

@@ -360,7 +360,8 @@ The product converges iff $\sum a_n$ does (use $1+x\le3^x$).
 slowly; the conjecture is convergence (to $\frac{\sinh\pi}\pi\approx3.68$).
 (b) The partial products $p_m$ increase. Expanding, $p_m\ge1+\sum_{n\le m}a_n$; so if $p_m$
 converges, the partial sums are bounded. Conversely,
-$1+x\le e^x\le3^x$ for $x\ge0$, so $p_m\le3^{\sum_{n\le m}a_n}\le3^{\sum a_n}$, bounded; monotone convergence.
+$1+x\le e^x\le3^x$ for $x\ge0$, so $p_m\le3^{\sum_{n\le
+m}a_n}\le3^{\sum_{n=1}^\infty a_n}$, bounded; monotone convergence.
 
 \subsection*{Section 2.5}
 
@@ -560,7 +561,7 @@ monotone convergence.
 \end{abexercise}
 \solutionhead
 (a) $\sum_{k=m+1}^na_k\le\sum_{k=m+1}^nb_k<\eps$ for $n>m\ge N$. (b) The partial sums of $\sum a_n$ increase and are
-bounded by $\sum b_n$.
+bounded by $\sum_{n=1}^\infty b_n$.
 
 \begin{abexercise}{2.7.4}{Examples}
 (a) Divergent $\sum x_n$, $\sum y_n$ with $\sum x_ny_n$ convergent. (b) Convergent $\sum x_n$, bounded $y_n$, divergent
@@ -568,8 +569,11 @@ $\sum x_ny_n$. (c) $\sum x_n$, $\sum(x_n+y_n)$ convergent, $\sum y_n$ divergent.
 divergent.
 \end{abexercise}
 \solutionhead
-(a) $x_n=y_n=\frac1n$. (b) $x_n=\frac{(-1)^n}n$, $y_n=(-1)^n$. (c) Impossible: $\sum y_n=\sum(x_n+y_n)-\sum x_n$. (d)
-$x_n=\frac1n$ for even $n$, $0$ for odd $n$: the series is $\sum_k\frac1{2k}=\infty$.
+(a) $x_n=y_n=\frac1n$. (b) $x_n=\frac{(-1)^n}n$, $y_n=(-1)^n$. (c)
+Impossible: $y_n=(x_n+y_n)-x_n$, and the difference of two convergent
+series converges (Proposition~\bookref{series:prop:linear}). (d)
+$x_n=\frac1n$ for even $n$, $0$ for odd $n$: the non-zero terms
+make up $\sum\frac1{2k}$, and $\sum_{k=1}^\infty\frac1{2k}=\infty$.
 
 \begin{abexercise}{2.7.5}{$p$-series}
 Prove that $\sum\frac1{n^p}$ converges iff $p>1$.
@@ -621,10 +625,12 @@ $(r')^{-N}$). See Theorem~\bookref{series:thm:ratio}.
 (c) The Wallis product converges.
 \end{abexercise}
 \solutionhead
-(a) It is $\prod_{n\ge0}(1+2^{-n})$, which converges by Exercise~2.4.10 since $\sum2^{-n}<\infty$.
+(a) It is $\prod_{n\ge0}(1+2^{-n})$, which converges by
+Exercise~2.4.10 since $\sum_{n=0}^\infty2^{-n}<\infty$.
 (b) The partial products $p_m$ are positive and decreasing, so they converge. Since
 $\frac{2n-1}{2n}<\frac{2n}{2n+1}$, $p_m^2<\prod_{n\le m}\frac{2n-1}{2n}\cdot\frac{2n}{2n+1}=\frac1{2m+1}$, so $p_m\to0$. (c) The factors are
-$\frac{(2n)^2}{(2n-1)(2n+1)}=1+\frac1{4n^2-1}$, and $\sum\frac1{4n^2-1}<\infty$. (Its value is $\frac\pi2$:
+$\frac{(2n)^2}{(2n-1)(2n+1)}=1+\frac1{4n^2-1}$, and
+$\sum_{n=1}^\infty\frac1{4n^2-1}<\infty$. (Its value is $\frac\pi2$:
 Theorem~\bookref{gamma:thm:wallis}.)
 
 \begin{abexercise}{2.7.11}{}
@@ -638,7 +644,7 @@ $a_n=\sigma(n)$, $b_n=c_k$ if $k$ is even. Both sequences decrease: inside a blo
 constant or decreasing; at a block boundary, $c_k=\sigma(N_{k-1}+1)\le\sigma(n)$ for every $n$ of the
 previous block, and $\sigma(n)\le c_k$ for every $n$ of the next block. Each constant block
 contributes $(N_k-N_{k-1})c_k\ge1$, so both series diverge. But $\min(a_n,b_n)=\sigma(n)$, since
-$c_k\ge\sigma(n)$ on block $k$; and $\sum\frac1{n^2}<\infty$.
+$c_k\ge\sigma(n)$ on block $k$; and $\sum_{n=1}^\infty\frac1{n^2}<\infty$.
 
 \begin{abexercise}{2.7.12}{Summation by parts}
 With $s_n=x_1+\dots+x_n$, $s_0=0$, show
@@ -654,7 +660,8 @@ $\sum_{k\le n}x_ky_k=s_ny_{n+1}+\sum_{k\le n}s_k(y_k-y_{k+1})$; (b) conclude.
 \end{abexercise}
 \solutionhead
 (a) Exercise~2.7.12 with $m=1$. (b) $(s_k)$ converges, so $\abs{s_k}\le M$; then
-\[\textstyle\sum\abs{s_k(y_k-y_{k+1})}\le M\sum(y_k-y_{k+1})\le My_1,\]
+\[\textstyle\sum_{k=1}^\infty\abs{s_k(y_k-y_{k+1})}\le
+M\sum_{k=1}^\infty(y_k-y_{k+1})\le My_1,\]
 so the series converges absolutely. Also $(y_n)$
 decreases and is bounded below, so it converges, and $s_ny_{n+1}$ converges. Both
 terms of (a) converge.
@@ -684,14 +691,16 @@ value is $0$.
 If $\sum_i\sum_j\abs{a_{ij}}$ converges (as an iterated series), so does $\sum_i\sum_ja_{ij}$.
 \end{abexercise}
 \solutionhead
-Each row $\sum_ja_{ij}$ converges absolutely, to some $r_i$ with $\abs{r_i}\le b_i=\sum_j\abs{a_{ij}}$; then $\sum r_i$
+Each row $\sum_ja_{ij}$ converges absolutely, to some $r_i$ with
+$\abs{r_i}\le b_i=\sum_{j=1}^\infty\abs{a_{ij}}$; then $\sum r_i$
 converges absolutely by comparison with $\sum b_i$.
 
 \begin{abexercise}{2.8.3}{}
 With $t_{mn}=\sum_{i\le m,j\le n}\abs{a_{ij}}$: (a) $(t_{nn})$ converges; (b) $(s_{nn})$ converges.
 \end{abexercise}
 \solutionhead
-(a) $(t_{nn})$ increases and $t_{nn}\le\sum_{i\le n}b_i\le\sum_ib_i$. (b) For $n>m$, $s_{nn}-s_{mm}$ is a sum over the
+(a) $(t_{nn})$ increases and $t_{nn}\le\sum_{i\le n}b_i\le\sum_{i=1}^\infty
+b_i$. (b) For $n>m$, $s_{nn}-s_{mm}$ is a sum over the
 indices in $[1,n]^2\setminus[1,m]^2$, so $\abs{s_{nn}-s_{mm}}\le t_{nn}-t_{mm}$; $(t_{nn})$ is Cauchy, hence so is $(s_{nn})$.
 
 \begin{abexercise}{2.8.4}{}
@@ -705,17 +714,21 @@ and $i,j\le M=\max(m,n,k)$, so $\abs{s_{mn}-s_{kk}}\le t_{MM}-t_{N_1N_1}<\frac\e
 $\abs{s_{mn}-S}\le\frac\eps2<\eps$.
 
 \begin{abexercise}{2.8.5}{}
-(a) For $m\ge N$, $\abs{r_1+\dots+r_m-S}\le\eps$; conclude $\sum_i\sum_ja_{ij}=S$. (b) The column-first
+(a) For $m\ge N$, $\abs{r_1+\dots+r_m-S}\le\eps$; conclude
+$\sum_{i=1}^\infty\sum_{j=1}^\infty a_{ij}=S$. (b) The column-first
 sum is also $S$.
 \end{abexercise}
 \solutionhead
 (a) For fixed $m$, $s_{mn}=\sum_{i\le m}\sum_{j\le n}a_{ij}\to r_1+\dots+r_m$ as $n\to\infty$; since $\abs{s_{mn}-S}<\eps$ for
-$n\ge N$, the limit satisfies $\abs{r_1+\dots+r_m-S}\le\eps$. So $\sum r_i=S$. (b) Each column converges
+$n\ge N$, the limit satisfies $\abs{r_1+\dots+r_m-S}\le\eps$.
+So $\sum_{i=1}^\infty r_i=S$. (b) Each column converges
 absolutely: $\sum_{i\le m}\abs{a_{ij}}\le t_{mj}\le B$. Call its sum $c_j$; then for fixed $n$,
-$s_{mn}\to c_1+\dots+c_n$ as $m\to\infty$, and the same argument gives $\sum c_j=S$.
+$s_{mn}\to c_1+\dots+c_n$ as $m\to\infty$, and the
+same argument gives $\sum_{j=1}^\infty c_j=S$.
 
 \begin{abexercise}{2.8.6}{Diagonal sums}
-With $d_k=\sum_{i+j=k}a_{ij}$: (a) $\sum d_k$ converges absolutely; (b) $\sum d_k=S$.
+With $d_k=\sum_{i+j=k}a_{ij}$: (a) $\sum d_k$
+converges absolutely; (b) $\sum_{k=2}^\infty d_k=S$.
 \end{abexercise}
 \solutionhead
 (a) $\sum_{k\le K}\abs{d_k}\le\sum_{i+j\le K}\abs{a_{ij}}\le t_{KK}\le B$. (b) Let $D_K=\sum_{k\le K}d_k=\sum_{i+j\le K}a_{ij}$. For $K\ge2N_1$
@@ -723,11 +736,14 @@ the triangle $\{i+j\le K\}$ contains $[1,N_1]^2$ and lies in $[1,K]^2$, so as in
 $\abs{D_K-s_{N_1N_1}}\le B-t_{N_1N_1}<\frac\eps2$, and $\abs{s_{N_1N_1}-S}\le\frac\eps2$. So $D_K\to S$.
 
 \begin{abexercise}{2.8.7}{Cauchy product}
-If $\sum a_i=A$ and $\sum b_j=B$ converge absolutely, then (a) $\sum_i\sum_j\abs{a_ib_j}$ converges and (b) all
+If $\sum a_i$ and $\sum b_j$ converge absolutely, with sums $A$
+and $B$, then (a) $\sum_i\sum_j\abs{a_ib_j}$ converges and (b) all
 ways of summing $a_ib_j$, including the Cauchy product, give $AB$.
 \end{abexercise}
 \solutionhead
-(a) $\sum_j\abs{a_ib_j}=\abs{a_i}\sum_j\abs{b_j}$, and $\sum_i\abs{a_i}\sum_j\abs{b_j}<\infty$. (b)
+(a) For each $i$,
+$\sum_{j=1}^\infty\abs{a_ib_j}=\abs{a_i}\sum_{j=1}^\infty\abs{b_j}$, and then
+$\sum_{i=1}^\infty\abs{a_i}\sum_{j=1}^\infty\abs{b_j}<\infty$. (b)
 $s_{nn}=\bigl(\sum_{i\le n}a_i\bigr)\bigl(\sum_{j\le n}b_j\bigr)\to AB$; by Theorem~2.8.1 and Exercise~2.8.6 the
-iterated sums and $\sum d_k$ all equal $\lim s_{nn}=AB$. (Book:
+iterated sums and $\sum_{k=2}^\infty d_k$ all equal $\lim s_{nn}=AB$. (Book:
 Theorem~\bookref{series:thm:cauchy-product}.)

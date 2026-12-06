@@ -15,7 +15,8 @@ Section & Topic & The book \\
   only; the gauge integral is not covered \\
 8.2 & metric spaces and the Baire category theorem & not covered (Baire on $\R$:
   Theorem~\bookref{topology:thm:baire}) \\
-8.3 & Euler's sum $\sum\frac1{n^2}=\frac{\pi^2}6$ & Theorem~\bookref{gamma:thm:wallis},
+8.3 & Euler's sum $\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$
+& Theorem~\bookref{gamma:thm:wallis},
   Example~\bookref{fourier:ex:basel} \\
 8.4 & the factorial function & \bookch{ch:gamma}, Section~\bookref{elementary:sec:exp} \\
 8.5 & Fourier series & \bookch{ch:fourier} \\
@@ -60,8 +61,10 @@ the closed ball $\{y:d(x,y)\le\eps\}$ (Exercise~8.2.12).
 \end{pitfall}
 
 \begin{pitfall}[Normalisation of Fourier coefficients]
-With Abbott's convention, $f=a_0+\sum(a_n\cos nx+b_n\sin nx)$ and $a_0=\frac1{2\pi}\int_{-\pi}^\pi f$; with the book's,
-$f=\frac{a_0}2+\cdots$ and $a_0=\frac1\pi\int_{-\pi}^\pi f$. The other coefficients agree.
+With Abbott's convention, the Fourier series of $f$ is $a_0+\sum(a_n\cos
+nx+b_n\sin nx)$ and $a_0=\frac1{2\pi}\int_{-\pi}^\pi f$; with the book's,
+it is $\frac{a_0}2+\cdots$ and
+$a_0=\frac1\pi\int_{-\pi}^\pi f$. The other coefficients agree.
 \end{pitfall}
 
 % =====================================================================
@@ -152,7 +155,8 @@ With $\delta(r_k)=\frac\eps{2^{k+1}}$ and $\delta=1$ at irrationals, every $\del
 \end{abexercise}
 \solutionhead
 Only rational tags contribute. A point is the tag of at most two subintervals, and a
-subinterval tagged at $r_k$ is shorter than $\frac\eps{2^{k+1}}$. So the sum is less than $\sum_k2\cdot\frac\eps{2^{k+1}}=\eps$.
+subinterval tagged at $r_k$ is shorter than $\frac\eps{2^{k+1}}$. So
+the sum is less than $\sum_{k=1}^\infty2\cdot\frac\eps{2^{k+1}}=\eps$.
 
 \begin{abexercise}{8.1.11}{}
 $F(b)-F(a)=\sum_k[F(x_k)-F(x_{k-1})]$.
@@ -377,13 +381,14 @@ With $2\cdot4\cdots2n=2^nn!$ and $1\cdot3\cdots(2n-1)=\frac{(2n)!}{2^nn!}$, $W_n
 $\frac{2^{2n}(n!)^2}{(2n)!\sqrt n}=\sqrt{W_n}\sqrt{\frac{2n+1}n}\to\sqrt{\frac\pi2}\sqrt2=\sqrt\pi$.
 
 \begin{abexercise}{8.3.6}{}
-$(1-x)^{-1/2}=\sum c_nx^n$ with $c_n=\frac{(2n)!}{2^{2n}(n!)^2}=\frac{1\cdot3\cdots(2n-1)}{2\cdot4\cdots2n}$.
+$(1-x)^{-1/2}=\sum_{n=0}^\infty c_nx^n$ ($\abs x<1$) with
+$c_n=\frac{(2n)!}{2^{2n}(n!)^2}=\frac{1\cdot3\cdots(2n-1)}{2\cdot4\cdots2n}$.
 \end{abexercise}
 \solutionhead
 By induction $f^{(n)}(x)=\frac{1\cdot3\cdots(2n-1)}{2^n}(1-x)^{-n-1/2}$; divide $f^{(n)}(0)$ by $n!=\frac{2\cdot4\cdots2n}{2^n}$.
 
 \begin{abexercise}{8.3.7}{}
-$c_n\to0$ but $\sum c_n=\infty$.
+$c_n\to0$ but $\sum_{n=0}^\infty c_n=\infty$.
 \end{abexercise}
 \solutionhead
 $c_n<\frac1{\sqrt{2n+1}}$ (Exercise~6.7.6). For $k\ge2$, $\frac{2k-1}{2k}\ge\frac{2k-2}{2k-1}$ (cross-multiply), so
@@ -431,10 +436,11 @@ $0.194$, $1.055$, $2.963$: larger than the values in (a). (d) In general
 $\abs{E_N(x)}\le(N+1)c_{N+1}\abs x^N\cdot2\abs{(1-x)^{-1/2}-1}\le2(N+1)\abs x^N\abs{(1-x)^{-1/2}-1}\to0$.
 
 \begin{abexercise}{8.3.11}{}
-$\arcsin x=\sum\frac{c_n}{2n+1}x^{2n+1}$ on $(-1,1)$.
+$\arcsin x=\sum_{n=0}^\infty\frac{c_n}{2n+1}x^{2n+1}$ on $(-1,1)$.
 \end{abexercise}
 \solutionhead
-$\frac1{\sqrt{1-x^2}}=\sum c_nx^{2n}$ for $\abs x<1$ (substitute $x^2$). Term-by-term antidifferentiation
+$\frac1{\sqrt{1-x^2}}=\sum_{n=0}^\infty c_nx^{2n}$ for
+$\abs x<1$ (substitute $x^2$). Term-by-term antidifferentiation
 (Exercise~6.5.4) gives a series with derivative $\frac1{\sqrt{1-x^2}}=\arcsin'$ and value $0$ at $0$; so it equals
 $\arcsin$.
 
@@ -446,17 +452,23 @@ $\frac{c_n}{2n+1}<(2n+1)^{-3/2}$, so the $M$-test applies on $[-1,1]$. The sum i
 $(-1,1)$, and both are continuous at $\pm1$.
 
 \begin{abexercise}{8.3.13}{Euler's sum}
-(a) $\int_0^{\pi/2}\theta\dd\theta=\sum\frac{c_n}{2n+1}b_{2n+1}$. (b) $\sum\frac1{(2n+1)^2}=\frac{\pi^2}8$, hence $\sum\frac1{n^2}=\frac{\pi^2}6$.
+(a) $\int_0^{\pi/2}\theta\dd\theta=\sum_{n=0}^\infty\frac{c_n}{2n+1}b_{2n+1}$.
+(b) $\sum_{n=0}^\infty\frac1{(2n+1)^2}=\frac{\pi^2}8$,
+hence $\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$.
 \end{abexercise}
 \solutionhead
-(a) $\theta=\sum\frac{c_n}{2n+1}\sin^{2n+1}\theta$ uniformly on $[-\frac\pi2,\frac\pi2]$ (the sup of the error over $\theta$ equals its sup over
+(a) $\theta=\sum_{n=0}^\infty\frac{c_n}{2n+1}\sin^{2n+1}\theta$,
+the series converging uniformly on $[-\frac\pi2,\frac\pi2]$
+(the sup of the error over $\theta$ equals its sup over
 $x=\sin\theta\in[-1,1]$). Uniform convergence allows term-by-term integration over $[0,\frac\pi2]$. (b) By
-Exercise~8.3.3(c), $c_nb_{2n+1}=\frac1{2n+1}$, so $\frac{\pi^2}8=\sum\frac1{(2n+1)^2}$. With $S=\sum\frac1{n^2}$, the even terms give $\frac S4$, so
+Exercise~8.3.3(c), $c_nb_{2n+1}=\frac1{2n+1}$, so
+$\frac{\pi^2}8=\sum_{n=0}^\infty\frac1{(2n+1)^2}$. With
+$S=\sum_{n=1}^\infty\frac1{n^2}$, the even terms give $\frac S4$, so
 $S=\frac{\pi^2}8+\frac S4$ and $S=\frac{\pi^2}6$.
 
 \subsection*{Section 8.4}
 
-Here $E(x)=\sum\frac{x^n}{n!}$, $x!=\int_0^\infty t^xe^{-t}\dd t$.
+Here $E(x)=\sum_{n=0}^\infty\frac{x^n}{n!}$, $x!=\int_0^\infty t^xe^{-t}\dd t$.
 
 \begin{abexercise}{8.4.1}{}
 $n\#=n+(n-1)+\dots+1$: (a) natural values of $0\#$, $(-2)\#$, $(\frac72)\#$; (b) $n\#=\frac{n(n+1)}2$.
@@ -471,7 +483,8 @@ $E$ converges absolutely on $\R$, is differentiable, and $E'=E$.
 \end{abexercise}
 \solutionhead
 Ratio test: $\frac{\abs x}{n+1}\to0$. Differentiate term by term
-(Theorem~\bookref{function-series:thm:power-derivative}): $\sum\frac{nx^{n-1}}{n!}=\sum\frac{x^{n-1}}{(n-1)!}$.
+(Theorem~\bookref{function-series:thm:power-derivative}):
+$\sum_{n=1}^\infty\frac{nx^{n-1}}{n!}=\sum_{n=1}^\infty\frac{x^{n-1}}{(n-1)!}$.
 
 \begin{abexercise}{8.4.3}{}
 (a) $E(x+y)=E(x)E(y)$. (b) $E(0)=1$, $E(-x)=\frac1{E(x)}$, $E>0$.
@@ -545,7 +558,8 @@ $-1,-2,\dots$ with alternating signs:
 \solutionhead
 Let $F(b)=\int_a^bf$. (a) If $F(b)\to L$, then $\abs{\int_c^df}=\abs{F(d)-F(c)}<\eps$ for $c,d\ge M$. Conversely, $a_n=F(a+n)$ is
 Cauchy, so $a_n\to L$; for $b\ge M$ and $n$ large, $\abs{F(b)-L}\le\abs{F(b)-F(a+n)}+\abs{a_n-L}<2\eps$. (b) $0\le\int_c^df\le\int_c^dg$. (c)
-If $\int_a^\infty\abs f$ converges, so does $\int_a^\infty f$: $\abs{\int_c^df}\le\int_c^d\abs f$.
+If the improper integral of $\abs f$ on $[a,\infty)$ converges,
+so does that of $f$: $\abs{\int_c^df}\le\int_c^d\abs f$.
 
 \begin{abexercise}{8.4.10}{}
 (a) $\int_0^\infty e^{-t}\dd t=1$; (b) $\int_0^\infty e^{-\alpha t}\dd t=\frac1\alpha$.
@@ -588,28 +602,32 @@ $f_x$ is uniformly continuous on $D$ (as in 8.4.13), so for $\abs{z-x}<\delta$ t
 every $t$, and the difference is less than $\eps$.
 
 \begin{abexercise}{8.4.15}{}
-$\int_0^\infty e^{-xt}\dd t$ converges uniformly to $\frac1x$ on (a) $[\frac12,\infty)$; (b) on $(0,\infty)$?
+The integrals $\int_0^de^{-xt}\dd t$ converge to $\frac1x$ as
+$d\to\infty$ uniformly on (a) $[\frac12,\infty)$; (b) on $(0,\infty)$?
 \end{abexercise}
 \solutionhead
 The error after $\int_0^d$ is $\frac{e^{-xd}}x$. (a) For $x\ge\frac12$ it is at most $2e^{-d/2}\to0$. (b) No: for fixed $d$ it tends to $\infty$
 as $x\to0^+$.
 
 \begin{abexercise}{8.4.16}{$M$-test for integrals}
-If $\abs{f(x,t)}\le g(t)$ and $\int_a^\infty g$ converges, then $\int_a^\infty f(x,t)\dd t$ converges uniformly.
+If $\abs{f(x,t)}\le g(t)$ and $\int_a^\infty g<\infty$, then the improper
+integrals of $f(x,\cdot)$ on $[a,\infty)$ converge uniformly in $x$.
 \end{abexercise}
 \solutionhead
 For each $x$ the integral converges (Exercise~8.4.9(b),(c)), and
 $\abs{F(x)-\int_a^df(x,t)\dd t}=\abs{\int_d^\infty f(x,t)\dd t}\le\int_d^\infty g<\eps$ for $d\ge M$, independently of $x$.
 
 \begin{abexercise}{8.4.17}{}
-If $f$ is continuous and $\int_c^\infty f(x,t)\dd t$ converges uniformly on $[a,b]$, $F$ is uniformly continuous.
+If $f$ is continuous and the improper integrals of $f(x,\cdot)$ on
+$[c,\infty)$ converge uniformly for $x\in[a,b]$, $F$ is uniformly continuous.
 \end{abexercise}
 \solutionhead
 $F_n(x)=\int_c^{c+n}f(x,t)\dd t$ is uniformly continuous (Exercise~8.4.13) and $F_n\to F$ uniformly; a uniform
 limit of uniformly continuous functions is uniformly continuous (Exercise~6.2.6(a)).
 
 \begin{abexercise}{8.4.18}{}
-If moreover $f_x$ is continuous and $\int_c^\infty f_x(x,t)\dd t$ converges uniformly, $F'=\int_c^\infty f_x$.
+If moreover $f_x$ is continuous and the improper integrals of
+$f_x(x,\cdot)$ on $[c,\infty)$ converge uniformly, $F'=\int_c^\infty f_x$.
 \end{abexercise}
 \solutionhead
 $F_n'(x)=\int_c^{c+n}f_x(x,t)\dd t$ (Exercise~8.4.14), and this converges uniformly on $[a,b]$ to $G=\int_c^\infty f_x$. Since
@@ -710,7 +728,7 @@ Differentiated series.
 but the limit $f$ jumps from $-1$ to $1$. (b) $g=\abs x$ is even, so $b_n=0$; $a_0=\frac\pi2$ and
 $a_n=\frac2\pi\int_0^\pi x\cos nx\dd x=\frac2\pi\cdot\frac{(-1)^n-1}{n^2}$, that is $-\frac4{\pi n^2}$ for odd $n$ and $0$ for even $n$:
 \[
-\abs x=\frac\pi2-\frac4\pi\sum_{k\ge0}\frac{\cos(2k+1)x}{(2k+1)^2}.
+\abs x=\frac\pi2-\frac4\pi\sum_{k=0}^\infty\frac{\cos(2k+1)x}{(2k+1)^2}.
 \]
 The coefficients are summable, so the $M$-test gives uniform convergence. The partial sums:
 \begin{center}

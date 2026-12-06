@@ -203,7 +203,8 @@ $g(x)=\frac1x$, $g(0)=0$, works trivially.) (c) $h_n=h+\frac1nD$ with $h$ integr
 function: if $h_n$ were integrable, so would be $D=n(h_n-h)$.
 
 \begin{abexercise}{7.3.6}{}
-With $g_n=\ind_{\{r_n\}}$: is $G=\sum g_n$ integrable? Is $F=\sum\frac{g_n}n$?
+With $g_n=\ind_{\{r_n\}}$: is $G=\sum_{n=1}^\infty g_n$
+integrable? Is $F=\sum_{n=1}^\infty\frac{g_n}n$?
 \end{abexercise}
 \solutionhead
 $G=\ind_{\Q\cap[0,1]}$ is Dirichlet's function: no. $F(r_n)=\frac1n$ and $F=0$ at irrationals. Yes: as for
@@ -219,7 +220,8 @@ integral $0$; so $g=f+(g-f)$ is integrable (Proposition~\bookref{integral:prop:f
 $f=0$ and $g$ Dirichlet's function.
 
 \begin{abexercise}{7.3.8}{}
-$H=\sum2^{-n}\ind_{(r_n,1]}$ is integrable, although discontinuous at every rational.
+$H=\sum_{n=1}^\infty2^{-n}\ind_{(r_n,1]}$ is
+integrable, although discontinuous at every rational.
 \end{abexercise}
 \solutionhead
 $H$ is increasing (each term is), so integrable (Exercise~7.2.7). At $r_n$ the term $2^{-n}\ind_{(r_n,1]}$
@@ -307,11 +309,13 @@ $[\frac k{2^m},\frac{k+1}{2^m}]$, $m\ge0$, $0\le k<2^m$, by increasing $m$, and 
 every $x$ lies in one interval of each generation, so $g_n(x)=1$ infinitely often.
 
 \begin{abexercise}{7.4.8}{}
-$H=\sum2^{-n}\ind_{(2^{-n},1]}$: show $H$ is integrable and find $\int_0^1H$.
+$H=\sum_{n=1}^\infty2^{-n}\ind_{(2^{-n},1]}$:
+show $H$ is integrable and find $\int_0^1H$.
 \end{abexercise}
 \solutionhead
 The series converges uniformly ($M$-test), so $H$ is integrable and the integral passes
-through the sum: $\int_0^1H=\sum2^{-n}(1-2^{-n})=1-\frac13=\frac23$.
+through the sum:
+$\int_0^1H=\sum_{n=1}^\infty2^{-n}(1-2^{-n})=1-\frac13=\frac23$.
 
 \begin{abexercise}{7.4.9}{}
 If $\abs{g_n},\abs g\le M$, $g_n\to g$ pointwise and uniformly on each $[0,\alpha]$, $\alpha<1$, then $\int_0^1g_n\to\int_0^1g$.
@@ -430,7 +434,8 @@ monotone function not differentiable on a dense set.
 \solutionhead
 (a) Let $L^\pm=\lim_{x\to c^\pm}f$. For small $h>0$, $f$ is within $\eps$ of $L^+$ on $(c,c+h)$, so
 $\frac{F(c+h)-F(c)}h=\frac1h\int_c^{c+h}f$ is within $\eps$ of $L^+$: the right derivative is $L^+$. Likewise the left derivative is
-$L^-\ne L^+$. (b) Let $h=\sum2^{-n}\ind_{(r_n,\infty)}$ (Exercise~6.4.10), increasing with a jump at every rational, and
+$L^-\ne L^+$. (b) Let $h=\sum_{n=1}^\infty2^{-n}\ind_{(r_n,\infty)}$
+(Exercise~6.4.10), increasing with a jump at every rational, and
 $F(x)=\int_0^xh$. $F$ is continuous and increasing ($h\ge0$), and by (a) not differentiable at any
 rational.
 
@@ -468,7 +473,8 @@ Unions of two, and of countably many, sets of measure zero have measure zero.
 \solutionhead
 Cover $A_k$ by countably many open intervals of total length $\le\eps2^{-k}$. All these intervals
 together form a countable family covering $\bigcup A_k$. Any finitely many of them have total
-length at most $\sum_k\eps2^{-k}=\eps$, so in any enumeration the series of lengths has partial sums
+length at most $\sum_{k=1}^\infty\eps2^{-k}=\eps$, so in
+any enumeration the series of lengths has partial sums
 $\le\eps$, hence sum $\le\eps$. (For two sets take $\frac\eps2$ each.)
 
 \begin{abexercise}{7.6.6}{}
@@ -578,7 +584,7 @@ Removing $2^{n-1}$ intervals of length $3^{-(n+1)}$ at step $n$, the total lengt
 to $0$. Find its limit.
 \end{abexercise}
 \solutionhead
-The removed total is $\sum_{n\ge1}2^{n-1}3^{-(n+1)}=\frac19\sum_{n\ge1}(\frac23)^{n-1}=\frac13$, so the lengths tend to $\frac23$. (The
+The removed total is $\sum_{n=1}^\infty2^{n-1}3^{-(n+1)}=\frac19\sum_{n=1}^\infty(\frac23)^{n-1}=\frac13$, so the lengths tend to $\frac23$. (The
 construction is possible: each interval of $C_{n-1}$ has length at least $\frac23\cdot2^{1-n}>3^{-(n+1)}$.)
 
 \begin{abexercise}{7.6.19}{}
