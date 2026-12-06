@@ -114,6 +114,7 @@ $L=L'$ (\cref{sequences:prop:unique}).
 
 \begin{corollary}[Limit laws; divergence criterion]
 \label{continuity:cor:algebra}
+Let $f,g\colon A\to\R$ and let $c$ be a limit point of $A$.
 If $\lim_{x\to c}f(x)=L$ and $\lim_{x\to c}g(x)=M$, then $f+g$, $fg$ and $\frac fg$ (if
 $M\ne0$) have limits $L+M$, $LM$ and $\frac LM$ at $c$. If there are two sequences
 $x_n,y_n\to c$ in $A\setminus\{c\}$ with $\lim f(x_n)\ne\lim f(y_n)$, then $\lim_{x\to c}f(x)$
@@ -122,8 +123,12 @@ does not exist.
 
 \begin{proof}
 Combine \cref{continuity:thm:sequential} with the algebraic limit theorem
-for sequences (\cref{sequences:thm:algebra}). For the quotient, $g(x)\ne0$ for
-$x\ne c$ close to $c$, by the same argument as in that theorem. The divergence
+for sequences (\cref{sequences:thm:algebra}). For the quotient, take
+$\eps=\frac{\abs M}2$ in the definition of $\lim_{x\to c}g(x)=M$: there is
+$\delta_0>0$ with $\abs{g(x)-M}<\frac{\abs M}2$, hence
+$\abs{g(x)}>\frac{\abs M}2>0$, for $x\in A$ with $0<\abs{x-c}<\delta_0$. So
+$\frac fg$ is defined at these points, and $c$, a limit point of $A$, is a
+limit point of the domain of $\frac fg$. The divergence
 criterion is the contrapositive of ($\Rightarrow$).
 \end{proof}
 
@@ -141,7 +146,11 @@ $\eps>0$ there is $\delta>0$ with $\abs{f(x)-L}<\eps$ for all $x\in A$ with $0<x
 limit point of $A_c^-$, $\lim_{x\to c^-}f(x)=L$ uses $A_c^-$ and $0<c-x<\delta$. If $A$ is not bounded above, we write
 $\lim_{x\to\infty}f(x)=L$ if for every $\eps>0$ there is $M$ with $\abs{f(x)-L}<\eps$ for all $x\in A$, $x>M$. If $c$ is a limit
 point of $A$, we write $\lim_{x\to c}f(x)=\infty$ if for every $M$ there is $\delta>0$ with $f(x)>M$ for all $x\in A$ with
-$0<\abs{x-c}<\delta$.
+$0<\abs{x-c}<\delta$. The one-sided infinite limits
+$\lim_{x\to c^\pm}f(x)=\infty$ are defined by restriction to $A_c^\pm$;
+$\lim f=-\infty$ means $\lim(-f)=\infty$; and, if $A$ is not bounded below,
+$\lim_{x\to-\infty}f(x)=L$ means that for every $\eps>0$ there is $M$ with
+$\abs{f(x)-L}<\eps$ for all $x\in A$, $x<-M$.
 \end{definition}
 
 Since a one-sided limit is the limit of a restriction, \cref{continuity:thm:sequential} applies to it:
@@ -213,8 +222,11 @@ $f(x_n)\to f(c)$, and then $g(f(x_n))\to g(f(c))$, by (ii) applied twice.
 \cref{continuity:prop:operations}, every polynomial is continuous on $\R$
 and every rational function $\frac pq$ is continuous where $q\ne0$.
 (ii) $\abs x$ is continuous, since $\bigl|\abs x-\abs c\bigr|\le\abs{x-c}$.
-(iii) $\sqrt x$ is continuous on $[0,\infty)$, by
-\cref{sequences:exr:abs-sqrt}(b) and (ii) of the theorem.
+(iii) $\sqrt x$ is continuous on $[0,\infty)$. At $c>0$, given $\eps>0$,
+take $\delta=\eps\sqrt c$: for $x\ge0$ with $\abs{x-c}<\delta$,
+$\abs{\sqrt x-\sqrt c}=\frac{\abs{x-c}}{\sqrt x+\sqrt c}
+\le\frac{\abs{x-c}}{\sqrt c}<\eps$. At $c=0$, take $\delta=\eps^2$: for
+$0\le x<\eps^2$, $\sqrt x<\eps$.
 \end{example}
 
 \begin{example}[Dirichlet's and Thomae's functions]
@@ -413,17 +425,20 @@ $f(x_n)-f(y_n)=2+\frac1{n^2}>2$.
 \begin{axis}[width=10cm,height=6cm,xmin=0,xmax=1.05,ymin=0,ymax=10.5,
   axis lines=left,xtick=\empty,ytick=\empty,xlabel={$x$}]
   \addplot[thick,blue!70!black,domain=0.1:1,samples=100] {1/x};
-  \fill[red!25] (axis cs:0.67,0) rectangle (axis cs:0.93,10.5);
-  \fill[red!25] (axis cs:0.36,0) rectangle (axis cs:0.44,10.5);
-  \fill[red!25] (axis cs:0.19,0) rectangle (axis cs:0.21,10.5);
+  % half-widths delta = eps c^2/(1+eps c) for eps = 1/4, c = 0.8, 0.4, 0.2
+  \fill[red!25] (axis cs:0.6667,0) rectangle (axis cs:0.9333,10.5);
+  \fill[red!25] (axis cs:0.3636,0) rectangle (axis cs:0.4364,10.5);
+  \fill[red!25] (axis cs:0.1905,0) rectangle (axis cs:0.2095,10.5);
   \addplot[thick,blue!70!black,domain=0.1:1,samples=100] {1/x};
   \node at (axis cs:0.8,9) {\small$\delta$ large};
   \node[right] at (axis cs:0.21,9) {\small$\delta$ small};
 \end{axis}
 \end{tikzpicture}
-\caption{For $\frac1x$ and a fixed $\eps$, the admissible $\delta$ (width of the red
-strips) shrinks to $0$ as the base point approaches $0$: $\frac1x$ is continuous
-but not uniformly continuous on $(0,1)$.}
+\caption{For $\frac1x$ and $\eps=\frac14$, the largest admissible $\delta$ at
+the base points $c=0.8$, $0.4$, $0.2$ (the half-width of the red strips,
+centred at $c$) is $\frac{\eps c^2}{1+\eps c}\approx0.133$, $0.036$, $0.0095$:
+it shrinks to $0$ as $c$ approaches $0$, so $\frac1x$ is continuous but not
+uniformly continuous on $(0,1)$.}
 \label{continuity:fig:uniform}
 \end{figure}
 
@@ -447,10 +462,12 @@ $\abs{f(x_{n_k})-f(y_{n_k})}\ge\eps_0$ for all $k$.
 
 \begin{definition}[Lipschitz function]
 \label{continuity:def:lipschitz}
-$f$ is \emph{Lipschitz} with constant $M$ if $\abs{f(x)-f(y)}\le M\abs{x-y}$ for all $x,y\in A$.
+$f$ is \emph{Lipschitz} with constant $M\ge0$ if
+$\abs{f(x)-f(y)}\le M\abs{x-y}$ for all $x,y\in A$.
 \end{definition}
 
-A Lipschitz function is uniformly continuous ($\delta=\frac\eps M$). The converse
+A Lipschitz function is uniformly continuous ($\delta=\frac\eps{M+1}$ works,
+since then $\abs{f(x)-f(y)}\le M\abs{x-y}\le\frac{M\eps}{M+1}<\eps$). The converse
 fails: $\sqrt x$ on $[0,1]$ is uniformly continuous (by
 \cref{continuity:thm:uniform}) but not Lipschitz, since
 $\frac{\sqrt x-\sqrt0}{x-0}=\frac1{\sqrt x}$ is unbounded.

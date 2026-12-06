@@ -172,7 +172,9 @@ $(f^{-1})'(d)=\frac1{f'(c)}$.
 monotonicity), so $\varphi(x)\ne0$; and $\varphi(c)=f'(c)\ne0$.
 
 \emph{Step 2.} Let $g=f^{-1}$, continuous on the interval $f(I)$ by
-\cref{continuity:thm:inverse}. Putting $x=g(y)$: $y-d=\varphi(g(y))(g(y)-c)$, so
+\cref{continuity:thm:inverse} (if $f$ is decreasing, apply it to the
+increasing function $-f$: $g(y)=(-f)^{-1}(-y)$ is then continuous
+too). Putting $x=g(y)$: $y-d=\varphi(g(y))(g(y)-c)$, so
 \[
   g(y)-g(d)=\frac1{\varphi(g(y))}\,(y-d).
 \]
@@ -356,6 +358,8 @@ continuous on $I$, and $C^\infty$ if this holds for every $n$.
 
 Let $f$ be defined on an interval $I$ and $x_0\in I$. We say $f$ is \emph{$n$ times differentiable at $x_0$} if
 $f',\dots,f^{(n-1)}$ exist on $I\cap(x_0-r,x_0+r)$ for some $r>0$ and $f^{(n-1)}$ is differentiable at $x_0$.
+It is \emph{$n$ times differentiable on $I$} if $f',\dots,f^{(n)}$ exist on
+$I$.
 
 \begin{definition}[Taylor polynomial]
 \label{derivative:def:taylor}
@@ -454,6 +458,7 @@ Then the following are equivalent, and they hold if $f$ is convex:
   f(y)\le\tfrac{z-y}{z-x}f(x)+\tfrac{y-x}{z-x}f(z),\qquad
   s(x,y)\le s(x,z)\le s(y,z),\qquad s(x,y)\le s(y,z).
 \]
+Conversely, if they hold for all $x<y<z$ in $I$, then $f$ is convex.
 \end{lemma}
 
 \begin{proof}
@@ -467,6 +472,13 @@ $z-x>0$ and rearranging gives each of
 which are $s(x,y)\le s(x,z)$ and $s(x,y)\le s(y,z)$; the remaining inequality
 $s(x,z)\le s(y,z)$ is obtained in the same way. All are rearrangements of one
 another.
+
+Conversely, assume the first inequality for all $x<y<z$ in $I$, and let
+$u,v\in I$, $t\in[0,1]$. If $t\in\{0,1\}$ or $u=v$, the convexity inequality
+is an equality. If $u<v$ and $0<t<1$, it is the first inequality for $x=u$,
+$y=(1-t)u+tv$, $z=v$, since then $\frac{z-y}{z-x}=1-t$ and
+$\frac{y-x}{z-x}=t$. If $u>v$, it is the case just treated with $u,v$
+exchanged and $t$ replaced by $1-t$.
 \end{proof}
 
 \begin{figure}[ht]
@@ -507,7 +519,8 @@ gives $s(x,y)\le s(x,z)\le s(y,z)$. Letting $y\to x^+$ in the first and $y\to z^
 the second gives $f'(x)\le s(x,z)\le f'(z)$.
 
 \emph{($\Leftarrow$)} Let $x<y<z$. By the mean value theorem, $s(x,y)=f'(\xi_1)$ and
-$s(y,z)=f'(\xi_2)$ with $\xi_1<y<\xi_2$, so $s(x,y)\le s(y,z)$, which is convexity by
+$s(y,z)=f'(\xi_2)$ with $\xi_1<y<\xi_2$, so $s(x,y)\le s(y,z)$. This holds
+for all $x<y<z$ in $I$, so $f$ is convex by the converse part of
 \cref{derivative:lem:three-chords}.
 
 (ii) By the mean value theorem $f(y)-f(x)=f'(\xi)(y-x)$ with $\xi$ between $x$ and
@@ -528,7 +541,7 @@ problems are the tractable ones in optimisation.
 \begin{mlthread}[The descent lemma]
 Gradient descent replaces $f$ near $x$ by its tangent and takes a step
 downhill: $x^+=x-\eta f'(x)$. Why does this decrease $f$? If $f'$ is
-$L$-Lipschitz, Taylor-like reasoning (\cref{derivative:exr:descent})
+$L$-Lipschitz with $L>0$, Taylor-like reasoning (\cref{derivative:exr:descent})
 gives the \emph{descent lemma}
 $f(y)\le f(x)+f'(x)(y-x)+\frac L2(y-x)^2$. With $\eta=\frac1L$ this yields
 $f(x^+)\le f(x)-\frac1{2L}f'(x)^2$: each step decreases the loss by an amount
@@ -632,7 +645,8 @@ continuous.
 
 \begin{exercise}[The descent lemma]
 \label{derivative:exr:descent}
-Let $f$ be differentiable on $\R$ with $\abs{f'(x)-f'(y)}\le L\abs{x-y}$.
+Let $f$ be differentiable on $\R$ with $\abs{f'(x)-f'(y)}\le L\abs{x-y}$
+for some $L>0$.
 (a) Show that $f(y)\le f(x)+f'(x)(y-x)+\frac L2(y-x)^2$. \hint{with $h=y-x$, show that
 $\varphi(t)=f(x+th)-f(x)-thf'(x)-\frac L2t^2h^2$ is decreasing on $[0,1]$.}
 (b) Deduce that $x^+=x-\frac1Lf'(x)$ satisfies $f(x^+)\le f(x)-\frac1{2L}f'(x)^2$.

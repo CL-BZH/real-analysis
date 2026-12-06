@@ -18,7 +18,8 @@ once, but not twice.
 \solution{derivative:exr:rational-powers}
 \emph{Step 1: negative integers.} For $n\in\N$, the quotient rule gives
 $(x^{-n})'=\frac{-nx^{n-1}}{x^{2n}}=-nx^{-n-1}$. With
-Example~\ref*{book-derivative:ex:powers}(i), $(x^p)'=px^{p-1}$ for all $p\in\Z$.
+Example~\ref*{book-derivative:ex:powers}(i), and since for $p=0$ the function
+is constant with derivative $0$, $(x^p)'=px^{p-1}$ for all $p\in\Z$.
 
 \emph{Step 2: $q$-th roots.} For $q\in\N$, $t\mapsto t^q$ is continuous, strictly
 increasing on $(0,\infty)$, with derivative $qt^{q-1}\ne0$; its inverse is $x^{1/q}$.
@@ -112,11 +113,15 @@ Fix $x\in I$ and $a<x<b$ in $I$; write $s(u,v)$ for chord slopes.
 \emph{Step 1: right derivative.} For $x<y<z$, $s(x,y)\le s(x,z)$
 (Lemma~\ref*{book-derivative:lem:three-chords}), so $h\mapsto s(x,x+h)$ decreases as
 $h\downarrow0$. For $a<x<y$, $s(a,x)\le s(x,y)$, so it is bounded below by $s(a,x)$.
-Hence $f'_+(x)=\lim_{h\to0^+}s(x,x+h)$ exists (monotone convergence, via
-sequences).
+Let $m=\inf\{s(x,x+h):0<h<b-x\}$, which exists and satisfies $m\ge s(a,x)$.
+Given $\eps>0$, choose $h_0\in(0,b-x)$ with $s(x,x+h_0)<m+\eps$; for
+$0<h<h_0$, $m\le s(x,x+h)\le s(x,x+h_0)<m+\eps$. Hence
+$f'_+(x)=\lim_{h\to0^+}s(x,x+h)=m$ exists.
 
 \emph{Step 2: left derivative.} Similarly $s(x-h,x)$ increases as $h\downarrow0$ and is
-bounded above by $s(x,b)$, so $f'_-(x)$ exists. As $s(x-h,x)\le s(x,x+h')$ for all
+bounded above by $s(x,b)$; the argument of Step~1, with
+$M=\sup\{s(x-h,x):0<h<x-a\}$ in place of $m$, gives
+$f'_-(x)=M$. As $s(x-h,x)\le s(x,x+h')$ for all
 small $h,h'>0$, $f'_-(x)\le f'_+(x)$.
 
 \emph{Step 3: continuity.} $f(x+h)-f(x)=h\,s(x,x+h)\to0\cdot f'_+(x)=0$ as $h\to0^+$, and
