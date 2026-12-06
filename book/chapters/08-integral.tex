@@ -91,6 +91,8 @@ integrable when it can be made arbitrarily small.}
 \label{integral:lem:refinement}
 If $Q$ refines $P$, then $\Lsum(f,P)\le\Lsum(f,Q)\le\Usum(f,Q)\le\Usum(f,P)$. For any two
 partitions $P_1,P_2$, $\Lsum(f,P_1)\le\Usum(f,P_2)$.
+Hence $\sup_P\Lsum(f,P)$ and
+$\inf_P\Usum(f,P)$ are real numbers, and $\sup_P\Lsum(f,P)\le\inf_P\Usum(f,P)$.
 \end{lemma}
 
 \begin{proof}
@@ -104,16 +106,23 @@ single partition because $m_k\le M_k$.
 
 \emph{Step 3: two partitions.} With $Q=P_1\cup P_2$,
 $\Lsum(f,P_1)\le\Lsum(f,Q)\le\Usum(f,Q)\le\Usum(f,P_2)$.
+
+\emph{Step 4: suprema and infima.} Fix $P_2$. By Step~3, $\Usum(f,P_2)$ is an
+upper bound of all lower sums, so their supremum exists and
+$\sup_P\Lsum(f,P)\le\Usum(f,P_2)$. This holds for every $P_2$, so
+$\sup_P\Lsum(f,P)$ is a lower bound of all upper sums; their infimum exists
+and is at least $\sup_P\Lsum(f,P)$.
 \end{proof}
 
 \begin{definition}[Riemann integrable]
 \label{integral:def:integrable}
 The \emph{lower} and \emph{upper integrals} are
 \[
-  \underline{\int_a^b}f=\sup_P\Lsum(f,P),\qquad\overline{\int_a^b}f=\inf_P\Usum(f,P).
+  \underline{\int_a^b}f=\sup_P\Lsum(f,P),\qquad
+  \overline{\int_a^b}f=\inf_P\Usum(f,P)
 \]
-By \cref{integral:lem:refinement}, the lower integral is at most the upper
-one. $f$ is \emph{(Riemann) integrable} on $[a,b]$, written $f\in\Riem[a,b]$, if
+(real numbers, by \cref{integral:lem:refinement}). $f$ is
+\emph{(Riemann) integrable} on $[a,b]$, written $f\in\Riem[a,b]$, if
 they are equal; their common value is $\int_a^bf=\int_a^bf(x)\dd x$. We put
 $\int_b^af=-\int_a^bf$ and $\int_a^af=0$. When the interval $[a,b]$ is fixed by the context, we
 write simply $\underline\int f$, $\overline\int f$ and $\int f$; whenever two intervals are in play, the bounds are
@@ -151,6 +160,19 @@ The lower integral is $0$, the upper is $1$: $D\notin\Riem[0,1]$.
 \label{integral:sec:integrable}
 % =====================================================================
 
+\begin{lemma}[Oscillation on an interval]
+\label{integral:lem:oscillation}
+On any set $J$, $\sup_Jf-\inf_Jf=\sup\{\abs{f(x)-f(y)}:x,y\in J\}$.
+\end{lemma}
+
+\begin{proof}
+For $x,y\in J$, $f(x)-f(y)\le\sup f-\inf f$;
+exchanging $x,y$, $\abs{f(x)-f(y)}\le\sup f-\inf f$.
+Conversely, given $\eps>0$, choose $x$ with
+$f(x)>\sup f-\eps$ and $y$ with $f(y)<\inf f+\eps$;
+then $f(x)-f(y)>\sup f-\inf f-2\eps$.
+\end{proof}
+
 \begin{theorem}[Continuous functions are integrable]
 \label{integral:thm:continuous}
 Every continuous $f\colon[a,b]\to\R$ is integrable.
@@ -162,7 +184,7 @@ there is $\delta>0$ with $\abs{f(x)-f(y)}<\frac\eps{2(b-a)}$ whenever $\abs{x-y}
 
 \emph{Step 2: a fine partition.} Let $P$ have mesh $<\delta$. On each $I_k$, any two
 values of $f$ differ by less than $\frac\eps{2(b-a)}$, so
-$M_k-m_k\le\frac\eps{2(b-a)}$.
+$M_k-m_k\le\frac\eps{2(b-a)}$ by \cref{integral:lem:oscillation}.
 
 \emph{Step 3: sum.} $\Usum(f,P)-\Lsum(f,P)=\sum(M_k-m_k)\Delta x_k\le\frac\eps{2(b-a)}(b-a)<\eps$.
 \end{proof}
@@ -177,9 +199,12 @@ Say $f$ is increasing, and let $P$ divide $[a,b]$ into $n$ equal parts. Then
 $m_k=f(x_{k-1})$ and $M_k=f(x_k)$, so the sum telescopes:
 \[
   \Usum(f,P)-\Lsum(f,P)=\frac{b-a}n\sum_{k=1}^n\bigl(f(x_k)-f(x_{k-1})\bigr)
-  =\frac{(b-a)\bigl(f(b)-f(a)\bigr)}n,
+  =\frac{(b-a)\bigl(f(b)-f(a)\bigr)}n.
 \]
-which is $<\eps$ for $n$ large.
+Given $\eps>0$, choose $n\in\N$ with $n>\frac{(b-a)(f(b)-f(a))}\eps$; then
+this is $<\eps$, and $f$ is integrable by \cref{integral:thm:criterion}. If
+$f$ is decreasing, then $m_k=f(x_k)$, $M_k=f(x_{k-1})$, and the same
+computation gives $\frac{(b-a)(f(a)-f(b))}n$.
 \end{proof}
 
 \begin{example}[Thomae's function]
@@ -191,11 +216,12 @@ with integral $0$, although it is discontinuous at every rational.
 $\Lsum(t,P)=0$ for all $P$.
 
 \emph{Step 2: small upper sums.} Let $\eps>0$. Only finitely many points of
-$[0,1]$, say $N$ of them, have $t\ge\frac\eps2$. Take a partition in which these
+$[0,1]$, say $N$ of them, have $t\ge\frac\eps2$ (if there are none, every
+partition has $\Usum(t,P)\le\frac\eps2$). Take a partition in which these
 points lie in subintervals of total length $<\frac\eps2$ (say $2N$ intervals of
 length $<\frac\eps{4N}$), and the remaining subintervals contain none of them.
 On the first kind $M_k\le1$, on the second $M_k<\frac\eps2$. So
-$\Usum(t,P)<\frac\eps2+\frac\eps2(b-a)=\eps$.
+$\Usum(t,P)<\frac\eps2+\frac\eps2\cdot1=\eps$.
 \end{example}
 
 % =====================================================================
@@ -203,16 +229,6 @@ $\Usum(t,P)<\frac\eps2+\frac\eps2(b-a)=\eps$.
 \label{integral:sec:properties}
 % =====================================================================
 
-\begin{lemma}[Oscillation on an interval]
-\label{integral:lem:oscillation}
-On any set $J$, $\sup_Jf-\inf_Jf=\sup\{\abs{f(x)-f(y)}:x,y\in J\}$.
-\end{lemma}
-
-\begin{proof}
-For $x,y\in J$, $f(x)-f(y)\le\sup f-\inf f$; exchanging $x,y$, $\abs{f(x)-f(y)}\le\sup f-\inf f$.
-Conversely, given $\eps>0$, choose $x$ with $f(x)>\sup f-\eps$ and $y$ with $f(y)<\inf f+\eps$;
-then $f(x)-f(y)>\sup f-\inf f-2\eps$.
-\end{proof}
 
 \begin{theorem}[Properties of the integral]
 \label{integral:thm:properties}
@@ -264,8 +280,22 @@ criterion we may restrict to partitions containing $c$.
 \end{itemize}
 \end{proof}
 
-With the convention $\int_b^a=-\int_a^b$, (iv) holds for any order of $a,b,c$ in an
-interval where $f$ is integrable.
+\begin{corollary}[Additivity in any order]
+\label{integral:cor:chasles}
+Let $f$ be integrable on an interval $[\alpha,\beta]$. With the convention
+$\int_b^af=-\int_a^bf$ and $\int_a^af=0$, $\int_a^bf=\int_a^cf+\int_c^bf$ for
+all $a,b,c\in[\alpha,\beta]$.
+\end{corollary}
+
+\begin{proof}
+The integrals exist by \cref{integral:thm:properties}(iv). If two of the
+points are equal, the identity reduces to $\int_a^af=0$ or to
+$\int_b^af=-\int_a^bf$. If $a<c<b$, it is (iv). If $c<a<b$, (iv) on
+$[c,b]$ gives $\int_c^bf=\int_c^af+\int_a^bf$, that is
+$\int_a^bf=-\int_c^af+\int_c^bf=\int_a^cf+\int_c^bf$. The other four orders
+follow in the same way from (iv) applied to the interval whose end points
+are the smallest and the largest of $a,b,c$.
+\end{proof}
 
 \begin{definition}[Step function]
 \label{integral:def:step}
@@ -334,7 +364,9 @@ differentiable at $c$ and $F'(c)=f(c)$.
 \cref{integral:thm:properties}.
 
 \emph{Derivative.} Let $\eps>0$ and choose $\delta$ with $\abs{f(t)-f(c)}<\eps$ for
-$\abs{t-c}<\delta$. For $0<\abs{x-c}<\delta$, since $\int_c^xf(c)\dd t=f(c)(x-c)$,
+$\abs{t-c}<\delta$. For $0<\abs{x-c}<\delta$, since $F(x)-F(c)=\int_c^xf$
+whether $x>c$ or $x<c$ (\cref{integral:cor:chasles}) and
+$\int_c^xf(c)\dd t=f(c)(x-c)$,
 \[
   \Bigl|\frac{F(x)-F(c)}{x-c}-f(c)\Bigr|=\frac1{\abs{x-c}}\Bigl|\int_c^x\bigl(f(t)-f(c)\bigr)\dd t\Bigr|
   \le\frac1{\abs{x-c}}\,\eps\abs{x-c}=\eps.\qedhere
@@ -380,7 +412,9 @@ continuous on an interval containing $\varphi([a,b])$, then
 theorems). If $c=d$, $\varphi$ is constant, $\varphi'=0$, and both sides are $0$. Otherwise let $F(y)=\int_c^yf$ on
 $[c,d]$; by \cref{integral:thm:ftc2}, $F'=f$ on $[c,d]$ (one-sided at $c$ and $d$). By the chain rule
 $(F\circ\varphi)'=f(\varphi)\varphi'$, which is continuous. By \cref{integral:thm:ftc1}, the left side is
-$F(\varphi(b))-F(\varphi(a))$, which equals $\int_{\varphi(a)}^{\varphi(b)}f$ by additivity, in whatever order $\varphi(a)$ and $\varphi(b)$ lie.
+$F(\varphi(b))-F(\varphi(a))$, which equals
+$\int_{\varphi(a)}^{\varphi(b)}f$ by additivity, in whatever order
+$\varphi(a)$ and $\varphi(b)$ lie (\cref{integral:cor:chasles}).
 \end{proof}
 
 \begin{keyidea}
@@ -396,10 +430,12 @@ To compute $\int_{a'}^{b'}f(x)\dd x$ by putting $x=\varphi(t)$, \cref{integral:c
 $\varphi(a)=a'$ and $\varphi(b)=b'$; $\varphi$ continuously differentiable on $[a,b]$; and $f$ continuous on an interval
 containing the whole image $\varphi([a,b])$, which may be larger than $[a',b']$. Then
 $\int_{a'}^{b'}f(x)\dd x=\int_a^bf(\varphi(t))\varphi'(t)\dd t$. The map $\varphi$ need not be injective: the proof only compares
-$F\circ\varphi$ at $a$ and at $b$.
+$F\circ\varphi$ at $a$ and at $b$. (The examples use $\sin$, $\cos$ and $\pi$,
+defined in \cref{ch:elementary}; nothing in between depends on them.)
 \begin{itemize}
   \item \emph{A non-injective $\varphi$ that works.} For $\int_0^1x\dd x=\frac12$, take $\varphi(t)=\sin t$ on $[0,\frac{5\pi}2]$: $\varphi(0)=0$ and
-        $\varphi(\frac{5\pi}2)=1$, although $\varphi$ goes up and down twice. Indeed
+        $\varphi(\frac{5\pi}2)=1$, although
+        $\varphi$ goes up, down and up again. Indeed
         $\int_0^{5\pi/2}\sin t\cos t\dd t=\bigl[\frac{\sin^2t}2\bigr]_0^{5\pi/2}=\frac12$: the extra oscillations are integrated forwards and
         then backwards, and cancel.
   \item \emph{The image condition.} For $\int_0^1\sqrt x\dd x$ with $\varphi(t)=2t^2-t$ on $[0,1]$, the endpoints are right
@@ -462,7 +498,7 @@ than $\eps$.
 If $f\in\Riem[a,c]$ for every $c>a$, we set $\int_a^\infty f=\lim_{c\to\infty}\int_a^cf$
 when the limit exists, and say the improper integral \emph{converges}.
 Similarly, if $f\in\Riem[c,b]$ for all $c\in(a,b]$ but $f$ is unbounded near $a$, then
-$\int_a^bf=\lim_{c\to a^+}\int_c^bf$.
+$\int_a^bf=\lim_{c\to a^+}\int_c^bf$ when the limit exists.
 \end{definition}
 
 \begin{lemma}[Absolute convergence]
@@ -484,10 +520,17 @@ $\int_{-\infty}^\infty f$ is $\int_{-\infty}^0f+\int_0^\infty f$ when both conve
 
 \begin{example}[Powers]
 \label{integral:ex:powers}
-For rational $p\ne1$, $\int_1^c x^{-p}\dd x=\frac{c^{1-p}-1}{1-p}$ by \cref{integral:thm:ftc1}.
-As $c\to\infty$ this converges if and only if $p>1$, to $\frac1{p-1}$. Similarly,
-$\int_0^1x^{-p}\dd x$ converges if and only if $p<1$, to $\frac1{1-p}$. (For $p=1$ both
-diverge; see \cref{ch:elementary}, where $\int_1^c\frac{\dd x}x=\log c$.)
+For rational $p\ne1$, $\int_1^c x^{-p}\dd x=\frac{c^{1-p}-1}{1-p}$ by
+\cref{integral:thm:ftc1} and \cref{derivative:exr:rational-powers}. For
+rational $r=\frac mq>0$ ($m,q\in\N$), $c^r\to\infty$ as $c\to\infty$ and
+$c^r\to0$ as $c\to0^+$: for $c\ge1$, $c^r=(c^{1/q})^m\ge c^{1/q}>M$ once
+$c>M^q$, and for $0<c<1$, $c^r\le c^{1/q}<\eps$ once $c<\eps^q$. So as
+$c\to\infty$ the integral converges if and only if $p>1$, to
+$\frac1{p-1}$. Similarly, for $0<p<1$ the improper integral
+$\int_0^1x^{-p}\dd x$ converges to $\frac1{1-p}$, and for $p>1$ it diverges;
+for $p\le0$ the integrand is bounded and the integral is an ordinary one.
+(For $p=1$ both diverge; see \cref{ch:elementary}, where
+$\int_1^c\frac{\dd x}x=\log c$.)
 \end{example}
 
 \begin{theorem}[Integral test]
@@ -626,9 +669,20 @@ $\ball{x_i}{\delta_{x_i}/2}$ and lies inside $\ball{x_i}{\delta_{x_i}}$, so $\su
 
 \emph{Step 3: the partition.} Let $P$ consist of $a$, $b$, the endpoints of the
 intervals of $G$ that lie in $[a,b]$, and enough further points to cut $K$ into
-pieces of length $<\delta$. Each $I_k$ lies either in $\cl G$ or in $K$. The first kind
-contribute at most $2M\cdot\frac\eps{4M}=\frac\eps2$ to $\Usum-\Lsum$, the second at most
-$\alpha(b-a)=\frac\eps4$. So $\Usum(f,P)-\Lsum(f,P)<\eps$.
+pieces of length $<\delta$. The interior $(x_{k-1},x_k)$ of each $I_k$
+contains no point of $P$, in particular no end point of a covering
+interval. So either it meets no covering interval, and then it lies in
+$K$, hence so does $I_k$ ($K$ is closed); or it meets a covering interval
+$J$, and then it lies inside $J$ (an interval that meets $J$ without
+containing an end point of $J$ lies in $J$), so $I_k\subseteq\cl J$. In the
+second case assign $I_k$ to one such $J$. The subintervals assigned to a
+given $J$ have disjoint interiors inside $J$, so their lengths add up to at
+most the length of $J$; summing over the finitely many $J$, these $I_k$
+have total length $<\frac\eps{4M}$. On them $M_k-m_k\le2M$, so they
+contribute less than $2M\cdot\frac\eps{4M}=\frac\eps2$ to $\Usum-\Lsum$. The
+other $I_k$ lie in $K$ and have length $<\delta$, so $M_k-m_k\le\alpha$ by
+Step~2, and they contribute at most $\alpha(b-a)=\frac\eps4$. So
+$\Usum(f,P)-\Lsum(f,P)<\eps$.
 \end{proof}
 
 \begin{intuition}

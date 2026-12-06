@@ -119,9 +119,13 @@ decreasing, so $\log$ is concave.
 (ii) Apply $\log$ to $e^{\log x+\log y}=e^{\log x}e^{\log y}=xy$. The others follow from
 $e^0=1$ and $e^1=e$.
 
-(iii) Both sides vanish at $x=1$ and have derivative $\frac1x$
-(\cref{integral:thm:ftc2} for the right side); they agree by
-\cref{derivative:cor:mvt}(i).
+(iii) Let $0<\alpha<1<\beta$. For $x\in[\alpha,\beta]$,
+$\int_1^x\frac{\dd t}t=\int_\alpha^x\frac{\dd t}t-\int_\alpha^1\frac{\dd t}t$
+(\cref{integral:cor:chasles}), whose derivative is $\frac1x$ by
+\cref{integral:thm:ftc2} applied on $[\alpha,\beta]$. So both sides of (iii)
+vanish at $x=1$ and have derivative $\frac1x$ on $(\alpha,\beta)$; they agree
+there by \cref{derivative:cor:mvt}(i). As $\alpha$ and $\beta$ are
+arbitrary, they agree on $(0,\infty)$.
 
 (iv) \emph{Step 1: inside.} For $\abs x<1$ let $L(x)$ be the series. By
 \cref{function-series:ex:log2}, $L'(x)=\frac1{1+x}$, which is also the derivative
@@ -265,7 +269,8 @@ contain $0$, so it has a least element $z>0$; put $\pi=2z$. Since $\cos0=1>0$ an
 $[0,\frac\pi2)$, the intermediate value theorem gives $\cos>0$ on $[0,\frac\pi2)$.
 
 \emph{Step 3: $\sin\frac\pi2=1$.} On $[0,\frac\pi2]$, $\sin'=\cos\ge0$ (Step~2), so $\sin$ is increasing there,
-and $\sin\frac\pi2>\sin0=0$. As $\sin^2\frac\pi2=1-\cos^2\frac\pi2=1$, $\sin\frac\pi2=1$.
+and $\sin\frac\pi2\ge\sin0=0$. As $\sin^2\frac\pi2=1-\cos^2\frac\pi2=1$,
+$\sin\frac\pi2=\pm1$, hence $\sin\frac\pi2=1$.
 
 \emph{Step 4: shifts.} The addition formulas with $y=\frac\pi2$ give the first two
 identities. Applying them twice gives $\sin(x+\pi)=-\sin x$ and

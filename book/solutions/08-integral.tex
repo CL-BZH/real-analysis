@@ -18,10 +18,13 @@ the upper integral equal $\frac13$.
 (a) A finite set has measure zero (Proposition~\ref*{book-integral:prop:measure-zero}), so
 Lebesgue's criterion applies.
 
-(b) Let $f(x)=\sin\frac1x$ for $0<x\le1$ and $f(0)=0$. It is bounded and continuous except at $0$. If $g$ were
-continuous on $[0,1]$ and equal to $f$ except at finitely many points, then $g=f$ on some $(0,r)$, and
-$g(\frac1{\pi/2+2k\pi})=1$, $g(\frac1{3\pi/2+2k\pi})=-1$ for large $k$; both sequences of points tend to $0$, so $g(0)$
-would be both $1$ and $-1$.
+(b) Let $a<c<b$, and let $f=0$ on $[a,c)$ and $f=1$ on $[c,b]$. It is
+bounded and continuous except at $c$. Suppose $g$ is continuous on $[a,b]$
+and equal to $f$ except at finitely many points. Choose $r>0$ so small that
+none of these points lies in $(c-r,c)\cup(c,c+r)$, and that $c-r>a$,
+$c+r<b$. Then $g=0$ on $(c-r,c)$ and $g=1$ on $(c,c+r)$. Taking the limits
+of $g(c-\frac rn)=0$ and of $g(c+\frac rn)=1$ as $n\to\infty$, continuity
+gives $g(c)=0$ and $g(c)=1$, a contradiction.
 
 % ---------------------------------------------------------------------
 \solution{integral:exr:products}
