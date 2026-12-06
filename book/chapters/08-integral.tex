@@ -495,15 +495,51 @@ than $\eps$.
 
 \begin{definition}[Improper integrals]
 \label{integral:def:improper}
-If $f\in\Riem[a,c]$ for every $c>a$, we set $\int_a^\infty f=\lim_{c\to\infty}\int_a^cf$
-when the limit exists, and say the improper integral \emph{converges}.
-Similarly, if $f\in\Riem[c,b]$ for all $c\in(a,b]$ but $f$ is unbounded near $a$, then
-$\int_a^bf=\lim_{c\to a^+}\int_c^bf$ when the limit exists.
+\begin{enumerate}
+  \item Let $f\in\Riem[a,c]$ for every $c>a$. The \emph{improper integral of
+        $f$ on $[a,\infty)$} is the function $c\mapsto\int_a^cf$ on
+        $[a,\infty)$. It \emph{converges} if this function has a limit in
+        $\R$ as $c\to\infty$; the limit is then written $\int_a^\infty f$.
+        Otherwise it \emph{diverges}.
+  \item Let $f\in\Riem[c,b]$ for every $c\in(a,b]$ ($f$ may be unbounded
+        near $a$). The improper integral of $f$ on $(a,b]$ is the function
+        $c\mapsto\int_c^bf$ on $(a,b]$; it converges if this function has a
+        limit in $\R$ as $c\to a^+$, written $\int_a^bf$. The cases
+        $(-\infty,b]$ and $[a,b)$ are symmetric.
+  \item Let $-\infty\le\alpha<\beta\le\infty$ and $f\in\Riem[c,d]$ for every
+        $[c,d]\subset(\alpha,\beta)$. The improper integral of $f$ on
+        $(\alpha,\beta)$ converges if, for some $m\in(\alpha,\beta)$, those
+        on $(\alpha,m]$ and on $[m,\beta)$ both converge; then
+        $\int_\alpha^\beta f=\int_\alpha^mf+\int_m^\beta f$.
+\end{enumerate}
 \end{definition}
+
+By additivity (\cref{integral:cor:chasles}), neither the convergence nor the
+value in (iii) depends on $m$. If $f\in\Riem[a,b]$, (ii) gives back the
+ordinary integral, since $\abs{\int_c^bf-\int_a^bf}=\abs{\int_a^cf}\le
+M(c-a)\to0$ with $M=\sup\abs f$.
+
+As for series (\cref{series:def:series}), the object and the number are kept
+apart. The improper integral, the function $c\mapsto\int_a^cf$, always
+exists, and it is what converges or diverges, like the sequence of partial
+sums. The symbol $\int_a^\infty f$ is a real number, and is written only once
+the limit is known to exist; until then one works with the integrals
+$\int_a^cf$ over bounded intervals and studies their limit. (This is
+Bourbaki's convention.) The one extension is again for non-negative
+functions: if $f\ge0$, then $c\mapsto\int_a^cf$ is increasing, and we put
+$\int_a^\infty f=\sup_{c\ge a}\int_a^cf\in[0,\infty]$. By the argument of
+\cref{sequences:thm:monotone}, with $c$ in place of $n$, this is the value
+when the improper integral converges, and it is $\infty$ exactly when it
+diverges. So for $f\ge0$, $\int_a^\infty f<\infty$ means that the improper
+integral converges. The same holds on $(a,b]$ and on $(\alpha,\beta)$. A
+series is the improper integral of a step function
+(\cref{integral:prop:series-integral} below), so the two conventions are one
+and the same.
 
 \begin{lemma}[Absolute convergence]
 \label{integral:lem:absolute}
-Let $f\in\Riem[a,c]$ for every $c>a$. If $\int_a^\infty\abs f$ converges, then $\int_a^\infty f$ converges and
+Let $f\in\Riem[a,c]$ for every $c>a$. If the improper integral of $\abs f$ on
+$[a,\infty)$ converges, then so does that of $f$, and
 $\bigl|\int_a^\infty f\bigr|\le\int_a^\infty\abs f$.
 \end{lemma}
 
@@ -514,9 +550,10 @@ the function $c\mapsto\int_a^c(f+\abs f)$ is increasing and bounded by $2\int_a^
 $\int_a^cf$ has a limit. The inequality follows from $\bigl|\int_a^cf\bigr|\le\int_a^c\abs f\le\int_a^\infty\abs f$.
 \end{proof}
 
-The improper integral $\int_a^\infty f$ \emph{converges absolutely} if $\int_a^\infty\abs f$ converges, and
-\emph{converges conditionally} if $\int_a^\infty f$ converges but $\int_a^\infty\abs f$ does not. The two-sided integral
-$\int_{-\infty}^\infty f$ is $\int_{-\infty}^0f+\int_0^\infty f$ when both converge, with $\int_{-\infty}^0f=\lim_{c\to\infty}\int_{-c}^0f$.
+The improper integral of $f$ on $[a,\infty)$ \emph{converges absolutely} if
+that of $\abs f$ converges, that is, $\int_a^\infty\abs f<\infty$, and
+\emph{converges conditionally} if it converges but not absolutely; likewise
+on $(a,b]$ and $(\alpha,\beta)$.
 
 \begin{example}[Powers]
 \label{integral:ex:powers}
@@ -524,19 +561,19 @@ For rational $p\ne1$, $\int_1^c x^{-p}\dd x=\frac{c^{1-p}-1}{1-p}$ by
 \cref{integral:thm:ftc1} and \cref{derivative:exr:rational-powers}. For
 rational $r=\frac mq>0$ ($m,q\in\N$), $c^r\to\infty$ as $c\to\infty$ and
 $c^r\to0$ as $c\to0^+$: for $c\ge1$, $c^r=(c^{1/q})^m\ge c^{1/q}>M$ once
-$c>M^q$, and for $0<c<1$, $c^r\le c^{1/q}<\eps$ once $c<\eps^q$. So as
-$c\to\infty$ the integral converges if and only if $p>1$, to
-$\frac1{p-1}$. Similarly, for $0<p<1$ the improper integral
-$\int_0^1x^{-p}\dd x$ converges to $\frac1{1-p}$, and for $p>1$ it diverges;
-for $p\le0$ the integrand is bounded and the integral is an ordinary one.
-(For $p=1$ both diverge; see \cref{ch:elementary}, where
-$\int_1^c\frac{\dd x}x=\log c$.)
+$c>M^q$, and for $0<c<1$, $c^r\le c^{1/q}<\eps$ once $c<\eps^q$. So the
+improper integral of $x^{-p}$ on $[1,\infty)$ converges if and only if
+$p>1$, and then $\int_1^\infty x^{-p}\dd x=\frac1{p-1}$. Similarly, for $0<p<1$
+the improper integral of $x^{-p}$ on $(0,1]$ converges, with
+$\int_0^1x^{-p}\dd x=\frac1{1-p}$, and for $p>1$ it diverges; for $p\le0$ the
+integrand is bounded and the integral is an ordinary one. (For $p=1$ both
+diverge; see \cref{ch:elementary}, where $\int_1^c\frac{\dd x}x=\log c$.)
 \end{example}
 
 \begin{theorem}[Integral test]
 \label{integral:thm:integral-test}
 Let $f\colon[1,\infty)\to[0,\infty)$ be decreasing. Then $\sum_{n\ge1}f(n)$ converges if
-and only if $\int_1^\infty f$ converges, and
+and only if the improper integral of $f$ on $[1,\infty)$ converges, and
 $\int_1^{N+1}f\le\sum_{n=1}^Nf(n)\le f(1)+\int_1^Nf$.
 \end{theorem}
 
@@ -728,9 +765,10 @@ summable families of \cref{series:sec:summable} and the Lebesgue integral of
 \begin{proposition}[A series is an improper integral]
 \label{integral:prop:series-integral}
 Let $(a_n)_{n\ge0}$ be real numbers and $f(x)=a_{\floor x}$ for $x\ge0$, the step function equal to $a_n$
-on $[n,n+1)$. Then $\int_0^\infty f$ converges if and only if $\sum_{n\ge0}a_n$ converges, and then
-$\int_0^\infty f=\sum_{n=0}^\infty a_n$. Likewise
-$\int_0^\infty\abs f$ converges if and only if $\sum\abs{a_n}$ does.
+on $[n,n+1)$. Then the improper integral of $f$ on $[0,\infty)$ converges if
+and only if $\sum_{n\ge0}a_n$ converges, and then
+$\int_0^\infty f=\sum_{n=0}^\infty a_n$. Likewise the improper integral of
+$\abs f$ converges if and only if $\sum\abs{a_n}$ does.
 \end{proposition}
 
 \begin{proof}
@@ -778,8 +816,8 @@ integral converges conditionally, like the series.}
 For $f(x)=\frac{(-1)^{\floor x}}{\floor x+1}$, \cref{integral:prop:series-integral} and the alternating
 harmonic series give $\int_0^\infty f=1-\frac12+\frac13-\cdots=\log2$
 (\cref{function-series:ex:log2}), while $\int_0^\infty\abs
-f=\sum_{n=0}^\infty\frac1{n+1}=\infty$. A continuous example is
-$\int_1^\infty\frac{\sin x}x\dd x$ (\cref{elementary:exr:sinc}).
+f=\sum_{n=0}^\infty\frac1{n+1}=\infty$. A continuous example is the improper
+integral of $\frac{\sin x}x$ on $[1,\infty)$ (\cref{elementary:exr:sinc}).
 \end{example}
 
 So everything said about series in \cref{ch:series} has a counterpart for
@@ -793,8 +831,10 @@ order-free notions.
  & sums & integrals over $[a,\infty)$ \\
 \midrule
 finitely many pieces & finite sums $\sum_{i\in J}u_i$ & $\int_a^cf$, $f\in\Riem[a,c]$ \\
-a limit in a given order & series $\lim_N\sum_{n\le N}a_n$ & improper integral $\lim_{c\to\infty}\int_a^cf$ \\
-conditional convergence & $1-\frac12+\frac13-\cdots$ & $\int_1^\infty\frac{\sin x}x\dd x$ \\
+a limit in a given order & series $\sum a_n$
+& improper integral of $f$ on $[a,\infty)$ \\
+conditional convergence & $\sum\frac{(-1)^{n+1}}n$
+& $\frac{\sin x}x$ on $[1,\infty)$ \\
 no order; absolute only & summable family $\sum_{i\in I}u_i$ & Lebesgue integral $\int f\dd\lambda$ \\
 \bottomrule
 \end{tabular}
@@ -808,8 +848,11 @@ no conditionally summable family. Two theorems proved there close the
 square:
 \begin{itemize}
   \item for $f\in\Riem[a,c]$ for every $c>a$, $f$ is Lebesgue integrable on $[a,\infty)$ if and only if
-        $\int_a^\infty\abs f$ converges, and then its Lebesgue integral over $[a,\infty)$ equals the improper integral
-        $\int_a^\infty f$, which converges by \cref{integral:lem:absolute}: the integral version of \cref{series:cor:summable}
+        $\int_a^\infty\abs f<\infty$, and
+        then the improper integral of $f$ converges
+        (\cref{integral:lem:absolute}) and its value
+        $\int_a^\infty f$ is the Lebesgue integral of $f$
+        over $[a,\infty)$: the integral version of \cref{series:cor:summable}
         (\emph{Measure Theory}, Chapter~7, \emph{Riemann and Lebesgue}, section \emph{Improper integrals});
   \item a family $(u_i)_{i\in I}$ is summable if and only if $i\mapsto u_i$ is integrable for the counting
         measure on $I$, with the same value (\cref{series:rem:counting}; \emph{Measure Theory}, Chapter~6, remark
@@ -826,8 +869,10 @@ its terms, an improper integral along the exhaustion of $[a,\infty)$ by the inte
 $[a,c]$. When the convergence is conditional, other exhaustions give other
 limits (\cref{integral:exr:exhaustion}), which is Riemann's rearrangement
 theorem for integrals. The symmetric sums $\sum_{n=-N}^N$ of \cref{series:ex:integers}
-correspond to the principal value $\lim_{c\to\infty}\int_{-c}^cf$: for $f(x)=x$ it is $0$, but neither $\int_0^\infty x\dd x$ nor
-$\int_{-\infty}^0x\dd x$ converges, and $\int_{-c}^{2c}x\dd x=\frac32c^2\to\infty$.
+correspond to the principal value $\lim_{c\to\infty}\int_{-c}^cf$:
+for $f(x)=x$ it is $0$, but the improper
+integral of $x$ on $\R$ diverges (neither that on $[0,\infty)$ nor that on
+$(-\infty,0]$ converges), and $\int_{-c}^{2c}x\dd x=\frac32c^2\to\infty$.
 
 \paragraph{Where the analogy stops.} The comparison concerns the order of
 summation only. The Lebesgue integral also integrates functions that are not
@@ -838,7 +883,8 @@ number of terms. The Lebesgue integral repairs two defects of the Riemann
 integral, the dependence on an order and the restriction to nearly
 continuous functions (\cref{integral:thm:lebesgue}); summable families illustrate
 only the first. It removes the dependence on an order by giving up conditional convergence: the $f$ of
-\cref{integral:ex:conditional} and $\frac{\sin x}x$ on $[1,\infty)$ have improper Riemann integrals but are not
+\cref{integral:ex:conditional} and $\frac{\sin x}x$ on $[1,\infty)$
+have convergent improper Riemann integrals but are not
 Lebesgue integrable.
 
 \begin{keyidea}
@@ -943,9 +989,11 @@ Let $f,g\in\Riem[a,b]$. Show that $\bigl(\int fg\bigr)^2\le\int f^2\int g^2$.
 
 \begin{exercise}[Improper integrals]
 \label{integral:exr:improper}
-Decide which converge: (a) $\int_0^\infty\frac{\dd x}{1+x^2}$; (b) $\int_0^1\frac{\dd x}{\sqrt x}$;
-(c) $\int_1^\infty\frac{\dd x}{x^{3/2}+x}$; (d) $\int_0^\infty\frac{x\dd x}{1+x^2}$. \hint{for
-(d), substitute $u=1+x^2$ and compare with $\int\frac{\dd u}u$.}
+Decide which of these improper integrals converge: (a) that of
+$\frac1{1+x^2}$ on $[0,\infty)$; (b) that of $\frac1{\sqrt x}$ on $(0,1]$;
+(c) that of $\frac1{x^{3/2}+x}$ on $[1,\infty)$; (d) that of $\frac x{1+x^2}$
+on $[0,\infty)$. \hint{for (d), substitute $u=1+x^2$ in $\int_0^c$ and
+compare with $\int\frac{\dd u}u$.}
 \end{exercise}
 
 \begin{exercise}[Intervals do not have measure zero]

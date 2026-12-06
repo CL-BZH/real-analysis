@@ -100,6 +100,10 @@ converge; never "$\sum_{n=1}^\infty a_n$ converges". For non-negative terms
 $\sum_{n=1}^\infty a_n$ is always defined, in $[0,\infty]$, and
 $\sum_{n=1}^\infty a_n<\infty$ means that the series converges. A sum over an
 index set ($\sum_{i\in I}u_i$) is a family sum, Section `series:sec:summable`.
+Improper integrals follow the same rule (Definition `integral:def:improper`,
+Bourbaki's convention): "the improper integral of $f$ on $[a,\infty)$
+converges" (the object is $c\mapsto\int_a^cf$), and only then
+$\int_a^\infty f$; for $f\ge0$, $\int_a^\infty f\in[0,\infty]$ always.
 
 Where the textbooks use other symbols, the chapter that introduces a notion
 gives the translation once.

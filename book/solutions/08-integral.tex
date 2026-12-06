@@ -99,13 +99,18 @@ $B^2\le AC$.
 
 % ---------------------------------------------------------------------
 \solution{integral:exr:improper}
-In each case the integrand is positive, so $c\mapsto\int^c$ is monotone, and the
-improper integral converges if and only if it is bounded.
+In each case the integrand is positive, so $c\mapsto\int_0^c$ (or
+$c\mapsto\int_c^1$, $c\mapsto\int_1^c$) is monotone, and the improper
+integral converges if and only if it is bounded; its value lies in
+$[0,\infty]$ in any case.
 
 (a) Converges: the integrand is $\le1$ on $[0,1]$ and $\le\frac1{x^2}$ on $[1,\infty)$, so
-$\int_0^c\le1+\int_1^\infty x^{-2}\dd x=2$.
+$\int_0^c\le1+\int_1^\infty x^{-2}\dd x=2$ (the
+improper integral of $x^{-2}$ on $[1,\infty)$
+converges, Example~\ref*{book-integral:ex:powers}).
 
-(b) Converges, to $2$, by Example~\ref*{book-integral:ex:powers} with $p=\frac12$.
+(b) Converges, and $\int_0^1\frac{\dd x}{\sqrt x}=2$, by
+Example~\ref*{book-integral:ex:powers} with $p=\frac12$.
 
 (c) Converges: $\frac1{x^{3/2}+x}\le x^{-3/2}$, and $p=\frac32>1$.
 

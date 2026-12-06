@@ -158,9 +158,10 @@ Moreover, let
 $\alpha<\beta$, with $\alpha\in\R\cup\{-\infty\}$
 and $\beta\in\R\cup\{\infty\}$. If
 $f,g\ge0$ are integrable on every closed bounded interval
-$[c,d]\subset(\alpha,\beta)$ and the improper integrals $\int_\alpha^\beta f^p$
-and $\int_\alpha^\beta g^q$ converge, then $\int_\alpha^\beta fg$ converges and
-the same inequality holds.
+$[c,d]\subset(\alpha,\beta)$ and the improper integrals of $f^p$ and $g^q$
+on $(\alpha,\beta)$ converge, then so does that of $fg$, and
+$\int_\alpha^\beta fg\le\bigl(\int_\alpha^\beta f^p\bigr)^{1/p}
+\bigl(\int_\alpha^\beta g^q\bigr)^{1/q}$.
 \end{lemma}
 
 \begin{proof}
@@ -416,7 +417,9 @@ integrals.
 
 \begin{chaptersummary}
 \begin{itemize}
-  \item $\Gamma(x)=\int_0^\infty t^{x-1}e^{-t}\dd t$ converges for $x>0$, satisfies $\Gamma(x+1)=x\Gamma(x)$, and
+  \item For $x>0$ the improper integral of $t^{x-1}e^{-t}$ on $(0,\infty)$
+        converges; its value $\Gamma(x)=\int_0^\infty t^{x-1}e^{-t}\dd t$
+        satisfies $\Gamma(x+1)=x\Gamma(x)$, and
         $\Gamma(n+1)=n!$.
   \item By H\"older's inequality, $\log\Gamma$ is convex; Bohr--Mollerup: $\Gamma$ is the only
         log-convex solution of $f(x+1)=xf(x)$, $f(1)=1$, and Gauss's product
@@ -455,8 +458,10 @@ $\frac1n\log\binom n{k_n}\to-p\log p-(1-p)\log(1-p)$.
 
 \begin{exercise}[The beta function]
 \label{gamma:exr:beta}
-For $x,y>0$ let $B(x,y)=\int_0^1t^{x-1}(1-t)^{y-1}\dd t$.
-(a) Show that the integral converges, that $B(1,y)=\frac1y$ and that
+Let $x,y>0$.
+(a) Show that the improper integral of $t^{x-1}(1-t)^{y-1}$ on $(0,1)$
+converges, and let $B(x,y)=\int_0^1t^{x-1}(1-t)^{y-1}\dd t$ be its value.
+Show that $B(1,y)=\frac1y$ and that
 $B(x+1,y)=\frac x{x+y}B(x,y)$. \hint{write $t^x(1-t)^{y-1}=t^{x-1}(1-t)^{y-1}-t^{x-1}(1-t)^y$ and
 integrate by parts.}
 (b) Show that $x\mapsto\log B(x,y)$ is convex.
