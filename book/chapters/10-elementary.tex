@@ -10,9 +10,13 @@ series (\cref{ch:function-series}) and derives every familiar property from
 the definitions: the functional equation $e^{x+y}=e^xe^y$, the logarithm as an
 inverse and as an integral, real powers, the addition formulas, the number
 $\pi$ as twice the first positive zero of $\cos$, and the series
-$\log2=1-\frac12+\frac13-\cdots$ and $\frac\pi4=1-\frac13+\frac15-\cdots$. A final section shows that
+$\log2=1-\frac12+\frac13-\cdots$ and $\frac\pi4=1-\frac13+\frac15-\cdots$. A
+further section shows that
 a function can be infinitely differentiable without being the sum of its
-Taylor series.
+Taylor series. The last section compares functions near a point ($o$, $O$,
+$\sim$), gives the local and integral forms of Taylor's formula, and the
+expansions of all these functions at $0$, the everyday tools for limits,
+equivalents and convergence tests.
 
 You will learn:
 \begin{itemize}
@@ -20,11 +24,16 @@ You will learn:
   \item the logarithm and real powers $a^x$, $x^p$;
   \item sine and cosine from their series, the definition of $\pi$, and the
         inverse tangent;
-  \item a $C^\infty$ function that is not analytic.
+  \item a $C^\infty$ function that is not analytic;
+  \item the notation $o$, $O$, $\sim$, the Taylor--Young formula, Taylor's
+        formula with integral remainder, the standard expansions at $0$, and
+        how to use them for limits and for series and integrals.
 \end{itemize}
 \prerequisites{\cref{ch:function-series} (power series, Abel's theorem),
 \cref{ch:derivative} (mean value theorem, inverse functions, the equation
-$f'=f$), \cref{ch:integral}.}
+$f'=f$), \cref{ch:integral}; for the last section also \cref{ch:sequences}
+(Ces\`aro's lemma), \cref{ch:series} (comparison tests) and
+\cref{ch:continuity} (limits of functions).}
 \end{chapterintro}
 
 % =====================================================================
@@ -397,6 +406,593 @@ analysis book of this series explains the rigidity: a power series is really
 a function of a complex variable.
 \end{keyidea}
 
+% =====================================================================
+\section{Comparison and asymptotic expansions}
+\label{elementary:sec:asymptotic}
+% =====================================================================
+
+To compute a limit such as $\lim_{x\to0}\frac{x-\sin x}{x^3}$, to decide whether
+$\sum(1-\cos\frac1n)$ converges, or to say how fast $(1+\frac1n)^n$ approaches
+$e$,
+one replaces each function by a simpler one that behaves in the same way
+near the point of interest, and keeps track of what is neglected. This
+section gives the notation for this ($o$, $O$, $\sim$), the local form of
+Taylor's theorem, and the expansions of the functions of this chapter.
+
+Throughout the section, $a$ is a real number or $\pm\infty$, and $f,g,h$ are
+real functions on a set $A$ on which limits at $a$ make sense: $a$ is a limit
+point of $A$ (\cref{continuity:def:limit}), or $A$ is not bounded above if
+$a=\infty$ (below if $a=-\infty$; \cref{continuity:def:one-sided}). A
+\emph{neighbourhood of $a$} is an interval $(a-\delta,a+\delta)$ with
+$\delta>0$ if $a\in\R$, an interval $(M,\infty)$ if $a=\infty$, and
+$(-\infty,M)$ if $a=-\infty$. A property holds \emph{near $a$} if it holds
+for all $x\in A$, $x\ne a$, in some neighbourhood of $a$. Sequences are the
+case $A=\N$, $a=\infty$; one-sided versions ($x\to a^+$) are obtained by
+restricting the functions to $A\cap(a,\infty)$. Infinite limits at infinity
+are defined like the others: $f(x)\to\infty$ as $x\to\infty$ means that for
+every $M$ there is $X$ with $f(x)>M$ for all $x\in A$, $x>X$; and similarly
+for $-\infty$ and for $x\to-\infty$.
+
+\begin{definition}[Comparison of functions]
+\label{elementary:def:landau}
+As $x\to a$:
+\begin{enumerate}
+  \item $f=O(g)$ ($f$ is \emph{dominated} by $g$) if there is $C\ge0$ such
+        that $\abs{f(x)}\le C\abs{g(x)}$ near $a$;
+  \item $f=o(g)$ ($f$ is \emph{negligible} compared with $g$) if for every
+        $\eps>0$, $\abs{f(x)}\le\eps\abs{g(x)}$ near $a$;
+  \item $f\sim g$ ($f$ is \emph{equivalent} to $g$) if $f-g=o(g)$.
+\end{enumerate}
+We write $f=g+o(h)$ for $f-g=o(h)$, and $f=g+O(h)$ for $f-g=O(h)$.
+\end{definition}
+
+With $g=1$: $f=o(1)$ says that $f(x)\to0$ as $x\to a$, and $f=O(1)$ that $f$
+is bounded near $a$.
+
+The notation $f=o(g)$ is not an equation between functions: $o(g)$ stands
+for some function negligible compared with $g$, which may change from one
+line to the next. So $x^2=o(x)$ and $x^3=o(x)$ as $x\to0$, but not
+$x^2=x^3$.
+
+\begin{lemma}[Comparison through quotients]
+\label{elementary:lem:quotient}
+Suppose $g(x)\ne0$ near $a$. Then, as $x\to a$: $f=o(g)$ if and only if
+$\frac{f(x)}{g(x)}\to0$; $f=O(g)$ if and only if $\frac fg$ is bounded near $a$;
+and $f\sim g$ if and only if $\frac{f(x)}{g(x)}\to1$.
+\end{lemma}
+
+\begin{proof}
+Near $a$, $\abs{f(x)}\le\eps\abs{g(x)}$ is the same as
+$\bigl|\frac{f(x)}{g(x)}\bigr|\le\eps$, and $\abs{f(x)}\le C\abs{g(x)}$ is the
+same as
+$\bigl|\frac{f(x)}{g(x)}\bigr|\le C$. For the last claim apply the first to
+$f-g$,
+since $\frac{f-g}g=\frac fg-1$.
+\end{proof}
+
+\begin{example}[Comparisons]
+\label{elementary:ex:landau}
+As $x\to0$: $x^2=o(x)$; $\sin x\sim x$, because $\frac{\sin x}x=
+\frac{\sin x-\sin0}{x-0}\to\sin'0=\cos0=1$; $e^x-1\sim x$ and $\log(1+x)\sim
+x$ in
+the same way. As $x\to\infty$: $3x^2+x\sim3x^2$; $x\sin x=O(x)$, but $x\sin x$
+is not equivalent to $x$. As $n\to\infty$: $\frac1{n^2}=o(\frac1n)$ and
+$\sqrt{n+1}-\sqrt n=\frac1{\sqrt{n+1}+\sqrt n}\sim\frac1{2\sqrt n}$.
+\end{example}
+
+\begin{proposition}[Rules for $o$, $O$ and $\sim$]
+\label{elementary:prop:landau-rules}
+As $x\to a$:
+\begin{enumerate}
+  \item if $f_1=o(g)$ and $f_2=o(g)$, then $f_1+f_2=o(g)$; likewise with $O$;
+        and $f=o(g)$ implies $f=O(g)$;
+  \item if $f=o(g)$ and $g=O(h)$, or $f=O(g)$ and $g=o(h)$, then $f=o(h)$;
+        if $f=O(g)$ and $g=O(h)$, then $f=O(h)$;
+  \item if $f_1=o(g_1)$ and $f_2=O(g_2)$, then $f_1f_2=o(g_1g_2)$; if
+        $f_1=O(g_1)$ and $f_2=O(g_2)$, then $f_1f_2=O(g_1g_2)$;
+  \item $\sim$ is reflexive, symmetric and transitive, and $f\sim g$ implies
+        $f=O(g)$ and $g=O(f)$;
+  \item if $f_1\sim g_1$ and $f_2\sim g_2$, then $f_1f_2\sim g_1g_2$; if
+        moreover $g_2(x)\ne0$ near $a$, then
+        $\frac{f_1}{f_2}\sim\frac{g_1}{g_2}$;
+  \item if $f\sim g$, then $f(x)$ and $g(x)$ have the same sign near $a$, and
+        if $g(x)\to\ell\in\Rext$, then $f(x)\to\ell$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Each claim combines finitely many conditions ``near $a$''; the intersection
+of finitely many neighbourhoods of $a$ is a neighbourhood of $a$, so they
+hold simultaneously near $a$.
+
+(i) $\abs{f_1+f_2}\le\abs{f_1}+\abs{f_2}\le2\eps\abs g$, and $2\eps$ is
+arbitrary;
+with $O$, $\abs{f_1+f_2}\le(C_1+C_2)\abs g$. The last claim is the case
+$\eps=1$.
+
+(ii) If $\abs f\le\eps\abs g$ and $\abs g\le C\abs h$, then
+$\abs f\le\eps C\abs h$;
+given $\eps'>0$, apply the first with $\eps=\frac{\eps'}{C+1}$. The other cases
+are the same.
+
+(iii) $\abs{f_1f_2}\le\eps\abs{g_1}\,C\abs{g_2}$, and $\eps C$ is arbitrary; the
+second claim is the same with $C_1C_2$.
+
+(iv) Reflexive: $f-f=0$. \emph{A bound.} If $f\sim g$, then
+$\abs{f-g}\le\frac12\abs g$
+near $a$, so $\frac12\abs g\le\abs f\le\frac32\abs g$: hence $f=O(g)$ and
+$g=O(f)$.
+Symmetric: $f-g=o(g)$ and $g=O(f)$ give $g-f=o(f)$ by (ii). Transitive: if
+$f\sim g$ and $g\sim h$, then $f-h=(f-g)+(g-h)=o(g)+o(h)$, and $o(g)=o(h)$ by
+(ii) since $g=O(h)$; so $f-h=o(h)$ by (i).
+
+(v) $f_1f_2-g_1g_2=(f_1-g_1)f_2+g_1(f_2-g_2)$. The first term is
+$o(g_1)\,O(g_2)=o(g_1g_2)$ by (iii) and (iv), and the second is
+$g_1\,o(g_2)=o(g_1g_2)$ by (iii); add them with (i). For the quotient, near
+$a$ we have $\abs{f_1-g_1}\le\eps\abs{g_1}$, $\abs{f_2-g_2}\le\eps\abs{g_2}$
+and, by the
+bound in (iv), $\abs{f_2}\ge\frac12\abs{g_2}>0$. Then
+\[
+  \Bigl|\frac{f_1}{f_2}-\frac{g_1}{g_2}\Bigr|
+  =\frac{\abs{(f_1-g_1)g_2-g_1(f_2-g_2)}}{\abs{f_2}\abs{g_2}}
+  \le\frac{2\eps\abs{g_1}\abs{g_2}}{\frac12\abs{g_2}^2}
+  =4\eps\Bigl|\frac{g_1}{g_2}\Bigr| .
+\]
+
+(vi) Near $a$, $\abs{f-g}\le\frac12\abs g$; if $g(x)>0$ this gives $f(x)\ge
+\frac12g(x)>0$, if $g(x)<0$ it gives $f(x)<0$, and if $g(x)=0$ then $f(x)=0$. If
+$g(x)\to\ell\in\R$, then $g$ is bounded near $a$ (take $\eps=1$ in the
+definition of the limit), so $f-g=o(g)=o(1)$ by (ii), and $f=g+(f-g)\to\ell$.
+If $g(x)\to\infty$, then $f\ge\frac12g$ near $a$, so $f(x)\to\infty$; the case
+$-\infty$ is symmetric.
+\end{proof}
+
+\begin{pitfall}
+Equivalents can be multiplied and divided, not added or composed. As
+$x\to\infty$, $x+1\sim x$ and $-x\sim-x$, but $(x+1)+(-x)=1$ is not
+equivalent to $x+(-x)=0$ (only a function that vanishes near $a$ is
+equivalent to $0$). And $x+1\sim x$, but $e^{x+1}=e\cdot e^x$ is not
+equivalent to $e^x$. To add or compose, write $f=g+o(g)$ and carry the
+$o$-term along, as in the expansions below.
+\end{pitfall}
+
+\begin{proposition}[Compared growth]
+\label{elementary:prop:compared}
+Let $\alpha,\beta>0$.
+\begin{enumerate}
+  \item As $x\to\infty$: $(\log x)^\beta=o(x^\alpha)$ and
+        $x^\alpha=o(e^{\beta x})$.
+  \item As $x\to0^+$: $\abs{\log x}^\beta=o(x^{-\alpha})$, that is,
+        $x^\alpha\abs{\log x}^\beta\to0$.
+  \item As $n\to\infty$, for $q>1$: $n^\alpha=o(q^n)$ and $q^n=o(n!)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) \emph{Step 1: powers against exponentials.} Choose $k\in\N$ with
+$k\ge\alpha$. Let $\eps>0$. By \cref{elementary:prop:growth}, there is $Y$
+with $\frac{y^k}{e^y}<\beta^k\eps$ for $y>Y$. For $x>\max(1,\frac Y\beta)$, put
+$y=\beta x>Y$; since $x^\alpha\le x^k$ for $x\ge1$,
+\[
+  0<\frac{x^\alpha}{e^{\beta x}}\le\frac{x^k}{e^{\beta x}}
+  =\beta^{-k}\,\frac{y^k}{e^y}<\eps .
+\]
+So $\frac{x^\alpha}{e^{\beta x}}\to0$, that is $x^\alpha=o(e^{\beta x})$
+(\cref{elementary:lem:quotient}).
+
+\emph{Step 2: logarithms against powers.} Let $\eps>0$. By Step~1, with the
+exponents $\beta$ and $\alpha$, there is $T$ with
+$\frac{t^\beta}{e^{\alpha t}}<\eps$
+for $t>T$. For $x>e^{\max(T,0)}$, $t=\log x>\max(T,0)$, since $\log$ is
+strictly increasing with $\log e^s=s$ (\cref{elementary:thm:log}); and
+$x^\alpha=e^{\alpha t}$ (\cref{elementary:def:powers}). So
+$0<\frac{(\log x)^\beta}{x^\alpha}=\frac{t^\beta}{e^{\alpha t}}<\eps$.
+
+(ii) Let $\eps>0$, and take $X>1$ with $\frac{(\log y)^\beta}{y^\alpha}<\eps$
+for
+$y>X$, by (i). For $0<x<\frac1X$, put $y=\frac1x>X$: then $\abs{\log x}=\log y$
+and $x^\alpha\abs{\log x}^\beta=\frac{(\log y)^\beta}{y^\alpha}<\eps$.
+
+(iii) By (i) with $\beta=\log q>0$ there is $X$ with $\frac{x^\alpha}{e^{x\log
+q}}<\eps$ for $x>X$; for integers $n>X$ this reads $\frac{n^\alpha}{q^n}<\eps$.
+For the second claim, let $N\ge2q$ be an integer. For $n\ge N$,
+$\frac{q^{n+1}}{(n+1)!}=\frac
+q{n+1}\cdot\frac{q^n}{n!}\le\frac12\cdot\frac{q^n}{n!}$,
+so by induction $0<\frac{q^n}{n!}\le\frac{q^N}{N!}2^{-(n-N)}$, which tends to
+$0$
+(\cref{sequences:prop:standard}).
+\end{proof}
+
+\subsection*{Taylor's formula, local and global}
+
+\begin{definition}[Expansion of order $n$]
+\label{elementary:def:expansion}
+Let $f$ be defined on an open interval containing $x_0$, and $n\ge0$. The
+function $f$ has an \emph{expansion of order $n$} at $x_0$ if there are real
+numbers $a_0,\dots,a_n$ with
+\[
+  f(x)=\sum_{k=0}^na_k(x-x_0)^k+o\bigl((x-x_0)^n\bigr)\qquad(x\to x_0)
+  \qquad\text{and}\qquad f(x_0)=a_0 .
+\]
+The polynomial $\sum_{k=0}^na_k(x-x_0)^k$ is its \emph{principal part}. (In
+French: a \emph{d\'eveloppement limit\'e} of order $n$.)
+\end{definition}
+
+The condition $f(x_0)=a_0$ says that the equality also holds at $x_0$. With
+the first condition it makes $f$ continuous at $x_0$, since the right side
+tends to $a_0$.
+
+\begin{proposition}[Uniqueness of expansions]
+\label{elementary:prop:expansion-unique}
+The coefficients $a_0,\dots,a_n$ of an expansion of order $n$ are unique.
+If $f$ is even on an interval $(-r,r)$ and has an expansion of order $n$ at
+$0$, then $a_k=0$ for every odd $k$; if $f$ is odd, $a_k=0$ for every even $k$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: uniqueness.} Subtracting two expansions gives $\sum_{k=0}^nc_kh^k=
+o(h^n)$ as $h=x-x_0\to0$, with $c_k$ the differences of the coefficients.
+Suppose some $c_k\ne0$, and let $j$ be the least such $k$. Dividing by $h^j$,
+\[
+  c_j+c_{j+1}h+\dots+c_nh^{n-j}=\frac{o(h^n)}{h^j}\qquad(h\ne0).
+\]
+As $h\to0$ the left side tends to $c_j$ and the right side to $0$, since $j\le
+n$ (\cref{elementary:lem:quotient}). So $c_j=0$, a contradiction.
+
+\emph{Step 2: parity.} If $f(x)=\sum_ka_kx^k+o(x^n)$, then also $f(-x)=\sum_k
+(-1)^ka_kx^k+o(x^n)$, since $\abs{(-x)^n}=\abs{x^n}$. If $f$ is even,
+$f(-x)=f(x)$,
+and Step~1 gives $(-1)^ka_k=a_k$, so $a_k=0$ for odd $k$. The odd case is the
+same.
+\end{proof}
+
+\begin{theorem}[Taylor--Young formula]
+\label{elementary:thm:taylor-young}
+Let $n\ge1$, let $f$ be defined on an open interval $I$ containing $x_0$, and
+let $f$ be $n$ times differentiable at $x_0$ (in the sense of
+\cref{ch:derivative}: $f',\dots,f^{(n-1)}$ exist near $x_0$ and
+$f^{(n-1)}$ is differentiable at $x_0$). Then, with the Taylor
+polynomial $P_n$ of $f$ at $x_0$ (\cref{derivative:def:taylor}),
+\[
+  f(x)=P_n(x)+o\bigl((x-x_0)^n\bigr)
+  =\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+o\bigl((x-x_0)^n\bigr)
+  \qquad(x\to x_0).
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: the claim to prove by induction.} Shrinking $I$, we may
+assume that $f',\dots,f^{(n-1)}$ exist on $I$. Let $R=f-P_n$. By
+\cref{derivative:lem:taylor}, $R$ is $n-1$ times differentiable on $I$,
+$R^{(n)}(x_0)$ exists, and $R^{(k)}(x_0)=0$ for $k=0,\dots,n$. We prove, by
+induction on $n\ge1$: \emph{every function $R$ with these properties satisfies
+$R(x)=o((x-x_0)^n)$.}
+
+\emph{Step 2: $n=1$.} Then
+$\frac{R(x)}{x-x_0}=\frac{R(x)-R(x_0)}{x-x_0}\to R'(x_0)=0$, so
+$R(x)=o(x-x_0)$ by \cref{elementary:lem:quotient}.
+
+\emph{Step 3: from $n-1$ to $n$.} Let $n\ge2$. The derivative $R'$ is $n-2$
+times differentiable on $I$, $(R')^{(n-1)}(x_0)=R^{(n)}(x_0)$ exists, and
+$(R')^{(k)}(x_0)=0$ for $k\le n-1$. By the induction hypothesis, given $\eps>0$
+there is $\delta>0$ with $\abs{R'(t)}\le\eps\abs{t-x_0}^{n-1}$ for $t\in I$,
+$\abs{t-x_0}<\delta$. Let $x\in I$ with $0<\abs{x-x_0}<\delta$. Since $R$ is
+differentiable on $I$ ($n\ge2$), the mean value theorem
+(\cref{derivative:thm:mvt}) gives $c$ strictly between $x_0$ and $x$ with
+\[
+  \abs{R(x)}=\abs{R(x)-R(x_0)}=\abs{R'(c)}\,\abs{x-x_0}
+  \le\eps\abs{c-x_0}^{n-1}\abs{x-x_0}\le\eps\abs{x-x_0}^n .
+\]
+So $R(x)=o((x-x_0)^n)$.
+\end{proof}
+
+Taylor's theorem with Lagrange remainder (\cref{derivative:thm:taylor})
+needs $f^{(n+1)}$ on the whole interval and gives a bound on the error at
+every $x$; Taylor--Young needs only $f^{(n)}(x_0)$ and describes the error only
+as $x\to x_0$. A third form expresses the error exactly, as an integral.
+
+\begin{theorem}[Taylor's formula with integral remainder]
+\label{elementary:thm:taylor-integral}
+Let $n\ge0$, let $f$ be $n+1$ times differentiable on an open interval $I$
+with $f^{(n+1)}$ continuous, and $x_0,x\in I$. Then
+\[
+  f(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k
+  +\int_{x_0}^x\frac{(x-t)^n}{n!}f^{(n+1)}(t)\dd t,
+\]
+where, for $x<x_0$, $\int_{x_0}^x=-\int_x^{x_0}$ (\cref{integral:cor:chasles}).
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: $n=0$.} The formula reads $f(x)=f(x_0)+\int_{x_0}^xf'$. This is
+the fundamental theorem of calculus, part~1 (\cref{integral:thm:ftc1}),
+applied to $F=f$ on the interval between $x_0$ and $x$: $f'$ is continuous,
+hence integrable (\cref{integral:thm:continuous}).
+
+\emph{Step 2: from $n-1$ to $n$.} Suppose the formula holds for $n-1$, and let
+$f$ satisfy the hypotheses for $n$ (so also for $n-1$). Integrate the
+remainder of order $n-1$ by parts (\cref{integral:cor:parts}(i)), with
+$u(t)=f^{(n)}(t)$ and $v(t)=-\frac{(x-t)^n}{n!}$, so that
+$v'(t)=\frac{(x-t)^{n-1}}{(n-1)!}$
+and $u'=f^{(n+1)}$ is continuous:
+\[
+  \int_{x_0}^x\frac{(x-t)^{n-1}}{(n-1)!}f^{(n)}(t)\dd t
+  =\Bigl[-f^{(n)}(t)\frac{(x-t)^n}{n!}\Bigr]_{t=x_0}^{t=x}
+   +\int_{x_0}^x\frac{(x-t)^n}{n!}f^{(n+1)}(t)\dd t .
+\]
+The bracket equals $\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n$, because it vanishes at
+$t=x$. Substituting in the formula of order $n-1$ gives the formula of
+order $n$. (For $x<x_0$, apply integration by parts on $[x,x_0]$ and change
+signs.)
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=7cm,xmin=-2.2,xmax=2.2,ymin=-1,ymax=6,
+  axis lines=middle,xtick={-1,1,2},ytick={1,2,3,4,5},
+  legend style={at={(0.03,0.97)},anchor=north west,font=\small}]
+  \addplot[very thick,black,domain=-2.2:2.2,samples=80] {exp(x)};
+  \addplot[thick,red!70!black,domain=-2.2:2.2] {1+x};
+  \addplot[thick,blue!70!black,dashed,domain=-2.2:2.2,samples=60] {1+x+x^2/2};
+  \addplot[thick,green!50!black,dotted,domain=-2.2:2.2,samples=60]
+    {1+x+x^2/2+x^3/6};
+  \legend{$e^x$,$1+x$,$1+x+\frac{x^2}2$,$1+x+\frac{x^2}2+\frac{x^3}6$}
+\end{axis}
+\end{tikzpicture}
+\caption{The principal parts of order $1$, $2$ and $3$ of $e^x$ at $0$. For $x$
+close enough to $0$ each one is closer than the previous one: the error is
+$o(x^n)$. Far from $0$ the expansion says nothing.}
+\label{elementary:fig:expansions}
+\end{figure}
+
+\subsection*{The standard expansions}
+
+\begin{proposition}[Power series give expansions]
+\label{elementary:prop:series-expansion}
+Let $f(x)=\sum_{k=0}^\infty a_kx^k$ for $\abs x<R$, with $0<R\le\infty$. Then
+for every
+$n\ge0$, as $x\to0$,
+\[
+  f(x)=\sum_{k=0}^na_kx^k+O(x^{n+1}),\qquad\text{in particular}\qquad
+  f(x)=\sum_{k=0}^na_kx^k+o(x^n).
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: the tail is $x^{n+1}$ times a power series.} The series
+$\sum_{k>n}a_kx^{k-n-1}$ converges at every $x$ with $0<\abs x<R$, being
+$x^{-n-1}\sum_{k>n}a_kx^k$, and at $x=0$. So its radius of convergence is at
+least $R$ (\cref{function-series:thm:radius}: it diverges beyond its
+radius), and its sum $g$ is continuous on $(-R,R)$. For $\abs x<R$,
+$f(x)-\sum_{k=0}^na_kx^k=x^{n+1}g(x)$.
+
+\emph{Step 2: bounded near $0$.} By continuity at $0$,
+$\abs{g(x)}\le\abs{g(0)}+1$
+for $x$ near $0$. Hence $x^{n+1}g(x)=O(x^{n+1})$, and $O(x^{n+1})=o(x^n)$ by
+\cref{elementary:prop:landau-rules}(ii), as $x^{n+1}=o(x^n)$.
+\end{proof}
+
+\begin{theorem}[Standard expansions at $0$]
+\label{elementary:thm:standard-expansions}
+For every $n\ge0$, as $x\to0$:
+\begin{align*}
+  e^x&=\sum_{k=0}^n\frac{x^k}{k!}+o(x^n), &
+  \frac1{1-x}&=\sum_{k=0}^nx^k+o(x^n),\\
+  \sin x&=\sum_{k=0}^n\frac{(-1)^kx^{2k+1}}{(2k+1)!}+o(x^{2n+2}), &
+  \log(1+x)&=\sum_{k=1}^n\frac{(-1)^{k+1}x^k}k+o(x^n),\\
+  \cos x&=\sum_{k=0}^n\frac{(-1)^kx^{2k}}{(2k)!}+o(x^{2n+1}), &
+  \arctan x&=\sum_{k=0}^n\frac{(-1)^kx^{2k+1}}{2k+1}+o(x^{2n+2}),
+\end{align*}
+and, for every real $\alpha$, with
+$\binom\alpha k=\frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}$,
+\[
+  (1+x)^\alpha=\sum_{k=0}^n\binom\alpha kx^k+o(x^n).
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: from the power series.} Each of the first six functions is the
+sum of a power series on an interval $(-R,R)$, $R>0$: $e^x$ with $R=\infty$
+(\cref{elementary:def:exp}); $\sin$ and $\cos$ with $R=\infty$
+(\cref{elementary:def:trig}); $\frac1{1-x}=\sum_kx^k$ with $R=1$
+(\cref{series:prop:geometric}); $\log(1+x)$ with $R=1$
+(\cref{elementary:thm:log}(iv)); $\arctan$ with $R=1$
+(\cref{elementary:thm:arctan}). \Cref{elementary:prop:series-expansion}
+gives each expansion. For $\sin$, the series has no term of degree $2n+2$,
+so the sum up to degree $2n+1$ is also the sum up to degree $2n+2$, and the
+error is $O(x^{2n+3})=o(x^{2n+2})$; the same remark gives the orders for
+$\cos$ and $\arctan$.
+
+\emph{Step 2: $(1+x)^\alpha$.} The function
+$f(x)=(1+x)^\alpha=e^{\alpha\log(1+x)}$ is
+differentiable on $(-1,\infty)$ with $f'(x)=\alpha(1+x)^{\alpha-1}$, by
+\cref{elementary:prop:powers} and the chain rule. By induction,
+$f^{(k)}(x)=\alpha(\alpha-1)\cdots(\alpha-k+1)(1+x)^{\alpha-k}$ for every $k$,
+so
+$f$ is infinitely differentiable and $\frac{f^{(k)}(0)}{k!}=\binom\alpha k$. The
+Taylor--Young formula (\cref{elementary:thm:taylor-young}) gives the
+expansion.
+\end{proof}
+
+\begin{proposition}[Operations on expansions]
+\label{elementary:prop:expansion-ops}
+Let $f$ and $g$ have expansions of order $n$ at $0$, with principal parts $P$
+and $Q$. For a polynomial $S$, let $T_n(S)$ be $S$ with its terms of degree
+$>n$ deleted.
+\begin{enumerate}
+  \item $f+g$ and $fg$ have expansions of order $n$ at $0$, with principal
+        parts $P+Q$ and $T_n(PQ)$.
+  \item If $Q(0)=0$, that is $g(0)=0$, then $f\circ g$, which is defined
+        near $0$, has an expansion of order $n$ at $0$, with principal part
+        $T_n(P\circ Q)$.
+  \item If $f$ is continuous on an open interval $I$ containing $0$, then
+        $F(x)=\int_0^xf$ has an expansion of order $n+1$ at $0$, with principal
+        part $\int_0^xP$; that is,
+        $F(x)=\sum_{k=0}^na_k\frac{x^{k+1}}{k+1}+o(x^{n+1})$
+        if $P(x)=\sum_{k=0}^na_kx^k$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Write $f=P+o(x^n)$ and $g=Q+o(x^n)$. A polynomial is $O(1)$ near $0$, and its
+terms of degree $>n$ are $O(x^{n+1})=o(x^n)$, so $S=T_n(S)+o(x^n)$.
+
+In each case the value at $0$ must also be checked
+(\cref{elementary:def:expansion}).
+
+(i) $f+g=P+Q+o(x^n)$ by \cref{elementary:prop:landau-rules}(i). For the
+product, $fg=PQ+P\,o(x^n)+Q\,o(x^n)+o(x^n)o(x^n)$; each of the last three terms
+is $o(x^n)$ by \cref{elementary:prop:landau-rules}(iii), and
+$PQ=T_n(PQ)+o(x^n)$.
+At $0$: $(f+g)(0)=P(0)+Q(0)$ and $(fg)(0)=P(0)Q(0)=T_n(PQ)(0)$.
+
+(ii) \emph{Step 1: $g^n=O(x^n)$.} For $n=0$ this is trivial. For $n\ge1$,
+$Q=O(x)$ since $Q(0)=0$, and $o(x^n)=O(x)$, so $g=O(x)$ and $g^n=O(x^n)$
+(\cref{elementary:prop:landau-rules}(iii)). The function $g$ is continuous at
+$0$ with $g(0)=0$, so $g(x)$ lies in the domain of $f$ for $x$ near $0$.
+\emph{Step 2: the error of $f$.} Write $f(y)=P(y)+y^n\varepsilon(y)$, with
+$\varepsilon(y)=\frac{f(y)-P(y)}{y^n}$ for $y\ne0$ and $\varepsilon(0)=0$; this
+holds at $y=0$ too, since $f(0)=a_0=P(0)$. Then
+$\varepsilon(y)\to0=\varepsilon(0)$
+as $y\to0$: $\varepsilon$ is continuous at $0$, and so is $g$, with $g(0)=0$;
+hence $\varepsilon\circ g$ is continuous at $0$
+(\cref{continuity:prop:operations})
+and $\varepsilon(g(x))\to0$ as $x\to0$. So
+$f(g(x))=P(g(x))+g(x)^n\varepsilon(g(x))$ with
+$g(x)^n\varepsilon(g(x))=O(x^n)\,o(1)
+=o(x^n)$. \emph{Step 3: the polynomial part.} For each $k$,
+$g^k-Q^k=(g-Q)(g^{k-1}+g^{k-2}Q+\dots+Q^{k-1})=o(x^n)\,O(1)=o(x^n)$, so
+$P(g(x))=P(Q(x))+o(x^n)=T_n(P\circ Q)(x)+o(x^n)$. At $0$:
+$f(g(0))=f(0)=P(0)=P(Q(0))=T_n(P\circ Q)(0)$.
+
+(iii) Given $\eps>0$, there is $\delta>0$ with $\abs{f(t)-P(t)}\le\eps\abs t^n$
+for
+$\abs t<\delta$, $t\in I$; at $t=0$ this holds because $f(0)=a_0=P(0)$. For
+$\abs x<\delta$, by monotonicity and the absolute value inequality
+(\cref{integral:thm:properties}(ii)--(iii)), applied on the interval between
+$0$ and $x$ with the sign convention of \cref{integral:cor:chasles},
+\[
+  \Bigl|F(x)-\int_0^xP\Bigr|\le\Bigl|\int_0^x\eps\abs t^n\dd t\Bigr|
+  =\frac{\eps\abs x^{n+1}}{n+1}\le\eps\abs x^{n+1}.
+\]
+At $0$, $F(0)=0$, the constant term of $\int_0^xP$.
+\end{proof}
+
+Expansions at another point $x_0$ are obtained by writing $x=x_0+h$ and
+expanding in $h\to0$; expansions as $x\to\infty$, by writing $x=\frac1h$ and
+expanding as $h\to0^+$. The quotient $\frac fg$ with $g(0)=b_0\ne0$ is the
+product
+of $f$ and $\frac1{b_0}\cdot\frac1{1-u}$, with $u=1-\frac g{b_0}$, which tends
+to $0$:
+(ii) applies with the expansion of $\frac1{1-u}$.
+
+\begin{example}[Computing with expansions]
+\label{elementary:ex:expansions}
+\begin{enumerate}
+  \item \emph{$\tan x$ to order $3$.} $\cos x=1-u$ with $u=\frac{x^2}2+o(x^3)$.
+        Since $\frac1{1-y}=1+y+O(y^2)$ and $u^2=O(x^4)=o(x^3)$,
+        $\frac1{\cos x}=1+\frac{x^2}2+o(x^3)$. This is a shortcut for (ii),
+        whose principal part is $T_3(1+Q+Q^2+Q^3)=1+\frac{x^2}2$ for
+        $Q=\frac{x^2}2$:
+        the powers $Q^2$, $Q^3$ only contribute degrees $\ge4$. Then
+        $\tan x=\bigl(x-\frac{x^3}6+o(x^3)\bigr)\bigl(1+\frac{x^2}2+
+        o(x^3)\bigr)=x+\frac{x^3}3+o(x^3)$, by (i).
+  \item \emph{A limit.} $x-\sin x=\frac{x^3}6+o(x^3)$, so $\frac{x-\sin x}{x^3}=
+        \frac16+o(1)\to\frac16$ as $x\to0$.
+  \item \emph{The speed of $(1+\frac1n)^n$.} With $h=\frac1n$,
+        $n\log(1+\frac1n)=\frac1h\bigl(h-\frac{h^2}2+o(h^2)\bigr)=1-\frac
+        h2+o(h)$.
+        Since $e^{1+v}=e\,e^v=e(1+v+o(v))$ and $v=-\frac h2+o(h)\to0$,
+        \[
+          \Bigl(1+\frac1n\Bigr)^n
+          =e\Bigl(1-\frac1{2n}+o\Bigl(\frac1n\Bigr)\Bigr),
+          \qquad e-\Bigl(1+\frac1n\Bigr)^n\sim\frac e{2n}.
+        \]
+\end{enumerate}
+\end{example}
+
+\begin{keyidea}
+To find a limit or an equivalent, expand each piece to the first order at
+which something does not cancel, and no further. In
+\cref{elementary:ex:expansions}(ii), expanding
+$\sin x$ to order $1$ gives $x-\sin x=o(x)$, which says nothing; order $3$ is
+the first that survives the cancellation. Expanding further only adds
+terms that are thrown away at the end.
+\end{keyidea}
+
+\subsection*{Equivalents in series and integrals}
+
+\begin{theorem}[Comparison by equivalents]
+\label{elementary:thm:equivalent-tests}
+\begin{enumerate}
+  \item Let $b_n\ge0$ for all large $n$. If $a_n=O(b_n)$ and $\sum b_n$
+        converges, then $\sum a_n$ converges absolutely. If $a_n\sim b_n$, then
+        $\sum a_n$ and $\sum b_n$ both converge or both diverge.
+  \item Let $f,g\in\Riem[c,d]$ for every $d>c$, with $g\ge0$ on $[c,\infty)$. If
+        $f=O(g)$ as $x\to\infty$ and the improper integral of $g$ on
+        $[c,\infty)$ converges, then the improper integrals of $\abs f$ and of
+        $f$ on $[c,\infty)$ converge. If $f\sim g$ as $x\to\infty$, the
+        improper integrals of $f$ and of $g$ on $[c,\infty)$ both converge or
+        both diverge.
+\end{enumerate}
+The same holds for improper integrals on an interval $(\gamma,c]$, with
+$O$ and $\sim$ as $x\to\gamma^+$.
+\end{theorem}
+
+\begin{proof}
+(i) If $\abs{a_n}\le Cb_n$ for $n\ge N$, the comparison test
+(\cref{series:thm:comparison}) gives the convergence of $\sum\abs{a_n}$. If
+$a_n\sim b_n$, then $\frac12b_n\le a_n\le\frac32b_n$ for large $n$ (the bound in
+the
+proof of \cref{elementary:prop:landau-rules}(iv)); comparison in both
+directions shows that the two series of non-negative terms (from some
+index on) converge together.
+
+(ii) \emph{Step 1: domination.} Suppose $\abs f\le Cg$ on $[M,\infty)$, with
+$M\ge c$. The function $\abs f$ is in $\Riem[c,d]$ for every $d>c$
+(\cref{integral:thm:properties}(iii)). For $d\ge M$, $\int_M^d\abs f$ is an
+increasing function of $d$, bounded by $C$ times the limit of $\int_M^dg$,
+so it has a limit as $d\to\infty$ (the argument of
+\cref{sequences:thm:monotone}, with $d$ in place of $n$). Adding
+$\int_c^M\abs f$, the improper integral of $\abs f$ on $[c,\infty)$ converges,
+and so does that of $f$ (\cref{integral:lem:absolute}).
+
+\emph{Step 2: equivalence.} If $f\sim g$, then $\frac12g\le f\le\frac32g$ on
+some
+$[M,\infty)$. So $f=O(g)$, and $g=O(f)$ with $f\ge0$ on $[M,\infty)$; Step~1,
+applied in both directions on $[M,\infty)$, shows that the two improper
+integrals converge together.
+
+\emph{The case $(\gamma,c]$.} The same proof applies with $d\to\gamma^+$,
+using the version of \cref{integral:lem:absolute} on $(\gamma,c]$, whose
+proof is the same.
+\end{proof}
+
+\begin{example}[Using equivalents]
+\label{elementary:ex:equivalent-tests}
+$\sum\bigl(1-\cos\frac1n\bigr)$ converges, since $1-\cos\frac1n\sim\frac1{2n^2}$
+and
+$\sum\frac1{n^2}$ converges (\cref{series:cor:p-series});
+$\sum\log\bigl(1+\frac1n\bigr)$ diverges, since $\log(1+\frac1n)\sim\frac1n$
+(\cref{series:ex:harmonic}). The improper integral of $e^{1/x}-1$ on
+$[1,\infty)$ diverges, since $e^{1/x}-1\sim\frac1x$ as $x\to\infty$ and
+$\int_1^c\frac{\dd x}x=\log c\to\infty$. The improper integral of
+$\frac{\sin x}{x^{3/2}}$ on $(0,1]$ converges, since
+$\frac{\sin x}{x^{3/2}}\sim x^{-1/2}$ as $x\to0^+$ and the improper integral of
+$x^{-1/2}$ on $(0,1]$ converges (\cref{integral:ex:powers}).
+\end{example}
+
+\begin{pitfall}
+Equivalents decide convergence only for terms of constant sign. Let
+$a_n=\frac{(-1)^n}{\sqrt n}+\frac1n$ and $b_n=\frac{(-1)^n}{\sqrt n}$. Then
+$\frac{a_n}{b_n}=
+1+\frac{(-1)^n}{\sqrt n}\to1$, so $a_n\sim b_n$; $\sum
+b_n$ converges by the alternating
+series test (\cref{series:thm:alternating}), but $\sum a_n$ diverges, being the
+sum of a convergent series
+and the harmonic series.
+\end{pitfall}
+
 \begin{sources}
 \textbf{Sasane.} Section~5.6 defines $\log$ as an integral and $\exp$ as its
 inverse, and the trigonometric functions through an angle defined by an
@@ -406,6 +1002,16 @@ uses these functions to build the gamma function.
 \textbf{Others.} Tao, \emph{Analysis~II}, Sections~4.5--4.7 (exponential,
 logarithm and trigonometric functions by series); Laczkovich \& S\'os,
 Chapter~11; Ross, Section~37; Zorich, Sections~5.5--5.6.
+\textbf{Comparison and expansions.} Sasane, Exercise~4.59 (the
+$o$-notation); Abbott, Section~6.6 (Taylor's formula with Lagrange
+remainder); Laczkovich \& S\'os, Sections~5.4 and 10.3 (asymptotic
+equivalence) and~13.2 (polynomial approximation); Ross, Theorem~31.5
+(integral form of the remainder); Zorich, Section~3.2.4 (comparison of the
+asymptotic behaviour of functions) and Section~5.3.3 (Taylor's formula; the
+Taylor--Young formula is his ``Taylor formula with the Peano form of the
+remainder'').
+French texts treat this material as a chapter of its own
+(\emph{d\'eveloppements limit\'es}).
 \end{sources}
 
 \begin{chaptersummary}
@@ -421,6 +1027,17 @@ Chapter~11; Ross, Section~37; Zorich, Sections~5.5--5.6.
         $\frac\pi2$ is the first positive zero of $\cos$; $\arctan'x=\frac1{1+x^2}$ and
         $\frac\pi4=1-\frac13+\frac15-\cdots$.
   \item $e^{-1/x^2}$ is $C^\infty$ but not analytic at $0$.
+  \item $f=o(g)$, $f=O(g)$, $f\sim g$ compare functions near a point;
+        equivalents multiply and divide but do not add. Logarithms are
+        negligible against powers, and powers against exponentials.
+  \item Taylor--Young: $f(x)=\sum_{k\le
+        n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+o((x-x_0)^n)$ when
+        $f^{(n)}(x_0)$ exists; the integral remainder is
+        $\int_{x_0}^x\frac{(x-t)^n}{n!}f^{(n+1)}(t)\dd t$. Expansions are
+        unique,
+        and can be added, multiplied, composed and integrated.
+  \item For terms of constant sign, equivalent series (or integrals)
+        converge or diverge together.
 \end{itemize}
 \end{chaptersummary}
 
@@ -509,3 +1126,44 @@ but that of $\frac{\abs{\sin x}}x$ diverges.
 \hint{integrate by parts; on $[k\pi,(k+1)\pi]$, $\frac1x\ge\frac1{(k+1)\pi}$.} Compare with
 \cref{integral:sec:series-integrals}.
 \end{exercise}
+
+\begin{exercise}[Expansions]
+\label{elementary:exr:expansions}
+Find, as $x\to0$: (a) the expansion of $e^x\sin x$ of order $3$; (b) the
+expansion of $\log(\cos x)$ of order $4$; (c) the expansion of $\sqrt{1+x}$ of
+order $2$.
+\end{exercise}
+
+\begin{exercise}[Limits by expansions]
+\label{elementary:exr:expansion-limits}
+Find (a) $\lim_{x\to0}\frac{e^x-1-x}{x^2}$; (b)
+$\lim_{x\to0}\bigl(\frac1{\sin^2x}-
+\frac1{x^2}\bigr)$; (c) $\lim_{n\to\infty}\bigl(1+\frac an\bigr)^n$ for
+$a\in\R$.
+\end{exercise}
+
+\begin{exercise}[Series by equivalents]
+\label{elementary:exr:equivalent-series}
+Decide whether each series converges: (a) $\sum_{n\ge1}(n^{1/n}-1)$;
+(b) $\sum_{n\ge1}\bigl(\frac1n-\log(1+\frac1n)\bigr)$; (c)
+$\sum_{n\ge1}\bigl(e-(1+\frac1n)^n
+\bigr)$. (d) Deduce from (b) that $\sum_{k=1}^n\frac1k-\log(n+1)$ converges (its
+limit is Euler's constant $\gamma$).
+\end{exercise}
+
+\begin{exercise}[Iterating the sine]
+\label{elementary:exr:sine-iteration}
+Let $0<x_1\le\frac\pi2$ and $x_{n+1}=\sin x_n$. (a) Show that $0<\sin x<x$ for
+$0<x\le\frac\pi2$, and deduce that $(x_n)$ decreases to $0$. (b) Show that
+$\frac1{x_{n+1}^2}-\frac1{x_n^2}\to\frac13$. (c) Deduce from
+\cref{sequences:prop:cesaro} that $x_n\sim\sqrt{\frac3n}$.
+\end{exercise}
+
+\begin{exercise}[Inequalities from the integral remainder]
+\label{elementary:exr:integral-remainder}
+Show, with \cref{elementary:thm:taylor-integral}, that for $x\ge0$,
+\[
+  x-\frac{x^2}2\le\log(1+x)\le x-\frac{x^2}2+\frac{x^3}3 .
+\]
+\end{exercise}
+

@@ -43,20 +43,19 @@ $\sqrt{x_n}<\eps$.
 Choose $N$ with $\abs{x_n-x}<\eps\sqrt x$ for $n\ge N$.
 
 % ---------------------------------------------------------------------
-\solution{sequences:exr:cesaro}
-(a) \emph{Step 1: split the average.} Let $\eps>0$ and choose $N_1$ with
-$\abs{x_k-x}<\frac\eps2$ for $k\ge N_1$. Put $C=\sum_{k<N_1}\abs{x_k-x}$. For
-$n\ge N_1$,
-\[
-  \abs{\sigma_n-x}=\Bigl|\frac1n\sum_{k=1}^n(x_k-x)\Bigr|
-  \le\frac Cn+\frac1n\sum_{k=N_1}^n\abs{x_k-x}
-  \le\frac Cn+\frac\eps2.
-\]
-\emph{Step 2: choose $N$.} Choose $N\ge N_1$ with $\frac CN<\frac\eps2$. For
-$n\ge N$, $\abs{\sigma_n-x}<\eps$.
+\solution{sequences:exr:cesaro-rate}
+(a) By induction $x_n>0$, and then $x_{n+1}=\frac{x_n}{1+x_n^2}<x_n$. The
+sequence decreases and is bounded below by $0$, so it converges to some
+$L\ge0$ (Theorem~\ref*{book-sequences:thm:monotone}). Letting $n\to\infty$ in
+$x_{n+1}(1+x_n^2)=x_n$ gives $L(1+L^2)=L$, so $L^3=0$ and $L=0$.
 
-(b) For $x_n=(-1)^n$, $\sigma_n=-\frac1n$ for odd $n$ and $\sigma_n=0$ for even
-$n$, so $\sigma_n\to0$, while $(x_n)$ diverges.
+(b) $\frac1{x_{n+1}^2}=\frac{(1+x_n^2)^2}{x_n^2}=\frac1{x_n^2}+2+x_n^2$, so
+$\frac1{x_{n+1}^2}-\frac1{x_n^2}=2+x_n^2\to2$ by (a).
+
+(c) By Proposition~\ref*{book-sequences:prop:cesaro}(ii) applied to
+$u_n=\frac1{x_n^2}$, $\frac1{nx_n^2}\to2$, so $nx_n^2\to\frac12$. Taking square
+roots (Exercise~\ref*{book-sequences:exr:abs-sqrt}(b)),
+$\sqrt n\,x_n\to\frac1{\sqrt2}$.
 
 % ---------------------------------------------------------------------
 \solution{sequences:exr:recursive}
@@ -71,6 +70,33 @@ are positive, $x_{n+1}>x_n$.
 $x_n\to L$ with $\sqrt2\le L\le2$. Squaring the recursion,
 $x_{n+1}^2=2+x_n$; letting $n\to\infty$ gives $L^2=2+L$, that is
 $(L-2)(L+1)=0$. Since $L>0$, $L=2$.
+
+% ---------------------------------------------------------------------
+\solution{sequences:exr:golden}
+(a) For $1\le x\le2$, $\frac12\le\frac1x\le1$, so $\frac32\le f(x)\le2$: $f$
+maps
+$[1,2]$ into itself. It is decreasing because $x\mapsto\frac1x$ is.
+
+(b) \emph{Step 1: monotone subsequences.} $x_1=1$, $x_2=2$, $x_3=\frac32$,
+$x_4=\frac53$. By Proposition~\ref*{book-sequences:prop:recursive}(ii) the odd
+and the even terms are monotone in opposite directions; since $x_1<x_3$, the
+odd terms increase and the even terms decrease.
+
+\emph{Step 2: limits.} Both subsequences lie in $[1,2]$, so they converge
+(Theorem~\ref*{book-sequences:thm:monotone}) to limits $\ell_1,\ell_2\in[1,2]$.
+They are recursive for $g=f\circ f$, $g(x)=1+\frac1{1+1/x}=\frac{2x+1}{x+1}$,
+which maps $[1,2]$ into itself. If $y_n\to\ell$ in $[1,2]$, then $g(y_n)\to
+g(\ell)$ by the algebraic limit theorem (the denominator is at least $2$). By
+Proposition~\ref*{book-sequences:prop:recursive}(iii), $g(\ell_1)=\ell_1$ and
+$g(\ell_2)=\ell_2$.
+
+(c) $g(\ell)=\ell$ means $2\ell+1=\ell^2+\ell$, that is $\ell^2-\ell-1=0$, whose
+roots are $\frac{1\pm\sqrt5}2$; only $\varphi=\frac{1+\sqrt5}2\approx1.618$ lies
+in
+$[1,2]$. So $\ell_1=\ell_2=\varphi$. Given $\eps>0$, choose $N_1$ and $N_2$ with
+$\abs{x_{2n-1}-\varphi}<\eps$ for $n\ge N_1$ and $\abs{x_{2n}-\varphi}<\eps$ for
+$n\ge N_2$; then $\abs{x_m-\varphi}<\eps$ for $m\ge2\max(N_1,N_2)$. So
+$x_n\to\varphi$.
 
 % ---------------------------------------------------------------------
 \solution{sequences:exr:ratio}

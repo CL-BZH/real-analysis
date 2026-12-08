@@ -17,8 +17,9 @@ You will learn:
   \item to prove $x_n\to x$ from the definition, by finding $N$ for a given
         $\eps$;
   \item the algebraic and order limit theorems and the squeeze theorem;
-  \item the monotone convergence theorem, and how to use it for recursively
-        defined sequences;
+  \item the monotone convergence theorem, adjacent sequences, and how to study
+        recursive sequences $x_{n+1}=f(x_n)$;
+  \item Ces\`aro's lemma on averages;
   \item the Bolzano--Weierstrass theorem and the Cauchy criterion;
   \item $\limsup$ and $\liminf$, and how they detect convergence.
 \end{itemize}
@@ -289,6 +290,44 @@ Hence $0\le n^k\abs q^n\le\frac{2^{k+1}(k+1)!}{h^{k+1}}\cdot\frac1n\to0$, and th
 squeeze theorem applies.
 \end{proof}
 
+\begin{proposition}[Ces\`aro's lemma]
+\label{sequences:prop:cesaro}
+Let $\sigma_n=\frac{x_1+\dots+x_n}n$ be the averages of a sequence $(x_n)$.
+\begin{enumerate}
+  \item If $x_n\to x\in\R$, then $\sigma_n\to x$.
+  \item If $x_{n+1}-x_n\to\ell\in\R$, then $\frac{x_n}n\to\ell$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) \emph{Step 1: split the average.} Let $\eps>0$ and choose $N_1$ with
+$\abs{x_k-x}<\frac\eps2$ for $k\ge N_1$. Put $C=\sum_{k<N_1}\abs{x_k-x}$. For
+$n\ge N_1$,
+\[
+  \abs{\sigma_n-x}=\Bigl|\frac1n\sum_{k=1}^n(x_k-x)\Bigr|
+  \le\frac Cn+\frac1n\sum_{k=N_1}^n\abs{x_k-x}
+  \le\frac Cn+\frac\eps2 .
+\]
+The first $N_1-1$ terms are a fixed amount $C$, diluted by the factor
+$\frac1n$; the others are all small.
+
+\emph{Step 2: choose $N$.} Choose $N\ge N_1$ with $\frac CN<\frac\eps2$
+(\cref{real-numbers:thm:archimedes}). For $n\ge N$, $\abs{\sigma_n-x}<\eps$.
+
+(ii) Apply (i) to $y_k=x_{k+1}-x_k$, which tends to $\ell$: the averages
+$\tau_m=\frac{y_1+\dots+y_m}m$ tend to $\ell$. The sum telescopes, so for
+$n\ge2$, $\tau_{n-1}=\frac{x_n-x_1}{n-1}$; as $n\to\infty$, $\tau_{n-1}\to\ell$
+(a shift of index does not change the limit). Then
+$\frac{x_n}n=\frac{x_n-x_1}{n-1}\cdot\frac{n-1}n+\frac{x_1}n\to\ell\cdot1+0$ by
+\cref{sequences:thm:algebra}.
+\end{proof}
+
+The converse of (i) is false. For $x_n=(-1)^n$, $\sigma_n=-\frac1n$ for odd $n$
+and $\sigma_n=0$ for even $n$, so $\sigma_n\to0$, while $(x_n)$ diverges
+(\cref{sequences:ex:alternating}). Averaging smooths out oscillations; this
+is the idea behind the Fej\'er means of Fourier series
+(\cref{fourier:def:fejer}).
+
 % =====================================================================
 \section{Monotone sequences}
 \label{sequences:sec:monotone}
@@ -424,6 +463,185 @@ $k!\ge2^{k-1}$ for $k\ge1$, so
 $2=e_1<e\le3$. Its connection with the exponential function is made in
 \cref{ch:elementary}.
 \end{example}
+
+\subsection*{Adjacent sequences}
+
+Two monotone sequences that approach each other from both sides trap a
+limit between them. This is the nested interval theorem in the language
+of sequences, and the usual way to prove convergence of alternating
+sums and of approximation schemes that bracket their limit.
+
+\begin{definition}[Adjacent sequences]
+\label{sequences:def:adjacent}
+Two sequences $(a_n)$ and $(b_n)$ are \emph{adjacent} if $(a_n)$ is
+increasing, $(b_n)$ is decreasing, and $b_n-a_n\to0$.
+\end{definition}
+
+\begin{theorem}[Adjacent sequences converge]
+\label{sequences:thm:adjacent}
+If $(a_n)$ and $(b_n)$ are adjacent, they converge to the same limit
+$\ell$, and $a_n\le\ell\le b_n$ for every $n$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: $a_n\le b_n$.} The sequence $(b_n-a_n)$ is decreasing, as a
+decreasing sequence minus an increasing one, and it tends to $0$. If
+$b_N-a_N<0$ for some $N$, then $b_n-a_n\le b_N-a_N$ for $n\ge N$, and the order
+limit theorem (\cref{sequences:thm:order}) would give $0=\lim(b_n-a_n)\le
+b_N-a_N<0$. So $b_n-a_n\ge0$ for every $n$.
+
+\emph{Step 2: both converge.} By Step~1, $a_n\le b_n\le b_1$: the increasing
+sequence $(a_n)$ is bounded above by $b_1$, so it converges, to
+$\ell=\sup_na_n$. Likewise $(b_n)$ is decreasing and bounded below by $a_1$,
+so it converges, to $\ell'=\inf_nb_n$.
+
+\emph{Step 3: same limit.} $\ell'-\ell=\lim(b_n-a_n)=0$ by
+\cref{sequences:thm:algebra}. Finally $a_n\le\sup_ka_k=\ell=\inf_kb_k\le b_n$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=5.5cm,xmin=0.5,xmax=6.5,ymin=1.9,ymax=3.1,
+  axis lines=left,xlabel={$n$},xtick={1,...,6},
+  ytick={2,2.5,2.71828,3},yticklabels={$2$,$2.5$,$\ell=e$,$3$},
+  legend style={at={(0.97,0.97)},anchor=north east,font=\small}]
+  \draw[dashed] (axis cs:0.5,2.71828) -- (axis cs:6.5,2.71828);
+  \addplot[only marks,mark=*,mark size=1.8pt,blue!70!black]
+    table {figures/sequences-adjacent-a.dat};
+  \addplot[only marks,mark=square*,mark size=1.8pt,red!70!black]
+    table {figures/sequences-adjacent-b.dat};
+  \legend{$a_n$ (increasing),$b_n$ (decreasing)}
+\end{axis}
+\end{tikzpicture}
+\caption{The adjacent sequences of \cref{sequences:ex:adjacent-e}: $a_n$
+increases, $b_n$ decreases, and their common limit $\ell=e$ is trapped
+between them at every stage. From $n=5$ on they agree to three decimals,
+too close to be told apart at this scale. (Data:
+\texttt{tools/sequences\_data.py}.)}
+\label{sequences:fig:adjacent}
+\end{figure}
+
+\begin{example}[Bracketing $\sum\frac1{k!}$]
+\label{sequences:ex:adjacent-e}
+Let $a_n=\sum_{k=0}^n\frac1{k!}$ and $b_n=a_n+\frac1{n\cdot n!}$ for $n\ge1$.
+Then $(a_n)$ is increasing, $b_n-a_n=\frac1{n\cdot n!}\to0$, and $(b_n)$ is
+decreasing:
+\begin{align*}
+  b_{n+1}-b_n&=\frac1{(n+1)!}+\frac1{(n+1)(n+1)!}-\frac1{n\cdot n!}\\
+  &=\frac{n(n+1)+n-(n+1)^2}{n(n+1)\,(n+1)!}=-\frac1{n(n+1)\,(n+1)!}<0 .
+\end{align*}
+So both converge to a common limit $\ell$ with $a_n<\ell<b_n$ (strictly,
+since $(a_n)$ is strictly increasing and $(b_n)$ strictly decreasing).
+\Cref{series:prop:e} shows that $\ell=e$. The bracket is very tight: with
+$n=10$ it already gives $e$ to seven decimal places, and the strict
+inequalities are the key to the irrationality of $e$
+(\cref{series:thm:e-irrational}).
+\end{example}
+
+\subsection*{Recursive sequences}
+
+A sequence defined by $x_{n+1}=f(x_n)$ is studied in three moves: find an
+interval that $f$ maps into itself, so that the sequence stays there; use
+the monotonicity of $f$ to get monotone sequences; and identify the
+possible limits as fixed points of $f$.
+
+\begin{proposition}[Recursive sequences]
+\label{sequences:prop:recursive}
+Let $I$ be an interval, $f\colon I\to I$ a function, $x_1\in I$, and
+$x_{n+1}=f(x_n)$ for $n\ge1$. Then every $x_n$ lies in $I$, and:
+\begin{enumerate}
+  \item if $f$ is increasing on $I$, then $(x_n)$ is monotone: increasing if
+        $x_1\le x_2$, decreasing if $x_1\ge x_2$;
+  \item if $f$ is decreasing on $I$, then $(x_{2n-1})$ and $(x_{2n})$ are
+        monotone, one increasing and the other decreasing;
+  \item if $x_n\to\ell\in I$ and $f(y_n)\to f(\ell)$ for every sequence
+        $(y_n)$ in $I$ that tends to $\ell$ (in the language of
+        \cref{ch:continuity}, $f$ is continuous at $\ell$:
+        \cref{continuity:thm:characterisations}), then $f(\ell)=\ell$: the
+        limit is a \emph{fixed point} of $f$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $f(I)\subseteq I$, induction gives $x_n\in I$ for all $n$.
+
+(i) Suppose $x_1\le x_2$. If $x_n\le x_{n+1}$, then $x_{n+1}=f(x_n)\le
+f(x_{n+1})=x_{n+2}$, as $f$ is increasing. By induction $(x_n)$ is
+increasing. The case $x_1\ge x_2$ is the same with the inequalities
+reversed.
+
+(ii) The composite $g=f\circ f$ maps $I$ into $I$ and is increasing: if
+$x\le y$, then $f(x)\ge f(y)$, so $g(x)\le g(y)$. The odd terms satisfy
+$x_{2n+1}=g(x_{2n-1})$, so by (i) applied to $g$ they form a monotone
+sequence; so do the even terms, as $x_{2n+2}=g(x_{2n})$. If the odd terms
+increase, $x_1\le x_3$, then $x_2=f(x_1)\ge f(x_3)=x_4$, and the even terms
+decrease; and conversely.
+
+(iii) The sequence $(x_{n+1})$ also tends to $\ell$, and $x_{n+1}=f(x_n)\to
+f(\ell)$ by hypothesis. Limits are unique (\cref{sequences:prop:unique}), so
+$f(\ell)=\ell$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=8.5cm,height=8.5cm,xmin=0,xmax=2.3,ymin=0,ymax=2.3,
+  axis lines=left,xlabel={$x$},
+  xtick={0.1,1,1.8,2},xticklabels={$x_1$,$1$,$x_1'$,$2$},ytick={1,2},
+  legend style={at={(0.03,0.97)},anchor=north west,font=\small}]
+  \addplot[thick,domain=0:2.3,samples=60] {(x^2+2)/3};
+  \addplot[gray,domain=0:2.3] {x};
+  \addplot[blue!70!black] table {figures/sequences-cobweb-down.dat};
+  \addplot[red!70!black] table {figures/sequences-cobweb-up.dat};
+  \legend{$y=f(x)$,$y=x$,from $x_1'=1.8$,from $x_1=0.1$}
+  \draw[blue!70!black,dashed] (axis cs:1.8,0) -- (axis cs:1.8,1.8);
+  \draw[red!70!black,dashed] (axis cs:0.1,0) -- (axis cs:0.1,0.1);
+  \fill (axis cs:1,1) circle (2pt);
+  \fill (axis cs:2,2) circle (2pt);
+\end{axis}
+\end{tikzpicture}
+\caption{The staircases of \cref{sequences:ex:recursive}, for
+$f(x)=\frac{x^2+2}3$: from $x_n$ on the diagonal, go vertically to the graph
+to read $x_{n+1}=f(x_n)$, then horizontally back to the diagonal. Ten steps
+are drawn from $x_1=0.1$ and from $x_1'=1.8$: both staircases move towards
+the fixed point $1$, and away from the fixed point $2$. (Data:
+\texttt{tools/sequences\_data.py}.)}
+\label{sequences:fig:recursive}
+\end{figure}
+
+\begin{example}[A recursive sequence with two fixed points]
+\label{sequences:ex:recursive}
+Let $f(x)=\frac{x^2+2}3$, $x_1\ge0$ and $x_{n+1}=f(x_n)$. The function $f$ is
+increasing on $[0,\infty)$, and $f(x)-x=\frac{(x-1)(x-2)}3$, so its fixed
+points are $1$ and $2$, $f(x)>x$ outside $[1,2]$ and $f(x)<x$ inside $(1,2)$.
+\begin{itemize}
+  \item If $0\le x_1<1$: $f$ maps $I=[0,1]$ into $[\frac23,1]\subseteq I$, and
+        $x_2>x_1$. By \cref{sequences:prop:recursive}(i) the sequence
+        increases; it is bounded by $1$, so it converges to some $\ell\in
+        [x_1,1]$, and $f(\ell)=\ell$ by (iii) ($f$ is a polynomial, so
+        $f(y_n)\to f(\ell)$ by \cref{sequences:thm:algebra}). Hence $\ell=1$.
+  \item If $1<x_1<2$: $f$ maps $[1,2]$ into itself, and $x_2<x_1$. The
+        sequence decreases, is bounded below by $1$, and its limit is a
+        fixed point in $[1,x_1]$: again $\ell=1$.
+  \item If $x_1>2$: the sequence increases, since $x_2>x_1$ and $f$ maps
+        $[2,\infty)$ into itself. A finite limit would be a fixed point $\ge
+        x_1>2$, and there is none; so $x_n\to\infty$
+        (\cref{sequences:thm:monotone}).
+  \item If $x_1=1$ or $x_1=2$, the sequence is constant.
+\end{itemize}
+The fixed point $1$ attracts the sequences that start near it; the fixed
+point $2$ repels them (\cref{sequences:fig:recursive}).
+\end{example}
+
+\begin{pitfall}
+The fixed point equation identifies a limit only once the limit is known to
+exist. With $y_1=1$ and $y_{n+1}=3-y_n$, ``letting $n\to\infty$'' gives
+$y=3-y$, so $y=\frac32$; but the sequence is $1,2,1,2,\dots$ and diverges.
+Here $f(y)=3-y$ is decreasing, and by
+\cref{sequences:prop:recursive}(ii) only the odd and the even terms are
+monotone (both are constant).
+\end{pitfall}
 
 \begin{mlthread}[Convergence rates of iterative algorithms]
 Training a model means running an iteration $x_{n+1}=T(x_n)$, and two
@@ -701,7 +919,8 @@ $\abs{x_m-x_n}<\eps$.
 Bolzano--Weierstrass (2.5), Cauchy sequences (2.6).
 \textbf{Abbott.} Sections~2.2--2.6: the limit of a sequence, the algebraic
 and order limit theorems, monotone convergence, Bolzano--Weierstrass and the
-Cauchy criterion; $\limsup$ appears in Exercise~2.4.7.
+Cauchy criterion; $\limsup$ appears in Exercise~2.4.7, Ces\`aro means in
+Exercise~2.3.11, and recursive sequences in Exercises~2.4.1--2.4.3.
 \textbf{Others.} Tao, Chapter~6; Laczkovich \& S\'os, Chapters~4--6; Ross,
 Sections~7--12 (with a thorough treatment of $\limsup$); Zorich,
 Section~3.1.
@@ -716,7 +935,12 @@ Section~3.1.
         the same limit.
   \item Bounded monotone sequences converge (to their supremum or infimum);
         this proves convergence of $\bigl(1+\frac1n\bigr)^n$ and of recursive
-        schemes such as Newton's method for $\sqrt2$.
+        schemes such as Newton's method for $\sqrt2$. Adjacent sequences
+        converge to a common limit that they bracket. For $x_{n+1}=f(x_n)$:
+        find an interval mapped into itself, use the monotonicity of $f$,
+        and look for the limit among the fixed points of $f$.
+  \item If $x_n\to x$, the averages $\frac{x_1+\dots+x_n}n$ tend to $x$
+        (Ces\`aro).
   \item Every bounded sequence has a convergent subsequence
         (Bolzano--Weierstrass), and $\limsup$, $\liminf$ are its largest and
         smallest subsequential limits.
@@ -746,17 +970,26 @@ $(\abs{x_n})$ converges but $(x_n)$ does not.
 $\sqrt{x_n}-\sqrt x=\frac{x_n-x}{\sqrt{x_n}+\sqrt x}$.}
 \end{exercise}
 
-\begin{exercise}[Ces\`aro means]
-\label{sequences:exr:cesaro}
-Let $x_n\to x$ and $\sigma_n=\frac{x_1+\dots+x_n}n$.
-(a) Show that $\sigma_n\to x$.
-(b) Show by an example that $(\sigma_n)$ may converge while $(x_n)$ diverges.
+\begin{exercise}[A rate of convergence by Ces\`aro]
+\label{sequences:exr:cesaro-rate}
+Let $x_1>0$ and $x_{n+1}=\frac{x_n}{1+x_n^2}$. (a) Show that $(x_n)$ decreases
+to $0$. (b) Show that $\frac1{x_{n+1}^2}-\frac1{x_n^2}\to2$. (c) Deduce from
+\cref{sequences:prop:cesaro} that $\sqrt n\,x_n\to\frac1{\sqrt2}$.
 \end{exercise}
 
 \begin{exercise}[A recursive sequence]
 \label{sequences:exr:recursive}
 Let $x_1=\sqrt2$ and $x_{n+1}=\sqrt{2+x_n}$. Show that $(x_n)$ is increasing and
 bounded above by $2$, and find its limit.
+\end{exercise}
+
+\begin{exercise}[A decreasing recursion]
+\label{sequences:exr:golden}
+Let $x_1=1$ and $x_{n+1}=1+\frac1{x_n}$. (a) Show that $f(x)=1+\frac1x$ maps
+$[1,2]$ into itself and is decreasing there. (b) Using
+\cref{sequences:prop:recursive}(ii), show that $(x_{2n-1})$ increases,
+$(x_{2n})$ decreases, and both converge to a fixed point of $f\circ f$ in
+$[1,2]$. (c) Deduce that $x_n\to\frac{1+\sqrt5}2$.
 \end{exercise}
 
 \begin{exercise}[Ratio test for sequences]

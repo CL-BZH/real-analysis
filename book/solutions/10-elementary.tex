@@ -159,3 +159,131 @@ $\int_\pi^{N\pi}\frac{\abs{\sin x}}x\dd x\ge\frac2\pi\sum_{k=2}^N\frac1k$, which
 
 So, like $1-\frac12+\frac13-\cdots$, this improper integral converges only because positive and negative
 parts cancel, and $\frac{\sin x}x$ is not Lebesgue integrable on $[1,\infty)$.
+
+% ---------------------------------------------------------------------
+\solution{elementary:exr:expansions}
+(a) By Theorem~\ref*{book-elementary:thm:standard-expansions},
+$e^x=1+x+\frac{x^2}2+\frac{x^3}6+o(x^3)$ (the term $\frac{x^3}6$ only
+contributes to degree $4$ in the product, which $T_3$ deletes) and
+$\sin x=x-\frac{x^3}6+o(x^3)$. By
+Proposition~\ref*{book-elementary:prop:expansion-ops}(i)
+the product has principal part
+\[
+  T_3\Bigl(\bigl(1+x+\tfrac{x^2}2+\tfrac{x^3}6\bigr)
+  \bigl(x-\tfrac{x^3}6\bigr)\Bigr)
+  =x+x^2+\tfrac{x^3}2-\tfrac{x^3}6=x+x^2+\tfrac{x^3}3,
+\]
+so $e^x\sin x=x+x^2+\frac{x^3}3+o(x^3)$.
+
+(b) $\cos x=1-u$ with $u=\frac{x^2}2-\frac{x^4}{24}+o(x^4)$, and $u(0)=0$. With
+$\log(1+y)=y-\frac{y^2}2+O(y^3)$ for $y=-u$: $u^2=\frac{x^4}4+o(x^4)$ and
+$u^3=O(x^6)=
+o(x^4)$, so
+\[
+  \log(\cos x)=-u-\frac{u^2}2+o(x^4)
+  =-\frac{x^2}2+\frac{x^4}{24}-\frac{x^4}8+o(x^4)
+  =-\frac{x^2}2-\frac{x^4}{12}+o(x^4).
+\]
+This is a shortcut for
+Proposition~\ref*{book-elementary:prop:expansion-ops}(ii):
+the terms in $y^3$, $y^4$ only contribute degrees $\ge6$. As a check,
+$\log(\cos x)$ is even, and only even powers appear.
+
+(c) With $\alpha=\frac12$: $\binom{1/2}1=\frac12$ and
+$\binom{1/2}2=\frac{\frac12(-\frac12)}2=-\frac18$, so
+$\sqrt{1+x}=1+\frac x2-\frac{x^2}8+o(x^2)$.
+
+% ---------------------------------------------------------------------
+\solution{elementary:exr:expansion-limits}
+(a) $e^x-1-x=\frac{x^2}2+o(x^2)$, so the quotient is $\frac12+o(1)\to\frac12$.
+
+(b) $\sin^2x=\bigl(x-\frac{x^3}6+o(x^3)\bigr)^2=x^2-\frac{x^4}3+o(x^4)$. Hence
+\[
+  \frac1{\sin^2x}-\frac1{x^2}=\frac{x^2-\sin^2x}{x^2\sin^2x}
+  =\frac{\frac{x^4}3+o(x^4)}{x^4+o(x^4)}\to\frac13 ,
+\]
+since numerator and denominator are equivalent to $\frac{x^4}3$ and $x^4$
+(Proposition~\ref*{book-elementary:prop:landau-rules}(v) and
+Lemma~\ref*{book-elementary:lem:quotient}).
+
+(c) For $a=0$ the limit is $1$. Let $a\ne0$ and $y_n=\frac an$, so $y_n\to0$
+and $y_n\ne0$. Since $\frac{\log(1+y)}y\to1$ as $y\to0$
+(Example~\ref*{book-elementary:ex:landau}), the sequential criterion
+(Theorem~\ref*{book-continuity:thm:sequential}) gives $\frac{\log(1+y_n)}{y_n}
+\to1$, that is $n\log\bigl(1+\frac an\bigr)=a\,\frac{\log(1+y_n)}{y_n}\to
+a$ (for
+$n>\abs a$, so that $1+\frac an>0$). By continuity of $\exp$,
+$\bigl(1+\frac an\bigr)^n=e^{n\log(1+a/n)}\to e^a$.
+
+% ---------------------------------------------------------------------
+\solution{elementary:exr:equivalent-series}
+All the terms below are non-negative, so
+Theorem~\ref*{book-elementary:thm:equivalent-tests}(i) applies.
+
+(a) $n^{1/n}-1=e^{y_n}-1$ with $y_n=\frac{\log n}n$, which tends to $0$
+(Proposition~\ref*{book-elementary:prop:compared}) and is non-zero for
+$n\ge2$. Since $\frac{e^y-1}y\to1$ as $y\to0$, the sequential criterion
+(Theorem~\ref*{book-continuity:thm:sequential}) gives
+$\frac{n^{1/n}-1}{y_n}\to1$,
+so $n^{1/n}-1\sim\frac{\log n}n$. For $n\ge3$, $\log n\ge1$, so
+$\frac{\log n}n\ge
+\frac1n$, and $\sum\frac{\log n}n$ diverges by comparison with the harmonic
+series. So $\sum(n^{1/n}-1)$ diverges.
+
+(b) With $h=\frac1n$, $h-\log(1+h)=\frac{h^2}2+o(h^2)$, so the terms are
+equivalent to $\frac1{2n^2}$, and the series converges
+(Corollary~\ref*{book-series:cor:p-series}).
+
+(c) By Example~\ref*{book-elementary:ex:expansions}(iii), $e-(1+\frac1n)^n\sim
+\frac e{2n}$; the series diverges.
+
+(d) The partial sums of (b) telescope:
+$\sum_{k=1}^n\bigl(\frac1k-\log\frac{k+1}k\bigr)=\sum_{k=1}^n\frac1k-\log(n+1)$,
+and they
+converge by (b).
+
+% ---------------------------------------------------------------------
+\solution{elementary:exr:sine-iteration}
+(a) \emph{Step 1: $0<\sin x<x$.} By Step~2 of the proof of
+Theorem~\ref*{book-elementary:thm:pi}, $\cos>0$ on $[0,\frac\pi2)$. So $\sin$,
+whose derivative is $\cos$, is strictly increasing on $[0,\frac\pi2]$, and
+$\sin x>\sin0=0$ for $0<x\le\frac\pi2$. Then $\cos'=-\sin<0$ on $(0,\frac\pi2]$,
+so $\cos x<\cos0=1$ there. The function $h(x)=x-\sin x$ has $h(0)=0$ and
+$h'(x)=1-\cos x>0$ on $(0,\frac\pi2]$; by the mean value theorem,
+$h(x)=h'(c)x>0$ for $0<x\le\frac\pi2$, with $0<c<x$.
+
+\emph{Step 2: the limit.} By induction $0<x_{n+1}=\sin x_n<x_n\le\frac\pi2$. The
+sequence decreases and is bounded below by $0$, so it converges to some
+$L\in[0,\frac\pi2]$. The sine maps $[0,\frac\pi2]$ into itself and is
+continuous, so $\sin L=L$
+(Proposition~\ref*{book-sequences:prop:recursive}(iii));
+by Step~1, $L=0$.
+
+(b) By Exercise~\ref*{book-elementary:exr:expansion-limits}(b),
+$\frac1{\sin^2x}-\frac1{x^2}\to\frac13$ as $x\to0$. Since $x_n\to0$ and
+$x_n\ne0$,
+the sequential criterion (Theorem~\ref*{book-continuity:thm:sequential})
+gives
+$\frac1{x_{n+1}^2}-\frac1{x_n^2}=\frac1{\sin^2x_n}-\frac1{x_n^2}\to\frac13$.
+
+(c) By Proposition~\ref*{book-sequences:prop:cesaro}(ii) applied to
+$u_n=\frac1{x_n^2}$, $\frac1{nx_n^2}\to\frac13$, so $\frac{nx_n^2}3\to1$. Since
+the
+square root is continuous (Example~\ref*{book-continuity:ex:continuous}(iii)),
+$x_n\sqrt{\frac n3}\to1$: $x_n\sim\sqrt{\frac3n}$.
+
+% ---------------------------------------------------------------------
+\solution{elementary:exr:integral-remainder}
+Let $f(x)=\log(1+x)$ on $(-1,\infty)$: $f'(x)=\frac1{1+x}$,
+$f''(x)=-\frac1{(1+x)^2}$,
+$f'''(x)=\frac2{(1+x)^3}$, $f^{(4)}(x)=-\frac6{(1+x)^4}$, all continuous, and
+$f(0)=0$,
+$f'(0)=1$, $f''(0)=-1$, $f'''(0)=2$. By
+Theorem~\ref*{book-elementary:thm:taylor-integral} at $x_0=0$, for $x\ge0$,
+\[
+  \log(1+x)=x-\frac{x^2}2+\int_0^x\frac{(x-t)^2}2\cdot\frac2{(1+t)^3}\dd t
+  =x-\frac{x^2}2+\frac{x^3}3-\int_0^x\frac{(x-t)^3}6\cdot\frac6{(1+t)^4}\dd t .
+\]
+Both integrands are non-negative on $[0,x]$, so both integrals are
+non-negative (Theorem~\ref*{book-integral:thm:properties}). The first
+equality gives the lower bound, the second the upper bound.

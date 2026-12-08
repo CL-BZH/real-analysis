@@ -233,7 +233,8 @@ $b_n-a_n\to0$ imply $b_n\to a$. (d) $a_n\to0$ and $\abs{b_n-b}\le a_n$ imply $b_
 (a) If $x_n\to x$, the averages converge to $x$. (b) The converse fails.
 \end{abexercise}
 \solutionhead
-See Exercise~\bookref{sequences:exr:cesaro} and its solution: split the average
+This is Proposition~\bookref{sequences:prop:cesaro}, and its proof: split the
+average
 into the first $N_1$ terms (which contribute $\frac Cn\to0$) and the rest (each within
 $\frac\eps2$). For (b), $x_n=(-1)^n$.
 
@@ -275,6 +276,9 @@ $x_1=3$, $x_{n+1}=\frac1{4-x_n}$. (a) It converges. (b) $\lim x_{n+1}=\lim x_n$.
 and if $x_{n+1}\le x_n$, then $4-x_{n+1}\ge4-x_n>0$ and $x_{n+2}\le x_{n+1}$. Decreasing and bounded
 below: it converges (monotone convergence). (b) $(x_{n+1})$ is a subsequence (a tail).
 (c) $L=\frac1{4-L}$, so $L^2-4L+1=0$ and $L=2\pm\sqrt3$. Since $x_n\le1$ for $n\ge2$, $L=2-\sqrt3$.
+This is the method of Proposition~\bookref{sequences:prop:recursive}:
+$t\mapsto\frac1{4-t}$ is increasing on $(-\infty,4)$ and maps $I=[0,3]$ into
+$[\frac14,1]\subseteq I$.
 
 \begin{abexercise}{2.4.2}{Limits of recursions}
 (a) For $y_1=1$, $y_{n+1}=3-y_n$, what is wrong with ``$y=3-y$, so $y=\frac32$''? (b) For
@@ -282,7 +286,8 @@ $y_{n+1}=3-\frac1{y_n}$, can the method be used?
 \end{abexercise}
 \solutionhead
 (a) The sequence is $1,2,1,2,\dots$, which diverges; the argument assumes a limit
-exists. (b) Yes, after proving convergence: $y_1=1$, $y_2=2$; the map $t\mapsto3-\frac1t$ is
+exists (the pitfall after Example~\bookref{sequences:ex:recursive}). (b) Yes,
+after proving convergence: $y_1=1$, $y_2=2$; the map $t\mapsto3-\frac1t$ is
 increasing on $(0,\infty)$, so $1\le y_n\le y_{n+1}<3$ by induction. The limit satisfies $L=3-\frac1L$,
 $L^2-3L+1=0$, and $L\ge1$ gives $L=\frac{3+\sqrt5}2$.
 
