@@ -14,22 +14,20 @@ are limits of integrals, and behave like series.}
 \begin{essdef}[3]{Lower and upper sums}{integral:def:darboux}
 Let $a<b$ and $f\colon[a,b]\to\R$ be bounded. A partition $P$ of $[a,b]$ is
 $a=x_0<x_1<\dots<x_n=b$, with $I_k=[x_{k-1},x_k]$, $\Delta x_k=x_k-x_{k-1}$,
-$m_k=\inf_{I_k}f$ and
-$M_k=\sup_{I_k}f$; its mesh is $\max_k\Delta x_k$. The lower and upper sums are
-$\Lsum(f,P)=\sum_km_k\Delta x_k$ and $\Usum(f,P)=\sum_kM_k\Delta x_k$. Refining
-$P$
-raises $\Lsum$ and lowers $\Usum$, and $\Lsum(f,P_1)\le\Usum(f,P_2)$ for any two
-partitions (\bk{integral:lem:refinement}). On every set $J\subseteq[a,b]$,
-$\sup_Jf-\inf_Jf=
-\sup\{\abs{f(x)-f(y)}:x,y\in J\}$ (\bk{integral:lem:oscillation}).
+$m_k=\inf_{I_k}f$ and $M_k=\sup_{I_k}f$; its mesh is $\max_k\Delta x_k$. The
+lower and upper sums are $\Lsum(f,P)=\sum_km_k\Delta x_k$ and
+$\Usum(f,P)=\sum_kM_k\Delta x_k$. Refining $P$ raises $\Lsum$ and lowers
+$\Usum$, and $\Lsum(f,P_1)\le\Usum(f,P_2)$ for any two partitions
+(\bk{integral:lem:refinement}). On every set $J\subseteq[a,b]$,
+$\sup_Jf-\inf_Jf= \sup\{\abs{f(x)-f(y)}:x,y\in J\}$
+(\bk{integral:lem:oscillation}).
 \end{essdef}
 
 \begin{essdef}[3]{Riemann integrable}{integral:def:integrable}
 A bounded $f\colon[a,b]\to\R$, $a<b$, is (Riemann) integrable on $[a,b]$,
-$f\in\Riem[a,b]$, if its
-lower integral $\sup_P\Lsum(f,P)$ equals its upper integral $\inf_P\Usum(f,P)$,
-the lower and upper sums (\bk{integral:def:darboux}) being taken over all
-partitions $P$ of $[a,b]$;
+$f\in\Riem[a,b]$, if its lower integral $\sup_P\Lsum(f,P)$ equals its upper
+integral $\inf_P\Usum(f,P)$, the lower and upper sums
+(\bk{integral:def:darboux}) being taken over all partitions $P$ of $[a,b]$;
 the common value is $\int_a^bf$. By convention $\int_b^af=-\int_a^bf$ and
 $\int_a^af=0$.
 \end{essdef}
@@ -51,51 +49,43 @@ integrable on $[0,1]$.
 
 \begin{essthm}[3]{Continuous and monotone functions are integrable}{integral:thm:continuous}
 For $a<b$, every continuous $f\colon[a,b]\to\R$ is Riemann integrable on
-$[a,b]$, and so is every monotone
-$f\colon[a,b]\to\R$ (\bk{integral:thm:monotone}).
+$[a,b]$, and so is every monotone $f\colon[a,b]\to\R$
+(\bk{integral:thm:monotone}).
 \end{essthm}
 
 \begin{essproof}[3]{Uniform continuity; telescoping}{integral:thm:continuous}
 \emph{Step 1.} By uniform continuity, choose $\delta$ with $\abs{f(x)-f(y)}<
 \frac\eps{2(b-a)}$ for $\abs{x-y}<\delta$. \emph{Step 2.} For a partition of
-mesh
-$<\delta$, $M_k-m_k\le\frac\eps{2(b-a)}$ on each $I_k$. \emph{Step 3.} So
-$\Usum-\Lsum=
-\sum_k(M_k-m_k)\Delta x_k\le\frac\eps2<\eps$. For an increasing $f$
-(\bk{integral:thm:monotone}) and $n$ equal parts, $m_k=f(x_{k-1})$,
-$M_k=f(x_k)$,
-and the difference telescopes to $\frac{(b-a)(f(b)-f(a))}n$, which is $<\eps$
-for
-$n>\frac{(b-a)(f(b)-f(a))}\eps$.
+mesh $<\delta$, $M_k-m_k\le\frac\eps{2(b-a)}$ on each $I_k$. \emph{Step 3.} So
+$\Usum-\Lsum= \sum_k(M_k-m_k)\Delta x_k\le\frac\eps2<\eps$. For an increasing
+$f$ (\bk{integral:thm:monotone}) and $n$ equal parts, $m_k=f(x_{k-1})$,
+$M_k=f(x_k)$, and the difference telescopes to $\frac{(b-a)(f(b)-f(a))}n$,
+which is $<\eps$ for $n>\frac{(b-a)(f(b)-f(a))}\eps$.
 \end{essproof}
 
 \begin{essex}[2]{Thomae's function}{integral:ex:thomae}
-Thomae's function, $t(x)=\frac1q$ for $x=\frac pq$ in lowest terms and $t(x)=0$
-for
-irrational $x$, is integrable on $[0,1]$ with integral $0$, although it is
-discontinuous at every rational: lower sums vanish, and only finitely many
-points have $t\ge\frac\eps2$, which short intervals can isolate.
+Thomae's function, $t(x)=\frac1q$ for $x=\frac pq$ in lowest terms and
+$t(x)=0$ for irrational $x$, is integrable on $[0,1]$ with integral $0$,
+although it is discontinuous at every rational: lower sums vanish, and only
+finitely many points have $t\ge\frac\eps2$, which short intervals can isolate.
 \end{essex}
 
 \begin{essthm}[3]{Properties of the integral}{integral:thm:properties}
 Let $a<b$, $f,g$ be Riemann integrable on $[a,b]$ ($f,g\in\Riem[a,b]$) and
 $k\in\R$; write $\int$ for $\int_a^b$. Then $f+g$ and $kf$ are integrable,
-$\int(f+g)=\int f+\int g$ and $\int kf=k\int f$; if $f\le g$ then $\int f\le\int
-g$; $\abs f$ is integrable and
-$\abs{\int f}\le\int\abs f$; for $a<c<b$, a bounded $f$ is integrable on
-$[a,b]$ if and only if it is
+$\int(f+g)=\int f+\int g$ and $\int kf=k\int f$; if $f\le g$ then $\int
+f\le\int g$; $\abs f$ is integrable and $\abs{\int f}\le\int\abs f$; for
+$a<c<b$, a bounded $f$ is integrable on $[a,b]$ if and only if it is
 integrable on $[a,c]$ and on $[c,b]$, and $\int_a^b=\int_a^c+\int_c^b$, which
 then holds for $a,b,c$ in any order (\bk{integral:cor:chasles}).
 \end{essthm}
 
 \begin{essthm}[3]{Finite changes and step functions}{integral:prop:finite-change}
 Changing a Riemann integrable function on $[a,b]$, $a<b$, at finitely many
-points changes neither
-integrability nor the integral. A step function $s\colon[a,b]\to\R$, equal
-to a constant $c_k$ on each $(x_{k-1},x_k)$ of a partition
-$a=x_0<\dots<x_n=b$,
-is integrable with $\int_a^bs=\sum_kc_k(x_k-x_{k-1})$
-(\bk{integral:def:step}).
+points changes neither integrability nor the integral. A step function
+$s\colon[a,b]\to\R$, equal to a constant $c_k$ on each $(x_{k-1},x_k)$ of a
+partition $a=x_0<\dots<x_n=b$, is integrable with
+$\int_a^bs=\sum_kc_k(x_k-x_{k-1})$ (\bk{integral:def:step}).
 \end{essthm}
 
 \begin{essthm}[2]{Products of integrable functions}{integral:prop:products}
@@ -146,42 +136,37 @@ P)$ for every $P$; hence it equals $\int_a^bf$.
 
 \begin{essthm}[3]{Fundamental theorem, part 2}{integral:thm:ftc2}
 Let $a<b$, $f$ be Riemann integrable on $[a,b]$ and $F(x)=\int_a^xf$ for
-$x\in[a,b]$. Then $F$ is Lipschitz (with
-constant $\sup\abs f$), hence continuous; if $f$ is continuous at
-$c\in[a,b]$, then
-$F$ is differentiable at $c$ and $F'(c)=f(c)$. So every continuous function
-on $[a,b]$ has an antiderivative.
+$x\in[a,b]$. Then $F$ is Lipschitz (with constant $\sup\abs f$), hence
+continuous; if $f$ is continuous at $c\in[a,b]$, then $F$ is differentiable at
+$c$ and $F'(c)=f(c)$. So every continuous function on $[a,b]$ has an
+antiderivative.
 \end{essthm}
 
 \begin{essproof}[2]{Average of $f$ near $c$}{integral:thm:ftc2}
 $\bigl|\frac{F(x)-F(c)}{x-c}-f(c)\bigr|
-=\frac1{\abs{x-c}}\bigl|\int_c^x(f(t)-f(c))\dd t
-\bigr|\le\eps$ when $\abs{f(t)-f(c)}<\eps$ for $\abs{t-c}<\delta$ and
-$0<\abs{x-c}
-<\delta$.
+=\frac1{\abs{x-c}}\bigl|\int_c^x(f(t)-f(c))\dd t \bigr|\le\eps$ when
+$\abs{f(t)-f(c)}<\eps$ for $\abs{t-c}<\delta$ and $0<\abs{x-c} <\delta$.
 \end{essproof}
 
 \begin{essthm}[3]{Integration by parts and substitution}{integral:cor:parts}
 Let $a<b$. If $u,v$ are differentiable on $[a,b]$ with $u',v'$ continuous,
-then
-$\int_a^buv'=u(b)v(b)-u(a)v(a)-\int_a^bu'v$. If $\varphi$ is differentiable on
-$[a,b]$ with $\varphi'$ continuous, and $f$ is continuous on an interval
-containing $\varphi([a,b])$, then $\int_a^bf(\varphi(t))\varphi'(t)\dd t=
-\int_{\varphi(a)}^{\varphi(b)}f(x)\dd x$.
+then $\int_a^buv'=u(b)v(b)-u(a)v(a)-\int_a^bu'v$. If $\varphi$ is
+differentiable on $[a,b]$ with $\varphi'$ continuous, and $f$ is continuous on
+an interval containing $\varphi([a,b])$, then
+$\int_a^bf(\varphi(t))\varphi'(t)\dd t= \int_{\varphi(a)}^{\varphi(b)}f(x)\dd
+x$.
 \end{essthm}
 
 \begin{esspitfall}
 Substituting from right to left, $x=\varphi(t)$ in $\int_{a'}^{b'}f(x)\dd x$,
-needs
-$\varphi(a)=a'$, $\varphi(b)=b'$, $\varphi$ continuously differentiable, and $f$
-continuous on an interval containing the whole image $\varphi([a,b])$, which
-may be larger than $[a',b']$: for $\int_0^1\sqrt x\dd x$ with
-$\varphi(t)=2t^2-t$ on
-$[0,1]$, $\varphi(0)=0$ and $\varphi(1)=1$, but $\varphi(\frac14)=-\frac18$, so
-$\sqrt{\varphi(t)}$ is undefined near $t=\frac14$. A non-injective $\varphi$ is
-allowed: $\sin t$ on $[0,\frac{5\pi}2]$ computes $\int_0^1x\dd x$. The new
-integrand must also
-be simplified with care: for $\int_0^1\sqrt{1-x^2}\dd x$ with $x=\sin t$ on
+needs $\varphi(a)=a'$, $\varphi(b)=b'$, $\varphi$ continuously differentiable,
+and $f$ continuous on an interval containing the whole image $\varphi([a,b])$,
+which may be larger than $[a',b']$: for $\int_0^1\sqrt x\dd x$ with
+$\varphi(t)=2t^2-t$ on $[0,1]$, $\varphi(0)=0$ and $\varphi(1)=1$, but
+$\varphi(\frac14)=-\frac18$, so $\sqrt{\varphi(t)}$ is undefined near
+$t=\frac14$. A non-injective $\varphi$ is allowed: $\sin t$ on
+$[0,\frac{5\pi}2]$ computes $\int_0^1x\dd x$. The new integrand must also be
+simplified with care: for $\int_0^1\sqrt{1-x^2}\dd x$ with $x=\sin t$ on
 $[0,\frac{5\pi}2]$, $\sqrt{1-\sin^2t}=\abs{\cos t}$, not $\cos t$. A strictly
 monotone $\varphi$ avoids both problems (book, after \bk{integral:cor:parts}).
 \end{esspitfall}
@@ -189,20 +174,16 @@ monotone $\varphi$ avoids both problems (book, after \bk{integral:cor:parts}).
 \esssection{Riemann sums}
 
 \begin{essthm}[3]{Integrals as limits of Riemann sums}{integral:thm:riemann-sums}
-Let $a<b$ and $f\colon[a,b]\to\R$ be bounded. For a partition
-$P$: $a=x_0<\dots<x_n=b$ tagged by points $t_k\in[x_{k-1},x_k]$, with
-$\Delta x_k=x_k-x_{k-1}$, the
-Riemann sum is $S(f,P,t)=\sum_kf(t_k)\Delta x_k$
-(\bk{integral:def:riemann-sum}).
-Then $f$ is Riemann integrable on $[a,b]$ if and only if for every $\eps>0$
-there is $\delta>0$ such that the upper and lower sums
-(\bk{integral:def:darboux}) satisfy
-$\Usum(f,P)-\Lsum(f,P)<\eps$ for every $P$ of mesh $\max_k\Delta x_k<\delta$;
-then
-$\abs{S(f,P,t)-
+Let $a<b$ and $f\colon[a,b]\to\R$ be bounded. For a partition $P$:
+$a=x_0<\dots<x_n=b$ tagged by points $t_k\in[x_{k-1},x_k]$, with $\Delta
+x_k=x_k-x_{k-1}$, the Riemann sum is $S(f,P,t)=\sum_kf(t_k)\Delta x_k$
+(\bk{integral:def:riemann-sum}). Then $f$ is Riemann integrable on $[a,b]$ if
+and only if for every $\eps>0$ there is $\delta>0$ such that the upper and
+lower sums (\bk{integral:def:darboux}) satisfy $\Usum(f,P)-\Lsum(f,P)<\eps$
+for every $P$ of mesh $\max_k\Delta x_k<\delta$; then $\abs{S(f,P,t)-
 \int_a^bf}<\eps$ for every tagged partition of mesh $<\delta$. In particular,
-for
-equal subintervals, $\frac{b-a}n\sum_{k=1}^nf(a+k\frac{b-a}n)\to\int_a^bf$.
+for equal subintervals,
+$\frac{b-a}n\sum_{k=1}^nf(a+k\frac{b-a}n)\to\int_a^bf$.
 \end{essthm}
 
 \begin{essmethod}[2]{find the limit of a sum by an integral}
@@ -211,8 +192,8 @@ equal subintervals, $\frac{b-a}n\sum_{k=1}^nf(a+k\frac{b-a}n)\to\int_a^bf$.
         equal partition), identifying $f$.
   \item Check that $f$ is integrable (continuous, or monotone).
   \item The limit is $\int_0^1f$; for example $\frac1{n^{p+1}}\sum_{k=1}^nk^p
-        \to\int_0^1x^p\dd
-        x=\frac1{p+1}$ for $p\in\N$ (\exr{integral:exr:power-sums}).
+        \to\int_0^1x^p\dd x=\frac1{p+1}$ for $p\in\N$
+        (\exr{integral:exr:power-sums}).
 \end{steps}
 \end{essmethod}
 
@@ -221,33 +202,28 @@ equal subintervals, $\frac{b-a}n\sum_{k=1}^nf(a+k\frac{b-a}n)\to\int_a^bf$.
 \begin{essdef}[3]{Improper integrals}{integral:def:improper}
 Let $f$ be Riemann integrable on $[a,c]$ for every $c>a$. The improper
 integral of $f$ on $[a,\infty)$ is the function $c\mapsto\int_a^cf$; it
-converges if this has a
-limit in $\R$ as $c\to\infty$, written $\int_a^\infty f$, and diverges
-otherwise.
-Likewise on $(a,b]$ for $f$ integrable on each $[c,b]$, $a<c\le b$, with
-$c\mapsto\int_c^bf$ and $c\to a^+$. On an
-open interval $(\alpha,\beta)$, $-\infty\le\alpha<\beta\le\infty$, for $f$
+converges if this has a limit in $\R$ as $c\to\infty$, written $\int_a^\infty
+f$, and diverges otherwise. Likewise on $(a,b]$ for $f$ integrable on each
+$[c,b]$, $a<c\le b$, with $c\mapsto\int_c^bf$ and $c\to a^+$. On an open
+interval $(\alpha,\beta)$, $-\infty\le\alpha<\beta\le\infty$, for $f$
 integrable on every $[c,d]\subset(\alpha,\beta)$, the improper integral
-converges if those on
-$(\alpha,m]$ and $[m,\beta)$ do, for one (hence every) $m$. It converges
-absolutely
-if that of $\abs f$ converges, conditionally if it converges but not
-absolutely. The integral is written only once the improper integral is
-known to converge; for $f\ge0$, $\int_a^\infty f=\sup_c\int_a^cf\in[0,\infty]$,
-and
-$\int_a^\infty f<\infty$ means convergence.
+converges if those on $(\alpha,m]$ and $[m,\beta)$ do, for one (hence every)
+$m$. It converges absolutely if that of $\abs f$ converges, conditionally if
+it converges but not absolutely. The integral is written only once the
+improper integral is known to converge; for $f\ge0$, $\int_a^\infty
+f=\sup_c\int_a^cf\in[0,\infty]$, and $\int_a^\infty f<\infty$ means
+convergence.
 \end{essdef}
 
 \begin{essthm}[3]{Absolute convergence and powers}{integral:lem:absolute}
 Let $f$ be Riemann integrable on $[a,c]$ for every $c>a$. If the improper
-integral of $\abs f$ on
-$[a,\infty)$ converges, so does that of $f$, and
-$\abs{\int_a^\infty f}\le\int_a^\infty
-\abs f$. For rational $p$ (and real $p$ once real powers are defined), the
-improper integral of $x^{-p}$ on $[1,\infty)$ converges if and only if $p>1$;
-that on $(0,1]$ converges for $0<p<1$ and diverges for $p\ge1$, while for
-$p\le0$ the integral is an ordinary one (\bk{integral:ex:powers}). Equivalent
-integrands of constant sign give improper integrals of the same nature
+integral of $\abs f$ on $[a,\infty)$ converges, so does that of $f$, and
+$\abs{\int_a^\infty f}\le\int_a^\infty \abs f$. For rational $p$ (and real $p$
+once real powers are defined), the improper integral of $x^{-p}$ on
+$[1,\infty)$ converges if and only if $p>1$; that on $(0,1]$ converges for
+$0<p<1$ and diverges for $p\ge1$, while for $p\le0$ the integral is an
+ordinary one (\bk{integral:ex:powers}). Equivalent integrands of constant sign
+give improper integrals of the same nature
 (\bk{elementary:thm:equivalent-tests}).
 \end{essthm}
 
@@ -260,29 +236,26 @@ converges, and $\int_1^{N+1}f\le\sum_{n=1}^Nf(n)\le f(1)+\int_1^Nf$.
 \begin{essthm}[2]{A series is an improper integral}{integral:prop:series-integral}
 For real numbers $(a_n)_{n\ge0}$ and the step function $f(x)=a_{\floor x}$ on
 $[0,\infty)$, the improper integral of $f$ converges if and only if
-$\sum_{n\ge0}
-a_n$ converges, with the same value; likewise for $\abs f$ and $\sum\abs{a_n}$.
-So $\frac{(-1)^{\floor x}}{\floor x+1}$ has a conditionally convergent improper
-integral on $[0,\infty)$, equal to $\log2$ (\bk{integral:ex:conditional}). The
-improper integral of $\frac{\sin x}x$ on $[1,\infty)$ also converges
-conditionally (\exr{elementary:exr:sinc}).
+$\sum_{n\ge0} a_n$ converges, with the same value; likewise for $\abs f$ and
+$\sum\abs{a_n}$. So $\frac{(-1)^{\floor x}}{\floor x+1}$ has a conditionally
+convergent improper integral on $[0,\infty)$, equal to $\log2$
+(\bk{integral:ex:conditional}). The improper integral of $\frac{\sin x}x$ on
+$[1,\infty)$ also converges conditionally (\exr{elementary:exr:sinc}).
 \end{essthm}
 
 \esssection{Lebesgue's criterion}
 
 \begin{essdef}[3]{Measure zero}{integral:def:measure-zero}
-A set $A\subseteq\R$ has measure zero if for every $\eps>0$ it is covered
-by a
-sequence of open intervals of total length $<\eps$. Countable sets,
-countable unions of sets of measure zero, and the Cantor set have measure
-zero (\bk{integral:prop:measure-zero}); intervals $[a,b]$ with $a<b$ do not
+A set $A\subseteq\R$ has measure zero if for every $\eps>0$ it is covered by a
+sequence of open intervals of total length $<\eps$. Countable sets, countable
+unions of sets of measure zero, and the Cantor set have measure zero
+(\bk{integral:prop:measure-zero}); intervals $[a,b]$ with $a<b$ do not
 (\exr{integral:exr:interval-measure}).
 \end{essdef}
 
 \begin{essthm}[3]{Lebesgue's criterion}{integral:thm:lebesgue}
 For $a<b$, a bounded function $f\colon[a,b]\to\R$ is Riemann integrable on
-$[a,b]$ if and only if
-its set of discontinuities has measure zero.
+$[a,b]$ if and only if its set of discontinuities has measure zero.
 \end{essthm}
 
 \begin{essproof}[1]{Sort the points by oscillation}{integral:thm:lebesgue}
@@ -291,16 +264,13 @@ With the oscillation
   \osc_f(x)=\inf_{\delta>0}\sup\{\abs{f(s)-f(t)}:
   s,t\in(x-\delta,x+\delta)\cap[a,b]\},
 \]
-the discontinuities are $\bigcup_nD_{1/n}$, with $D_\alpha=\{\osc_f\ge\alpha\}$
-closed, hence compact.
-\emph{Step 1 ($\Rightarrow$).} For a partition with
-$\Usum-\Lsum<\frac{\alpha\eps}2$, the
-intervals meeting $D_\alpha$ in their interior have total length $<\frac\eps2$;
-the
-other points of $D_\alpha$ are among the finitely many partition points.
-\emph{Step 2 ($\Leftarrow$).} Cover the compact $D_\alpha$ by finitely many
-short
-intervals, and use the small oscillation on the rest.
+the discontinuities are $\bigcup_nD_{1/n}$, with
+$D_\alpha=\{\osc_f\ge\alpha\}$ closed, hence compact. \emph{Step 1
+($\Rightarrow$).} For a partition with $\Usum-\Lsum<\frac{\alpha\eps}2$, the
+intervals meeting $D_\alpha$ in their interior have total length
+$<\frac\eps2$; the other points of $D_\alpha$ are among the finitely many
+partition points. \emph{Step 2 ($\Leftarrow$).} Cover the compact $D_\alpha$
+by finitely many short intervals, and use the small oscillation on the rest.
 \end{essproof}
 
 \begin{esspitfall}
@@ -328,27 +298,22 @@ is integrable.
         [a,b]$, for $f$ continuous and $g\ge0$ integrable on $[a,b]$
         (\stars{2}).
   \item \exr{integral:exr:variable-limits}: for $f$ continuous on $\R$,
-        $\bigl(\int_0^{x^2}f\bigr)'=2xf(x^2)$
-        (\stars{3}).
-  \item \exr{integral:exr:power-sums}:
-        $\frac1{n^{p+1}}\sum_{k\le n}k^p\to\frac1{p+1}$ for $p\in\N$
-        (\stars{2}).
+        $\bigl(\int_0^{x^2}f\bigr)'=2xf(x^2)$ (\stars{3}).
+  \item \exr{integral:exr:power-sums}: $\frac1{n^{p+1}}\sum_{k\le
+        n}k^p\to\frac1{p+1}$ for $p\in\N$ (\stars{2}).
   \item \exr{integral:exr:riemann-error}: the left Riemann sum of an
         $L$-Lipschitz function is within $\frac{L(b-a)^2}{2n}$ of the integral
         (\stars{2}).
   \item \exr{integral:exr:improper}: which improper integrals converge:
         $\frac1{1+x^2}$ on $[0,\infty)$, $\frac1{\sqrt x}$ on $(0,1]$ and
-        $\frac1{x^{3/2}+x}$
-        on $[1,\infty)$ do, $\frac x{1+x^2}$ on $[0,\infty)$ does not
-        (\stars{3}).
+        $\frac1{x^{3/2}+x}$ on $[1,\infty)$ do, $\frac x{1+x^2}$ on
+        $[0,\infty)$ does not (\stars{3}).
   \item \exr{integral:exr:interval-measure}: $[a,b]$, $a<b$, does not have
-        measure
-        zero (\stars{1}).
+        measure zero (\stars{1}).
   \item \exr{integral:exr:volterra}: a bounded derivative with countably
         many discontinuities is integrable (\stars{1}).
   \item \exr{integral:exr:exhaustion}: for $f$ of \bk{integral:ex:conditional}
         and any $T$, finite unions $E_k$ of intervals $[n,n+1]$ increasing to
-        $[0,\infty)$ with $\int_{E_k}f\to T$
-        (\stars{1}).
+        $[0,\infty)$ with $\int_{E_k}f\to T$ (\stars{1}).
 \end{tight}
 \end{essexercises}

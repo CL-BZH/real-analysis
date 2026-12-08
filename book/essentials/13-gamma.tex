@@ -1,12 +1,12 @@
 % Essentials of Chapter 13: The Gamma Function and Stirling's Formula
 \esschapter{ch:gamma}{The Gamma Function and Stirling's Formula}{Euler's
 integral $\Gamma(x)=\int_0^\infty t^{x-1}e^{-t}\dd t$ converges for $x>0$,
-satisfies
-$\Gamma(x+1)=x\Gamma(x)$, so $\Gamma(n+1)=n!$, and is logarithmically convex
-(H\"older). These three properties characterise it (Bohr--Mollerup), which
-gives Gauss's product formula. Wallis's product comes from the integrals
-of $\sin^n$, and with it Stirling's formula $n!\sim\sqrt{2\pi n}\,(\frac ne)^n$
-and $\Gamma(\frac12)=\sqrt\pi$. Bohr--Mollerup also gives the beta integrals:
+satisfies $\Gamma(x+1)=x\Gamma(x)$, so $\Gamma(n+1)=n!$, and is
+logarithmically convex (H\"older). These three properties characterise it
+(Bohr--Mollerup), which gives Gauss's product formula. Wallis's product comes
+from the integrals of $\sin^n$, and with it Stirling's formula
+$n!\sim\sqrt{2\pi n}\,(\frac ne)^n$ and $\Gamma(\frac12)=\sqrt\pi$.
+Bohr--Mollerup also gives the beta integrals:
 $B(x,y)=\frac{\Gamma(x)\Gamma(y)}{\Gamma(x+y)}$.}
 
 \esssection{The gamma function}
@@ -19,67 +19,57 @@ with a positive value (\bk{gamma:prop:converges}); its value is $\Gamma(x)=
 
 \begin{essthm}[3]{Functional equation}{gamma:thm:functional}
 The gamma function $\Gamma(x)=\int_0^\infty t^{x-1}e^{-t}\dd t$, $x>0$
-(\bk{gamma:def:gamma}), satisfies
-$\Gamma(x+1)=x\Gamma(x)$ for $x>0$ (integration by parts), and $\Gamma(1)=1$;
-hence $\Gamma(n+1)=n!$ for $n\in\N$.
+(\bk{gamma:def:gamma}), satisfies $\Gamma(x+1)=x\Gamma(x)$ for $x>0$
+(integration by parts), and $\Gamma(1)=1$; hence $\Gamma(n+1)=n!$ for
+$n\in\N$.
 \end{essthm}
 
 \begin{essdef}[2]{Log-convexity}{gamma:def:log-convex}
-A positive function $f$ on an interval $I$ is logarithmically convex if $\log f$
-is
-convex, that is $f(\lambda x+(1-\lambda)y)\le f(x)^\lambda f(y)^{1-\lambda}$ for
-all $x,y\in I$ and $\lambda\in[0,1]$.
+A positive function $f$ on an interval $I$ is logarithmically convex if $\log
+f$ is convex, that is $f(\lambda x+(1-\lambda)y)\le f(x)^\lambda
+f(y)^{1-\lambda}$ for all $x,y\in I$ and $\lambda\in[0,1]$.
 \end{essdef}
 
 \begin{essthm}[2]{H\"older's inequality}{gamma:lem:holder}
 Let $p,q>1$ with $\frac1p+\frac1q=1$. If $f,g\ge0$ are Riemann integrable on
-$[a,b]$, $a<b$,
-with
-$f^p,g^q$ integrable, then
-$\int_a^bfg\le(\int_a^bf^p)^{1/p}(\int_a^bg^q)^{1/q}$. If
-instead $-\infty\le\alpha<\beta\le\infty$, $f,g\ge0$ are integrable on every
-$[c,d]\subset(\alpha,\beta)$ and the
-improper
-integrals of $f^p$ and $g^q$ on $(\alpha,\beta)$ converge, then that of $fg$
-converges
-and the same inequality holds with $\int_\alpha^\beta$. The proof starts from
-Young's inequality
+$[a,b]$, $a<b$, with $f^p,g^q$ integrable, then
+$\int_a^bfg\le(\int_a^bf^p)^{1/p}(\int_a^bg^q)^{1/q}$. If instead
+$-\infty\le\alpha<\beta\le\infty$, $f,g\ge0$ are integrable on every
+$[c,d]\subset(\alpha,\beta)$ and the improper integrals of $f^p$ and $g^q$ on
+$(\alpha,\beta)$ converge, then that of $fg$ converges and the same inequality
+holds with $\int_\alpha^\beta$. The proof starts from Young's inequality
 $ab\le\frac{a^p}p+\frac{b^q}q$.
 \end{essthm}
 
 \begin{essthm}[3]{$\Gamma$ is log-convex}{gamma:thm:log-convex}
 For the gamma function $\Gamma(x)=\int_0^\infty t^{x-1}e^{-t}\dd t$, $x>0$
-(\bk{gamma:def:gamma}), $\log\Gamma$ is convex on $(0,\infty)$. For $x,y>0$ and
-$\lambda\in(0,1)$,
-H\"older's
-inequality with $p=\frac1\lambda$, $q=\frac1{1-\lambda}$, applied to
-$f=(t^{x-1}e^{-t})^\lambda$ and
-$g=(t^{y-1}e^{-t})^{1-\lambda}$, gives
-$\Gamma(\lambda x+(1-\lambda)y)\le\Gamma(x)^\lambda\Gamma(y)^{1-\lambda}$.
+(\bk{gamma:def:gamma}), $\log\Gamma$ is convex on $(0,\infty)$. For $x,y>0$
+and $\lambda\in(0,1)$, H\"older's inequality with $p=\frac1\lambda$,
+$q=\frac1{1-\lambda}$, applied to $f=(t^{x-1}e^{-t})^\lambda$ and
+$g=(t^{y-1}e^{-t})^{1-\lambda}$, gives $\Gamma(\lambda
+x+(1-\lambda)y)\le\Gamma(x)^\lambda\Gamma(y)^{1-\lambda}$.
 \end{essthm}
 
 \begin{esspitfall}
-Log-convex (\bk{gamma:def:log-convex}) implies convex, not conversely:
-$x^2$ is convex on $(0,\infty)$, but
-$\log x^2=2\log x$ is not convex.
+Log-convex (\bk{gamma:def:log-convex}) implies convex, not conversely: $x^2$
+is convex on $(0,\infty)$, but $\log x^2=2\log x$ is not convex.
 \end{esspitfall}
 
 \begin{essthm}[2]{Bohr--Mollerup}{gamma:thm:bohr-mollerup}
 If $f\colon(0,\infty)\to(0,\infty)$ satisfies $f(x+1)=xf(x)$ for all $x>0$,
-$f(1)=1$, and $\log f$
-is convex, then $f$ is the gamma function $\Gamma$ (\bk{gamma:def:gamma}),
-and for every $x>0$,
-$\Gamma(x)=\lim_{n\to\infty}\frac{n!\,n^x}{x(x+1)\cdots(x+n)}$
-(Gauss's formula).
+$f(1)=1$, and $\log f$ is convex, then $f$ is the gamma function $\Gamma$
+(\bk{gamma:def:gamma}), and for every $x>0$,
+$\Gamma(x)=\lim_{n\to\infty}\frac{n!\,n^x}{x(x+1)\cdots(x+n)}$ (Gauss's
+formula).
 \end{essthm}
 
 \begin{essproof}[2]{Three chords between integers}{gamma:thm:bohr-mollerup}
-\emph{Step 1.} $f(n+1)=n!$. \emph{Step 2.} For $0<x<1$, the increasing slopes of
-$\log f$ at $n<n+1<n+1+x<n+2$ give
-$\log n\le\frac1x\log\frac{f(n+1+x)}{n!}\le\log(n+1)$.
-\emph{Step 3.} Unwinding $f(n+1+x)=(x+n)\cdots(x+1)x\,f(x)$ squeezes $f(x)$
-between two expressions with the same limit, Gauss's formula; then
-extend to all $x>0$ by the functional equation.
+\emph{Step 1.} $f(n+1)=n!$. \emph{Step 2.} For $0<x<1$, the increasing slopes
+of $\log f$ at $n<n+1<n+1+x<n+2$ give $\log
+n\le\frac1x\log\frac{f(n+1+x)}{n!}\le\log(n+1)$. \emph{Step 3.} Unwinding
+$f(n+1+x)=(x+n)\cdots(x+1)x\,f(x)$ squeezes $f(x)$ between two expressions
+with the same limit, Gauss's formula; then extend to all $x>0$ by the
+functional equation.
 \end{essproof}
 
 \begin{essex}[2]{Log-convexity is what pins $\Gamma$ down}{}
@@ -94,51 +84,40 @@ solution of $f(x+1)=xf(x)$, $f(1)=1$. Log-convexity removes these wiggles
 
 \begin{essthm}[3]{Wallis's product}{gamma:thm:wallis}
 $\frac\pi2=\lim_{n\to\infty}\prod_{k=1}^n\frac{(2k)^2}{(2k-1)(2k+1)}
-=\lim_{n\to\infty}
-\frac{2^{4n}(n!)^4}{((2n)!)^2(2n+1)}$.
+=\lim_{n\to\infty} \frac{2^{4n}(n!)^4}{((2n)!)^2(2n+1)}$.
 \end{essthm}
 
 \begin{essproof}[2]{The integrals of $\sin^n$}{gamma:thm:wallis}
-\emph{Step 1.} $I_n=\int_0^{\pi/2}\sin^nx\dd x$ has $I_0=\frac\pi2$, $I_1=1$ and
-$I_n=\frac{n-1}n
-I_{n-2}$ (by parts). \emph{Step 2.} So $I_{2n}=\frac\pi2\prod_{k\le
-n}\frac{2k-1}{2k}$ and
-$I_{2n+1}=\prod_{k\le n}\frac{2k}{2k+1}$. \emph{Step 3.}
-$I_{2n+1}\le I_{2n}\le I_{2n-1}=\frac{2n+1}
+\emph{Step 1.} $I_n=\int_0^{\pi/2}\sin^nx\dd x$ has $I_0=\frac\pi2$, $I_1=1$
+and $I_n=\frac{n-1}n I_{n-2}$ (by parts). \emph{Step 2.} So
+$I_{2n}=\frac\pi2\prod_{k\le n}\frac{2k-1}{2k}$ and $I_{2n+1}=\prod_{k\le
+n}\frac{2k}{2k+1}$. \emph{Step 3.} $I_{2n+1}\le I_{2n}\le I_{2n-1}=\frac{2n+1}
 {2n}I_{2n+1}$, so $\frac{I_{2n}}{I_{2n+1}}\to1$. \emph{Step 4.} This ratio is
-$\frac\pi2\prod_{k\le n}
-\frac{(2k-1)(2k+1)}{(2k)^2}$.
+$\frac\pi2\prod_{k\le n} \frac{(2k-1)(2k+1)}{(2k)^2}$.
 \end{essproof}
 
 \begin{essthm}[3]{Stirling's formula}{gamma:thm:stirling}
 As $n\to\infty$, $n!\sim\sqrt{2\pi n}\,(\frac ne)^n$; more precisely
-$\sqrt{2\pi n}\,(\frac ne)^n<n!<\sqrt{2\pi n}
-\,(\frac ne)^ne^{1/(12n)}$ for every $n\ge1$.
+$\sqrt{2\pi n}\,(\frac ne)^n<n!<\sqrt{2\pi n} \,(\frac ne)^ne^{1/(12n)}$ for
+every $n\ge1$.
 \end{essthm}
 
 \begin{essproof}[2]{Normalise, bracket the logarithm, identify with Wallis}{gamma:thm:stirling}
-\emph{Step 1.} Put $d_n=\log n!-(n+\frac12)\log n+n$, so
-$n!=e^{d_n}\sqrt n(\frac ne)^n$.
-\emph{Step 2.} With $u=\frac1{2n+1}$,
-$d_n-d_{n+1}=\frac1{2u}\log\frac{1+u}{1-u}-1=\frac{u^2}3+
-\frac{u^4}5+\cdots$. \emph{Step 3.} This lies strictly between $0$ and
-$\frac1{12n}-
+\emph{Step 1.} Put $d_n=\log n!-(n+\frac12)\log n+n$, so $n!=e^{d_n}\sqrt
+n(\frac ne)^n$. \emph{Step 2.} With $u=\frac1{2n+1}$,
+$d_n-d_{n+1}=\frac1{2u}\log\frac{1+u}{1-u}-1=\frac{u^2}3+ \frac{u^4}5+\cdots$.
+\emph{Step 3.} This lies strictly between $0$ and $\frac1{12n}-
 \frac1{12(n+1)}$: $(d_n)$ decreases and $(d_n-\frac1{12n})$ increases.
-\emph{Step 4.} So
-$d_n$ has a limit $L$ with $L<d_n<L+\frac1{12n}$, that is
-$C\sqrt n(\frac ne)^n<n!<
-C\sqrt n(\frac
-ne)^ne^{1/(12n)}$ with $C=e^L$. \emph{Step 5.} Substituting $n!\sim C
-\sqrt n(\frac
-ne)^n$ in Wallis's product gives $\frac{C^2}4=\frac\pi2$, so $C=\sqrt{2\pi}$.
+\emph{Step 4.} So $d_n$ has a limit $L$ with $L<d_n<L+\frac1{12n}$, that is
+$C\sqrt n(\frac ne)^n<n!< C\sqrt n(\frac ne)^ne^{1/(12n)}$ with $C=e^L$.
+\emph{Step 5.} Substituting $n!\sim C \sqrt n(\frac ne)^n$ in Wallis's product
+gives $\frac{C^2}4=\frac\pi2$, so $C=\sqrt{2\pi}$.
 \end{essproof}
 
 \begin{essthm}[2]{$\Gamma(\frac12)=\sqrt\pi$}{gamma:cor:half}
 The gamma function $\Gamma(x)=\int_0^\infty t^{x-1}e^{-t}\dd t$
-(\bk{gamma:def:gamma}) has
-$\Gamma(\frac12)=\sqrt\pi$, and $\Gamma(n+\frac12)=\frac{(2n)!}{4^nn!}\sqrt\pi$
-for $n\in\N$.
-With $t=s^2$,
+(\bk{gamma:def:gamma}) has $\Gamma(\frac12)=\sqrt\pi$, and
+$\Gamma(n+\frac12)=\frac{(2n)!}{4^nn!}\sqrt\pi$ for $n\in\N$. With $t=s^2$,
 $\int_0^\infty e^{-s^2}\dd s=\frac{\sqrt\pi}2$ (\exr{gamma:exr:values}).
 \end{essthm}
 
@@ -163,10 +142,9 @@ that converges at both ends and is positive (\bk{gamma:prop:beta-converges}).
 
 \begin{essthm}[3]{Beta and gamma}{gamma:thm:beta}
 Let $B(x,y)=\int_0^1t^{x-1}(1-t)^{y-1}\dd t$ be the beta function
-(\bk{gamma:def:beta}) and $\Gamma$ the gamma function
-(\bk{gamma:def:gamma}). For $x,y>0$: $B(1,y)=\frac1y$ and $B(x+1,y)=\frac
-x{x+y}B(x,y)$;
-$\log B(\cdot,y)$ is convex on $(0,\infty)$; and
+(\bk{gamma:def:beta}) and $\Gamma$ the gamma function (\bk{gamma:def:gamma}).
+For $x,y>0$: $B(1,y)=\frac1y$ and $B(x+1,y)=\frac x{x+y}B(x,y)$; $\log
+B(\cdot,y)$ is convex on $(0,\infty)$; and
 $B(x,y)=\frac{\Gamma(x)\Gamma(y)}{\Gamma(x+y)}$. Hence, for integers
 $m,n\ge0$, $\int_0^1t^m(1-t)^n\dd t=\frac{m!\,n!}{(m+n+1)!}$, and
 $\Gamma(\frac12)^2=B(\frac12,\frac12)=\pi$ (\bk{gamma:cor:beta}).
@@ -174,12 +152,12 @@ $\Gamma(\frac12)^2=B(\frac12,\frac12)=\pi$ (\bk{gamma:cor:beta}).
 
 \begin{essproof}[2]{Bohr--Mollerup for $\Gamma(x+y)B(x,y)/\Gamma(y)$}{gamma:thm:beta}
 Fix $y>0$. \emph{Step 1.} Integrating by parts on $[\eps,1-\eps]$ with
-$u=t^x$, $v=-\frac{(1-t)^y}y$ and letting $\eps\to0^+$ gives
-$B(x+1,y)=\frac xyB(x,y+1)$; also $B(x,y+1)=B(x,y)-B(x+1,y)$. Solve for
-$B(x+1,y)$. \emph{Step 2.} H\"older's inequality for improper integrals on
-$(0,1)$, with $p=\frac1\lambda$, $q=\frac1{1-\lambda}$, gives
-$B(\lambda x_1+(1-\lambda)x_2,y)\le B(x_1,y)^\lambda B(x_2,y)^{1-\lambda}$, so
-$\log B(\cdot,y)$ is convex. \emph{Step 3.}
+$u=t^x$, $v=-\frac{(1-t)^y}y$ and letting $\eps\to0^+$ gives $B(x+1,y)=\frac
+xyB(x,y+1)$; also $B(x,y+1)=B(x,y)-B(x+1,y)$. Solve for $B(x+1,y)$. \emph{Step
+2.} H\"older's inequality for improper integrals on $(0,1)$, with
+$p=\frac1\lambda$, $q=\frac1{1-\lambda}$, gives $B(\lambda
+x_1+(1-\lambda)x_2,y)\le B(x_1,y)^\lambda B(x_2,y)^{1-\lambda}$, so $\log
+B(\cdot,y)$ is convex. \emph{Step 3.}
 $f(x)=\frac{\Gamma(x+y)B(x,y)}{\Gamma(y)}$ satisfies $f(1)=1$, $f(x+1)=xf(x)$,
 and $\log f$ is convex, so $f=\Gamma$ by Bohr--Mollerup.
 \end{essproof}
@@ -194,18 +172,16 @@ and $\log f$ is convex, so $f=\Gamma$ by Bohr--Mollerup.
         (\stars{3}).
   \item \exr{gamma:exr:crude}: $n\log n-n+1\le\log n!\le(n+1)\log(n+1)-n$, and
         $\frac{(n!)^{1/n}}n\to\frac1e$ (\stars{2}).
-  \item \exr{gamma:exr:entropy}: for $0<p<1$,
-        $\frac1n\log\binom n{\floor{pn}}\to-p\log
-        p-(1-p)\log(1-p)$ (\stars{2}).
+  \item \exr{gamma:exr:entropy}: for $0<p<1$, $\frac1n\log\binom
+        n{\floor{pn}}\to-p\log p-(1-p)\log(1-p)$ (\stars{2}).
   \item \exr{gamma:exr:duplication}: for $x>0$,
-        $\Gamma(x)\Gamma(x+\frac12)=2^{1-2x}\sqrt\pi\,
-        \Gamma(2x)$ (\stars{1}).
+        $\Gamma(x)\Gamma(x+\frac12)=2^{1-2x}\sqrt\pi\, \Gamma(2x)$
+        (\stars{1}).
   \item \exr{gamma:exr:values}: $\Gamma(\frac52)=\frac34\sqrt\pi$,
-        $\Gamma(\frac72)=
-        \frac{15}8\sqrt\pi$, and $\int_0^\infty e^{-s^2}\dd
+        $\Gamma(\frac72)= \frac{15}8\sqrt\pi$, and $\int_0^\infty e^{-s^2}\dd
         s=\frac{\sqrt\pi}2$ (\stars{3}).
   \item \exr{gamma:exr:product}: for $x>0$,
-        $\frac1{\Gamma(x)}=\lim_nx\,n^{-x}\prod_{k\le
-        n}(1+\frac xk)$, and $\Gamma(x)\Gamma(1-x)$ as a product (\stars{1}).
+        $\frac1{\Gamma(x)}=\lim_nx\,n^{-x}\prod_{k\le n}(1+\frac xk)$, and
+        $\Gamma(x)\Gamma(1-x)$ as a product (\stars{1}).
 \end{tight}
 \end{essexercises}

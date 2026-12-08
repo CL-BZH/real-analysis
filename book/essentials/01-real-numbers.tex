@@ -64,8 +64,7 @@ In an ordered field, let $\abs x=x$ for $x\ge0$ and $\abs x=-x$ for $x<0$.
 Then $\abs{xy}=\abs x\abs y$; for $r\ge0$, $\abs x\le r$ if and only if $-r\le
 x\le r$ (\bk{real-numbers:prop:abs}); $\abs{x+y}\le\abs x+\abs y$ and
 $\bigl|\abs x-\abs y\bigr|\le\abs{x-y}$. For $r>0$ the set $\{y:\abs{y-x}<r\}$
-is
-the interval $(x-r,x+r)$ (\bk{real-numbers:def:ball}); intervals $[a,b]$,
+is the interval $(x-r,x+r)$ (\bk{real-numbers:def:ball}); intervals $[a,b]$,
 $(a,b)$, $[a,\infty)$, \dots{} are defined as usual
 (\bk{real-numbers:def:intervals}).
 \end{essthm}
@@ -91,11 +90,10 @@ with $-A=\{-a:a\in A\}$ (\bk{real-numbers:prop:inf}).
 
 \begin{essex}[3]{$\Q$ is not complete}{real-numbers:ex:no-sup-in-Q}
 The set $A=\{q\in\Q:q>0,\ q^2<2\}$ is non-empty ($1\in A$) and bounded above
-by $2$, but has no supremum in $\Q$. A supremum $s\in\Q$ would satisfy $s\ge1$,
-and
-$s^2\ne2$ since $\sqrt2$ is irrational. If $s^2<2$, then $s+h\in A$ for
-$h=\frac{2-s^2}{2s+1}\in(0,1)$, so $s$ is not an upper bound; if $s^2>2$, then
-$s-k$ with $k=\frac{s^2-2}{2s}$ is a smaller upper bound.
+by $2$, but has no supremum in $\Q$. A supremum $s\in\Q$ would satisfy
+$s\ge1$, and $s^2\ne2$ since $\sqrt2$ is irrational. If $s^2<2$, then $s+h\in
+A$ for $h=\frac{2-s^2}{2s+1}\in(0,1)$, so $s$ is not an upper bound; if
+$s^2>2$, then $s-k$ with $k=\frac{s^2-2}{2s}$ is a smaller upper bound.
 \end{essex}
 
 \begin{essthm}[3]{Approximation property}{real-numbers:prop:approx}
@@ -163,10 +161,10 @@ smaller denominator: a contradiction.
 \end{essproof}
 
 \begin{essthm}[3]{$n$-th roots}{real-numbers:thm:roots}
-For every $a>0$ and $n\in\N$ there is a unique $x>0$ with $x^n=a$,
-written $\sqrt[n]a$ or $a^{1/n}$. For rational $r=\frac mn$
-($m\in\Z$, $n\in\N$), $a^r=(a^{1/n})^m$ does not depend on how $r$ is
-written (\bk{real-numbers:lem:rational-powers},
+For every $a>0$ and $n\in\N$ there is a unique $x>0$ with $x^n=a$, written
+$\sqrt[n]a$ or $a^{1/n}$. For rational $r=\frac mn$ ($m\in\Z$, $n\in\N$),
+$a^r=(a^{1/n})^m$ does not depend on how $r$ is written
+(\bk{real-numbers:lem:rational-powers},
 \bk{real-numbers:def:rational-powers}).
 \end{essthm}
 
@@ -182,9 +180,8 @@ strictly increasing on $(0,\infty)$.
 
 \begin{essthm}[3]{Nested intervals}{real-numbers:thm:nested}
 Let $I_n=[a_n,b_n]$, with $a_n\le b_n$, be closed bounded intervals with
-$I_1\supseteq I_2
-\supseteq\cdots$. Then $\bigcap_nI_n\ne\emptyset$. If moreover $\inf_n
-(b_n-a_n)=0$, the intersection is a single point.
+$I_1\supseteq I_2 \supseteq\cdots$. Then $\bigcap_nI_n\ne\emptyset$. If
+moreover $\inf_n (b_n-a_n)=0$, the intersection is a single point.
 \end{essthm}
 
 \begin{essproof}[2]{The supremum of the left ends}{real-numbers:thm:nested}

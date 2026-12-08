@@ -38,16 +38,14 @@ sequence in $A$; $\cl A$ is the smallest closed set containing $A$
 
 \begin{essthm}[3]{Closed sets are complements of open sets}{topology:thm:complement}
 A set $F\subseteq\R$ is closed if and only if $\R\setminus F$ is open. Hence
-arbitrary
-intersections and finite unions of closed sets are closed.
+arbitrary intersections and finite unions of closed sets are closed.
 \end{essthm}
 
 \begin{essex}[2]{Closed and not closed}{topology:ex:closed}
 For real $a\le b$, $[a,b]$ is closed. The set $\{\frac1n:n\in\N\}$ is not: $0$
-is a limit point
-outside it; adding $0$ makes it closed, and each $\frac1n$ is isolated. $\Q$
-is neither open nor closed, and $\cl\Q=\R$. $\R$ and $\emptyset$ are both
-open and closed, and they are the only such sets
+is a limit point outside it; adding $0$ makes it closed, and each $\frac1n$ is
+isolated. $\Q$ is neither open nor closed, and $\cl\Q=\R$. $\R$ and
+$\emptyset$ are both open and closed, and they are the only such sets
 (\exr{topology:exr:clopen}).
 \end{essex}
 
@@ -85,17 +83,16 @@ closed and bounded; every open cover of $K$ has a finite subcover.
 \begin{essproof}[3]{Bolzano--Weierstrass, then halving}{topology:thm:heine-borel}
 \emph{Compact $\Rightarrow$ closed and bounded.} An unbounded $K$ contains
 $x_n$ with $\abs{x_n}>n$, which has no convergent subsequence; a limit of
-points of $K$ is also the limit of a subsequence, hence in $K$.
-\emph{Closed and bounded $\Rightarrow$ compact.} Bolzano--Weierstrass, and
-the limit stays in the closed set. \emph{Closed and bounded $\Rightarrow$
-finite subcovers.} \emph{Step 1.} If no finite subfamily covers
-$K\subseteq[-M,M]$, halve repeatedly, keeping a closed half $I_n$ where $K\cap
-I_n$ has no finite subcover. \emph{Step 2.} Points $x_n\in K\cap
-I_n$ converge to
-the common point $x$ of the $I_n$, and $x\in K$ as $K$ is closed. \emph{Step 3.}
-One open set of the cover contains a ball around $x$, hence the short
-interval $I_n$: a contradiction. \emph{Finite subcovers $\Rightarrow$ closed
-and bounded.} Use the covers by the $(-n,n)$, and by the complements of the
+points of $K$ is also the limit of a subsequence, hence in $K$. \emph{Closed
+and bounded $\Rightarrow$ compact.} Bolzano--Weierstrass, and the limit stays
+in the closed set. \emph{Closed and bounded $\Rightarrow$ finite subcovers.}
+\emph{Step 1.} If no finite subfamily covers $K\subseteq[-M,M]$, halve
+repeatedly, keeping a closed half $I_n$ where $K\cap I_n$ has no finite
+subcover. \emph{Step 2.} Points $x_n\in K\cap I_n$ converge to the common
+point $x$ of the $I_n$, and $x\in K$ as $K$ is closed. \emph{Step 3.} One open
+set of the cover contains a ball around $x$, hence the short interval $I_n$: a
+contradiction. \emph{Finite subcovers $\Rightarrow$ closed and bounded.} Use
+the covers by the $(-n,n)$, and by the complements of the
 $[x-\frac1n,x+\frac1n]$ for a limit point $x\notin K$.
 \end{essproof}
 
@@ -134,8 +131,7 @@ closed: $\N+\{-n+\frac1n:n\ge2\}$ contains the $\frac1n$, but not $0$
 \begin{essdef}[2]{Cantor set}{topology:def:cantor}
 Let $C_0=[0,1]$ and $C_{n+1}=\frac13C_n\cup\bigl(\frac23+\frac13C_n\bigr)$.
 The Cantor set is $C=\bigcap_nC_n$. Each $C_n$ is the union of $2^n$ disjoint
-closed intervals of
-length $3^{-n}$, obtained by removing open middle thirds
+closed intervals of length $3^{-n}$, obtained by removing open middle thirds
 (\bk{topology:lem:cantor-stages}); their total length $(\frac23)^n$ tends to
 $0$.
 \end{essdef}
@@ -160,9 +156,8 @@ missing from the list.
 \esssection{Connected sets and Baire's theorem}
 
 \begin{essdef}[2]{Connected set}{topology:def:connected}
-Two sets $A,B\subseteq\R$ are separated if $\cl A\cap B=\emptyset=A\cap\cl B$. A
-set is
-disconnected if it is the union of two non-empty separated sets, and
+Two sets $A,B\subseteq\R$ are separated if $\cl A\cap B=\emptyset=A\cap\cl B$.
+A set is disconnected if it is the union of two non-empty separated sets, and
 connected otherwise.
 \end{essdef}
 
@@ -173,22 +168,18 @@ $a,b\in E$ implies $c\in E$.
 
 \begin{essproof}[2]{Cut at a missing point; the last point of $A$}{topology:thm:connected}
 If $c\notin E$ lies between points of $E$, then $E\cap(-\infty,c)$ and $E\cap
-(c,\infty)$ separate $E$. Conversely, let an interval $E$ be $A\cup
-B$ with $A,B$
-separated, $a\in A$, $b\in B$, $a<b$. \emph{Step 1.} $s=\sup(A\cap[a,b])$ lies
-in
-$\cl A$. \emph{Step 2.} As $\cl A\cap B=\emptyset$, $s\in A$; so $s\ne b$, and
-$s\notin
-\cl B$. \emph{Step 3.} Some interval $(s-\delta,s+\delta)$ misses $B$, so the
-points
-of $(s,\min(s+\delta,b))$, which lie in $E$, lie in $A\cap[a,b]$ above $s$: a
+(c,\infty)$ separate $E$. Conversely, let an interval $E$ be $A\cup B$ with
+$A,B$ separated, $a\in A$, $b\in B$, $a<b$. \emph{Step 1.}
+$s=\sup(A\cap[a,b])$ lies in $\cl A$. \emph{Step 2.} As $\cl A\cap
+B=\emptyset$, $s\in A$; so $s\ne b$, and $s\notin \cl B$. \emph{Step 3.} Some
+interval $(s-\delta,s+\delta)$ misses $B$, so the points of
+$(s,\min(s+\delta,b))$, which lie in $E$, lie in $A\cap[a,b]$ above $s$: a
 contradiction.
 \end{essproof}
 
 \begin{essdef}[2]{Dense, nowhere dense}{topology:def:dense}
 A set $A\subseteq\R$ is dense if $\cl A=\R$, and nowhere dense if $\cl A$
-contains no
-non-empty open interval.
+contains no non-empty open interval.
 \end{essdef}
 
 \begin{essthm}[2]{Baire category theorem}{topology:thm:baire}
@@ -217,12 +208,10 @@ $O_n$.
   \item \exr{topology:exr:infinite}: countable intersections of open sets
         that are closed, countable unions of closed sets that are open
         (\stars{2}).
-  \item \exr{topology:exr:interior}: the interior is the largest open
-        subset of $A$, and $\R\setminus\interior A=\cl{\R\setminus A}$;
-        $\cl{A\cup B}=\cl A\cup
-        \cl B$ and $\cl{A\cap B}\subseteq\cl A\cap\cl
-        B$, strict for $A=\Q$, $B=\R\setminus\Q$
-        (\stars{2}).
+  \item \exr{topology:exr:interior}: the interior is the largest open subset
+        of $A$, and $\R\setminus\interior A=\cl{\R\setminus A}$; $\cl{A\cup
+        B}=\cl A\cup \cl B$ and $\cl{A\cap B}\subseteq\cl A\cap\cl B$, strict
+        for $A=\Q$, $B=\R\setminus\Q$ (\stars{2}).
   \item \exr{topology:exr:clopen}: only $\emptyset$ and $\R$ are both open
         and closed (\stars{2}).
   \item \exr{topology:exr:limit-points}: the set of limit points is closed

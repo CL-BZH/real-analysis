@@ -58,33 +58,31 @@ A\abs B$ if $A,B$ have the same sign and $AB=-(\abs A\abs B)$ otherwise
 
 \begin{essthm}[2]{The real numbers exist}{construction:thm:exists}
 The set $\R$ of cuts, with the sum and product of
-\bk{construction:def:addition} and \bk{construction:def:product} and the
-order of \bk{construction:def:order}, is a complete ordered
-field (\bk{construction:thm:addition}, \bk{construction:thm:multiplication},
+\bk{construction:def:addition} and \bk{construction:def:product} and the order
+of \bk{construction:def:order}, is a complete ordered field
+(\bk{construction:thm:addition}, \bk{construction:thm:multiplication},
 \bk{construction:prop:signs}). The inverse of a positive cut $A$ is
-$A^{-1}=\{p\in\Q:p\le0\}\cup\{p>0:$ some $b\notin A$ has $b<\frac1p\}$; like the
-negative, it needs a margin. The map $q\mapsto q^*$ is injective and preserves
-sums, products and order, so $\Q$ sits inside $\R$.
+$A^{-1}=\{p\in\Q:p\le0\}\cup\{p>0:$ some $b\notin A$ has $b<\frac1p\}$; like
+the negative, it needs a margin. The map $q\mapsto q^*$ is injective and
+preserves sums, products and order, so $\Q$ sits inside $\R$.
 \end{essthm}
 
 \begin{esspitfall}
 The naive negative $\{r\in\Q:-r\notin A\}$ of a cut $A$ is not always a cut:
-for $A=q^*=\{r\in\Q:r<q\}$, $q\in\Q$,
-its complement in $\Q$ starts at $q$, so $-q$ is the largest element of the
-naive set. The margin $s>0$ in the definition of $-A$ removes it.
+for $A=q^*=\{r\in\Q:r<q\}$, $q\in\Q$, its complement in $\Q$ starts at $q$, so
+$-q$ is the largest element of the naive set. The margin $s>0$ in the
+definition of $-A$ removes it.
 \end{esspitfall}
 
 \esssection{Uniqueness}
 
 \begin{essdef}[1]{Isomorphism of ordered fields}{construction:def:iso}
 An isomorphism of ordered fields $F$, $G$ is a bijection $\psi\colon F\to G$
-with
-$\psi(x+y)=\psi(x)+\psi(y)$, $\psi(xy)=\psi(x)\psi(y)$ and
-$x<y\iff\psi(x)<\psi(y)$.
-Every ordered field $F$ contains a copy of $\Q$: with $n_F=1+\dots+1$ ($n$
-terms), $q_F=\frac{m_F}{n_F}$ for $q=\frac mn$ defines an injective map
-$\Q\to F$
-preserving sums, products and order (\bk{construction:lem:embedding}).
+with $\psi(x+y)=\psi(x)+\psi(y)$, $\psi(xy)=\psi(x)\psi(y)$ and
+$x<y\iff\psi(x)<\psi(y)$. Every ordered field $F$ contains a copy of $\Q$:
+with $n_F=1+\dots+1$ ($n$ terms), $q_F=\frac{m_F}{n_F}$ for $q=\frac mn$
+defines an injective map $\Q\to F$ preserving sums, products and order
+(\bk{construction:lem:embedding}).
 \end{essdef}
 
 \begin{essthm}[2]{Uniqueness of $\R$}{construction:thm:unique}
@@ -94,15 +92,13 @@ $F$ onto the field $\R$ of cuts, and it is the only one.
 \end{essthm}
 
 \begin{essproof}[1]{Send $x$ to the rationals below it}{construction:thm:unique}
-$F$ is Archimedean and $\Q$ is dense in it, since it is complete.
-\emph{Step 1.} $\psi(x)$ is a cut. \emph{Step 2.} $\psi$ preserves order:
-between $x<y$ there is a rational $q_F$. \emph{Step 3.} $\psi$ is onto: a cut
-$A$
-is $\psi(\sup_F\{a_F:a\in A\})$. \emph{Steps 4--5.} Sums, then products of
+$F$ is Archimedean and $\Q$ is dense in it, since it is complete. \emph{Step
+1.} $\psi(x)$ is a cut. \emph{Step 2.} $\psi$ preserves order: between $x<y$
+there is a rational $q_F$. \emph{Step 3.} $\psi$ is onto: a cut $A$ is
+$\psi(\sup_F\{a_F:a\in A\})$. \emph{Steps 4--5.} Sums, then products of
 positive elements, are preserved, by density. \emph{Step 6.} Any isomorphism
 $\chi$ sends $q_F$ to $q$, so $q<\chi(x)$ if and only if $q\in\psi(x)$; two
-reals
-with the same rationals below them are equal, so $\chi=\psi$.
+reals with the same rationals below them are equal, so $\chi=\psi$.
 \end{essproof}
 
 \esssection{Exercises}
