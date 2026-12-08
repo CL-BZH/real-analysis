@@ -1,0 +1,298 @@
+% Essentials of Chapter 3: Sequences
+\esschapter{ch:sequences}{Sequences}{$x_n\to x$ means that for every
+$\eps>0$ the terms are eventually within $\eps$ of $x$. Limits respect sums,
+products, quotients and non-strict inequalities, and the squeeze theorem
+traps a sequence. Completeness gives convergence without knowing the
+limit: bounded monotone sequences converge, adjacent sequences converge to
+a common limit, every bounded sequence has a convergent subsequence
+(Bolzano--Weierstrass), and Cauchy sequences converge. A recursive sequence
+$x_{n+1}=f(x_n)$ is studied through a stable interval, the monotonicity of
+$f$ and its fixed points.}
+
+\esssection{Limits}
+
+\begin{essdef}[3]{Limit of a sequence}{sequences:def:limit}
+A sequence $(x_n)$ converges to $x\in\R$, written $x_n\to x$, if for every
+$\eps>0$ there is $N\in\N$ with $\abs{x_n-x}<\eps$ for all $n\ge N$.
+Otherwise it diverges. $x_n\to\infty$ means that for every $M$ there is $N$
+with $x_n>M$ for all $n\ge N$ (\bk{sequences:def:infinity}).
+\end{essdef}
+
+\begin{essmethod}[3]{prove $x_n\to x$ from the definition}
+\begin{steps}
+  \item Scratch work, backwards: bound $\abs{x_n-x}$ by something simpler
+        that tends to $0$, for instance $\abs{\frac{2n+1}{n+3}-2}=\frac5{n+3}
+        <\frac5n$, and find when it is $<\eps$: here for $n>\frac5\eps$
+        (\bk{sequences:ex:find-N}).
+  \item The proof, forwards: given $\eps>0$, choose $N$ (Archimedes), and
+        check $\abs{x_n-x}<\eps$ for $n\ge N$.
+  \item To show divergence, negate: some $\eps$ defeats every candidate
+        limit, as $\eps=1$ for $(-1)^n$ (\bk{sequences:ex:alternating}).
+\end{steps}
+\end{essmethod}
+
+\begin{essthm}[2]{Uniqueness and boundedness}{sequences:prop:bounded}
+A sequence has at most one limit (\bk{sequences:prop:unique}). A
+convergent sequence is bounded: if $\abs{x_n-x}<1$ for $n\ge N$, then
+$\abs{x_n}\le\max(\abs{x_1},\dots,\abs{x_{N-1}},\abs x+1)$ for all $n$.
+\end{essthm}
+
+\begin{essthm}[3]{Algebraic limit theorem}{sequences:thm:algebra}
+If $x_n\to x$ and $y_n\to y$, then $cx_n\to cx$, $x_n+y_n\to x+y$,
+$x_ny_n\to xy$, and $\frac{x_n}{y_n}\to\frac xy$ if $y\ne0$ (the finitely
+many terms with $y_n=0$ being discarded).
+\end{essthm}
+
+\begin{essthm}[3]{Order limit theorem}{sequences:thm:order}
+Let $x_n\to x$ and $y_n\to y$. If $x_n\ge0$ from some $n$ on, then $x\ge0$;
+if $x_n\le y_n$ for all $n$, then $x\le y$; if $a\le x_n\le b$ for all $n$,
+then $a\le x\le b$.
+\end{essthm}
+
+\begin{essthm}[3]{Squeeze theorem}{sequences:thm:squeeze}
+If $x_n\le y_n\le z_n$ for all $n$, and $x_n\to L$ and $z_n\to L$, then
+$y_n\to L$.
+\end{essthm}
+
+\begin{essthm}[3]{Standard limits}{sequences:prop:standard}
+If $\abs q<1$, then $q^n\to0$ and $n^kq^n\to0$ for every $k\in\N$; if $a>0$,
+then $a^{1/n}\to1$; and $n^{1/n}\to1$. The proofs write $\frac1{\abs q}=1+h$,
+$a^{1/n}=1+h_n$ or $n^{1/n}=1+h_n$, and bound $h_n$ with Bernoulli or one
+term of the binomial expansion.
+\end{essthm}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Strict inequalities are not preserved by limits: $\frac1n>0$ for all
+        $n$, but the limit is $0$.
+  \item The scratch work, from the inequality wanted to a condition on $n$,
+        is not the proof; the proof goes from the choice of $N$ to the
+        inequality.
+\end{tight}
+\end{esspitfall}
+
+\begin{essthm}[2]{Ces\`aro's lemma}{sequences:prop:cesaro}
+Let $\sigma_n=\frac{x_1+\dots+x_n}n$. If $x_n\to x\in\R$, then $\sigma_n\to
+x$. If $x_{n+1}-x_n\to\ell\in\R$, then $\frac{x_n}n\to\ell$. The converse of the
+first claim fails: for $x_n=(-1)^n$, $\sigma_n\to0$ but $(x_n)$ diverges.
+\end{essthm}
+
+\begin{essproof}[2]{Split the average}{sequences:prop:cesaro}
+\emph{Step 1.} Choose $N_1$ with $\abs{x_k-x}<\frac\eps2$ for $k\ge N_1$, and
+let
+$C=\sum_{k<N_1}\abs{x_k-x}$; then $\abs{\sigma_n-x}\le\frac Cn+\frac\eps2$ for
+$n\ge
+N_1$. \emph{Step 2.} Take $N\ge N_1$ with $\frac CN<\frac\eps2$. For the second
+claim, apply the first to $x_{k+1}-x_k$, whose averages telescope to
+$\frac{x_n-x_1}{n-1}$.
+\end{essproof}
+
+\esssection{Monotone and adjacent sequences}
+
+\begin{essthm}[3]{Monotone convergence theorem}{sequences:thm:monotone}
+An increasing sequence that is bounded above converges, to $\sup_nx_n$; a
+decreasing sequence that is bounded below converges, to $\inf_nx_n$. An
+increasing sequence that is not bounded above tends to $\infty$.
+\end{essthm}
+
+\begin{essproof}[3]{One term beyond $s-\eps$, then all}{sequences:thm:monotone}
+\emph{Step 1.} $s=\sup_nx_n$ exists by completeness. \emph{Step 2.} Given
+$\eps>0$, $s-\eps$ is not an upper bound, so $x_N>s-\eps$ for some $N$.
+\emph{Step 3.} For $n\ge N$, $s-\eps<x_N\le x_n\le s$.
+\end{essproof}
+
+\begin{essex}[3]{The number $e$}{sequences:ex:e}
+$e_n=(1+\frac1n)^n$ is increasing and bounded by $3$, so it converges; its
+limit is $e$, with $2<e\le3$. Expand by the binomial theorem:
+$e_n=\sum_{k=0}^n\frac1{k!}(1-\frac1n)\cdots(1-\frac{k-1}n)$; each term
+increases
+with $n$, and $e_n\le\sum_k\frac1{k!}\le1+\sum_k2^{1-k}<3$.
+\end{essex}
+
+\begin{essex}[2]{The Babylonian method}{sequences:ex:babylonian}
+$x_1=2$, $x_{n+1}=\frac12(x_n+\frac2{x_n})$: by induction $x_n^2\ge2$, so the
+sequence decreases; its limit $L>0$ satisfies $L=\frac12(L+\frac2L)$, so
+$L=\sqrt2$. The error is roughly squared at each step: $x_{n+1}-\sqrt2\le
+\frac{(x_n-\sqrt2)^2}{2\sqrt2}$ (Newton's method for $t^2-2$).
+\end{essex}
+
+\begin{essdef}[2]{Adjacent sequences}{sequences:def:adjacent}
+Two sequences $(a_n)$ and $(b_n)$ are adjacent if $(a_n)$ is increasing,
+$(b_n)$ is decreasing, and $b_n-a_n\to0$.
+\end{essdef}
+
+\begin{essthm}[2]{Adjacent sequences converge}{sequences:thm:adjacent}
+If $(a_n)$ and $(b_n)$ are adjacent, they converge to the same limit $\ell$,
+and $a_n\le\ell\le b_n$ for every $n$.
+\end{essthm}
+
+\begin{essproof}[1]{Monotone convergence on both sides}{sequences:thm:adjacent}
+\emph{Step 1.} $b_n-a_n$ decreases to $0$, so $b_n-a_n\ge0$. \emph{Step 2.}
+$a_n\le b_1$ and $b_n\ge a_1$, so both converge, to $\sup a_n$ and $\inf b_n$.
+\emph{Step 3.} The difference of the limits is $\lim(b_n-a_n)=0$.
+\end{essproof}
+
+\begin{essex}[2]{Bracketing $e$}{sequences:ex:adjacent-e}
+$a_n=\sum_{k=0}^n\frac1{k!}$ and $b_n=a_n+\frac1{n\cdot n!}$ are adjacent
+($b_{n+1}-b_n=-\frac1{n(n+1)(n+1)!}$), so $a_n<\ell<b_n$ for their common
+limit, which is $e$ (\bk{series:prop:e}). With $n=10$ this gives seven
+decimals of $e$.
+\end{essex}
+
+\esssection{Recursive sequences}
+
+\begin{essthm}[3]{Recursive sequences}{sequences:prop:recursive}
+Let $I$ be an interval, $f\colon I\to I$, $x_1\in I$ and $x_{n+1}=f(x_n)$. Then
+every $x_n$ lies in $I$, and:
+\begin{tight}
+  \item if $f$ is increasing on $I$, $(x_n)$ is monotone: increasing if
+        $x_1\le x_2$, decreasing if $x_1\ge x_2$;
+  \item if $f$ is decreasing on $I$, $(x_{2n-1})$ and $(x_{2n})$ are
+        monotone in opposite directions (apply the first case to the
+        increasing map $f\circ f$);
+  \item if $x_n\to\ell\in I$ and $f$ is continuous at $\ell$, then $f(\ell)
+        =\ell$.
+\end{tight}
+\end{essthm}
+
+\begin{essmethod}[3]{study $x_{n+1}=f(x_n)$}
+\begin{steps}
+  \item Find the fixed points of $f$ and the sign of $f(x)-x$ between them.
+  \item Find an interval $I$ with $f(I)\subseteq I$ containing $x_1$; then
+        all $x_n$ lie in $I$.
+  \item If $f$ is increasing on $I$, the sequence is monotone, in the
+        direction given by the sign of $x_2-x_1=f(x_1)-x_1$. If $f$ is
+        decreasing, treat the odd and even terms separately.
+  \item A bounded monotone sequence converges; if its limit lies in $I$
+        and $f$ is continuous there, it is a fixed point of $f$. An unbounded
+        increasing one tends to
+        $\infty$. A picture of the
+        staircase between the graph and the diagonal shows what to prove.
+\end{steps}
+\end{essmethod}
+
+\begin{essex}[3]{Two fixed points}{sequences:ex:recursive}
+For $f(x)=\frac{x^2+2}3$ and $x_1\ge0$: $f(x)-x=\frac{(x-1)(x-2)}3$ and $f$ is
+increasing on $[0,\infty)$. If $0\le x_1<1$ the sequence increases to $1$; if
+$1<x_1<2$ it decreases to $1$; if $x_1>2$ it increases to $\infty$, as a
+finite limit would be a fixed point above $2$. The fixed point $1$ attracts,
+$2$ repels.
+\end{essex}
+
+\begin{esspitfall}
+The fixed point equation identifies a limit only once the limit is known to
+exist. For $y_1=1$, $y_{n+1}=3-y_n$, ``passing to the limit'' gives $y=\frac32$,
+but the sequence is $1,2,1,2,\dots$ and diverges.
+\end{esspitfall}
+
+\esssection{Subsequences and upper limits}
+
+\begin{essdef}[3]{Subsequence}{sequences:def:subsequence}
+For natural numbers $n_1<n_2<\cdots$, the sequence $(x_{n_k})_{k\ge1}$ is a
+subsequence of $(x_n)$. If $x_n\to x$, every subsequence converges to $x$
+(\bk{sequences:prop:subsequence}), because $n_k\ge k$. So two subsequences
+with different limits prove divergence, as for $(-1)^n$.
+\end{essdef}
+
+\begin{essthm}[3]{Bolzano--Weierstrass}{sequences:thm:bw}
+Every bounded sequence of real numbers has a convergent subsequence.
+\end{essthm}
+
+\begin{essproof}[3]{Halve, keeping infinitely many terms}{sequences:thm:bw}
+\emph{Step 1.} Start with $I_1=[-M,M]\supseteq\{x_n\}$. \emph{Step 2.} Halve
+$I_k$ and keep a closed half $I_{k+1}$ containing $x_n$ for infinitely many
+$n$; choose $n_{k+1}>n_k$ with $x_{n_{k+1}}\in I_{k+1}$. \emph{Step 3.} The
+nested intervals have a common point $x$, and $\abs{x_{n_k}-x}\le\frac{2M}
+{2^{k-1}}\to0$.
+\end{essproof}
+
+\begin{essdef}[2]{$\limsup$ and $\liminf$}{sequences:def:limsup}
+For a bounded sequence, $u_n=\sup_{k\ge n}x_k$ decreases and $\ell_n=\inf_{k
+\ge n}x_k$ increases (\bk{sequences:lem:tails}); $\limsup x_n=\lim u_n=
+\inf_nu_n$ and $\liminf x_n=\lim\ell_n=\sup_n\ell_n$.
+\end{essdef}
+
+\begin{essthm}[2]{Properties of $\limsup$ and $\liminf$}{sequences:prop:limsup}
+For a bounded sequence: $\liminf x_n\le\limsup x_n$; some subsequence
+converges to $\limsup x_n$, and every convergent subsequence has a limit
+$\le\limsup x_n$ (likewise for $\liminf$ with $\ge$); and $(x_n)$ converges
+if and only if $\liminf x_n=\limsup x_n$, the limit being this common value.
+\end{essthm}
+
+\esssection{Cauchy sequences}
+
+\begin{essdef}[3]{Cauchy sequence}{sequences:def:cauchy}
+$(x_n)$ is Cauchy if for every $\eps>0$ there is $N$ with $\abs{x_m-x_n}<\eps$
+for all $m,n\ge N$.
+\end{essdef}
+
+\begin{essthm}[3]{Cauchy criterion}{sequences:thm:cauchy}
+A sequence of real numbers converges if and only if it is Cauchy.
+\end{essthm}
+
+\begin{essproof}[3]{Bounded, a convergent subsequence, then all}{sequences:thm:cauchy}
+Convergent sequences are Cauchy by the triangle inequality with $\frac\eps2$.
+Conversely: \emph{Step 1.} A Cauchy sequence is bounded ($\eps=1$).
+\emph{Step 2.} By Bolzano--Weierstrass, $x_{n_k}\to x$. \emph{Step 3.} For
+$n\ge N$, $\abs{x_n-x}\le\abs{x_n-x_{n_k}}+\abs{x_{n_k}-x}<\eps$ with $n_k\ge N$
+and $k$ large.
+\end{essproof}
+
+\begin{essthm}[3]{Contractive sequences}{sequences:prop:contractive}
+If $\abs{x_{n+2}-x_{n+1}}\le c\abs{x_{n+1}-x_n}$ for all $n$, with $0\le c<1$,
+then $(x_n)$ is Cauchy, hence converges, and its limit $x$ satisfies
+$\abs{x_n-x}\le\frac{c^{n-1}}{1-c}\abs{x_2-x_1}$ (telescope and sum the
+geometric bound $c^{k-1}\abs{x_2-x_1}$).
+\end{essthm}
+
+\begin{esspitfall}
+\begin{tight}
+  \item $\abs{x_{n+1}-x_n}\to0$ does not make a sequence Cauchy: $\sqrt n$
+        (\exr{sequences:exr:not-cauchy}).
+  \item In $\Q$ the monotone convergence theorem, Bolzano--Weierstrass
+        and the Cauchy criterion all fail: the Babylonian sequence for
+        $\sqrt2$ is a decreasing Cauchy sequence of rationals with no rational
+        limit. In an Archimedean ordered field these properties are
+        equivalent to the least upper bound property.
+\end{tight}
+\end{esspitfall}
+
+\esssection{Exercises}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{sequences:exr:by-definition}: limits from the definition,
+        such as $\frac{3n^2+1}{n^2+5}\to3$ and $\sqrt{n+1}-\sqrt n\to0$
+        (\stars{3}).
+  \item \exr{sequences:exr:abs-sqrt}: $x_n\to x$ implies $\abs{x_n}\to\abs
+        x$, not conversely; $\sqrt{x_n}\to\sqrt x$ for $x_n\ge0$ (\stars{2}).
+  \item \exr{sequences:exr:cesaro-rate}: for $x_1>0$ and
+        $x_{n+1}=\frac{x_n}{1+x_n^2}$,
+        $\sqrt n\,x_n\to\frac1{\sqrt2}$, by Ces\`aro applied to
+        $\frac1{x_n^2}$ (\stars{2}).
+  \item \exr{sequences:exr:recursive}: $x_{n+1}=\sqrt{2+x_n}$, $x_1=\sqrt2$,
+        increases to $2$ (\stars{3}).
+  \item \exr{sequences:exr:golden}: $x_{n+1}=1+\frac1{x_n}$, $x_1=1$: the odd
+        terms increase, the even terms decrease, and $x_n\to\frac{1+\sqrt5}2$
+        (\stars{2}).
+  \item \exr{sequences:exr:ratio}: if $x_n>0$ and $\frac{x_{n+1}}{x_n}\to L<1$,
+        then $x_n\to0$; so $\frac{a^n}{n!}\to0$ and $\frac{n!}{n^n}\to0$; if
+        $L>1$, $x_n\to\infty$ (\stars{2}).
+  \item \exr{sequences:exr:peaks}: every sequence has a monotone
+        subsequence; a second proof of Bolzano--Weierstrass (\stars{2}).
+  \item \exr{sequences:exr:limsup-sum}: $\limsup(x_n+y_n)\le\limsup x_n+
+        \limsup y_n$, strict for $x_n=(-1)^n=-y_n$, with equality if
+        $(y_n)$ converges (\stars{1}).
+  \item \exr{sequences:exr:subseq-limits}: every point of $[0,1]$ is a
+        subsequential limit of an enumeration $(r_n)$ of $\Q\cap[0,1]$, so
+        $\limsup r_n=1$ and $\liminf r_n=0$ (\stars{1}).
+  \item \exr{sequences:exr:fixed-point}: a contraction of $\R$ has a unique
+        fixed point, the limit of every iteration $x_{n+1}=f(x_n)$
+        (\stars{3}).
+  \item \exr{sequences:exr:mct-lub}: in an ordered field, monotone
+        convergence implies the Archimedean and least upper bound
+        properties (\stars{1}).
+  \item \exr{sequences:exr:not-cauchy}: $x_n=\sqrt n$ has $x_{n+1}-x_n\to0$
+        but is unbounded, hence not Cauchy (\stars{2}).
+\end{tight}
+\end{essexercises}

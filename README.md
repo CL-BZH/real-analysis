@@ -31,6 +31,12 @@ of the series.
   differently and what to watch for, and it deals with the textbook's
   exercises. Sasane solves all his exercises, so that guide points to his
   solutions; Abbott gives none, so that guide solves his exercises in full.
+- **The Essentials** (`book/essentials.tex`), a revision volume: for each
+  chapter of the book, the definitions, statements, methods, proofs worth
+  knowing, classic examples, pitfalls and typical exercises, ranked by
+  stars (0 to 3), without the full proofs. Every box can be read on its
+  own; its corner gives the number and page of the result in the book.
+  Appendix A has no Essentials.
 
 **Prerequisites.** None beyond school algebra and the language of sets and
 functions. This is the foundation of the series: the other books
@@ -49,6 +55,7 @@ The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
 - [the book](https://github.com/CL-BZH/real-analysis/releases/download/latest/Real_Analysis.pdf)
 - [solutions to the exercises](https://github.com/CL-BZH/real-analysis/releases/download/latest/Real_Analysis_Solutions.pdf)
+- [the Essentials](https://github.com/CL-BZH/real-analysis/releases/download/latest/Real_Analysis_Essentials.pdf) (revision volume)
 - [reading guide to Sasane](https://github.com/CL-BZH/real-analysis/releases/download/latest/Guide_Sasane.pdf)
 - [reading guide to Abbott](https://github.com/CL-BZH/real-analysis/releases/download/latest/Guide_Abbott.pdf)
 
@@ -90,13 +97,20 @@ book/
   chapters/           one file per chapter
   solutions.tex       the solutions volume
   solutions/          one file of solutions per chapter
+  essentials.tex      the Essentials (revision volume)
+  essentials/         one file per chapter
+  figures/            figure data written by the scripts in tools/
 guides/               the reading guides
 tex/                  packages and macros shared by all documents
 tools/                scripts that compute the data of figures
 STYLE.md              conventions
 ```
 
-Build with `make` in `book/` (and `make solutions` for the solutions).
+Build with `make` in `book/` (`make solutions` for the solutions volume,
+`make essentials` for the Essentials; both read their numbers from
+`book/main.aux`). The figure data in `book/figures/` are produced by the
+scripts in `tools/` (`python3 tools/sequences_data.py`, run from the
+repository root) and committed; CI checks that they are up to date.
 
 ## Conventions
 

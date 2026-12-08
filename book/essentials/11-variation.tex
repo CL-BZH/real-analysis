@@ -1,0 +1,161 @@
+% Essentials of Chapter 11: Bounded Variation and the
+% Riemann--Stieltjes Integral
+\esschapter{ch:variation}{Bounded Variation and the Riemann--Stieltjes
+Integral}{The total variation measures how far a function travels up and
+down. Functions of bounded variation are exactly the differences of two
+increasing functions (Jordan), so they are integrable, have one-sided
+limits and countably many jumps; a graph has finite length exactly when
+the function has bounded variation. The Riemann--Stieltjes integral $\int
+f\dd\alpha$ weights $[a,b]$ by the increments of $\alpha$; it turns sums and
+ordinary integrals into one formula, as probability distributions need.}
+
+\esssection{Functions of bounded variation}
+
+\begin{essdef}[3]{Total variation}{variation:def:variation}
+For $f\colon[a,b]\to\R$ and a partition $P$ of $[a,b]$, with $\Delta f_k=f(x_k)-
+f(x_{k-1})$, let $V(f,P)=\sum_k\abs{\Delta f_k}$; the total variation is $\TV
+abf=
+\sup_PV(f,P)\in[0,\infty]$, and $f$ is of bounded variation if it is finite.
+Adding points to $P$ can only increase $V(f,P)$.
+\end{essdef}
+
+\begin{essex}[3]{Variation}{variation:ex:examples}
+A monotone $f$ has $\TV abf=\abs{f(b)-f(a)}$; an $L$-Lipschitz $f$ has
+$\TV abf\le
+L(b-a)$; Dirichlet's function has infinite variation on every interval.
+$f(x)=x\sin\frac1x$, $f(0)=0$, is continuous on $[0,1]$ but not of bounded
+variation: at $x_k=\frac1{(k+\frac12)\pi}$ it takes the values $\pm x_k$, so
+$V(f,P)\ge\frac1{2\pi}\sum_{k<n}\frac1k\to\infty$.
+\end{essex}
+
+\begin{essthm}[2]{Properties of the variation}{variation:prop:properties}
+If $f,g$ have bounded variation on $[a,b]$: $\abs{f(x)}\le\abs{f(a)}+\TV abf$;
+$f+g$
+and $cf$ have bounded variation, with $\TV ab{f+g}\le\TV abf+\TV abg$ and
+$\TV ab{cf}=\abs c\TV abf$; and $\TV abf=\TV acf+\TV cbf$ for $a<c<b$.
+\end{essthm}
+
+\begin{essthm}[3]{Jordan decomposition}{variation:thm:jordan}
+$f\colon[a,b]\to\R$ has bounded variation if and only if $f=g-h$ with $g,h$
+increasing; one can take $g(a)=0$, $g(x)=\TV axf$ for $x>a$, and $h=g-f$. Hence
+a function of
+bounded variation is Riemann integrable, has one-sided limits everywhere,
+and has at most countably many discontinuities
+(\bk{variation:cor:regularity}).
+\end{essthm}
+
+\begin{essproof}[2]{The variation function is increasing, and so is $g-f$}{variation:thm:jordan}
+If $f=g-h$, each $V(f,P)\le(g(b)-g(a))+(h(b)-h(a))$. Conversely, for $x<y$,
+additivity gives $g(y)-g(x)=\TV xyf\ge\abs{f(y)-f(x)}$, so $g$ and $h=g-f$
+increase.
+\end{essproof}
+
+\begin{essthm}[2]{Variation of a $C^1$ function}{variation:thm:c1}
+If $f$ is $C^1$ on $[a,b]$, then $\TV abf=\int_a^b\abs{f'}$.
+\end{essthm}
+
+\begin{essdef}[2]{Arc length of a graph}{variation:def:length}
+The length of the graph of $f$ on $[a,b]$ is the supremum over partitions of
+the lengths $\sum_k\sqrt{\Delta x_k^2+\Delta f_k^2}$ of inscribed polygons. It
+is
+finite (the graph is rectifiable) if and only if $f$ has bounded variation,
+and equals $\int_a^b\sqrt{1+f'^2}$ for $f$ of class $C^1$
+(\bk{variation:prop:length}).
+\end{essdef}
+
+\esssection{The Riemann--Stieltjes integral}
+
+\begin{essdef}[3]{Riemann--Stieltjes integral}{variation:def:stieltjes}
+Let $\alpha$ be increasing and $f$ bounded on $[a,b]$. For a partition $P$, with
+$\Delta\alpha_k=\alpha(x_k)-\alpha(x_{k-1})$, $m_k=\inf_{I_k}f$ and
+$M_k=\sup_{I_k}f$, let
+$\Lsum(f,\alpha,P)=\sum_km_k\Delta\alpha_k$ and
+$\Usum(f,\alpha,P)=\sum_kM_k\Delta\alpha_k$; $f$ is
+$\alpha$-integrable if $\sup_P\Lsum=\inf_P\Usum=\int_a^bf\dd\alpha$. For
+$\alpha(x)=x$ this is
+the Riemann integral. For $\alpha$ of bounded variation and $f$ continuous,
+$\int_a^bf\dd\alpha=\int f\dd\alpha_1-\int f\dd\alpha_2$ for any decomposition
+$\alpha=\alpha_1-\alpha_2$
+into increasing functions (\bk{variation:def:bv-integrator}).
+\end{essdef}
+
+\begin{essthm}[3]{Existence as a limit of sums}{variation:thm:continuous}
+If $\alpha$ is increasing and $f$ continuous on $[a,b]$, $\int_a^bf\dd\alpha$
+exists, and the sums $\sum_kf(t_k)\Delta\alpha_k$ tend to it as the mesh tends
+to $0$. The same holds for $\alpha$ of bounded variation
+(\bk{variation:lem:bv-sums}).
+\end{essthm}
+
+\begin{essthm}[3]{Properties of the Stieltjes integral}{variation:thm:properties}
+For $f$ continuous and $\alpha$ of bounded variation on $[a,b]$:
+$\int f\dd\alpha$
+is linear in $f$ and in $\alpha$, and additive over intervals;
+$\abs{\int_a^bf\dd\alpha}\le\max\abs f\cdot\TV ab\alpha$; if $\alpha$ is $C^1$,
+$\int_a^bf\dd\alpha
+=\int_a^bf\alpha'$; and for a unit jump $\alpha=\ind_{[c,b]}$, $a<c\le b$,
+$\int_a^bf\dd\alpha=f(c)$.
+\end{essthm}
+
+\begin{essex}[3]{Sums as integrals}{variation:ex:sums}
+Let $f$ be continuous on $[a,b]$ and $\alpha$ a right-continuous step function
+with jumps $p_i$ at $c_1<\dots<c_m$ in $(a,b]$, that is
+$\alpha=\alpha(a)+\sum_ip_i
+\ind_{[c_i,b]}$. Then $\int_a^bf\dd\alpha=\sum_ip_if(c_i)$; with a $C^1$ part
+added, the
+integral combines a sum and an ordinary integral. For a distribution
+function $F$, $\int g\dd F$ is the expectation of $g(X)$: one formula for
+discrete, continuous and mixed distributions.
+\end{essex}
+
+\begin{essthm}[2]{Integration by parts}{variation:thm:parts}
+If $f$ and $\alpha$ are continuous and of bounded variation on $[a,b]$, then
+$\int_a^bf\dd\alpha+\int_a^b\alpha\dd f=f(b)\alpha(b)-f(a)\alpha(a)$.
+\end{essthm}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Continuity does not give bounded variation ($x\sin\frac1x$), nor
+        does differentiability: $x^2\sin\frac1{x^2}$ is differentiable on
+        $[0,1]$ without bounded variation (\exr{variation:exr:not-bv}).
+  \item An integrand that jumps where the integrator jumps may fail to be
+        integrable: for $f=\alpha=\ind_{[1/2,1]}$ on $[0,1]$,
+        $\Usum(f,\alpha,P)-
+        \Lsum(f,\alpha,P)\ge1$ for every $P$ (\exr{variation:exr:monotone}).
+\end{tight}
+\end{esspitfall}
+
+\esssection{Exercises}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{variation:exr:compute}: $\TV{-1}2{x^2}=5$, $\TV{-1}1{\sgn}=2$,
+        $\TV0{2\pi}{\sin}=4$; Thomae's function is not of bounded variation
+        (\stars{3}).
+  \item \exr{variation:exr:not-bv}: $x^2\sin\frac1x$ is of bounded variation,
+        $x^2\sin\frac1{x^2}$ is not (\stars{2}).
+  \item \exr{variation:exr:products}: products, and quotients by functions
+        bounded away from $0$, have bounded variation (\stars{2}).
+  \item \exr{variation:exr:continuity}: for continuous $f$ of bounded
+        variation, $x\mapsto\TV axf$ is continuous, so $f$ is a difference of
+        continuous increasing functions (\stars{2}).
+  \item \exr{variation:exr:catenary}: the graph of $\cosh$ on $[0,a]$ has
+        length $\sinh a$ (\stars{2}).
+  \item \exr{variation:exr:floor}: for $f$ continuous on $[0,n]$,
+        $\int_0^nf\dd\floor x=\sum_{k=1}^nf(k)$ (\stars{3}).
+  \item \exr{variation:exr:change}: $\int_0^1x\dd(x^2)=\frac23$, $\int_0^2x^2\dd
+        \floor x=5$, and integration by parts checked (\stars{2}).
+  \item \exr{variation:exr:abel}: with $A(t)=\sum_{n\le t}a_n$ and $f$ of class
+        $C^1$ on $[1,N]$,
+        $\sum_{n\le N}a_nf(n)=A(N)f(N)-\int_1^NA(t)f'(t)\dd t$; so
+        $\sum_{n\le N}\frac1n=\log N+1-\int_1^N\frac{t-\floor t}{t^2}\dd t$
+        (\stars{2}).
+  \item \exr{variation:exr:expectation}: for
+        $F(x)=\frac x2+\frac12\ind_{[1/2,1]}$,
+        $\int_0^1x\dd F=\frac12$ and $\int_0^1x^2\dd F=\frac7{24}$, the first
+        two moments
+        of a mixed distribution (\stars{2}).
+  \item \exr{variation:exr:monotone}: increasing integrands against
+        continuous increasing integrators are integrable; not when both
+        jump at the same point (\stars{1}).
+\end{tight}
+\end{essexercises}

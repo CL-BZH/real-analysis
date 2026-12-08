@@ -1,0 +1,299 @@
+% Essentials of Chapter 4: Series
+\esschapter{ch:series}{Series}{A series is the sequence of its partial
+sums. Convergence forces $a_n\to0$, but not conversely (harmonic series).
+For non-negative terms, convergence means bounded partial sums, decided by
+comparison with geometric series and $p$-series, by the ratio, root and
+condensation tests. Absolute convergence implies convergence and allows any
+rearrangement; conditionally convergent series, such as alternating ones,
+can be rearranged to any sum. Summable families are sums without an order,
+which can be cut into blocks at will.}
+
+\esssection{Convergence}
+
+\begin{essdef}[3]{Series}{series:def:series}
+The series $\sum a_n$ is the sequence of partial sums $s_n=a_1+\dots+a_n$.
+It converges if $(s_n)$ converges, to a real number $S=\sum_{n=1}^\infty a_n$,
+its sum; otherwise it diverges.
+\end{essdef}
+
+\begin{essthm}[3]{Geometric series}{series:prop:geometric}
+For $\abs r<1$, $\sum_{n\ge0}r^n$ converges and
+$\sum_{n=0}^\infty r^n=\frac1{1-r}$;
+for $\abs r\ge1$ it diverges. (The partial sums are $\frac{1-r^{n+1}}{1-r}$.)
+\end{essthm}
+
+\begin{essthm}[2]{Cauchy criterion for series}{series:thm:cauchy}
+$\sum a_n$ converges if and only if for every $\eps>0$ there is $N$ with
+$\abs{a_{m+1}+\dots+a_n}<\eps$ for all $n>m\ge N$.
+\end{essthm}
+
+\begin{essthm}[3]{Term test}{series:thm:term-test}
+If $\sum a_n$ converges, then $a_n\to0$ (as $a_n=s_n-s_{n-1}$).
+Convergent series can be added and multiplied by constants term by term
+(\bk{series:prop:linear}).
+\end{essthm}
+
+\begin{essex}[3]{The harmonic series}{series:ex:harmonic}
+$\sum\frac1n$ diverges although $\frac1n\to0$: the blocks
+$\frac1{2^{j-1}+1}+\dots+
+\frac1{2^j}$ have $2^{j-1}$ terms, each at least $\frac1{2^j}$, so each block is
+at
+least $\frac12$, and $s_{2^k}\ge1+\frac k2$.
+\end{essex}
+
+\begin{esspitfall}
+The term test only detects divergence: $a_n\to0$ is necessary, far from
+sufficient, as the harmonic series shows.
+\end{esspitfall}
+
+\esssection{Series of non-negative terms}
+
+\begin{essthm}[3]{Series of non-negative terms}{}
+If $a_n\ge0$ for all $n$, the partial sums increase, so $\sum a_n$ converges if
+and only if its partial sums are bounded; otherwise it tends to $\infty$
+(monotone convergence). All the tests of this section rest on this.
+\end{essthm}
+
+\begin{essthm}[3]{Comparison test}{series:thm:comparison}
+Let $0\le a_n\le b_n$ for all $n$ from some point on. If $\sum b_n$
+converges, so does $\sum a_n$; if $\sum a_n$ diverges, so does $\sum b_n$. If
+$a_n\ge0$, $b_n>0$ and $\frac{a_n}{b_n}\to L\in(0,\infty)$, the two series
+converge or diverge together (\bk{series:cor:limit-comparison}); more
+generally, if $b_n>0$ and $\frac{a_n}{b_n}\to1$, the series converge or
+diverge together (\bk{elementary:thm:equivalent-tests}).
+\end{essthm}
+
+\begin{essthm}[2]{Cauchy condensation test}{series:thm:condensation}
+If $(a_n)$ is decreasing and $a_n\ge0$, then $\sum a_n$ converges if and only
+if $\sum_{k\ge0}2^ka_{2^k}$ converges.
+\end{essthm}
+
+\begin{essproof}[1]{Blocks of length $2^k$}{series:thm:condensation}
+Let $s_n=a_1+\dots+a_n$ and $t_k=a_1+2a_2+4a_4+\dots+2^ka_{2^k}$; both increase,
+so it suffices to compare their bounds. \emph{Step 1.} Grouping
+$a_1+(a_2+a_3)+(a_4+\dots+a_7)+\cdots$ and bounding each term by the first of
+its block gives $s_{2^{k+1}-1}\le t_k$. \emph{Step 2.} Grouping in blocks
+ending at powers of $2$ and bounding by the last term gives $s_{2^k}\ge
+\frac12t_k$. \emph{Step 3.} So one sequence is bounded if and only if the
+other is.
+\end{essproof}
+
+\begin{essthm}[3]{$p$-series}{series:cor:p-series}
+$\sum\frac1{n^p}$ converges if and only if $p>1$ (by condensation:
+$2^k2^{-kp}=(2^{1-p})^k$ is geometric). The book proves it for rational $p$,
+and it holds for real $p$ once real powers are defined
+(Chapter~\bk{ch:elementary}).
+\end{essthm}
+
+\begin{essthm}[3]{Root and ratio tests}{series:thm:ratio}
+Let $\alpha=\limsup\abs{a_n}^{1/n}$. If $\alpha<1$, $\sum\abs{a_n}$ converges;
+if
+$\alpha>1$, $\sum a_n$ diverges (\bk{series:thm:root}). For $a_n\ne0$: if
+$\limsup\abs{\frac{a_{n+1}}{a_n}}<1$, $\sum\abs{a_n}$ converges; if
+$\abs{\frac{a_{n+1}}{a_n}}\ge1$ from some point on (for instance if
+$\liminf>1$),
+$\sum a_n$ diverges. With limit $1$ both tests are inconclusive: $\alpha=1$
+for both $\sum\frac1n$ (divergent) and $\sum\frac1{n^2}$ (convergent).
+\end{essthm}
+
+\begin{essproof}[2]{Compare with a geometric series}{series:thm:ratio}
+Choose $q$ with $\limsup\abs{a_{n+1}/a_n}<q<1$; then
+$\abs{a_{n+1}}\le q\abs{a_n}$
+for $n\ge N$, so $\abs{a_n}\le\abs{a_N}q^{n-N}$, and compare. In the other case
+$\abs{a_n}\ge\abs{a_N}>0$, so $a_n\not\to0$.
+\end{essproof}
+
+\begin{essex}[2]{Using the tests}{series:ex:tests}
+$\sum\frac{n^3}{2^n}$ converges (ratio $\to\frac12$); $\sum\frac{\abs x^n}{n!}$
+converges
+for every $x$ (ratio $\frac{\abs x}{n+1}\to0$); $\sum\frac n{n^2+1}$ diverges
+(limit
+comparison with $\sum\frac1n$).
+\end{essex}
+
+\begin{essthm}[3]{$e$ as a series}{series:prop:e}
+$e=\sum_{k=0}^\infty\frac1{k!}$, and
+$0<e-\sum_{k=0}^n\frac1{k!}<\frac1{n\cdot n!}$ for
+$n\ge1$. Hence $e$ is irrational (\bk{series:thm:e-irrational}): if
+$e=\frac pq$,
+$q!\bigl(e-\sum_{k\le q}\frac1{k!}\bigr)$ would be an integer in $(0,1)$.
+\end{essthm}
+
+\esssection{Absolute and conditional convergence}
+
+\begin{essdef}[3]{Absolute convergence}{series:def:absolute}
+$\sum a_n$ converges absolutely if $\sum\abs{a_n}$ converges, and
+conditionally if it converges but not absolutely.
+\end{essdef}
+
+\begin{essthm}[3]{Absolute convergence implies convergence}{series:thm:absolute}
+If $\sum\abs{a_n}$ converges, so does $\sum a_n$, and
+$\abs{\sum_{n=1}^\infty a_n}\le
+\sum_{n=1}^\infty\abs{a_n}$ (by the Cauchy criterion and the triangle
+inequality).
+\end{essthm}
+
+\begin{essthm}[3]{Alternating series test}{series:thm:alternating}
+Let $(a_n)$ be decreasing with $a_n\to0$. Then $\sum(-1)^{n+1}a_n$ converges,
+and its sum $S$ satisfies $\abs{S-s_n}\le a_{n+1}$ for every $n$, where $s_n=
+\sum_{k=1}^n(-1)^{k+1}a_k$.
+\end{essthm}
+
+\begin{essproof}[3]{Even and odd partial sums are adjacent}{series:thm:alternating}
+\emph{Step 1.} $s_{2n+2}-s_{2n}=a_{2n+1}-a_{2n+2}\ge0$ and $s_{2n+1}-s_{2n-1}
+\le0$. \emph{Step 2.} $s_{2n+1}-s_{2n}=a_{2n+1}\ge0$ tends to $0$, so both
+converge to the same limit $S$. \emph{Step 3.} $S$ lies between any two
+consecutive partial sums, so $\abs{S-s_n}\le a_{n+1}$.
+\end{essproof}
+
+\begin{essex}[3]{Conditional convergence}{series:ex:alt-harmonic}
+$\sum\frac{(-1)^{n+1}}n$ converges (its sum is $\log2$,
+\bk{function-series:ex:log2}),
+but not absolutely.
+\end{essex}
+
+\begin{essmethod}[3]{decide whether $\sum a_n$ converges}
+\begin{steps}
+  \item If $a_n\not\to0$, the series diverges.
+  \item If $a_n\ge0$ (from some point on): compare with a geometric or a
+        $p$-series, directly or through an equivalent
+        (\bk{elementary:thm:equivalent-tests}); try the ratio or root test
+        for factorials and $n$-th powers; condensation or the integral test
+        (\bk{integral:thm:integral-test}) for decreasing terms.
+  \item If the signs vary: test absolute convergence first; otherwise the
+        alternating series test, or Dirichlet's test (summation by parts,
+        \exr{series:exr:dirichlet}). Equivalents may not be used for terms
+        that change sign (pitfall after \bk{elementary:ex:equivalent-tests}).
+\end{steps}
+\end{essmethod}
+
+\esssection{Rearrangements and products}
+
+\begin{essthm}[3]{Rearranging absolutely convergent series}{series:thm:rearrange-absolute}
+If $\sum a_n$ converges absolutely, then for every bijection $f\colon\N\to\N$
+the rearrangement $\sum_ka_{f(k)}$ converges absolutely, with the same sum.
+\end{essthm}
+
+\begin{essproof}[2]{Wait until $a_1,\dots,a_N$ have appeared}{series:thm:rearrange-absolute}
+Let $S=\sum a_j$, $s_n=\sum_{j\le n}a_j$ and $t_m=\sum_{k\le m}a_{f(k)}$.
+\emph{Step 1.} Partial sums of $\sum\abs{a_{f(k)}}$ are bounded by
+$\sum\abs{a_j}$.
+\emph{Step 2.} Choose $N$ with $\sum_{j>N}\abs{a_j}<\frac\eps2$, so
+$\abs{S-s_N}<\frac\eps2$.
+\emph{Step 3.} Once $m\ge\max f^{-1}(\{1,\dots,N\})$, $t_m-s_N$ is a sum of
+distinct
+$a_j$ with $j>N$, so $\abs{t_m-s_N}<\frac\eps2$ and $\abs{t_m-S}<\eps$.
+\end{essproof}
+
+\begin{essthm}[2]{Riemann's rearrangement theorem}{series:thm:riemann}
+If $\sum a_n$ converges conditionally, then for every $T\in\R$ some
+rearrangement converges to $T$: the positive and the negative terms form
+two divergent series with terms tending to $0$; take positive terms until
+the total exceeds $T$, then negative ones until it is $\le T$, and so on.
+\end{essthm}
+
+\begin{essthm}[2]{Cauchy product}{series:thm:cauchy-product}
+If $\sum_{n\ge0}a_n$ and $\sum_{n\ge0}b_n$ converge absolutely, with sums $A$
+and $B$, then $c_n=\sum_{i=0}^na_ib_{n-i}$ gives an absolutely convergent
+series with $\sum_{n=0}^\infty c_n=AB$.
+\end{essthm}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Without absolute convergence the Cauchy product can diverge:
+        $a_n=b_n=\frac{(-1)^n}{\sqrt{n+1}}$
+        (\exr{series:exr:cauchy-product-fails}).
+  \item Rearranging a conditionally convergent series can change its sum:
+        $1+\frac13-\frac12+\frac15+\frac17-\frac14+\cdots=\frac32\log2$
+        (\exr{series:exr:rearrange}).
+\end{tight}
+\end{esspitfall}
+
+\esssection{Summable families}
+
+\begin{essdef}[2]{Sum of a family}{series:def:family-sum}
+For $u_i\in[0,\infty]$, $i\in I$,
+$\sum_{i\in I}u_i=\sup\{\sum_{i\in J}u_i:J\subseteq I$
+finite$\}\in[0,\infty]$; if it is finite, only countably many $u_i$ are
+non-zero (\bk{series:prop:countable-support}). A real family is summable if
+$\sum_I\abs{u_i}<\infty$, and then $\sum_Iu_i=\sum_Iu_i^+-\sum_Iu_i^-$, with
+$u^+=\max(u,0)$ and $u^-=\max(-u,0)$
+(\bk{series:def:summable}).
+\end{essdef}
+
+\begin{essthm}[2]{Summable means absolutely convergent}{series:cor:summable}
+For $I$ countably infinite and any bijection $\varphi\colon\N\to I$: for
+$u_i\ge0$, $\sum_Iu_i=\sum_nu_{\varphi(n)}$ in $[0,\infty]$
+(\bk{series:thm:enumeration}); a real family is summable if and only if
+$\sum_nu_{\varphi(n)}$ converges absolutely, and then the sums agree for every
+enumeration.
+\end{essthm}
+
+\begin{essthm}[3]{Summing by blocks}{series:thm:blocks}
+Let $I$ be the disjoint union of sets $I_k$, $k\in K$. For $u_i\in[0,\infty]$,
+$\sum_Iu_i=\sum_k\sum_{I_k}u_i$. If $(u_i)$ is summable, each block is
+summable, the block sums are summable, and the same equality holds. For a
+double sequence (\bk{series:cor:double}): non-negative terms can be summed
+in either order; if $\sum_m\sum_n\abs{a_{mn}}<\infty$, rows, columns and
+diagonals all give the same sum.
+\end{essthm}
+
+\begin{essex}[2]{Iterated sums of a non-summable family}{}
+With $a_{mm}=1$, $a_{m,m+1}=-1$ and $0$ elsewhere, every row sums to $0$,
+while the columns sum to $1,0,0,\dots$: summing rows first gives $0$,
+columns first gives $1$ (book, after \bk{series:cor:double}).
+\end{essex}
+
+\begin{essex}[1]{Sums over $\Z$}{series:ex:integers}
+The symmetric sums of $(\frac1n)_{n\in\Z\setminus\{0\}}$ are $0$, but the
+family is not summable, and $\sum_{n=-M}^{2M}\frac1n$ tends to $\log2$.
+\end{essex}
+
+\esssection{Exercises}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{series:exr:telescoping}: $\sum\frac1{n(n+1)}=1$, $\sum_{n\ge2}
+        \frac1{n^2-1}=\frac34$, so $\sum\frac1{n^2}\le2$ (\stars{3}).
+  \item \exr{series:exr:which}: the tests at work; $\sum\frac{n!}{n^n}$ and
+        $\sum(\frac n{n+1})^{n^2}$ converge (ratio and root $\to\frac1e$),
+        $\sum\frac{(-1)^n}{\sqrt n}$ converges conditionally,
+        $\sum\frac1{\sqrt{n(n+1)}}$ diverges (\stars{3}).
+  \item \exr{series:exr:root-ratio}: for $a_n>0$, $\limsup a_n^{1/n}\le\limsup
+        \frac{a_{n+1}}{a_n}$; for $a_n=2^{-n}$ ($n$ even), $3^{-n}$ ($n$ odd)
+        the root
+        test proves convergence but the ratio test does not (\stars{2}).
+  \item \exr{series:exr:squares}: absolute convergence of $\sum a_n$ gives
+        that of $\sum a_n^2$, but convergence alone does not
+        ($\sum\frac{(-1)^n}{\sqrt n}$); for $a_n,b_n\ge0$, $\sum a_nb_n$
+        converges if
+        $\sum a_n^2$, $\sum b_n^2$ do, so $\sum\frac{\sqrt{a_n}}n$ converges
+        when $\sum
+        a_n$ does (\stars{2}).
+  \item \exr{series:exr:dirichlet}: summation by parts and Dirichlet's test,
+        which contains the alternating series test (\stars{2}).
+  \item \exr{series:exr:tail}: $\frac1{n+1}<\sum_{k>n}\frac1{k^2}<\frac1n$
+        (\stars{2}).
+  \item \exr{series:exr:rearrange}: a rearrangement of the alternating
+        harmonic series with sum $\frac32$ of the original (\stars{2}).
+  \item \exr{series:exr:cauchy-product-fails}: the Cauchy square of
+        $\sum\frac{(-1)^n}{\sqrt{n+1}}$ diverges (\stars{1}).
+  \item \exr{series:exr:decimal}: every $x\in[0,1)$ is $\sum d_k10^{-k}$ with
+        digits $d_k$, and $x$ is rational if and only if its digits are
+        eventually periodic (\stars{1}).
+  \item \exr{series:exr:grouping}: brackets may be inserted in a convergent
+        series without changing the sum; $(1-1)+(1-1)+\cdots$ converges but
+        $1-1+1-\cdots$ does not; removing brackets is allowed if $a_n\to0$ and
+        the blocks have bounded length (\stars{2}).
+  \item \exr{series:exr:pairs}: $\sum_{m,n}\frac1{m^2n^2}=(\sum\frac1{n^2})^2$;
+        $(\frac1{(m+n)^s})$ is summable if and only if $s>2$; $\sum_{n\in\Z}
+        a^{\abs n}=\frac{1+a}{1-a}$ (\stars{2}).
+  \item \exr{series:exr:monotone}: if $u_i^{(k)}\in[0,\infty]$ increases to
+        $u_i$
+        for each $i$, then $\sum_Iu_i^{(k)}\to\sum_Iu_i$ (\stars{1}).
+  \item \exr{series:exr:tannery}: if $u_i^{(k)}\to u_i$ with
+        $\abs{u_i^{(k)}}\le v_i$,
+        $(v_i)$ summable, then $\sum_Iu_i^{(k)}\to\sum_Iu_i$ (Tannery); hence
+        $(1+\frac xk)^k\to\sum\frac{x^n}{n!}$ (\stars{1}).
+\end{tight}
+\end{essexercises}

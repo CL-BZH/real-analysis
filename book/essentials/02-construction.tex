@@ -1,0 +1,124 @@
+% Essentials of Chapter 2: Constructing the Real Numbers
+\esschapter{ch:construction}{Constructing the Real Numbers}{A real number
+is a Dedekind cut: a set of rationals closed downwards, with no largest
+element, neither empty nor all of $\Q$. Cuts ordered by inclusion are
+complete, because a union of cuts bounded above is a cut, and with the
+natural sum and product they form a complete ordered field. Any complete
+ordered field is isomorphic to it, by a unique isomorphism, so how $\R$ is
+built never matters again.}
+
+\esssection{Cuts}
+
+\begin{essdef}[2]{Cut}{construction:def:cut}
+A cut is a subset $A\subseteq\Q$ such that $A\ne\emptyset$ and $A\ne\Q$; if
+$a\in A$ and $r<a$ is rational, then $r\in A$; and $A$ has no largest
+element. $\R$ is the set of cuts, ordered by $A<B$ if $A\subsetneq B$
+(\bk{construction:def:order}).
+\end{essdef}
+
+\begin{essex}[2]{Rational and irrational cuts}{construction:ex:cuts}
+For $q\in\Q$, $q^*=\{r\in\Q:r<q\}$ is a cut, which does not contain $q$
+itself. The set $\{r\in\Q:r\le0\}\cup\{r\in\Q:r>0,\ r^2<2\}$ is a cut that
+is not of the form $q^*$: it is $\sqrt2$. A cut is some $q^*$ if and only
+if $\Q\setminus A$ has a least element (\exr{construction:exr:rational-cuts}).
+\end{essex}
+
+\begin{essthm}[1]{Elements and non-elements}{construction:lem:cut}
+Let $A$ be a cut. If $a\in A$ and $b\in\Q\setminus A$, then $a<b$; and for
+every rational $w>0$ there are $a\in A$ and $b\notin A$ with $b-a=w$ (climb
+the ladder $a_0+kw$ until it leaves $A$).
+\end{essthm}
+
+\begin{essthm}[3]{Completeness of the cuts}{construction:thm:complete}
+Cuts are totally ordered by $\subsetneq$ (\bk{construction:prop:total}).
+Every non-empty set $\mathcal A$ of cuts that is bounded above by a cut has
+a supremum, the union $S=\bigcup_{A\in\mathcal A}A$.
+\end{essthm}
+
+\begin{essproof}[2]{The union is a cut, and the least upper bound}{construction:thm:complete}
+\emph{Step 1.} $S$ is non-empty, contained in an upper bound $B\ne\Q$,
+closed downwards, and has no largest element since each $A\in\mathcal A$
+has none. \emph{Step 2.} $A\subseteq S$ for every $A$. \emph{Step 3.} If
+every $A\subseteq C$, then $S\subseteq C$.
+\end{essproof}
+
+\esssection{The field operations}
+
+\begin{essdef}[1]{Sum and product of cuts}{construction:def:addition}
+For cuts $A,B$: $A+B=\{a+b:a\in A,\ b\in B\}$, with zero $O=0^*$ and negative
+$-A=\{r\in\Q:-r-s\notin A$ for some rational $s>0\}$; these are cuts
+(\bk{construction:lem:add-cuts}). A cut is positive if $A>O$, that is, if it
+contains a positive rational (\bk{construction:lem:signs}). For positive
+cuts, $AB=\{p\in\Q:p<ab$ for some $a\in A$, $b\in B$ with $a,b>0\}$, a positive
+cut (\bk{construction:thm:multiplication}), with unit $I=1^*$. In general
+$AO=OA=O$ and, with $\abs A=A$ if $A\ge O$ and $\abs A=-A$ otherwise, $AB=\abs
+A\abs B$ if $A,B$ have the same sign and $AB=-(\abs A\abs B)$ otherwise
+(\bk{construction:def:product}).
+\end{essdef}
+
+\begin{essthm}[2]{The real numbers exist}{construction:thm:exists}
+The set $\R$ of cuts, with these operations and order, is a complete ordered
+field (\bk{construction:thm:addition}, \bk{construction:thm:multiplication},
+\bk{construction:prop:signs}). The inverse of a positive cut $A$ is
+$A^{-1}=\{p\in\Q:p\le0\}\cup\{p>0:$ some $b\notin A$ has $b<\frac1p\}$; like the
+negative, it needs a margin. The map $q\mapsto q^*$ is injective and preserves
+sums, products and order, so $\Q$ sits inside $\R$.
+\end{essthm}
+
+\begin{esspitfall}
+The naive negative $\{r\in\Q:-r\notin A\}$ is not always a cut: for $A=q^*$
+its complement in $\Q$ starts at $q$, so $-q$ is the largest element of the
+naive set. The margin $s>0$ in the definition of $-A$ removes it.
+\end{esspitfall}
+
+\esssection{Uniqueness}
+
+\begin{essdef}[1]{Isomorphism of ordered fields}{construction:def:iso}
+An isomorphism of ordered fields $F$, $G$ is a bijection $\psi\colon F\to G$
+with
+$\psi(x+y)=\psi(x)+\psi(y)$, $\psi(xy)=\psi(x)\psi(y)$ and
+$x<y\iff\psi(x)<\psi(y)$.
+Every ordered field $F$ contains a copy of $\Q$: with $n_F=1+\dots+1$ ($n$
+terms), $q_F=\frac{m_F}{n_F}$ for $q=\frac mn$ defines an injective map
+$\Q\to F$
+preserving sums, products and order (\bk{construction:lem:embedding}).
+\end{essdef}
+
+\begin{essthm}[2]{Uniqueness of $\R$}{construction:thm:unique}
+Let $F$ be a complete ordered field, and $q_F$ the copy in $F$ of a rational
+$q$. Then $\psi(x)=\{q\in\Q:q_F<x\}$ is an isomorphism of ordered fields from
+$F$ onto the field $\R$ of cuts, and it is the only one.
+\end{essthm}
+
+\begin{essproof}[1]{Send $x$ to the rationals below it}{construction:thm:unique}
+$F$ is Archimedean and $\Q$ is dense in it, since it is complete.
+\emph{Step 1.} $\psi(x)$ is a cut. \emph{Step 2.} $\psi$ preserves order:
+between $x<y$ there is a rational $q_F$. \emph{Step 3.} $\psi$ is onto: a cut
+$A$
+is $\psi(\sup_F\{a_F:a\in A\})$. \emph{Steps 4--5.} Sums, then products of
+positive elements, are preserved, by density. \emph{Step 6.} Any isomorphism
+$\chi$ sends $q_F$ to $q$, so $q<\chi(x)$ if and only if $q\in\psi(x)$; two
+reals
+with the same rationals below them are equal, so $\chi=\psi$.
+\end{essproof}
+
+\esssection{Exercises}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{construction:exr:rational-cuts}: a cut is of the form $q^*$ if
+        and only if $\Q\setminus A$ has a smallest element (\stars{2}).
+  \item \exr{construction:exr:sqrt2}: the cut $S$ of $\sqrt2$ satisfies
+        $SS=2^*$, directly from the definition of the product (\stars{1}).
+  \item \exr{construction:exr:archimedes}: for every cut $A$ there is
+        $n\in\N$ with $A<n^*$, without the Archimedean property of $\R$
+        (\stars{1}).
+  \item \exr{construction:exr:sup-cut}: a cut $A$, as a real number $x$,
+        satisfies $x=\sup A=\inf(\Q\setminus A)$ (\stars{2}).
+  \item \exr{construction:exr:automorphisms}: every field automorphism of
+        $\R$ preserves order, hence is the identity (\stars{1}).
+  \item \exr{construction:exr:non-archimedean}: in an ordered field with an
+        element $t$ above every $n_F$, $\{n_F\}$ is bounded with no supremum:
+        a non-Archimedean field is not complete (\stars{2}).
+\end{tight}
+\end{essexercises}
