@@ -21,19 +21,22 @@ uniformly if its partial sums do.
 \end{essdef}
 
 \begin{essex}[3]{$x^n$ on $[0,1]$}{function-series:ex:powers}
-$x^n\to0$ for $0\le x<1$ and $1^n=1$: the pointwise limit is discontinuous, so
+On $[0,1]$, $f_n(x)=x^n$ converges pointwise to $f$ with $f(x)=0$ for
+$0\le x<1$ and $f(1)=1$: the pointwise limit is discontinuous, so
 the convergence is not uniform on $[0,1]$; it is uniform on every $[0,r]$,
 $r<1$, since $\sup_{[0,r]}x^n=r^n\to0$.
 \end{essex}
 
 \begin{essthm}[2]{Cauchy criterion for uniform convergence}{function-series:thm:cauchy}
-A sequence of functions $f_n\colon A\to\R$ converges uniformly on $A$ if and
+A sequence of functions $f_n\colon A\to\R$, $A\subseteq\R$, converges
+uniformly on $A$ if and
 only if for every $\eps>0$ there is
 $N$ with $\abs{f_n(x)-f_m(x)}<\eps$ for all $m,n\ge N$ and all $x\in A$.
 \end{essthm}
 
 \begin{essthm}[3]{Uniform limits of continuous functions}{function-series:thm:continuity}
-Let $f_n,f\colon A\to\R$. If $f_n\to f$ uniformly on $A$ and each $f_n$ is
+Let $A\subseteq\R$ and $f_n,f\colon A\to\R$. If $f_n\to f$ uniformly on $A$
+and each $f_n$ is
 continuous at
 $c\in A$, then
 $f$ is continuous at $c$.
@@ -60,16 +63,19 @@ f_N(x)}+\abs{f_N(x)-f_N(c)}+\abs{f_N(c)-f(c)}<\eps$.
 \end{essmethod}
 
 \begin{essthm}[2]{Dini's theorem}{function-series:thm:dini}
-Let $K$ be compact, $f_n,f$ continuous on $K$, $f_n\to f$ pointwise, and
-$f_1\ge f_2\ge\cdots$ pointwise. Then $f_n\to f$ uniformly: the compact sets
+Let $K\subseteq\R$ be compact, $f_n,f$ continuous on $K$, $f_n\to f$
+pointwise on $K$, and
+$f_1\ge f_2\ge\cdots$ pointwise. Then $f_n\to f$ uniformly on $K$: the compact
+sets
 $\{f_n-f\ge\eps\}$ decrease to $\emptyset$, so one of them is empty. Each
 hypothesis is needed (\exr{function-series:exr:dini}). The same holds
 for increasing sequences $f_1\le f_2\le\cdots$.
 \end{essthm}
 
 \begin{essthm}[3]{Integrating a uniform limit}{function-series:thm:integral}
-If $f_n\in\Riem[a,b]$ and $f_n\to f$ uniformly on $[a,b]$, then $f\in\Riem[a,b]$
-and $\int_a^bf_n\to\int_a^bf$.
+Let $a<b$. If each $f_n$ is Riemann integrable on $[a,b]$
+($f_n\in\Riem[a,b]$) and $f_n\to f$ uniformly on $[a,b]$, then
+$f\in\Riem[a,b]$ and $\int_a^bf_n\to\int_a^bf$.
 \end{essthm}
 
 \begin{essex}[3]{Pointwise convergence is not enough}{function-series:ex:spikes}
@@ -80,21 +86,24 @@ pointwise on $[0,1]$, but $\int_0^1f_n=1$ for all $n$.
 \end{essex}
 
 \begin{essthm}[3]{Differentiating a limit}{function-series:thm:derivative}
-Let $f_n$ be differentiable on $[a,b]$, $f_n'\to g$ uniformly on $[a,b]$, and
-$(f_n(x_0))$ convergent for some $x_0$. Then $f_n\to f$ uniformly, $f$ is
-differentiable and $f'=g$.
+Let $a<b$, $f_n$ be differentiable on $[a,b]$, $f_n'\to g$ uniformly on
+$[a,b]$, and $(f_n(x_0))$ convergent for some $x_0\in[a,b]$. Then $(f_n)$
+converges uniformly on $[a,b]$ to a function $f$, which is
+differentiable with $f'=g$.
 \end{essthm}
 
 \begin{esspitfall}
-Uniform convergence of $f_n$ says nothing about derivatives: $\frac{x^n}n\to0$
-uniformly on $[0,1]$, but $f_n'(1)=1$ for all $n$. The derivatives must
+Uniform convergence of $f_n$ says nothing about derivatives:
+$f_n(x)=\frac{x^n}n\to0$ uniformly on $[0,1]$, but $f_n'(1)=1$ for all $n$. The
+derivatives must
 converge uniformly.
 \end{esspitfall}
 
 \esssection{Series of functions and power series}
 
 \begin{essthm}[3]{Weierstrass $M$-test}{function-series:thm:m-test}
-Let $f_n\colon A\to\R$. If $\abs{f_n(x)}\le M_n$ for all $x\in A$ and $\sum M_n$
+Let $A\subseteq\R$, $f_n\colon A\to\R$ and $M_n\in\R$. If
+$\abs{f_n(x)}\le M_n$ for all $x\in A$ and all $n$, and $\sum M_n$
 converges, then
 $\sum f_n$
 converges uniformly and absolutely on $A$. Applied to the partial sums, the
@@ -104,14 +113,17 @@ functions has a continuous sum and can be integrated term by term.
 
 \begin{essthm}[3]{Radius of convergence}{function-series:thm:radius}
 For a power series $\sum_{n\ge0}a_nx^n$, let $R=1/\limsup\abs{a_n}^{1/n}\in[0,
-\infty]$. The series converges absolutely for $\abs x<R$ and diverges for
+\infty]$ (with $\frac10=\infty$, $\frac1\infty=0$). The series converges
+absolutely for $\abs x<R$ and diverges for
 $\abs x>R$; it converges uniformly on $[-r,r]$ for every $r<R$, and its sum is
 continuous on $(-R,R)$. At $\pm R$ anything can happen.
 \end{essthm}
 
 \begin{essthm}[3]{Term-by-term differentiation}{function-series:thm:power-derivative}
-If $\sum a_nx^n$ has radius $R>0$ and $f$ is its sum on $(-R,R)$, the derived
-series $\sum na_nx^{n-1}$ has radius $R$, and $f'(x)=\sum_{n\ge1}na_nx^{n-1}$.
+If the power series $\sum_{n\ge0}a_nx^n$ has radius of convergence $R>0$ and
+$f$ is its sum on $(-R,R)$, the derived
+series $\sum na_nx^{n-1}$ has radius $R$, $f$ is differentiable on $(-R,R)$,
+and $f'(x)=\sum_{n\ge1}na_nx^{n-1}$.
 Hence $f$ is $C^\infty$ on $(-R,R)$ and $a_n=\frac{f^{(n)}(0)}{n!}$: the series
 is
 the Taylor series of its sum, and its coefficients are unique
@@ -119,13 +131,16 @@ the Taylor series of its sum, and its coefficients are unique
 \end{essthm}
 
 \begin{essthm}[2]{Abel's theorem}{function-series:thm:abel}
-If $\sum a_n$ converges, then $\sum a_nx^n$ converges uniformly on $[0,1]$; in
-particular $\lim_{x\to1^-}\sum a_nx^n=\sum a_n$ The proof uses summation by
+If the series $\sum_{n\ge0}a_n$ of real numbers converges, then the power
+series $\sum a_nx^n$ converges uniformly on $[0,1]$; in particular
+$\lim_{x\to1^-}\sum_{n=0}^\infty a_nx^n=\sum_{n=0}^\infty a_n$. The proof uses
+summation by
 parts (Abel's lemma).
 \end{essthm}
 
 \begin{essex}[3]{$\log2$ and $\frac\pi4$}{function-series:ex:log2}
-$L(x)=\sum_{n\ge1}\frac{(-1)^{n+1}}nx^n$ has radius $1$ and $L'(x)=\frac1{1+x}$;
+The power series $\sum_{n\ge1}\frac{(-1)^{n+1}}nx^n$ has radius $1$, and its
+sum $L(x)$, $\abs x<1$, has $L'(x)=\frac1{1+x}$;
 by Abel's theorem $1-\frac12+\frac13-\cdots=\lim_{x\to1^-}L(x)$, which is
 $\log2$
 since $L(x)=\log(1+x)$ (\bk{elementary:thm:log}).
@@ -149,15 +164,17 @@ In the same way $1-\frac13+\frac15-\cdots=\frac\pi4$
 \esssection{Approximation by polynomials}
 
 \begin{essdef}[2]{Bernstein polynomials}{function-series:def:bernstein}
-For $f\colon[0,1]\to\R$, $B_nf(x)=\sum_{k=0}^nf(\frac kn)p_{n,k}(x)$, with
+For $f\colon[0,1]\to\R$ and $n\in\N$, the Bernstein polynomial is
+$B_nf(x)=\sum_{k=0}^nf(\frac kn)p_{n,k}(x)$, with
 $p_{n,k}(x)=\binom nkx^k(1-x)^{n-k}$. They satisfy $\sum_kp_{n,k}=1$, $\sum_kk
 p_{n,k}=nx$ and $\sum_k(k-nx)^2p_{n,k}=nx(1-x)$
 (\bk{function-series:lem:bernstein}).
 \end{essdef}
 
 \begin{essthm}[3]{Weierstrass approximation theorem}{function-series:thm:weierstrass}
-Every continuous $f\colon[a,b]\to\R$ is the uniform limit of a sequence of
-polynomials; on $[0,1]$, $B_nf\to f$ uniformly.
+For $a<b$, every continuous $f\colon[a,b]\to\R$ is the uniform limit of a
+sequence of polynomials; on $[0,1]$, the Bernstein polynomials
+(\bk{function-series:def:bernstein}) satisfy $B_nf\to f$ uniformly.
 \end{essthm}
 
 \begin{essproof}[2]{Near terms by uniform continuity, far terms by the variance}{function-series:thm:weierstrass}
@@ -191,7 +208,8 @@ continuous on $\R$ ($M$-test) and differentiable at no point.
         (discontinuous
         limit) do not (\stars{3}).
   \item \exr{function-series:exr:products}: if $f_n\to f$ and $g_n\to g$
-        uniformly with $f,g$ bounded, then $f_ng_n\to fg$ uniformly; this fails
+        uniformly on a set $A$ with $f,g$ bounded, then $f_ng_n\to fg$
+        uniformly; this fails
         for $f_n=g_n=x+\frac1n$ on $\R$ (\stars{2}).
   \item \exr{function-series:exr:dini}: each hypothesis of Dini's theorem
         is needed (\stars{2}).
@@ -213,8 +231,8 @@ continuous on $\R$ ($M$-test) and differentiable at no point.
         sum near $0$ have the same coefficients (\stars{2}).
   \item \exr{function-series:exr:polynomials-R}: a uniform limit of
         polynomials on all of $\R$ is a polynomial (\stars{1}).
-  \item \exr{function-series:exr:moments}: a continuous function with all
-        moments $\int_0^1fx^n$ zero vanishes (\stars{2}).
+  \item \exr{function-series:exr:moments}: a continuous $f$ on $[0,1]$ with all
+        moments $\int_0^1f(x)x^n\dd x$, $n\ge0$, zero vanishes (\stars{2}).
   \item \exr{function-series:exr:arzela}: uniformly bounded, equi-Lipschitz
         sequences on $[a,b]$ have uniformly convergent subsequences (\stars{1}).
   \item \exr{function-series:exr:term-integration}: $\int_0^x\frac{\dd t}{1-t}=

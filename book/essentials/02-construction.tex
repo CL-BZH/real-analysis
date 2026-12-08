@@ -19,7 +19,7 @@ element. $\R$ is the set of cuts, ordered by $A<B$ if $A\subsetneq B$
 \begin{essex}[2]{Rational and irrational cuts}{construction:ex:cuts}
 For $q\in\Q$, $q^*=\{r\in\Q:r<q\}$ is a cut, which does not contain $q$
 itself. The set $\{r\in\Q:r\le0\}\cup\{r\in\Q:r>0,\ r^2<2\}$ is a cut that
-is not of the form $q^*$: it is $\sqrt2$. A cut is some $q^*$ if and only
+is not of the form $q^*$: it is $\sqrt2$. A cut $A$ is some $q^*$ if and only
 if $\Q\setminus A$ has a least element (\exr{construction:exr:rational-cuts}).
 \end{essex}
 
@@ -57,7 +57,9 @@ A\abs B$ if $A,B$ have the same sign and $AB=-(\abs A\abs B)$ otherwise
 \end{essdef}
 
 \begin{essthm}[2]{The real numbers exist}{construction:thm:exists}
-The set $\R$ of cuts, with these operations and order, is a complete ordered
+The set $\R$ of cuts, with the sum and product of
+\bk{construction:def:addition} and \bk{construction:def:product} and the
+order of \bk{construction:def:order}, is a complete ordered
 field (\bk{construction:thm:addition}, \bk{construction:thm:multiplication},
 \bk{construction:prop:signs}). The inverse of a positive cut $A$ is
 $A^{-1}=\{p\in\Q:p\le0\}\cup\{p>0:$ some $b\notin A$ has $b<\frac1p\}$; like the
@@ -66,7 +68,8 @@ sums, products and order, so $\Q$ sits inside $\R$.
 \end{essthm}
 
 \begin{esspitfall}
-The naive negative $\{r\in\Q:-r\notin A\}$ is not always a cut: for $A=q^*$
+The naive negative $\{r\in\Q:-r\notin A\}$ of a cut $A$ is not always a cut:
+for $A=q^*=\{r\in\Q:r<q\}$, $q\in\Q$,
 its complement in $\Q$ starts at $q$, so $-q$ is the largest element of the
 naive set. The margin $s>0$ in the definition of $-A$ removes it.
 \end{esspitfall}
@@ -106,7 +109,7 @@ with the same rationals below them are equal, so $\chi=\psi$.
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{construction:exr:rational-cuts}: a cut is of the form $q^*$ if
+  \item \exr{construction:exr:rational-cuts}: a cut $A$ is of the form $q^*$ if
         and only if $\Q\setminus A$ has a smallest element (\stars{2}).
   \item \exr{construction:exr:sqrt2}: the cut $S$ of $\sqrt2$ satisfies
         $SS=2^*$, directly from the definition of the product (\stars{1}).

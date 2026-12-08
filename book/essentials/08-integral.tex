@@ -12,38 +12,47 @@ are limits of integrals, and behave like series.}
 \esssection{Darboux sums and integrability}
 
 \begin{essdef}[3]{Lower and upper sums}{integral:def:darboux}
-Let $f\colon[a,b]\to\R$ be bounded. A partition $P$ is $a=x_0<x_1<\dots<x_n=
-b$, with $I_k=[x_{k-1},x_k]$, $\Delta x_k=x_k-x_{k-1}$, $m_k=\inf_{I_k}f$ and
+Let $a<b$ and $f\colon[a,b]\to\R$ be bounded. A partition $P$ of $[a,b]$ is
+$a=x_0<x_1<\dots<x_n=b$, with $I_k=[x_{k-1},x_k]$, $\Delta x_k=x_k-x_{k-1}$,
+$m_k=\inf_{I_k}f$ and
 $M_k=\sup_{I_k}f$; its mesh is $\max_k\Delta x_k$. The lower and upper sums are
 $\Lsum(f,P)=\sum_km_k\Delta x_k$ and $\Usum(f,P)=\sum_kM_k\Delta x_k$. Refining
 $P$
 raises $\Lsum$ and lowers $\Usum$, and $\Lsum(f,P_1)\le\Usum(f,P_2)$ for any two
-partitions (\bk{integral:lem:refinement}). On every set $J$, $\sup_Jf-\inf_Jf=
+partitions (\bk{integral:lem:refinement}). On every set $J\subseteq[a,b]$,
+$\sup_Jf-\inf_Jf=
 \sup\{\abs{f(x)-f(y)}:x,y\in J\}$ (\bk{integral:lem:oscillation}).
 \end{essdef}
 
 \begin{essdef}[3]{Riemann integrable}{integral:def:integrable}
-A bounded $f\colon[a,b]\to\R$ is integrable on $[a,b]$, $f\in\Riem[a,b]$, if its
-lower integral $\sup_P\Lsum(f,P)$ equals its upper integral $\inf_P\Usum(f,P)$;
+A bounded $f\colon[a,b]\to\R$, $a<b$, is (Riemann) integrable on $[a,b]$,
+$f\in\Riem[a,b]$, if its
+lower integral $\sup_P\Lsum(f,P)$ equals its upper integral $\inf_P\Usum(f,P)$,
+the lower and upper sums (\bk{integral:def:darboux}) being taken over all
+partitions $P$ of $[a,b]$;
 the common value is $\int_a^bf$. By convention $\int_b^af=-\int_a^bf$ and
 $\int_a^af=0$.
 \end{essdef}
 
 \begin{essthm}[3]{Riemann's criterion}{integral:thm:criterion}
-Let $f\colon[a,b]\to\R$ be bounded. Then $f\in\Riem[a,b]$ if and only if for
-every
-$\eps>0$ there is a partition $P$ with $\Usum(f,P)-\Lsum(f,P)<\eps$. Then
+Let $a<b$ and $f\colon[a,b]\to\R$ be bounded. Then $f$ is Riemann integrable
+on $[a,b]$ ($f\in\Riem[a,b]$) if and only if for every
+$\eps>0$ there is a partition $P$ of $[a,b]$ whose upper and lower sums
+(\bk{integral:def:darboux}) satisfy $\Usum(f,P)-\Lsum(f,P)<\eps$. Then
 $\Lsum(f,P)\le\int_a^bf\le\Usum(f,P)$ for every $P$.
 \end{essthm}
 
 \begin{essex}[3]{Dirichlet's function is not integrable}{integral:ex:dirichlet}
-For $D=\ind_\Q$ on $[0,1]$, every $I_k$ contains rationals and irrationals:
-$\Lsum(D,P)=0$ and $\Usum(D,P)=1$ for every $P$.
+For Dirichlet's function $D=\ind_\Q$ on $[0,1]$, every subinterval of every
+partition $P$ of $[0,1]$ contains rationals and irrationals:
+$\Lsum(D,P)=0$ and $\Usum(D,P)=1$ for every $P$, so $D$ is not Riemann
+integrable on $[0,1]$.
 \end{essex}
 
 \begin{essthm}[3]{Continuous and monotone functions are integrable}{integral:thm:continuous}
-Every continuous $f\colon[a,b]\to\R$ is integrable, and so is every monotone
-$f$ (\bk{integral:thm:monotone}).
+For $a<b$, every continuous $f\colon[a,b]\to\R$ is Riemann integrable on
+$[a,b]$, and so is every monotone
+$f\colon[a,b]\to\R$ (\bk{integral:thm:monotone}).
 \end{essthm}
 
 \begin{essproof}[3]{Uniform continuity; telescoping}{integral:thm:continuous}
@@ -69,23 +78,29 @@ points have $t\ge\frac\eps2$, which short intervals can isolate.
 \end{essex}
 
 \begin{essthm}[3]{Properties of the integral}{integral:thm:properties}
-For $f,g\in\Riem[a,b]$ and $k\in\R$: $\int(f+g)=\int f+\int g$ and
-$\int kf=k\int
-f$; if $f\le g$ then $\int f\le\int g$; $\abs f$ is integrable and
-$\abs{\int f}\le\int\abs f$; for $a<c<b$, $f\in\Riem[a,b]$ if and only if $f$ is
+Let $a<b$, $f,g$ be Riemann integrable on $[a,b]$ ($f,g\in\Riem[a,b]$) and
+$k\in\R$; write $\int$ for $\int_a^b$. Then $f+g$ and $kf$ are integrable,
+$\int(f+g)=\int f+\int g$ and $\int kf=k\int f$; if $f\le g$ then $\int f\le\int
+g$; $\abs f$ is integrable and
+$\abs{\int f}\le\int\abs f$; for $a<c<b$, a bounded $f$ is integrable on
+$[a,b]$ if and only if it is
 integrable on $[a,c]$ and on $[c,b]$, and $\int_a^b=\int_a^c+\int_c^b$, which
 then holds for $a,b,c$ in any order (\bk{integral:cor:chasles}).
 \end{essthm}
 
 \begin{essthm}[3]{Finite changes and step functions}{integral:prop:finite-change}
-Changing an integrable function at finitely many points changes neither
-integrability nor the integral. A step function $s=c_k$ on $(x_{k-1},x_k)$
+Changing a Riemann integrable function on $[a,b]$, $a<b$, at finitely many
+points changes neither
+integrability nor the integral. A step function $s\colon[a,b]\to\R$, equal
+to a constant $c_k$ on each $(x_{k-1},x_k)$ of a partition
+$a=x_0<\dots<x_n=b$,
 is integrable with $\int_a^bs=\sum_kc_k(x_k-x_{k-1})$
 (\bk{integral:def:step}).
 \end{essthm}
 
 \begin{essthm}[2]{Products of integrable functions}{integral:prop:products}
-If $f,g\in\Riem[a,b]$, then $f^2$ and $fg$ are integrable on $[a,b]$.
+If $f,g$ are Riemann integrable on $[a,b]$, $a<b$, then $f^2$ and $fg$ are
+integrable on $[a,b]$.
 \end{essthm}
 
 \begin{essproof}[2]{Oscillation of $f^2$; polarisation}{integral:prop:products}
@@ -100,7 +115,7 @@ integrable by Step~1 and linearity.
 \end{essproof}
 
 \begin{essthm}[3]{Cauchy--Schwarz inequality}{integral:thm:cauchy-schwarz}
-If $f,g\in\Riem[a,b]$, then
+If $f,g$ are Riemann integrable on $[a,b]$, $a<b$, then
 $\bigl(\int_a^bfg\bigr)^2\le\int_a^bf^2\int_a^bg^2$. Likewise
 $\bigl(\sum_{k=1}^na_kb_k\bigr)^2\le\sum_{k=1}^na_k^2\sum_{k=1}^nb_k^2$ for real
 numbers.
@@ -118,8 +133,9 @@ $C=\sum b_k^2$.
 \esssection{The fundamental theorem of calculus}
 
 \begin{essthm}[3]{Fundamental theorem, part 1}{integral:thm:ftc1}
-Let $F$ be continuous on $[a,b]$ and differentiable on $(a,b)$, with $F'=f$
-on $(a,b)$ for some $f\in\Riem[a,b]$. Then $\int_a^bf=F(b)-F(a)$.
+Let $a<b$ and $F$ be continuous on $[a,b]$ and differentiable on $(a,b)$,
+with $F'=f$ on $(a,b)$ for some $f$ Riemann integrable on $[a,b]$. Then
+$\int_a^bf=F(b)-F(a)$.
 \end{essthm}
 
 \begin{essproof}[3]{Telescope and apply the mean value theorem}{integral:thm:ftc1}
@@ -129,10 +145,12 @@ P)$ for every $P$; hence it equals $\int_a^bf$.
 \end{essproof}
 
 \begin{essthm}[3]{Fundamental theorem, part 2}{integral:thm:ftc2}
-Let $f\in\Riem[a,b]$ and $F(x)=\int_a^xf$. Then $F$ is Lipschitz (with
-constant $\sup\abs f$), hence continuous; if $f$ is continuous at $c$, then
+Let $a<b$, $f$ be Riemann integrable on $[a,b]$ and $F(x)=\int_a^xf$ for
+$x\in[a,b]$. Then $F$ is Lipschitz (with
+constant $\sup\abs f$), hence continuous; if $f$ is continuous at
+$c\in[a,b]$, then
 $F$ is differentiable at $c$ and $F'(c)=f(c)$. So every continuous function
-has an antiderivative.
+on $[a,b]$ has an antiderivative.
 \end{essthm}
 
 \begin{essproof}[2]{Average of $f$ near $c$}{integral:thm:ftc2}
@@ -144,7 +162,8 @@ $0<\abs{x-c}
 \end{essproof}
 
 \begin{essthm}[3]{Integration by parts and substitution}{integral:cor:parts}
-If $u,v$ are differentiable on $[a,b]$ with $u',v'$ continuous, then
+Let $a<b$. If $u,v$ are differentiable on $[a,b]$ with $u',v'$ continuous,
+then
 $\int_a^buv'=u(b)v(b)-u(a)v(a)-\int_a^bu'v$. If $\varphi$ is differentiable on
 $[a,b]$ with $\varphi'$ continuous, and $f$ is continuous on an interval
 containing $\varphi([a,b])$, then $\int_a^bf(\varphi(t))\varphi'(t)\dd t=
@@ -170,11 +189,16 @@ monotone $\varphi$ avoids both problems (book, after \bk{integral:cor:parts}).
 \esssection{Riemann sums}
 
 \begin{essthm}[3]{Integrals as limits of Riemann sums}{integral:thm:riemann-sums}
-Let $f\colon[a,b]\to\R$ be bounded. For a tagged partition ($t_k\in I_k$), the
+Let $a<b$ and $f\colon[a,b]\to\R$ be bounded. For a partition
+$P$: $a=x_0<\dots<x_n=b$ tagged by points $t_k\in[x_{k-1},x_k]$, with
+$\Delta x_k=x_k-x_{k-1}$, the
 Riemann sum is $S(f,P,t)=\sum_kf(t_k)\Delta x_k$
 (\bk{integral:def:riemann-sum}).
-$f\in\Riem[a,b]$ if and only if for every $\eps>0$ there is $\delta>0$ with
-$\Usum(f,P)-\Lsum(f,P)<\eps$ for every $P$ of mesh $<\delta$; then
+Then $f$ is Riemann integrable on $[a,b]$ if and only if for every $\eps>0$
+there is $\delta>0$ such that the upper and lower sums
+(\bk{integral:def:darboux}) satisfy
+$\Usum(f,P)-\Lsum(f,P)<\eps$ for every $P$ of mesh $\max_k\Delta x_k<\delta$;
+then
 $\abs{S(f,P,t)-
 \int_a^bf}<\eps$ for every tagged partition of mesh $<\delta$. In particular,
 for
@@ -195,12 +219,16 @@ equal subintervals, $\frac{b-a}n\sum_{k=1}^nf(a+k\frac{b-a}n)\to\int_a^bf$.
 \esssection{Improper integrals}
 
 \begin{essdef}[3]{Improper integrals}{integral:def:improper}
-Let $f\in\Riem[a,c]$ for every $c>a$. The improper integral of $f$ on
-$[a,\infty)$ is the function $c\mapsto\int_a^cf$; it converges if this has a
+Let $f$ be Riemann integrable on $[a,c]$ for every $c>a$. The improper
+integral of $f$ on $[a,\infty)$ is the function $c\mapsto\int_a^cf$; it
+converges if this has a
 limit in $\R$ as $c\to\infty$, written $\int_a^\infty f$, and diverges
 otherwise.
-Likewise on $(a,b]$ for $f$ integrable on each $[c,b]$, with $c\to a^+$. On an
-open interval $(\alpha,\beta)$, the improper integral converges if those on
+Likewise on $(a,b]$ for $f$ integrable on each $[c,b]$, $a<c\le b$, with
+$c\mapsto\int_c^bf$ and $c\to a^+$. On an
+open interval $(\alpha,\beta)$, $-\infty\le\alpha<\beta\le\infty$, for $f$
+integrable on every $[c,d]\subset(\alpha,\beta)$, the improper integral
+converges if those on
 $(\alpha,m]$ and $[m,\beta)$ do, for one (hence every) $m$. It converges
 absolutely
 if that of $\abs f$ converges, conditionally if it converges but not
@@ -211,7 +239,8 @@ $\int_a^\infty f<\infty$ means convergence.
 \end{essdef}
 
 \begin{essthm}[3]{Absolute convergence and powers}{integral:lem:absolute}
-Let $f\in\Riem[a,c]$ for every $c>a$. If the improper integral of $\abs f$ on
+Let $f$ be Riemann integrable on $[a,c]$ for every $c>a$. If the improper
+integral of $\abs f$ on
 $[a,\infty)$ converges, so does that of $f$, and
 $\abs{\int_a^\infty f}\le\int_a^\infty
 \abs f$. For rational $p$ (and real $p$ once real powers are defined), the
@@ -242,7 +271,8 @@ conditionally (\exr{elementary:exr:sinc}).
 \esssection{Lebesgue's criterion}
 
 \begin{essdef}[3]{Measure zero}{integral:def:measure-zero}
-$A\subseteq\R$ has measure zero if for every $\eps>0$ it is covered by a
+A set $A\subseteq\R$ has measure zero if for every $\eps>0$ it is covered
+by a
 sequence of open intervals of total length $<\eps$. Countable sets,
 countable unions of sets of measure zero, and the Cantor set have measure
 zero (\bk{integral:prop:measure-zero}); intervals $[a,b]$ with $a<b$ do not
@@ -250,16 +280,19 @@ zero (\bk{integral:prop:measure-zero}); intervals $[a,b]$ with $a<b$ do not
 \end{essdef}
 
 \begin{essthm}[3]{Lebesgue's criterion}{integral:thm:lebesgue}
-A bounded function $f\colon[a,b]\to\R$ is Riemann integrable if and only if
+For $a<b$, a bounded function $f\colon[a,b]\to\R$ is Riemann integrable on
+$[a,b]$ if and only if
 its set of discontinuities has measure zero.
 \end{essthm}
 
 \begin{essproof}[1]{Sort the points by oscillation}{integral:thm:lebesgue}
 With the oscillation
-$\osc_f(x)=\inf_{\delta>0}\sup\{\abs{f(s)-f(t)}:s,t\in(x-\delta,x+\delta)\cap[a,b]\}$,
-the
-discontinuities are $\bigcup_nD_{1/n}$, $D_\alpha=\{\osc_f\ge\alpha\}$ closed,
-hence compact.
+\[
+  \osc_f(x)=\inf_{\delta>0}\sup\{\abs{f(s)-f(t)}:
+  s,t\in(x-\delta,x+\delta)\cap[a,b]\},
+\]
+the discontinuities are $\bigcup_nD_{1/n}$, with $D_\alpha=\{\osc_f\ge\alpha\}$
+closed, hence compact.
 \emph{Step 1 ($\Rightarrow$).} For a partition with
 $\Usum-\Lsum<\frac{\alpha\eps}2$, the
 intervals meeting $D_\alpha$ in their interior have total length $<\frac\eps2$;
@@ -285,11 +318,12 @@ is integrable.
   \item \exr{integral:exr:definition}: $\int_0^1x^2\dd x=\frac13$ from the
         definition (\stars{2}).
   \item \exr{integral:exr:finite-change}: bounded functions with finitely
-        many discontinuities are integrable (\stars{2}).
+        many discontinuities on $[a,b]$ are integrable (\stars{2}).
   \item \exr{integral:exr:products}: by Lebesgue's criterion, $\varphi\circ f$
-        is integrable for continuous $\varphi$, and so is $fg$ (\stars{2}).
-  \item \exr{integral:exr:positive}: a continuous $f\ge0$ with $\int f=0$
-        vanishes; not so for integrable $f$ (\stars{3}).
+        is integrable for $f,g$ integrable on $[a,b]$ and continuous
+        $\varphi$, and so is $fg$ (\stars{2}).
+  \item \exr{integral:exr:positive}: a continuous $f\ge0$ on $[a,b]$ with
+        $\int_a^bf=0$ vanishes; not so for integrable $f$ (\stars{3}).
   \item \exr{integral:exr:mean-value}: $\int_a^bfg=f(c)\int_a^bg$ for some $c\in
         [a,b]$, for $f$ continuous and $g\ge0$ integrable on $[a,b]$
         (\stars{2}).
@@ -307,7 +341,8 @@ is integrable.
         $\frac1{x^{3/2}+x}$
         on $[1,\infty)$ do, $\frac x{1+x^2}$ on $[0,\infty)$ does not
         (\stars{3}).
-  \item \exr{integral:exr:interval-measure}: $[a,b]$ does not have measure
+  \item \exr{integral:exr:interval-measure}: $[a,b]$, $a<b$, does not have
+        measure
         zero (\stars{1}).
   \item \exr{integral:exr:volterra}: a bounded derivative with countably
         many discontinuities is integrable (\stars{1}).

@@ -12,7 +12,7 @@ nowhere dense sets.}
 \esssection{Open and closed sets}
 
 \begin{essdef}[3]{Open set}{topology:def:open}
-$O\subseteq\R$ is open if for every $x\in O$ there is $\eps>0$ with
+A set $O\subseteq\R$ is open if for every $x\in O$ there is $\eps>0$ with
 $(x-\eps,x+\eps)\subseteq O$. Open intervals, $\R$ and $\emptyset$ are open;
 $[0,1)$ is not (\bk{topology:ex:open}). Any union and any finite
 intersection of open sets is open (\bk{topology:prop:open}).
@@ -27,8 +27,9 @@ limit points.
 \end{essdef}
 
 \begin{essthm}[3]{Limit points and sequences}{topology:prop:limit-point}
-$x$ is a limit point of $A$ if and only if $x=\lim a_n$ with $a_n\in A$,
-$a_n\ne x$. So $A$ is closed if and only if every convergent sequence of
+Let $A\subseteq\R$ and $x\in\R$. Then $x$ is a limit point of $A$ if and only
+if $x=\lim a_n$ for some sequence of points $a_n\in A$ with $a_n\ne x$. So $A$
+is closed if and only if every convergent sequence of
 points of $A$ has its limit in $A$. Moreover $x\in\cl A$ if and only if
 every $(x-\eps,x+\eps)$ meets $A$, if and only if $x$ is the limit of a
 sequence in $A$; $\cl A$ is the smallest closed set containing $A$
@@ -36,12 +37,14 @@ sequence in $A$; $\cl A$ is the smallest closed set containing $A$
 \end{essthm}
 
 \begin{essthm}[3]{Closed sets are complements of open sets}{topology:thm:complement}
-$F$ is closed if and only if $\R\setminus F$ is open. Hence arbitrary
+A set $F\subseteq\R$ is closed if and only if $\R\setminus F$ is open. Hence
+arbitrary
 intersections and finite unions of closed sets are closed.
 \end{essthm}
 
 \begin{essex}[2]{Closed and not closed}{topology:ex:closed}
-$[a,b]$ is closed. $\{\frac1n:n\in\N\}$ is not: $0$ is a limit point
+For real $a\le b$, $[a,b]$ is closed. The set $\{\frac1n:n\in\N\}$ is not: $0$
+is a limit point
 outside it; adding $0$ makes it closed, and each $\frac1n$ is isolated. $\Q$
 is neither open nor closed, and $\cl\Q=\R$. $\R$ and $\emptyset$ are both
 open and closed, and they are the only such sets
@@ -69,7 +72,7 @@ and each contains a rational.
 \esssection{Compact sets}
 
 \begin{essdef}[3]{Compact set}{topology:def:compact}
-$K\subseteq\R$ is compact if every sequence in $K$ has a subsequence
+A set $K\subseteq\R$ is compact if every sequence in $K$ has a subsequence
 converging to a point of $K$. An open cover of $A$ is a family of open sets
 whose union contains $A$ (\bk{topology:def:cover}).
 \end{essdef}
@@ -96,6 +99,23 @@ and bounded.} Use the covers by the $(-n,n)$, and by the complements of the
 $[x-\frac1n,x+\frac1n]$ for a limit point $x\notin K$.
 \end{essproof}
 
+\begin{essmethod}[3]{decide whether a subset of $\R$ is compact}
+\begin{steps}
+  \item For $K\subseteq\R$, check that $K$ is bounded and closed; by
+        Heine--Borel (\bk{topology:thm:heine-borel}) that is equivalent to
+        compactness.
+  \item To prove that $K$ is closed, show that the limit of every
+        convergent sequence of points of $K$ lies in $K$
+        (\bk{topology:prop:limit-point}), or that $\R\setminus K$ is open.
+  \item To prove that $K$ is not compact, give an unbounded sequence in
+        $K$, a convergent sequence of $K$ whose limit is not in $K$, or an
+        open cover of $K$ with no finite subcover.
+\end{steps}
+$\{\frac1n:n\ge1\}\cup\{0\}$ is closed and bounded, hence compact
+(\exr{topology:exr:classify}); $(0,1)$, $\N$ and $\{\frac1n:n\ge1\}$ have
+open covers without finite subcovers (\exr{topology:exr:covers}).
+\end{essmethod}
+
 \begin{essthm}[2]{Nested compact sets}{topology:prop:nested}
 If $K_1\supseteq K_2\supseteq\cdots$ are non-empty compact sets, then
 $\bigcap_nK_n\ne\emptyset$.
@@ -112,15 +132,17 @@ closed: $\N+\{-n+\frac1n:n\ge2\}$ contains the $\frac1n$, but not $0$
 \esssection{The Cantor set and perfect sets}
 
 \begin{essdef}[2]{Cantor set}{topology:def:cantor}
-$C_0=[0,1]$, $C_{n+1}=\frac13C_n\cup\bigl(\frac23+\frac13C_n\bigr)$, and $C=
-\bigcap_nC_n$. Each $C_n$ is the union of $2^n$ disjoint closed intervals of
+Let $C_0=[0,1]$ and $C_{n+1}=\frac13C_n\cup\bigl(\frac23+\frac13C_n\bigr)$.
+The Cantor set is $C=\bigcap_nC_n$. Each $C_n$ is the union of $2^n$ disjoint
+closed intervals of
 length $3^{-n}$, obtained by removing open middle thirds
 (\bk{topology:lem:cantor-stages}); their total length $(\frac23)^n$ tends to
 $0$.
 \end{essdef}
 
 \begin{essthm}[2]{Properties of the Cantor set}{topology:thm:cantor}
-$C$ is compact and non-empty, and contains all endpoints of the intervals
+The Cantor set $C=\bigcap_nC_n$ (\bk{topology:def:cantor}) is compact and
+non-empty, and contains $0$, $1$ and all endpoints of the intervals
 of every $C_n$; it contains no interval of positive length (such an
 interval would lie in one interval of $C_n$, of length $3^{-n}$, for every
 $n$); it is uncountable (its points are addressed by the $0$--$1$
@@ -138,13 +160,14 @@ missing from the list.
 \esssection{Connected sets and Baire's theorem}
 
 \begin{essdef}[2]{Connected set}{topology:def:connected}
-$A$ and $B$ are separated if $\cl A\cap B=\emptyset=A\cap\cl B$. A set is
+Two sets $A,B\subseteq\R$ are separated if $\cl A\cap B=\emptyset=A\cap\cl B$. A
+set is
 disconnected if it is the union of two non-empty separated sets, and
 connected otherwise.
 \end{essdef}
 
 \begin{essthm}[3]{Connected sets are intervals}{topology:thm:connected}
-$E\subseteq\R$ is connected if and only if it is an interval: $a<c<b$ with
+A set $E\subseteq\R$ is connected if and only if it is an interval: $a<c<b$ with
 $a,b\in E$ implies $c\in E$.
 \end{essthm}
 
@@ -163,7 +186,8 @@ contradiction.
 \end{essproof}
 
 \begin{essdef}[2]{Dense, nowhere dense}{topology:def:dense}
-$A$ is dense if $\cl A=\R$, and nowhere dense if $\cl A$ contains no
+A set $A\subseteq\R$ is dense if $\cl A=\R$, and nowhere dense if $\cl A$
+contains no
 non-empty open interval.
 \end{essdef}
 

@@ -18,31 +18,39 @@ with a positive value (\bk{gamma:prop:converges}); its value is $\Gamma(x)=
 \end{essdef}
 
 \begin{essthm}[3]{Functional equation}{gamma:thm:functional}
+The gamma function $\Gamma(x)=\int_0^\infty t^{x-1}e^{-t}\dd t$, $x>0$
+(\bk{gamma:def:gamma}), satisfies
 $\Gamma(x+1)=x\Gamma(x)$ for $x>0$ (integration by parts), and $\Gamma(1)=1$;
-hence $\Gamma(n+1)=n!$.
+hence $\Gamma(n+1)=n!$ for $n\in\N$.
 \end{essthm}
 
 \begin{essdef}[2]{Log-convexity}{gamma:def:log-convex}
-A positive $f$ on an interval is logarithmically convex if $\log f$ is
+A positive function $f$ on an interval $I$ is logarithmically convex if $\log f$
+is
 convex, that is $f(\lambda x+(1-\lambda)y)\le f(x)^\lambda f(y)^{1-\lambda}$ for
-$\lambda\in[0,1]$.
+all $x,y\in I$ and $\lambda\in[0,1]$.
 \end{essdef}
 
 \begin{essthm}[2]{H\"older's inequality}{gamma:lem:holder}
-Let $p,q>1$ with $\frac1p+\frac1q=1$. If $f,g\ge0$ are integrable on $[a,b]$
+Let $p,q>1$ with $\frac1p+\frac1q=1$. If $f,g\ge0$ are Riemann integrable on
+$[a,b]$, $a<b$,
 with
 $f^p,g^q$ integrable, then
 $\int_a^bfg\le(\int_a^bf^p)^{1/p}(\int_a^bg^q)^{1/q}$. If
-instead $f,g\ge0$ are integrable on every $[c,d]\subset(\alpha,\beta)$ and the
+instead $-\infty\le\alpha<\beta\le\infty$, $f,g\ge0$ are integrable on every
+$[c,d]\subset(\alpha,\beta)$ and the
 improper
 integrals of $f^p$ and $g^q$ on $(\alpha,\beta)$ converge, then that of $fg$
 converges
-and the same inequality holds. The proof starts from Young's inequality
+and the same inequality holds with $\int_\alpha^\beta$. The proof starts from
+Young's inequality
 $ab\le\frac{a^p}p+\frac{b^q}q$.
 \end{essthm}
 
 \begin{essthm}[3]{$\Gamma$ is log-convex}{gamma:thm:log-convex}
-$\log\Gamma$ is convex on $(0,\infty)$. For $x,y>0$ and $\lambda\in(0,1)$,
+For the gamma function $\Gamma(x)=\int_0^\infty t^{x-1}e^{-t}\dd t$, $x>0$
+(\bk{gamma:def:gamma}), $\log\Gamma$ is convex on $(0,\infty)$. For $x,y>0$ and
+$\lambda\in(0,1)$,
 H\"older's
 inequality with $p=\frac1\lambda$, $q=\frac1{1-\lambda}$, applied to
 $f=(t^{x-1}e^{-t})^\lambda$ and
@@ -51,14 +59,16 @@ $\Gamma(\lambda x+(1-\lambda)y)\le\Gamma(x)^\lambda\Gamma(y)^{1-\lambda}$.
 \end{essthm}
 
 \begin{esspitfall}
-Log-convex implies convex, not conversely: $x^2$ is convex on $(0,\infty)$, but
+Log-convex (\bk{gamma:def:log-convex}) implies convex, not conversely:
+$x^2$ is convex on $(0,\infty)$, but
 $\log x^2=2\log x$ is not convex.
 \end{esspitfall}
 
 \begin{essthm}[2]{Bohr--Mollerup}{gamma:thm:bohr-mollerup}
-If $f\colon(0,\infty)\to(0,\infty)$ satisfies $f(x+1)=xf(x)$, $f(1)=1$, and
-$\log f$
-is convex, then $f=\Gamma$, and
+If $f\colon(0,\infty)\to(0,\infty)$ satisfies $f(x+1)=xf(x)$ for all $x>0$,
+$f(1)=1$, and $\log f$
+is convex, then $f$ is the gamma function $\Gamma$ (\bk{gamma:def:gamma}),
+and for every $x>0$,
 $\Gamma(x)=\lim_{n\to\infty}\frac{n!\,n^x}{x(x+1)\cdots(x+n)}$
 (Gauss's formula).
 \end{essthm}
@@ -73,8 +83,8 @@ extend to all $x>0$ by the functional equation.
 \end{essproof}
 
 \begin{essex}[2]{Log-convexity is what pins $\Gamma$ down}{}
-The functional equation alone does not determine $\Gamma$: multiplying $\Gamma$
-by
+The functional equation alone does not determine the gamma function
+$\Gamma$ (\bk{gamma:def:gamma}): multiplying $\Gamma$ by
 a positive $1$-periodic function equal to $1$ at the integers gives another
 solution of $f(x+1)=xf(x)$, $f(1)=1$. Log-convexity removes these wiggles
 (book, after \bk{gamma:thm:bohr-mollerup}).
@@ -101,7 +111,7 @@ $\frac\pi2\prod_{k\le n}
 \end{essproof}
 
 \begin{essthm}[3]{Stirling's formula}{gamma:thm:stirling}
-$n!\sim\sqrt{2\pi n}\,(\frac ne)^n$; more precisely
+As $n\to\infty$, $n!\sim\sqrt{2\pi n}\,(\frac ne)^n$; more precisely
 $\sqrt{2\pi n}\,(\frac ne)^n<n!<\sqrt{2\pi n}
 \,(\frac ne)^ne^{1/(12n)}$ for every $n\ge1$.
 \end{essthm}
@@ -124,7 +134,10 @@ ne)^n$ in Wallis's product gives $\frac{C^2}4=\frac\pi2$, so $C=\sqrt{2\pi}$.
 \end{essproof}
 
 \begin{essthm}[2]{$\Gamma(\frac12)=\sqrt\pi$}{gamma:cor:half}
-$\Gamma(\frac12)=\sqrt\pi$, and $\Gamma(n+\frac12)=\frac{(2n)!}{4^nn!}\sqrt\pi$.
+The gamma function $\Gamma(x)=\int_0^\infty t^{x-1}e^{-t}\dd t$
+(\bk{gamma:def:gamma}) has
+$\Gamma(\frac12)=\sqrt\pi$, and $\Gamma(n+\frac12)=\frac{(2n)!}{4^nn!}\sqrt\pi$
+for $n\in\N$.
 With $t=s^2$,
 $\int_0^\infty e^{-s^2}\dd s=\frac{\sqrt\pi}2$ (\exr{gamma:exr:values}).
 \end{essthm}
@@ -149,8 +162,11 @@ that converges at both ends and is positive (\bk{gamma:prop:beta-converges}).
 \end{essdef}
 
 \begin{essthm}[3]{Beta and gamma}{gamma:thm:beta}
-For $x,y>0$: $B(1,y)=\frac1y$ and $B(x+1,y)=\frac x{x+y}B(x,y)$;
-$\log B(\cdot,y)$ is convex; and
+Let $B(x,y)=\int_0^1t^{x-1}(1-t)^{y-1}\dd t$ be the beta function
+(\bk{gamma:def:beta}) and $\Gamma$ the gamma function
+(\bk{gamma:def:gamma}). For $x,y>0$: $B(1,y)=\frac1y$ and $B(x+1,y)=\frac
+x{x+y}B(x,y)$;
+$\log B(\cdot,y)$ is convex on $(0,\infty)$; and
 $B(x,y)=\frac{\Gamma(x)\Gamma(y)}{\Gamma(x+y)}$. Hence, for integers
 $m,n\ge0$, $\int_0^1t^m(1-t)^n\dd t=\frac{m!\,n!}{(m+n+1)!}$, and
 $\Gamma(\frac12)^2=B(\frac12,\frac12)=\pi$ (\bk{gamma:cor:beta}).
@@ -181,7 +197,7 @@ and $\log f$ is convex, so $f=\Gamma$ by Bohr--Mollerup.
   \item \exr{gamma:exr:entropy}: for $0<p<1$,
         $\frac1n\log\binom n{\floor{pn}}\to-p\log
         p-(1-p)\log(1-p)$ (\stars{2}).
-  \item \exr{gamma:exr:duplication}:
+  \item \exr{gamma:exr:duplication}: for $x>0$,
         $\Gamma(x)\Gamma(x+\frac12)=2^{1-2x}\sqrt\pi\,
         \Gamma(2x)$ (\stars{1}).
   \item \exr{gamma:exr:values}: $\Gamma(\frac52)=\frac34\sqrt\pi$,

@@ -10,15 +10,16 @@ inverse. Monotone functions have only jumps, at countably many points.}
 \esssection{Limits of functions}
 
 \begin{essdef}[3]{Limit of a function}{continuity:def:limit}
-Let $c$ be a limit point of $A$ and $f\colon A\to\R$. Then $\lim_{x\to c}f(x)
-=L$ if for every $\eps>0$ there is $\delta>0$ with $\abs{f(x)-L}<\eps$ for all
+Let $A\subseteq\R$, $f\colon A\to\R$, $c$ a limit point of $A$ and $L\in\R$.
+Then $\lim_{x\to c}f(x)=L$ if for every $\eps>0$ there is $\delta>0$ with
+$\abs{f(x)-L}<\eps$ for all
 $x\in A$ with $0<\abs{x-c}<\delta$. The value $f(c)$, if defined, plays no
 role. The limit is unique (\bk{continuity:prop:unique-limit}).
 \end{essdef}
 
 \begin{essthm}[3]{Sequential criterion}{continuity:thm:sequential}
-Let $f\colon A\to\R$ and $c$ a limit point of $A$. Then $\lim_{x\to c}f(x)=L$ if
-and
+Let $A\subseteq\R$, $f\colon A\to\R$, $c$ a limit point of $A$ and $L\in\R$.
+Then $\lim_{x\to c}f(x)=L$ if and
 only if $f(x_n)\to L$ for every sequence $(x_n)$ in $A\setminus\{c\}$ with
 $x_n\to c$.
 Hence the limit laws for sums, products and quotients
@@ -35,13 +36,16 @@ $\abs{f(x_n)-L}\ge\eps_0$.
 \end{essproof}
 
 \begin{essdef}[3]{One-sided, infinite limits and limits at infinity}{continuity:def:one-sided}
-Let $f\colon A\to\R$. If $c$ is a limit point of $A\cap(c,\infty)$,
+Let $A\subseteq\R$ and $f\colon A\to\R$. If $c$ is a limit point of
+$A\cap(c,\infty)$,
 $\lim_{x\to c^+}f(x)=L$ means that the restriction of $f$ to $A\cap(c,\infty)$
 has limit $L$ at $c$; $\lim_{x\to c^-}$ is defined with $A\cap(-\infty,c)$. If
 $A$ is
 not bounded above, $\lim_{x\to\infty}f(x)=L$ means: for every $\eps>0$ there is
 $M$
-with $\abs{f(x)-L}<\eps$ for $x\in A$, $x>M$; likewise at $-\infty$. For a limit
+with $\abs{f(x)-L}<\eps$ for $x\in A$, $x>M$; likewise at $-\infty$ if $A$ is
+not bounded below. For a
+limit
 point $c$ of $A$, $\lim_{x\to c}f(x)=\infty$ means: for every $M$ there is
 $\delta>0$
 with $f(x)>M$ for $x\in A$, $0<\abs{x-c}<\delta$; and $\lim f=-\infty$ means
@@ -50,7 +54,8 @@ $\lim
 \end{essdef}
 
 \begin{essthm}[2]{Two sides make a limit}{continuity:lem:two-sided}
-If $c$ is a limit point of both $A\cap(c,\infty)$ and $A\cap(-\infty,c)$, then
+Let $A\subseteq\R$ and $f\colon A\to\R$. If $c$ is a limit point of both
+$A\cap(c,\infty)$ and $A\cap(-\infty,c)$, then
 $\lim_{x\to c}f(x)=L$ if and only if both one-sided limits exist and equal $L$.
 \end{essthm}
 
@@ -67,14 +72,18 @@ $\lim_{x\to c}f(x)=L$ if and only if both one-sided limits exist and equal $L$.
 \esssection{Continuity}
 
 \begin{essdef}[3]{Continuity}{continuity:def:continuous}
-$f\colon A\to\R$ is continuous at $c\in A$ if for every $\eps>0$ there is
+Let $A\subseteq\R$. A function $f\colon A\to\R$ is continuous at $c\in A$ if
+for every $\eps>0$ there is
 $\delta>0$ with $\abs{f(x)-f(c)}<\eps$ for all $x\in A$ with $\abs{x-c}<\delta$.
+It is continuous on $A$ if it is continuous at every point of $A$.
 \end{essdef}
 
 \begin{essthm}[3]{Characterisations of continuity}{continuity:thm:characterisations}
-For $f\colon A\to\R$ and $c\in A$, equivalently: $f$ is continuous at $c$;
+For $A\subseteq\R$, $f\colon A\to\R$ and $c\in A$, equivalently: $f$ is
+continuous at $c$;
 $f(x_n)\to f(c)$ for every sequence $x_n\to c$ in $A$; $c$ is isolated in $A$,
-or $\lim_{x\to c}f(x)=f(c)$. Sums, products, quotients (where the
+or $c$ is a limit point of $A$ and $\lim_{x\to c}f(x)=f(c)$. Sums, products,
+quotients (where the
 denominator is non-zero) and composites of continuous functions are
 continuous (\bk{continuity:prop:operations}); so are polynomials, rational
 functions, $\abs x$ and $\sqrt x$ (\bk{continuity:ex:continuous}).
@@ -96,21 +105,24 @@ If $K$ is compact and $f\colon K\to\R$ is continuous, then $f(K)$ is compact
 \end{essthm}
 
 \begin{essthm}[3]{Extreme value theorem}{continuity:thm:evt}
-A continuous function on a non-empty compact set $K$ is bounded and
+A continuous function $f$ on a non-empty compact set $K\subseteq\R$ is
+bounded and
 attains its maximum and minimum: $f(x_*)\le f(x)\le f(x^*)$ for some
 $x_*,x^*\in K$ and all $x\in K$. ($f(K)$ is closed and bounded, and contains
 its supremum.)
 \end{essthm}
 
 \begin{esspitfall}
-Every hypothesis matters: $x$ on $(0,1)$ attains neither its supremum nor
-its infimum (not closed); $x$ on $[0,\infty)$ is unbounded (not bounded);
-$f(x)=x$ for $x<1$, $f(1)=0$, does not attain its supremum on $[0,1]$ (not
+Every hypothesis of the extreme value theorem (\bk{continuity:thm:evt})
+matters: $f(x)=x$ on $(0,1)$ attains neither its supremum nor
+its infimum (not closed); $f(x)=x$ on $[0,\infty)$ is unbounded (not bounded);
+$f(x)=x$ for $0\le x<1$, $f(1)=0$, does not attain its supremum on $[0,1]$ (not
 continuous).
 \end{esspitfall}
 
 \begin{essdef}[3]{Uniform continuity}{continuity:def:uniform}
-$f\colon A\to\R$ is uniformly continuous if for every $\eps>0$ there is
+Let $A\subseteq\R$. A function $f\colon A\to\R$ is uniformly continuous if for
+every $\eps>0$ there is
 $\delta>0$ with $\abs{f(x)-f(y)}<\eps$ for all $x,y\in A$ with $\abs{x-y}<
 \delta$: one $\delta$ for all points. $f$ is Lipschitz with constant $M\ge0$ if
 $\abs{f(x)-f(y)}\le M\abs{x-y}$ for all $x,y\in A$
@@ -125,9 +137,11 @@ but not Lipschitz (book, after \bk{continuity:def:lipschitz}).
 \end{essthm}
 
 \begin{essex}[3]{Not uniformly continuous}{continuity:ex:not-uniform}
-$\frac1x$ on $(0,1)$: $x_n=\frac1{n+1}$, $y_n=\frac1{n+2}$ get closer while
-$f(x_n)-f(y_n)=-1$. $x^2$ on $\R$: $x_n=n+\frac1n$, $y_n=n$, with
-$f(x_n)-f(y_n)>2$.
+For $f(x)=\frac1x$ on $(0,1)$, $x_n=\frac1{n+1}$ and $y_n=\frac1{n+2}$ have
+$\abs{x_n-y_n}\to0$ while
+$f(x_n)-f(y_n)=-1$. For $f(x)=x^2$ on $\R$, $x_n=n+\frac1n$ and $y_n=n$ have
+$\abs{x_n-y_n}\to0$ while $f(x_n)-f(y_n)>2$. So neither is uniformly
+continuous.
 \end{essex}
 
 \begin{essthm}[3]{Continuity on compact sets is uniform}{continuity:thm:uniform}
@@ -168,7 +182,8 @@ theorem to $f(x)-x$.
 \esssection{Monotone functions and inverses}
 
 \begin{essthm}[3]{One-sided limits of monotone functions}{continuity:prop:monotone-limits}
-A function is increasing if $x<y$ implies $f(x)\le f(y)$, strictly
+A function $f\colon A\to\R$, $A\subseteq\R$, is increasing if $x<y$ in $A$
+implies $f(x)\le f(y)$, strictly
 increasing if it implies $f(x)<f(y)$, and monotone if it is increasing or
 decreasing (\bk{continuity:def:monotone}). Let $f$ be increasing on an
 interval $I$ and $c\in I$. Then $f(c^-)=\sup_{x<c}
@@ -182,7 +197,8 @@ $f(c)$. Its discontinuities are jumps.
 A monotone function on an interval has at most countably many
 discontinuities: the jump intervals $(f(c^-),f(c^+))$ are disjoint and each
 contains a rational. Conversely, any countable set is the set of
-discontinuities of some increasing function, $\sum_{c_n<x}2^{-n}$
+discontinuities of some increasing function: for the set
+$\{c_1,c_2,\dots\}$, $f(x)=\sum_{n:c_n<x}2^{-n}$
 (\exr{continuity:exr:jumps}).
 \end{essthm}
 
@@ -197,7 +213,8 @@ $[0,\infty)$ (\bk{continuity:ex:roots-continuous}).
 \esssection{Oscillation}
 
 \begin{essdef}[1]{Oscillation}{continuity:def:oscillation}
-For $f\colon\R\to\R$, $\osc_f(c)=\inf_{\delta>0}\sup\{\abs{f(x)-f(y)}:x,y\in(c-
+For $f\colon\R\to\R$ and $c\in\R$, the oscillation of $f$ at $c$ is
+$\osc_f(c)=\inf_{\delta>0}\sup\{\abs{f(x)-f(y)}:x,y\in(c-
 \delta,c+\delta)\}$. Then $f$ is continuous at $c$ if and only if $\osc_f(c)=0$,
 and $\{c:\osc_f(c)\ge\alpha\}$ is closed for every $\alpha>0$
 (\bk{continuity:prop:oscillation}).
@@ -218,10 +235,12 @@ rationals can be the set of discontinuities.
   \item \exr{continuity:exr:eps-delta}: $\eps$--$\delta$ proofs of $\lim_{x
         \to2}(3x^2-x)=10$, $\lim_{x\to4}\sqrt x=2$, and others (\stars{3}).
   \item \exr{continuity:exr:squeeze}: a squeeze theorem for functional
-        limits; $xD(x)$ is continuous only at $0$ (\stars{2}).
+        limits; $xD(x)$, with $D$ Dirichlet's function, is continuous only at
+        $0$ (\stars{2}).
   \item \exr{continuity:exr:max}: $\abs f$, $\max(f,g)$, $\min(f,g)$ are
         continuous, via $\max(a,b)=\frac12(a+b+\abs{a-b})$ (\stars{2}).
-  \item \exr{continuity:exr:additive}: a continuous additive function is
+  \item \exr{continuity:exr:additive}: a continuous $f\colon\R\to\R$ with
+        $f(x+y)=f(x)+f(y)$ for all $x,y$ is
         $f(x)=f(1)x$ (\stars{2}).
   \item \exr{continuity:exr:which-uniform}: $\sqrt x$ on $[0,\infty)$,
         $\frac1x$ on $[1,\infty)$, $\frac1{1+x^2}$ on $\R$ and $x^2$ on $[0,10]$
@@ -234,15 +253,17 @@ rationals can be the set of discontinuities.
   \item \exr{continuity:exr:chord}: if $f$ is continuous on $[0,1]$ and
         $f(0)=f(1)$, some horizontal chord
         has length $\frac12$ (\stars{2}).
-  \item \exr{continuity:exr:two-to-one}: no continuous function takes every
-        value exactly twice (\stars{1}).
-  \item \exr{continuity:exr:periodic}: continuous periodic functions are
+  \item \exr{continuity:exr:two-to-one}: no continuous $f\colon\R\to\R$ takes
+        every real value exactly twice (\stars{1}).
+  \item \exr{continuity:exr:periodic}: continuous periodic functions on
+        $\R$ are
         bounded, attain their extrema, and are uniformly continuous
         (\stars{2}).
   \item \exr{continuity:exr:jumps}: an increasing function discontinuous
         exactly at a prescribed countable set, for example at the rationals
         (\stars{1}).
-  \item \exr{continuity:exr:open}: $f$ is continuous if and only if
+  \item \exr{continuity:exr:open}: $f\colon\R\to\R$ is continuous if and only
+        if
         preimages of open sets are open; images of open sets need not be
         open, as $x^2$ maps $(-1,1)$ onto $[0,1)$ (\stars{2}).
 \end{tight}

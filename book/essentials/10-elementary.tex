@@ -12,12 +12,15 @@ compute limits, equivalents, and the nature of series and integrals.}
 \esssection{Exponential and logarithm}
 
 \begin{essdef}[3]{Exponential function}{elementary:def:exp}
-$E(x)=e^x=\sum_{n=0}^\infty\frac{x^n}{n!}$ for $x\in\R$.
+The exponential function is $E(x)=e^x=\sum_{n=0}^\infty\frac{x^n}{n!}$ for
+$x\in\R$.
 \end{essdef}
 
 \begin{essthm}[3]{Properties of the exponential}{elementary:thm:exp}
-The series of $E$ has radius $\infty$, and $E'=E$, $E(0)=1$, which determines
-$E$ (\exr{derivative:exr:ode}). Moreover $E(x+y)=E(x)E(y)$; $E>0$, $E(-x)=
+The series of the exponential $E(x)=\sum_{n\ge0}\frac{x^n}{n!}$ has radius
+$\infty$, and $E'=E$, $E(0)=1$, which determines
+$E$ (\exr{derivative:exr:ode}). Moreover, for all $x,y\in\R$,
+$E(x+y)=E(x)E(y)$; $E>0$, $E(-x)=
 \frac1{E(x)}$, $E$ is strictly increasing and convex; $E(x)\to\infty$ as
 $x\to\infty$
 and $E(x)\to0$ as $x\to-\infty$, so $E(\R)=(0,\infty)$; $E(1)=e$ and $E(q)=e^q$
@@ -34,7 +37,8 @@ Then $E(x)E(-x)=1$, $E(x)=E(\frac x2)^2>0$, and $E'=E''=E>0$.
 \begin{essthm}[3]{Logarithm}{elementary:thm:log}
 $\log\colon(0,\infty)\to\R$ is the inverse of $\exp$ (\bk{elementary:def:log}).
 It is continuous, strictly increasing, concave, with $(\log x)'=\frac1x$;
-$\log(xy)=\log x+\log y$, $\log\frac1x=-\log x$, $\log1=0$, $\log e=1$;
+for $x,y>0$, $\log(xy)=\log x+\log y$, $\log\frac1x=-\log x$, $\log1=0$, $\log
+e=1$;
 $\log x=\int_1^x\frac{\dd t}t$; and for $-1<x\le1$, $\log(1+x)=\sum_{n\ge1}
 \frac{(-1)^{n+1}}nx^n$, so $1-\frac12+\frac13-\cdots=\log2$.
 \end{essthm}
@@ -70,9 +74,12 @@ $\cos x=\sum_{n\ge0}
 \end{essdef}
 
 \begin{essthm}[3]{Trigonometric identities}{elementary:thm:trig}
-$\sin$ is odd, $\cos$ even, $\sin0=0$, $\cos0=1$, $\sin'=\cos$ and $\cos'=-\sin$
-(term by term). A twice differentiable $f$ with $f''=-f$ and $f(0)=f'(0)=0$
-vanishes (\bk{elementary:lem:harmonic}). Hence $\sin^2x+\cos^2x=1$, so
+On $\R$, $\sin$ is odd, $\cos$ even, $\sin0=0$, $\cos0=1$, $\sin'=\cos$ and
+$\cos'=-\sin$
+(term by term). A twice differentiable $f\colon\R\to\R$ with $f''=-f$ and
+$f(0)=f'(0)=0$
+vanishes (\bk{elementary:lem:harmonic}). Hence, for all $x,y\in\R$,
+$\sin^2x+\cos^2x=1$, so
 $\abs{\sin x},\abs{\cos x}\le1$; and $\sin(x+y)=\sin x\cos y+\cos x\sin y$,
 $\cos(x+y)=
 \cos x\cos y-\sin x\sin y$, since the difference of the two sides satisfies
@@ -80,7 +87,8 @@ $f''=-f$ with zero initial values.
 \end{essthm}
 
 \begin{essthm}[3]{The number $\pi$}{elementary:thm:pi}
-$\cos$ has a smallest positive zero, in $(0,2)$; it is $\frac\pi2$. Then
+The function $\cos$ has a smallest positive zero, in $(0,2)$; it is
+$\frac\pi2$. Then, for all $x\in\R$,
 $\sin\frac\pi2=1$, $\cos>0$ on $[0,\frac\pi2)$, $\sin(x+\frac\pi2)=\cos x$,
 $\cos(x+\frac\pi2)=-\sin x$, hence $\sin(x+\pi)=-\sin x$, $\cos(x+\pi)=-\cos x$
 and $\cos k\pi=(-1)^k$, and
@@ -89,7 +97,8 @@ circle (\bk{elementary:rem:circle}).
 \end{essthm}
 
 \begin{essthm}[3]{The inverse tangent}{elementary:thm:arctan}
-$\tan$ is a strictly increasing bijection from $(-\frac\pi2,\frac\pi2)$ onto
+$\tan=\frac\sin\cos$ is a strictly increasing bijection from
+$(-\frac\pi2,\frac\pi2)$ onto
 $\R$,
 with $\tan'=1+\tan^2$; its inverse has $\arctan'x=\frac1{1+x^2}$, and
 $\arctan x=
@@ -99,7 +108,8 @@ x\le1$, so $\frac\pi4=1-\frac13+\frac15-\cdots$.
 
 \begin{essthm}[2]{A smooth, non-analytic function}{elementary:thm:smooth}
 A function is analytic at $x_0$ if it equals the sum of a power series in
-$x-x_0$ near $x_0$. $f(x)=e^{-1/x^2}$ ($x\ne0$), $f(0)=0$, is $C^\infty$ with
+$x-x_0$ near $x_0$. $f(x)=e^{-1/x^2}$ ($x\ne0$), $f(0)=0$, is $C^\infty$ on $\R$
+with
 $f^{(n)}(0)=0$ for all $n$: its Taylor series at $0$ is $0$, while $f>0$ away
 from $0$. So $f$ is not analytic at $0$.
 \end{essthm}
@@ -110,7 +120,8 @@ from $0$. So $f$ is not analytic at $0$.
 Let $a\in\R\cup\{\pm\infty\}$ and $f,g$ defined on a set where limits at $a$
 make
 sense; a property holds near $a$ if it holds for $x\ne a$ in a neighbourhood
-of $a$. As $x\to a$: $f=O(g)$ if $\abs f\le C\abs g$ near $a$ for some $C$;
+of $a$. As $x\to a$: $f=O(g)$ if $\abs f\le C\abs g$ near $a$ for some
+$C\ge0$;
 $f=o(g)$
 if for every $\eps>0$, $\abs f\le\eps\abs g$ near $a$; $f\sim g$ if $f-g=o(g)$.
 We
@@ -118,8 +129,9 @@ write $f=g+o(h)$ for $f-g=o(h)$.
 \end{essdef}
 
 \begin{essthm}[3]{Comparison through quotients}{elementary:lem:quotient}
-If $g(x)\ne0$ near $a$, then $f=O(g)$, $f=o(g)$, $f\sim g$ mean respectively
-that
+Let $a\in\R\cup\{\pm\infty\}$ and $f,g$ be defined near $a$
+(\bk{elementary:def:landau}). If $g(x)\ne0$ near $a$, then, as $x\to a$,
+$f=O(g)$, $f=o(g)$, $f\sim g$ mean respectively that
 $\frac fg$ is bounded near $a$, that $\frac{f(x)}{g(x)}\to0$, and that
 $\frac{f(x)}{g(x)}\to1$.
 In particular $f=o(1)$ means $f(x)\to0$, and $f=O(1)$ that $f$ is bounded near
@@ -129,6 +141,8 @@ fixed one: $x^2=o(x)$ and $x^3=o(x)$ as $x\to0$, but $x^2\ne x^3$.
 \end{essthm}
 
 \begin{essthm}[3]{Rules for $o$, $O$ and $\sim$}{elementary:prop:landau-rules}
+Let $a\in\R\cup\{\pm\infty\}$ and all functions be defined near $a$
+(\bk{elementary:def:landau}).
 As $x\to a$: if $f_1=o(g)$ and $f_2=o(g)$, then $f_1+f_2=o(g)$; if $f=o(g)$ and
 $g=O(h)$, then $f=o(h)$; if $f_1=o(g_1)$ and $f_2=O(g_2)$, then
 $f_1f_2=o(g_1g_2)$.
@@ -178,7 +192,8 @@ unique; an even (odd) function has only even (odd) powers at $0$
 \end{essdef}
 
 \begin{essthm}[3]{Taylor--Young formula}{elementary:thm:taylor-young}
-If $f$ is $n$ times differentiable at $x_0$ ($n\ge1$), then $f(x)=\sum_{k=0}^n
+If $f$ is defined on an open interval containing $x_0$ and is $n$ times
+differentiable at $x_0$ ($n\ge1$), then $f(x)=\sum_{k=0}^n
 \frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+o((x-x_0)^n)$ as $x\to x_0$.
 \end{essthm}
 
@@ -193,8 +208,8 @@ near $x_0$.
 \end{essproof}
 
 \begin{essthm}[2]{Taylor's formula with integral remainder}{elementary:thm:taylor-integral}
-If $f^{(n+1)}$ exists and is continuous on an open interval containing $x_0$
-and $x$, then
+If $n\ge0$ and $f^{(n+1)}$ exists and is continuous on an open interval
+containing $x_0$ and $x$, then
 $f(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+\int_{x_0}^x\frac{(x-t)^n}
 {n!}f^{(n+1)}(t)\dd t$ (induction, integrating by parts). Taylor--Young
 describes the error only as $x\to x_0$; the Lagrange form
@@ -218,10 +233,12 @@ error $O(x^{n+1})$, if its radius is positive
 \end{essthm}
 
 \begin{essthm}[3]{Operations on expansions}{elementary:prop:expansion-ops}
-If $f$, $g$ have expansions of order $n$ at $0$ with principal parts $P$, $Q$:
+If $f$, $g$ have expansions of order $n$ at $0$
+(\bk{elementary:def:expansion}) with principal parts $P$, $Q$:
 $f+g$ has principal part $P+Q$ and $fg$ the truncation $T_n(PQ)$ to degree $n$;
 if $g(0)=0$, $f\circ g$ has principal part $T_n(P\circ Q)$; and if $f$ is
-continuous, $\int_0^xf$ has an expansion of order $n+1$ with principal part
+continuous on an open interval containing $0$, $\int_0^xf$ has an expansion of
+order $n+1$ with principal part
 $\int_0^xP$. A quotient with $g(0)\ne0$ uses $\frac1{1-u}=1+u+u^2+\cdots$.
 \end{essthm}
 
@@ -240,17 +257,20 @@ $\int_0^xP$. A quotient with $g(0)\ne0$ uses $\frac1{1-u}=1+u+u^2+\cdots$.
 \end{essmethod}
 
 \begin{essex}[3]{Computing with expansions}{elementary:ex:expansions}
-$\tan x=x+\frac{x^3}3+o(x^3)$; $\frac{x-\sin x}{x^3}\to\frac16$; and with
+As $x\to0$, $\tan x=x+\frac{x^3}3+o(x^3)$ and
+$\frac{x-\sin x}{x^3}\to\frac16$; and as $n\to\infty$, with
 $n\log(1+\frac1n)=1-\frac1{2n}+o(\frac1n)$,
 $(1+\frac1n)^n=e(1-\frac1{2n}+o(\frac1n))$, so
 $e-(1+\frac1n)^n\sim\frac e{2n}$.
 \end{essex}
 
 \begin{essthm}[3]{Comparison by equivalents}{elementary:thm:equivalent-tests}
+Let $(a_n)$, $(b_n)$ be real sequences.
 If $b_n\ge0$ for large $n$, $a_n=O(b_n)$ and $\sum b_n$ converges, then
 $\sum a_n$
 converges absolutely; if $a_n\sim b_n$, the two series converge or diverge
-together. Let $f,g\in\Riem[c,d]$ for every $d>c$, with $g\ge0$: if $f=O(g)$ as
+together. Let $f,g$ be Riemann integrable on $[c,d]$ for every $d>c$, with
+$g\ge0$ on $[c,\infty)$: if $f=O(g)$ as
 $x\to
 \infty$ and the improper integral of $g$ on $[c,\infty)$ converges, so do those
 of
@@ -265,16 +285,16 @@ converges (\bk{elementary:ex:equivalent-tests}).
 
 \begin{esspitfall}
 Equivalents decide convergence only for terms of constant sign:
-$\frac{(-1)^n}{\sqrt n}+\frac1n\sim\frac{(-1)^n}{\sqrt n}$, yet the first series
-diverges
-and the second converges.
+$\frac{(-1)^n}{\sqrt n}+\frac1n\sim\frac{(-1)^n}{\sqrt n}$, yet the series of
+the first diverges and that of the second converges.
 \end{esspitfall}
 
 \esssection{Exercises}
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{elementary:exr:limit}: $(1+\frac xn)^n\to e^x$ (\stars{3}).
+  \item \exr{elementary:exr:limit}: $(1+\frac xn)^n\to e^x$ for every
+        $x\in\R$ (\stars{3}).
   \item \exr{elementary:exr:log-growth}: for every $a>0$,
         $\frac{\log x}{x^a}\to0$ at
         $\infty$ and
@@ -282,10 +302,13 @@ and the second converges.
   \item \exr{elementary:exr:log-inequalities}: $\frac x{1+x}\le\log(1+x)\le x$
         for $x>-1$;
         $\sum_{k\le n}\frac1k-\log n$ converges to Euler's constant (\stars{3}).
-  \item \exr{elementary:exr:functional}: continuous solutions of
-        $f(x+y)=f(x)f(y)$, not zero, are $a^x$ (\stars{2}).
-  \item \exr{elementary:exr:discontinuous-derivative}: $x^2\sin\frac1x$ is
-        differentiable with a discontinuous derivative (\stars{2}).
+  \item \exr{elementary:exr:functional}: continuous solutions
+        $f\colon\R\to\R$ of
+        $f(x+y)=f(x)f(y)$, not zero, are $a^x$ with $a=f(1)>0$ (\stars{2}).
+  \item \exr{elementary:exr:discontinuous-derivative}: $x^2\sin\frac1x$,
+        extended by $0$ at $0$, is
+        differentiable on $\R$ with a derivative discontinuous at $0$
+        (\stars{2}).
   \item \exr{elementary:exr:pi}: $3<\pi<3.2$ from the cosine series
         (\stars{1}).
   \item \exr{elementary:exr:log2}: $\log2=\sum\frac1{n2^n}$, which converges
@@ -317,7 +340,8 @@ and the second converges.
         $\sum(e-(1+\frac1n)^n)$ diverge, $\sum(\frac1n-\log(1+\frac1n))$
         converges
         (\stars{3}).
-  \item \exr{elementary:exr:sine-iteration}: $x_{n+1}=\sin x_n$ gives $x_n\sim
+  \item \exr{elementary:exr:sine-iteration}: for $0<x_1\le\frac\pi2$,
+        $x_{n+1}=\sin x_n$ gives $x_n\sim
         \sqrt{\frac3n}$ (\stars{2}).
   \item \exr{elementary:exr:integral-remainder}: $x-\frac{x^2}2\le\log(1+x)\le
         x-\frac{x^2}2+\frac{x^3}3$ for $x\ge0$ (\stars{2}).

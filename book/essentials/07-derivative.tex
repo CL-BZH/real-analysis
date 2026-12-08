@@ -25,25 +25,29 @@ and is continuous on $I$.
 \end{essdef}
 
 \begin{essex}[2]{Powers and the absolute value}{derivative:ex:powers}
-$(x^n)'=nx^{n-1}$ for $n\in\N$, since
-$\frac{x^n-c^n}{x-c}=x^{n-1}+\dots+c^{n-1}$;
-$\abs x$ is not differentiable at $0$: the quotient is $1$ for $x>0$ and $-1$
+For $n\in\N$, $(x^n)'=nx^{n-1}$ on $\R$, since
+$\frac{x^n-c^n}{x-c}=x^{n-1}+x^{n-2}c+\dots+c^{n-1}\to nc^{n-1}$ as $x\to c$.
+The function $\abs x$ is not differentiable at $0$: the quotient is $1$ for
+$x>0$ and $-1$
 for $x<0$.
 \end{essex}
 
 \begin{essthm}[2]{Carath\'eodory's characterisation}{derivative:lem:caratheodory}
-Let $f\colon I\to\R$ and $c\in I$. $f$ is differentiable at $c$ if and only if
+Let $I$ be an interval with more than one point, $f\colon I\to\R$ and
+$c\in I$. Then $f$ is differentiable at $c$ if and only if
 $f(x)-f(c)=\varphi(x)(x-c)$ on $I$ for some $\varphi\colon I\to\R$ continuous at
 $c$; then $f'(c)=\varphi(c)$. In particular a function differentiable at $c$ is
 continuous at $c$ (\bk{derivative:cor:continuous}).
 \end{essthm}
 
 \begin{essthm}[3]{Differentiation rules}{derivative:thm:rules}
-Let $f,g\colon I\to\R$ be differentiable at $c\in I$ and $k\in\R$. Then at $c$:
+Let $I$ be an interval with more than one point, $f,g\colon I\to\R$
+differentiable at $c\in I$, and $k\in\R$. Then at $c$:
 $(f+g)'=f'+g'$, $(kf)'=kf'$, $(fg)'=f'g+fg'$, and
 $(\frac fg)'=\frac{f'g-fg'}{g^2}$
-if $g(c)\ne0$. If moreover $f(I)$ lies in the domain of a function $g$
-differentiable at $f(c)$, then $(g\circ f)'(c)=g'(f(c))f'(c)$
+if $g(c)\ne0$. Chain rule: if $f$ is differentiable at $c$ and $g$ is instead
+a function whose domain contains $f(I)$, differentiable at $f(c)$, then $(g\circ
+f)'(c)=g'(f(c))f'(c)$
 (\bk{derivative:thm:chain}).
 \end{essthm}
 
@@ -56,7 +60,8 @@ arbitrarily close to $c$; this factorisation never divides.
 \end{essproof}
 
 \begin{essthm}[3]{Derivative of the inverse}{derivative:thm:inverse}
-Let $f$ be continuous and strictly monotone on $I$, differentiable at $c$
+Let $f$ be continuous and strictly monotone on an interval $I$ with more
+than one point, and differentiable at $c\in I$
 with $f'(c)\ne0$. Then $f^{-1}$ is differentiable at $d=f(c)$, and
 $(f^{-1})'(d)=\frac1{f'(c)}$. Hence $(x^r)'=rx^{r-1}$ on $(0,\infty)$ for
 rational $r$
@@ -66,14 +71,16 @@ rational $r$
 \esssection{The mean value theorem}
 
 \begin{essthm}[3]{Interior extremum (Fermat)}{derivative:thm:fermat}
+Let $f\colon I\to\R$, $I$ an interval.
 If $f$ has a maximum or a minimum on $I$ at an interior point $c$ of $I$,
 and $f$ is differentiable at $c$, then $f'(c)=0$ (the difference quotients
 have opposite signs on the two sides).
 \end{essthm}
 
 \begin{essthm}[3]{Rolle and the mean value theorem}{derivative:thm:mvt}
-Let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$. If $f(a)=
-f(b)$, then $f'(c)=0$ for some $c\in(a,b)$ (Rolle, \bk{derivative:thm:rolle}).
+Let $a<b$ and $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$. If
+$f(a)=f(b)$, then $f'(c)=0$ for some $c\in(a,b)$ (Rolle,
+\bk{derivative:thm:rolle}).
 In general $f'(c)=\frac{f(b)-f(a)}{b-a}$ for some $c\in(a,b)$.
 \end{essthm}
 
@@ -88,31 +95,33 @@ where $f'=0$. \emph{Mean value theorem.} Apply Rolle to $h(x)=f(x)-f(a)-
 Let $f$ be differentiable on an interval $I$. If $f'=0$ on $I$, $f$ is
 constant (so $f'=g'$ implies $f-g$ constant). If $f'\ge0$, $f$ is
 increasing; if $f'>0$, strictly increasing. If $\abs{f'}\le M$ on $I$, then
-$\abs{f(x)-f(y)}\le M\abs{x-y}$; conversely an $M$-Lipschitz differentiable
+$\abs{f(x)-f(y)}\le M\abs{x-y}$ for all $x,y\in I$; conversely an $M$-Lipschitz
+differentiable
 function has $\abs{f'}\le M$ (\exr{derivative:exr:lipschitz}).
 \end{essthm}
 
 \begin{essthm}[2]{Cauchy's mean value theorem}{derivative:thm:cauchy-mvt}
-Let $f,g$ be continuous on $[a,b]$ and differentiable on $(a,b)$. Then
-$(f(b)-f(a))g'(c)=(g(b)-g(a))f'(c)$ for some $c\in(a,b)$ (Rolle applied to
+Let $a<b$ and $f,g$ be continuous on $[a,b]$ and differentiable on $(a,b)$.
+Then $(f(b)-f(a))g'(c)=(g(b)-g(a))f'(c)$ for some $c\in(a,b)$ (Rolle applied to
 $(f(b)-f(a))g-(g(b)-g(a))f$).
 \end{essthm}
 
 \begin{essthm}[2]{Darboux's theorem}{derivative:thm:darboux}
-If $f$ is differentiable on $[a,b]$ and $\alpha$ lies strictly between $f'(a)$
-and
+If $f$ is differentiable on $[a,b]$, $a<b$, and $\alpha$ lies strictly between
+$f'(a)$ and
 $f'(b)$, then $f'(c)=\alpha$ for some $c\in(a,b)$: if $f'(a)<\alpha<f'(b)$
 (otherwise
 use $-f$), $g(x)=f(x)-\alpha x$ attains its minimum at an interior point. So a
 derivative has no jump discontinuities, and a nowhere vanishing derivative
 on an interval has constant sign (\exr{derivative:exr:nonvanishing}); yet a
-derivative can be discontinuous, as for $x^2\sin\frac1x$
+derivative can be discontinuous, as for $x^2\sin\frac1x$ extended by $0$ at
+$0$
 (\exr{elementary:exr:discontinuous-derivative}).
 \end{essthm}
 
 \begin{essthm}[3]{L'H\^opital's rule, $\frac00$ form}{derivative:thm:lhopital}
-Let $f,g$ be continuous on $[a,b)$ and differentiable on $(a,b)$, with
-$f(a)=g(a)=0$ and $g'\ne0$ on $(a,b)$. If $\frac{f'(x)}{g'(x)}\to L$ as
+Let $a<b$ and $f,g$ be continuous on $[a,b)$ and differentiable on $(a,b)$,
+with $f(a)=g(a)=0$ and $g'\ne0$ on $(a,b)$. If $\frac{f'(x)}{g'(x)}\to L$ as
 $x\to a^+$,
 then $\frac{f(x)}{g(x)}\to L$. The same holds from the left, hence for
 two-sided limits at an interior point.
@@ -135,15 +144,19 @@ $\frac{\sqrt{1+x}-1-x/2}{x^2}\to-\frac18$ (\exr{derivative:exr:lhopital}).
 \esssection{Taylor's theorem}
 
 \begin{essdef}[3]{Taylor polynomial}{derivative:def:taylor}
-If $f$ is $n$ times differentiable at $x_0$, $P_n(x)=\sum_{k=0}^n\frac{f^{(k)}
-(x_0)}{k!}(x-x_0)^k$. It satisfies $P_n^{(j)}(x_0)=f^{(j)}(x_0)$ for $j\le
+If $f$, defined on an interval $I$, is $n$ times differentiable at
+$x_0\in I$, its Taylor polynomial of degree $n$ at $x_0$ is
+$P_n(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k$. It satisfies
+$P_n^{(j)}(x_0)=f^{(j)}(x_0)$ for $j\le
 n$, and
 $P_n^{(n+1)}=0$ (\bk{derivative:lem:taylor}).
 \end{essdef}
 
 \begin{essthm}[3]{Taylor's theorem with Lagrange remainder}{derivative:thm:taylor}
 Let $f$ be $n+1$ times differentiable on an interval $I$ containing $x_0$
-and $x$. Then for some $c$ between $x_0$ and $x$,
+and $x$, and $P_n(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k$ its
+Taylor polynomial at $x_0$ (\bk{derivative:def:taylor}). Then for some $c$
+between $x_0$ and $x$,
 $f(x)=P_n(x)+\frac{f^{(n+1)}(c)}{(n+1)!}(x-x_0)^{n+1}$. The local form
 (Taylor--Young) and the integral form are in Chapter~\bk{ch:elementary}
 (\bk{elementary:thm:taylor-young}, \bk{elementary:thm:taylor-integral}).
@@ -158,29 +171,35 @@ $g^{(n+1)}(c)=f^{(n+1)}(c)-(n+1)!\,M=0$.
 \end{essproof}
 
 \begin{essex}[2]{Estimating a remainder}{derivative:ex:remainder}
-For $\sqrt{1+x}$ at $0$, $f''(c)=-\frac14(1+c)^{-3/2}$, so for $x\ge0$,
+For $f(x)=\sqrt{1+x}$ at $x_0=0$, $P_1(x)=1+\frac x2$ and
+$f''(c)=-\frac14(1+c)^{-3/2}$, so by Taylor's theorem
+(\bk{derivative:thm:taylor}) with $n=1$, for $x\ge0$,
 $1+\frac x2-\frac{x^2}8\le\sqrt{1+x}\le1+\frac x2$.
 \end{essex}
 
 \esssection{Convex functions}
 
 \begin{essdef}[3]{Convex function}{derivative:def:convex}
-$f\colon I\to\R$ is convex if $f((1-t)x+ty)\le(1-t)f(x)+tf(y)$ for all $x,y\in
+Let $I$ be an interval. A function $f\colon I\to\R$ is convex if
+$f((1-t)x+ty)\le(1-t)f(x)+tf(y)$ for all $x,y\in
 I$ and $t\in[0,1]$: chords lie above the graph. It is concave if $-f$ is
 convex.
 \end{essdef}
 
 \begin{essthm}[2]{Three chords}{derivative:lem:three-chords}
-Let $x<y<z$ in $I$ and $s(u,v)=\frac{f(v)-f(u)}{v-u}$. The convexity
-inequality at $y$ (between $x$ and $z$) is equivalent to $s(x,y)\le s(x,z)
-\le s(y,z)$, and to $s(x,y)\le s(y,z)$. So $f$ is convex if and only if its
-slopes increase.
+Let $f\colon I\to\R$, $I$ an interval, $x<y<z$ in $I$ and
+$s(u,v)=\frac{f(v)-f(u)}{v-u}$. The convexity inequality at $y$,
+$f(y)\le\frac{z-y}{z-x}f(x)+\frac{y-x}{z-x}f(z)$, is equivalent to $s(x,y)\le
+s(x,z)
+\le s(y,z)$, and to $s(x,y)\le s(y,z)$. So $f$ is convex if and only if
+these hold for all $x<y<z$ in $I$: its slopes increase.
 \end{essthm}
 
 \begin{essthm}[3]{Convexity and derivatives}{derivative:thm:convex}
 Let $f$ be differentiable on an open interval $I$. Then $f$ is convex if
 and only if $f'$ is increasing; a convex $f$ lies above its tangents,
-$f(y)\ge f(x)+f'(x)(y-x)$; and if $f$ is twice differentiable, $f$ is convex
+$f(y)\ge f(x)+f'(x)(y-x)$ for all $x,y\in I$; and if $f$ is twice
+differentiable, $f$ is convex
 if and only if $f''\ge0$. Hence a critical point of a convex differentiable
 function is a global minimum.
 \end{essthm}
@@ -199,6 +218,27 @@ function is a global minimum.
 \end{steps}
 \end{essmethod}
 
+\begin{esspitfall}
+\begin{tight}
+  \item Differentiable implies continuous (\bk{derivative:cor:continuous}),
+        not conversely: $\abs x$ is continuous on $\R$ but not differentiable
+        at $0$ (\bk{derivative:ex:powers}).
+  \item Differentiability at one point says nothing about the points nearby:
+        with Dirichlet's function $D$ ($D=1$ on $\Q$, $D=0$ elsewhere),
+        $f(x)=x^2D(x)$ is differentiable at $0$, with $f'(0)=0$, but it is not
+        even continuous at any $c\ne0$ (\exr{derivative:exr:one-point}).
+  \item A derivative need not be continuous: $f(x)=x^2\sin\frac1x$ for
+        $x\ne0$, $f(0)=0$, is differentiable on $\R$, but $f'$ is not
+        continuous at $0$ (\exr{elementary:exr:discontinuous-derivative}). By
+        Darboux's theorem (\bk{derivative:thm:darboux}) such a discontinuity
+        is never a jump.
+  \item A convex function is continuous on an open interval, not at the
+        endpoints of a closed one: $f=0$ on $[0,1)$ with $f(1)=1$ is convex on
+        $[0,1]$ and discontinuous at $1$
+        (\exr{derivative:exr:convex-continuous}).
+\end{tight}
+\end{esspitfall}
+
 \esssection{Exercises}
 
 \begin{essexercises}
@@ -210,15 +250,18 @@ function is a global minimum.
         for rational $r$ (\stars{2}).
   \item \exr{derivative:exr:one-point}: with Dirichlet's function $D=1$ on $\Q$,
         $0$ elsewhere, $x^2D(x)$ is differentiable at $0$ only (\stars{1}).
-  \item \exr{derivative:exr:lipschitz}: $f$ is $M$-Lipschitz if and only if
+  \item \exr{derivative:exr:lipschitz}: a differentiable $f$ on an interval
+        is $M$-Lipschitz if and only if
         $\abs{f'}\le M$ (\stars{3}).
-  \item \exr{derivative:exr:nonvanishing}: a nowhere vanishing derivative
+  \item \exr{derivative:exr:nonvanishing}: on an interval, a nowhere
+        vanishing derivative
         has constant sign, and a derivative has no jumps (\stars{2}).
   \item \exr{derivative:exr:lhopital}: $\frac{\sqrt{1+x}-1-x/2}{x^2}\to-\frac18$
         by
         applying the rule twice, in agreement with the Taylor remainder
         (\stars{2}).
-  \item \exr{derivative:exr:second-derivative}: $f'(c)=0$ and $f''(c)>0$
+  \item \exr{derivative:exr:second-derivative}: for $f$ twice differentiable
+        on an open interval containing $c$, $f'(c)=0$ and $f''(c)>0$
         give a strict local minimum (\stars{3}).
   \item \exr{derivative:exr:jensen}: Jensen's inequality $f(\sum t_ix_i)\le
         \sum t_if(x_i)$ for convex $f$, $t_i\ge0$, $\sum t_i=1$; hence
@@ -227,12 +270,14 @@ function is a global minimum.
         open interval has one-sided derivatives, so it is continuous; on
         $[0,1]$, $f=0$ on $[0,1)$ with $f(1)=1$ is convex and discontinuous
         (\stars{2}).
-  \item \exr{derivative:exr:descent}: if $f'$ is $L$-Lipschitz, $f(y)\le f(x)
+  \item \exr{derivative:exr:descent}: if $f$ is differentiable on $\R$ and
+        $f'$ is $L$-Lipschitz, $L>0$, then $f(y)\le f(x)
         +f'(x)(y-x)+\frac
         L2(y-x)^2$; gradient steps $x-\frac1Lf'(x)$ decrease $f$
         by at least $\frac1{2L}f'(x)^2$; if $f$ is bounded below, the iterates
         have $\sum f'(x_k)^2<\infty$, so $f'(x_k)\to0$ (\stars{2}).
-  \item \exr{derivative:exr:ode}: $f'=f$ and $f(0)=0$ force $f=0$, so the
+  \item \exr{derivative:exr:ode}: for differentiable $f\colon\R\to\R$,
+        $f'=f$ and $f(0)=0$ force $f=0$, so the
         solution of $f'=f$, $f(0)=1$ is unique (\stars{2}).
 \end{tight}
 \end{essexercises}

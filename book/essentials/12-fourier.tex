@@ -26,12 +26,13 @@ same.
 \end{essthm}
 
 \begin{essdef}[3]{Fourier series}{fourier:def:series}
-For $f$ $2\pi$-periodic and integrable on $[-\pi,\pi]$:
-$a_n=\frac1\pi\int_{-\pi}^\pi
+For $f\colon\R\to\R$ $2\pi$-periodic and Riemann integrable on
+$[-\pi,\pi]$, the Fourier coefficients are $a_n=\frac1\pi\int_{-\pi}^\pi
 f(x)\cos nx\dd x$ ($n\ge0$), $b_n=\frac1\pi\int_{-\pi}^\pi f(x)\sin nx\dd
 x$ ($n\ge1$);
 the Fourier series is $\frac{a_0}2+\sum_{n\ge1}(a_n\cos nx+b_n\sin nx)$, with
-partial sums $S_Nf$. An even $f$ has $b_n=0$, an odd one $a_n=0$
+partial sums $S_Nf(x)=\frac{a_0}2+\sum_{n=1}^N(a_n\cos nx+b_n\sin nx)$. An
+even $f$ has $b_n=0$, an odd one $a_n=0$
 (\exr{fourier:exr:parity}). The formulas are forced: for a trigonometric
 polynomial $T=\frac{c_0}2+\sum_{n\le N}(c_n\cos nx+d_n\sin nx)$, orthogonality
 gives
@@ -39,7 +40,8 @@ back $c_n$ and $d_n$ as its coefficients.
 \end{essdef}
 
 \begin{essex}[3]{The sawtooth}{fourier:ex:sawtooth}
-For $f(x)=x$ on $(-\pi,\pi]$, extended periodically: $a_n=0$ and $b_n=
+For $f(x)=x$ on $(-\pi,\pi]$, extended $2\pi$-periodically, the Fourier
+coefficients (\bk{fourier:def:series}) are $a_n=0$ and $b_n=
 \frac{2(-1)^{n+1}}n$, so $x\sim2(\sin
 x-\frac{\sin2x}2+\frac{\sin3x}3-\cdots)$. The
 partial sums tend to $x$ inside $(-\pi,\pi)$ and to $0$ at $\pm\pi$; near the
@@ -47,8 +49,9 @@ jump they overshoot by about $9\%$ of the jump (Gibbs).
 \end{essex}
 
 \begin{essthm}[3]{Best approximation and Bessel's inequality}{fourier:thm:best}
-Let $f$ be $2\pi$-periodic and integrable on $[-\pi,\pi]$,
-$\norm f_2=(\int_{-\pi}^\pi
+Let $f\colon\R\to\R$ be $2\pi$-periodic and Riemann integrable on
+$[-\pi,\pi]$, with Fourier coefficients $a_n,b_n$ and partial sums $S_Nf$
+(\bk{fourier:def:series}), $\norm f_2=(\int_{-\pi}^\pi
 f^2)^{1/2}$, and $T=\frac{c_0}2+\sum_{n\le N}(c_n\cos nx+d_n\sin nx)$ a
 trigonometric polynomial of degree $\le N$. Then
 $\frac1\pi\norm{f-T}_2^2=\frac1\pi\norm
@@ -74,7 +77,8 @@ $c_n^2-2c_na_n=(c_n-a_n)^2-a_n^2$.
 \end{essproof}
 
 \begin{essthm}[3]{Riemann--Lebesgue lemma}{fourier:lem:riemann-lebesgue}
-If $g\in\Riem[a,b]$, then $\int_a^bg(t)\sin(Mt)\dd t\to0$ and
+If $g$ is Riemann integrable on $[a,b]$, $a<b$, then
+$\int_a^bg(t)\sin(Mt)\dd t\to0$ and
 $\int_a^bg(t)\cos(Mt)
 \dd t\to0$ as $M\to\infty$ through real values.
 \end{essthm}
@@ -82,7 +86,9 @@ $\int_a^bg(t)\cos(Mt)
 \esssection{Pointwise convergence}
 
 \begin{essthm}[2]{Dirichlet kernel}{fourier:lem:dirichlet-kernel}
-For $f$ $2\pi$-periodic and integrable,
+For $f\colon\R\to\R$ $2\pi$-periodic and Riemann integrable on
+$[-\pi,\pi]$, the partial sums of the Fourier series
+(\bk{fourier:def:series}) are
 $S_Nf(x)=\frac1\pi\int_{-\pi}^\pi f(x+t)D_N(t)\dd t$
 with $D_N(t)=\frac12+\sum_{n=1}^N\cos nt$, which equals
 $\frac{\sin((N+\frac12)t)}{2\sin\frac
@@ -90,9 +96,11 @@ t2}$ for $t\notin2\pi\Z$; $D_N$ is even and $\frac1\pi\int_0^\pi D_N=\frac12$.
 \end{essthm}
 
 \begin{essthm}[3]{Dirichlet's theorem}{fourier:thm:dirichlet}
-Let $f$ be $2\pi$-periodic and integrable on $[-\pi,\pi]$. If the one-sided
-limits $f(x^\pm)$ exist and $\abs{f(x\pm t)-f(x^\pm)}\le Kt$
-for
+Let $f\colon\R\to\R$ be $2\pi$-periodic and Riemann integrable on
+$[-\pi,\pi]$, with Fourier partial sums $S_Nf$ (\bk{fourier:def:series}).
+If at a point $x$ the one-sided
+limits $f(x^\pm)$ exist and there are $K,\delta>0$ with
+$\abs{f(x\pm t)-f(x^\pm)}\le Kt$ for
 $0<t\le\delta$, then $S_Nf(x)\to\frac{f(x^+)+f(x^-)}2$. In particular
 $S_Nf(x)\to f(x)$
 if $f$ is differentiable at $x$ or Lipschitz near $x$.
@@ -113,16 +121,20 @@ is the same.
 \end{essproof}
 
 \begin{essex}[3]{$\sum\frac1{n^2}=\frac{\pi^2}6$}{fourier:ex:basel}
-For $f=\abs x$ on $[-\pi,\pi]$: $b_n=0$, $a_0=\pi$, $a_n=-\frac4{\pi n^2}$ for
+For $f(x)=\abs x$ on $[-\pi,\pi]$, extended $2\pi$-periodically, the Fourier
+coefficients (\bk{fourier:def:series}) are $b_n=0$, $a_0=\pi$, $a_n=-\frac4{\pi
+n^2}$ for
 odd $n$
-and $0$ for even $n\ge2$. Dirichlet at $x=0$ gives
+and $0$ for even $n\ge2$. Dirichlet's theorem (\bk{fourier:thm:dirichlet})
+at $x=0$ gives
 $\sum_k\frac1{(2k+1)^2}=\frac{\pi^2}8$,
 and then $\sum\frac1{n^2}=\frac43\cdot\frac{\pi^2}8=\frac{\pi^2}6$.
 \end{essex}
 
 \begin{esspitfall}
 Continuity alone does not give pointwise convergence: there are continuous
-functions whose Fourier series diverge at some points (du Bois-Reymond,
+$2\pi$-periodic functions whose Fourier series diverge at some points (du
+Bois-Reymond,
 1876; the book does not construct one). The reason is the size of the
 Dirichlet kernel: $\int_{-\pi}^\pi\abs{D_N}\ge c\log N$
 (\exr{fourier:exr:lebesgue-constants}).
@@ -131,6 +143,10 @@ Dirichlet kernel: $\int_{-\pi}^\pi\abs{D_N}\ge c\log N$
 \esssection{Ces\`aro means and Parseval}
 
 \begin{essdef}[2]{Ces\`aro means and Fej\'er kernel}{fourier:def:fejer}
+For $f\colon\R\to\R$ $2\pi$-periodic and Riemann integrable on
+$[-\pi,\pi]$, with Fourier partial sums $S_kf$ (\bk{fourier:def:series})
+and Dirichlet kernels $D_k$ (\bk{fourier:lem:dirichlet-kernel}), the
+Ces\`aro means are
 $\sigma_Nf=\frac1{N+1}\sum_{k=0}^NS_kf$. Then
 $\sigma_Nf(x)=\frac1\pi\int_{-\pi}^\pi f(x+t)F_N(t)
 \dd t$ with $F_N=\frac1{N+1}\sum_{k=0}^ND_k$, equal to
@@ -142,8 +158,9 @@ t\le\pi$ (\bk{fourier:lem:fejer-kernel}).
 \end{essdef}
 
 \begin{essthm}[3]{Fej\'er's theorem}{fourier:thm:fejer}
-If $f$ is continuous and $2\pi$-periodic, then $\sigma_Nf\to f$ uniformly on
-$\R$.
+If $f\colon\R\to\R$ is continuous and $2\pi$-periodic, then the Ces\`aro
+means $\sigma_Nf$ of its Fourier series (\bk{fourier:def:fejer}) converge
+to $f$ uniformly on $\R$.
 \end{essthm}
 
 \begin{essproof}[2]{A positive kernel concentrating at $0$}{fourier:thm:fejer}
@@ -162,15 +179,17 @@ uniformly in $x$.
 
 \begin{essthm}[3]{Density and uniqueness}{fourier:cor:uniqueness}
 Trigonometric polynomials are uniformly dense in the continuous
-$2\pi$-periodic functions, and a continuous periodic function with all
-Fourier coefficients zero is identically zero.
+$2\pi$-periodic functions, and a continuous $2\pi$-periodic function with
+all Fourier coefficients (\bk{fourier:def:series}) zero is identically zero.
 \end{essthm}
 
 \begin{essthm}[3]{Parseval's identity}{fourier:thm:parseval}
-If $f$ is continuous and $2\pi$-periodic, $\norm{f-S_Nf}_2\to0$ and
+If $f\colon\R\to\R$ is continuous and $2\pi$-periodic, with Fourier
+coefficients $a_n,b_n$ and partial sums $S_Nf$ (\bk{fourier:def:series}),
+and $\norm g_2=(\int_{-\pi}^\pi g^2)^{1/2}$, then $\norm{f-S_Nf}_2\to0$ and
 $\frac{a_0^2}2+
 \sum_{n\ge1}(a_n^2+b_n^2)=\frac1\pi\int_{-\pi}^\pi
-f^2$ ($S_Nf$ is closer than $\sigma_Nf$,
+f^2$ ($S_Nf$ is closer than the Ces\`aro mean $\sigma_Nf$,
 which converges uniformly).
 \end{essthm}
 
@@ -190,13 +209,15 @@ which converges uniformly).
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{fourier:exr:square}: the square wave $\sgn$ has the series
+  \item \exr{fourier:exr:square}: the square wave, $\sgn$ on $(-\pi,\pi)$
+        extended periodically, has the series
         $\frac4\pi\sum\frac{\sin(2k+1)x}{2k+1}$, and
         $1-\frac13+\frac15-\cdots=\frac\pi4$
         (\stars{3}).
   \item \exr{fourier:exr:zeta4}: Parseval for $\abs x$ gives $\sum\frac1{n^4}=
         \frac{\pi^4}{90}$ (\stars{3}).
-  \item \exr{fourier:exr:smoothness}: for $f$ of class $C^1$ the coefficients
+  \item \exr{fourier:exr:smoothness}: for $2\pi$-periodic $f$ of class $C^1$ the
+        coefficients
         are summable and the series converges uniformly to $f$; for $C^k$,
         $n^ka_n,n^kb_n\to0$ (\stars{3}).
   \item \exr{fourier:exr:parity}:
@@ -212,8 +233,10 @@ which converges uniformly).
   \item \exr{fourier:exr:integrable-uniqueness}: an integrable periodic
         function with zero coefficients vanishes at its points of
         continuity (\stars{1}).
-  \item \exr{fourier:exr:convolution}: $f*g$ is continuous and periodic for
-        continuous periodic $f,g$, $f*\cos n(\cdot)=a_n\cos nx+b_n\sin nx$, so
+  \item \exr{fourier:exr:convolution}:
+        $(f*g)(x)=\frac1\pi\int_{-\pi}^\pi f(x-t)g(t)\dd t$ is continuous and
+        periodic for continuous $2\pi$-periodic $f,g$, $f*\cos n(\cdot)=a_n\cos
+        nx+b_n\sin nx$, so
         $S_Nf=f*D_N$ and $\sigma_Nf=f*F_N$ (\stars{2}).
 \end{tight}
 \end{essexercises}
