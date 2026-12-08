@@ -64,12 +64,12 @@ formula).
 \end{essthm}
 
 \begin{essproof}[2]{Three chords between integers}{gamma:thm:bohr-mollerup}
-\emph{Step 1.} $f(n+1)=n!$. \emph{Step 2.} For $0<x<1$, the increasing slopes
-of $\log f$ at $n<n+1<n+1+x<n+2$ give $\log
-n\le\frac1x\log\frac{f(n+1+x)}{n!}\le\log(n+1)$. \emph{Step 3.} Unwinding
-$f(n+1+x)=(x+n)\cdots(x+1)x\,f(x)$ squeezes $f(x)$ between two expressions
-with the same limit, Gauss's formula; then extend to all $x>0$ by the
-functional equation.
+The setting is that of \bk{gamma:thm:bohr-mollerup}. \emph{Step 1.}
+$f(n+1)=n!$. \emph{Step 2.} For $0<x<1$, the increasing slopes of $\log f$ at
+$n<n+1<n+1+x<n+2$ give $\log n\le\frac1x\log\frac{f(n+1+x)}{n!}\le\log(n+1)$.
+\emph{Step 3.} Unwinding $f(n+1+x)=(x+n)\cdots(x+1)x\,f(x)$ squeezes $f(x)$
+between two expressions with the same limit, Gauss's formula; then extend to
+all $x>0$ by the functional equation.
 \end{essproof}
 
 \begin{essex}[2]{Log-convexity is what pins $\Gamma$ down}{}
@@ -88,8 +88,9 @@ $\frac\pi2=\lim_{n\to\infty}\prod_{k=1}^n\frac{(2k)^2}{(2k-1)(2k+1)}
 \end{essthm}
 
 \begin{essproof}[2]{The integrals of $\sin^n$}{gamma:thm:wallis}
-\emph{Step 1.} $I_n=\int_0^{\pi/2}\sin^nx\dd x$ has $I_0=\frac\pi2$, $I_1=1$
-and $I_n=\frac{n-1}n I_{n-2}$ (by parts). \emph{Step 2.} So
+The setting is that of \bk{gamma:thm:wallis}. \emph{Step 1.}
+$I_n=\int_0^{\pi/2}\sin^nx\dd x$ has $I_0=\frac\pi2$, $I_1=1$ and
+$I_n=\frac{n-1}n I_{n-2}$ (by parts). \emph{Step 2.} So
 $I_{2n}=\frac\pi2\prod_{k\le n}\frac{2k-1}{2k}$ and $I_{2n+1}=\prod_{k\le
 n}\frac{2k}{2k+1}$. \emph{Step 3.} $I_{2n+1}\le I_{2n}\le I_{2n-1}=\frac{2n+1}
 {2n}I_{2n+1}$, so $\frac{I_{2n}}{I_{2n+1}}\to1$. \emph{Step 4.} This ratio is
@@ -103,8 +104,9 @@ every $n\ge1$.
 \end{essthm}
 
 \begin{essproof}[2]{Normalise, bracket the logarithm, identify with Wallis}{gamma:thm:stirling}
-\emph{Step 1.} Put $d_n=\log n!-(n+\frac12)\log n+n$, so $n!=e^{d_n}\sqrt
-n(\frac ne)^n$. \emph{Step 2.} With $u=\frac1{2n+1}$,
+The setting is that of \bk{gamma:thm:stirling}. \emph{Step 1.} Put $d_n=\log
+n!-(n+\frac12)\log n+n$, so $n!=e^{d_n}\sqrt n(\frac ne)^n$. \emph{Step 2.}
+With $u=\frac1{2n+1}$,
 $d_n-d_{n+1}=\frac1{2u}\log\frac{1+u}{1-u}-1=\frac{u^2}3+ \frac{u^4}5+\cdots$.
 \emph{Step 3.} This lies strictly between $0$ and $\frac1{12n}-
 \frac1{12(n+1)}$: $(d_n)$ decreases and $(d_n-\frac1{12n})$ increases.
@@ -151,15 +153,15 @@ $\Gamma(\frac12)^2=B(\frac12,\frac12)=\pi$ (\bk{gamma:cor:beta}).
 \end{essthm}
 
 \begin{essproof}[2]{Bohr--Mollerup for $\Gamma(x+y)B(x,y)/\Gamma(y)$}{gamma:thm:beta}
-Fix $y>0$. \emph{Step 1.} Integrating by parts on $[\eps,1-\eps]$ with
-$u=t^x$, $v=-\frac{(1-t)^y}y$ and letting $\eps\to0^+$ gives $B(x+1,y)=\frac
-xyB(x,y+1)$; also $B(x,y+1)=B(x,y)-B(x+1,y)$. Solve for $B(x+1,y)$. \emph{Step
-2.} H\"older's inequality for improper integrals on $(0,1)$, with
-$p=\frac1\lambda$, $q=\frac1{1-\lambda}$, gives $B(\lambda
-x_1+(1-\lambda)x_2,y)\le B(x_1,y)^\lambda B(x_2,y)^{1-\lambda}$, so $\log
-B(\cdot,y)$ is convex. \emph{Step 3.}
-$f(x)=\frac{\Gamma(x+y)B(x,y)}{\Gamma(y)}$ satisfies $f(1)=1$, $f(x+1)=xf(x)$,
-and $\log f$ is convex, so $f=\Gamma$ by Bohr--Mollerup.
+The setting is that of \bk{gamma:thm:beta}. Fix $y>0$. \emph{Step 1.}
+Integrating by parts on $[\eps,1-\eps]$ with $u=t^x$, $v=-\frac{(1-t)^y}y$ and
+letting $\eps\to0^+$ gives $B(x+1,y)=\frac xyB(x,y+1)$; also
+$B(x,y+1)=B(x,y)-B(x+1,y)$. Solve for $B(x+1,y)$. \emph{Step 2.} H\"older's
+inequality for improper integrals on $(0,1)$, with $p=\frac1\lambda$,
+$q=\frac1{1-\lambda}$, gives $B(\lambda x_1+(1-\lambda)x_2,y)\le
+B(x_1,y)^\lambda B(x_2,y)^{1-\lambda}$, so $\log B(\cdot,y)$ is convex.
+\emph{Step 3.} $f(x)=\frac{\Gamma(x+y)B(x,y)}{\Gamma(y)}$ satisfies $f(1)=1$,
+$f(x+1)=xf(x)$, and $\log f$ is convex, so $f=\Gamma$ by Bohr--Mollerup.
 \end{essproof}
 
 \esssection{Exercises}

@@ -58,12 +58,12 @@ trigonometric polynomials of degree $\le N$.
 \end{essthm}
 
 \begin{essproof}[2]{Expand the square and complete squares}{fourier:thm:best}
-\emph{Step 1.} $\norm{f-T}_2^2=\int_{-\pi}^\pi f^2-2\int_{-\pi}^\pi
-fT+\int_{-\pi}^\pi T^2$. \emph{Step 2.} The cross term is
-$\pi(\frac{c_0a_0}2+\sum(c_na_n+d_nb_n))$, by the definition of the
-coefficients. \emph{Step 3.} $\int_{-\pi}^\pi T^2=\pi(\frac{c_0^2}2+
-\sum(c_n^2+d_n^2))$, by orthogonality. \emph{Step 4.} Complete the squares:
-$c_n^2-2c_na_n=(c_n-a_n)^2-a_n^2$.
+The setting is that of \bk{fourier:thm:best}. \emph{Step 1.}
+$\norm{f-T}_2^2=\int_{-\pi}^\pi f^2-2\int_{-\pi}^\pi fT+\int_{-\pi}^\pi T^2$.
+\emph{Step 2.} The cross term is $\pi(\frac{c_0a_0}2+\sum(c_na_n+d_nb_n))$, by
+the definition of the coefficients. \emph{Step 3.} $\int_{-\pi}^\pi
+T^2=\pi(\frac{c_0^2}2+ \sum(c_n^2+d_n^2))$, by orthogonality. \emph{Step 4.}
+Complete the squares: $c_n^2-2c_na_n=(c_n-a_n)^2-a_n^2$.
 \end{essproof}
 
 \begin{essthm}[3]{Riemann--Lebesgue lemma}{fourier:lem:riemann-lebesgue}
@@ -93,7 +93,7 @@ differentiable at $x$ or Lipschitz near $x$.
 \end{essthm}
 
 \begin{essproof}[2]{Subtract the target, then Riemann--Lebesgue}{fourier:thm:dirichlet}
-\emph{Step 1.}
+The setting is that of \bk{fourier:thm:dirichlet}. \emph{Step 1.}
 $S_Nf(x)-\frac{f(x^+)+f(x^-)}2=\frac1\pi\int_0^\pi(f(x+t)-f(x^+))D_N(t)\dd t
 +\frac1\pi\int_0^\pi(f(x-t)-f(x^-))D_N(t)\dd t$. \emph{Step 2.} The first is
 $\frac1\pi\int_0^\pi g(t)\sin((N+\frac12)t)\dd t$ with
@@ -142,7 +142,7 @@ to $f$ uniformly on $\R$.
 \end{essthm}
 
 \begin{essproof}[2]{A positive kernel concentrating at $0$}{fourier:thm:fejer}
-\emph{Step 1.}
+The setting is that of \bk{fourier:thm:fejer}. \emph{Step 1.}
 $\abs{\sigma_Nf(x)-f(x)}\le\frac1\pi\int_{-\pi}^\pi\abs{f(x+t)-f(x)}F_N(t)\dd
 t$, as $F_N\ge0$ has integral $\pi$. \emph{Step 2.} $f$ is uniformly
 continuous: choose $\delta\in(0,\pi]$ with $\abs{f(x+t)-f(x)}<\frac\eps2$ for

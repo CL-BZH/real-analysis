@@ -79,6 +79,7 @@ first claim fails: for $x_n=(-1)^n$, $\sigma_n\to0$ but $(x_n)$ diverges.
 \end{essthm}
 
 \begin{essproof}[2]{Split the average}{sequences:prop:cesaro}
+The setting is that of \bk{sequences:prop:cesaro}.
 \emph{Step 1.} Choose $N_1$ with $\abs{x_k-x}<\frac\eps2$ for $k\ge N_1$, and
 let $C=\sum_{k<N_1}\abs{x_k-x}$; then $\abs{\sigma_n-x}\le\frac Cn+\frac\eps2$
 for $n\ge N_1$. \emph{Step 2.} Take $N\ge N_1$ with $\frac CN<\frac\eps2$. For
@@ -96,6 +97,7 @@ tends to $\infty$.
 \end{essthm}
 
 \begin{essproof}[3]{One term beyond $s-\eps$, then all}{sequences:thm:monotone}
+The setting is that of \bk{sequences:thm:monotone}.
 \emph{Step 1.} $s=\sup_nx_n$ exists by completeness. \emph{Step 2.} Given
 $\eps>0$, $s-\eps$ is not an upper bound, so $x_N>s-\eps$ for some $N$.
 \emph{Step 3.} For $n\ge N$, $s-\eps<x_N\le x_n\le s$.
@@ -127,6 +129,7 @@ and $a_n\le\ell\le b_n$ for every $n$.
 \end{essthm}
 
 \begin{essproof}[1]{Monotone convergence on both sides}{sequences:thm:adjacent}
+The setting is that of \bk{sequences:thm:adjacent}.
 \emph{Step 1.} $b_n-a_n$ decreases to $0$, so $b_n-a_n\ge0$. \emph{Step 2.}
 $a_n\le b_1$ and $b_n\ge a_1$, so both converge, to $\sup a_n$ and $\inf b_n$.
 \emph{Step 3.} The difference of the limits is $\lim(b_n-a_n)=0$.
@@ -198,11 +201,11 @@ Every bounded sequence of real numbers has a convergent subsequence.
 \end{essthm}
 
 \begin{essproof}[3]{Halve, keeping infinitely many terms}{sequences:thm:bw}
-\emph{Step 1.} Start with $I_1=[-M,M]\supseteq\{x_n\}$. \emph{Step 2.} Halve
-$I_k$ and keep a closed half $I_{k+1}$ containing $x_n$ for infinitely many
-$n$; choose $n_{k+1}>n_k$ with $x_{n_{k+1}}\in I_{k+1}$. \emph{Step 3.} The
-nested intervals have a common point $x$, and $\abs{x_{n_k}-x}\le\frac{2M}
-{2^{k-1}}\to0$.
+The setting is that of \bk{sequences:thm:bw}. \emph{Step 1.} Start with
+$I_1=[-M,M]\supseteq\{x_n\}$. \emph{Step 2.} Halve $I_k$ and keep a closed
+half $I_{k+1}$ containing $x_n$ for infinitely many $n$; choose $n_{k+1}>n_k$
+with $x_{n_{k+1}}\in I_{k+1}$. \emph{Step 3.} The nested intervals have a
+common point $x$, and $\abs{x_{n_k}-x}\le\frac{2M} {2^{k-1}}\to0$.
 \end{essproof}
 
 \begin{essdef}[2]{$\limsup$ and $\liminf$}{sequences:def:limsup}
@@ -230,11 +233,12 @@ A sequence of real numbers converges if and only if it is Cauchy.
 \end{essthm}
 
 \begin{essproof}[3]{Bounded, a convergent subsequence, then all}{sequences:thm:cauchy}
-Convergent sequences are Cauchy by the triangle inequality with $\frac\eps2$.
-Conversely: \emph{Step 1.} A Cauchy sequence is bounded ($\eps=1$).
-\emph{Step 2.} By Bolzano--Weierstrass, $x_{n_k}\to x$. \emph{Step 3.} For
-$n\ge N$, $\abs{x_n-x}\le\abs{x_n-x_{n_k}}+\abs{x_{n_k}-x}<\eps$ with $n_k\ge N$
-and $k$ large.
+The setting is that of \bk{sequences:thm:cauchy}. Convergent sequences are
+Cauchy by the triangle inequality with $\frac\eps2$. Conversely: \emph{Step
+1.} A Cauchy sequence is bounded ($\eps=1$). \emph{Step 2.} By
+Bolzano--Weierstrass, $x_{n_k}\to x$. \emph{Step 3.} For $n\ge N$,
+$\abs{x_n-x}\le\abs{x_n-x_{n_k}}+\abs{x_{n_k}-x}<\eps$ with $n_k\ge N$ and $k$
+large.
 \end{essproof}
 
 \begin{essthm}[3]{Contractive sequences}{sequences:prop:contractive}

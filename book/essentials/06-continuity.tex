@@ -132,10 +132,12 @@ So neither is uniformly continuous.
 \end{essex}
 
 \begin{essthm}[3]{Continuity on compact sets is uniform}{continuity:thm:uniform}
-A continuous function on a compact set is uniformly continuous.
+Let $K\subseteq\R$ be compact. A continuous function $f\colon K\to\R$ is
+uniformly continuous on $K$.
 \end{essthm}
 
 \begin{essproof}[3]{Negate, extract, contradict}{continuity:thm:uniform}
+The setting is that of \bk{continuity:thm:uniform}.
 \emph{Step 1.} If not, there are $\eps_0>0$ and $x_n,y_n\in K$ with $\abs{x_n-
 y_n}<\frac1n$ and $\abs{f(x_n)-f(y_n)}\ge\eps_0$. \emph{Step 2.} A subsequence
 $x_{n_k}\to x\in K$, and then $y_{n_k}\to x$. \emph{Step 3.} By continuity at

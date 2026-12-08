@@ -46,7 +46,8 @@ f)'(c)=g'(f(c))f'(c)$ (\bk{derivative:thm:chain}).
 \end{essthm}
 
 \begin{essproof}[2]{Chain rule: multiply the factorisations}{derivative:thm:chain}
-Write $f(x)-f(c)=\varphi(x)(x-c)$ and $g(y)-g(f(c))=\psi(y)(y-f(c))$. Then
+The setting is that of \bk{derivative:thm:chain}. Write
+$f(x)-f(c)=\varphi(x)(x-c)$ and $g(y)-g(f(c))=\psi(y)(y-f(c))$. Then
 $g(f(x))-g(f(c))=\psi(f(x))\varphi(x)(x-c)$, and $\psi\circ f\cdot\varphi$ is
 continuous at $c$, with value $g'(f(c))f'(c)$. The tempting proof that
 multiplies and divides by $f(x)-f(c)$ fails when $f(x)=f(c)$ for $x$
@@ -77,10 +78,11 @@ $c\in(a,b)$.
 \end{essthm}
 
 \begin{essproof}[3]{Extreme values, then subtract the chord}{derivative:thm:mvt}
-\emph{Rolle.} $f$ attains a maximum and a minimum on $[a,b]$; if both are at
-the endpoints, $f$ is constant, otherwise one is at an interior point,
-where $f'=0$. \emph{Mean value theorem.} Apply Rolle to $h(x)=f(x)-f(a)-
-\frac{f(b)-f(a)}{b-a}(x-a)$, which vanishes at $a$ and $b$.
+The setting is that of \bk{derivative:thm:mvt}. \emph{Rolle.} $f$ attains a
+maximum and a minimum on $[a,b]$; if both are at the endpoints, $f$ is
+constant, otherwise one is at an interior point, where $f'=0$. \emph{Mean
+value theorem.} Apply Rolle to $h(x)=f(x)-f(a)- \frac{f(b)-f(a)}{b-a}(x-a)$,
+which vanishes at $a$ and $b$.
 \end{essproof}
 
 \begin{essthm}[3]{Consequences of the mean value theorem}{derivative:cor:mvt}
@@ -117,6 +119,7 @@ for two-sided limits at an interior point.
 \end{essthm}
 
 \begin{essproof}[2]{Cauchy on $[a,x]$}{derivative:thm:lhopital}
+The setting is that of \bk{derivative:thm:lhopital}.
 \emph{Step 1.} $g\ne0$ on $(a,b)$, by Rolle. \emph{Step 2.} Cauchy's mean value
 theorem on $[a,x]$ gives $\frac{f(x)}{g(x)}=\frac{f'(c_x)}{g'(c_x)}$ with
 $a<c_x<x$. \emph{Step 3.} As $x\to a^+$, $c_x\to a^+$, so the quotient tends to
@@ -150,6 +153,7 @@ Chapter~\bk{ch:elementary} (\bk{elementary:thm:taylor-young},
 \end{essthm}
 
 \begin{essproof}[2]{Rolle, $n+1$ times}{derivative:thm:taylor}
+The setting is that of \bk{derivative:thm:taylor}.
 \emph{Step 1.} Choose $M$ with $f(x)=P_n(x)+M(x-x_0)^{n+1}$, and let $g(t)=f(t)-
 P_n(t)-M(t-x_0)^{n+1}$. \emph{Step 2.} $g$ and its first $n$ derivatives vanish
 at $x_0$, and $g(x)=0$. \emph{Step 3.} Rolle gives $x_1$ between $x_0$ and $x$

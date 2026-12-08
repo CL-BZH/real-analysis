@@ -99,9 +99,10 @@ $\sum\frac1{n^2}$ (convergent).
 \end{essthm}
 
 \begin{essproof}[2]{Compare with a geometric series}{series:thm:ratio}
-Choose $q$ with $\limsup\abs{a_{n+1}/a_n}<q<1$; then $\abs{a_{n+1}}\le
-q\abs{a_n}$ for $n\ge N$, so $\abs{a_n}\le\abs{a_N}q^{n-N}$, and compare. In
-the other case $\abs{a_n}\ge\abs{a_N}>0$, so $a_n\not\to0$.
+The setting is that of \bk{series:thm:ratio}. Choose $q$ with
+$\limsup\abs{a_{n+1}/a_n}<q<1$; then $\abs{a_{n+1}}\le q\abs{a_n}$ for $n\ge
+N$, so $\abs{a_n}\le\abs{a_N}q^{n-N}$, and compare. In the other case
+$\abs{a_n}\ge\abs{a_N}>0$, so $a_n\not\to0$.
 \end{essproof}
 
 \begin{essex}[2]{Using the tests}{series:ex:tests}
@@ -139,6 +140,7 @@ and its sum $S$ satisfies $\abs{S-s_n}\le a_{n+1}$ for every $n$, where $s_n=
 \end{essthm}
 
 \begin{essproof}[3]{Even and odd partial sums are adjacent}{series:thm:alternating}
+The setting is that of \bk{series:thm:alternating}.
 \emph{Step 1.} $s_{2n+2}-s_{2n}=a_{2n+1}-a_{2n+2}\ge0$ and $s_{2n+1}-s_{2n-1}
 \le0$. \emph{Step 2.} $s_{2n+1}-s_{2n}=a_{2n+1}\ge0$ tends to $0$, so both
 converge to the same limit $S$. \emph{Step 3.} $S$ lies between any two

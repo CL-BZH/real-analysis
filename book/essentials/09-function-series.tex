@@ -38,8 +38,9 @@ and each $f_n$ is continuous at $c\in A$, then $f$ is continuous at $c$.
 \end{essthm}
 
 \begin{essproof}[3]{The $\frac\eps3$ argument}{function-series:thm:continuity}
-Choose $N$ with $\abs{f_N-f}<\frac\eps3$ on $A$, then $\delta$ with
-$\abs{f_N(x)- f_N(c)}<\frac\eps3$ for $\abs{x-c}<\delta$, and write
+The setting is that of \bk{function-series:thm:continuity}. Choose $N$ with
+$\abs{f_N-f}<\frac\eps3$ on $A$, then $\delta$ with $\abs{f_N(x)-
+f_N(c)}<\frac\eps3$ for $\abs{x-c}<\delta$, and write
 $\abs{f(x)-f(c)}\le\abs{f(x)-
 f_N(x)}+\abs{f_N(x)-f_N(c)}+\abs{f_N(c)-f(c)}<\eps$.
 \end{essproof}
@@ -161,6 +162,7 @@ sequence of polynomials; on $[0,1]$, the Bernstein polynomials
 \end{essthm}
 
 \begin{essproof}[2]{Near terms by uniform continuity, far terms by the variance}{function-series:thm:weierstrass}
+The setting is that of \bk{function-series:thm:weierstrass}.
 It suffices to treat $[0,1]$, by the affine change $t=\frac{x-a}{b-a}$. Let
 $\abs f\le M$. \emph{Step 1.} $\abs{B_nf(x)-f(x)}\le\sum_k\abs{f(\frac
 kn)-f(x)}p_{n,k}(x)$. \emph{Step 2.} Choose $\delta$ with
