@@ -21,7 +21,7 @@ equivalents and convergence tests.
 You will learn:
 \begin{itemize}
   \item the exponential function and its properties, all from $E'=E$, $E(0)=1$;
-  \item the logarithm and real powers $a^x$, $x^p$;
+  \item the logarithm and real powers $a^x$, $x^p$; the hyperbolic functions;
   \item sine and cosine from their series, the definition of $\pi$, and the
         inverse tangent;
   \item a $C^\infty$ function that is not analytic;
@@ -213,6 +213,85 @@ so one computes $\log\sum_je^{z_j}=m+\log\sum_je^{z_j-m}$ with $m=\max_jz_j$, us
 $e^{x+y}=e^xe^y$. The function $\log\sum e^{z_j}$ is a smooth, convex approximation of
 $\max_jz_j$.
 \end{mlthread}
+
+\subsection*{Hyperbolic functions}
+
+The even and odd parts of the exponential share many properties with
+$\cos$ and $\sin$, with signs changed; \cref{elementary:fig:hyperbolic} shows
+their graphs.
+
+\begin{definition}[Hyperbolic functions]
+\label{elementary:def:hyperbolic}
+For $x\in\R$, $\cosh x=\frac{e^x+e^{-x}}2$ and $\sinh x=\frac{e^x-e^{-x}}2$.
+\end{definition}
+
+\begin{proposition}[Properties of the hyperbolic functions]
+\label{elementary:prop:hyperbolic}
+\begin{enumerate}
+  \item $\cosh$ is even, $\sinh$ is odd, $\cosh^2x-\sinh^2x=1$, and
+        $\cosh x\ge1$.
+  \item $\sinh'=\cosh$ and $\cosh'=\sinh$.
+  \item $\cosh x=\sum_{n=0}^\infty\frac{x^{2n}}{(2n)!}$ and
+        $\sinh x=\sum_{n=0}^\infty\frac{x^{2n+1}}{(2n+1)!}$ for all $x\in\R$.
+  \item $\sinh$ is a strictly increasing bijection of $\R$ onto $\R$; its
+        inverse is $\sinh^{-1}y=\log\bigl(y+\sqrt{y^2+1}\bigr)$, and
+        $(\sinh^{-1})'(y)=\frac1{\sqrt{1+y^2}}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Replacing $x$ by $-x$ exchanges $e^x$ and $e^{-x}$, which leaves $\cosh$
+unchanged and changes the sign of $\sinh$. Since $e^xe^{-x}=1$
+(\cref{elementary:thm:exp}(ii)),
+\[
+  \cosh^2x-\sinh^2x=\tfrac14\bigl((e^x+e^{-x})^2-(e^x-e^{-x})^2\bigr)
+  =\tfrac14\cdot4e^xe^{-x}=1 .
+\]
+Hence $\cosh^2x=1+\sinh^2x\ge1$, and $\cosh x\ge1$ because $\cosh x>0$.
+
+(ii) $(e^{-x})'=-e^{-x}$ by the chain rule, so $\sinh'=\frac{e^x+e^{-x}}2=\cosh$
+and $\cosh'=\frac{e^x-e^{-x}}2=\sinh$.
+
+(iii) Average the series of $e^x$ (\cref{elementary:def:exp}) and of
+$e^{-x}=\sum_n\frac{(-1)^nx^n}{n!}$ (\cref{series:prop:linear}): the series of
+$\cosh x$ so obtained has the terms $\frac{x^{2n}}{(2n)!}$ at even indices and
+$0$ at odd ones. Its partial sums of order $2n$ and $2n+1$ both equal the $n$-th
+partial sum of $\sum\frac{x^{2n}}{(2n)!}$, which therefore has the same limit.
+Likewise for $\sinh$, with the even terms equal to $0$.
+
+(iv) \emph{Step 1: a bijection.} $\sinh'=\cosh\ge1>0$, so $\sinh$ is strictly
+increasing (\cref{derivative:cor:mvt}). As $x\to\infty$, $e^x\to\infty$ and
+$e^{-x}\to0$ (\cref{elementary:thm:exp}(iii)), so $\sinh x\to\infty$; by
+oddness $\sinh x\to-\infty$ as $x\to-\infty$. By the intermediate value theorem
+the image is $\R$.
+
+\emph{Step 2: the inverse.} Let $y=\sinh x$. Multiplying $2y=e^x-e^{-x}$ by
+$e^x$ gives $(e^x)^2-2ye^x-1=0$, a quadratic equation in $e^x>0$. Its roots are
+$y\pm\sqrt{y^2+1}$, and only $y+\sqrt{y^2+1}$ is positive. So
+$e^x=y+\sqrt{y^2+1}$ and $x=\log\bigl(y+\sqrt{y^2+1}\bigr)$.
+
+\emph{Step 3: the derivative.} By \cref{derivative:thm:inverse},
+$(\sinh^{-1})'(y)=\frac1{\cosh(\sinh^{-1}y)}$, and $\cosh=\sqrt{1+\sinh^2}$ by
+(i), so this is $\frac1{\sqrt{1+y^2}}$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=9cm,height=6.5cm,xmin=-2.5,xmax=2.5,ymin=-4,ymax=4,
+  axis lines=middle,xtick={-2,-1,1,2},ytick={-3,-1,1,3},
+  legend style={at={(0.03,0.97)},anchor=north west,font=\small}]
+  \addplot[very thick,blue!70!black,domain=-2.5:2.5,samples=80] {cosh(x)};
+  \addplot[very thick,red!70!black,domain=-2.5:2.5,samples=80] {sinh(x)};
+  \addplot[dashed,gray,domain=-2.5:2.5,samples=60] {exp(x)/2};
+  \legend{$\cosh x$,$\sinh x$,$\frac{e^x}2$}
+\end{axis}
+\end{tikzpicture}
+\caption{$\cosh$ is even with minimum $1$ at $0$; $\sinh$ is odd and
+increasing. For large $x$ both are close to $\frac{e^x}2$ (dashed), since
+$e^{-x}\to0$ (\cref{elementary:prop:hyperbolic}).}
+\label{elementary:fig:hyperbolic}
+\end{figure}
 
 % =====================================================================
 \section{The trigonometric functions}
@@ -996,7 +1075,8 @@ and the harmonic series.
 \begin{sources}
 \textbf{Sasane.} Section~5.6 defines $\log$ as an integral and $\exp$ as its
 inverse, and the trigonometric functions through an angle defined by an
-area integral; we take the power series route instead.
+area integral; we take the power series route instead. Exercises~5.51
+and 5.59 treat the hyperbolic functions and $\sinh^{-1}$.
 \textbf{Abbott.} Section~6.6 (Taylor series, including $e^{-1/x^2}$); Section~8.4
 uses these functions to build the gamma function.
 \textbf{Others.} Tao, \emph{Analysis~II}, Sections~4.5--4.7 (exponential,
@@ -1020,9 +1100,10 @@ French texts treat this material as a chapter of its own
   the unique solution of $f'=f$, $f(0)=1$; hence
         $e^{x+y}=e^xe^y$, positivity, monotonicity, convexity and $e^x\gg x^k$.
   \item $\log$ is its inverse: $(\log x)'=\frac1x$, $\log x=\int_1^x\frac{\dd t}t$,
-        $\log(1+x)=\sum_{n=1}^\infty\frac{(-1)^{n+1}x^n}n$
-        ($-1<x\le1$) and $\log2=1-\frac12+\frac13-\cdots$. Real powers are
-        $a^x=e^{x\log a}$.
+        $\log(1+x)=\sum_{n=1}^\infty\frac{(-1)^{n+1}x^n}n$ ($-1<x\le1$) and
+        $\log2=1-\frac12+\frac13-\cdots$. Real powers are $a^x=e^{x\log a}$.
+        $\cosh x=\frac{e^x+e^{-x}}2$ and $\sinh x=\frac{e^x-e^{-x}}2$ satisfy
+        $\cosh^2-\sinh^2=1$, and $\sinh^{-1}y=\log(y+\sqrt{y^2+1})$.
   \item $\sin,\cos$ are defined by series; $f''=-f$ gives the identities;
         $\frac\pi2$ is the first positive zero of $\cos$; $\arctan'x=\frac1{1+x^2}$ and
         $\frac\pi4=1-\frac13+\frac15-\cdots$.
@@ -1090,14 +1171,6 @@ Show that $\log2=\sum_{n=1}^\infty\frac1{n2^n}$.
 gives $\log2$ to six decimals with fewer terms, this one or $1-\frac12+\frac13-\cdots$?
 \end{exercise}
 
-\begin{exercise}[Hyperbolic functions]
-\label{elementary:exr:hyperbolic}
-Let $\cosh x=\frac{e^x+e^{-x}}2$ and $\sinh x=\frac{e^x-e^{-x}}2$. Show that
-$\cosh^2-\sinh^2=1$, $\sinh'=\cosh$, $\cosh'=\sinh$, find their power series,
-and show that $\sinh$ is a bijection of $\R$ with inverse
-$\log\bigl(x+\sqrt{x^2+1}\bigr)$.
-\end{exercise}
-
 \begin{exercise}[Smooth bumps]
 \label{elementary:exr:bump}
 Let $h(x)=e^{-1/x}$ for $x>0$ and $h(x)=0$ for $x\le0$. (a) Show that $h$ is $C^\infty$.
@@ -1110,6 +1183,14 @@ Let $h(x)=e^{-1/x}$ for $x>0$ and $h(x)=0$ for $x\le0$. (a) Show that $h$ is $C^
 Let $\sigma(x)=\frac1{1+e^{-x}}$. Show that $\sigma'=\sigma(1-\sigma)$, $\sigma(-x)=1-\sigma(x)$, that
 $\sigma$ is a bijection from $\R$ onto $(0,1)$ with inverse $\log\frac p{1-p}$, and that
 $\max(x,y)\le\log(e^x+e^y)\le\max(x,y)+\log2$.
+\end{exercise}
+
+\begin{exercise}[The hyperbolic tangent]
+\label{elementary:exr:tanh}
+Let $\tanh=\frac{\sinh}{\cosh}$. Show that $\tanh'=1-\tanh^2$, that $\tanh$ is a
+strictly increasing bijection of $\R$ onto $(-1,1)$, with inverse
+$\tanh^{-1}y=\frac12\log\frac{1+y}{1-y}$, and that $\tanh x=2\sigma(2x)-1$ with
+the sigmoid $\sigma(x)=\frac1{1+e^{-x}}$ of \cref{elementary:exr:sigmoid}.
 \end{exercise}
 
 \begin{exercise}[The Taylor series of $\exp$, directly]

@@ -28,22 +28,15 @@ gives $g(c)=0$ and $g(c)=1$, a contradiction.
 
 % ---------------------------------------------------------------------
 \solution{integral:exr:products}
-(a) If $f$ and $g$ are continuous at $x$, so is $fg$; hence the discontinuity
-set of $fg$ lies in $D_f\cup D_g$, which has measure zero
-(Proposition~\ref*{book-integral:prop:measure-zero}). As $fg$ is bounded,
-Lebesgue's criterion applies. Similarly $\varphi\circ f$ is continuous wherever $f$ is,
-and it is bounded because $\varphi$ is continuous on the compact set $[-M,M]$
-containing $f([a,b])$.
-
-(b) For all $x,y$,
-\[
-  \abs{f(x)^2-f(y)^2}=\abs{f(x)+f(y)}\abs{f(x)-f(y)}\le2M\abs{f(x)-f(y)},
-\]
-so by Lemma~\ref*{book-integral:lem:oscillation}, on each $I_k$ the oscillation
-of $f^2$ is at most $2M$ times that of $f$. So
-$\Usum(f^2,P)-\Lsum(f^2,P)\le2M\bigl(\Usum(f,P)-\Lsum(f,P)\bigr)$, and Riemann's criterion for $f$
-gives it for $f^2$. Then $f+g$ and $f-g$ are integrable, so are their squares, and
-so is $fg=\frac14\bigl((f+g)^2-(f-g)^2\bigr)$ by linearity.
+Let $\abs f\le M$ on $[a,b]$, and write $D_f$ for the set of points of
+discontinuity of $f$. If $f$ is continuous at $x$, so is $\varphi\circ f$; hence
+the discontinuity set of $\varphi\circ f$ lies in $D_f$, which has measure zero
+by Theorem~\ref*{book-integral:thm:lebesgue}. And $\varphi\circ f$ is bounded,
+because $\varphi$ is continuous on the compact set $[-M,M]$ containing
+$f([a,b])$ (extreme value theorem). So $\varphi\circ f$ is integrable by
+Lebesgue's criterion. Likewise, if $f$ and $g$ are continuous at $x$, so is
+$fg$; the discontinuity set of $fg$ lies in $D_f\cup D_g$, which has measure
+zero (Proposition~\ref*{book-integral:prop:measure-zero}), and $fg$ is bounded.
 
 % ---------------------------------------------------------------------
 \solution{integral:exr:positive}
@@ -57,7 +50,7 @@ Proposition~\ref*{book-integral:prop:finite-change}.
 
 % ---------------------------------------------------------------------
 \solution{integral:exr:mean-value}
-$fg$ is integrable (Exercise~\ref*{book-integral:exr:products}). Let $m$ and
+$fg$ is integrable (Proposition~\ref*{book-integral:prop:products}). Let $m$ and
 $M'$ be the minimum and maximum of $f$ (extreme value theorem). As $g\ge0$,
 $mg\le fg\le M'g$, so $m\int g\le\int fg\le M'\int g$. If $\int g=0$, then $\int fg=0$ and any $c$
 works. Otherwise $\frac{\int fg}{\int g}\in[m,M']$, and by the intermediate value theorem
@@ -88,14 +81,6 @@ Let $h=\frac{b-a}n$ and $I_k=[x_{k-1},x_k]$. On $I_k$,
 by Theorem~\ref*{book-integral:thm:properties}(ii)--(iii) and the fundamental
 theorem. Summing over the $n$ subintervals (additivity),
 $\abs{\int_a^bf-S_n}\le n\frac{Lh^2}2=\frac{L(b-a)^2}{2n}$.
-
-% ---------------------------------------------------------------------
-\solution{integral:exr:cauchy-schwarz}
-Let $A=\int f^2$, $B=\int fg$ and $C=\int g^2$; all exist by
-Exercise~\ref*{book-integral:exr:products}. For every $t\in\R$,
-$0\le\int(f+tg)^2=A+2Bt+Ct^2$. If $C>0$, take $t=-\frac BC$: $A-\frac{B^2}C\ge0$, that is
-$B^2\le AC$. If $C=0$, then $A+2Bt\ge0$ for all $t$, which forces $B=0$, and again
-$B^2\le AC$.
 
 % ---------------------------------------------------------------------
 \solution{integral:exr:improper}

@@ -18,7 +18,8 @@ You will learn:
 \begin{itemize}
   \item lower and upper sums, the Riemann criterion, and which functions are
         integrable;
-  \item the properties of the integral: linearity, monotonicity, additivity;
+  \item the properties of the integral: linearity, monotonicity, additivity,
+        products and the Cauchy--Schwarz inequality;
   \item both forms of the fundamental theorem of calculus, integration by
         parts and substitution;
   \item Riemann sums, improper integrals and the integral test;
@@ -229,7 +230,6 @@ $\Usum(t,P)<\frac\eps2+\frac\eps2\cdot1=\eps$.
 \label{integral:sec:properties}
 % =====================================================================
 
-
 \begin{theorem}[Properties of the integral]
 \label{integral:thm:properties}
 Let $f,g\in\Riem[a,b]$ and $k\in\R$.
@@ -327,6 +327,54 @@ $\Usum(h,P)-\Lsum(h,P)\le\eps$, $h$ is integrable, and $\int h\in[-\frac\eps2,\f
 $s\in\Riem[x_{k-1},x_k]$ with integral $c_k(x_k-x_{k-1})$. By additivity (iv), $s\in\Riem[a,b]$ and the integrals
 add.
 \end{proof}
+
+\begin{proposition}[Products of integrable functions]
+\label{integral:prop:products}
+If $f,g\in\Riem[a,b]$, then $f^2$ and $fg$ are integrable on $[a,b]$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: squares.} Let $\abs f\le M$ on $[a,b]$. For all $x,y$,
+\[
+  \abs{f(x)^2-f(y)^2}=\abs{f(x)+f(y)}\,\abs{f(x)-f(y)}\le2M\abs{f(x)-f(y)} .
+\]
+By \cref{integral:lem:oscillation}, on each $I_k$ the oscillation
+$\sup_{I_k}f^2-\inf_{I_k}f^2$ of $f^2$ is at most $2M$ times that of $f$. Hence
+$\Usum(f^2,P)-\Lsum(f^2,P)\le2M\bigl(\Usum(f,P)-\Lsum(f,P)\bigr)$ for every
+partition $P$, and Riemann's criterion (\cref{integral:thm:criterion}) for $f$
+gives it for $f^2$.
+
+\emph{Step 2: products.} $f+g$ and $f-g$ are integrable
+(\cref{integral:thm:properties}(i)), so are their squares by Step~1, and so
+is $fg=\frac14\bigl((f+g)^2-(f-g)^2\bigr)$, again by linearity.
+\end{proof}
+
+\begin{theorem}[Cauchy--Schwarz inequality]
+\label{integral:thm:cauchy-schwarz}
+If $f,g\in\Riem[a,b]$, then
+\[
+  \Bigl(\int_a^bfg\Bigr)^2\le\int_a^bf^2\int_a^bg^2 .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: a non-negative quadratic.} Let $A=\int_a^bf^2$, $B=\int_a^bfg$ and
+$C=\int_a^bg^2$, which exist by \cref{integral:prop:products}. For every
+$t\in\R$, $(f+tg)^2\ge0$, so by linearity and monotonicity
+(\cref{integral:thm:properties})
+\[
+  0\le\int_a^b(f+tg)^2=A+2Bt+Ct^2 .
+\]
+\emph{Step 2: choose $t$.} $C\ge0$ by monotonicity. If $C>0$, take
+$t=-\frac BC$: then $A-\frac{B^2}C\ge0$, that is $B^2\le AC$. If $C=0$, then
+$A+2Bt\ge0$ for every $t$, which forces $B=0$ (otherwise take
+$t=-\frac{A+1}{2B}$), and again $B^2\le AC$.
+\end{proof}
+
+The same argument, with sums in place of integrals, gives the
+Cauchy--Schwarz inequality $\bigl(\sum_{k=1}^na_kb_k\bigr)^2\le\sum_{k=1}^na_k^2
+\sum_{k=1}^nb_k^2$ for real numbers: $\sum_k(a_k+tb_k)^2\ge0$ is the quadratic
+$A+2Bt+Ct^2$ with $A=\sum_ka_k^2$, $B=\sum_ka_kb_k$ and $C=\sum_kb_k^2$.
 
 % =====================================================================
 \section{The fundamental theorem of calculus}
@@ -913,7 +961,8 @@ Sections~32--34 and~36; Zorich, Chapter~6.
   \item Continuous functions, monotone functions and Thomae's function are
         integrable; Dirichlet's function is not.
   \item The integral is linear, monotone, additive over intervals, and
-        $\abs{\int f}\le\int\abs f$.
+        $\abs{\int f}\le\int\abs f$. Products of integrable functions are
+        integrable, and $(\int fg)^2\le\int f^2\int g^2$.
   \item $\int_a^bF'=F(b)-F(a)$, and $x\mapsto\int_a^xf$ is an antiderivative of continuous
         $f$; integration by parts and substitution follow.
   \item Integrals are limits of Riemann sums as the mesh tends to $0$; improper
@@ -946,10 +995,9 @@ continuous function on $[a,b]$, so that \cref{integral:prop:finite-change}(i) do
 
 \begin{exercise}[Products and compositions]
 \label{integral:exr:products}
-Let $f,g\in\Riem[a,b]$. (a) Using Lebesgue's criterion, show that $fg$ and
-$\varphi\circ f$ (for continuous $\varphi$) are integrable. (b) Prove that $f^2$ is integrable
-without Lebesgue's criterion, using $\abs{f(x)^2-f(y)^2}\le2M\abs{f(x)-f(y)}$, and
-deduce that $fg$ is integrable from $fg=\frac14\bigl((f+g)^2-(f-g)^2\bigr)$.
+Let $f,g\in\Riem[a,b]$. Using Lebesgue's criterion, show that $\varphi\circ f$
+is integrable for every continuous $\varphi\colon\R\to\R$, and give a second
+proof that $fg$ is integrable (\cref{integral:prop:products}).
 \end{exercise}
 
 \begin{exercise}[Positive integrals]
@@ -979,12 +1027,6 @@ For $p\in\N$, show that $\frac1{n^{p+1}}\sum_{k=1}^nk^p\to\frac1{p+1}$.
 \label{integral:exr:riemann-error}
 Let $f$ be $L$-Lipschitz on $[a,b]$, and let $S_n$ be the left Riemann sum for
 $n$ equal subintervals. Show that $\abs{S_n-\int_a^bf}\le\frac{L(b-a)^2}{2n}$.
-\end{exercise}
-
-\begin{exercise}[Cauchy--Schwarz]
-\label{integral:exr:cauchy-schwarz}
-Let $f,g\in\Riem[a,b]$. Show that $\bigl(\int fg\bigr)^2\le\int f^2\int g^2$.
-\hint{expand $\int(f+tg)^2\ge0$ as a quadratic in $t$.}
 \end{exercise}
 
 \begin{exercise}[Improper integrals]

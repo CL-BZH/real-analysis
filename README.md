@@ -78,11 +78,11 @@ Ross and Zorich. A dash means that the textbook does not treat the topic.
 | 7 | The Derivative | drafted | 4 | 5 | 10 | 12, 13 | 28–31 | 5.1–5.4 |
 | 8 | The Riemann Integral | drafted | 5.1–5.5 | 7 | 11 | 14, 15, 19 | 32–34, 36 | 6 |
 | 9 | Sequences and Series of Functions | drafted | 2.7, 3.5, 6.3 | 5.4, 6 | II.3–4 | — | 23–27 | — |
-| 10 | The Elementary Functions | drafted | 5.6, Ex. 4.59 | 6.6 | II.4.5–4.7 | 10.3, 11, 13.2 | 31, 37 | 3.2.4, 5.3.3, 5.5–5.6 |
+| 10 | The Elementary Functions | drafted | 5.6, Ex. 4.59, 5.51, 5.59 | 6.6 | II.4.5–4.7 | 10.3, 11, 13.2 | 31, 37 | 3.2.4, 5.3.3, 5.5–5.6 |
 | | **Part IV — Further Topics** | | | | | | | |
 | 11 | Bounded Variation and the Riemann–Stieltjes Integral | drafted | — | — | — | 16.4, 17, 18 | 35 | 6.4 |
 | 12 | Fourier Series | drafted | — | 8.5 | II.5 | — | — | — |
-| 13 | The Gamma Function and Stirling's Formula | drafted | Ex. 5.50 | 8.3–8.4 | — | 15 | — | — |
+| 13 | The Gamma Function and Stirling's Formula | drafted | Ex. 5.23, 5.50 | 8.3–8.4 | — | 15 | — | — |
 | | **Appendix** | | | | | | | |
 | A | Logic, Sets and Functions | drafted | 1.9 | 1.2 | 3 | 2 | — | 1 |
 

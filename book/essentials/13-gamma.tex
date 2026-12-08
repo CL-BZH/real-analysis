@@ -6,9 +6,10 @@ $\Gamma(x+1)=x\Gamma(x)$, so $\Gamma(n+1)=n!$, and is logarithmically convex
 (H\"older). These three properties characterise it (Bohr--Mollerup), which
 gives Gauss's product formula. Wallis's product comes from the integrals
 of $\sin^n$, and with it Stirling's formula $n!\sim\sqrt{2\pi n}\,(\frac ne)^n$
-and $\Gamma(\frac12)=\sqrt\pi$.}
+and $\Gamma(\frac12)=\sqrt\pi$. Bohr--Mollerup also gives the beta integrals:
+$B(x,y)=\frac{\Gamma(x)\Gamma(y)}{\Gamma(x+y)}$.}
 
-\esssection{The Gamma function}
+\esssection{The gamma function}
 
 \begin{essdef}[3]{Gamma function}{gamma:def:gamma}
 For $x>0$, the improper integral of $t^{x-1}e^{-t}$ on $(0,\infty)$ converges,
@@ -140,6 +141,33 @@ $\int_0^\infty e^{-s^2}\dd s=\frac{\sqrt\pi}2$ (\exr{gamma:exr:values}).
 \end{steps}
 \end{essmethod}
 
+\esssection{The beta function}
+
+\begin{essdef}[3]{Beta function}{gamma:def:beta}
+For $x,y>0$, $B(x,y)=\int_0^1t^{x-1}(1-t)^{y-1}\dd t$, an improper integral
+that converges at both ends and is positive (\bk{gamma:prop:beta-converges}).
+\end{essdef}
+
+\begin{essthm}[3]{Beta and gamma}{gamma:thm:beta}
+For $x,y>0$: $B(1,y)=\frac1y$ and $B(x+1,y)=\frac x{x+y}B(x,y)$;
+$\log B(\cdot,y)$ is convex; and
+$B(x,y)=\frac{\Gamma(x)\Gamma(y)}{\Gamma(x+y)}$. Hence, for integers
+$m,n\ge0$, $\int_0^1t^m(1-t)^n\dd t=\frac{m!\,n!}{(m+n+1)!}$, and
+$\Gamma(\frac12)^2=B(\frac12,\frac12)=\pi$ (\bk{gamma:cor:beta}).
+\end{essthm}
+
+\begin{essproof}[2]{Bohr--Mollerup for $\Gamma(x+y)B(x,y)/\Gamma(y)$}{gamma:thm:beta}
+Fix $y>0$. \emph{Step 1.} Integrating by parts on $[\eps,1-\eps]$ with
+$u=t^x$, $v=-\frac{(1-t)^y}y$ and letting $\eps\to0^+$ gives
+$B(x+1,y)=\frac xyB(x,y+1)$; also $B(x,y+1)=B(x,y)-B(x+1,y)$. Solve for
+$B(x+1,y)$. \emph{Step 2.} H\"older's inequality for improper integrals on
+$(0,1)$, with $p=\frac1\lambda$, $q=\frac1{1-\lambda}$, gives
+$B(\lambda x_1+(1-\lambda)x_2,y)\le B(x_1,y)^\lambda B(x_2,y)^{1-\lambda}$, so
+$\log B(\cdot,y)$ is convex. \emph{Step 3.}
+$f(x)=\frac{\Gamma(x+y)B(x,y)}{\Gamma(y)}$ satisfies $f(1)=1$, $f(x+1)=xf(x)$,
+and $\log f$ is convex, so $f=\Gamma$ by Bohr--Mollerup.
+\end{essproof}
+
 \esssection{Exercises}
 
 \begin{essexercises}
@@ -153,13 +181,6 @@ $\int_0^\infty e^{-s^2}\dd s=\frac{\sqrt\pi}2$ (\exr{gamma:exr:values}).
   \item \exr{gamma:exr:entropy}: for $0<p<1$,
         $\frac1n\log\binom n{\floor{pn}}\to-p\log
         p-(1-p)\log(1-p)$ (\stars{2}).
-  \item \exr{gamma:exr:beta}: for $x,y>0$,
-        $B(x,y)=\int_0^1t^{x-1}(1-t)^{y-1}\dd t$
-        satisfies $B(x+1,y)=\frac x{x+y}B(x,y)$, and
-        $B(x,y)=\frac{\Gamma(x)\Gamma(y)}
-        {\Gamma(x+y)}$ by Bohr--Mollerup; so
-        $\Gamma(\frac12)^2=B(\frac12,\frac12)=\pi$
-        (\stars{2}).
   \item \exr{gamma:exr:duplication}:
         $\Gamma(x)\Gamma(x+\frac12)=2^{1-2x}\sqrt\pi\,
         \Gamma(2x)$ (\stars{1}).

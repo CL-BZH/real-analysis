@@ -1,13 +1,13 @@
 % Essentials of Chapter 10: The Elementary Functions
-\esschapter{ch:elementary}{The Elementary Functions}{The exponential is
-the power series $\sum\frac{x^n}{n!}$, the unique solution of $f'=f$, $f(0)=1$;
-everything else follows: $e^{x+y}=e^xe^y$, the logarithm as its inverse and
-as $\int_1^x\frac{\dd t}t$, real powers $a^x=e^{x\log a}$. Sine and cosine are
-power series too, $\frac\pi2$ is the first positive zero of $\cos$, and
-$\arctan'=\frac1{1+x^2}$. $e^{-1/x^2}$ is smooth but not analytic. Near a point,
-functions are compared with $o$, $O$ and $\sim$; Taylor--Young gives the
-expansions of all these functions at $0$, which compute limits, equivalents,
-and the nature of series and integrals.}
+\esschapter{ch:elementary}{The Elementary Functions}{The exponential is the
+power series $\sum\frac{x^n}{n!}$, the unique solution of $f'=f$, $f(0)=1$;
+everything else follows: $e^{x+y}=e^xe^y$, the logarithm as its inverse and as
+$\int_1^x\frac{\dd t}t$, real powers $a^x=e^{x\log a}$, the hyperbolic functions
+$\cosh$ and $\sinh$. Sine and cosine are power series too, $\frac\pi2$ is the
+first positive zero of $\cos$, and $\arctan'=\frac1{1+x^2}$. $e^{-1/x^2}$ is
+smooth but not analytic. Near a point, functions are compared with $o$, $O$ and
+$\sim$; Taylor--Young gives the expansions of all these functions at $0$, which
+compute limits, equivalents, and the nature of series and integrals.}
 
 \esssection{Exponential and logarithm}
 
@@ -46,6 +46,20 @@ $(a^x)^y=a^{xy}$, $(ab)^x=a^xb^x$, $(a^x)'=a^x\log a$ and $(x^p)'=px^{p-1}$ on
 $(0,\infty)$ (\bk{elementary:prop:powers}). The $p$-series and the integrals of
 $x^{-p}$ then behave as for rational $p$, $p=1$ included.
 \end{essdef}
+
+\begin{essdef}[3]{Hyperbolic functions}{elementary:def:hyperbolic}
+For $x\in\R$, $\cosh x=\frac{e^x+e^{-x}}2$ and $\sinh x=\frac{e^x-e^{-x}}2$.
+\end{essdef}
+
+\begin{essthm}[3]{Properties of the hyperbolic functions}{elementary:prop:hyperbolic}
+$\cosh$ is even and $\sinh$ is odd; $\cosh^2x-\sinh^2x=1$ and $\cosh x\ge1$;
+$\sinh'=\cosh$ and $\cosh'=\sinh$;
+$\cosh x=\sum_{n\ge0}\frac{x^{2n}}{(2n)!}$ and
+$\sinh x=\sum_{n\ge0}\frac{x^{2n+1}}{(2n+1)!}$ for all $x\in\R$. $\sinh$ is a
+strictly increasing bijection of $\R$ onto $\R$, with inverse
+$\sinh^{-1}y=\log\bigl(y+\sqrt{y^2+1}\bigr)$ (solve
+$(e^x)^2-2ye^x-1=0$ for $e^x>0$) and $(\sinh^{-1})'(y)=\frac1{\sqrt{1+y^2}}$.
+\end{essthm}
 
 \esssection{Trigonometric functions}
 
@@ -276,10 +290,10 @@ and the second converges.
         (\stars{1}).
   \item \exr{elementary:exr:log2}: $\log2=\sum\frac1{n2^n}$, which converges
         much faster than $1-\frac12+\frac13-\cdots$ (\stars{1}).
-  \item \exr{elementary:exr:hyperbolic}: $\cosh^2-\sinh^2=1$, $\sinh'=\cosh$,
-        $\cosh'=\sinh$, their power series, and
-        $\sinh^{-1}x=\log(x+\sqrt{x^2+1})$
-        (\stars{2}).
+  \item \exr{elementary:exr:tanh}: $\tanh=\frac{\sinh}{\cosh}$ has
+        $\tanh'=1-\tanh^2$, is a bijection of $\R$ onto $(-1,1)$ with inverse
+        $\frac12\log\frac{1+y}{1-y}$, and $\tanh x=2\sigma(2x)-1$ for the
+        sigmoid $\sigma$ (\stars{2}).
   \item \exr{elementary:exr:bump}: smooth functions equal to $0$ on one
         interval and $1$ on another (\stars{1}).
   \item \exr{elementary:exr:sigmoid}: the sigmoid $\sigma(x)=\frac1{1+e^{-x}}$

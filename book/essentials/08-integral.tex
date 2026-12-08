@@ -1,13 +1,13 @@
 % Essentials of Chapter 8: The Riemann Integral
-\esschapter{ch:integral}{The Riemann Integral}{A bounded function is
-integrable when its lower and upper Darboux sums can be brought within any
-$\eps$ of each other; continuous and monotone functions are integrable, and
-by Lebesgue's criterion exactly the bounded functions whose discontinuities
-form a set of measure zero. The integral is linear, monotone and additive.
-The fundamental theorem of calculus links it to antiderivatives, which
-gives integration by parts and substitution; integrals are limits of
-Riemann sums. Improper integrals are limits of integrals, and behave like
-series.}
+\esschapter{ch:integral}{The Riemann Integral}{A bounded function is integrable
+when its lower and upper Darboux sums can be brought within any $\eps$ of each
+other; continuous and monotone functions are integrable, and by Lebesgue's
+criterion exactly the bounded functions whose discontinuities form a set of
+measure zero. The integral is linear, monotone and additive; products of
+integrable functions are integrable, and Cauchy--Schwarz holds. The fundamental
+theorem of calculus links it to antiderivatives, which gives integration by
+parts and substitution; integrals are limits of Riemann sums. Improper integrals
+are limits of integrals, and behave like series.}
 
 \esssection{Darboux sums and integrability}
 
@@ -83,6 +83,37 @@ integrability nor the integral. A step function $s=c_k$ on $(x_{k-1},x_k)$
 is integrable with $\int_a^bs=\sum_kc_k(x_k-x_{k-1})$
 (\bk{integral:def:step}).
 \end{essthm}
+
+\begin{essthm}[2]{Products of integrable functions}{integral:prop:products}
+If $f,g\in\Riem[a,b]$, then $f^2$ and $fg$ are integrable on $[a,b]$.
+\end{essthm}
+
+\begin{essproof}[2]{Oscillation of $f^2$; polarisation}{integral:prop:products}
+Let $f,g\in\Riem[a,b]$. \emph{Step 1.} If $\abs f\le M$, then
+$\abs{f(x)^2-f(y)^2}\le2M\abs{f(x)-f(y)}$, so on each subinterval the
+oscillation of $f^2$ is at most $2M$ times that of $f$
+(\bk{integral:lem:oscillation}), and
+$\Usum(f^2,P)-\Lsum(f^2,P)\le2M\bigl(\Usum(f,P)-\Lsum(f,P)\bigr)$; Riemann's
+criterion passes from $f$ to $f^2$. \emph{Step 2.} $f+g$ and $f-g$ are
+integrable by linearity, so $fg=\frac14\bigl((f+g)^2-(f-g)^2\bigr)$ is
+integrable by Step~1 and linearity.
+\end{essproof}
+
+\begin{essthm}[3]{Cauchy--Schwarz inequality}{integral:thm:cauchy-schwarz}
+If $f,g\in\Riem[a,b]$, then
+$\bigl(\int_a^bfg\bigr)^2\le\int_a^bf^2\int_a^bg^2$. Likewise
+$\bigl(\sum_{k=1}^na_kb_k\bigr)^2\le\sum_{k=1}^na_k^2\sum_{k=1}^nb_k^2$ for real
+numbers.
+\end{essthm}
+
+\begin{essproof}[3]{A non-negative quadratic in $t$}{integral:thm:cauchy-schwarz}
+Let $f,g\in\Riem[a,b]$. \emph{Step 1.} With $A=\int f^2$, $B=\int fg$,
+$C=\int g^2\ge0$, $0\le\int(f+tg)^2=A+2Bt+Ct^2$ for every $t\in\R$.
+\emph{Step 2.} If $C>0$, $t=-\frac BC$ gives $A-\frac{B^2}C\ge0$, that is
+$B^2\le AC$. If $C=0$, then $A+2Bt\ge0$ for every $t$ forces $B=0$, so
+$B^2\le AC$ again. For sums, take $A=\sum a_k^2$, $B=\sum a_kb_k$,
+$C=\sum b_k^2$.
+\end{essproof}
 
 \esssection{The fundamental theorem of calculus}
 
@@ -255,8 +286,8 @@ is integrable.
         definition (\stars{2}).
   \item \exr{integral:exr:finite-change}: bounded functions with finitely
         many discontinuities are integrable (\stars{2}).
-  \item \exr{integral:exr:products}: $fg$ and $\varphi\circ f$ ($\varphi$
-        continuous) are integrable (\stars{2}).
+  \item \exr{integral:exr:products}: by Lebesgue's criterion, $\varphi\circ f$
+        is integrable for continuous $\varphi$, and so is $fg$ (\stars{2}).
   \item \exr{integral:exr:positive}: a continuous $f\ge0$ with $\int f=0$
         vanishes; not so for integrable $f$ (\stars{3}).
   \item \exr{integral:exr:mean-value}: $\int_a^bfg=f(c)\int_a^bg$ for some $c\in
@@ -271,8 +302,6 @@ is integrable.
   \item \exr{integral:exr:riemann-error}: the left Riemann sum of an
         $L$-Lipschitz function is within $\frac{L(b-a)^2}{2n}$ of the integral
         (\stars{2}).
-  \item \exr{integral:exr:cauchy-schwarz}: $(\int fg)^2\le\int f^2\int g^2$
-        (\stars{3}).
   \item \exr{integral:exr:improper}: which improper integrals converge:
         $\frac1{1+x^2}$ on $[0,\infty)$, $\frac1{\sqrt x}$ on $(0,1]$ and
         $\frac1{x^{3/2}+x}$

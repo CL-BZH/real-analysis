@@ -60,41 +60,6 @@ $\frac1n\log\binom nk=-q_n\log q_n-(1-q_n)\log(1-q_n)+\frac{\rho_n}n$, which
 tends to $-p\log p-(1-p)\log(1-p)$ by continuity.
 
 % ---------------------------------------------------------------------
-\solution{gamma:exr:beta}
-(a) \emph{Convergence.} On $(0,\frac12]$ the integrand is at most
-$\max(1,2^{1-y})\,t^{x-1}$, whose improper integral on $(0,\frac12]$
-converges since $x>0$ (Example~\ref*{book-integral:ex:powers}, or
-$\int_c^{1/2}t^{x-1}\dd t\le\frac1{x2^x}$); the integrand is positive, so
-$c\mapsto\int_c^{1/2}$ is increasing and bounded, hence converges. On
-$[\frac12,1)$ the same holds with the roles of $t$ and $1-t$ exchanged.
-
-\emph{Values.} $B(1,y)=\int_0^1(1-t)^{y-1}\dd t=\frac1y$.
-
-\emph{Recursion.} Integrating by parts on $[\eps,1-\eps]$ with $u=t^x$, $v=-\frac{(1-t)^y}y$,
-and letting $\eps\to0^+$ (the boundary terms vanish because $x,y>0$),
-$B(x+1,y)=\frac xyB(x,y+1)$. Also
-$B(x,y+1)=\int t^{x-1}(1-t)^{y-1}(1-t)\dd t=B(x,y)-B(x+1,y)$. Hence
-$B(x+1,y)\bigl(1+\frac xy\bigr)=\frac xyB(x,y)$, that is $B(x+1,y)=\frac x{x+y}B(x,y)$.
-
-(b) For $x_1,x_2>0$ and $\lambda\in(0,1)$, the integrand at $\lambda x_1+(1-\lambda)x_2$ is
-$\bigl(t^{x_1-1}(1-t)^{y-1}\bigr)^\lambda\bigl(t^{x_2-1}(1-t)^{y-1}\bigr)^{1-\lambda}$.
-H\"older's inequality
-(Lemma~\ref*{book-gamma:lem:holder}, in its improper form on $(0,1)$) with
-$p=\frac1\lambda$ and $q=\frac1{1-\lambda}$ gives
-\[
-  B(\lambda x_1+(1-\lambda)x_2,y)\le B(x_1,y)^\lambda B(x_2,y)^{1-\lambda}.
-\]
-
-(c) $f(1)=\frac{\Gamma(1+y)}{\Gamma(y)}\cdot\frac1y=1$, and
-$f(x+1)=\frac{(x+y)\Gamma(x+y)}{\Gamma(y)}\cdot\frac x{x+y}B(x,y)=xf(x)$. Finally
-$\log f=\log\Gamma(\cdot+y)+\log B(\cdot,y)-\log\Gamma(y)$ is convex. By Bohr--Mollerup, $f=\Gamma$.
-
-(d) By (c), $B(\frac12,\frac12)=\frac{\Gamma(\frac12)^2}{\Gamma(1)}$. With $t=\sin^2\theta$, $\dd t=2\sin\theta\cos\theta\dd\theta$
-(Corollary~\ref*{book-integral:cor:parts}(ii) on compact subintervals, then
-limits), $\int_0^1\frac{\dd t}{\sqrt{t(1-t)}}=\int_0^{\pi/2}\frac{2\sin\theta\cos\theta}{\sin\theta\cos\theta}\dd\theta=\pi$. As $\Gamma(\frac12)>0$,
-$\Gamma(\frac12)=\sqrt\pi$.
-
-% ---------------------------------------------------------------------
 \solution{gamma:exr:duplication}
 \emph{Step 1: the hypotheses.} $f(1)=\frac1{\sqrt\pi}\Gamma(\frac12)\Gamma(1)=1$. Next,
 \[

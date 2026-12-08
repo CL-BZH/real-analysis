@@ -10,7 +10,8 @@ question is which one is natural. Euler's integral
 $\Gamma(x)=\int_0^\infty t^{x-1}e^{-t}\dd t$ is the answer, and the Bohr--Mollerup theorem says why:
 it is the only one that satisfies $f(x+1)=xf(x)$ and is \emph{logarithmically
 convex}. The same circle of ideas gives Gauss's product formula, Wallis's
-product for $\pi$, and Stirling's formula $n!\sim\sqrt{2\pi n}\,(n/e)^n$, the single most
+product for $\pi$, the beta integrals, and Stirling's formula
+$n!\sim\sqrt{2\pi n}\,(n/e)^n$, the single most
 used asymptotic formula in probability, statistics and information theory.
 
 You will learn:
@@ -18,7 +19,9 @@ You will learn:
   \item the gamma function, its functional equation and its log-convexity;
   \item the Bohr--Mollerup theorem and Gauss's product formula;
   \item Wallis's product for $\frac\pi2$;
-  \item Stirling's formula with explicit error bounds, and $\Gamma(\frac12)=\sqrt\pi$.
+  \item Stirling's formula with explicit error bounds, and
+        $\Gamma(\frac12)=\sqrt\pi$;
+  \item the beta function and $B(x,y)=\frac{\Gamma(x)\Gamma(y)}{\Gamma(x+y)}$.
 \end{itemize}
 \prerequisites{\cref{ch:integral} (improper integrals), \cref{ch:derivative}
 (convex functions), \cref{ch:elementary} (exponential, logarithm, sine).}
@@ -402,8 +405,149 @@ already for $x\approx172$ in double precision while $\log\Gamma$ grows only like
 by Stirling.
 \end{mlthread}
 
+% =====================================================================
+\section{The beta function}
+\label{gamma:sec:beta}
+% =====================================================================
+
+The integrals $\int_0^1t^{x-1}(1-t)^{y-1}\dd t$ are the normalising constants of
+the Beta distributions of statistics. Bohr--Mollerup expresses them through
+$\Gamma$.
+
+\begin{proposition}[The beta integral converges]
+\label{gamma:prop:beta-converges}
+For $x,y>0$, the improper integral of $t^{x-1}(1-t)^{y-1}$ on $(0,1)$ converges,
+and its value is positive.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: monotone limits.} The integrand is positive and continuous on
+$(0,1)$, so $\int_\eps^{1/2}$ increases as $\eps$ decreases, and so does
+$\int_{1/2}^{1-\eps}$. As in the proof of \cref{gamma:prop:converges}, it
+suffices to bound both.
+
+\emph{Step 2: near $0$.} Let $M=\max(1,2^{1-y})$. On $(0,\frac12]$,
+$(1-t)^{y-1}\le M$, so
+\[
+  \int_\eps^{1/2}t^{x-1}(1-t)^{y-1}\dd t\le M\int_\eps^{1/2}t^{x-1}\dd t
+  \le\frac Mx ,
+\]
+since $\frac{t^x}x$ has derivative $t^{x-1}$ (\cref{elementary:prop:powers}).
+
+\emph{Step 3: near $1$.} The same bound with $t$ and $1-t$ exchanged gives
+$\int_{1/2}^{1-\eps}\le\frac{\max(1,2^{1-x})}y$. The value is at least the
+integral over $[\frac14,\frac34]$, which is at least half the minimum of the
+integrand on $[\frac14,\frac34]$, a positive number (\cref{continuity:thm:evt}).
+\end{proof}
+
+\begin{definition}[Beta function]
+\label{gamma:def:beta}
+For $x,y>0$, $B(x,y)=\int_0^1t^{x-1}(1-t)^{y-1}\dd t$, the value of the improper
+integral of \cref{gamma:prop:beta-converges}.
+\end{definition}
+
+\begin{theorem}[Beta and gamma]
+\label{gamma:thm:beta}
+For $x,y>0$:
+\begin{enumerate}
+  \item $B(1,y)=\frac1y$ and $B(x+1,y)=\frac x{x+y}B(x,y)$;
+  \item $x\mapsto\log B(x,y)$ is convex on $(0,\infty)$;
+  \item $B(x,y)=\dfrac{\Gamma(x)\Gamma(y)}{\Gamma(x+y)}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) \emph{Step 1: the value at $x=1$.} For $0<c<d<1$,
+$\int_c^d(1-t)^{y-1}\dd t=\frac{(1-c)^y-(1-d)^y}y$, which tends to $\frac1y$ as
+$c\to0^+$ and $d\to1^-$.
+
+\emph{Step 2: two relations.} On $[\eps,1-\eps]$, integrate by parts
+(\cref{integral:cor:parts}(i)) with $u=t^x$ and $v=-\frac{(1-t)^y}y$, so that
+$v'=(1-t)^{y-1}$:
+\[
+  \int_\eps^{1-\eps}t^x(1-t)^{y-1}\dd t
+  =\Bigl[-\frac{t^x(1-t)^y}y\Bigr]_\eps^{1-\eps}
+  +\frac xy\int_\eps^{1-\eps}t^{x-1}(1-t)^y\dd t .
+\]
+The bracket tends to $0$ as $\eps\to0^+$, because $x,y>0$, and both integrals
+tend to the values of convergent improper integrals
+(\cref{gamma:prop:beta-converges} for $(x+1,y)$ and $(x,y+1)$). So
+$B(x+1,y)=\frac xyB(x,y+1)$. Also
+$t^{x-1}(1-t)^y=t^{x-1}(1-t)^{y-1}-t^x(1-t)^{y-1}$; integrating over
+$[\eps,1-\eps]$ and letting $\eps\to0^+$ gives $B(x,y+1)=B(x,y)-B(x+1,y)$.
+
+\emph{Step 3: solve.} Substituting,
+$B(x+1,y)=\frac xy\bigl(B(x,y)-B(x+1,y)\bigr)$, that is
+$\bigl(1+\frac xy\bigr)B(x+1,y)=\frac xyB(x,y)$, and
+$B(x+1,y)=\frac x{x+y}B(x,y)$.
+
+(ii) Let $x_1,x_2>0$ and $\lambda\in(0,1)$. The integrand at
+$\lambda x_1+(1-\lambda)x_2$ is
+\[
+  \bigl(t^{x_1-1}(1-t)^{y-1}\bigr)^\lambda
+  \bigl(t^{x_2-1}(1-t)^{y-1}\bigr)^{1-\lambda},
+\]
+and H\"older's inequality (\cref{gamma:lem:holder}, in its form for improper
+integrals on $(0,1)$) with $p=\frac1\lambda$, $q=\frac1{1-\lambda}$ gives
+$B(\lambda x_1+(1-\lambda)x_2,y)\le B(x_1,y)^\lambda B(x_2,y)^{1-\lambda}$.
+Taking logarithms, $\log B(\cdot,y)$ is convex.
+
+(iii) Fix $y$ and let $f(x)=\frac{\Gamma(x+y)B(x,y)}{\Gamma(y)}$ for $x>0$; it
+is positive. By (i) and \cref{gamma:thm:functional},
+$f(1)=\frac{y\Gamma(y)}{\Gamma(y)}\cdot\frac1y=1$ and
+\[
+  f(x+1)=\frac{(x+y)\Gamma(x+y)}{\Gamma(y)}\cdot\frac x{x+y}B(x,y)=xf(x) .
+\]
+And $\log f(x)=\log\Gamma(x+y)+\log B(x,y)-\log\Gamma(y)$ is convex, as a sum of
+convex functions of $x$: $x\mapsto\log\Gamma(x+y)$ is a translate of the convex
+function $\log\Gamma$ (\cref{gamma:thm:log-convex}), and $\log B(\cdot,y)$ is
+convex by (ii). By Bohr--Mollerup (\cref{gamma:thm:bohr-mollerup}), $f=\Gamma$,
+that is, $B(x,y)=\frac{\Gamma(x)\Gamma(y)}{\Gamma(x+y)}$.
+\end{proof}
+
+\begin{corollary}[Two consequences]
+\label{gamma:cor:beta}
+\begin{enumerate}
+  \item For integers $m,n\ge0$,
+        $\int_0^1t^m(1-t)^n\dd t=\frac{m!\,n!}{(m+n+1)!}$.
+  \item $\Gamma(\frac12)^2=B(\frac12,\frac12)=\pi$. This gives a second proof
+        of $\Gamma(\frac12)=\sqrt\pi$ (\cref{gamma:cor:half}).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) Apply \cref{gamma:thm:beta}(iii) with $x=m+1$, $y=n+1$, and use
+$\Gamma(k+1)=k!$ (\cref{gamma:thm:functional}; for $k=0$, $\Gamma(1)=1=0!$).
+
+(ii) \emph{Step 1: $B$ and $\Gamma$.} By \cref{gamma:thm:beta}(iii),
+$B(\frac12,\frac12)=\frac{\Gamma(\frac12)^2}{\Gamma(1)}=\Gamma(\frac12)^2$.
+
+\emph{Step 2: the substitution.} Since $\frac\pi2$ is the first positive zero of
+$\cos$ and $\cos0=1$, $\cos>0$ on $[0,\frac\pi2)$ (\cref{elementary:thm:pi} and
+the intermediate value theorem). So $\sin$ is strictly increasing on
+$[0,\frac\pi2]$: for $0\le\theta<\theta'\le\frac\pi2$, the mean value theorem
+(\cref{derivative:thm:mvt}) gives
+$\sin\theta'-\sin\theta=(\theta'-\theta)\cos\xi>0$ for some
+$\xi\in(\theta,\theta')$. Also $\sin0=0$ and $\sin\frac\pi2=1$, and
+$\sin,\cos>0$ on $(0,\frac\pi2)$. Hence $\theta\mapsto\sin^2\theta$ is a
+continuous strictly increasing bijection of $[0,\frac\pi2]$ onto $[0,1]$, and
+its inverse is continuous (\cref{continuity:thm:inverse}). For $0<c<d<1$, let
+$\theta_c,\theta_d\in(0,\frac\pi2)$ with $\sin^2\theta_c=c$ and
+$\sin^2\theta_d=d$. The integrand $\frac1{\sqrt{t(1-t)}}$ of
+$B(\frac12,\frac12)$ is continuous on $[c,d]$; substitute $t=\sin^2\theta$
+(\cref{integral:cor:parts}(ii)), with $\dd t=2\sin\theta\cos\theta\dd\theta$ and
+$\sqrt{t(1-t)}=\sin\theta\cos\theta$, as $\sin\theta,\cos\theta>0$:
+\[
+  \int_c^d\frac{\dd t}{\sqrt{t(1-t)}}=\int_{\theta_c}^{\theta_d}2\dd\theta
+  =2(\theta_d-\theta_c).
+\]
+As $c\to0^+$ and $d\to1^-$, $\theta_c\to0$ and $\theta_d\to\frac\pi2$, so
+$B(\frac12,\frac12)=\pi$. Since $\Gamma(\frac12)>0$, $\Gamma(\frac12)=\sqrt\pi$.
+\end{proof}
+
 \begin{sources}
-\textbf{Sasane.} Exercise~5.50 gives the heuristic $\log n!\approx n\log n-n$.
+\textbf{Sasane.} Exercise~5.23 computes $\int_0^1x^m(1-x)^n\dd x$ by
+parts; Exercise~5.50 gives the heuristic $\log n!\approx n\log n-n$.
 \textbf{Abbott.} Section~8.3 proves Wallis's product on the way to Euler's sum
 $\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$; Section~8.4
 (``inventing the factorial function'') builds $\Gamma$,
@@ -427,6 +571,9 @@ integrals.
   \item Wallis: $\frac\pi2=\prod\frac{(2k)^2}{(2k-1)(2k+1)}$, from the integrals of $\sin^nx$.
   \item Stirling: $n!=\sqrt{2\pi n}(\frac ne)^ne^{\theta_n/(12n)}$ with $0<\theta_n<1$; and
         $\Gamma(\frac12)=\sqrt\pi$.
+  \item The beta function $B(x,y)=\int_0^1t^{x-1}(1-t)^{y-1}\dd t$ equals
+        $\frac{\Gamma(x)\Gamma(y)}{\Gamma(x+y)}$, by Bohr--Mollerup; so
+        $\int_0^1t^m(1-t)^n\dd t=\frac{m!\,n!}{(m+n+1)!}$.
 \end{itemize}
 \end{chaptersummary}
 
@@ -454,20 +601,6 @@ $\sum_{k\le n}\log k$ with integrals of $\log x$. Deduce that $\frac{(n!)^{1/n}}
 \label{gamma:exr:entropy}
 For $0<p<1$ and $k_n=\floor{pn}$, show that
 $\frac1n\log\binom n{k_n}\to-p\log p-(1-p)\log(1-p)$.
-\end{exercise}
-
-\begin{exercise}[The beta function]
-\label{gamma:exr:beta}
-Let $x,y>0$.
-(a) Show that the improper integral of $t^{x-1}(1-t)^{y-1}$ on $(0,1)$
-converges, and let $B(x,y)=\int_0^1t^{x-1}(1-t)^{y-1}\dd t$ be its value.
-Show that $B(1,y)=\frac1y$ and that
-$B(x+1,y)=\frac x{x+y}B(x,y)$. \hint{write $t^x(1-t)^{y-1}=t^{x-1}(1-t)^{y-1}-t^{x-1}(1-t)^y$ and
-integrate by parts.}
-(b) Show that $x\mapsto\log B(x,y)$ is convex.
-(c) Apply Bohr--Mollerup to $f(x)=\frac{\Gamma(x+y)B(x,y)}{\Gamma(y)}$ to show
-$B(x,y)=\frac{\Gamma(x)\Gamma(y)}{\Gamma(x+y)}$.
-(d) Deduce $\Gamma(\frac12)^2=B(\frac12,\frac12)=\pi$ again, using the substitution $t=\sin^2\theta$.
 \end{exercise}
 
 \begin{exercise}[Legendre's duplication formula]
