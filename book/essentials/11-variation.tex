@@ -68,16 +68,20 @@ $C^1$ (\bk{variation:prop:length}).
 
 \begin{essmethod}[3]{compute a total variation}
 \begin{steps}
-  \item For $a<b$ and $f\colon[a,b]\to\R$, cut $[a,b]$ at the points where
-        $f$ changes from increasing to decreasing or back.
-  \item On each piece $[c,d]$ where $f$ is monotone, the variation is
-        $\abs{f(d)-f(c)}$ (\bk{variation:ex:examples}); add them, since
-        $\TV abf=\TV a\gamma f+\TV\gamma bf$ for $a<\gamma<b$
+  \item For $a<b$ and $f\colon[a,b]\to\R$ that changes finitely many times
+        from increasing to decreasing or back, cut $[a,b]$ at the points
+        where it does.
+  \item On each piece $[c,d]$, where $f$ is monotone, the total variation
+        is $\TV cdf=\abs{f(d)-f(c)}$ (\bk{variation:ex:examples}); add
+        them, since $\TV abf=\TV a\gamma f+\TV\gamma bf$ for $a<\gamma<b$
         (\bk{variation:prop:properties}).
   \item If $f$ is $C^1$ on $[a,b]$, $\TV abf=\int_a^b\abs{f'}$ directly
         (\bk{variation:thm:c1}).
 \end{steps}
-$\TV{-1}2{x^2}=1+4=5$, $\TV{-1}1{\sgn}=2$ and $\TV0{2\pi}{\sin}=4$
+As $x^2$ decreases on $[-1,0]$ and increases on $[0,2]$,
+$\TV{-1}2{x^2}=1+4=5$; $\sgn$ is increasing, so $\TV{-1}1{\sgn}=2$; and
+$\sin$ is monotone on $[0,\frac\pi2]$, $[\frac\pi2,\frac{3\pi}2]$ and
+$[\frac{3\pi}2,2\pi]$, so $\TV0{2\pi}{\sin}=1+2+1=4$
 (\exr{variation:exr:compute}).
 \end{essmethod}
 

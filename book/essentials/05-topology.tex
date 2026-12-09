@@ -104,14 +104,17 @@ $[x-\frac1n,x+\frac1n]$ for a limit point $x\notin K$.
         compactness.
   \item To prove that $K$ is closed, show that the limit of every
         convergent sequence of points of $K$ lies in $K$
-        (\bk{topology:prop:limit-point}), or that $\R\setminus K$ is open.
+        (\bk{topology:prop:limit-point}), or that $\R\setminus K$ is open
+        (\bk{topology:thm:complement}).
   \item To prove that $K$ is not compact, give an unbounded sequence in
         $K$, a convergent sequence of $K$ whose limit is not in $K$, or an
         open cover of $K$ with no finite subcover.
 \end{steps}
-$\{\frac1n:n\ge1\}\cup\{0\}$ is closed and bounded, hence compact
-(\exr{topology:exr:classify}); $(0,1)$, $\N$ and $\{\frac1n:n\ge1\}$ have
-open covers without finite subcovers (\exr{topology:exr:covers}).
+The set $\{\frac1n:n\ge1\}\cup\{0\}$ is closed
+(\exr{topology:exr:classify}) and bounded, hence compact. The sets $(0,1)$,
+$\N$ and $\{\frac1n:n\ge1\}$ are not compact: they have open covers without
+finite subcovers, such as the intervals $(\frac1n,1)$, $n\ge2$, for $(0,1)$
+(\exr{topology:exr:covers}).
 \end{essmethod}
 
 \begin{essthm}[2]{Nested compact sets}{topology:prop:nested}
