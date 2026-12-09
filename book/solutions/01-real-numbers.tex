@@ -10,12 +10,10 @@ $-(-x)=x$.
 (b) Since $x^{-1}x=1$, $x$ is a multiplicative inverse of $x^{-1}$, so
 $(x^{-1})^{-1}=x$ by uniqueness.
 
-(c) First, $(bd)^{-1}=b^{-1}d^{-1}$, because $(bd)(b^{-1}d^{-1})=(bb^{-1})(dd^{-1})=1$.
-Then, by distributivity,
-\[
-  \frac{ad+bc}{bd}=(ad+bc)b^{-1}d^{-1}=ab^{-1}(dd^{-1})+cd^{-1}(bb^{-1})
-  =\frac ab+\frac cd.
-\]
+(c) $-x\ne0$ (otherwise $x=-(-x)=0$ by (a)), and
+$(-x)(-(x^{-1}))=x\,x^{-1}=1$ by
+Proposition~\ref*{book-real-numbers:prop:algebra}(iii); so $-(x^{-1})$ is
+the inverse of $-x$, by uniqueness.
 
 (d) Multiplying $x<y$ by $x\ge0$ gives $x^2\le xy$ (equality if $x=0$, strict
 inequality by (O4) if $x>0$). Multiplying $x<y$ by $y>0$ gives $xy<y^2$. By
@@ -120,19 +118,14 @@ supremum $4$, while $\sup A\sup B=(-1)(-1)=1$.
 
 % ---------------------------------------------------------------------
 \solution{real-numbers:exr:rational-powers}
-Integer powers in a field obey $x^{j}x^{k}=x^{j+k}$ and $(x^j)^k=x^{jk}$ for
-$x\ne0$ and $j,k\in\Z$ (induction). We use these, the uniqueness of
-positive roots (Theorem~\ref*{book-real-numbers:thm:roots}), and the fact that
-$a^r$ does not depend on how $r$ is written (Lemma~\ref*{book-real-numbers:lem:rational-powers}).
-
-(a) Write $r=\frac mN$, $s=\frac pN$ with a common denominator and put
-$b=a^{1/N}$. Then $a^r=b^m$, $a^s=b^p$, so $a^ra^s=b^{m+p}=a^{(m+p)/N}=a^{r+s}$.
-For the second law, write $r=\frac mn$, $s=\frac pq$ and $c=a^{1/(nq)}$. Since
-$r=\frac{qm}{nq}$, $a^r=c^{qm}$. The positive number $c^m$ satisfies $(c^m)^q=c^{qm}=a^r$, so
-$(a^r)^{1/q}=c^m$, and $(a^r)^s=(c^m)^p=c^{mp}=a^{mp/(nq)}=a^{rs}$.
-
-(b) Let $t=s-r=\frac pq>0$. Then $a^{1/q}>1$: otherwise $a=(a^{1/q})^q\le1$.
-So $a^t=(a^{1/q})^p>1$, and $a^s=a^ra^t>a^r$ since $a^r>0$.
+Write $r=\frac mn$ with $m\in\Z$, $n\in\N$. The positive number
+$a^{1/n}b^{1/n}$ satisfies $(a^{1/n}b^{1/n})^n=(a^{1/n})^n(b^{1/n})^n=ab$
+(Lemma~\ref*{book-real-numbers:lem:exponents}), so it is $(ab)^{1/n}$ by
+uniqueness of positive roots (Theorem~\ref*{book-real-numbers:thm:roots}).
+Hence $(ab)^r=(a^{1/n}b^{1/n})^m=(a^{1/n})^m(b^{1/n})^m=a^rb^r$. With
+$b=\frac1a$: $a^r(\frac1a)^r=1^r=1$, so $(\frac1a)^r=(a^r)^{-1}=a^{-r}$, by
+Proposition~\ref*{book-real-numbers:prop:rational-powers}
+($a^ra^{-r}=a^0=1$).
 
 % ---------------------------------------------------------------------
 \solution{real-numbers:exr:bernoulli}

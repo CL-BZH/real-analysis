@@ -83,7 +83,8 @@ same example), while $\Q\setminus q^*=\{r\ge q\}$ has the smallest element $q$.
 \end{tikzpicture}
 \caption{The cut $S$ of \cref{construction:ex:cuts}(ii): it has no largest
 element, and its complement has no smallest element. The cut itself is the
-real number $\sqrt2$.}
+real number $\sqrt2$: its square is the cut of $2$
+(\cref{construction:exr:sqrt2}).}
 \label{construction:fig:cut}
 \end{figure}
 
@@ -581,9 +582,14 @@ the same with two sign changes.
 
 \emph{Step 6: uniqueness of $\psi$.} Let $\chi\colon F\to\R$ be any isomorphism.
 It maps $1_F$ to $1$ (the unique unit), hence $n_F$ to $n$ and $q_F$ to $q$.
-For $x\in F$ and $q\in\Q$: $q<\chi(x)\iff q_F<x\iff q\in\psi(x)$, that is,
-$q<\psi(x)$. Two reals with the same rationals below them are equal (by
-density in $\R$), so $\chi(x)=\psi(x)$.
+For a cut $A$ and $q\in\Q$, $q\in A$ if and only if $q^*<A$, where
+$q^*=\{p\in\Q:p<q\}$ is the cut of $q$: if $q\in A$, then $q^*\subseteq A$
+by (C2), and $q\in A\setminus q^*$; conversely, if $q^*\subsetneq A$, pick
+$a\in A\setminus q^*$, so $a\ge q$, and $q\in A$ by (C2) or because $q=a$.
+So for $x\in F$ and $q\in\Q$: $q^*<\chi(x)\iff q_F<x\iff q\in\psi(x)\iff
+q^*<\psi(x)$. Two reals with the same rationals below them are equal, since
+between two distinct reals lies a rational (\cref{real-numbers:thm:density});
+so $\chi(x)=\psi(x)$.
 \end{proof}
 
 \begin{figure}[ht]

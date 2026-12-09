@@ -71,9 +71,8 @@ $\sum_{n=0}^\infty r^n=\frac1{1-r}$. For $\abs r\ge1$ it diverges.
 \end{proposition}
 
 \begin{proof}
-\emph{Step 1: the partial sums.} For $r\ne1$, multiplying
-$s_n=1+r+\dots+r^n$ by $1-r$ telescopes: $(1-r)s_n=1-r^{n+1}$, so
-$s_n=\frac{1-r^{n+1}}{1-r}$.
+\emph{Step 1: the partial sums.} For $r\ne1$,
+$s_n=1+r+\dots+r^n=\frac{1-r^{n+1}}{1-r}$ (\cref{real-numbers:lem:geometric}).
 
 \emph{Step 2: the limit.} If $\abs r<1$, then $r^{n+1}\to0$
 (\cref{sequences:prop:standard}), so $s_n\to\frac1{1-r}$. If $\abs r\ge1$, the

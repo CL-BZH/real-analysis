@@ -1,6 +1,7 @@
 % Chapter 3: Sequences
 \chapter{Sequences}
 \label{ch:sequences}
+\input{figures/sequences-values}
 \chaptersubtitle{Limits, monotone sequences, Bolzano--Weierstrass and Cauchy}
 
 \begin{chapterintro}
@@ -51,8 +52,14 @@ A sequence that converges to some $x$ is \emph{convergent}; otherwise it is
 \emph{divergent}.
 \end{definition}
 
+Shifting the index does not change convergence: for $k\in\N$,
+$(x_{n+k})_n$ converges to $x$ if and only if $(x_n)$ does. Indeed, if
+$\abs{x_n-x}<\eps$ for $n\ge N$, then also for $n+k\ge N$; and if
+$\abs{x_{n+k}-x}<\eps$ for $n\ge N$, then $\abs{x_m-x}<\eps$ for $m\ge N+k$.
+
 In words: whatever tolerance $\eps$ is prescribed, the sequence eventually
-stays within $\eps$ of $x$, that is, in the interval $\ball x\eps=(x-\eps,x+\eps)$
+stays within $\eps$ of $x$, that is, in the interval $\ball
+x\eps=(x-\eps,x+\eps)$
 (\cref{sequences:fig:limit}). The number $N$ depends on $\eps$; smaller
 tolerances usually need larger $N$.
 
@@ -66,7 +73,8 @@ tolerances usually need larger $N$.
   \fill[blue!10] (axis cs:0,0.85) rectangle (axis cs:31,1.15);
   \draw[dashed] (axis cs:0,1) -- (axis cs:31,1);
   \draw[dotted] (axis cs:9,0.3) -- (axis cs:9,1.75);
-  \addplot[only marks,mark=*,mark size=1.6pt,blue!70!black,samples at={1,...,30}]
+  \addplot[only marks,mark=*,mark size=1.6pt,blue!70!black,samples
+  at={1,...,30}]
     {1+(-1)^x*1.3/x};
 \end{axis}
 \end{tikzpicture}
@@ -109,7 +117,8 @@ If $x_n\to x$ and $x_n\to y$, then $x=y$.
 
 \begin{proof}
 Suppose $x\ne y$ and let $\eps=\frac{\abs{x-y}}2>0$. Choose $N_1$ with
-$\abs{x_n-x}<\eps$ for $n\ge N_1$, and $N_2$ with $\abs{x_n-y}<\eps$ for $n\ge N_2$.
+$\abs{x_n-x}<\eps$ for $n\ge N_1$, and $N_2$ with $\abs{x_n-y}<\eps$ for $n\ge
+N_2$.
 For $n=\max(N_1,N_2)$,
 $\abs{x-y}\le\abs{x-x_n}+\abs{x_n-y}<2\eps=\abs{x-y}$: a contradiction.
 \end{proof}
@@ -180,7 +189,8 @@ For $n\ge\max(N_1,N_2)$ the two terms are below $\frac\eps2$ each.
 
 (iv) By (iii) it suffices to show $\frac1{y_n}\to\frac1y$.
 
-\emph{Step 1: keep $y_n$ away from $0$.} With tolerance $\frac{\abs y}2$, there is
+\emph{Step 1: keep $y_n$ away from $0$.} With tolerance $\frac{\abs y}2$, there
+is
 $N_1$ with $\abs{y_n-y}<\frac{\abs y}2$ for $n\ge N_1$; then
 $\abs{y_n}\ge\abs y-\abs{y-y_n}>\frac{\abs y}2$. In particular $y_n\ne0$ for
 $n\ge N_1$.
@@ -219,7 +229,8 @@ is $0$. The order limit theorem only ever gives $\le$.
 
 \begin{theorem}[Squeeze theorem]
 \label{sequences:thm:squeeze}
-If $x_n\le y_n\le z_n$ for all $n$, and $x_n\to L$ and $z_n\to L$, then $y_n\to L$.
+If $x_n\le y_n\le z_n$ for all $n$, and $x_n\to L$ and $z_n\to L$, then $y_n\to
+L$.
 \end{theorem}
 
 \begin{proof}
@@ -233,9 +244,12 @@ $L-\eps<x_n\le y_n\le z_n<L+\eps$, so $\abs{y_n-L}<\eps$.
 \begin{tikzpicture}
 \begin{axis}[width=11cm,height=5.5cm,xmin=0,xmax=26,ymin=-1.1,ymax=1.1,
   axis lines=middle,xlabel={$n$},ytick=\empty,xtick=\empty]
-  \addplot[only marks,mark=*,mark size=1.3pt,red!70!black,samples at={1,...,25}] {1/sqrt(x)};
-  \addplot[only marks,mark=*,mark size=1.3pt,red!70!black,samples at={1,...,25}] {-1/sqrt(x)};
-  \addplot[only marks,mark=square*,mark size=1.4pt,blue!70!black,samples at={1,...,25}]
+  \addplot[only marks,mark=*,mark size=1.3pt,red!70!black,samples at={1,...,25}]
+  {1/sqrt(x)};
+  \addplot[only marks,mark=*,mark size=1.3pt,red!70!black,samples at={1,...,25}]
+  {-1/sqrt(x)};
+  \addplot[only marks,mark=square*,mark size=1.4pt,blue!70!black,samples
+  at={1,...,25}]
     {cos(deg(2.3*x))/sqrt(x)};
   \node[red!70!black] at (axis cs:4,0.75) {$z_n$};
   \node[red!70!black] at (axis cs:4,-0.75) {$x_n$};
@@ -266,7 +280,9 @@ squeeze theorem gives $\abs{q^n}\to0$, hence $q^n\to0$.
 
 (ii) \emph{Case $a\ge1$.} Write $a^{1/n}=1+h_n$ with $h_n\ge0$. Bernoulli gives
 $a=(1+h_n)^n\ge1+nh_n$, so $0\le h_n\le\frac{a-1}n\to0$. \emph{Case $a<1$.}
-Then $a^{1/n}=1/(1/a)^{1/n}\to\frac11=1$ by the first case and
+Then $(\frac1a)^{1/n}a^{1/n}$ is a positive number whose $n$-th power is
+$\frac1a\cdot a=1$, so it equals $1$ (\cref{real-numbers:thm:roots}). Hence
+$a^{1/n}=1/(1/a)^{1/n}\to\frac11=1$ by the first case and
 \cref{sequences:thm:algebra}(iv).
 
 (iii) Write $n^{1/n}=1+h_n$ with $h_n\ge0$. For $n\ge2$, keeping one term of the
@@ -286,7 +302,8 @@ using $n-j\ge\frac n2$ for $j\le k$,
   (1+h)^n\ge\binom n{k+1}h^{k+1}
   =\frac{n(n-1)\cdots(n-k)}{(k+1)!}h^{k+1}\ge\frac{n^{k+1}h^{k+1}}{2^{k+1}(k+1)!}.
 \]
-Hence $0\le n^k\abs q^n\le\frac{2^{k+1}(k+1)!}{h^{k+1}}\cdot\frac1n\to0$, and the
+Hence $0\le n^k\abs q^n\le\frac{2^{k+1}(k+1)!}{h^{k+1}}\cdot\frac1n\to0$, and
+the
 squeeze theorem applies.
 \end{proof}
 
@@ -317,7 +334,8 @@ $\frac1n$; the others are all small.
 (ii) Apply (i) to $y_k=x_{k+1}-x_k$, which tends to $\ell$: the averages
 $\tau_m=\frac{y_1+\dots+y_m}m$ tend to $\ell$. The sum telescopes, so for
 $n\ge2$, $\tau_{n-1}=\frac{x_n-x_1}{n-1}$; as $n\to\infty$, $\tau_{n-1}\to\ell$
-(a shift of index does not change the limit). Then
+(a shift of index does not change the limit, as noted after
+\cref{sequences:def:limit}). Then
 $\frac{x_n}n=\frac{x_n-x_1}{n-1}\cdot\frac{n-1}n+\frac{x_1}n\to\ell\cdot1+0$ by
 \cref{sequences:thm:algebra}.
 \end{proof}
@@ -372,7 +390,8 @@ $x_n\ge x_N>M$ for $n\ge N$.
   \draw[dashed] (axis cs:0,2) -- (axis cs:26,2);
   \draw[dotted] (axis cs:0,1.75) -- (axis cs:26,1.75);
   \draw[dotted] (axis cs:6,0) -- (axis cs:6,2.3);
-  \addplot[only marks,mark=*,mark size=1.5pt,blue!70!black,samples at={1,...,25}]
+  \addplot[only marks,mark=*,mark size=1.5pt,blue!70!black,samples
+  at={1,...,25}]
     {2-1.5*0.7^x};
 \end{axis}
 \end{tikzpicture}
@@ -387,7 +406,8 @@ identify the limit by passing to the limit in an equation it satisfies.
 
 \begin{example}[The Babylonian method for $\sqrt2$]
 \label{sequences:ex:babylonian}
-Let $x_1=2$ and $x_{n+1}=\frac12\bigl(x_n+\frac2{x_n}\bigr)$. Then $x_n\to\sqrt2$.
+Let $x_1=2$ and $x_{n+1}=\frac12\bigl(x_n+\frac2{x_n}\bigr)$. Then
+$x_n\to\sqrt2$.
 
 \emph{Step 1: the terms are positive and $x_n^2\ge2$.} By induction $x_n>0$, and
 for every $n$,
@@ -404,13 +424,16 @@ by $0$, so $x_n\to L$ by \cref{sequences:thm:monotone}; and $L^2\ge2$ by
 
 \emph{Step 4: identify $L$.} Letting $n\to\infty$ in the recursion, with
 \cref{sequences:thm:algebra} and the fact that $(x_{n+1})$ has the same limit
-as $(x_n)$, gives $L=\frac12(L+\frac2L)$, that is $L^2=2$. So $L=\sqrt2$.
+as $(x_n)$ (shift of index, after \cref{sequences:def:limit}), gives
+$L=\frac12(L+\frac2L)$, that is $L^2=2$. So $L=\sqrt2$.
 
-\emph{Step 5: the speed.} A short computation gives
-$x_{n+1}-\sqrt2=\frac{(x_n-\sqrt2)^2}{2x_n}\le\frac{(x_n-\sqrt2)^2}{2\sqrt2}$:
-the error is roughly squared at each step, so the number of correct digits
-roughly doubles. Starting from $x_1=2$: $x_2=1.5$, $x_3=1.41\overline{6}$,
-$x_4=1.4142156\ldots$, whereas $\sqrt2=1.4142135\ldots$.
+\emph{Step 5: the speed.} From the recursion,
+$x_{n+1}-\sqrt2=\frac{x_n^2+2}{2x_n}-\sqrt2=\frac{x_n^2-2\sqrt2x_n+2}{2x_n}=
+\frac{(x_n-\sqrt2)^2}{2x_n}$, and $x_n\ge\sqrt2$, so this is at most
+$\frac{(x_n-\sqrt2)^2}{2\sqrt2}$: the error is roughly squared at each step,
+so the number of correct digits roughly doubles. Starting from $x_1=2$:
+$x_2=\frac32$, $x_3=\frac{17}{12}=1.41\overline{6}$,
+$x_4=\frac{577}{408}=1.4142156\ldots$, whereas $\sqrt2=1.4142135\ldots$.
 \end{example}
 
 \begin{figure}[ht]
@@ -438,7 +461,8 @@ $x_{n+1}$ is where the tangent to the parabola at $x_n$ meets the axis.}
 
 \begin{example}[The number $e$]
 \label{sequences:ex:e}
-Let $e_n=\bigl(1+\frac1n\bigr)^n$. Then $(e_n)$ is increasing and bounded above by
+Let $e_n=\bigl(1+\frac1n\bigr)^n$. Then $(e_n)$ is increasing and bounded above
+by
 $3$, so it converges. Its limit is the number $e$.
 
 \emph{Step 1: expand.} By the binomial
@@ -455,10 +479,12 @@ increases to $1-\frac j{n+1}$, so each of the $n+1$ terms increases, and a
 further positive term (with $k=n+1$) is added. So $e_n<e_{n+1}$.
 
 \emph{Step 3: bounded.} Each product of factors $1-\frac jn$ is at most $1$, and
-$k!\ge2^{k-1}$ for $k\ge1$, so
+$k!\ge2^{k-1}$ for $k\ge1$ (\cref{real-numbers:lem:geometric}), so
 \[
-  e_n\le\sum_{k=0}^n\frac1{k!}\le1+\sum_{k=1}^n\frac1{2^{k-1}}<1+2=3.
+  e_n\le\sum_{k=0}^n\frac1{k!}\le1+\sum_{k=1}^n\frac1{2^{k-1}}
+  =1+\frac{1-2^{-n}}{1-\frac12}<1+2=3,
 \]
+by the geometric sum (\cref{real-numbers:lem:geometric}).
 \emph{Step 4.} \Cref{sequences:thm:monotone} gives the limit $e=\lim e_n$, with
 $2=e_1<e\le3$. Its connection with the exponential function is made in
 \cref{ch:elementary}.
@@ -516,8 +542,8 @@ so it converges, to $\ell'=\inf_nb_n$.
 \end{tikzpicture}
 \caption{The adjacent sequences of \cref{sequences:ex:adjacent-e}: $a_n$
 increases, $b_n$ decreases, and their common limit $\ell=e$ is trapped
-between them at every stage. From $n=5$ on they agree to three decimals,
-too close to be told apart at this scale. (Data:
+between them at every stage. From $n=\figval{sequences}{agree}$ on they
+agree to three decimals, too close to be told apart at this scale. (Data:
 \texttt{tools/sequences\_data.py}.)}
 \label{sequences:fig:adjacent}
 \end{figure}
@@ -551,9 +577,11 @@ possible limits as fixed points of $f$.
 Let $I$ be an interval, $f\colon I\to I$ a function, $x_1\in I$, and
 $x_{n+1}=f(x_n)$ for $n\ge1$. Then every $x_n$ lies in $I$, and:
 \begin{enumerate}
-  \item if $f$ is increasing on $I$, then $(x_n)$ is monotone: increasing if
+  \item if $f$ is increasing on $I$ ($x\le y$ implies $f(x)\le f(y)$), then
+        $(x_n)$ is monotone: increasing if
         $x_1\le x_2$, decreasing if $x_1\ge x_2$;
-  \item if $f$ is decreasing on $I$, then $(x_{2n-1})$ and $(x_{2n})$ are
+  \item if $f$ is decreasing on $I$ ($x\le y$ implies $f(x)\ge f(y)$), then
+        $(x_{2n-1})$ and $(x_{2n})$ are
         monotone, one increasing and the other decreasing;
   \item if $x_n\to\ell\in I$ and $f(y_n)\to f(\ell)$ for every sequence
         $(y_n)$ in $I$ that tends to $\ell$ (in the language of
@@ -578,7 +606,8 @@ sequence; so do the even terms, as $x_{2n+2}=g(x_{2n})$. If the odd terms
 increase, $x_1\le x_3$, then $x_2=f(x_1)\ge f(x_3)=x_4$, and the even terms
 decrease; and conversely.
 
-(iii) The sequence $(x_{n+1})$ also tends to $\ell$, and $x_{n+1}=f(x_n)\to
+(iii) The sequence $(x_{n+1})$ also tends to $\ell$ (shift of index), and
+$x_{n+1}=f(x_n)\to
 f(\ell)$ by hypothesis. Limits are unique (\cref{sequences:prop:unique}), so
 $f(\ell)=\ell$.
 \end{proof}
@@ -673,7 +702,8 @@ If $x_n\to x$, every subsequence of $(x_n)$ converges to $x$.
 \end{proposition}
 
 \begin{proof}
-Let $\eps>0$ and choose $N$ with $\abs{x_n-x}<\eps$ for $n\ge N$. For $k\ge N$ we
+Let $\eps>0$ and choose $N$ with $\abs{x_n-x}<\eps$ for $n\ge N$. For $k\ge N$
+we
 have $n_k\ge k\ge N$ (\cref{real-numbers:lem:indices}),
 so $\abs{x_{n_k}-x}<\eps$.
 \end{proof}
@@ -715,10 +745,14 @@ $\abs{x_{n_k}-x}<\eps$ for $k\ge K$, since the lengths decrease.
   \foreach \x in {0,8} \draw (\x,0.1) -- (\x,-0.1);
   \node[below] at (0,-0.1) {$-M$}; \node[below] at (8,-0.1) {$M$};
   \node[left] at (-0.2,0) {$I_1$};
-  \draw[thick,blue!70!black] (4,-0.6) -- (8,-0.6); \node[left] at (3.8,-0.6) {$I_2$};
-  \draw[thick,blue!70!black] (4,-1.1) -- (6,-1.1); \node[left] at (3.8,-1.1) {$I_3$};
-  \draw[thick,blue!70!black] (5,-1.6) -- (6,-1.6); \node[left] at (4.8,-1.6) {$I_4$};
-  \draw[thick,blue!70!black] (5,-2.1) -- (5.5,-2.1); \node[left] at (4.8,-2.1) {$I_5$};
+  \draw[thick,blue!70!black] (4,-0.6) -- (8,-0.6); \node[left] at (3.8,-0.6)
+  {$I_2$};
+  \draw[thick,blue!70!black] (4,-1.1) -- (6,-1.1); \node[left] at (3.8,-1.1)
+  {$I_3$};
+  \draw[thick,blue!70!black] (5,-1.6) -- (6,-1.6); \node[left] at (4.8,-1.6)
+  {$I_4$};
+  \draw[thick,blue!70!black] (5,-2.1) -- (5.5,-2.1); \node[left] at (4.8,-2.1)
+  {$I_5$};
   \foreach \x in {0.7,1.9,2.6,3.3,4.4,5.1,5.25,5.3,5.32,5.35,5.4,6.8,7.5}
     \fill[red!70!black] (\x,0) circle (1.3pt);
   \draw[dashed] (5.3,0.3) -- (5.3,-2.4) node[below] {$x$};
@@ -740,19 +774,25 @@ describe its eventual range.
 \begin{lemma}[Tail suprema and infima]
 \label{sequences:lem:tails}
 Let $(x_n)$ be bounded, and put $u_n=\sup\{x_k: k\ge n\}$ and
-$\ell_n=\inf\{x_k:k\ge n\}$. Then $(u_n)$ is decreasing, $(\ell_n)$ is increasing, and
+$\ell_n=\inf\{x_k:k\ge n\}$. Then $(u_n)$ is decreasing, $(\ell_n)$ is
+increasing, and
 both converge, with $\lim u_n=\inf_nu_n$ and $\lim\ell_n=\sup_n\ell_n$.
 \end{lemma}
 
 \begin{proof}
-As $n$ grows the sets $\{x_k:k\ge n\}$ shrink, so their suprema decrease and their infima increase; and
-$\ell_1\le\ell_n\le u_n\le u_1$. A bounded monotone sequence converges to its infimum or supremum
+Let $T_n=\{x_k:k\ge n\}$, non-empty and bounded. Since $T_{n+1}\subseteq
+T_n$, every upper bound of $T_n$ is one of $T_{n+1}$, so $u_{n+1}\le u_n$;
+likewise $\ell_{n+1}\ge\ell_n$. Also $\ell_n\le x_n\le u_n$, as $x_n\in T_n$.
+Hence $\ell_1\le\ell_n\le u_n\le u_1$: $(u_n)$ is decreasing and bounded
+below by $\ell_1$, $(\ell_n)$ increasing and bounded above by $u_1$. A
+bounded monotone sequence converges to its infimum or supremum
 (\cref{sequences:thm:monotone}).
 \end{proof}
 
 \begin{definition}[$\limsup$ and $\liminf$]
 \label{sequences:def:limsup}
-Let $(x_n)$ be bounded, with $u_n$ and $\ell_n$ as in \cref{sequences:lem:tails}. Define
+Let $(x_n)$ be bounded, with $u_n$ and $\ell_n$ as in
+\cref{sequences:lem:tails}. Define
 \[
   \limsup_{n\to\infty}x_n=\lim_{n\to\infty}u_n=\inf_nu_n,\qquad
   \liminf_{n\to\infty}x_n=\lim_{n\to\infty}\ell_n=\sup_n\ell_n.
@@ -764,7 +804,8 @@ Let $(x_n)$ be bounded, with $u_n$ and $\ell_n$ as in \cref{sequences:lem:tails}
 \begin{tikzpicture}
 \begin{axis}[width=11cm,height=6cm,xmin=0,xmax=31,ymin=-2.8,ymax=2.6,
   axis lines=left,xlabel={$n$},ytick={1,-1},yticklabels={$\limsup$,$\liminf$},xtick=\empty]
-  \addplot[only marks,mark=*,mark size=1.4pt,blue!70!black,samples at={1,...,30}]
+  \addplot[only marks,mark=*,mark size=1.4pt,blue!70!black,samples
+  at={1,...,30}]
     {(-1)^x*(1+1.5/x)};
   \addplot[const plot,thick,red!70!black,samples at={1,...,30}]
     {1+1.5/(2*ceil(x/2))};
@@ -789,7 +830,8 @@ Let $(x_n)$ be bounded, $\overline x=\limsup x_n$, $\underline x=\liminf x_n$.
   \item Some subsequence converges to $\overline x$, and every convergent
         subsequence has limit $\le\overline x$. Similarly for $\underline x$
         with $\ge$.
-  \item $(x_n)$ converges if and only if $\underline x=\overline x$, and then the
+  \item $(x_n)$ converges if and only if $\underline x=\overline x$, and then
+  the
         limit is this common value.
 \end{enumerate}
 \end{proposition}
@@ -810,17 +852,30 @@ Put $n_k=j$. Then $x_{n_k}\to\overline x$.
 \cref{sequences:thm:order}.
 
 The statements for $\underline x$ follow by applying these to $(-x_n)$, since
-$\liminf x_n=-\limsup(-x_n)$.
+$\liminf x_n=-\limsup(-x_n)$: a number $c$ is a lower bound of $T_n$ iff
+$-c$ is an upper bound of $-T_n=\{-x_k:k\ge n\}$, so $\ell_n=-\sup(-T_n)$,
+and taking limits gives the identity (\cref{sequences:thm:algebra}).
 
-(iii) If $x_n\to x$, every subsequence tends to $x$, so $\overline x=x=\underline x$
-by (ii). Conversely, if $\underline x=\overline x=L$, then $\ell_n\le x_n\le u_n$
+(iii) If $x_n\to x$, every subsequence tends to $x$, so $\overline
+x=x=\underline x$
+by (ii). Conversely, if $\underline x=\overline x=L$, then $\ell_n\le x_n\le
+u_n$
 with $\ell_n\to L$ and $u_n\to L$, and the squeeze theorem gives $x_n\to L$.
 \end{proof}
 
-For unbounded sequences: if $(x_n)$ is not bounded above, set $\limsup x_n=\infty$. If it is bounded above,
-the $u_n$ are real and decrease; set $\limsup x_n=\lim u_n$ if $(u_n)$ is bounded below, and
-$\limsup x_n=-\infty$ otherwise (which happens exactly when $x_n\to-\infty$: $x_n\le u_n$ gives one direction, and if $x_k<M$ for all
-$k\ge N$, then $u_N\le M$, which gives the other). Symmetrically for $\liminf$.
+\begin{definition}[$\limsup$ and $\liminf$ of unbounded sequences]
+\label{sequences:def:limsup-unbounded}
+If $(x_n)$ is not bounded above, $\limsup x_n=+\infty$. If it is bounded
+above but not below, the $u_n$ of \cref{sequences:lem:tails} are real and
+decrease, and $\limsup x_n=\lim u_n$ if $(u_n)$ is bounded below, and
+$\limsup x_n=-\infty$ otherwise. Symmetrically for $\liminf$.
+\end{definition}
+
+The case $\limsup x_n=-\infty$ happens exactly when $x_n\to-\infty$. If
+$(u_n)$ is not bounded below, then for every $M$ some $u_N<M$, and
+$x_k\le u_k\le u_N<M$ for $k\ge N$; conversely, if $x_k<M$ for all
+$k\ge N$, then $u_N\le M$, and $u_n\le M$ for $n\ge N$ as $(u_n)$
+decreases.
 
 % =====================================================================
 \section{Cauchy sequences}
@@ -842,7 +897,8 @@ A sequence of real numbers converges if and only if it is Cauchy.
 \end{theorem}
 
 \begin{proof}
-\emph{Convergent $\Rightarrow$ Cauchy.} Let $x_n\to x$ and $\eps>0$. Choose $N$ with
+\emph{Convergent $\Rightarrow$ Cauchy.} Let $x_n\to x$ and $\eps>0$. Choose $N$
+with
 $\abs{x_n-x}<\frac\eps2$ for $n\ge N$. For $m,n\ge N$,
 $\abs{x_m-x_n}\le\abs{x_m-x}+\abs{x-x_n}<\eps$.
 
@@ -868,7 +924,8 @@ $\abs{x_n-x}\le\abs{x_n-x_{n_k}}+\abs{x_{n_k}-x}<\eps$.
   axis lines=left,xlabel={$n$},ytick=\empty,xtick={10},xticklabels={$N$}]
   \fill[orange!15] (axis cs:10,1.15) rectangle (axis cs:31,1.5);
   \draw[dotted] (axis cs:10,0) -- (axis cs:10,2.2);
-  \addplot[only marks,mark=*,mark size=1.4pt,blue!70!black,samples at={1,...,30}]
+  \addplot[only marks,mark=*,mark size=1.4pt,blue!70!black,samples
+  at={1,...,30}]
     {1.3+0.9*(-0.8)^x+0.05*sin(deg(3*x))};
   \draw[<->] (axis cs:31.5,1.15) -- node[right] {$\eps$} (axis cs:31.5,1.5);
 \end{axis}
@@ -879,18 +936,21 @@ other. The band is not centred at a known limit.}
 \end{figure}
 
 \begin{keyidea}
-Completeness of $\R$ has four faces, each equivalent to the others in an
-Archimedean ordered field: the least upper bound property, the monotone
-convergence theorem, Bolzano--Weierstrass, and the Cauchy criterion (with
-nested intervals as a fifth). We started from the first; the others follow
-in this chapter, and \cref{sequences:exr:mct-lub} goes back. In $\Q$ all of
+Completeness of $\R$ has four faces: the least upper bound property, the
+monotone convergence theorem, Bolzano--Weierstrass, and the Cauchy criterion
+(with nested intervals as a fifth). We started from the first; the others
+follow in this chapter, and \cref{sequences:exr:mct-lub} goes back from the
+second. In an Archimedean ordered field all five are equivalent (Abbott,
+Exercises~2.4.4, 2.5.4 and 2.6.7); we do not prove the remaining
+converses. In $\Q$ all of
 them fail: the Babylonian sequence is a decreasing Cauchy sequence of
 rationals with no rational limit.
 \end{keyidea}
 
 \begin{proposition}[Contractive sequences]
 \label{sequences:prop:contractive}
-Suppose there is $c\in[0,1)$ with $\abs{x_{n+2}-x_{n+1}}\le c\abs{x_{n+1}-x_n}$ for
+Suppose there is $c\in[0,1)$ with $\abs{x_{n+2}-x_{n+1}}\le c\abs{x_{n+1}-x_n}$
+for
 all $n$. Then $(x_n)$ is Cauchy, hence convergent, and its limit $x$ satisfies
 $\abs{x_n-x}\le\frac{c^{n-1}}{1-c}\abs{x_2-x_1}$.
 \end{proposition}
@@ -903,14 +963,18 @@ $\abs{x_{k+1}-x_k}\le c^{k-1}d$ with $d=\abs{x_2-x_1}$.
 \[
   \abs{x_m-x_n}\le\sum_{k=n}^{m-1}\abs{x_{k+1}-x_k}
   \le d\,(c^{n-1}+\dots+c^{m-2})
-  =dc^{n-1}\frac{1-c^{m-n}}{1-c}\le\frac{c^{n-1}}{1-c}\,d.
+  =dc^{n-1}\frac{1-c^{m-n}}{1-c}\le\frac{c^{n-1}}{1-c}\,d
 \]
-\emph{Step 3: Cauchy.} The bound tends to $0$ (\cref{sequences:prop:standard}(i)),
+(geometric sum, \cref{real-numbers:lem:geometric}, with $c^0=1$).
+\emph{Step 3: Cauchy.} The bound tends to $0$
+(\cref{sequences:prop:standard}(i)),
 so given $\eps>0$ there is $N$ with $\frac{c^{N-1}d}{1-c}<\eps$; for $m>n\ge N$,
 $\abs{x_m-x_n}<\eps$.
 
-\emph{Step 4: the error bound.} Let $m\to\infty$ in Step~2, using
-\cref{sequences:thm:order}: $\abs{x-x_n}\le\frac{c^{n-1}}{1-c}d$.
+\emph{Step 4: the error bound.} As $m\to\infty$, $\abs{x_m-x_n}\to
+\abs{x-x_n}$, since $\bigl|\abs{x_m-x_n}-\abs{x-x_n}\bigr|\le\abs{x_m-x}$
+(\cref{real-numbers:thm:triangle}). Letting $m\to\infty$ in Step~2 and using
+\cref{sequences:thm:order} gives $\abs{x-x_n}\le\frac{c^{n-1}}{1-c}d$.
 \end{proof}
 
 \begin{sources}
@@ -928,7 +992,8 @@ Section~3.1.
 
 \begin{chaptersummary}
 \begin{itemize}
-  \item $x_n\to x$ means: for every $\eps>0$ there is $N$ with $\abs{x_n-x}<\eps$ for
+  \item $x_n\to x$ means: for every $\eps>0$ there is $N$ with
+  $\abs{x_n-x}<\eps$ for
         $n\ge N$. Limits are unique; convergent sequences are bounded.
   \item Limits respect sums, products, quotients and non-strict
         inequalities; the squeeze theorem traps a sequence between two with
@@ -997,7 +1062,8 @@ $[1,2]$. (c) Deduce that $x_n\to\frac{1+\sqrt5}2$.
 Let $x_n>0$ and $\frac{x_{n+1}}{x_n}\to L$.
 (a) If $L<1$, show that $x_n\to0$. \hint{choose $q$ with $L<q<1$; from some $N$
 on, $x_{n+1}\le qx_n$.}
-(b) Deduce that $\frac{a^n}{n!}\to0$ for every $a>0$, and that $\frac{n!}{n^n}\to0$.
+(b) Deduce that $\frac{a^n}{n!}\to0$ for every $a>0$, and that
+$\frac{n!}{n^n}\to0$.
 (c) If $L>1$, show that $x_n\to\infty$.
 \end{exercise}
 
@@ -1019,7 +1085,8 @@ inequality. Show that equality holds if $(y_n)$ converges.
 
 \begin{exercise}[Subsequential limits]
 \label{sequences:exr:subseq-limits}
-Let $(r_n)$ be an enumeration of $\Q\cap[0,1]$ (\cref{real-numbers:thm:Q-countable}).
+Let $(r_n)$ be an enumeration of $\Q\cap[0,1]$
+(\cref{real-numbers:thm:Q-countable}).
 Show that every $x\in[0,1]$ is the limit of a subsequence of $(r_n)$. What are
 $\limsup r_n$ and $\liminf r_n$?
 \end{exercise}
@@ -1027,7 +1094,8 @@ $\limsup r_n$ and $\liminf r_n$?
 \begin{exercise}[Fixed points of contractions]
 \label{sequences:exr:fixed-point}
 Let $f\colon\R\to\R$ satisfy $\abs{f(x)-f(y)}\le c\abs{x-y}$ for all $x,y$, with
-$0\le c<1$. Let $x_1\in\R$ and $x_{n+1}=f(x_n)$. Show that $(x_n)$ converges to a
+$0\le c<1$. Let $x_1\in\R$ and $x_{n+1}=f(x_n)$. Show that $(x_n)$ converges to
+a
 point $x$ with $f(x)=x$, and that $f$ has no other fixed point. Apply this to
 $f(x)=\frac12x+1$ and to $f(x)=\frac13(x+\frac1{1+x^2})$, using
 $\abs{\frac1{1+x^2}-\frac1{1+y^2}}\le\abs{x-y}$.

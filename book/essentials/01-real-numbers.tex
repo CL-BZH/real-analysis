@@ -21,7 +21,9 @@ $0<z$ imply $xz<yz$.
 
 \begin{essthm}[1]{Rules of algebra and of inequalities}{real-numbers:prop:order}
 In a field, $0$, $1$, $-x$ and $x^{-1}$ are unique, $0\cdot x=0$, $(-x)(-y)=xy$,
-and $xy=0$ only if $x=0$ or $y=0$ (\bk{real-numbers:prop:algebra}). In an
+and $xy=0$ only if $x=0$ or $y=0$; for $b,d\ne0$,
+$\frac ab+\frac cd=\frac{ad+bc}{bd}$ and $\frac ab\cdot\frac cd=\frac{ac}{bd}$
+(\bk{real-numbers:prop:algebra}). In an
 ordered field: if $x<y$ and $z<0$ then $xz>yz$; $x^2>0$ for $x\ne0$, so $1>0$;
 $0<x<y$ implies $0<\frac1y<\frac1x$; $x<y$ and $z<w$ give $x+z<y+w$; and
 $0\le x<y$, $0\le z<w$ give $xz<yw$.
@@ -55,8 +57,10 @@ $j,k\in\N$, and for all $j,k\in\Z$ if $x,y\ne0$
 \end{essthm}
 
 \begin{essthm}[3]{Binomial theorem}{real-numbers:lem:binomial}
-In a field, $(a+b)^n=\sum_{k=0}^n\binom nka^kb^{n-k}$ for all $a,b$ and
-$n\in\N$, with $\binom nk=\frac{n!}{k!(n-k)!}$.
+In an ordered field, $(a+b)^n=\sum_{k=0}^n\binom nka^kb^{n-k}$ for all $a,b$
+and $n\in\N$, with $\binom nk=\frac{n!}{k!(n-k)!}$. Also
+$\sum_{k=0}^nr^k=\frac{1-r^{n+1}}{1-r}$ for $r\ne1$, and $k!\ge2^{k-1}$
+(\bk{real-numbers:lem:geometric}).
 \end{essthm}
 
 \begin{essthm}[3]{Absolute value and triangle inequality}{real-numbers:thm:triangle}
@@ -130,7 +134,8 @@ $\frac1n<\eps$.
 \end{essthm}
 
 \begin{essproof}[2]{If $\N$ were bounded, $s-1$ would not be an upper bound}{real-numbers:thm:archimedes}
-If $\N$ is bounded above, $s=\sup\N$ exists; by the approximation
+The setting is that of \bk{real-numbers:thm:archimedes}. If $\N$ is bounded
+above, $s=\sup\N$ exists; by the approximation
 property with $\eps=1$ some $n\in\N$ has $n>s-1$, so $n+1\in\N$ and
 $n+1>s$, a contradiction. For the last claim take $n>\frac1\eps$.
 \end{essproof}
@@ -167,7 +172,9 @@ For every $a>0$ and $n\in\N$ there is a unique $x>0$ with $x^n=a$, written
 $\sqrt[n]a$ or $a^{1/n}$. For rational $r=\frac mn$ ($m\in\Z$, $n\in\N$),
 $a^r=(a^{1/n})^m$ does not depend on how $r$ is written
 (\bk{real-numbers:lem:rational-powers},
-\bk{real-numbers:def:rational-powers}).
+\bk{real-numbers:def:rational-powers}). Then $a^ra^s=a^{r+s}$,
+$(a^r)^s=a^{rs}$, $a^r<a^s$ for $a>1$ and $r<s$, and $x^r<y^r$ for $r>0$ and
+$0<x<y$ (\bk{real-numbers:prop:rational-powers}).
 \end{essthm}
 
 \begin{essproof}[1]{The supremum of $\{t>0:t^n<a\}$}{real-numbers:thm:roots}
@@ -266,8 +273,8 @@ if and only if $b\notin f(b)$.
         \sup B$ (\stars{3}).
   \item \exr{real-numbers:exr:sup-product}: $\sup(AB)=\sup A\sup B$ for
         non-empty sets of positive numbers bounded above (\stars{1}).
-  \item \exr{real-numbers:exr:rational-powers}: laws of rational powers,
-        and $a^r<a^s$ for $a>1$ and rationals $r<s$ (\stars{1}).
+  \item \exr{real-numbers:exr:rational-powers}: $(ab)^r=a^rb^r$ and
+        $(\frac1a)^r=a^{-r}$ for rational $r$ (\stars{1}).
   \item \exr{real-numbers:exr:bernoulli}: for $0<q<1$, $q^n<\eps$ for
         some $n$, from Bernoulli with $\frac1q=1+h$ (\stars{2}).
   \item \exr{real-numbers:exr:archimedean-field}: the ordered field

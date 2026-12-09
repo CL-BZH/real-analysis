@@ -153,8 +153,9 @@ every $x_n$ lies in $I$, and:
   \item if $f$ is decreasing on $I$, $(x_{2n-1})$ and $(x_{2n})$ are
         monotone in opposite directions (apply the first case to the
         increasing map $f\circ f$);
-  \item if $x_n\to\ell\in I$ and $f$ is continuous at $\ell$, then $f(\ell)
-        =\ell$.
+  \item if $x_n\to\ell\in I$ and $f(y_n)\to f(\ell)$ for every sequence
+        $(y_n)$ in $I$ tending to $\ell$ ($f$ continuous at $\ell$), then
+        $f(\ell)=\ell$.
 \end{tight}
 \end{essthm}
 
@@ -214,6 +215,13 @@ $\ell_n=\inf_{k \ge n}x_k$ increases (\bk{sequences:lem:tails}); $\limsup
 x_n=\lim u_n= \inf_nu_n$ and $\liminf x_n=\lim\ell_n=\sup_n\ell_n$.
 \end{essdef}
 
+\begin{essdef}[1]{Unbounded sequences}{sequences:def:limsup-unbounded}
+If $(x_n)$ is not bounded above, $\limsup x_n=+\infty$; if it is bounded
+above, $\limsup x_n$ is $\lim u_n$ when $(u_n)$ is bounded below and
+$-\infty$ otherwise, which happens exactly when $x_n\to-\infty$.
+Symmetrically for $\liminf$.
+\end{essdef}
+
 \begin{essthm}[2]{Properties of $\limsup$ and $\liminf$}{sequences:prop:limsup}
 For a bounded sequence $(x_n)$: $\liminf x_n\le\limsup x_n$; some subsequence
 converges to $\limsup x_n$, and every convergent subsequence has a limit
@@ -257,7 +265,8 @@ geometric bound $c^{k-1}\abs{x_2-x_1}$).
         and the Cauchy criterion all fail: the Babylonian sequence for
         $\sqrt2$ is a decreasing Cauchy sequence of rationals with no rational
         limit. In an Archimedean ordered field these properties are
-        equivalent to the least upper bound property.
+        equivalent to the least upper bound property (quoted from Abbott,
+        \bk{sequences:sec:cauchy}).
 \end{tight}
 \end{esspitfall}
 

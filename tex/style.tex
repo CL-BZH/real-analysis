@@ -173,3 +173,12 @@
 \renewcommand{\headrulewidth}{0.4pt}
 \fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}%
   \renewcommand{\headrulewidth}{0pt}}
+
+% ---------- numbers computed by the figure scripts --------------------------
+% tools/*_data.py write book/figures/<name>-values.tex with \setfigval lines;
+% the text prints them with \figval{<name>}{<key>}.
+\newcommand{\setfigval}[3]{\expandafter\gdef\csname figval@#1@#2\endcsname{#3}}
+\newcommand{\figval}[2]{\ifcsname figval@#1@#2\endcsname
+  \csname figval@#1@#2\endcsname\else
+  \PackageError{figval}{No value #2 for figure #1}{Run the figure scripts in
+  tools/ and input figures/#1-values.}\fi}
