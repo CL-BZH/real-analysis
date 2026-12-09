@@ -27,6 +27,7 @@ $\sgn x$ at $0$ (\bk{continuity:ex:sign}).
 \end{essthm}
 
 \begin{essproof}[2]{Choose $x_n$ with $\delta=\frac1n$}{continuity:thm:sequential}
+The setting is that of \bk{continuity:thm:sequential}.
 If the limit is $L$, the $\delta$ for $\eps$ is eventually beaten by
 $\abs{x_n-c}$. Conversely, if it is not, some $\eps_0$ defeats every $\delta=
 \frac1n$: there is $x_n$ with $0<\abs{x_n-c}<\frac1n$ and
@@ -49,6 +50,14 @@ f=-\infty$ means $\lim (-f)=\infty$.
 Let $A\subseteq\R$ and $f\colon A\to\R$. If $c$ is a limit point of both
 $A\cap(c,\infty)$ and $A\cap(-\infty,c)$, then $\lim_{x\to c}f(x)=L$ if and
 only if both one-sided limits exist and equal $L$.
+\end{essthm}
+
+\begin{essthm}[2]{Limits at infinity and infinite limits}{continuity:prop:infinite-limits}
+Let $A\subseteq\R$ and $f\colon A\to\R$. If $A$ is not bounded above,
+$\lim_{x\to\infty}f(x)=L$ iff $f(x_n)\to L$ for every sequence in $A$ with
+$x_n\to\infty$; for a limit point $c$ of $A$, $\lim_{x\to c}f(x)=\infty$ iff
+$f(x_n)\to\infty$ whenever $x_n\to c$ in $A\setminus\{c\}$. Limits at
+$\pm\infty$ are unique and obey the rules for sums, products and quotients.
 \end{essthm}
 
 \begin{essmethod}[2]{prove a limit with $\eps$ and $\delta$}
@@ -154,6 +163,7 @@ intervals (\bk{continuity:cor:interval-image}).
 \end{essthm}
 
 \begin{essproof}[3]{The supremum of $\{f<L\}$}{continuity:thm:ivt}
+The setting is that of \bk{continuity:thm:ivt}.
 Assume $f(a)<L<f(b)$ (otherwise use $-f$). \emph{Step 1.} Let
 $c=\sup\{x\in[a,b]: f(x)<L\}$. \emph{Step 2.} If $f(c)<L$, then $c<b$ and
 continuity keeps $f<L$ a little beyond $c$: a contradiction. \emph{Step 3.} If
@@ -193,7 +203,8 @@ $f(x)=\sum_{n:c_n<x}2^{-n}$ (\exr{continuity:exr:jumps}).
 Let $f$ be continuous and strictly increasing on an interval $I$. Then
 $J=f(I)$ is an interval, $f\colon I\to J$ is a bijection, and $f^{-1}$ is
 continuous and strictly increasing (an increasing function onto an
-interval has no jumps). For example $x\mapsto x^{1/n}$ is continuous on
+interval has no jumps); likewise with ``decreasing'' in both places. For example
+$x\mapsto x^{1/n}$ is continuous on
 $[0,\infty)$ (\bk{continuity:ex:roots-continuous}).
 \end{essthm}
 

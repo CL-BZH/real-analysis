@@ -377,6 +377,8 @@ $2^n$ intervals of length $3^{-n}$; their total length $(\frac23)^n$ tends to $0
   \item $C$ contains no interval of positive length.
   \item $C$ is uncountable.
   \item $C$ has no isolated points.
+  \item $C$ has total length zero: $C\subseteq C_n$, a union of intervals
+        of total length $(\frac23)^n$, which tends to $0$.
 \end{enumerate}
 \end{theorem}
 
@@ -409,6 +411,10 @@ which is uncountable by \cref{real-numbers:thm:cantor}. So $C$ is uncountable.
 (iv) Let $x\in C$ and $\eps>0$. Choose $n$ with $3^{-n}<\eps$. The point $x$ lies in
 an interval of $C_n$ of length $3^{-n}$; its two endpoints are in $C$ by (i),
 at distance $<\eps$ from $x$, and at least one of them differs from $x$.
+
+(v) $C_n$ is the union of $2^n$ intervals of length $3^{-n}$
+(\cref{topology:lem:cantor-stages}), of total length $2^n3^{-n}=
+(\frac23)^n$, and $(\frac23)^n\to0$ (\cref{sequences:prop:standard}(i)).
 \end{proof}
 
 \begin{intuition}

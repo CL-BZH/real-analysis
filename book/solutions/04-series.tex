@@ -188,15 +188,17 @@ $r_k$ determines all later digits. Among $r_0,\dots,r_q$ two coincide, say
 $r_i=r_j$ with $i<j$; then the digits from position $i+1$ on repeat with
 period $j-i$.
 
-\emph{Eventually periodic $\Rightarrow$ rational.} Suppose $d_{k+p}=d_k$ for $k>m$.
-By (a), $y=10^mx-m_m=\sum_{k=1}^\infty d_{m+k}10^{-k}$.
-Splitting off the first $p$
+\emph{Eventually periodic $\Rightarrow$ rational.} Suppose $d_{k+\ell}=d_k$
+for $k>N$, with period $\ell\ge1$.
+By (a), $y=10^Nx-m_N=\sum_{k=1}^\infty d_{N+k}10^{-k}$.
+Splitting off the first $\ell$
 terms and using periodicity,
 \[
-  10^py=\sum_{k=1}^pd_{m+k}10^{p-k}+\sum_{j=1}^\infty d_{m+p+j}10^{-j}=D+y,
+  10^\ell y=\sum_{k=1}^\ell d_{N+k}10^{\ell-k}+\sum_{j=1}^\infty
+  d_{N+\ell+j}10^{-j}=D+y,
 \]
-where $D$ is an integer. Hence $y=\frac D{10^p-1}$ and $x=\frac{m_m+y}{10^m}$ are
-rational.
+where $D$ is an integer. Hence $y=\frac D{10^\ell-1}$ and
+$x=\frac{m_N+y}{10^N}$ are rational.
 
 % ---------------------------------------------------------------------
 \solution{series:exr:grouping}
@@ -247,7 +249,8 @@ $\sum_Ju_i=\lim_k\sum_Ju^{(k)}_i\le\lim_kS_k=L$. Taking the supremum over $J$ gi
 \solution{series:exr:tannery}
 (a) \emph{Step 1: everything is summable.} Letting $k\to\infty$ in $\abs{u^{(k)}_i}\le v_i$ gives $\abs{u_i}\le v_i$, so
 $(u_i)$ and each $(u^{(k)}_i)$ are summable. For a summable family $(w_i)$,
-$\abs{\sum_Iw_i}=\abs{\sum_Iw^+_i-\sum_Iw^-_i}\le\sum_I\abs{w_i}$.
+$\abs{\sum_Iw_i}\le\sum_I\abs{w_i}$
+(Proposition~\ref*{book-series:prop:family-linear}(iii)).
 
 \emph{Step 2: a finite set carries almost all the weight.} Let $\eps>0$. By definition of $\sum_Iv_i$ there
 is a finite $J\subseteq I$ with $\sum_Jv_i>\sum_Iv_i-\eps$; summing by blocks

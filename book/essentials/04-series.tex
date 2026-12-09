@@ -60,9 +60,9 @@ on this.
 Let $0\le a_n\le b_n$ for all $n$ from some point on. If $\sum b_n$
 converges, so does $\sum a_n$; if $\sum a_n$ diverges, so does $\sum b_n$. If
 $a_n\ge0$, $b_n>0$ and $\frac{a_n}{b_n}\to L\in(0,\infty)$, the two series
-converge or diverge together (\bk{series:cor:limit-comparison}); more
-generally, if $b_n>0$ and $\frac{a_n}{b_n}\to1$, the series converge or
-diverge together (\bk{elementary:thm:equivalent-tests}).
+converge or diverge together (\bk{series:cor:limit-comparison}); the case
+$L=1$, $a_n\sim b_n$, is the test by equivalents of Chapter~10
+(\bk{elementary:thm:equivalent-tests}).
 \end{essthm}
 
 \begin{essthm}[2]{Cauchy condensation test}{series:thm:condensation}
@@ -71,6 +71,7 @@ if $\sum_{k\ge0}2^ka_{2^k}$ converges.
 \end{essthm}
 
 \begin{essproof}[1]{Blocks of length $2^k$}{series:thm:condensation}
+The setting is that of \bk{series:thm:condensation}.
 Let $s_n=a_1+\dots+a_n$ and $t_k=a_1+2a_2+4a_4+\dots+2^ka_{2^k}$; both increase,
 so it suffices to compare their bounds. \emph{Step 1.} Grouping
 $a_1+(a_2+a_3)+(a_4+\dots+a_7)+\cdots$ and bounding each term by the first of
@@ -175,6 +176,7 @@ the rearrangement $\sum_ka_{f(k)}$ converges absolutely, with the same sum.
 \end{essthm}
 
 \begin{essproof}[2]{Wait until $a_1,\dots,a_N$ have appeared}{series:thm:rearrange-absolute}
+The setting is that of \bk{series:thm:rearrange-absolute}.
 Let $S=\sum a_j$, $s_n=\sum_{j\le n}a_j$ and $t_m=\sum_{k\le m}a_{f(k)}$.
 \emph{Step 1.} Partial sums of $\sum\abs{a_{f(k)}}$ are bounded by
 $\sum\abs{a_j}$. \emph{Step 2.} Choose $N$ with
@@ -238,11 +240,10 @@ $\sum_m\sum_n\abs{a_{mn}}<\infty$, rows, columns and diagonals all give the
 same sum.
 \end{essthm}
 
-\begin{essex}[2]{Iterated sums of a non-summable family}{}
+\begin{essex}[2]{Iterated sums of a non-summable family}{series:pit:double}
 Let $a_{mm}=1$ and $a_{m,m+1}=-1$ for $m\ge0$, and $a_{mn}=0$ otherwise. Every
 row sums to $0$, while the columns sum to $1,0,0,\dots$: summing rows first
-gives $0$, columns first gives $1$ (book, after \bk{series:cor:double}): the
-family is not summable.
+gives $0$, columns first gives $1$: the family is not summable.
 \end{essex}
 
 \begin{essex}[1]{Sums over $\Z$}{series:ex:integers}

@@ -146,7 +146,8 @@ non-empty, and contains $0$, $1$ and all endpoints of the intervals
 of every $C_n$; it contains no interval of positive length (such an
 interval would lie in one interval of $C_n$, of length $3^{-n}$, for every
 $n$); it is uncountable (its points are addressed by the $0$--$1$
-sequences of left and right choices); and it has no isolated points.
+sequences of left and right choices); it has no isolated points; and it
+has total length zero, as $C_n$ has total length $(\frac23)^n\to0$.
 \end{essthm}
 
 \begin{essthm}[2]{Perfect sets are uncountable}{topology:thm:perfect}
@@ -171,6 +172,7 @@ $a,b\in E$ implies $c\in E$.
 \end{essthm}
 
 \begin{essproof}[2]{Cut at a missing point; the last point of $A$}{topology:thm:connected}
+The setting is that of \bk{topology:thm:connected}.
 If $c\notin E$ lies between points of $E$, then $E\cap(-\infty,c)$ and $E\cap
 (c,\infty)$ separate $E$. Conversely, let an interval $E$ be $A\cup B$ with
 $A,B$ separated, $a\in A$, $b\in B$, $a<b$. \emph{Step 1.}

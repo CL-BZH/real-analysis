@@ -38,7 +38,8 @@ discussion.
 
 \begin{definition}[Functional limit]
 \label{continuity:def:limit}
-Let $c$ be a limit point of $A$. We say $\lim_{x\to c}f(x)=L$ if for every $\eps>0$
+Let $c$ be a limit point of $A$. We say $\lim_{x\to c}f(x)=L$ if for every
+$\eps>0$
 there is $\delta>0$ such that
 \[
   \abs{f(x)-L}<\eps\qquad\text{for all }x\in A\text{ with }0<\abs{x-c}<\delta.
@@ -47,7 +48,8 @@ there is $\delta>0$ such that
 
 The condition $0<\abs{x-c}$ excludes $x=c$: the value $f(c)$, if defined at all,
 plays no role. Requiring $c$ to be a limit point guarantees that there are
-points $x$ to test, so that the limit is unique (\cref{continuity:prop:unique-limit}; see also
+points $x$ to test, so that the limit is unique
+(\cref{continuity:prop:unique-limit}; see also
 \cref{continuity:fig:eps-delta}).
 
 \begin{figure}[ht]
@@ -65,8 +67,10 @@ points $x$ to test, so that the limit is unique (\cref{continuity:prop:unique-li
   \draw[fill=white] (axis cs:1.5,2) circle (2pt);
 \end{axis}
 \end{tikzpicture}
-\caption{$\lim_{x\to c}f(x)=L$: for the horizontal band of half-width $\eps$ around
-$L$ there is a vertical band of half-width $\delta$ around $c$ in which the graph
+\caption{$\lim_{x\to c}f(x)=L$: for the horizontal band of half-width $\eps$
+around
+$L$ there is a vertical band of half-width $\delta$ around $c$ in which the
+graph
 stays inside the horizontal band (except possibly at $x=c$ itself).}
 \label{continuity:fig:eps-delta}
 \end{figure}
@@ -80,7 +84,8 @@ $\lim_{x\to3}x^2=9$.
 \emph{Step 2: bound the extra factor.} If $\abs{x-3}<1$, then $2<x<4$ and
 $\abs{x+3}<7$.
 
-\emph{Step 3: choose $\delta$.} Given $\eps>0$, let $\delta=\min(1,\frac\eps7)$. If
+\emph{Step 3: choose $\delta$.} Given $\eps>0$, let $\delta=\min(1,\frac\eps7)$.
+If
 $0<\abs{x-3}<\delta$, then $\abs{x^2-9}<7\cdot\frac\eps7=\eps$.
 \end{example}
 
@@ -91,33 +96,43 @@ $f(x_n)\to L$ for every sequence $(x_n)$ in $A\setminus\{c\}$ with $x_n\to c$.
 \end{theorem}
 
 \begin{proof}
-\emph{($\Rightarrow$)} Let $\eps>0$ and choose $\delta$ as in the definition. Since
-$x_n\to c$, there is $N$ with $\abs{x_n-c}<\delta$ for $n\ge N$; as $x_n\ne c$, also
+\emph{($\Rightarrow$)} Let $\eps>0$ and choose $\delta$ as in the definition.
+Since
+$x_n\to c$, there is $N$ with $\abs{x_n-c}<\delta$ for $n\ge N$; as $x_n\ne c$,
+also
 $\abs{x_n-c}>0$. So $\abs{f(x_n)-L}<\eps$ for $n\ge N$.
 
-\emph{($\Leftarrow$)} Suppose the limit is not $L$. Then there is $\eps_0>0$ such that
+\emph{($\Leftarrow$)} Suppose the limit is not $L$. Then there is $\eps_0>0$
+such that
 no $\delta$ works: for each $\delta=\frac1n$ there is $x_n\in A$ with
-$0<\abs{x_n-c}<\frac1n$ and $\abs{f(x_n)-L}\ge\eps_0$. Then $x_n\to c$, $x_n\ne c$, and
+$0<\abs{x_n-c}<\frac1n$ and $\abs{f(x_n)-L}\ge\eps_0$. Then $x_n\to c$, $x_n\ne
+c$, and
 $f(x_n)\not\to L$.
 \end{proof}
 
 \begin{proposition}[Uniqueness of limits]
 \label{continuity:prop:unique-limit}
-Let $c$ be a limit point of $A$. If $\lim_{x\to c}f(x)=L$ and $\lim_{x\to c}f(x)=L'$, then $L=L'$.
+Let $c$ be a limit point of $A$. If $\lim_{x\to c}f(x)=L$ and $\lim_{x\to
+c}f(x)=L'$, then $L=L'$.
 \end{proposition}
 
 \begin{proof}
-Since $c$ is a limit point, there is a sequence $(x_n)$ in $A\setminus\{c\}$ with $x_n\to c$
-(\cref{topology:prop:limit-point}). By \cref{continuity:thm:sequential}, $f(x_n)\to L$ and $f(x_n)\to L'$, so
+Since $c$ is a limit point, there is a sequence $(x_n)$ in $A\setminus\{c\}$
+with $x_n\to c$
+(\cref{topology:prop:limit-point}). By \cref{continuity:thm:sequential},
+$f(x_n)\to L$ and $f(x_n)\to L'$, so
 $L=L'$ (\cref{sequences:prop:unique}).
 \end{proof}
 
 \begin{corollary}[Limit laws; divergence criterion]
 \label{continuity:cor:algebra}
 Let $f,g\colon A\to\R$ and let $c$ be a limit point of $A$.
-If $\lim_{x\to c}f(x)=L$ and $\lim_{x\to c}g(x)=M$, then $f+g$, $fg$ and $\frac fg$ (if
-$M\ne0$) have limits $L+M$, $LM$ and $\frac LM$ at $c$. If there are two sequences
-$x_n,y_n\to c$ in $A\setminus\{c\}$ with $\lim f(x_n)\ne\lim f(y_n)$, then $\lim_{x\to c}f(x)$
+If $\lim_{x\to c}f(x)=L$ and $\lim_{x\to c}g(x)=M$, then $f+g$, $fg$ and $\frac
+fg$ (if
+$M\ne0$) have limits $L+M$, $LM$ and $\frac LM$ at $c$. If there are two
+sequences
+$x_n,y_n\to c$ in $A\setminus\{c\}$ with $\lim f(x_n)\ne\lim f(y_n)$, then
+$\lim_{x\to c}f(x)$
 does not exist.
 \end{corollary}
 
@@ -134,18 +149,25 @@ criterion is the contrapositive of ($\Rightarrow$).
 
 \begin{example}[No limit]
 \label{continuity:ex:sign}
-The sign function $\sgn x$ ($1$ for $x>0$, $-1$ for $x<0$, $0$ at $0$) has no limit
+The sign function $\sgn x$ ($1$ for $x>0$, $-1$ for $x<0$, $0$ at $0$) has no
+limit
 at $0$: $\sgn\frac1n\to1$ and $\sgn(-\frac1n)\to-1$.
 \end{example}
 
 \begin{definition}[One-sided limits and limits at infinity]
 \label{continuity:def:one-sided}
-Let $A_c^+=A\cap(c,\infty)$ and $A_c^-=A\cap(-\infty,c)$. If $c$ is a limit point of $A_c^+$, then
-$\lim_{x\to c^+}f(x)=L$ means that the restriction of $f$ to $A_c^+$ has limit $L$ at $c$, that is, for every
-$\eps>0$ there is $\delta>0$ with $\abs{f(x)-L}<\eps$ for all $x\in A$ with $0<x-c<\delta$. Symmetrically, if $c$ is a
-limit point of $A_c^-$, $\lim_{x\to c^-}f(x)=L$ uses $A_c^-$ and $0<c-x<\delta$. If $A$ is not bounded above, we write
-$\lim_{x\to\infty}f(x)=L$ if for every $\eps>0$ there is $M$ with $\abs{f(x)-L}<\eps$ for all $x\in A$, $x>M$. If $c$ is a limit
-point of $A$, we write $\lim_{x\to c}f(x)=\infty$ if for every $M$ there is $\delta>0$ with $f(x)>M$ for all $x\in A$ with
+Let $A_c^+=A\cap(c,\infty)$ and $A_c^-=A\cap(-\infty,c)$. If $c$ is a limit
+point of $A_c^+$, then
+$\lim_{x\to c^+}f(x)=L$ means that the restriction of $f$ to $A_c^+$ has limit
+$L$ at $c$, that is, for every
+$\eps>0$ there is $\delta>0$ with $\abs{f(x)-L}<\eps$ for all $x\in A$ with
+$0<x-c<\delta$. Symmetrically, if $c$ is a
+limit point of $A_c^-$, $\lim_{x\to c^-}f(x)=L$ uses $A_c^-$ and $0<c-x<\delta$.
+If $A$ is not bounded above, we write
+$\lim_{x\to\infty}f(x)=L$ if for every $\eps>0$ there is $M$ with
+$\abs{f(x)-L}<\eps$ for all $x\in A$, $x>M$. If $c$ is a limit
+point of $A$, we write $\lim_{x\to c}f(x)=\infty$ if for every $M$ there is
+$\delta>0$ with $f(x)>M$ for all $x\in A$ with
 $0<\abs{x-c}<\delta$. The one-sided infinite limits
 $\lim_{x\to c^\pm}f(x)=\infty$ are defined by restriction to $A_c^\pm$;
 $\lim f=-\infty$ means $\lim(-f)=\infty$; and, if $A$ is not bounded below,
@@ -153,21 +175,62 @@ $\lim_{x\to-\infty}f(x)=L$ means that for every $\eps>0$ there is $M$ with
 $\abs{f(x)-L}<\eps$ for all $x\in A$, $x<-M$.
 \end{definition}
 
-Since a one-sided limit is the limit of a restriction, \cref{continuity:thm:sequential} applies to it:
-$\lim_{x\to c^+}f(x)=L$ if and only if $f(x_n)\to L$ for every sequence $(x_n)$ in $A_c^+$ with $x_n\to c$. The proof of
-\cref{continuity:thm:sequential} also gives sequential criteria for the other two notions (take $M=n$ in
-place of $\delta=\frac1n$ for limits at infinity, and the bound $M$ in place of $\eps$ for infinite limits).
+Since a one-sided limit is the limit of a restriction,
+\cref{continuity:thm:sequential} applies to it:
+$\lim_{x\to c^+}f(x)=L$ if and only if $f(x_n)\to L$ for every sequence $(x_n)$
+in $A_c^+$ with $x_n\to c$.
+
+\begin{proposition}[Limits at infinity and infinite limits]
+\label{continuity:prop:infinite-limits}
+\leavevmode
+\begin{enumerate}
+  \item If $A$ is not bounded above, $\lim_{x\to\infty}f(x)=L$ if and only if
+        $f(x_n)\to L$ for every sequence $(x_n)$ in $A$ with $x_n\to\infty$.
+  \item If $c$ is a limit point of $A$, $\lim_{x\to c}f(x)=\infty$ if and only
+        if $f(x_n)\to\infty$ for every sequence $(x_n)$ in $A\setminus\{c\}$
+        with $x_n\to c$.
+  \item Limits at $\pm\infty$ are unique, and the rules for sums, products
+        and quotients of \cref{continuity:cor:algebra} hold for them.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Suppose $\lim_{x\to\infty}f(x)=L$, and let $x_n\to\infty$ in $A$ and
+$\eps>0$. Take $M$ from the definition and $N$ with $x_n>M$ for $n\ge N$;
+then $\abs{f(x_n)-L}<\eps$ for $n\ge N$. Conversely, if the limit is not
+$L$, there is $\eps>0$ such that for every $n$ some $x_n\in A$ has $x_n>n$
+and $\abs{f(x_n)-L}\ge\eps$; then $x_n\to\infty$ and $f(x_n)\not\to L$.
+
+(ii) Suppose $\lim_{x\to c}f(x)=\infty$, and let $x_n\to c$ in
+$A\setminus\{c\}$ and $M\in\R$. Take $\delta$ from the definition and $N$
+with $\abs{x_n-c}<\delta$ for $n\ge N$; then $f(x_n)>M$ for $n\ge N$.
+Conversely, if the limit is not $\infty$, there is $M$ such that for every
+$n$ some $x_n\in A$ has $0<\abs{x_n-c}<\frac1n$ and $f(x_n)\le M$; then
+$x_n\to c$ and $f(x_n)\not\to\infty$.
+
+(iii) As $A$ is not bounded above, there is a sequence in $A$ with
+$x_n\to\infty$ (choose $x_n\in A$ with $x_n>n$). By (i), two limits $L$, $L'$
+at $\infty$ are both limits of $(f(x_n))$, hence equal
+(\cref{sequences:prop:unique}); and the rules follow from (i) and the
+algebraic limit theorem (\cref{sequences:thm:algebra}), as in
+\cref{continuity:cor:algebra}. The case $-\infty$ is the same with
+$x_n<-n$.
+\end{proof}
 
 \begin{lemma}[Two sides make a limit]
 \label{continuity:lem:two-sided}
-Let $c$ be a limit point of both $A_c^+$ and $A_c^-$. Then $\lim_{x\to c}f(x)=L$ if and only if
+Let $c$ be a limit point of both $A_c^+$ and $A_c^-$. Then $\lim_{x\to c}f(x)=L$
+if and only if
 $\lim_{x\to c^+}f(x)=L$ and $\lim_{x\to c^-}f(x)=L$.
 \end{lemma}
 
 \begin{proof}
-If $\lim_{x\to c}f(x)=L$, the $\delta$ that works for all $x\in A$ with $0<\abs{x-c}<\delta$ works in particular for those
-on one side. Conversely, given $\eps>0$, let $\delta_+$ and $\delta_-$ work for the right and left limits, and put
-$\delta=\min(\delta_+,\delta_-)$. Every $x\in A$ with $0<\abs{x-c}<\delta$ lies in $A_c^+$ with $0<x-c<\delta_+$ or in $A_c^-$ with
+If $\lim_{x\to c}f(x)=L$, the $\delta$ that works for all $x\in A$ with
+$0<\abs{x-c}<\delta$ works in particular for those
+on one side. Conversely, given $\eps>0$, let $\delta_+$ and $\delta_-$ work for
+the right and left limits, and put
+$\delta=\min(\delta_+,\delta_-)$. Every $x\in A$ with $0<\abs{x-c}<\delta$ lies
+in $A_c^+$ with $0<x-c<\delta_+$ or in $A_c^-$ with
 $0<c-x<\delta_-$, so $\abs{f(x)-L}<\eps$.
 \end{proof}
 
@@ -179,7 +242,8 @@ $0<c-x<\delta_-$, so $\abs{f(x)-L}<\eps$.
 \begin{definition}[Continuity]
 \label{continuity:def:continuous}
 $f\colon A\to\R$ is \emph{continuous at} $c\in A$ if for every $\eps>0$ there is
-$\delta>0$ with $\abs{f(x)-f(c)}<\eps$ for all $x\in A$ with $\abs{x-c}<\delta$. It is
+$\delta>0$ with $\abs{f(x)-f(c)}<\eps$ for all $x\in A$ with $\abs{x-c}<\delta$.
+It is
 \emph{continuous on} $A$ (or simply continuous) if it is continuous at every
 point of $A$.
 \end{definition}
@@ -196,8 +260,10 @@ For $f\colon A\to\R$ and $c\in A$ the following are equivalent:
 \end{theorem}
 
 \begin{proof}
-(i)$\Leftrightarrow$(ii) is proved like \cref{continuity:thm:sequential}, allowing $x_n=c$.
-(i)$\Leftrightarrow$(iii): if $c$ is isolated, some $\ball c\delta$ contains no point of $A$
+(i)$\Leftrightarrow$(ii) is proved like \cref{continuity:thm:sequential},
+allowing $x_n=c$.
+(i)$\Leftrightarrow$(iii): if $c$ is isolated, some $\ball c\delta$ contains no
+point of $A$
 other than $c$, and (i) holds trivially with this $\delta$. If $c$ is a limit
 point, (i) is the definition of $\lim_{x\to c}f(x)=f(c)$ together with the
 (trivial) case $x=c$.
@@ -205,7 +271,8 @@ point, (i) is the definition of $\lim_{x\to c}f(x)=f(c)$ together with the
 
 \begin{proposition}[Operations preserve continuity]
 \label{continuity:prop:operations}
-If $f,g\colon A\to\R$ are continuous at $c$, so are $f+g$, $fg$, and $\frac fg$ if
+If $f,g\colon A\to\R$ are continuous at $c$, so are $f+g$, $fg$, and $\frac fg$
+if
 $g(c)\ne0$. If $f$ is continuous at $c$ and $g$ is continuous at $f(c)$ (with
 $f(A)$ inside the domain of $g$), then $g\circ f$ is continuous at $c$.
 \end{proposition}
@@ -218,7 +285,8 @@ $f(x_n)\to f(c)$, and then $g(f(x_n))\to g(f(c))$, by (ii) applied twice.
 
 \begin{example}[Continuous functions]
 \label{continuity:ex:continuous}
-(i) Constant functions and $x\mapsto x$ are continuous (take $\delta=\eps$); hence, by
+(i) Constant functions and $x\mapsto x$ are continuous (take $\delta=\eps$);
+hence, by
 \cref{continuity:prop:operations}, every polynomial is continuous on $\R$
 and every rational function $\frac pq$ is continuous where $q\ne0$.
 (ii) $\abs x$ is continuous, since $\bigl|\abs x-\abs c\bigr|\le\abs{x-c}$.
@@ -235,18 +303,22 @@ $0\le x<\eps^2$, $\sqrt x<\eps$.
 continuous nowhere: every $c$ is the limit of rationals and of irrationals,
 along which $D$ is $1$ and $0$.
 
-(ii) Thomae's function is $t(x)=\frac1q$ if $x=\frac pq$ in lowest terms with $q\ge1$,
+(ii) Thomae's function is $t(x)=\frac1q$ if $x=\frac pq$ in lowest terms with
+$q\ge1$,
 and $t(x)=0$ if $x$ is irrational (\cref{continuity:fig:thomae}). It is
 discontinuous at every rational $r$: irrationals $x_n\to r$ give
 $t(x_n)=0\not\to t(r)>0$. It is continuous at every irrational $c$:
 
 \emph{Step 1.} Given $\eps>0$, only finitely many rationals in $(c-1,c+1)$ have
-denominator $q\le\frac1\eps$ (\cref{continuity:fig:thomae-continuity}) (for each such $q$, at most $2q+1$ numerators fit).
+denominator $q\le\frac1\eps$ (\cref{continuity:fig:thomae-continuity}) (for each
+such $q$, at most $2q+1$ numerators fit).
 
-\emph{Step 2.} None of them equals $c$, so let $\delta>0$ be smaller than $1$ and
+\emph{Step 2.} None of them equals $c$, so let $\delta>0$ be smaller than $1$
+and
 than the distance from $c$ to each of them.
 
-\emph{Step 3.} If $\abs{x-c}<\delta$, then $x$ is irrational ($t(x)=0$) or a rational
+\emph{Step 3.} If $\abs{x-c}<\delta$, then $x$ is irrational ($t(x)=0$) or a
+rational
 with denominator $q>\frac1\eps$ ($t(x)<\eps$). In both cases
 $\abs{t(x)-t(c)}=t(x)<\eps$.
 \end{example}
@@ -260,25 +332,71 @@ $\abs{t(x)-t(c)}=t(x)<\eps$.
   ytick={0.18},yticklabels={$\eps$},clip=false]
   \fill[green!12] (axis cs:0.6691,0) rectangle (axis cs:0.7451,0.36);
   \draw[dashed,red!70!black] (axis cs:0.55,0.18) -- (axis cs:0.87,0.18);
-  \addplot[only marks,mark=*,mark size=0.7pt,blue!70!black] coordinates {(0.8333,0.1667) (0.5714,0.1429) (0.7143,0.1429) (0.8571,0.1429) (0.625,0.125) (0.5556,0.1111) (0.7778,0.1111) (0.7,0.1) (0.6364,0.0909) (0.7273,0.0909) (0.8182,0.0909) (0.5833,0.0833) (0.6154,0.0769) (0.6923,0.0769) (0.7692,0.0769) (0.8462,0.0769) (0.6429,0.0714) (0.7857,0.0714) (0.7333,0.0667) (0.8667,0.0667) (0.5625,0.0625) (0.6875,0.0625) (0.8125,0.0625) (0.5882,0.0588) (0.6471,0.0588) (0.7059,0.0588) (0.7647,0.0588) (0.8235,0.0588) (0.6111,0.0556) (0.7222,0.0556) (0.5789,0.0526) (0.6316,0.0526) (0.6842,0.0526) (0.7368,0.0526) (0.7895,0.0526) (0.8421,0.0526) (0.55,0.05) (0.65,0.05) (0.85,0.05) (0.619,0.0476) (0.7619,0.0476) (0.8095,0.0476) (0.5909,0.0455) (0.6818,0.0455) (0.7727,0.0455) (0.8636,0.0455) (0.5652,0.0435) (0.6087,0.0435) (0.6522,0.0435) (0.6957,0.0435) (0.7391,0.0435) (0.7826,0.0435) (0.8261,0.0435) (0.8696,0.0435) (0.7083,0.0417) (0.7917,0.0417) (0.56,0.04) (0.64,0.04) (0.68,0.04) (0.72,0.04) (0.76,0.04) (0.84,0.04) (0.5769,0.0385) (0.6538,0.0385) (0.7308,0.0385) (0.8077,0.0385) (0.5926,0.037) (0.6296,0.037) (0.7037,0.037) (0.7407,0.037) (0.8148,0.037) (0.8519,0.037) (0.6071,0.0357) (0.6786,0.0357) (0.8214,0.0357) (0.5517,0.0345) (0.5862,0.0345) (0.6207,0.0345) (0.6552,0.0345) (0.6897,0.0345) (0.7241,0.0345) (0.7586,0.0345) (0.7931,0.0345) (0.8276,0.0345) (0.8621,0.0345) (0.5667,0.0333) (0.6333,0.0333) (0.7667,0.0333) (0.5806,0.0323) (0.6129,0.0323) (0.6452,0.0323) (0.6774,0.0323) (0.7097,0.0323) (0.7419,0.0323) (0.7742,0.0323) (0.8065,0.0323) (0.8387,0.0323) (0.5938,0.0312) (0.6562,0.0312) (0.7188,0.0312) (0.7812,0.0312) (0.8438,0.0312) (0.5758,0.0303) (0.6061,0.0303) (0.697,0.0303) (0.7576,0.0303) (0.7879,0.0303) (0.8485,0.0303) (0.5588,0.0294) (0.6176,0.0294) (0.6765,0.0294) (0.7353,0.0294) (0.7941,0.0294) (0.8529,0.0294) (0.6286,0.0286) (0.6571,0.0286) (0.6857,0.0286) (0.7429,0.0286) (0.7714,0.0286) (0.8286,0.0286) (0.6389,0.0278) (0.6944,0.0278) (0.8056,0.0278) (0.8611,0.0278) (0.5676,0.027) (0.5946,0.027) (0.6216,0.027) (0.6486,0.027) (0.6757,0.027) (0.7027,0.027) (0.7297,0.027) (0.7568,0.027) (0.7838,0.027) (0.8108,0.027) (0.8378,0.027) (0.8649,0.027) (0.5526,0.0263) (0.6053,0.0263) (0.6579,0.0263) (0.7105,0.0263) (0.7632,0.0263) (0.8158,0.0263) (0.8684,0.0263) (0.5641,0.0256) (0.5897,0.0256) (0.641,0.0256) (0.7179,0.0256) (0.7436,0.0256) (0.7949,0.0256) (0.8205,0.0256) (0.575,0.025) (0.675,0.025) (0.725,0.025) (0.775,0.025) (0.825,0.025)};
-  \addplot[only marks,mark=*,mark size=2pt,red!75!black] coordinates {(0.6667,0.3333) (0.75,0.25) (0.6,0.2) (0.8,0.2)};
+  \addplot[only marks,mark=*,mark size=0.7pt,blue!70!black] coordinates
+  {(0.8333,0.1667) (0.5714,0.1429) (0.7143,0.1429) (0.8571,0.1429) (0.625,0.125)
+  (0.5556,0.1111) (0.7778,0.1111) (0.7,0.1) (0.6364,0.0909) (0.7273,0.0909)
+  (0.8182,0.0909) (0.5833,0.0833) (0.6154,0.0769) (0.6923,0.0769)
+  (0.7692,0.0769) (0.8462,0.0769) (0.6429,0.0714) (0.7857,0.0714)
+  (0.7333,0.0667) (0.8667,0.0667) (0.5625,0.0625) (0.6875,0.0625)
+  (0.8125,0.0625) (0.5882,0.0588) (0.6471,0.0588) (0.7059,0.0588)
+  (0.7647,0.0588) (0.8235,0.0588) (0.6111,0.0556) (0.7222,0.0556)
+  (0.5789,0.0526) (0.6316,0.0526) (0.6842,0.0526) (0.7368,0.0526)
+  (0.7895,0.0526) (0.8421,0.0526) (0.55,0.05) (0.65,0.05) (0.85,0.05)
+  (0.619,0.0476) (0.7619,0.0476) (0.8095,0.0476) (0.5909,0.0455) (0.6818,0.0455)
+  (0.7727,0.0455) (0.8636,0.0455) (0.5652,0.0435) (0.6087,0.0435)
+  (0.6522,0.0435) (0.6957,0.0435) (0.7391,0.0435) (0.7826,0.0435)
+  (0.8261,0.0435) (0.8696,0.0435) (0.7083,0.0417) (0.7917,0.0417) (0.56,0.04)
+  (0.64,0.04) (0.68,0.04) (0.72,0.04) (0.76,0.04) (0.84,0.04) (0.5769,0.0385)
+  (0.6538,0.0385) (0.7308,0.0385) (0.8077,0.0385) (0.5926,0.037) (0.6296,0.037)
+  (0.7037,0.037) (0.7407,0.037) (0.8148,0.037) (0.8519,0.037) (0.6071,0.0357)
+  (0.6786,0.0357) (0.8214,0.0357) (0.5517,0.0345) (0.5862,0.0345)
+  (0.6207,0.0345) (0.6552,0.0345) (0.6897,0.0345) (0.7241,0.0345)
+  (0.7586,0.0345) (0.7931,0.0345) (0.8276,0.0345) (0.8621,0.0345)
+  (0.5667,0.0333) (0.6333,0.0333) (0.7667,0.0333) (0.5806,0.0323)
+  (0.6129,0.0323) (0.6452,0.0323) (0.6774,0.0323) (0.7097,0.0323)
+  (0.7419,0.0323) (0.7742,0.0323) (0.8065,0.0323) (0.8387,0.0323)
+  (0.5938,0.0312) (0.6562,0.0312) (0.7188,0.0312) (0.7812,0.0312)
+  (0.8438,0.0312) (0.5758,0.0303) (0.6061,0.0303) (0.697,0.0303) (0.7576,0.0303)
+  (0.7879,0.0303) (0.8485,0.0303) (0.5588,0.0294) (0.6176,0.0294)
+  (0.6765,0.0294) (0.7353,0.0294) (0.7941,0.0294) (0.8529,0.0294)
+  (0.6286,0.0286) (0.6571,0.0286) (0.6857,0.0286) (0.7429,0.0286)
+  (0.7714,0.0286) (0.8286,0.0286) (0.6389,0.0278) (0.6944,0.0278)
+  (0.8056,0.0278) (0.8611,0.0278) (0.5676,0.027) (0.5946,0.027) (0.6216,0.027)
+  (0.6486,0.027) (0.6757,0.027) (0.7027,0.027) (0.7297,0.027) (0.7568,0.027)
+  (0.7838,0.027) (0.8108,0.027) (0.8378,0.027) (0.8649,0.027) (0.5526,0.0263)
+  (0.6053,0.0263) (0.6579,0.0263) (0.7105,0.0263) (0.7632,0.0263)
+  (0.8158,0.0263) (0.8684,0.0263) (0.5641,0.0256) (0.5897,0.0256) (0.641,0.0256)
+  (0.7179,0.0256) (0.7436,0.0256) (0.7949,0.0256) (0.8205,0.0256) (0.575,0.025)
+  (0.675,0.025) (0.725,0.025) (0.775,0.025) (0.825,0.025)};
+  \addplot[only marks,mark=*,mark size=2pt,red!75!black] coordinates
+  {(0.6667,0.3333) (0.75,0.25) (0.6,0.2) (0.8,0.2)};
   \draw[red!75!black,densely dotted] (axis cs:0.6,0) -- (axis cs:0.6,0.2);
-  \draw[red!75!black,densely dotted] (axis cs:0.6667,0) -- (axis cs:0.6667,0.3333);
+  \draw[red!75!black,densely dotted] (axis cs:0.6667,0) -- (axis
+  cs:0.6667,0.3333);
   \draw[red!75!black,densely dotted] (axis cs:0.75,0) -- (axis cs:0.75,0.25);
   \draw[red!75!black,densely dotted] (axis cs:0.8,0) -- (axis cs:0.8,0.2);
   \draw[thick,green!40!black] (axis cs:0.7071,0) -- (axis cs:0.7071,0.30);
   \node[below,green!30!black] at (axis cs:0.7071,-0.035) {$c$};
-  \draw[<->,green!30!black] (axis cs:0.6691,0.32) -- node[above]{$\delta$} (axis cs:0.7071,0.32);
-  \draw[<->,green!30!black] (axis cs:0.7071,0.32) -- node[above]{$\delta$} (axis cs:0.7451,0.32);
-  \node[anchor=west,font=\small,red!70!black,align=left] at (axis cs:0.875,0.26) {$q\le\frac1\eps$:\\finitely many};
-  \node[anchor=west,font=\small,blue!70!black,align=left] at (axis cs:0.875,0.09) {$q>\frac1\eps$:\\below $\eps$};
+  \draw[<->,green!30!black] (axis cs:0.6691,0.32) -- node[above]{$\delta$} (axis
+  cs:0.7071,0.32);
+  \draw[<->,green!30!black] (axis cs:0.7071,0.32) -- node[above]{$\delta$} (axis
+  cs:0.7451,0.32);
+  \node[anchor=west,font=\small,red!70!black,align=left] at (axis cs:0.875,0.26)
+  {$q\le\frac1\eps$:\\finitely many};
+  \node[anchor=west,font=\small,blue!70!black,align=left] at (axis
+  cs:0.875,0.09) {$q>\frac1\eps$:\\below $\eps$};
 \end{axis}
 \end{tikzpicture}
-\caption{Thomae's function near the irrational point $c=\frac1{\sqrt2}\approx0.7071$, with $\eps=0.18$; all
-rationals with denominator $q\le40$ are drawn. Step~1: only finitely many points of the graph lie on or above
-the dashed line $y=\eps$ (red: here $\frac35,\frac23,\frac34,\frac45$, with $q\le5<\frac1\eps$). Step~2: $\delta$ is
-chosen smaller than the distance from $c$ to the nearest of them (here $\frac23$, at distance $0.0404$; we take
-$\delta=0.038$). Step~3: inside the green band every value is $0$ or a blue point below $\eps$.}
+\caption{Thomae's function near the irrational point
+$c=\frac1{\sqrt2}\approx0.7071$, with $\eps=0.18$; all
+rationals with denominator $q\le40$ are drawn. Step~1: only finitely many points
+of the graph lie on or above
+the dashed line $y=\eps$ (red: here $\frac35,\frac23,\frac34,\frac45$, with
+$q\le5<\frac1\eps$). Step~2: $\delta$ is
+chosen smaller than the distance from $c$ to the nearest of them (here
+$\frac23$, at distance $0.0404$; we take
+$\delta=0.038$). Step~3: inside the green band every value is $0$ or a blue
+point below $\eps$.}
 \label{continuity:fig:thomae-continuity}
 \end{figure}
 
@@ -385,8 +503,10 @@ $s=f(x^*)$. The minimum is handled in the same way.
   \fill[blue!70!black] (axis cs:4,0.5165) circle (1.5pt);
   \draw[dashed] (axis cs:0,1.1001) -- (axis cs:4.2,1.1001);
   \draw[dashed] (axis cs:0,-0.7074) -- (axis cs:4.2,-0.7074);
-  \fill[red!70!black] (axis cs:1.0208,1.1001) circle (2pt) node[above] {$f(x^*)$};
-  \fill[red!70!black] (axis cs:2.9061,-0.7074) circle (2pt) node[below] {$f(x_*)$};
+  \fill[red!70!black] (axis cs:1.0208,1.1001) circle (2pt) node[above]
+  {$f(x^*)$};
+  \fill[red!70!black] (axis cs:2.9061,-0.7074) circle (2pt) node[below]
+  {$f(x_*)$};
 \end{axis}
 \end{tikzpicture}
 \caption{The extreme value theorem: on $[a,b]$ a continuous function attains its
@@ -396,14 +516,16 @@ maximum $f(x^*)$ and its minimum $f(x_*)$.}
 
 \begin{pitfall}
 Both hypotheses matter: $x\mapsto x$ on $(0,1)$ is bounded but attains neither
-$\sup$ nor $\inf$ (the set is not closed); $x\mapsto x$ on $[0,\infty)$ is unbounded
+$\sup$ nor $\inf$ (the set is not closed); $x\mapsto x$ on $[0,\infty)$ is
+unbounded
 (the set is not bounded); and a discontinuous function on $[0,1]$, such as
 $f(x)=x$ for $x<1$, $f(1)=0$, need not attain its supremum.
 \end{pitfall}
 
 \begin{definition}[Uniform continuity]
 \label{continuity:def:uniform}
-$f\colon A\to\R$ is \emph{uniformly continuous} if for every $\eps>0$ there is $\delta>0$
+$f\colon A\to\R$ is \emph{uniformly continuous} if for every $\eps>0$ there is
+$\delta>0$
 with $\abs{f(x)-f(y)}<\eps$ for all $x,y\in A$ with $\abs{x-y}<\delta$.
 \end{definition}
 
@@ -415,7 +537,8 @@ depends on $\eps$ only, not on a base point.
 (i) $f(x)=\frac1x$ on $(0,1)$. For $x_n=\frac1{n+1}$ and $y_n=\frac1{n+2}$,
 $\abs{x_n-y_n}\to0$ but $\abs{f(x_n)-f(y_n)}=1$. So $\eps=1$ admits no $\delta$
 (\cref{continuity:fig:uniform}).
-(ii) $f(x)=x^2$ on $\R$. For $x_n=n+\frac1n$ and $y_n=n$, $\abs{x_n-y_n}\to0$ but
+(ii) $f(x)=x^2$ on $\R$. For $x_n=n+\frac1n$ and $y_n=n$, $\abs{x_n-y_n}\to0$
+but
 $f(x_n)-f(y_n)=2+\frac1{n^2}>2$.
 \end{example}
 
@@ -467,14 +590,16 @@ $\abs{f(x)-f(y)}\le M\abs{x-y}$ for all $x,y\in A$.
 \end{definition}
 
 A Lipschitz function is uniformly continuous ($\delta=\frac\eps{M+1}$ works,
-since then $\abs{f(x)-f(y)}\le M\abs{x-y}\le\frac{M\eps}{M+1}<\eps$). The converse
+since then $\abs{f(x)-f(y)}\le M\abs{x-y}\le\frac{M\eps}{M+1}<\eps$). The
+converse
 fails: $\sqrt x$ on $[0,1]$ is uniformly continuous (by
 \cref{continuity:thm:uniform}) but not Lipschitz, since
 $\frac{\sqrt x-\sqrt0}{x-0}=\frac1{\sqrt x}$ is unbounded.
 
 \begin{mlthread}[Lipschitz constants in machine learning]
 The Lipschitz constant of a network bounds how much its output can change
-when the input is perturbed: if $\abs{f(x)-f(y)}\le M\abs{x-y}$, a perturbation of
+when the input is perturbed: if $\abs{f(x)-f(y)}\le M\abs{x-y}$, a perturbation
+of
 size $\eta$ changes the prediction by at most $M\eta$. This is the quantity
 controlled in certified robustness against adversarial examples, by spectral
 normalisation of weight matrices, and in Wasserstein GANs, whose critic must
@@ -491,23 +616,29 @@ the whole network.
 
 \begin{theorem}[Intermediate value theorem]
 \label{continuity:thm:ivt}
-Let $f\colon[a,b]\to\R$ be continuous and let $L$ lie strictly between $f(a)$ and
+Let $f\colon[a,b]\to\R$ be continuous and let $L$ lie strictly between $f(a)$
+and
 $f(b)$. Then $f(c)=L$ for some $c\in(a,b)$.
 \end{theorem}
 
 \begin{proof}
 Replacing $f$ by $-f$ if necessary, assume $f(a)<L<f(b)$.
 
-\emph{Step 1: the candidate.} Let $S=\{x\in[a,b]: f(x)<L\}$. It contains $a$ and is
+\emph{Step 1: the candidate.} Let $S=\{x\in[a,b]: f(x)<L\}$. It contains $a$ and
+is
 bounded by $b$; let $c=\sup S\in[a,b]$.
 
-\emph{Step 2: $f(c)<L$ is impossible.} Then $c<b$ (as $f(b)>L$), and by continuity,
-with $\eps=L-f(c)$, there is $\delta>0$ with $f(x)<L$ for $x\in[c,c+\delta)\cap[a,b]$.
+\emph{Step 2: $f(c)<L$ is impossible.} Then $c<b$ (as $f(b)>L$), and by
+continuity,
+with $\eps=L-f(c)$, there is $\delta>0$ with $f(x)<L$ for
+$x\in[c,c+\delta)\cap[a,b]$.
 Points of $S$ beyond $c$ would exist: a contradiction.
 
 \emph{Step 3: $f(c)>L$ is impossible.} Then $c>a$, and there is $\delta>0$ with
-$f(x)>L$ for $x\in(c-\delta,c]\cap[a,b]$. No point of $S$ lies in $(c-\delta,c]$, and none
-lies beyond $c$, so $c-\delta$ (or $a$) is an upper bound of $S$ smaller than $c$: a
+$f(x)>L$ for $x\in(c-\delta,c]\cap[a,b]$. No point of $S$ lies in
+$(c-\delta,c]$, and none
+lies beyond $c$, so $c-\delta$ (or $a$) is an upper bound of $S$ smaller than
+$c$: a
 contradiction.
 
 \emph{Step 4.} Hence $f(c)=L$, and $c\ne a,b$ since $f(a)\ne L\ne f(b)$.
@@ -541,7 +672,8 @@ intervals to closed bounded intervals.
 
 \begin{proof}
 If $f(x_1)<L<f(x_2)$ with $x_1,x_2$ in the interval $I$, apply
-\cref{continuity:thm:ivt} on the interval between $x_1$ and $x_2$. So $f(I)$ is an
+\cref{continuity:thm:ivt} on the interval between $x_1$ and $x_2$. So $f(I)$ is
+an
 interval. If $I=[a,b]$, $f(I)$ is also compact
 (\cref{continuity:thm:compact-image}), so it is $[\min f,\max f]$.
 \end{proof}
@@ -549,10 +681,16 @@ interval. If $I=[a,b]$, $f(I)$ is also compact
 \begin{example}[Roots and fixed points]
 \label{continuity:ex:roots}
 (i) Every polynomial of odd degree has a real root: if
-$p(x)=x^n+a_{n-1}x^{n-1}+\dots+a_0$ with $n$ odd, then $p(x)=x^n(1+r(x))$ with
-$r(x)\to0$ as $\abs x\to\infty$, so $p(x)<0$ for very negative $x$ and $p(x)>0$ for very
-positive $x$. (ii) A continuous $f\colon[0,1]\to[0,1]$ has a fixed point: apply the
-theorem to $g(x)=f(x)-x$, with $g(0)\ge0\ge g(1)$ (if either is $0$, we are done).
+$p(x)=x^n+a_{n-1}x^{n-1}+\dots+a_0$ with $n$ odd, then for $x\ne0$,
+$p(x)=x^n(1+r(x))$ with $r(x)=\frac{a_{n-1}}x+\dots+\frac{a_0}{x^n}$. For
+$\abs x\ge1$, $\abs{r(x)}\le\frac{S}{\abs x}$ with
+$S=\abs{a_{n-1}}+\dots+\abs{a_0}$, since $\abs x^k\ge\abs x$ for $k\ge1$; so
+for $\abs x>\max(1,2S)$, $\abs{r(x)}<\frac12$ and $1+r(x)>0$. There $p(x)$
+has the sign of $x^n$, which is that of $x$ as $n$ is odd: $p(x)<0$ for
+$x<-\max(1,2S)$ and $p(x)>0$ for $x>\max(1,2S)$, and $p$ has a root in
+between. (ii) A continuous $f\colon[0,1]\to[0,1]$ has a fixed point: apply the
+theorem to $g(x)=f(x)-x$, with $g(0)\ge0\ge g(1)$ (if either is $0$, we are
+done).
 \end{example}
 
 % =====================================================================
@@ -562,34 +700,50 @@ theorem to $g(x)=f(x)-x$, with $g(0)\ge0\ge g(1)$ (if either is $0$, we are done
 
 \begin{definition}[Monotone function]
 \label{continuity:def:monotone}
-A function $f\colon A\to\R$ is \emph{increasing} if $x<y$ implies $f(x)\le f(y)$ for $x,y\in A$, \emph{strictly increasing} if
-$x<y$ implies $f(x)<f(y)$, \emph{decreasing} or \emph{strictly decreasing} with the inequalities reversed, and
+A function $f\colon A\to\R$ is \emph{increasing} if $x<y$ implies $f(x)\le f(y)$
+for $x,y\in A$, \emph{strictly increasing} if
+$x<y$ implies $f(x)<f(y)$, \emph{decreasing} or \emph{strictly decreasing} with
+the inequalities reversed, and
 \emph{monotone} if it is increasing or decreasing.
 \end{definition}
 
 \begin{proposition}[One-sided limits of monotone functions]
 \label{continuity:prop:monotone-limits}
-Let $f$ be increasing on an interval $I$ and $c\in I$. If $c$ is not the left endpoint of $I$, then
-$f(c^-)=\lim_{x\to c^-}f(x)=\sup_{x<c}f(x)$ exists and $f(c^-)\le f(c)$; if $c$ is not the right endpoint, then
-$f(c^+)=\lim_{x\to c^+}f(x)=\inf_{x>c}f(x)$ exists and $f(c)\le f(c^+)$. The function $f$ is continuous at $c$ if
-and only if each of these one-sided limits that exists equals $f(c)$. At an interior point this means
+Let $f$ be increasing on an interval $I$ and $c\in I$. If $c$ is not the left
+endpoint of $I$, then
+$f(c^-)=\lim_{x\to c^-}f(x)=\sup_{x<c}f(x)$ exists and $f(c^-)\le f(c)$; if $c$
+is not the right endpoint, then
+$f(c^+)=\lim_{x\to c^+}f(x)=\inf_{x>c}f(x)$ exists and $f(c)\le f(c^+)$. The
+function $f$ is continuous at $c$ if
+and only if each of these one-sided limits that exists equals $f(c)$. At an
+interior point this means
 $f(c^-)=f(c^+)$.
 \end{proposition}
 
 \begin{proof}
-\emph{Step 1: the left limit.} Let $c$ not be the left endpoint; then $I$ contains an interval $(c-r,c)$, so $c$ is
-a limit point of $I\cap(-\infty,c)$. The set $\{f(x):x\in I,\ x<c\}$ is bounded above by
-$f(c)$; let $s$ be its supremum, so $s\le f(c)$. Given $\eps>0$, some $x_0<c$ in $I$ has
-$f(x_0)>s-\eps$. For $x_0<x<c$, $s-\eps<f(x_0)\le f(x)\le s$. So $\delta=c-x_0$ works.
+\emph{Step 1: the left limit.} Let $c$ not be the left endpoint; then $I$
+contains an interval $(c-r,c)$, so $c$ is
+a limit point of $I\cap(-\infty,c)$. The set $\{f(x):x\in I,\ x<c\}$ is bounded
+above by
+$f(c)$; let $s$ be its supremum, so $s\le f(c)$. Given $\eps>0$, some $x_0<c$ in
+$I$ has
+$f(x_0)>s-\eps$. For $x_0<x<c$, $s-\eps<f(x_0)\le f(x)\le s$. So $\delta=c-x_0$
+works.
 
 \emph{Step 2: the right limit} is similar, with $\inf$ and $f(c)\le f(c^+)$.
 
-\emph{Step 3: continuity.} If $f$ is continuous at $c$, the $\delta$ of the definition works on each side, so each
-existing one-sided limit is $f(c)$. Conversely, suppose they equal $f(c)$, and let $\eps>0$. Take $\delta_-$ for the
-left limit (if $c$ is not the left endpoint) and $\delta_+$ for the right limit (if $c$ is not the right endpoint),
-and let $\delta$ be the smaller of those that exist ($\delta=1$ if $I=\{c\}$). Each $x\in I$ with $\abs{x-c}<\delta$ is $c$, or lies on
-a side where a one-sided limit exists; in all cases $\abs{f(x)-f(c)}<\eps$. At an interior point, the
-inequalities $f(c^-)\le f(c)\le f(c^+)$ show that both equal $f(c)$ if and only if $f(c^-)=f(c^+)$.
+\emph{Step 3: continuity.} If $f$ is continuous at $c$, the $\delta$ of the
+definition works on each side, so each
+existing one-sided limit is $f(c)$. Conversely, suppose they equal $f(c)$, and
+let $\eps>0$. Take $\delta_-$ for the
+left limit (if $c$ is not the left endpoint) and $\delta_+$ for the right limit
+(if $c$ is not the right endpoint),
+and let $\delta$ be the smaller of those that exist ($\delta=1$ if $I=\{c\}$).
+Each $x\in I$ with $\abs{x-c}<\delta$ is $c$, or lies on
+a side where a one-sided limit exists; in all cases $\abs{f(x)-f(c)}<\eps$. At
+an interior point, the
+inequalities $f(c^-)\le f(c)\le f(c^+)$ show that both equal $f(c)$ if and only
+if $f(c^-)=f(c^+)$.
 \end{proof}
 
 \begin{figure}[ht]
@@ -628,7 +782,8 @@ points (the endpoints add at most two).
 
 \emph{Step 1: disjoint gaps.} At each interior discontinuity $c$, the open
 interval $G_c=(f(c^-),f(c^+))$ is non-empty. If $c<d$ are two such points,
-pick $x$ with $c<x<d$; then $f(c^+)\le f(x)\le f(d^-)$, so $G_c$ and $G_d$ are disjoint.
+pick $x$ with $c<x<d$; then $f(c^+)\le f(x)\le f(d^-)$, so $G_c$ and $G_d$ are
+disjoint.
 
 \emph{Step 2: count.} Choosing a rational in each $G_c$ gives an injective map
 from the set of discontinuities into $\Q$.
@@ -637,29 +792,47 @@ from the set of discontinuities into $\Q$.
 \begin{theorem}[Continuous inverses]
 \label{continuity:thm:inverse}
 Let $f$ be continuous and strictly increasing on an interval $I$. Then $J=f(I)$
-is an interval, $f\colon I\to J$ is a bijection, and $f^{-1}\colon J\to I$ is continuous and
-strictly increasing.
+is an interval, $f\colon I\to J$ is a bijection, and $f^{-1}\colon J\to I$ is
+continuous and
+strictly increasing. The same holds with ``decreasing'' in place of
+``increasing'' in both places.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1.} $J$ is an interval by \cref{continuity:cor:interval-image}; $f$ is
-injective because it is strictly increasing, so $f\colon I\to J$ is a bijection, and
-$g=f^{-1}$ is strictly increasing (if $y<y'$ and $g(y)\ge g(y')$, applying $f$ gives
+\emph{Step 1.} $J$ is an interval by \cref{continuity:cor:interval-image}; $f$
+is
+injective because it is strictly increasing, so $f\colon I\to J$ is a bijection,
+and
+$g=f^{-1}$ is strictly increasing (if $y<y'$ and $g(y)\ge g(y')$, applying $f$
+gives
 $y\ge y'$).
 
 \emph{Step 2: an increasing function onto an interval has no jumps.} Let
-$y_0\in J$ not be the left endpoint of $J$, and suppose $g(y_0^-)<g(y_0)$. For $y<y_0$, $g(y)\le g(y_0^-)$,
-and for $y\ge y_0$, $g(y)\ge g(y_0)$; so $g$ takes no value in $(g(y_0^-),g(y_0))$. But
-this interval lies between the values $g(y)$ for some $y<y_0$ and $g(y_0)$, hence
-inside the interval $I=g(J)$: a contradiction. So $g(y_0^-)=g(y_0)$. In the same way $g(y_0^+)=g(y_0)$ when $y_0$ is
-not the right endpoint of $J$. By \cref{continuity:prop:monotone-limits}, $g$ is continuous at $y_0$; this covers
+$y_0\in J$ not be the left endpoint of $J$, and suppose $g(y_0^-)<g(y_0)$. For
+$y<y_0$, $g(y)\le g(y_0^-)$,
+and for $y\ge y_0$, $g(y)\ge g(y_0)$; so $g$ takes no value in
+$(g(y_0^-),g(y_0))$. But
+this interval lies between the values $g(y)$ for some $y<y_0$ and $g(y_0)$,
+hence
+inside the interval $I=g(J)$: a contradiction. So $g(y_0^-)=g(y_0)$. In the same
+way $g(y_0^+)=g(y_0)$ when $y_0$ is
+not the right endpoint of $J$. By \cref{continuity:prop:monotone-limits}, $g$ is
+continuous at $y_0$; this covers
 interior points and endpoints of $J$ alike.
+
+\emph{Step 3: decreasing $f$.} Then $-f$ is continuous and strictly
+increasing on $I$, with image $-J$, an interval. By Steps~1--2,
+$(-f)^{-1}\colon-J\to I$ is continuous and strictly increasing, and
+$f^{-1}(y)=(-f)^{-1}(-y)$; so $f^{-1}$ is continuous and strictly
+decreasing.
 \end{proof}
 
 \begin{example}[Roots are continuous]
 \label{continuity:ex:roots-continuous}
-For $n\in\N$, $x\mapsto x^n$ is continuous and strictly increasing on $[0,\infty)$, with
-image $[0,\infty)$ (by \cref{real-numbers:thm:roots}, or by the intermediate value
+For $n\in\N$, $x\mapsto x^n$ is continuous and strictly increasing on
+$[0,\infty)$, with
+image $[0,\infty)$ (by \cref{real-numbers:thm:roots}, or by the intermediate
+value
 theorem). So $x\mapsto x^{1/n}$ is continuous on $[0,\infty)$.
 \end{example}
 
@@ -676,7 +849,8 @@ measuring the size of a discontinuity.
 \label{continuity:def:oscillation}
 For $f\colon\R\to\R$ and $c\in\R$, the \emph{oscillation} of $f$ at $c$ is
 \[
-  \osc_f(c)=\inf_{\delta>0}\ \sup\{\abs{f(x)-f(y)}:x,y\in\ball c\delta\}\in[0,\infty].
+  \osc_f(c)=\inf_{\delta>0}\ \sup\{\abs{f(x)-f(y)}:x,y\in\ball
+  c\delta\}\in[0,\infty].
 \]
 \end{definition}
 
@@ -690,28 +864,39 @@ set $D_\alpha=\{c:\osc_f(c)\ge\alpha\}$ is closed.
 \end{proposition}
 
 \begin{proof}
-\emph{Continuity.} If $f$ is continuous at $c$ and $\eps>0$, choose $\delta$ with
-$\abs{f(x)-f(c)}<\frac\eps2$ on $\ball c\delta$; then $\abs{f(x)-f(y)}<\eps$ for $x,y\in\ball c\delta$,
-so $\osc_f(c)\le\eps$. Conversely, if $\osc_f(c)=0$ and $\eps>0$, some $\delta$ has
+\emph{Continuity.} If $f$ is continuous at $c$ and $\eps>0$, choose $\delta$
+with
+$\abs{f(x)-f(c)}<\frac\eps2$ on $\ball c\delta$; then $\abs{f(x)-f(y)}<\eps$ for
+$x,y\in\ball c\delta$,
+so $\osc_f(c)\le\eps$. Conversely, if $\osc_f(c)=0$ and $\eps>0$, some $\delta$
+has
 $\abs{f(x)-f(y)}<\eps$ for $x,y\in\ball c\delta$; take $y=c$.
 
-\emph{Closed.} We show that the complement is open. If $\osc_f(c)<\alpha$, choose $\delta$
-with $\sup\{\abs{f(x)-f(y)}:x,y\in\ball c\delta\}<\alpha$. For $c'\in\ball c\delta$, the ball
-$\ball{c'}{\delta'}$ with $\delta'=\delta-\abs{c'-c}$ lies inside $\ball c\delta$, so
+\emph{Closed.} We show that the complement is open. If $\osc_f(c)<\alpha$,
+choose $\delta$
+with $\sup\{\abs{f(x)-f(y)}:x,y\in\ball c\delta\}<\alpha$. For $c'\in\ball
+c\delta$, the ball
+$\ball{c'}{\delta'}$ with $\delta'=\delta-\abs{c'-c}$ lies inside $\ball
+c\delta$, so
 $\osc_f(c')<\alpha$ as well.
 \end{proof}
 
 \begin{theorem}[No function is continuous exactly at the rationals]
 \label{continuity:thm:discontinuity-set}
-For every $f\colon\R\to\R$, the set $D_f$ of points of discontinuity is a countable
-union of closed sets. In particular there is no function $f\colon\R\to\R$ that is
+For every $f\colon\R\to\R$, the set $D_f$ of points of discontinuity is a
+countable
+union of closed sets. In particular there is no function $f\colon\R\to\R$ that
+is
 continuous at every rational and discontinuous at every irrational.
 \end{theorem}
 
 \begin{proof}
-By \cref{continuity:prop:oscillation}, $D_f=\bigcup_{n\ge1}D_{1/n}$, a countable union of
-closed sets. If $D_f$ were $\R\setminus\Q$, then $\R\setminus\Q=\bigcup_nD_{1/n}$ with $D_{1/n}$ closed, and by
-De Morgan's laws $\Q=\bigcap_n(\R\setminus D_{1/n})$ would be a countable intersection of open sets. This
+By \cref{continuity:prop:oscillation}, $D_f=\bigcup_{n\ge1}D_{1/n}$, a countable
+union of
+closed sets. If $D_f$ were $\R\setminus\Q$, then
+$\R\setminus\Q=\bigcup_nD_{1/n}$ with $D_{1/n}$ closed, and by
+De Morgan's laws $\Q=\bigcap_n(\R\setminus D_{1/n})$ would be a countable
+intersection of open sets. This
 contradicts \cref{topology:cor:Q-not-G-delta}.
 \end{proof}
 
@@ -728,7 +913,8 @@ Ross, Sections~17--20; Zorich, Sections~3.2 and~4.1--4.2.
 
 \begin{chaptersummary}
 \begin{itemize}
-  \item $\lim_{x\to c}f(x)=L$ and continuity are defined with $\eps$ and $\delta$, and
+  \item $\lim_{x\to c}f(x)=L$ and continuity are defined with $\eps$ and
+  $\delta$, and
         are equivalent to statements about all sequences $x_n\to c$; sums,
         products, quotients and compositions preserve them.
   \item On a compact set a continuous function is bounded, attains its
@@ -738,7 +924,8 @@ Ross, Sections~17--20; Zorich, Sections~3.2 and~4.1--4.2.
   \item Monotone functions have one-sided limits everywhere and at most
         countably many (jump) discontinuities.
   \item The discontinuity set of any $f\colon\R\to\R$ is a countable union of
-        closed sets, so it cannot be $\R\setminus\Q$; Thomae's function shows it can be
+        closed sets, so it cannot be $\R\setminus\Q$; Thomae's function shows it
+        can be
         $\Q$.
 \end{itemize}
 \end{chaptersummary}
@@ -768,14 +955,17 @@ $\min(f,g)$. \hint{$\max(a,b)=\frac12(a+b+\abs{a-b})$.}
 
 \begin{exercise}[Additive functions]
 \label{continuity:exr:additive}
-Let $f\colon\R\to\R$ be continuous with $f(x+y)=f(x)+f(y)$ for all $x,y$. Show that
-$f(x)=cx$ with $c=f(1)$. \hint{prove it successively for $x\in\N$, $\Z$, $\Q$, then use
+Let $f\colon\R\to\R$ be continuous with $f(x+y)=f(x)+f(y)$ for all $x,y$. Show
+that
+$f(x)=cx$ with $c=f(1)$. \hint{prove it successively for $x\in\N$, $\Z$, $\Q$,
+then use
 density.}
 \end{exercise}
 
 \begin{exercise}[Which are uniformly continuous?]
 \label{continuity:exr:which-uniform}
-Decide, with proof: (a) $\sqrt x$ on $[0,\infty)$; (b) $x^3$ on $\R$; (c) $\frac1x$ on
+Decide, with proof: (a) $\sqrt x$ on $[0,\infty)$; (b) $x^3$ on $\R$; (c)
+$\frac1x$ on
 $[1,\infty)$; (d) $\frac1{1+x^2}$ on $\R$; (e) $x^2$ on $[0,10]$.
 \end{exercise}
 
@@ -803,13 +993,15 @@ theorem to $g(x)=f(x+\frac12)-f(x)$.}
 
 \begin{exercise}[No two-to-one functions]
 \label{continuity:exr:two-to-one}
-Show that there is no continuous $f\colon\R\to\R$ taking every real value exactly
+Show that there is no continuous $f\colon\R\to\R$ taking every real value
+exactly
 twice.
 \end{exercise}
 
 \begin{exercise}[Periodic functions]
 \label{continuity:exr:periodic}
-Let $f\colon\R\to\R$ be continuous and periodic ($f(x+p)=f(x)$ for some $p>0$ and all
+Let $f\colon\R\to\R$ be continuous and periodic ($f(x+p)=f(x)$ for some $p>0$
+and all
 $x$). Show that $f$ is bounded, attains its maximum and minimum, and is
 uniformly continuous.
 \end{exercise}
@@ -817,13 +1009,15 @@ uniformly continuous.
 \begin{exercise}[Prescribed jumps]
 \label{continuity:exr:jumps}
 Let $\{c_1,c_2,\dots\}$ be a countable set of reals. Show that
-$f(x)=\sum_{n: c_n<x}2^{-n}$ defines an increasing function that is discontinuous
+$f(x)=\sum_{n: c_n<x}2^{-n}$ defines an increasing function that is
+discontinuous
 exactly at the points $c_n$. Taking an enumeration of $\Q$ gives an increasing
 function discontinuous exactly at the rationals.
 \end{exercise}
 
 \begin{exercise}[Continuity and open sets]
 \label{continuity:exr:open}
-Show that $f\colon\R\to\R$ is continuous if and only if $f^{-1}(O)$ is open for every
+Show that $f\colon\R\to\R$ is continuous if and only if $f^{-1}(O)$ is open for
+every
 open set $O$. Is the image of an open set under a continuous function open?
 \end{exercise}
