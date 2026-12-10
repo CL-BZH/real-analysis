@@ -92,8 +92,8 @@ a \emph{gap} there (\cref{real-numbers:fig:gap}).
     \fill[blue!70!black] (\x,0) circle (0.25pt);
   \foreach \x in {1.5,1.43,1.42,1.415}
     \fill[red!70!black] (\x,0) circle (0.25pt);
-  \draw[thick] (1.41421,0) circle (0.5pt);
-  \node[above] at (1.41421,0.03) {$\sqrt2$?};
+  \draw[thick] ({sqrt(2)},0) circle (0.5pt);
+  \node[above] at ({sqrt(2)},0.03) {$\sqrt2$?};
   \node[blue!70!black,align=center] at (1.2,0.12) {$q^2<2$};
   \node[red!70!black,align=center] at (1.65,0.12) {$q^2>2$};
 \end{tikzpicture}
@@ -263,39 +263,56 @@ The familiar facts about $\N$ follow by induction.
   \item Every $n\in\N$ satisfies $n\ge1$.
   \item If $m,n\in\N$, then $m+n\in\N$ and $mn\in\N$.
   \item If $n\in\N$ and $n\ne1$, then $n-1\in\N$.
-  \item If $m,n\in\N$ and $m<n$, then $n-m\in\N$; hence $n\ge m+1$, and no natural number lies
+  \item If $m,n\in\N$ and $m<n$, then $n-m\in\N$; hence $n\ge m+1$, and no
+  natural number lies
         strictly between $m$ and $m+1$.
-  \item $\Z$ is closed under addition, subtraction and multiplication, and $\Q$ is a subfield:
+  \item $\Z$ is closed under addition, subtraction and multiplication, and $\Q$
+  is a subfield:
         it contains $0$ and $1$ and is closed under the four operations.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Each set $S$ below contains $1$ and contains $n+1$ when it contains $n$, so $S=\N$ by
+Each set $S$ below contains $1$ and contains $n+1$ when it contains $n$, so
+$S=\N$ by
 \cref{real-numbers:thm:induction}.
 
 (i) $S=\{n\in\N:n\ge1\}$: if $n\ge1$ then $n+1>n\ge1$.
 
-(ii) Fix $m\in\N$. For $S=\{n\in\N:m+n\in\N\}$: $m+1\in\N$ since $\N$ is inductive, and if $m+n\in\N$
-then $m+(n+1)=(m+n)+1\in\N$. For $S=\{n\in\N:mn\in\N\}$: $m\cdot1=m\in\N$, and if $mn\in\N$ then
+(ii) Fix $m\in\N$. For $S=\{n\in\N:m+n\in\N\}$: $m+1\in\N$ since $\N$ is
+inductive, and if $m+n\in\N$
+then $m+(n+1)=(m+n)+1\in\N$. For $S=\{n\in\N:mn\in\N\}$: $m\cdot1=m\in\N$, and
+if $mn\in\N$ then
 $m(n+1)=mn+m\in\N$ by the first part.
 
-(iii) $S=\{1\}\cup\{n\in\N:n-1\in\N\}$: $1\in S$, and for any $n\in S$, $(n+1)-1=n\in\N$, so $n+1\in S$.
+(iii) $S=\{1\}\cup\{n\in\N:n-1\in\N\}$: $1\in S$, and for any $n\in S$,
+$(n+1)-1=n\in\N$, so $n+1\in S$.
 
-(iv) Let $S$ be the set of $m\in\N$ such that $n-m\in\N$ for every $n\in\N$ with $n>m$. If $n>1$, then $n\ne1$
-and $n-1\in\N$ by (iii); so $1\in S$. If $m\in S$ and $n>m+1$, then $n>m$, so $n-m\in\N$, and $n-m>1$, so
-$n-(m+1)=(n-m)-1\in\N$ by (iii); thus $m+1\in S$. Finally, $n-m\in\N$ gives $n-m\ge1$ by (i).
+(iv) Let $S$ be the set of $m\in\N$ such that $n-m\in\N$ for every $n\in\N$ with
+$n>m$. If $n>1$, then $n\ne1$
+and $n-1\in\N$ by (iii); so $1\in S$. If $m\in S$ and $n>m+1$, then $n>m$, so
+$n-m\in\N$, and $n-m>1$, so
+$n-(m+1)=(n-m)-1\in\N$ by (iii); thus $m+1\in S$. Finally, $n-m\in\N$ gives
+$n-m\ge1$ by (i).
 
-(v) Let $m,n\in\N$. By (iv), $m-n$ is in $\N$ if $m>n$, is $0$ if $m=n$, and is in $-\N$ if $m<n$; so $m-n\in\Z$.
-Every element of $\Z$ is $0$, $k$ or $-k$ with $k\in\N$, and sums, differences and products of such
-numbers reduce, by the field rules, to $0$, $\pm(m+n)$, $\pm(m-n)$ or $\pm mn$ with $m,n\in\N$, which lie in $\Z$.
-For $\Q$: $\frac ab\pm\frac cd=\frac{ad\pm bc}{bd}$, $\frac ab\cdot\frac cd=\frac{ac}{bd}$, and for $\frac cd\ne0$,
-$\frac ab\big/\frac cd=\frac{ad}{bc}$, where a negative denominator is made positive by changing both signs. All
-numerators are in $\Z$ and all denominators in $\N$, by (ii) and the first part of (v).
+(v) Let $m,n\in\N$. By (iv), $m-n$ is in $\N$ if $m>n$, is $0$ if $m=n$, and is
+in $-\N$ if $m<n$; so $m-n\in\Z$.
+Every element of $\Z$ is $0$, $k$ or $-k$ with $k\in\N$, and sums, differences
+and products of such
+numbers reduce, by the field rules, to $0$, $\pm(m+n)$, $\pm(m-n)$ or $\pm mn$
+with $m,n\in\N$, which lie in $\Z$.
+For $\Q$: $\frac ab\pm\frac cd=\frac{ad\pm bc}{bd}$, $\frac ab\cdot\frac
+cd=\frac{ac}{bd}$, and for $\frac cd\ne0$,
+$\frac ab\big/\frac cd=\frac{ad}{bc}$, where a negative denominator is made
+positive by changing both signs. All
+numerators are in $\Z$ and all denominators in $\N$, by (ii) and the first part
+of (v).
 \end{proof}
 
-For $n\in\N$ we write $\{1,\dots,n\}=\{k\in\N:k\le n\}$ (and $\{1,\dots,0\}=\emptyset$). Every non-empty subset of
-$\N$ has a least element (the well-ordering principle, \cref{sets:thm:well-ordering}).
+For $n\in\N$ we write $\{1,\dots,n\}=\{k\in\N:k\le n\}$ (and
+$\{1,\dots,0\}=\emptyset$). Every non-empty subset of
+$\N$ has a least element (the well-ordering principle,
+\cref{sets:thm:well-ordering}).
 
 \begin{lemma}[Increasing indices]
 \label{real-numbers:lem:indices}
@@ -455,7 +472,8 @@ $\abs x\le r$ means $-x\le r$, that is $x\ge-r$, and $x<0\le r$ holds anyway.
 
 \begin{theorem}[Triangle inequality]
 \label{real-numbers:thm:triangle}
-For all $x,y$: $\abs{x+y}\le\abs x+\abs y$ and $\bigl|\abs x-\abs y\bigr|\le\abs{x-y}$.
+For all $x,y$: $\abs{x+y}\le\abs x+\abs y$ and $\bigl|\abs x-\abs
+y\bigr|\le\abs{x-y}$.
 \end{theorem}
 
 \begin{proof}
@@ -567,7 +585,8 @@ $\inf A$, is a lower bound that is $\ge$ every lower bound.
   \foreach \x in {5,6,7.2}
     \draw[red!70!black] (\x,0.1) -- (\x,-0.1);
   \node[red!70!black,above] at (6.1,0.1) {other upper bounds};
-  \draw[decorate,decoration={brace,amplitude=4pt,mirror}] (4,-0.55) -- (7.8,-0.55)
+  \draw[decorate,decoration={brace,amplitude=4pt,mirror}] (4,-0.55) --
+  (7.8,-0.55)
     node[midway,below=4pt] {all upper bounds};
 \end{tikzpicture}
 \caption{The upper bounds of $A=[a,b)$ fill the interval $[b,\infty)$; the
@@ -678,8 +697,8 @@ $s\le u$ for every upper bound $u$, and $s=\sup A$.
   \node[blue!70!black,above] at (2.7,0.05) {$A$};
   \draw[thick] (6,0.2) -- (6,-0.2) node[below] {$s=\sup A$};
   \draw[thick] (4.6,0.2) -- (4.6,-0.2) node[below] {$s-\eps$};
-  \fill[orange!80!black] (5.625,0) circle (2pt);
-  \node[orange!80!black,above] at (5.625,0.15) {$a$};
+  \fill[orange!80!black] ({6-1.5/4},0) circle (2pt);
+  \node[orange!80!black,above] at ({6-1.5/4},0.15) {$a$};
   \draw[decorate,decoration={brace,amplitude=4pt}] (4.6,0.55) -- (6,0.55)
     node[midway,above=4pt] {$\eps$};
 \end{tikzpicture}
@@ -831,12 +850,14 @@ written $\sqrt[n]a$ or $a^{1/n}$.
 
 \begin{proof}
 \emph{Step 1: two facts about powers.} For $0<x<y$ we have $x^n<y^n$
-(induction on $n$, using \cref{real-numbers:prop:order}(v)). Moreover, for $0<x<y$,
+(induction on $n$, using \cref{real-numbers:prop:order}(v)). Moreover, for
+$0<x<y$,
 multiplying out and cancelling the telescoping terms gives
 \[
   y^n-x^n=(y-x)\sum_{k=0}^{n-1}y^kx^{n-1-k}\le n\,y^{n-1}(y-x),
 \]
-since each of the $n$ terms of the sum is at most $y^{n-1}$. Hence, for $0<h\le1$ and $x>0$,
+since each of the $n$ terms of the sum is at most $y^{n-1}$. Hence, for
+$0<h\le1$ and $x>0$,
 \[
   (x+h)^n-x^n\le n(x+h)^{n-1}h\le h\,c(x),\qquad c(x)=n(x+1)^{n-1}>0 ,
 \]
@@ -882,21 +903,24 @@ Powers with real exponents are defined in \cref{ch:elementary}.
 
 \begin{lemma}[Rational powers are well defined]
 \label{real-numbers:lem:rational-powers}
-Let $a>0$, $m,p\in\Z$ and $n,q\in\N$ with $\frac mn=\frac pq$. Then $(a^{1/n})^m=(a^{1/q})^p$.
+Let $a>0$, $m,p\in\Z$ and $n,q\in\N$ with $\frac mn=\frac pq$. Then
+$(a^{1/n})^m=(a^{1/q})^p$.
 \end{lemma}
 
 \begin{proof}
 Integer powers obey $x^jx^k=x^{j+k}$ and $(x^j)^k=x^{jk}$ for $x\ne0$ and
 $j,k\in\Z$ (\cref{real-numbers:lem:exponents}). Let
 $x=(a^{1/n})^m$ and $y=(a^{1/q})^p$, both positive. Since $mq=np$,
-$x^{nq}=\bigl((a^{1/n})^n\bigr)^{mq}=a^{mq}$ and $y^{nq}=\bigl((a^{1/q})^q\bigr)^{pn}=a^{pn}=a^{mq}$. Positive $nq$-th roots are
+$x^{nq}=\bigl((a^{1/n})^n\bigr)^{mq}=a^{mq}$ and
+$y^{nq}=\bigl((a^{1/q})^q\bigr)^{pn}=a^{pn}=a^{mq}$. Positive $nq$-th roots are
 unique (\cref{real-numbers:thm:roots}), so $x=y$.
 \end{proof}
 
 \begin{definition}[Rational powers]
 \label{real-numbers:def:rational-powers}
 For $a>0$ and $r=\frac mn$ with $m\in\Z$, $n\in\N$, $a^r=(a^{1/n})^m$; by
-\cref{real-numbers:lem:rational-powers} this does not depend on how $r$ is written.
+\cref{real-numbers:lem:rational-powers} this does not depend on how $r$ is
+written.
 \end{definition}
 
 \begin{proposition}[Laws of rational powers]
@@ -951,7 +975,8 @@ $b_n-a_n\ge y-x>0$ for all $n$, so $\inf_n(b_n-a_n)\ge y-x>0$.
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[scale=1.3]
-  \foreach \a/\b/\y/\n in {0/7/0/1,1.2/6.1/0.4/2,2/5.2/0.8/3,2.9/4.9/1.2/4,3.3/4.4/1.6/5}{
+  \foreach \a/\b/\y/\n in
+  {0/7/0/1,1.2/6.1/0.4/2,2/5.2/0.8/3,2.9/4.9/1.2/4,3.3/4.4/1.6/5}{
     \draw[thick] (\a,\y) -- (\b,\y);
     \draw (\a,\y+0.08) -- (\a,\y-0.08);
     \draw (\b,\y+0.08) -- (\b,\y-0.08);
@@ -1048,7 +1073,8 @@ such map is onto.
 
 \begin{lemma}[Subsets and images]
 \label{real-numbers:lem:countable}
-Every subset of a countable set is countable, and the image of a countable set under any map is
+Every subset of a countable set is countable, and the image of a countable set
+under any map is
 countable.
 \end{lemma}
 
@@ -1062,12 +1088,16 @@ and $n_{k+1}$ the least index $>n_k$ with $a_{n_{k+1}}\in B$
 in $\{a_1,\dots,a_{n_k}\}$, which is finite, and $B$ would be finite by
 \cref{real-numbers:lem:finite}(i)). Then $n_1<n_2<\cdots$, so $n_k\ge k$
 (\cref{real-numbers:lem:indices}), and $k\mapsto a_{n_k}$ is
-injective. It is onto $B$: if $a_n\in B$, let $k$ be least with $n_k\ge n$; then $n_{k-1}<n$ (or $k=1$), so $n_k$,
+injective. It is onto $B$: if $a_n\in B$, let $k$ be least with $n_k\ge n$; then
+$n_{k-1}<n$ (or $k=1$), so $n_k$,
 the least index $>n_{k-1}$ with $a_{n_k}\in B$, is at most $n$; hence $n_k=n$.
 
-\emph{Images.} Let $f\colon A\to C$ with $A$ countable, listed as $a_1,a_2,\dots$ (or $a_1,\dots,a_N$). For
-$c\in f(A)$ let $g(c)$ be the least $n$ with $f(a_n)=c$. Then $g\colon f(A)\to\N$ is injective, so $f(A)$ is in
-bijection with the subset $g(f(A))$ of $\N$, which is countable by the first part.
+\emph{Images.} Let $f\colon A\to C$ with $A$ countable, listed as
+$a_1,a_2,\dots$ (or $a_1,\dots,a_N$). For
+$c\in f(A)$ let $g(c)$ be the least $n$ with $f(a_n)=c$. Then $g\colon
+f(A)\to\N$ is injective, so $f(A)$ is in
+bijection with the subset $g(f(A))$ of $\N$, which is countable by the first
+part.
 \end{proof}
 
 \begin{theorem}[$\Q$ is countable]
@@ -1083,9 +1113,12 @@ $i+j=2,3,4,\dots$, and within a diagonal by increasing $i$
   (1,1),\ (1,2),(2,1),\ (1,3),(2,2),(3,1),\ \dots
 \]
 The diagonal $i+j=d$ has $d-1$ pairs, so the pair $(i,j)$ appears at
-position $f(i,j)=\frac{(i+j-2)(i+j-1)}2+i$. With $T_d=\frac{(d-2)(d-1)}2$, the pairs of the
-diagonal $i+j=d$ are sent bijectively onto $\{T_d+1,\dots,T_d+d-1\}=\{T_d+1,\dots,T_{d+1}\}$, and these
-blocks, for $d=2,3,\dots$, partition $\N$ because $T_2=0$ and $T_{d+1}=T_d+(d-1)$. So $f$ is a bijection
+position $f(i,j)=\frac{(i+j-2)(i+j-1)}2+i$. With $T_d=\frac{(d-2)(d-1)}2$, the
+pairs of the
+diagonal $i+j=d$ are sent bijectively onto
+$\{T_d+1,\dots,T_d+d-1\}=\{T_d+1,\dots,T_{d+1}\}$, and these
+blocks, for $d=2,3,\dots$, partition $\N$ because $T_2=0$ and
+$T_{d+1}=T_d+(d-1)$. So $f$ is a bijection
 $\N\times\N\to\N$.
 
 \emph{Step 2: $\Z$.} The list $0,1,-1,2,-2,3,-3,\dots$ contains each integer
@@ -1180,7 +1213,8 @@ cardinality, countability of $\Q$ and uncountability of $\R$ (1.5), and
 Cantor's theorem (1.6). Abbott proves the uncountability of $\R$ with
 nested intervals, as we do, and again with decimal expansions.
 
-\textbf{Others.} Tao, Sections~4.4 and~5.4--5.6 (gaps in $\Q$, order, least upper bound,
+\textbf{Others.} Tao, Sections~4.4 and~5.4--5.6 (gaps in $\Q$, order, least
+upper bound,
 roots) and Chapters~3 and~8 (sets and countability); Laczkovich
 \& S\'os, Chapters~2, 3 and~8; Ross, Sections~1--5; Zorich, Chapters~1
 and~2.
@@ -1251,7 +1285,8 @@ $(\frac1a)^r=a^{-r}$.
 
 \begin{exercise}[Bernoulli's inequality]
 \label{real-numbers:exr:bernoulli}
-Using \cref{real-numbers:lem:bernoulli}, show that if $0<q<1$ and $\eps>0$, then $q^n<\eps$ for
+Using \cref{real-numbers:lem:bernoulli}, show that if $0<q<1$ and $\eps>0$, then
+$q^n<\eps$ for
 some $n$.
 \hint{write $\frac1q=1+h$ with $h>0$.}
 \end{exercise}
@@ -1276,7 +1311,8 @@ and deduce that there exist real numbers that are not algebraic.
 
 \begin{exercise}[Countability via injections and surjections]
 \label{real-numbers:exr:subset-countable}
-Show that a set $A$ is countable if and only if there is an injection $A\to\N$, and that a non-empty
+Show that a set $A$ is countable if and only if there is an injection $A\to\N$,
+and that a non-empty
 set $A$ is countable if and only if there is a surjection $\N\to A$.
 \end{exercise}
 

@@ -1,6 +1,7 @@
 % Chapter 9: Sequences and Series of Functions
 \chapter{Sequences and Series of Functions}
 \label{ch:function-series}
+\input{figures/function-series-values}
 \chaptersubtitle{Uniform convergence, power series and approximation}
 
 \begin{chapterintro}
@@ -37,19 +38,24 @@ Throughout, $A\subseteq\R$ and $f_n,f\colon A\to\R$.
 
 \begin{definition}[Pointwise and uniform convergence]
 \label{function-series:def:uniform}
-$(f_n)$ converges \emph{pointwise} to $f$ on $A$ if $f_n(x)\to f(x)$ for every $x\in A$.
-It converges \emph{uniformly} to $f$ on $A$ if for every $\eps>0$ there is $N$ such
+$(f_n)$ converges \emph{pointwise} to $f$ on $A$ if $f_n(x)\to f(x)$ for every
+$x\in A$.
+It converges \emph{uniformly} to $f$ on $A$ if for every $\eps>0$ there is $N$
+such
 that
 \[
   \abs{f_n(x)-f(x)}<\eps\qquad\text{for all }n\ge N\text{ and all }x\in A.
 \]
 \end{definition}
 
-With $\norm{f_n-f}_\infty=\sup_{x\in A}\abs{f_n(x)-f(x)}\in[0,\infty]$, uniform convergence is equivalent to
-$\norm{f_n-f}_\infty\to0$: if $\abs{f_n-f}<\eps$ on $A$ then $\norm{f_n-f}_\infty\le\eps$, and if $\norm{f_n-f}_\infty<\eps$ then
+With $\norm{f_n-f}_\infty=\sup_{x\in A}\abs{f_n(x)-f(x)}\in[0,\infty]$, uniform
+convergence is equivalent to
+$\norm{f_n-f}_\infty\to0$: if $\abs{f_n-f}<\eps$ on $A$ then
+$\norm{f_n-f}_\infty\le\eps$, and if $\norm{f_n-f}_\infty<\eps$ then
 $\abs{f_n-f}<\eps$ on $A$.
 
-For pointwise convergence, $N$ may depend on $x$; for uniform convergence one $N$
+For pointwise convergence, $N$ may depend on $x$; for uniform convergence one
+$N$
 works for all $x$ at once: from $N$ on, the graph of $f_n$ lies in the band of
 width $2\eps$ around the graph of $f$ (\cref{function-series:fig:band}).
 
@@ -62,9 +68,12 @@ width $2\eps$ around the graph of $f$ (\cref{function-series:fig:band}).
     {1.3+0.6*sin(deg(1.5*x))+0.25} \closedcycle;
   \addplot[fill=white,draw=none,domain=0:4,samples=80]
     {1.3+0.6*sin(deg(1.5*x))-0.25} \closedcycle;
-  \addplot[very thick,blue!70!black,domain=0:4,samples=80] {1.3+0.6*sin(deg(1.5*x))};
-  \addplot[dashed,blue!70!black,domain=0:4,samples=80] {1.55+0.6*sin(deg(1.5*x))};
-  \addplot[dashed,blue!70!black,domain=0:4,samples=80] {1.05+0.6*sin(deg(1.5*x))};
+  \addplot[very thick,blue!70!black,domain=0:4,samples=80]
+  {1.3+0.6*sin(deg(1.5*x))};
+  \addplot[dashed,blue!70!black,domain=0:4,samples=80]
+  {1.55+0.6*sin(deg(1.5*x))};
+  \addplot[dashed,blue!70!black,domain=0:4,samples=80]
+  {1.05+0.6*sin(deg(1.5*x))};
   \addplot[red!70!black,thick,domain=0:4,samples=120]
     {1.3+0.6*sin(deg(1.5*x))+0.18*sin(deg(7*x))};
   \node[blue!70!black] at (axis cs:3.55,0.4) {$f\pm\eps$};
@@ -80,7 +89,8 @@ $\eps$-band around $f$.}
 \label{function-series:ex:powers}
 $f_n(x)=x^n$ converges pointwise on $[0,1]$ to $f(x)=0$ for $x<1$ and $f(1)=1$
 (\cref{sequences:prop:standard}). The convergence is not uniform: for each
-$n$, $f_n(x)>\frac12$ for $x$ close enough to $1$, where $f=0$. On $[0,r]$ with $r<1$ it
+$n$, $f_n(x)>\frac12$ for $x$ close enough to $1$, where $f=0$. On $[0,r]$ with
+$r<1$ it
 is uniform, since $\sup_{[0,r]}x^n=r^n\to0$. Each $f_n$ is continuous; the limit
 is not (\cref{function-series:fig:powers}).
 \end{example}
@@ -106,28 +116,35 @@ $\frac12$ around $0$.}
 
 \begin{theorem}[Cauchy criterion for uniform convergence]
 \label{function-series:thm:cauchy}
-$(f_n)$ converges uniformly on $A$ if and only if for every $\eps>0$ there is $N$ with
+$(f_n)$ converges uniformly on $A$ if and only if for every $\eps>0$ there is
+$N$ with
 $\abs{f_n(x)-f_m(x)}<\eps$ for all $m,n\ge N$ and all $x\in A$.
 \end{theorem}
 
 \begin{proof}
-($\Rightarrow$) is the triangle inequality, as for sequences. ($\Leftarrow$) For each $x$,
-$(f_n(x))$ is Cauchy, so it converges to some $f(x)$. Given $\eps>0$, take $N$ for
-$\frac\eps2$; for $m,n\ge N$ and all $x$, $\abs{f_n(x)-f_m(x)}<\frac\eps2$. Letting $m\to\infty$ gives
+($\Rightarrow$) is the triangle inequality, as for sequences. ($\Leftarrow$) For
+each $x$,
+$(f_n(x))$ is Cauchy, so it converges to some $f(x)$. Given $\eps>0$, take $N$
+for
+$\frac\eps2$; for $m,n\ge N$ and all $x$, $\abs{f_n(x)-f_m(x)}<\frac\eps2$.
+Letting $m\to\infty$ gives
 $\abs{f_n(x)-f(x)}\le\frac\eps2<\eps$ for all $n\ge N$ and all $x$.
 \end{proof}
 
 \begin{theorem}[Uniform limits of continuous functions]
 \label{function-series:thm:continuity}
-If $f_n\to f$ uniformly on $A$ and each $f_n$ is continuous at $c\in A$, then $f$ is
+If $f_n\to f$ uniformly on $A$ and each $f_n$ is continuous at $c\in A$, then
+$f$ is
 continuous at $c$.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: one good $f_N$.} Let $\eps>0$. Choose $N$ with $\abs{f_N(x)-f(x)}<\frac\eps3$ for
+\emph{Step 1: one good $f_N$.} Let $\eps>0$. Choose $N$ with
+$\abs{f_N(x)-f(x)}<\frac\eps3$ for
 all $x\in A$.
 
-\emph{Step 2: continuity of $f_N$.} Choose $\delta$ with $\abs{f_N(x)-f_N(c)}<\frac\eps3$ for
+\emph{Step 2: continuity of $f_N$.} Choose $\delta$ with
+$\abs{f_N(x)-f_N(c)}<\frac\eps3$ for
 $x\in A$, $\abs{x-c}<\delta$.
 
 \emph{Step 3: three small terms.} For such $x$,
@@ -143,12 +160,17 @@ $f_1(x)\ge f_2(x)\ge\cdots$ for every $x$. Then $f_n\to f$ uniformly.
 \end{theorem}
 
 \begin{proof}
-Let $g_n=f_n-f$, so $g_n\ge0$, $g_n$ decreases in $n$, and $g_n\to0$ pointwise. Let
-$\eps>0$ and $K_n=\{x\in K: g_n(x)\ge\eps\}$. Each $K_n$ is closed: if $x_j\in K_n$ and $x_j\to x$, then $x\in K$
-because $K$ is closed, and $g_n(x)=\lim_jg_n(x_j)\ge\eps$ by continuity of $g_n$ at $x$; so $x\in K_n$. Being a closed
-subset of the bounded set $K$, $K_n$ is compact (\cref{topology:thm:heine-borel}); $K_{n+1}\subseteq K_n$
+Let $g_n=f_n-f$, so $g_n\ge0$, $g_n$ decreases in $n$, and $g_n\to0$ pointwise.
+Let
+$\eps>0$ and $K_n=\{x\in K: g_n(x)\ge\eps\}$. Each $K_n$ is closed: if $x_j\in
+K_n$ and $x_j\to x$, then $x\in K$
+because $K$ is closed, and $g_n(x)=\lim_jg_n(x_j)\ge\eps$ by continuity of $g_n$
+at $x$; so $x\in K_n$. Being a closed
+subset of the bounded set $K$, $K_n$ is compact
+(\cref{topology:thm:heine-borel}); $K_{n+1}\subseteq K_n$
 because $g_n$ decreases; and $\bigcap K_n=\emptyset$ because $g_n(x)\to0$. By
-\cref{topology:prop:nested}, some $K_N$ is empty, and then $0\le g_n<\eps$ on $K$ for all
+\cref{topology:prop:nested}, some $K_N$ is empty, and then $0\le g_n<\eps$ on
+$K$ for all
 $n\ge N$.
 \end{proof}
 
@@ -162,15 +184,18 @@ theorem to $(-f_n)$ and $-f$.
 
 \begin{theorem}[Integrating a uniform limit]
 \label{function-series:thm:integral}
-If $f_n\in\Riem[a,b]$ and $f_n\to f$ uniformly on $[a,b]$, then $f\in\Riem[a,b]$ and
+If $f_n\in\Riem[a,b]$ and $f_n\to f$ uniformly on $[a,b]$, then $f\in\Riem[a,b]$
+and
 $\int_a^bf_n\to\int_a^bf$.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: integrability.} Let $\eps>0$ and $\eta=\frac\eps{3(b-a)}$. Choose $N$ with
+\emph{Step 1: integrability.} Let $\eps>0$ and $\eta=\frac\eps{3(b-a)}$. Choose
+$N$ with
 $\abs{f_N-f}<\eta$ on $[a,b]$; then $f$ is bounded. On each subinterval of any
 partition $P$, $\sup f\le\sup f_N+\eta$ and $\inf f\ge\inf f_N-\eta$, so
-$\Usum(f,P)-\Lsum(f,P)\le\Usum(f_N,P)-\Lsum(f_N,P)+2\eta(b-a)$. Choosing $P$ with
+$\Usum(f,P)-\Lsum(f,P)\le\Usum(f_N,P)-\Lsum(f_N,P)+2\eta(b-a)$. Choosing $P$
+with
 $\Usum(f_N,P)-\Lsum(f_N,P)<\frac\eps3$ gives $\Usum(f,P)-\Lsum(f,P)<\eps$.
 
 \emph{Step 2: the limit.}
@@ -179,9 +204,12 @@ $\abs{\int f_n-\int f}\le\int\abs{f_n-f}\le(b-a)\norm{f_n-f}_\infty\to0$.
 
 \begin{example}[Pointwise convergence is not enough]
 \label{function-series:ex:spikes}
-For $n\ge2$ let $f_n$ be the ``tent'' of height $n$ on $[0,\frac2n]$: $f_n(x)=n^2x$ on $[0,\frac1n]$,
-$f_n(x)=n^2(\frac2n-x)$ on $[\frac1n,\frac2n]$, and $0$ elsewhere on $[0,1]$. Then $f_n\to0$
-pointwise (for $x>0$, $f_n(x)=0$ once $\frac2n<x$; and $f_n(0)=0$), but $\int_0^1f_n=1$ for
+For $n\ge2$ let $f_n$ be the ``tent'' of height $n$ on $[0,\frac2n]$:
+$f_n(x)=n^2x$ on $[0,\frac1n]$,
+$f_n(x)=n^2(\frac2n-x)$ on $[\frac1n,\frac2n]$, and $0$ elsewhere on $[0,1]$.
+Then $f_n\to0$
+pointwise (for $x>0$, $f_n(x)=0$ once $\frac2n<x$; and $f_n(0)=0$), but
+$\int_0^1f_n=1$ for
 all $n\ge2$ (\cref{function-series:fig:spikes}).
 \end{example}
 
@@ -203,7 +231,8 @@ area $1$, but they converge to $0$ at every point.}
 \begin{theorem}[Differentiating a limit]
 \label{function-series:thm:derivative}
 Let $f_n$ be differentiable on $[a,b]$, suppose $(f_n')$ converges uniformly to
-some $g$ on $[a,b]$, and suppose $(f_n(x_0))$ converges for some $x_0\in[a,b]$. Then
+some $g$ on $[a,b]$, and suppose $(f_n(x_0))$ converges for some $x_0\in[a,b]$.
+Then
 $(f_n)$ converges uniformly to a function $f$, which is differentiable with
 $f'=g$.
 \end{theorem}
@@ -221,22 +250,29 @@ $(f_n(x_0))$ converges, hence is Cauchy; the second by
 $\abs{(f_n-f_m)(x)}<\eps$ for all $x$ and $m,n\ge N$, and by
 \cref{function-series:thm:cauchy}, $f_n\to f$ uniformly.
 
-\emph{Step 2: difference quotients are uniformly close.} Fix $c$ and $\eps>0$. Choose $N$
-with $\norm{f_n'-f_m'}_\infty<\frac\eps3$ for $m,n\ge N$. By the mean value theorem, for
+\emph{Step 2: difference quotients are uniformly close.} Fix $c$ and $\eps>0$.
+Choose $N$
+with $\norm{f_n'-f_m'}_\infty<\frac\eps3$ for $m,n\ge N$. By the mean value
+theorem, for
 $x\ne c$,
 \[
   \Bigl|\frac{(f_n-f_m)(x)-(f_n-f_m)(c)}{x-c}\Bigr|=\abs{(f_n-f_m)'(\xi)}<\frac\eps3 .
 \]
-Letting $n\to\infty$: $\Bigl|\frac{f(x)-f(c)}{x-c}-\frac{f_m(x)-f_m(c)}{x-c}\Bigr|\le\frac\eps3$ for $m\ge N$.
+Letting $n\to\infty$:
+$\Bigl|\frac{f(x)-f(c)}{x-c}-\frac{f_m(x)-f_m(c)}{x-c}\Bigr|\le\frac\eps3$ for
+$m\ge N$.
 
-\emph{Step 3: choose $m$ and $\delta$.} Fix $m\ge N$ with $\abs{f_m'(c)-g(c)}<\frac\eps3$, then
-$\delta$ with $\Bigl|\frac{f_m(x)-f_m(c)}{x-c}-f_m'(c)\Bigr|<\frac\eps3$ for $0<\abs{x-c}<\delta$. By the
+\emph{Step 3: choose $m$ and $\delta$.} Fix $m\ge N$ with
+$\abs{f_m'(c)-g(c)}<\frac\eps3$, then
+$\delta$ with $\Bigl|\frac{f_m(x)-f_m(c)}{x-c}-f_m'(c)\Bigr|<\frac\eps3$ for
+$0<\abs{x-c}<\delta$. By the
 triangle inequality, $\Bigl|\frac{f(x)-f(c)}{x-c}-g(c)\Bigr|<\eps$ for such $x$.
 \end{proof}
 
 \begin{pitfall}
 Uniform convergence of $f_n$ alone says nothing about derivatives:
-$f_n(x)=\frac{x^n}n$ converges uniformly to $0$ on $[0,1]$, but $f_n'(1)=1$ for all $n$.
+$f_n(x)=\frac{x^n}n$ converges uniformly to $0$ on $[0,1]$, but $f_n'(1)=1$ for
+all $n$.
 It is the derivatives that must converge uniformly.
 \end{pitfall}
 
@@ -260,7 +296,8 @@ uniformly (and absolutely) on $A$.
 
 \begin{proof}
 For $n>m$ and all $x$,
-$\abs{f_{m+1}(x)+\dots+f_n(x)}\le M_{m+1}+\dots+M_n$, which is small for $m$ large by the
+$\abs{f_{m+1}(x)+\dots+f_n(x)}\le M_{m+1}+\dots+M_n$, which is small for $m$
+large by the
 Cauchy criterion for $\sum M_n$. Apply \cref{function-series:thm:cauchy}.
 For each $x\in A$, $\sum\abs{f_n(x)}$ converges by comparison with $\sum M_n$
 (\cref{series:thm:comparison}).
@@ -277,8 +314,10 @@ Let $\sum_{n\ge0}a_nx^n$ be a power series, and
 \[
   R=\frac1{\limsup_{n\to\infty}\abs{a_n}^{1/n}}\in[0,\infty]
 \]
-(with $\frac10=\infty$, $\frac1\infty=0$). The series converges absolutely for $\abs x<R$ and
-diverges for $\abs x>R$. For every $0\le r<R$ it converges uniformly on $[-r,r]$,
+(with $\frac10=\infty$, $\frac1\infty=0$). The series converges absolutely for
+$\abs x<R$ and
+diverges for $\abs x>R$. For every $0\le r<R$ it converges uniformly on
+$[-r,r]$,
 and its sum is continuous on $(-R,R)$.
 \end{theorem}
 
@@ -291,7 +330,8 @@ $\frac{\abs x}0=\infty$). By
 \cref{series:thm:root}, the series converges absolutely if $\abs x<R$ and
 diverges if $\abs x>R$.
 
-\emph{Step 2: uniformity.} For $r<R$ and $\abs x\le r$, $\abs{a_nx^n}\le\abs{a_n}r^n=M_n$, and
+\emph{Step 2: uniformity.} For $r<R$ and $\abs x\le r$,
+$\abs{a_nx^n}\le\abs{a_n}r^n=M_n$, and
 $\sum M_n$ converges by Step~1. The $M$-test
 gives uniform convergence on $[-r,r]$, and
 \cref{function-series:thm:continuity} gives continuity there. Given
@@ -316,7 +356,8 @@ continuous at $x$ as a function on $(-R,R)$.
   \node[red!70!black,above] at (-3.9,0.2) {divergence};
 \end{tikzpicture}
 \caption{A power series converges absolutely inside $(-R,R)$, uniformly on
-every $[-r,r]$ with $r<R$, and diverges outside $[-R,R]$; at $\pm R$ anything can
+every $[-r,r]$ with $r<R$, and diverges outside $[-R,R]$; at $\pm R$ anything
+can
 happen.}
 \label{function-series:fig:radius}
 \end{figure}
@@ -349,7 +390,8 @@ $\sum na_nx^{n-1}$ converges if and only if $\sum na_nx^n$ does (multiply
 the partial sums by $x$ or $\frac1x$), so the derived series converges for
 $\abs x<R$ and diverges for $\abs x>R$: its radius is $R$ as well.
 
-\emph{Step 2: differentiate.} Let $\abs{x_0}<r<R$. On $[-r,r]$ the derived series
+\emph{Step 2: differentiate.} Let $\abs{x_0}<r<R$. On $[-r,r]$ the derived
+series
 converges uniformly (\cref{function-series:thm:radius}), and the original
 series converges at $0$. By \cref{function-series:thm:derivative} applied to
 the partial sums, $f'(x)=\sum_{n=1}^\infty na_nx^{n-1}$
@@ -367,18 +409,24 @@ particular $\lim_{x\to1^-}\sum_{n=0}^\infty a_nx^n=\sum_{n=0}^\infty a_n$.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: Abel's lemma.} If $b_{m+1}\ge b_{m+2}\ge\dots\ge b_n\ge0$ and the partial sums
+\emph{Step 1: Abel's lemma.} If $b_{m+1}\ge b_{m+2}\ge\dots\ge b_n\ge0$ and the
+partial sums
 $A_j=a_{m+1}+\dots+a_j$ satisfy $\abs{A_j}\le\eps$ for $m<j\le n$, then
-$\abs{\sum_{k=m+1}^na_kb_k}\le\eps b_{m+1}$. Indeed, with $A_m=0$ we have $a_k=A_k-A_{k-1}$ for $k>m$, so (summation by
+$\abs{\sum_{k=m+1}^na_kb_k}\le\eps b_{m+1}$. Indeed, with $A_m=0$ we have
+$a_k=A_k-A_{k-1}$ for $k>m$, so (summation by
 parts; compare \cref{series:exr:dirichlet})
 \[
   \sum_{k=m+1}^na_kb_k=\sum_{k=m+1}^nA_kb_k-\sum_{k=m}^{n-1}A_kb_{k+1}=A_nb_n+\sum_{k=m+1}^{n-1}A_k(b_k-b_{k+1}),
 \]
-whose absolute value is at most $\eps b_n+\eps(b_{m+1}-b_n)=\eps b_{m+1}$, since $b_k-b_{k+1}\ge0$.
+whose absolute value is at most $\eps b_n+\eps(b_{m+1}-b_n)=\eps b_{m+1}$, since
+$b_k-b_{k+1}\ge0$.
 
-\emph{Step 2: uniformly Cauchy.} Let $\eps>0$. By the Cauchy criterion for $\sum a_n$
-there is $N$ with $\abs{a_{m+1}+\dots+a_j}\le\eps$ for $j>m\ge N$. For $x\in[0,1]$ the numbers
-$b_k=x^k$ decrease, so by Step~1 $\abs{\sum_{k=m+1}^na_kx^k}\le\eps x^{m+1}\le\eps$ for $n>m\ge N$.
+\emph{Step 2: uniformly Cauchy.} Let $\eps>0$. By the Cauchy criterion for $\sum
+a_n$
+there is $N$ with $\abs{a_{m+1}+\dots+a_j}\le\eps$ for $j>m\ge N$. For
+$x\in[0,1]$ the numbers
+$b_k=x^k$ decrease, so by Step~1 $\abs{\sum_{k=m+1}^na_kx^k}\le\eps
+x^{m+1}\le\eps$ for $n>m\ge N$.
 
 \emph{Step 3.} By \cref{function-series:thm:cauchy} the convergence is uniform
 on $[0,1]$, so the sum is continuous there
@@ -435,7 +483,8 @@ with $0^0=1$ at $x=0$ and $x=1$ (\cref{real-numbers:def:powers}).
 \begin{lemma}[Three identities]
 \label{function-series:lem:bernstein}
 For all $x\in[0,1]$:
-$\sum_kp_{n,k}(x)=1$, $\sum_kk\,p_{n,k}(x)=nx$, and $\sum_k(k-nx)^2p_{n,k}(x)=nx(1-x)$.
+$\sum_kp_{n,k}(x)=1$, $\sum_kk\,p_{n,k}(x)=nx$, and
+$\sum_k(k-nx)^2p_{n,k}(x)=nx(1-x)$.
 \end{lemma}
 
 \begin{proof}
@@ -448,7 +497,8 @@ term $1$). Similarly, for $n\ge2$,
 $k(k-1)\binom nk=n(n-1)\binom{n-2}{k-2}$ for $2\le k\le n$ gives
 $\sum_kk(k-1)p_{n,k}=n(n-1)x^2$; for $n=1$ both sides are $0$. Then
 \[
-  \sum_k(k-nx)^2p_{n,k}=\bigl(n(n-1)x^2+nx\bigr)-2nx\cdot nx+n^2x^2=nx(1-x).\qedhere
+  \sum_k(k-nx)^2p_{n,k}=\bigl(n(n-1)x^2+nx\bigr)-2nx\cdot
+  nx+n^2x^2=nx(1-x).\qedhere
 \]
 \end{proof}
 
@@ -467,16 +517,20 @@ identity,
 $B_nf(x)-f(x)=\sum_k\bigl(f(\frac kn)-f(x)\bigr)p_{n,k}(x)$, so
 $\abs{B_nf(x)-f(x)}\le\sum_k\abs{f(\frac kn)-f(x)}p_{n,k}(x)$.
 
-\emph{Step 2: split.} Let $\eps>0$ and choose $\delta$ with $\abs{f(s)-f(t)}<\frac\eps2$ for
-$\abs{s-t}<\delta$ (uniform continuity). The terms with $\abs{\frac kn-x}<\delta$ contribute
+\emph{Step 2: split.} Let $\eps>0$ and choose $\delta$ with
+$\abs{f(s)-f(t)}<\frac\eps2$ for
+$\abs{s-t}<\delta$ (uniform continuity). The terms with $\abs{\frac
+kn-x}<\delta$ contribute
 less than $\frac\eps2\sum_kp_{n,k}=\frac\eps2$.
 
 \emph{Step 3: far terms are rare.} For the other terms,
-$1\le\frac{(k-nx)^2}{n^2\delta^2}$, so by the third identity they contribute at most
+$1\le\frac{(k-nx)^2}{n^2\delta^2}$, so by the third identity they contribute at
+most
 \[
   2M\sum_k\frac{(k-nx)^2}{n^2\delta^2}p_{n,k}(x)=\frac{2Mx(1-x)}{n\delta^2}\le\frac M{2n\delta^2}.
 \]
-\emph{Step 4.} For $n>\frac M{\eps\delta^2}$ the total is below $\eps$, for every $x$.
+\emph{Step 4.} For $n>\frac M{\eps\delta^2}$ the total is below $\eps$, for
+every $x$.
 \end{proof}
 
 \begin{figure}[ht]
@@ -486,85 +540,28 @@ $1\le\frac{(k-nx)^2}{n^2\delta^2}$, so by the third identity they contribute at 
   axis lines=left,xtick={0,0.5,1},ytick=\empty,
   legend style={font=\small,at={(0.5,0.98)},anchor=north}]
   \addplot[very thick,domain=0:1,samples=101] {abs(x-0.5)+0.3*x};
-  \addplot[blue!40,thick] coordinates {
-    (0.00,0.5000) (0.01,0.4931) (0.02,0.4864) (0.03,0.4799) (0.04,0.4736)
-    (0.05,0.4675) (0.06,0.4616) (0.07,0.4559) (0.08,0.4504) (0.09,0.4451)
-    (0.10,0.4400) (0.11,0.4351) (0.12,0.4304) (0.13,0.4259) (0.14,0.4216)
-    (0.15,0.4175) (0.16,0.4136) (0.17,0.4099) (0.18,0.4064) (0.19,0.4031)
-    (0.20,0.4000) (0.21,0.3971) (0.22,0.3944) (0.23,0.3919) (0.24,0.3896)
-    (0.25,0.3875) (0.26,0.3856) (0.27,0.3839) (0.28,0.3824) (0.29,0.3811)
-    (0.30,0.3800) (0.31,0.3791) (0.32,0.3784) (0.33,0.3779) (0.34,0.3776)
-    (0.35,0.3775) (0.36,0.3776) (0.37,0.3779) (0.38,0.3784) (0.39,0.3791)
-    (0.40,0.3800) (0.41,0.3811) (0.42,0.3824) (0.43,0.3839) (0.44,0.3856)
-    (0.45,0.3875) (0.46,0.3896) (0.47,0.3919) (0.48,0.3944) (0.49,0.3971)
-    (0.50,0.4000) (0.51,0.4031) (0.52,0.4064) (0.53,0.4099) (0.54,0.4136)
-    (0.55,0.4175) (0.56,0.4216) (0.57,0.4259) (0.58,0.4304) (0.59,0.4351)
-    (0.60,0.4400) (0.61,0.4451) (0.62,0.4504) (0.63,0.4559) (0.64,0.4616)
-    (0.65,0.4675) (0.66,0.4736) (0.67,0.4799) (0.68,0.4864) (0.69,0.4931)
-    (0.70,0.5000) (0.71,0.5071) (0.72,0.5144) (0.73,0.5219) (0.74,0.5296)
-    (0.75,0.5375) (0.76,0.5456) (0.77,0.5539) (0.78,0.5624) (0.79,0.5711)
-    (0.80,0.5800) (0.81,0.5891) (0.82,0.5984) (0.83,0.6079) (0.84,0.6176)
-    (0.85,0.6275) (0.86,0.6376) (0.87,0.6479) (0.88,0.6584) (0.89,0.6691)
-    (0.90,0.6800) (0.91,0.6911) (0.92,0.7024) (0.93,0.7139) (0.94,0.7256)
-    (0.95,0.7375) (0.96,0.7496) (0.97,0.7619) (0.98,0.7744) (0.99,0.7871)
-    (1.00,0.8000)};
-  \addplot[blue!70,thick] coordinates {
-    (0.00,0.5000) (0.01,0.4930) (0.02,0.4860) (0.03,0.4790) (0.04,0.4720)
-    (0.05,0.4650) (0.06,0.4580) (0.07,0.4510) (0.08,0.4440) (0.09,0.4370)
-    (0.10,0.4300) (0.11,0.4231) (0.12,0.4161) (0.13,0.4091) (0.14,0.4022)
-    (0.15,0.3953) (0.16,0.3884) (0.17,0.3816) (0.18,0.3748) (0.19,0.3681)
-    (0.20,0.3615) (0.21,0.3549) (0.22,0.3484) (0.23,0.3421) (0.24,0.3358)
-    (0.25,0.3297) (0.26,0.3238) (0.27,0.3180) (0.28,0.3124) (0.29,0.3071)
-    (0.30,0.3019) (0.31,0.2970) (0.32,0.2924) (0.33,0.2881) (0.34,0.2840)
-    (0.35,0.2803) (0.36,0.2769) (0.37,0.2738) (0.38,0.2712) (0.39,0.2689)
-    (0.40,0.2670) (0.41,0.2656) (0.42,0.2645) (0.43,0.2639) (0.44,0.2638)
-    (0.45,0.2642) (0.46,0.2650) (0.47,0.2663) (0.48,0.2680) (0.49,0.2703)
-    (0.50,0.2730) (0.51,0.2763) (0.52,0.2800) (0.53,0.2843) (0.54,0.2890)
-    (0.55,0.2942) (0.56,0.2998) (0.57,0.3059) (0.58,0.3125) (0.59,0.3196)
-    (0.60,0.3270) (0.61,0.3349) (0.62,0.3432) (0.63,0.3518) (0.64,0.3609)
-    (0.65,0.3703) (0.66,0.3800) (0.67,0.3901) (0.68,0.4004) (0.69,0.4110)
-    (0.70,0.4219) (0.71,0.4331) (0.72,0.4444) (0.73,0.4560) (0.74,0.4678)
-    (0.75,0.4797) (0.76,0.4918) (0.77,0.5041) (0.78,0.5164) (0.79,0.5289)
-    (0.80,0.5415) (0.81,0.5541) (0.82,0.5668) (0.83,0.5796) (0.84,0.5924)
-    (0.85,0.6053) (0.86,0.6182) (0.87,0.6311) (0.88,0.6441) (0.89,0.6571)
-    (0.90,0.6700) (0.91,0.6830) (0.92,0.6960) (0.93,0.7090) (0.94,0.7220)
-    (0.95,0.7350) (0.96,0.7480) (0.97,0.7610) (0.98,0.7740) (0.99,0.7870)
-    (1.00,0.8000)};
-  \addplot[blue!90!black,thick] coordinates {
-    (0.00,0.5000) (0.01,0.4930) (0.02,0.4860) (0.03,0.4790) (0.04,0.4720)
-    (0.05,0.4650) (0.06,0.4580) (0.07,0.4510) (0.08,0.4440) (0.09,0.4370)
-    (0.10,0.4300) (0.11,0.4230) (0.12,0.4160) (0.13,0.4090) (0.14,0.4020)
-    (0.15,0.3950) (0.16,0.3880) (0.17,0.3810) (0.18,0.3740) (0.19,0.3670)
-    (0.20,0.3600) (0.21,0.3530) (0.22,0.3460) (0.23,0.3390) (0.24,0.3320)
-    (0.25,0.3250) (0.26,0.3180) (0.27,0.3110) (0.28,0.3041) (0.29,0.2971)
-    (0.30,0.2902) (0.31,0.2833) (0.32,0.2764) (0.33,0.2697) (0.34,0.2630)
-    (0.35,0.2565) (0.36,0.2501) (0.37,0.2439) (0.38,0.2380) (0.39,0.2325)
-    (0.40,0.2273) (0.41,0.2226) (0.42,0.2184) (0.43,0.2148) (0.44,0.2120)
-    (0.45,0.2098) (0.46,0.2086) (0.47,0.2081) (0.48,0.2087) (0.49,0.2102)
-    (0.50,0.2127) (0.51,0.2162) (0.52,0.2207) (0.53,0.2261) (0.54,0.2326)
-    (0.55,0.2398) (0.56,0.2480) (0.57,0.2568) (0.58,0.2664) (0.59,0.2766)
-    (0.60,0.2873) (0.61,0.2985) (0.62,0.3100) (0.63,0.3219) (0.64,0.3341)
-    (0.65,0.3465) (0.66,0.3590) (0.67,0.3717) (0.68,0.3844) (0.69,0.3973)
-    (0.70,0.4102) (0.71,0.4231) (0.72,0.4361) (0.73,0.4490) (0.74,0.4620)
-    (0.75,0.4750) (0.76,0.4880) (0.77,0.5010) (0.78,0.5140) (0.79,0.5270)
-    (0.80,0.5400) (0.81,0.5530) (0.82,0.5660) (0.83,0.5790) (0.84,0.5920)
-    (0.85,0.6050) (0.86,0.6180) (0.87,0.6310) (0.88,0.6440) (0.89,0.6570)
-    (0.90,0.6700) (0.91,0.6830) (0.92,0.6960) (0.93,0.7090) (0.94,0.7220)
-    (0.95,0.7350) (0.96,0.7480) (0.97,0.7610) (0.98,0.7740) (0.99,0.7870)
-    (1.00,0.8000)};
+  \addplot[blue!40,thick] table {figures/function-series-bernstein-3.dat};
+  \addplot[blue!70,thick] table {figures/function-series-bernstein-10.dat};
+  \addplot[blue!90!black,thick] table
+  {figures/function-series-bernstein-40.dat};
   \legend{$f$,$B_3f$,$B_{10}f$,$B_{40}f$}
 \end{axis}
 \end{tikzpicture}
-\caption{Bernstein polynomials of $f(x)=\abs{x-\frac12}+0.3x$ for $n=3,10,40$. The
-convergence is uniform but slow near the corner, where the error is of order
-$\frac1{\sqrt n}$.}
+\caption{Bernstein polynomials of $f(x)=\abs{x-\frac12}+0.3x$ for $n=3,10,40$.
+The
+convergence is uniform but slow near the corner: there the error
+$B_nf(\frac12)-f(\frac12)$ is $\figval{function-series}{err10}$ for $n=10$ and
+$\figval{function-series}{err40}$ for $n=40$, so multiplying $n$ by $4$ only
+halves it.}
 \label{function-series:fig:bernstein}
 \end{figure}
 
 \begin{mlthread}[Bernstein polynomials and universal approximation]
 $B_nf(x)$ is an expectation: if $S_n$ is the number of heads in $n$ tosses of a
-coin with bias $x$, then $B_nf(x)=\mathbb E\bigl[f(\frac{S_n}n)\bigr]$, and the proof above is
-Chebyshev's inequality for $\frac{S_n}n$, whose variance is $\frac{x(1-x)}n$. The theorem
+coin with bias $x$, then $B_nf(x)=\mathbb E\bigl[f(\frac{S_n}n)\bigr]$, and the
+proof above is
+Chebyshev's inequality for $\frac{S_n}n$, whose variance is $\frac{x(1-x)}n$.
+The theorem
 is the ancestor of the \emph{universal approximation theorems} for neural
 networks: a one-hidden-layer network with a continuous non-polynomial
 activation can approximate any continuous function on a compact set
@@ -579,43 +576,54 @@ how many units are needed or whether training finds it.
 \label{function-series:sec:nowhere}
 % =====================================================================
 
-Let $\phi(x)$ be the distance from $x$ to the nearest even integer: $\phi(x)=\abs x$ on
-$[-1,1]$, extended with period $2$. It is continuous, $0\le\phi\le1$, linear with
-slope $\pm1$ between consecutive integers, and $\abs{\phi(s)-\phi(t)}\le\abs{s-t}$.
+Let $\phi(x)$ be the distance from $x$ to the nearest even integer:
+$\phi(x)=\abs x$ on
+$[-1,1]$, extended with period $2$. It is continuous, $0\le\phi\le1$, linear
+with
+slope $\pm1$ between consecutive integers, and
+$\abs{\phi(s)-\phi(t)}\le\abs{s-t}$.
 Indeed, if $e$ is an even integer nearest to $t$, then
 $\phi(s)\le\abs{s-e}\le\abs{s-t}+\abs{t-e}=\abs{s-t}+\phi(t)$; exchange $s$
 and $t$.
 
 \begin{theorem}[Weierstrass-type function]
 \label{function-series:thm:nowhere}
-The function $g(x)=\sum_{n=0}^\infty\bigl(\frac34\bigr)^n\phi(4^nx)$ is continuous on $\R$ and
+The function $g(x)=\sum_{n=0}^\infty\bigl(\frac34\bigr)^n\phi(4^nx)$ is
+continuous on $\R$ and
 differentiable at no point.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: continuity.} The terms are continuous and bounded by $(\frac34)^n$, so
+\emph{Step 1: continuity.} The terms are continuous and bounded by
+$(\frac34)^n$, so
 the $M$-test and \cref{function-series:thm:continuity} apply.
 
 \emph{Step 2: a good increment.} Fix $x$ and $m\ge0$. Of the two intervals
-$[4^mx-\frac12,4^mx]$ and $[4^mx,4^mx+\frac12]$, at least one contains no integer in its
-interior; choose $\delta_m=\pm\frac12\cdot4^{-m}$ accordingly, so that no integer lies strictly
+$[4^mx-\frac12,4^mx]$ and $[4^mx,4^mx+\frac12]$, at least one contains no
+integer in its
+interior; choose $\delta_m=\pm\frac12\cdot4^{-m}$ accordingly, so that no
+integer lies strictly
 between $4^mx$ and $4^m(x+\delta_m)$.
 
 \emph{Step 3: the terms.} Let
 $\gamma_n=\frac{\phi(4^n(x+\delta_m))-\phi(4^nx)}{\delta_m}$.
 \begin{itemize}
-  \item For $n>m$, $4^n\delta_m=\pm2\cdot4^{n-m-1}$ is an even integer, so $\gamma_n=0$ by
+  \item For $n>m$, $4^n\delta_m=\pm2\cdot4^{n-m-1}$ is an even integer, so
+  $\gamma_n=0$ by
         periodicity.
-  \item For $n=m$, $\phi$ is linear with slope $\pm1$ between $4^mx$ and $4^m(x+\delta_m)$, so
+  \item For $n=m$, $\phi$ is linear with slope $\pm1$ between $4^mx$ and
+  $4^m(x+\delta_m)$, so
         $\abs{\gamma_m}=4^m$.
-  \item For $n<m$, $\abs{\gamma_n}\le\frac{4^n\abs{\delta_m}}{\abs{\delta_m}}=4^n$.
+  \item For $n<m$,
+  $\abs{\gamma_n}\le\frac{4^n\abs{\delta_m}}{\abs{\delta_m}}=4^n$.
 \end{itemize}
 \emph{Step 4: the difference quotient blows up.}
 \[
   \Bigl|\frac{g(x+\delta_m)-g(x)}{\delta_m}\Bigr|=\Bigl|\sum_{n=0}^m\bigl(\tfrac34\bigr)^n\gamma_n\Bigr|
   \ge3^m-\sum_{n=0}^{m-1}3^n=3^m-\frac{3^m-1}2=\frac{3^m+1}2 .
 \]
-As $m\to\infty$, $\delta_m\to0$ but the quotients are unbounded, so they have no finite
+As $m\to\infty$, $\delta_m\to0$ but the quotients are unbounded, so they have no
+finite
 limit: $g$ is not differentiable at $x$.
 \end{proof}
 
@@ -625,466 +633,14 @@ limit: $g$ is not differentiable at $x$.
 \begin{axis}[width=11cm,height=6cm,xmin=0,xmax=1,ymin=0,ymax=2.6,
   axis lines=left,xtick={0,0.5,1},ytick={1,2},
   legend style={font=\small,at={(0.02,0.98)},anchor=north west}]
-  \addplot[green!50!black] coordinates {
-    (0.0000,0.0000) (0.0017,0.0017) (0.0033,0.0033) (0.0050,0.0050)
-    (0.0067,0.0067) (0.0083,0.0083) (0.0100,0.0100) (0.0117,0.0117)
-    (0.0133,0.0133) (0.0150,0.0150) (0.0167,0.0167) (0.0183,0.0183)
-    (0.0200,0.0200) (0.0217,0.0217) (0.0233,0.0233) (0.0250,0.0250)
-    (0.0267,0.0267) (0.0283,0.0283) (0.0300,0.0300) (0.0317,0.0317)
-    (0.0333,0.0333) (0.0350,0.0350) (0.0367,0.0367) (0.0383,0.0383)
-    (0.0400,0.0400) (0.0417,0.0417) (0.0433,0.0433) (0.0450,0.0450)
-    (0.0467,0.0467) (0.0483,0.0483) (0.0500,0.0500) (0.0517,0.0517)
-    (0.0533,0.0533) (0.0550,0.0550) (0.0567,0.0567) (0.0583,0.0583)
-    (0.0600,0.0600) (0.0617,0.0617) (0.0633,0.0633) (0.0650,0.0650)
-    (0.0667,0.0667) (0.0683,0.0683) (0.0700,0.0700) (0.0717,0.0717)
-    (0.0733,0.0733) (0.0750,0.0750) (0.0767,0.0767) (0.0783,0.0783)
-    (0.0800,0.0800) (0.0817,0.0817) (0.0833,0.0833) (0.0850,0.0850)
-    (0.0867,0.0867) (0.0883,0.0883) (0.0900,0.0900) (0.0917,0.0917)
-    (0.0933,0.0933) (0.0950,0.0950) (0.0967,0.0967) (0.0983,0.0983)
-    (0.1000,0.1000) (0.1017,0.1017) (0.1033,0.1033) (0.1050,0.1050)
-    (0.1067,0.1067) (0.1083,0.1083) (0.1100,0.1100) (0.1117,0.1117)
-    (0.1133,0.1133) (0.1150,0.1150) (0.1167,0.1167) (0.1183,0.1183)
-    (0.1200,0.1200) (0.1217,0.1217) (0.1233,0.1233) (0.1250,0.1250)
-    (0.1267,0.1267) (0.1283,0.1283) (0.1300,0.1300) (0.1317,0.1317)
-    (0.1333,0.1333) (0.1350,0.1350) (0.1367,0.1367) (0.1383,0.1383)
-    (0.1400,0.1400) (0.1417,0.1417) (0.1433,0.1433) (0.1450,0.1450)
-    (0.1467,0.1467) (0.1483,0.1483) (0.1500,0.1500) (0.1517,0.1517)
-    (0.1533,0.1533) (0.1550,0.1550) (0.1567,0.1567) (0.1583,0.1583)
-    (0.1600,0.1600) (0.1617,0.1617) (0.1633,0.1633) (0.1650,0.1650)
-    (0.1667,0.1667) (0.1683,0.1683) (0.1700,0.1700) (0.1717,0.1717)
-    (0.1733,0.1733) (0.1750,0.1750) (0.1767,0.1767) (0.1783,0.1783)
-    (0.1800,0.1800) (0.1817,0.1817) (0.1833,0.1833) (0.1850,0.1850)
-    (0.1867,0.1867) (0.1883,0.1883) (0.1900,0.1900) (0.1917,0.1917)
-    (0.1933,0.1933) (0.1950,0.1950) (0.1967,0.1967) (0.1983,0.1983)
-    (0.2000,0.2000) (0.2017,0.2017) (0.2033,0.2033) (0.2050,0.2050)
-    (0.2067,0.2067) (0.2083,0.2083) (0.2100,0.2100) (0.2117,0.2117)
-    (0.2133,0.2133) (0.2150,0.2150) (0.2167,0.2167) (0.2183,0.2183)
-    (0.2200,0.2200) (0.2217,0.2217) (0.2233,0.2233) (0.2250,0.2250)
-    (0.2267,0.2267) (0.2283,0.2283) (0.2300,0.2300) (0.2317,0.2317)
-    (0.2333,0.2333) (0.2350,0.2350) (0.2367,0.2367) (0.2383,0.2383)
-    (0.2400,0.2400) (0.2417,0.2417) (0.2433,0.2433) (0.2450,0.2450)
-    (0.2467,0.2467) (0.2483,0.2483) (0.2500,0.2500) (0.2517,0.2517)
-    (0.2533,0.2533) (0.2550,0.2550) (0.2567,0.2567) (0.2583,0.2583)
-    (0.2600,0.2600) (0.2617,0.2617) (0.2633,0.2633) (0.2650,0.2650)
-    (0.2667,0.2667) (0.2683,0.2683) (0.2700,0.2700) (0.2717,0.2717)
-    (0.2733,0.2733) (0.2750,0.2750) (0.2767,0.2767) (0.2783,0.2783)
-    (0.2800,0.2800) (0.2817,0.2817) (0.2833,0.2833) (0.2850,0.2850)
-    (0.2867,0.2867) (0.2883,0.2883) (0.2900,0.2900) (0.2917,0.2917)
-    (0.2933,0.2933) (0.2950,0.2950) (0.2967,0.2967) (0.2983,0.2983)
-    (0.3000,0.3000) (0.3017,0.3017) (0.3033,0.3033) (0.3050,0.3050)
-    (0.3067,0.3067) (0.3083,0.3083) (0.3100,0.3100) (0.3117,0.3117)
-    (0.3133,0.3133) (0.3150,0.3150) (0.3167,0.3167) (0.3183,0.3183)
-    (0.3200,0.3200) (0.3217,0.3217) (0.3233,0.3233) (0.3250,0.3250)
-    (0.3267,0.3267) (0.3283,0.3283) (0.3300,0.3300) (0.3317,0.3317)
-    (0.3333,0.3333) (0.3350,0.3350) (0.3367,0.3367) (0.3383,0.3383)
-    (0.3400,0.3400) (0.3417,0.3417) (0.3433,0.3433) (0.3450,0.3450)
-    (0.3467,0.3467) (0.3483,0.3483) (0.3500,0.3500) (0.3517,0.3517)
-    (0.3533,0.3533) (0.3550,0.3550) (0.3567,0.3567) (0.3583,0.3583)
-    (0.3600,0.3600) (0.3617,0.3617) (0.3633,0.3633) (0.3650,0.3650)
-    (0.3667,0.3667) (0.3683,0.3683) (0.3700,0.3700) (0.3717,0.3717)
-    (0.3733,0.3733) (0.3750,0.3750) (0.3767,0.3767) (0.3783,0.3783)
-    (0.3800,0.3800) (0.3817,0.3817) (0.3833,0.3833) (0.3850,0.3850)
-    (0.3867,0.3867) (0.3883,0.3883) (0.3900,0.3900) (0.3917,0.3917)
-    (0.3933,0.3933) (0.3950,0.3950) (0.3967,0.3967) (0.3983,0.3983)
-    (0.4000,0.4000) (0.4017,0.4017) (0.4033,0.4033) (0.4050,0.4050)
-    (0.4067,0.4067) (0.4083,0.4083) (0.4100,0.4100) (0.4117,0.4117)
-    (0.4133,0.4133) (0.4150,0.4150) (0.4167,0.4167) (0.4183,0.4183)
-    (0.4200,0.4200) (0.4217,0.4217) (0.4233,0.4233) (0.4250,0.4250)
-    (0.4267,0.4267) (0.4283,0.4283) (0.4300,0.4300) (0.4317,0.4317)
-    (0.4333,0.4333) (0.4350,0.4350) (0.4367,0.4367) (0.4383,0.4383)
-    (0.4400,0.4400) (0.4417,0.4417) (0.4433,0.4433) (0.4450,0.4450)
-    (0.4467,0.4467) (0.4483,0.4483) (0.4500,0.4500) (0.4517,0.4517)
-    (0.4533,0.4533) (0.4550,0.4550) (0.4567,0.4567) (0.4583,0.4583)
-    (0.4600,0.4600) (0.4617,0.4617) (0.4633,0.4633) (0.4650,0.4650)
-    (0.4667,0.4667) (0.4683,0.4683) (0.4700,0.4700) (0.4717,0.4717)
-    (0.4733,0.4733) (0.4750,0.4750) (0.4767,0.4767) (0.4783,0.4783)
-    (0.4800,0.4800) (0.4817,0.4817) (0.4833,0.4833) (0.4850,0.4850)
-    (0.4867,0.4867) (0.4883,0.4883) (0.4900,0.4900) (0.4917,0.4917)
-    (0.4933,0.4933) (0.4950,0.4950) (0.4967,0.4967) (0.4983,0.4983)
-    (0.5000,0.5000) (0.5017,0.5017) (0.5033,0.5033) (0.5050,0.5050)
-    (0.5067,0.5067) (0.5083,0.5083) (0.5100,0.5100) (0.5117,0.5117)
-    (0.5133,0.5133) (0.5150,0.5150) (0.5167,0.5167) (0.5183,0.5183)
-    (0.5200,0.5200) (0.5217,0.5217) (0.5233,0.5233) (0.5250,0.5250)
-    (0.5267,0.5267) (0.5283,0.5283) (0.5300,0.5300) (0.5317,0.5317)
-    (0.5333,0.5333) (0.5350,0.5350) (0.5367,0.5367) (0.5383,0.5383)
-    (0.5400,0.5400) (0.5417,0.5417) (0.5433,0.5433) (0.5450,0.5450)
-    (0.5467,0.5467) (0.5483,0.5483) (0.5500,0.5500) (0.5517,0.5517)
-    (0.5533,0.5533) (0.5550,0.5550) (0.5567,0.5567) (0.5583,0.5583)
-    (0.5600,0.5600) (0.5617,0.5617) (0.5633,0.5633) (0.5650,0.5650)
-    (0.5667,0.5667) (0.5683,0.5683) (0.5700,0.5700) (0.5717,0.5717)
-    (0.5733,0.5733) (0.5750,0.5750) (0.5767,0.5767) (0.5783,0.5783)
-    (0.5800,0.5800) (0.5817,0.5817) (0.5833,0.5833) (0.5850,0.5850)
-    (0.5867,0.5867) (0.5883,0.5883) (0.5900,0.5900) (0.5917,0.5917)
-    (0.5933,0.5933) (0.5950,0.5950) (0.5967,0.5967) (0.5983,0.5983)
-    (0.6000,0.6000) (0.6017,0.6017) (0.6033,0.6033) (0.6050,0.6050)
-    (0.6067,0.6067) (0.6083,0.6083) (0.6100,0.6100) (0.6117,0.6117)
-    (0.6133,0.6133) (0.6150,0.6150) (0.6167,0.6167) (0.6183,0.6183)
-    (0.6200,0.6200) (0.6217,0.6217) (0.6233,0.6233) (0.6250,0.6250)
-    (0.6267,0.6267) (0.6283,0.6283) (0.6300,0.6300) (0.6317,0.6317)
-    (0.6333,0.6333) (0.6350,0.6350) (0.6367,0.6367) (0.6383,0.6383)
-    (0.6400,0.6400) (0.6417,0.6417) (0.6433,0.6433) (0.6450,0.6450)
-    (0.6467,0.6467) (0.6483,0.6483) (0.6500,0.6500) (0.6517,0.6517)
-    (0.6533,0.6533) (0.6550,0.6550) (0.6567,0.6567) (0.6583,0.6583)
-    (0.6600,0.6600) (0.6617,0.6617) (0.6633,0.6633) (0.6650,0.6650)
-    (0.6667,0.6667) (0.6683,0.6683) (0.6700,0.6700) (0.6717,0.6717)
-    (0.6733,0.6733) (0.6750,0.6750) (0.6767,0.6767) (0.6783,0.6783)
-    (0.6800,0.6800) (0.6817,0.6817) (0.6833,0.6833) (0.6850,0.6850)
-    (0.6867,0.6867) (0.6883,0.6883) (0.6900,0.6900) (0.6917,0.6917)
-    (0.6933,0.6933) (0.6950,0.6950) (0.6967,0.6967) (0.6983,0.6983)
-    (0.7000,0.7000) (0.7017,0.7017) (0.7033,0.7033) (0.7050,0.7050)
-    (0.7067,0.7067) (0.7083,0.7083) (0.7100,0.7100) (0.7117,0.7117)
-    (0.7133,0.7133) (0.7150,0.7150) (0.7167,0.7167) (0.7183,0.7183)
-    (0.7200,0.7200) (0.7217,0.7217) (0.7233,0.7233) (0.7250,0.7250)
-    (0.7267,0.7267) (0.7283,0.7283) (0.7300,0.7300) (0.7317,0.7317)
-    (0.7333,0.7333) (0.7350,0.7350) (0.7367,0.7367) (0.7383,0.7383)
-    (0.7400,0.7400) (0.7417,0.7417) (0.7433,0.7433) (0.7450,0.7450)
-    (0.7467,0.7467) (0.7483,0.7483) (0.7500,0.7500) (0.7517,0.7517)
-    (0.7533,0.7533) (0.7550,0.7550) (0.7567,0.7567) (0.7583,0.7583)
-    (0.7600,0.7600) (0.7617,0.7617) (0.7633,0.7633) (0.7650,0.7650)
-    (0.7667,0.7667) (0.7683,0.7683) (0.7700,0.7700) (0.7717,0.7717)
-    (0.7733,0.7733) (0.7750,0.7750) (0.7767,0.7767) (0.7783,0.7783)
-    (0.7800,0.7800) (0.7817,0.7817) (0.7833,0.7833) (0.7850,0.7850)
-    (0.7867,0.7867) (0.7883,0.7883) (0.7900,0.7900) (0.7917,0.7917)
-    (0.7933,0.7933) (0.7950,0.7950) (0.7967,0.7967) (0.7983,0.7983)
-    (0.8000,0.8000) (0.8017,0.8017) (0.8033,0.8033) (0.8050,0.8050)
-    (0.8067,0.8067) (0.8083,0.8083) (0.8100,0.8100) (0.8117,0.8117)
-    (0.8133,0.8133) (0.8150,0.8150) (0.8167,0.8167) (0.8183,0.8183)
-    (0.8200,0.8200) (0.8217,0.8217) (0.8233,0.8233) (0.8250,0.8250)
-    (0.8267,0.8267) (0.8283,0.8283) (0.8300,0.8300) (0.8317,0.8317)
-    (0.8333,0.8333) (0.8350,0.8350) (0.8367,0.8367) (0.8383,0.8383)
-    (0.8400,0.8400) (0.8417,0.8417) (0.8433,0.8433) (0.8450,0.8450)
-    (0.8467,0.8467) (0.8483,0.8483) (0.8500,0.8500) (0.8517,0.8517)
-    (0.8533,0.8533) (0.8550,0.8550) (0.8567,0.8567) (0.8583,0.8583)
-    (0.8600,0.8600) (0.8617,0.8617) (0.8633,0.8633) (0.8650,0.8650)
-    (0.8667,0.8667) (0.8683,0.8683) (0.8700,0.8700) (0.8717,0.8717)
-    (0.8733,0.8733) (0.8750,0.8750) (0.8767,0.8767) (0.8783,0.8783)
-    (0.8800,0.8800) (0.8817,0.8817) (0.8833,0.8833) (0.8850,0.8850)
-    (0.8867,0.8867) (0.8883,0.8883) (0.8900,0.8900) (0.8917,0.8917)
-    (0.8933,0.8933) (0.8950,0.8950) (0.8967,0.8967) (0.8983,0.8983)
-    (0.9000,0.9000) (0.9017,0.9017) (0.9033,0.9033) (0.9050,0.9050)
-    (0.9067,0.9067) (0.9083,0.9083) (0.9100,0.9100) (0.9117,0.9117)
-    (0.9133,0.9133) (0.9150,0.9150) (0.9167,0.9167) (0.9183,0.9183)
-    (0.9200,0.9200) (0.9217,0.9217) (0.9233,0.9233) (0.9250,0.9250)
-    (0.9267,0.9267) (0.9283,0.9283) (0.9300,0.9300) (0.9317,0.9317)
-    (0.9333,0.9333) (0.9350,0.9350) (0.9367,0.9367) (0.9383,0.9383)
-    (0.9400,0.9400) (0.9417,0.9417) (0.9433,0.9433) (0.9450,0.9450)
-    (0.9467,0.9467) (0.9483,0.9483) (0.9500,0.9500) (0.9517,0.9517)
-    (0.9533,0.9533) (0.9550,0.9550) (0.9567,0.9567) (0.9583,0.9583)
-    (0.9600,0.9600) (0.9617,0.9617) (0.9633,0.9633) (0.9650,0.9650)
-    (0.9667,0.9667) (0.9683,0.9683) (0.9700,0.9700) (0.9717,0.9717)
-    (0.9733,0.9733) (0.9750,0.9750) (0.9767,0.9767) (0.9783,0.9783)
-    (0.9800,0.9800) (0.9817,0.9817) (0.9833,0.9833) (0.9850,0.9850)
-    (0.9867,0.9867) (0.9883,0.9883) (0.9900,0.9900) (0.9917,0.9917)
-    (0.9933,0.9933) (0.9950,0.9950) (0.9967,0.9967) (0.9983,0.9983)
-    (1.0000,1.0000)};
-  \addplot[blue!60] coordinates {
-    (0.0000,0.0000) (0.0017,0.0067) (0.0033,0.0133) (0.0050,0.0200)
-    (0.0067,0.0267) (0.0083,0.0333) (0.0100,0.0400) (0.0117,0.0467)
-    (0.0133,0.0533) (0.0150,0.0600) (0.0167,0.0667) (0.0183,0.0733)
-    (0.0200,0.0800) (0.0217,0.0867) (0.0233,0.0933) (0.0250,0.1000)
-    (0.0267,0.1067) (0.0283,0.1133) (0.0300,0.1200) (0.0317,0.1267)
-    (0.0333,0.1333) (0.0350,0.1400) (0.0367,0.1467) (0.0383,0.1533)
-    (0.0400,0.1600) (0.0417,0.1667) (0.0433,0.1733) (0.0450,0.1800)
-    (0.0467,0.1867) (0.0483,0.1933) (0.0500,0.2000) (0.0517,0.2067)
-    (0.0533,0.2133) (0.0550,0.2200) (0.0567,0.2267) (0.0583,0.2333)
-    (0.0600,0.2400) (0.0617,0.2467) (0.0633,0.2533) (0.0650,0.2600)
-    (0.0667,0.2667) (0.0683,0.2733) (0.0700,0.2800) (0.0717,0.2867)
-    (0.0733,0.2933) (0.0750,0.3000) (0.0767,0.3067) (0.0783,0.3133)
-    (0.0800,0.3200) (0.0817,0.3267) (0.0833,0.3333) (0.0850,0.3400)
-    (0.0867,0.3467) (0.0883,0.3533) (0.0900,0.3600) (0.0917,0.3667)
-    (0.0933,0.3733) (0.0950,0.3800) (0.0967,0.3867) (0.0983,0.3933)
-    (0.1000,0.4000) (0.1017,0.4067) (0.1033,0.4133) (0.1050,0.4200)
-    (0.1067,0.4267) (0.1083,0.4333) (0.1100,0.4400) (0.1117,0.4467)
-    (0.1133,0.4533) (0.1150,0.4600) (0.1167,0.4667) (0.1183,0.4733)
-    (0.1200,0.4800) (0.1217,0.4867) (0.1233,0.4933) (0.1250,0.5000)
-    (0.1267,0.5067) (0.1283,0.5133) (0.1300,0.5200) (0.1317,0.5267)
-    (0.1333,0.5333) (0.1350,0.5400) (0.1367,0.5467) (0.1383,0.5533)
-    (0.1400,0.5600) (0.1417,0.5667) (0.1433,0.5733) (0.1450,0.5800)
-    (0.1467,0.5867) (0.1483,0.5933) (0.1500,0.6000) (0.1517,0.6067)
-    (0.1533,0.6133) (0.1550,0.6200) (0.1567,0.6267) (0.1583,0.6333)
-    (0.1600,0.6400) (0.1617,0.6467) (0.1633,0.6533) (0.1650,0.6600)
-    (0.1667,0.6667) (0.1683,0.6733) (0.1700,0.6800) (0.1717,0.6867)
-    (0.1733,0.6933) (0.1750,0.7000) (0.1767,0.7067) (0.1783,0.7133)
-    (0.1800,0.7200) (0.1817,0.7267) (0.1833,0.7333) (0.1850,0.7400)
-    (0.1867,0.7467) (0.1883,0.7533) (0.1900,0.7600) (0.1917,0.7667)
-    (0.1933,0.7733) (0.1950,0.7800) (0.1967,0.7867) (0.1983,0.7933)
-    (0.2000,0.8000) (0.2017,0.8067) (0.2033,0.8133) (0.2050,0.8200)
-    (0.2067,0.8267) (0.2083,0.8333) (0.2100,0.8400) (0.2117,0.8467)
-    (0.2133,0.8533) (0.2150,0.8600) (0.2167,0.8667) (0.2183,0.8733)
-    (0.2200,0.8800) (0.2217,0.8867) (0.2233,0.8933) (0.2250,0.9000)
-    (0.2267,0.9067) (0.2283,0.9133) (0.2300,0.9200) (0.2317,0.9267)
-    (0.2333,0.9333) (0.2350,0.9400) (0.2367,0.9467) (0.2383,0.9533)
-    (0.2400,0.9600) (0.2417,0.9667) (0.2433,0.9733) (0.2450,0.9800)
-    (0.2467,0.9867) (0.2483,0.9933) (0.2500,1.0000) (0.2517,0.9967)
-    (0.2533,0.9933) (0.2550,0.9900) (0.2567,0.9867) (0.2583,0.9833)
-    (0.2600,0.9800) (0.2617,0.9767) (0.2633,0.9733) (0.2650,0.9700)
-    (0.2667,0.9667) (0.2683,0.9633) (0.2700,0.9600) (0.2717,0.9567)
-    (0.2733,0.9533) (0.2750,0.9500) (0.2767,0.9467) (0.2783,0.9433)
-    (0.2800,0.9400) (0.2817,0.9367) (0.2833,0.9333) (0.2850,0.9300)
-    (0.2867,0.9267) (0.2883,0.9233) (0.2900,0.9200) (0.2917,0.9167)
-    (0.2933,0.9133) (0.2950,0.9100) (0.2967,0.9067) (0.2983,0.9033)
-    (0.3000,0.9000) (0.3017,0.8967) (0.3033,0.8933) (0.3050,0.8900)
-    (0.3067,0.8867) (0.3083,0.8833) (0.3100,0.8800) (0.3117,0.8767)
-    (0.3133,0.8733) (0.3150,0.8700) (0.3167,0.8667) (0.3183,0.8633)
-    (0.3200,0.8600) (0.3217,0.8567) (0.3233,0.8533) (0.3250,0.8500)
-    (0.3267,0.8467) (0.3283,0.8433) (0.3300,0.8400) (0.3317,0.8367)
-    (0.3333,0.8333) (0.3350,0.8300) (0.3367,0.8267) (0.3383,0.8233)
-    (0.3400,0.8200) (0.3417,0.8167) (0.3433,0.8133) (0.3450,0.8100)
-    (0.3467,0.8067) (0.3483,0.8033) (0.3500,0.8000) (0.3517,0.7967)
-    (0.3533,0.7933) (0.3550,0.7900) (0.3567,0.7867) (0.3583,0.7833)
-    (0.3600,0.7800) (0.3617,0.7767) (0.3633,0.7733) (0.3650,0.7700)
-    (0.3667,0.7667) (0.3683,0.7633) (0.3700,0.7600) (0.3717,0.7567)
-    (0.3733,0.7533) (0.3750,0.7500) (0.3767,0.7467) (0.3783,0.7433)
-    (0.3800,0.7400) (0.3817,0.7367) (0.3833,0.7333) (0.3850,0.7300)
-    (0.3867,0.7267) (0.3883,0.7233) (0.3900,0.7200) (0.3917,0.7167)
-    (0.3933,0.7133) (0.3950,0.7100) (0.3967,0.7067) (0.3983,0.7033)
-    (0.4000,0.7000) (0.4017,0.6967) (0.4033,0.6933) (0.4050,0.6900)
-    (0.4067,0.6867) (0.4083,0.6833) (0.4100,0.6800) (0.4117,0.6767)
-    (0.4133,0.6733) (0.4150,0.6700) (0.4167,0.6667) (0.4183,0.6633)
-    (0.4200,0.6600) (0.4217,0.6567) (0.4233,0.6533) (0.4250,0.6500)
-    (0.4267,0.6467) (0.4283,0.6433) (0.4300,0.6400) (0.4317,0.6367)
-    (0.4333,0.6333) (0.4350,0.6300) (0.4367,0.6267) (0.4383,0.6233)
-    (0.4400,0.6200) (0.4417,0.6167) (0.4433,0.6133) (0.4450,0.6100)
-    (0.4467,0.6067) (0.4483,0.6033) (0.4500,0.6000) (0.4517,0.5967)
-    (0.4533,0.5933) (0.4550,0.5900) (0.4567,0.5867) (0.4583,0.5833)
-    (0.4600,0.5800) (0.4617,0.5767) (0.4633,0.5733) (0.4650,0.5700)
-    (0.4667,0.5667) (0.4683,0.5633) (0.4700,0.5600) (0.4717,0.5567)
-    (0.4733,0.5533) (0.4750,0.5500) (0.4767,0.5467) (0.4783,0.5433)
-    (0.4800,0.5400) (0.4817,0.5367) (0.4833,0.5333) (0.4850,0.5300)
-    (0.4867,0.5267) (0.4883,0.5233) (0.4900,0.5200) (0.4917,0.5167)
-    (0.4933,0.5133) (0.4950,0.5100) (0.4967,0.5067) (0.4983,0.5033)
-    (0.5000,0.5000) (0.5017,0.5067) (0.5033,0.5133) (0.5050,0.5200)
-    (0.5067,0.5267) (0.5083,0.5333) (0.5100,0.5400) (0.5117,0.5467)
-    (0.5133,0.5533) (0.5150,0.5600) (0.5167,0.5667) (0.5183,0.5733)
-    (0.5200,0.5800) (0.5217,0.5867) (0.5233,0.5933) (0.5250,0.6000)
-    (0.5267,0.6067) (0.5283,0.6133) (0.5300,0.6200) (0.5317,0.6267)
-    (0.5333,0.6333) (0.5350,0.6400) (0.5367,0.6467) (0.5383,0.6533)
-    (0.5400,0.6600) (0.5417,0.6667) (0.5433,0.6733) (0.5450,0.6800)
-    (0.5467,0.6867) (0.5483,0.6933) (0.5500,0.7000) (0.5517,0.7067)
-    (0.5533,0.7133) (0.5550,0.7200) (0.5567,0.7267) (0.5583,0.7333)
-    (0.5600,0.7400) (0.5617,0.7467) (0.5633,0.7533) (0.5650,0.7600)
-    (0.5667,0.7667) (0.5683,0.7733) (0.5700,0.7800) (0.5717,0.7867)
-    (0.5733,0.7933) (0.5750,0.8000) (0.5767,0.8067) (0.5783,0.8133)
-    (0.5800,0.8200) (0.5817,0.8267) (0.5833,0.8333) (0.5850,0.8400)
-    (0.5867,0.8467) (0.5883,0.8533) (0.5900,0.8600) (0.5917,0.8667)
-    (0.5933,0.8733) (0.5950,0.8800) (0.5967,0.8867) (0.5983,0.8933)
-    (0.6000,0.9000) (0.6017,0.9067) (0.6033,0.9133) (0.6050,0.9200)
-    (0.6067,0.9267) (0.6083,0.9333) (0.6100,0.9400) (0.6117,0.9467)
-    (0.6133,0.9533) (0.6150,0.9600) (0.6167,0.9667) (0.6183,0.9733)
-    (0.6200,0.9800) (0.6217,0.9867) (0.6233,0.9933) (0.6250,1.0000)
-    (0.6267,1.0067) (0.6283,1.0133) (0.6300,1.0200) (0.6317,1.0267)
-    (0.6333,1.0333) (0.6350,1.0400) (0.6367,1.0467) (0.6383,1.0533)
-    (0.6400,1.0600) (0.6417,1.0667) (0.6433,1.0733) (0.6450,1.0800)
-    (0.6467,1.0867) (0.6483,1.0933) (0.6500,1.1000) (0.6517,1.1067)
-    (0.6533,1.1133) (0.6550,1.1200) (0.6567,1.1267) (0.6583,1.1333)
-    (0.6600,1.1400) (0.6617,1.1467) (0.6633,1.1533) (0.6650,1.1600)
-    (0.6667,1.1667) (0.6683,1.1733) (0.6700,1.1800) (0.6717,1.1867)
-    (0.6733,1.1933) (0.6750,1.2000) (0.6767,1.2067) (0.6783,1.2133)
-    (0.6800,1.2200) (0.6817,1.2267) (0.6833,1.2333) (0.6850,1.2400)
-    (0.6867,1.2467) (0.6883,1.2533) (0.6900,1.2600) (0.6917,1.2667)
-    (0.6933,1.2733) (0.6950,1.2800) (0.6967,1.2867) (0.6983,1.2933)
-    (0.7000,1.3000) (0.7017,1.3067) (0.7033,1.3133) (0.7050,1.3200)
-    (0.7067,1.3267) (0.7083,1.3333) (0.7100,1.3400) (0.7117,1.3467)
-    (0.7133,1.3533) (0.7150,1.3600) (0.7167,1.3667) (0.7183,1.3733)
-    (0.7200,1.3800) (0.7217,1.3867) (0.7233,1.3933) (0.7250,1.4000)
-    (0.7267,1.4067) (0.7283,1.4133) (0.7300,1.4200) (0.7317,1.4267)
-    (0.7333,1.4333) (0.7350,1.4400) (0.7367,1.4467) (0.7383,1.4533)
-    (0.7400,1.4600) (0.7417,1.4667) (0.7433,1.4733) (0.7450,1.4800)
-    (0.7467,1.4867) (0.7483,1.4933) (0.7500,1.5000) (0.7517,1.4967)
-    (0.7533,1.4933) (0.7550,1.4900) (0.7567,1.4867) (0.7583,1.4833)
-    (0.7600,1.4800) (0.7617,1.4767) (0.7633,1.4733) (0.7650,1.4700)
-    (0.7667,1.4667) (0.7683,1.4633) (0.7700,1.4600) (0.7717,1.4567)
-    (0.7733,1.4533) (0.7750,1.4500) (0.7767,1.4467) (0.7783,1.4433)
-    (0.7800,1.4400) (0.7817,1.4367) (0.7833,1.4333) (0.7850,1.4300)
-    (0.7867,1.4267) (0.7883,1.4233) (0.7900,1.4200) (0.7917,1.4167)
-    (0.7933,1.4133) (0.7950,1.4100) (0.7967,1.4067) (0.7983,1.4033)
-    (0.8000,1.4000) (0.8017,1.3967) (0.8033,1.3933) (0.8050,1.3900)
-    (0.8067,1.3867) (0.8083,1.3833) (0.8100,1.3800) (0.8117,1.3767)
-    (0.8133,1.3733) (0.8150,1.3700) (0.8167,1.3667) (0.8183,1.3633)
-    (0.8200,1.3600) (0.8217,1.3567) (0.8233,1.3533) (0.8250,1.3500)
-    (0.8267,1.3467) (0.8283,1.3433) (0.8300,1.3400) (0.8317,1.3367)
-    (0.8333,1.3333) (0.8350,1.3300) (0.8367,1.3267) (0.8383,1.3233)
-    (0.8400,1.3200) (0.8417,1.3167) (0.8433,1.3133) (0.8450,1.3100)
-    (0.8467,1.3067) (0.8483,1.3033) (0.8500,1.3000) (0.8517,1.2967)
-    (0.8533,1.2933) (0.8550,1.2900) (0.8567,1.2867) (0.8583,1.2833)
-    (0.8600,1.2800) (0.8617,1.2767) (0.8633,1.2733) (0.8650,1.2700)
-    (0.8667,1.2667) (0.8683,1.2633) (0.8700,1.2600) (0.8717,1.2567)
-    (0.8733,1.2533) (0.8750,1.2500) (0.8767,1.2467) (0.8783,1.2433)
-    (0.8800,1.2400) (0.8817,1.2367) (0.8833,1.2333) (0.8850,1.2300)
-    (0.8867,1.2267) (0.8883,1.2233) (0.8900,1.2200) (0.8917,1.2167)
-    (0.8933,1.2133) (0.8950,1.2100) (0.8967,1.2067) (0.8983,1.2033)
-    (0.9000,1.2000) (0.9017,1.1967) (0.9033,1.1933) (0.9050,1.1900)
-    (0.9067,1.1867) (0.9083,1.1833) (0.9100,1.1800) (0.9117,1.1767)
-    (0.9133,1.1733) (0.9150,1.1700) (0.9167,1.1667) (0.9183,1.1633)
-    (0.9200,1.1600) (0.9217,1.1567) (0.9233,1.1533) (0.9250,1.1500)
-    (0.9267,1.1467) (0.9283,1.1433) (0.9300,1.1400) (0.9317,1.1367)
-    (0.9333,1.1333) (0.9350,1.1300) (0.9367,1.1267) (0.9383,1.1233)
-    (0.9400,1.1200) (0.9417,1.1167) (0.9433,1.1133) (0.9450,1.1100)
-    (0.9467,1.1067) (0.9483,1.1033) (0.9500,1.1000) (0.9517,1.0967)
-    (0.9533,1.0933) (0.9550,1.0900) (0.9567,1.0867) (0.9583,1.0833)
-    (0.9600,1.0800) (0.9617,1.0767) (0.9633,1.0733) (0.9650,1.0700)
-    (0.9667,1.0667) (0.9683,1.0633) (0.9700,1.0600) (0.9717,1.0567)
-    (0.9733,1.0533) (0.9750,1.0500) (0.9767,1.0467) (0.9783,1.0433)
-    (0.9800,1.0400) (0.9817,1.0367) (0.9833,1.0333) (0.9850,1.0300)
-    (0.9867,1.0267) (0.9883,1.0233) (0.9900,1.0200) (0.9917,1.0167)
-    (0.9933,1.0133) (0.9950,1.0100) (0.9967,1.0067) (0.9983,1.0033)
-    (1.0000,1.0000)};
-  \addplot[red!70!black] coordinates {
-    (0.0000,0.0000) (0.0017,0.0667) (0.0033,0.1333) (0.0050,0.2000)
-    (0.0067,0.2667) (0.0083,0.3333) (0.0100,0.4000) (0.0117,0.4667)
-    (0.0133,0.5333) (0.0150,0.6000) (0.0167,0.6104) (0.0183,0.5871)
-    (0.0200,0.5637) (0.0217,0.5404) (0.0233,0.5171) (0.0250,0.4937)
-    (0.0267,0.4704) (0.0283,0.4471) (0.0300,0.4238) (0.0317,0.4229)
-    (0.0333,0.4896) (0.0350,0.5563) (0.0367,0.6229) (0.0383,0.6896)
-    (0.0400,0.7563) (0.0417,0.8229) (0.0433,0.8896) (0.0450,0.9562)
-    (0.0467,1.0229) (0.0483,1.0108) (0.0500,0.9875) (0.0517,0.9642)
-    (0.0533,0.9408) (0.0550,0.9175) (0.0567,0.8942) (0.0583,0.8708)
-    (0.0600,0.8475) (0.0617,0.8242) (0.0633,0.8308) (0.0650,0.8675)
-    (0.0667,0.9042) (0.0683,0.9408) (0.0700,0.9775) (0.0717,1.0142)
-    (0.0733,1.0508) (0.0750,1.0875) (0.0767,1.1242) (0.0783,1.1496)
-    (0.0800,1.0962) (0.0817,1.0429) (0.0833,0.9896) (0.0850,0.9362)
-    (0.0867,0.8829) (0.0883,0.8296) (0.0900,0.7763) (0.0917,0.7229)
-    (0.0933,0.6696) (0.0950,0.6837) (0.0967,0.7204) (0.0983,0.7571)
-    (0.1000,0.7938) (0.1017,0.8304) (0.1033,0.8671) (0.1050,0.9038)
-    (0.1067,0.9404) (0.1083,0.9771) (0.1100,0.9800) (0.1117,0.9267)
-    (0.1133,0.8733) (0.1150,0.8200) (0.1167,0.7667) (0.1183,0.7133)
-    (0.1200,0.6600) (0.1217,0.6067) (0.1233,0.5533) (0.1250,0.5000)
-    (0.1267,0.5667) (0.1283,0.6333) (0.1300,0.7000) (0.1317,0.7667)
-    (0.1333,0.8333) (0.1350,0.9000) (0.1367,0.9667) (0.1383,1.0333)
-    (0.1400,1.1000) (0.1417,1.1104) (0.1433,1.0871) (0.1450,1.0638)
-    (0.1467,1.0404) (0.1483,1.0171) (0.1500,0.9938) (0.1517,0.9704)
-    (0.1533,0.9471) (0.1550,0.9238) (0.1567,0.9229) (0.1583,0.9896)
-    (0.1600,1.0563) (0.1617,1.1229) (0.1633,1.1896) (0.1650,1.2563)
-    (0.1667,1.3229) (0.1683,1.3896) (0.1700,1.4563) (0.1717,1.5229)
-    (0.1733,1.5108) (0.1750,1.4875) (0.1767,1.4642) (0.1783,1.4408)
-    (0.1800,1.4175) (0.1817,1.3942) (0.1833,1.3708) (0.1850,1.3475)
-    (0.1867,1.3242) (0.1883,1.3308) (0.1900,1.3675) (0.1917,1.4042)
-    (0.1933,1.4408) (0.1950,1.4775) (0.1967,1.5142) (0.1983,1.5508)
-    (0.2000,1.5875) (0.2017,1.6242) (0.2033,1.6496) (0.2050,1.5963)
-    (0.2067,1.5429) (0.2083,1.4896) (0.2100,1.4363) (0.2117,1.3829)
-    (0.2133,1.3296) (0.2150,1.2763) (0.2167,1.2229) (0.2183,1.1696)
-    (0.2200,1.1838) (0.2217,1.2204) (0.2233,1.2571) (0.2250,1.2938)
-    (0.2267,1.3304) (0.2283,1.3671) (0.2300,1.4038) (0.2317,1.4404)
-    (0.2333,1.4771) (0.2350,1.4800) (0.2367,1.4267) (0.2383,1.3733)
-    (0.2400,1.3200) (0.2417,1.2667) (0.2433,1.2133) (0.2450,1.1600)
-    (0.2467,1.1067) (0.2483,1.0533) (0.2500,1.0000) (0.2517,1.0567)
-    (0.2533,1.1133) (0.2550,1.1700) (0.2567,1.2267) (0.2583,1.2833)
-    (0.2600,1.3400) (0.2617,1.3967) (0.2633,1.4533) (0.2650,1.5100)
-    (0.2667,1.5104) (0.2683,1.4771) (0.2700,1.4437) (0.2717,1.4104)
-    (0.2733,1.3771) (0.2750,1.3437) (0.2767,1.3104) (0.2783,1.2771)
-    (0.2800,1.2437) (0.2817,1.2329) (0.2833,1.2896) (0.2850,1.3462)
-    (0.2867,1.4029) (0.2883,1.4596) (0.2900,1.5162) (0.2917,1.5729)
-    (0.2933,1.6296) (0.2950,1.6862) (0.2967,1.7429) (0.2983,1.7208)
-    (0.3000,1.6875) (0.3017,1.6542) (0.3033,1.6208) (0.3050,1.5875)
-    (0.3067,1.5542) (0.3083,1.5208) (0.3100,1.4875) (0.3117,1.4542)
-    (0.3133,1.4508) (0.3150,1.4775) (0.3167,1.5042) (0.3183,1.5308)
-    (0.3200,1.5575) (0.3217,1.5842) (0.3233,1.6108) (0.3250,1.6375)
-    (0.3267,1.6642) (0.3283,1.6796) (0.3300,1.6162) (0.3317,1.5529)
-    (0.3333,1.4896) (0.3350,1.4262) (0.3367,1.3629) (0.3383,1.2996)
-    (0.3400,1.2362) (0.3417,1.1729) (0.3433,1.1096) (0.3450,1.1137)
-    (0.3467,1.1404) (0.3483,1.1671) (0.3500,1.1937) (0.3517,1.2204)
-    (0.3533,1.2471) (0.3550,1.2737) (0.3567,1.3004) (0.3583,1.3271)
-    (0.3600,1.3200) (0.3617,1.2567) (0.3633,1.1933) (0.3650,1.1300)
-    (0.3667,1.0667) (0.3683,1.0033) (0.3700,0.9400) (0.3717,0.8767)
-    (0.3733,0.8133) (0.3750,0.7500) (0.3767,0.8067) (0.3783,0.8633)
-    (0.3800,0.9200) (0.3817,0.9767) (0.3833,1.0333) (0.3850,1.0900)
-    (0.3867,1.1467) (0.3883,1.2033) (0.3900,1.2600) (0.3917,1.2604)
-    (0.3933,1.2271) (0.3950,1.1937) (0.3967,1.1604) (0.3983,1.1271)
-    (0.4000,1.0937) (0.4017,1.0604) (0.4033,1.0271) (0.4050,0.9937)
-    (0.4067,0.9829) (0.4083,1.0396) (0.4100,1.0962) (0.4117,1.1529)
-    (0.4133,1.2096) (0.4150,1.2662) (0.4167,1.3229) (0.4183,1.3796)
-    (0.4200,1.4362) (0.4217,1.4929) (0.4233,1.4708) (0.4250,1.4375)
-    (0.4267,1.4042) (0.4283,1.3708) (0.4300,1.3375) (0.4317,1.3042)
-    (0.4333,1.2708) (0.4350,1.2375) (0.4367,1.2042) (0.4383,1.2008)
-    (0.4400,1.2275) (0.4417,1.2542) (0.4433,1.2808) (0.4450,1.3075)
-    (0.4467,1.3342) (0.4483,1.3608) (0.4500,1.3875) (0.4517,1.4142)
-    (0.4533,1.4296) (0.4550,1.3662) (0.4567,1.3029) (0.4583,1.2396)
-    (0.4600,1.1762) (0.4617,1.1129) (0.4633,1.0496) (0.4650,0.9862)
-    (0.4667,0.9229) (0.4683,0.8596) (0.4700,0.8637) (0.4717,0.8904)
-    (0.4733,0.9171) (0.4750,0.9437) (0.4767,0.9704) (0.4783,0.9971)
-    (0.4800,1.0237) (0.4817,1.0504) (0.4833,1.0771) (0.4850,1.0700)
-    (0.4867,1.0067) (0.4883,0.9433) (0.4900,0.8800) (0.4917,0.8167)
-    (0.4933,0.7533) (0.4950,0.6900) (0.4967,0.6267) (0.4983,0.5633)
-    (0.5000,0.5000) (0.5017,0.5667) (0.5033,0.6333) (0.5050,0.7000)
-    (0.5067,0.7667) (0.5083,0.8333) (0.5100,0.9000) (0.5117,0.9667)
-    (0.5133,1.0333) (0.5150,1.1000) (0.5167,1.1104) (0.5183,1.0871)
-    (0.5200,1.0637) (0.5217,1.0404) (0.5233,1.0171) (0.5250,0.9937)
-    (0.5267,0.9704) (0.5283,0.9471) (0.5300,0.9237) (0.5317,0.9229)
-    (0.5333,0.9896) (0.5350,1.0563) (0.5367,1.1229) (0.5383,1.1896)
-    (0.5400,1.2563) (0.5417,1.3229) (0.5433,1.3896) (0.5450,1.4563)
-    (0.5467,1.5229) (0.5483,1.5108) (0.5500,1.4875) (0.5517,1.4642)
-    (0.5533,1.4408) (0.5550,1.4175) (0.5567,1.3942) (0.5583,1.3708)
-    (0.5600,1.3475) (0.5617,1.3242) (0.5633,1.3308) (0.5650,1.3675)
-    (0.5667,1.4042) (0.5683,1.4408) (0.5700,1.4775) (0.5717,1.5142)
-    (0.5733,1.5508) (0.5750,1.5875) (0.5767,1.6242) (0.5783,1.6496)
-    (0.5800,1.5963) (0.5817,1.5429) (0.5833,1.4896) (0.5850,1.4363)
-    (0.5867,1.3829) (0.5883,1.3296) (0.5900,1.2763) (0.5917,1.2229)
-    (0.5933,1.1696) (0.5950,1.1837) (0.5967,1.2204) (0.5983,1.2571)
-    (0.6000,1.2937) (0.6017,1.3304) (0.6033,1.3671) (0.6050,1.4037)
-    (0.6067,1.4404) (0.6083,1.4771) (0.6100,1.4800) (0.6117,1.4267)
-    (0.6133,1.3733) (0.6150,1.3200) (0.6167,1.2667) (0.6183,1.2133)
-    (0.6200,1.1600) (0.6217,1.1067) (0.6233,1.0533) (0.6250,1.0000)
-    (0.6267,1.0667) (0.6283,1.1333) (0.6300,1.2000) (0.6317,1.2667)
-    (0.6333,1.3333) (0.6350,1.4000) (0.6367,1.4667) (0.6383,1.5333)
-    (0.6400,1.6000) (0.6417,1.6104) (0.6433,1.5871) (0.6450,1.5637)
-    (0.6467,1.5404) (0.6483,1.5171) (0.6500,1.4937) (0.6517,1.4704)
-    (0.6533,1.4471) (0.6550,1.4237) (0.6567,1.4229) (0.6583,1.4896)
-    (0.6600,1.5563) (0.6617,1.6229) (0.6633,1.6896) (0.6650,1.7563)
-    (0.6667,1.8229) (0.6683,1.8896) (0.6700,1.9563) (0.6717,2.0229)
-    (0.6733,2.0108) (0.6750,1.9875) (0.6767,1.9642) (0.6783,1.9408)
-    (0.6800,1.9175) (0.6817,1.8942) (0.6833,1.8708) (0.6850,1.8475)
-    (0.6867,1.8242) (0.6883,1.8308) (0.6900,1.8675) (0.6917,1.9042)
-    (0.6933,1.9408) (0.6950,1.9775) (0.6967,2.0142) (0.6983,2.0508)
-    (0.7000,2.0875) (0.7017,2.1242) (0.7033,2.1496) (0.7050,2.0963)
-    (0.7067,2.0429) (0.7083,1.9896) (0.7100,1.9363) (0.7117,1.8829)
-    (0.7133,1.8296) (0.7150,1.7763) (0.7167,1.7229) (0.7183,1.6696)
-    (0.7200,1.6837) (0.7217,1.7204) (0.7233,1.7571) (0.7250,1.7937)
-    (0.7267,1.8304) (0.7283,1.8671) (0.7300,1.9037) (0.7317,1.9404)
-    (0.7333,1.9771) (0.7350,1.9800) (0.7367,1.9267) (0.7383,1.8733)
-    (0.7400,1.8200) (0.7417,1.7667) (0.7433,1.7133) (0.7450,1.6600)
-    (0.7467,1.6067) (0.7483,1.5533) (0.7500,1.5000) (0.7517,1.5567)
-    (0.7533,1.6133) (0.7550,1.6700) (0.7567,1.7267) (0.7583,1.7833)
-    (0.7600,1.8400) (0.7617,1.8967) (0.7633,1.9533) (0.7650,2.0100)
-    (0.7667,2.0104) (0.7683,1.9771) (0.7700,1.9437) (0.7717,1.9104)
-    (0.7733,1.8771) (0.7750,1.8437) (0.7767,1.8104) (0.7783,1.7771)
-    (0.7800,1.7437) (0.7817,1.7329) (0.7833,1.7896) (0.7850,1.8463)
-    (0.7867,1.9029) (0.7883,1.9596) (0.7900,2.0163) (0.7917,2.0729)
-    (0.7933,2.1296) (0.7950,2.1863) (0.7967,2.2429) (0.7983,2.2208)
-    (0.8000,2.1875) (0.8017,2.1542) (0.8033,2.1208) (0.8050,2.0875)
-    (0.8067,2.0542) (0.8083,2.0208) (0.8100,1.9875) (0.8117,1.9542)
-    (0.8133,1.9508) (0.8150,1.9775) (0.8167,2.0042) (0.8183,2.0308)
-    (0.8200,2.0575) (0.8217,2.0842) (0.8233,2.1108) (0.8250,2.1375)
-    (0.8267,2.1642) (0.8283,2.1796) (0.8300,2.1163) (0.8317,2.0529)
-    (0.8333,1.9896) (0.8350,1.9263) (0.8367,1.8629) (0.8383,1.7996)
-    (0.8400,1.7363) (0.8417,1.6729) (0.8433,1.6096) (0.8450,1.6137)
-    (0.8467,1.6404) (0.8483,1.6671) (0.8500,1.6937) (0.8517,1.7204)
-    (0.8533,1.7471) (0.8550,1.7737) (0.8567,1.8004) (0.8583,1.8271)
-    (0.8600,1.8200) (0.8617,1.7567) (0.8633,1.6933) (0.8650,1.6300)
-    (0.8667,1.5667) (0.8683,1.5033) (0.8700,1.4400) (0.8717,1.3767)
-    (0.8733,1.3133) (0.8750,1.2500) (0.8767,1.3067) (0.8783,1.3633)
-    (0.8800,1.4200) (0.8817,1.4767) (0.8833,1.5333) (0.8850,1.5900)
-    (0.8867,1.6467) (0.8883,1.7033) (0.8900,1.7600) (0.8917,1.7604)
-    (0.8933,1.7271) (0.8950,1.6937) (0.8967,1.6604) (0.8983,1.6271)
-    (0.9000,1.5937) (0.9017,1.5604) (0.9033,1.5271) (0.9050,1.4937)
-    (0.9067,1.4829) (0.9083,1.5396) (0.9100,1.5963) (0.9117,1.6529)
-    (0.9133,1.7096) (0.9150,1.7663) (0.9167,1.8229) (0.9183,1.8796)
-    (0.9200,1.9363) (0.9217,1.9929) (0.9233,1.9708) (0.9250,1.9375)
-    (0.9267,1.9042) (0.9283,1.8708) (0.9300,1.8375) (0.9317,1.8042)
-    (0.9333,1.7708) (0.9350,1.7375) (0.9367,1.7042) (0.9383,1.7008)
-    (0.9400,1.7275) (0.9417,1.7542) (0.9433,1.7808) (0.9450,1.8075)
-    (0.9467,1.8342) (0.9483,1.8608) (0.9500,1.8875) (0.9517,1.9142)
-    (0.9533,1.9296) (0.9550,1.8663) (0.9567,1.8029) (0.9583,1.7396)
-    (0.9600,1.6763) (0.9617,1.6129) (0.9633,1.5496) (0.9650,1.4863)
-    (0.9667,1.4229) (0.9683,1.3596) (0.9700,1.3637) (0.9717,1.3904)
-    (0.9733,1.4171) (0.9750,1.4437) (0.9767,1.4704) (0.9783,1.4971)
-    (0.9800,1.5237) (0.9817,1.5504) (0.9833,1.5771) (0.9850,1.5700)
-    (0.9867,1.5067) (0.9883,1.4433) (0.9900,1.3800) (0.9917,1.3167)
-    (0.9933,1.2533) (0.9950,1.1900) (0.9967,1.1267) (0.9983,1.0633)
-    (1.0000,1.0000)};
+  \addplot[green!50!black] table {figures/function-series-nowhere-0.dat};
+  \addplot[blue!60] table {figures/function-series-nowhere-1.dat};
+  \addplot[red!70!black] table {figures/function-series-nowhere-3.dat};
   \legend{$n\le0$,$n\le1$,$n\le3$}
 \end{axis}
 \end{tikzpicture}
-\caption{Partial sums of $\sum(\frac34)^n\phi(4^nx)$ on $[0,1]$. Each new term adds
+\caption{Partial sums of $\sum(\frac34)^n\phi(4^nx)$ on $[0,1]$. Each new term
+adds
 corners four times denser and only $\frac34$ as tall; in the limit there is a
 corner everywhere.}
 \label{function-series:fig:nowhere}
@@ -1100,7 +656,8 @@ approximation (6.7); the nowhere-differentiable function is Section~5.4.
 \textbf{Others.} Tao, \emph{Analysis~II} (3rd edition, Hindustan Book
 Agency / Springer, 2016), Chapter~3 (uniform convergence,
 Weierstrass approximation) and Chapter~4 (power series); Ross,
-Sections~23--27 and~38 (continuous nowhere-differentiable functions); Abbott's Section~7.4 also
+Sections~23--27 and~38 (continuous nowhere-differentiable functions); Abbott's
+Section~7.4 also
 integrates uniform limits.
 \end{sources}
 
@@ -1114,8 +671,10 @@ integrates uniform limits.
         point), the limit is differentiable and the derivatives converge to
         its derivative.
   \item The $M$-test gives uniform convergence of series. A power series
-        converges on $(-R,R)$, $R=1/\limsup\abs{a_n}^{1/n}$, uniformly on smaller
-        intervals, is $C^\infty$ there, and is continuous up to an endpoint where
+        converges on $(-R,R)$, $R=1/\limsup\abs{a_n}^{1/n}$, uniformly on
+        smaller
+        intervals, is $C^\infty$ there, and is continuous up to an endpoint
+        where
         it converges (Abel, \cref{function-series:cor:abel}).
   \item Bernstein polynomials converge uniformly to any continuous function
         on $[0,1]$ (Weierstrass).
@@ -1130,13 +689,15 @@ integrates uniform limits.
 \begin{exercise}[Pointwise or uniform?]
 \label{function-series:exr:which}
 Find the pointwise limit and decide whether the convergence is uniform:
-(a) $\frac x{1+nx}$ on $[0,\infty)$; (b) $\frac{nx}{1+n^2x^2}$ on $[0,1]$; (c) $x^n(1-x)$
+(a) $\frac x{1+nx}$ on $[0,\infty)$; (b) $\frac{nx}{1+n^2x^2}$ on $[0,1]$; (c)
+$x^n(1-x)$
 on $[0,1]$; (d) $\frac{x^n}{1+x^n}$ on $[0,2]$.
 \end{exercise}
 
 \begin{exercise}[Products]
 \label{function-series:exr:products}
-Let $f_n\to f$ and $g_n\to g$ uniformly on $A$, with $f$ and $g$ bounded. Show that
+Let $f_n\to f$ and $g_n\to g$ uniformly on $A$, with $f$ and $g$ bounded. Show
+that
 $f_ng_n\to fg$ uniformly. Show that boundedness cannot be dropped.
 \hint{$f_n(x)=g_n(x)=x+\frac1n$ on $\R$.}
 \end{exercise}
@@ -1183,19 +744,22 @@ that $a_n=b_n$ for all $n$.
 
 \begin{exercise}[Uniform limits of polynomials on $\R$]
 \label{function-series:exr:polynomials-R}
-Show that if polynomials $p_n$ converge uniformly on all of $\R$ to $f$, then $f$ is
+Show that if polynomials $p_n$ converge uniformly on all of $\R$ to $f$, then
+$f$ is
 a polynomial. \hint{a bounded polynomial is constant.}
 \end{exercise}
 
 \begin{exercise}[Vanishing moments]
 \label{function-series:exr:moments}
-Let $f$ be continuous on $[0,1]$ with $\int_0^1f(x)x^n\dd x=0$ for all $n\ge0$. Show
+Let $f$ be continuous on $[0,1]$ with $\int_0^1f(x)x^n\dd x=0$ for all $n\ge0$.
+Show
 that $f=0$. \hint{show $\int f^2=0$ using polynomials $p_k\to f$ uniformly.}
 \end{exercise}
 
 \begin{exercise}[Equicontinuity and compactness]
 \label{function-series:exr:arzela}
-Let $f_n\colon[a,b]\to\R$ satisfy $\abs{f_n(x)}\le C$ and $\abs{f_n(x)-f_n(y)}\le L\abs{x-y}$ for
+Let $f_n\colon[a,b]\to\R$ satisfy $\abs{f_n(x)}\le C$ and
+$\abs{f_n(x)-f_n(y)}\le L\abs{x-y}$ for
 all $n,x,y$. Show that some subsequence converges uniformly. \hint{use a
 diagonal argument to get convergence at every rational point, then the
 Lipschitz bound.}

@@ -47,9 +47,11 @@ discontinuities (\bk{variation:cor:regularity}).
 \end{essthm}
 
 \begin{essproof}[2]{The variation function is increasing, and so is $g-f$}{variation:thm:jordan}
-If $f=g-h$, each $V(f,P)\le(g(b)-g(a))+(h(b)-h(a))$. Conversely, for $x<y$,
-additivity gives $g(y)-g(x)=\TV xyf\ge\abs{f(y)-f(x)}$, so $g$ and $h=g-f$
-increase.
+The setting is that of \bk{variation:thm:jordan}. If $f=g-h$ with $g,h$
+increasing, each $V(f,P)\le(g(b)-g(a))+(h(b)-h(a))$. Conversely, let
+$g(a)=0$ and $g(x)=\TV axf$; for $a\le x<y\le b$, additivity
+(\bk{variation:prop:properties}) gives $g(y)-g(x)=\TV xyf\ge\abs{f(y)-f(x)}$,
+so $g$ and $h=g-f$ increase.
 \end{essproof}
 
 \begin{essthm}[2]{Variation of a $C^1$ function}{variation:thm:c1}
@@ -94,10 +96,14 @@ $\Delta\alpha_k=\alpha(x_k)-\alpha(x_{k-1})$, $m_k=\inf_{I_k}f$ and
 $M_k=\sup_{I_k}f$, let $\Lsum(f,\alpha,P)=\sum_km_k\Delta\alpha_k$ and
 $\Usum(f,\alpha,P)=\sum_kM_k\Delta\alpha_k$; $f$ is $\alpha$-integrable if
 $\sup_P\Lsum=\inf_P\Usum=\int_a^bf\dd\alpha$. For $\alpha(x)=x$ this is the
-Riemann integral. For $\alpha$ of bounded variation and $f$ continuous on
+Riemann integral. Riemann's criterion holds: $f$ is $\alpha$-integrable if
+and only if some $P$ has $\Usum-\Lsum<\eps$, for every $\eps>0$
+(\bk{variation:lem:criterion}). For $\alpha$ of bounded variation and $f$
+continuous on
 $[a,b]$, $\int_a^bf\dd\alpha=\int f\dd\alpha_1-\int f\dd\alpha_2$ for any
 decomposition $\alpha=\alpha_1-\alpha_2$ into increasing functions
-(\bk{variation:def:bv-integrator}).
+(\bk{variation:def:bv-integrator}); for increasing $\alpha$ the two
+definitions agree.
 \end{essdef}
 
 \begin{essthm}[3]{Existence as a limit of sums}{variation:thm:continuous}

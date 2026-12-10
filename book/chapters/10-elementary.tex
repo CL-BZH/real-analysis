@@ -168,14 +168,14 @@ $\log$.
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=8.5cm,height=8.5cm,xmin=-3,xmax=4,ymin=-3,ymax=4,
-  axis lines=middle,xtick={1,2.718},xticklabels={$1$,$e$},ytick={1,2.718},
+  axis lines=middle,xtick={1,exp(1)},xticklabels={$1$,$e$},ytick={1,exp(1)},
   yticklabels={$1$,$e$},axis equal image]
   \addplot[very thick,blue!70!black,domain=-3:1.38,samples=80] {exp(x)};
   \addplot[very thick,red!70!black,domain=0.05:4,samples=80] {ln(x)};
   \addplot[dashed,gray,domain=-3:4] {x};
   \node[blue!70!black] at (axis cs:0.6,3.4) {$e^x$};
   \node[red!70!black] at (axis cs:3.4,0.75) {$\log x$};
-  \draw[dotted] (axis cs:1,0) -- (axis cs:1,2.718) -- (axis cs:0,2.718);
+  \draw[dotted] (axis cs:1,0) -- (axis cs:1,{exp(1)}) -- (axis cs:0,{exp(1)});
 \end{axis}
 \end{tikzpicture}
 \caption{$\exp$ and $\log$ are mirror images in the line $y=x$. The slope of
@@ -475,7 +475,7 @@ $\cos(x+\pi)=-\cos x$, and four times gives period $2\pi$.
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=12cm,height=5cm,xmin=-0.3,xmax=6.6,ymin=-1.3,ymax=1.3,
-  axis lines=middle,xtick={1.5708,3.1416,4.7124,6.2832},
+  axis lines=middle,xtick={pi/2,pi,3*pi/2,2*pi},
   xticklabels={$\frac\pi2$,$\pi$,$\frac{3\pi}2$,$2\pi$},ytick={-1,1}]
   \addplot[very thick,blue!70!black,domain=-0.3:6.6,samples=120] {sin(deg(x))};
   \addplot[very thick,red!70!black,domain=-0.3:6.6,samples=120] {cos(deg(x))};

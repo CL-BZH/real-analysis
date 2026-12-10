@@ -64,7 +64,8 @@ Note that $q\notin q^*$: (C3) forces the cut of $q$ to stop just before $q$.
 contains $1$ and misses $2$; it is closed downwards (if $0<r<a$ and $a^2<2$,
 then $r^2<a^2<2$); and it has no largest element: $1\in S$ exceeds every
 $a<1$, and for $a\in S$ with $a\ge1$ the first case of
-\cref{real-numbers:ex:no-sup-in-Q} gives a larger element $a+h\in S$. It is not of the form $q^*$, because
+\cref{real-numbers:ex:no-sup-in-Q} gives a larger element $a+h\in S$. It is not
+of the form $q^*$, because
 $\Q\setminus S=\{r>0: r^2>2\}$ has no smallest element (second case of the
 same example), while $\Q\setminus q^*=\{r\ge q\}$ has the smallest element $q$.
 \end{example}
@@ -79,7 +80,7 @@ same example), while $\Q\setminus q^*=\{r\ge q\}$ has the smallest element $q$.
     \draw (\x,0.02) -- (\x,-0.02) node[below] {$\l$};
   \node[blue!70!black,above] at (0.8,0.04) {$S$};
   \node[red!70!black,above] at (1.75,0.04) {$\Q\setminus S$};
-  \draw[dashed] (1.4142,-0.12) -- (1.4142,0.12);
+  \draw[dashed] ({sqrt(2)},-0.12) -- ({sqrt(2)},0.12);
 \end{tikzpicture}
 \caption{The cut $S$ of \cref{construction:ex:cuts}(ii): it has no largest
 element, and its complement has no smallest element. The cut itself is the
@@ -105,7 +106,8 @@ Let $A$ be a cut.
 $b\notin A$ forces $a<b$.
 
 (ii) \emph{Step 1: a ladder.} Choose $a_0\in A$ and $b_0\notin A$ (C1), and
-consider the rationals $a_0+kw$, $k=0,1,2,\dots$ (\cref{construction:fig:ladder}).
+consider the rationals $a_0+kw$, $k=0,1,2,\dots$
+(\cref{construction:fig:ladder}).
 
 \emph{Step 2: the ladder leaves $A$.} By the Archimedean property of $\Q$
 there is $k$ with $kw>b_0-a_0$, that is $a_0+kw>b_0$. Then $a_0+kw\notin A$:
@@ -245,11 +247,13 @@ $A<B$ implies $A+C<B+C$.
 \emph{Commutativity and associativity} hold element by element, since they
 hold in $\Q$: $\{a+b\}=\{b+a\}$ and $\{(a+b)+c\}=\{a+(b+c)\}$.
 
-\emph{Zero.} If $a\in A$ and $r<0$, then $a+r<a$, so $a+r\in A$: $A+O\subseteq A$.
+\emph{Zero.} If $a\in A$ and $r<0$, then $a+r<a$, so $a+r\in A$: $A+O\subseteq
+A$.
 Conversely, for $a\in A$ choose $a'\in A$ with $a'>a$ (C3); then
 $a=a'+(a-a')$ with $a-a'\in O$. So $A\subseteq A+O$.
 
-\emph{Negatives, $A+(-A)\subseteq O$.} Let $a\in A$ and $r\in-A$ with margin $s$:
+\emph{Negatives, $A+(-A)\subseteq O$.} Let $a\in A$ and $r\in-A$ with margin
+$s$:
 $-r-s\notin A$, so $a<-r-s$ (\cref{construction:lem:cut}(i)), that is
 $a+r<-s<0$.
 
@@ -274,19 +278,24 @@ A cut $A$ is \emph{positive} if $A>O$ and \emph{negative} if $A<O$.
 \begin{lemma}[Signs of cuts]
 \label{construction:lem:signs}
 \begin{enumerate}
-  \item A cut $A$ is positive if and only if it contains a positive rational; it then contains every
+  \item A cut $A$ is positive if and only if it contains a positive rational; it
+  then contains every
         rational $\le0$.
   \item If $A<O$ then $-A>O$, and if $A>O$ then $-A<O$. Moreover $-(-A)=A$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-(i) If $A$ contains a rational $p>0$, then every $r\le0$ satisfies $r<p$, so $r\in A$ (C2); hence
-$O\subseteq A$, and $O\ne A$ because $0\in A\setminus O$. Conversely, if $O\subsetneq A$, take $a\in A\setminus O$,
+(i) If $A$ contains a rational $p>0$, then every $r\le0$ satisfies $r<p$, so
+$r\in A$ (C2); hence
+$O\subseteq A$, and $O\ne A$ because $0\in A\setminus O$. Conversely, if
+$O\subsetneq A$, take $a\in A\setminus O$,
 so $a\ge0$; by (C3) some $a'>a\ge0$ lies in $A$.
 
-(ii) If $A<O$, adding $-A$ (\cref{construction:thm:addition}) gives $O=A+(-A)<O+(-A)=-A$; the case $A>O$ is
-the same. The cut $-(-A)$ and the cut $A$ are both additive inverses of $-A$, and an additive inverse is
+(ii) If $A<O$, adding $-A$ (\cref{construction:thm:addition}) gives
+$O=A+(-A)<O+(-A)=-A$; the case $A>O$ is
+the same. The cut $-(-A)$ and the cut $A$ are both additive inverses of $-A$,
+and an additive inverse is
 unique (if $X+B=O=Y+B$, add $-B$ to both sides), so they are equal.
 \end{proof}
 
@@ -308,8 +317,10 @@ The unit is $I=1^*=\{r\in\Q: r<1\}$.
 \end{definition}
 
 The second formula makes sense: for $A\ne O$ the cut $\abs A$ is positive by
-\cref{construction:lem:signs}, and the product of two positive cuts is a positive cut by
-\cref{construction:thm:multiplication}(i) below, whose proof uses only the first formula.
+\cref{construction:lem:signs}, and the product of two positive cuts is a
+positive cut by
+\cref{construction:thm:multiplication}(i) below, whose proof uses only the first
+formula.
 
 \begin{lemma}[A multiplicative ladder]
 \label{construction:lem:ratio}
@@ -331,7 +342,8 @@ For positive cuts $A,B,C$:
 \begin{enumerate}
   \item $AB$ is a positive cut, $AB=BA$, $(AB)C=A(BC)$ and $AI=A$;
   \item $A$ has an inverse: the set
-        $A^{-1}=\{p\in\Q: p\le0\}\cup\{p>0:\ \text{some }b\notin A\text{ has }b<\frac1p\}$
+        $A^{-1}=\{p\in\Q: p\le0\}\cup\{p>0:\ \text{some }b\notin A\text{ has
+        }b<\frac1p\}$
         is a positive cut with $AA^{-1}=I$;
   \item $A(B+C)=AB+AC$.
 \end{enumerate}
@@ -352,8 +364,10 @@ $q=\frac{p'}c$, so that $0<q<ab$ and $p<qc$; in the other, $qc<abc$).
 In the same way, $p\in A(BC)$ iff $p<aq$ with $0<q<bc$, iff $p<abc$ for some
 positive $a,b,c$ in the three cuts; so $(AB)C=A(BC)$.
 \emph{Unit.} If $p<ab$ with $a\in A$ and $0<b<1$, then $p<a$, so
-$p\in A$: $AI\subseteq A$. If $a\in A$, $a>0$, choose $a'\in A$ with $a'>a$; then
-$a<a'\cdot b$ with $b=\frac{a+a'}{2a'}<1$ (as $a<a'$) and $a'b=\frac{a+a'}2>a$; so
+$p\in A$: $AI\subseteq A$. If $a\in A$, $a>0$, choose $a'\in A$ with $a'>a$;
+then
+$a<a'\cdot b$ with $b=\frac{a+a'}{2a'}<1$ (as $a<a'$) and $a'b=\frac{a+a'}2>a$;
+so
 $a\in AI$. Non-positive elements of $A$ are in $AI$ as well.
 
 (ii) \emph{$A^{-1}$ is a positive cut.} It contains $0$ and also a positive
@@ -372,7 +386,8 @@ Let $0<q<1$. Choose a rational $\rho>1$ with $\rho^2<\frac1q$ (for instance
 $\rho=1+\frac t3$ if $t=\frac1q-1<3$, and $\rho=\frac32$ otherwise; in the first
 case $\rho^2=1+\frac{2t}3+\frac{t^2}9<1+t$). By \cref{construction:lem:ratio}
 take $a\in A$, $a>0$, and $b=\rho a\notin A$. Let $p=\frac1{\rho b}$; then
-$b<\rho b=\frac1p$, so $p\in A^{-1}$, and $ap=\frac a{\rho^2a}=\frac1{\rho^2}>q$.
+$b<\rho b=\frac1p$, so $p\in A^{-1}$, and $ap=\frac
+a{\rho^2a}=\frac1{\rho^2}>q$.
 So $q\in AA^{-1}$.
 
 (iii) \emph{$A(B+C)\subseteq AB+AC$.} Let $p<a(b+c)$ with $a\in A$, $b+c\in B+C$
@@ -386,7 +401,8 @@ $a_1,a_2\in A$, $b\in B$, $c\in C$. With $a=\max(a_1,a_2)\in A$,
 $x+y<ab+ac=a(b+c)$, and $b+c\in B+C$ is positive; so $x+y\in A(B+C)$.
 
 \emph{The ordered field.} The field axioms for factors of arbitrary signs are
-\cref{construction:prop:signs} below, whose proof uses only (i)--(iii). The order axiom (O4) holds: if $A<B$ and
+\cref{construction:prop:signs} below, whose proof uses only (i)--(iii). The
+order axiom (O4) holds: if $A<B$ and
 $C>O$, then $B-A>O$, $(B-A)C>O$ by (i), and $BC-AC=(B-A)C>O$ by distributivity
 (\cref{construction:prop:signs}).
 \end{proof}
@@ -400,7 +416,8 @@ $A\ne O$ has an inverse.
 \begin{proof}
 \emph{Step 1: sign notation.} Write $\eps(A)=1,0,-1$ according as
 $A>O$, $A=O$, $A<O$, and for $\eps\in\{1,-1\}$ and a cut $X$ write $\eps X$
-for $X$ or $-X$. By \cref{construction:lem:signs}, $A=\eps(A)\abs A$, $\abs{-A}=\abs A$ and
+for $X$ or $-X$. By \cref{construction:lem:signs}, $A=\eps(A)\abs A$,
+$\abs{-A}=\abs A$ and
 $\eps(-A)=-\eps(A)$, and the definition of the product reads
 \[
   AB=\eps(A)\eps(B)\,\bigl(\abs A\abs B\bigr)\qquad(A,B\ne O),
@@ -452,7 +469,10 @@ preserves sums, products and order.
 \end{theorem}
 
 \begin{proof}
-The field and order axioms are \cref{construction:thm:addition,construction:thm:multiplication,construction:prop:signs}
+The field and order axioms are
+\cref{construction:thm:addition,%
+construction:thm:multiplication,%
+construction:prop:signs}
 with \cref{construction:prop:total}, and completeness is
 \cref{construction:thm:complete}; the cuts $O=0^*$ and $I=1^*$ are distinct,
 since $0\in I\setminus O$. For rationals, $p<q$ iff $p^*\subsetneq q^*$
@@ -461,15 +481,22 @@ and order-preserving. $(p+q)^*=p^*+q^*$: an element of $p^*+q^*$ is $a+b<p+q$;
 conversely, if $r<p+q$, then $r=(p-\frac\delta2)+(q-\frac\delta2)$ with
 $\delta=p+q-r>0$.
 
-\emph{Negatives.} $r\in-(q^*)$ iff $-r-s\ge q$ for some rational $s>0$, iff $r<-q$ (given $r<-q$, take
+\emph{Negatives.} $r\in-(q^*)$ iff $-r-s\ge q$ for some rational $s>0$, iff
+$r<-q$ (given $r<-q$, take
 $s=-q-r$). So $-(q^*)=(-q)^*$.
 
-\emph{Products.} Let $p,q>0$. An element of $p^*q^*$ is below some $ab$ with $0<a<p$, $0<b<q$, hence below
-$pq$. Conversely, let $x<pq$; if $x\le0$ then $x\in p^*q^*$. If $0<x<pq$, put $u=\frac x{pq}\in(0,1)$ and
-$\lambda=\frac{1+u}2$; then $\lambda<1$ and $\lambda^2-u=\frac{(1-u)^2}4>0$, so $a=\lambda p\in p^*$, $b=\lambda q\in q^*$ are
-positive and $x=upq<\lambda^2pq=ab$. So $(pq)^*=p^*q^*$. For other signs, $\abs{q^*}=\abs q^*$ by the
-negatives, and the rule of signs gives the general case; for instance, if $p<0<q$,
-$p^*q^*=-\bigl((-p)^*q^*\bigr)=-\bigl((-pq)^*\bigr)=(pq)^*$; and $0^*=O$ makes products with $0$ agree.
+\emph{Products.} Let $p,q>0$. An element of $p^*q^*$ is below some $ab$ with
+$0<a<p$, $0<b<q$, hence below
+$pq$. Conversely, let $x<pq$; if $x\le0$ then $x\in p^*q^*$. If $0<x<pq$, put
+$u=\frac x{pq}\in(0,1)$ and
+$\lambda=\frac{1+u}2$; then $\lambda<1$ and $\lambda^2-u=\frac{(1-u)^2}4>0$, so
+$a=\lambda p\in p^*$, $b=\lambda q\in q^*$ are
+positive and $x=upq<\lambda^2pq=ab$. So $(pq)^*=p^*q^*$. For other signs,
+$\abs{q^*}=\abs q^*$ by the
+negatives, and the rule of signs gives the general case; for instance, if
+$p<0<q$,
+$p^*q^*=-\bigl((-p)^*q^*\bigr)=-\bigl((-pq)^*\bigr)=(pq)^*$; and $0^*=O$ makes
+products with $0$ agree.
 \end{proof}
 
 From now on we identify $q$ with $q^*$, so that $\Q\subseteq\R$.
@@ -492,17 +519,22 @@ and $x<y\iff\psi(x)<\psi(y)$.
 
 \begin{lemma}[$\Q$ sits in every ordered field]
 \label{construction:lem:embedding}
-Let $F$ be an ordered field. Define $n_F$ for $n\in\N$ by $1_F=1$ and $(n+1)_F=n_F+1$, and put $0_F=0$,
-$(-n)_F=-n_F$. For $q=\frac mn$ ($m\in\Z$, $n\in\N$) put $q_F=\frac{m_F}{n_F}$. This is a well-defined injective
+Let $F$ be an ordered field. Define $n_F$ for $n\in\N$ by $1_F=1$ and
+$(n+1)_F=n_F+1$, and put $0_F=0$,
+$(-n)_F=-n_F$. For $q=\frac mn$ ($m\in\Z$, $n\in\N$) put $q_F=\frac{m_F}{n_F}$.
+This is a well-defined injective
 map $\Q\to F$ that preserves sums, products and order.
 \end{lemma}
 
 \begin{proof}
-\emph{Step 1: $\N$.} By induction on $n$: $(m+n)_F=m_F+n_F$ (as $(m+n+1)_F=(m+n)_F+1$) and
-$(mn)_F=m_Fn_F$ (as $(m(n+1))_F=(mn+m)_F=m_Fn_F+m_F$); and $n_F>0$ (as $1>0$ in $F$). If $m<n$ then
+\emph{Step 1: $\N$.} By induction on $n$: $(m+n)_F=m_F+n_F$ (as
+$(m+n+1)_F=(m+n)_F+1$) and
+$(mn)_F=m_Fn_F$ (as $(m(n+1))_F=(mn+m)_F=m_Fn_F+m_F$); and $n_F>0$ (as $1>0$ in
+$F$). If $m<n$ then
 $n-m\in\N$ (\cref{real-numbers:lem:naturals}), so $n_F=m_F+(n-m)_F>m_F$.
 
-\emph{Step 2: $\Z$.} For $a,b\in\Z$, $(a+b)_F=a_F+b_F$ and $(ab)_F=a_Fb_F$. When $a,b\in\N$ this is
+\emph{Step 2: $\Z$.} For $a,b\in\Z$, $(a+b)_F=a_F+b_F$ and $(ab)_F=a_Fb_F$. When
+$a,b\in\N$ this is
 Step~1; when one of them is $0$ it is clear. For the other cases let
 $a,c\in\N$. Mixed signs: if $a>c$, Step~1 gives $(a-c)_F+c_F=a_F$, so
 $(a+(-c))_F=(a-c)_F=a_F-c_F=a_F+(-c)_F$; if $a=c$, both sides are $0$; if
@@ -513,11 +545,16 @@ $((-a)(-c))_F=(ac)_F=a_Fc_F=(-a_F)(-c_F)$, by the sign rules of
 \cref{real-numbers:prop:algebra}.
 Also $a<b$ implies $a_F<b_F$, since $b-a\in\N$ and $b_F-a_F=(b-a)_F>0$.
 
-\emph{Step 3: $\Q$.} For $m,p\in\Z$, $n,q\in\N$ we have $\frac mn=\frac pq$ iff $mq=np$, iff $m_Fq_F=n_Fp_F$
-(Step~2, and injectivity on $\Z$, which follows from order), iff $\frac{m_F}{n_F}=\frac{p_F}{q_F}$; so the map is well
-defined. Sums and products: $\frac mn+\frac pq=\frac{mq+np}{nq}$ is sent to $\frac{m_Fq_F+n_Fp_F}{n_Fq_F}
-=\frac{m_F}{n_F}+\frac{p_F}{q_F}$, and similarly for $\frac{mp}{nq}$. Order: $\frac mn<\frac pq$ iff $mq<np$ iff
-$m_Fq_F<n_Fp_F$ iff $\frac{m_F}{n_F}<\frac{p_F}{q_F}$, because $n_F,q_F>0$. An order-preserving map is injective.
+\emph{Step 3: $\Q$.} For $m,p\in\Z$, $n,q\in\N$ we have $\frac mn=\frac pq$ iff
+$mq=np$, iff $m_Fq_F=n_Fp_F$
+(Step~2, and injectivity on $\Z$, which follows from order), iff
+$\frac{m_F}{n_F}=\frac{p_F}{q_F}$; so the map is well
+defined. Sums and products: $\frac mn+\frac pq=\frac{mq+np}{nq}$ is sent to
+$\frac{m_Fq_F+n_Fp_F}{n_Fq_F}
+=\frac{m_F}{n_F}+\frac{p_F}{q_F}$, and similarly for $\frac{mp}{nq}$. Order:
+$\frac mn<\frac pq$ iff $mq<np$ iff
+$m_Fq_F<n_Fp_F$ iff $\frac{m_F}{n_F}<\frac{p_F}{q_F}$, because $n_F,q_F>0$. An
+order-preserving map is injective.
 \end{proof}
 
 The proofs of \cref{real-numbers:thm:archimedes,real-numbers:thm:density}
@@ -555,7 +592,8 @@ $\psi(x)=\psi(y)$ or $\psi(y)<\psi(x)$), so $x<y$ by trichotomy.
 \emph{Step 3: $\psi$ is onto.} Let $A$ be a cut. The set $\{a_F: a\in A\}$ is
 non-empty and bounded above in $F$ by $b_F$ for any $b\notin A$; let $x$ be its
 supremum in $F$. If $q\in A$, choose $a\in A$ with $a>q$; then
-$q_F<a_F\le x$, so $q\in\psi(x)$. If $q\in\psi(x)$, then $q_F<x$, so $q_F$ is not
+$q_F<a_F\le x$, so $q\in\psi(x)$. If $q\in\psi(x)$, then $q_F<x$, so $q_F$ is
+not
 an upper bound, and $q_F<a_F$ for some $a\in A$; hence $q<a$ and $q\in A$. So
 $\psi(x)=A$.
 
@@ -564,17 +602,24 @@ $\psi(x)+\psi(y)\subseteq\psi(x+y)$. Conversely, let $p_F<x+y$. Then
 $p_F-y<x$, and density gives $q$ with $p_F-y<q_F<x$. Put $r=p-q$; then
 $r_F=p_F-q_F<y$. So $p=q+r$ with $q\in\psi(x)$, $r\in\psi(y)$.
 
-\emph{Step 5: products.} First, $\psi(0)=\{q:q_F<0\}=\{q:q<0\}=O$, so by Step~2, $\psi(x)>O$ when
+\emph{Step 5: products.} First, $\psi(0)=\{q:q_F<0\}=\{q:q<0\}=O$, so by Step~2,
+$\psi(x)>O$ when
 $x>0$. Let $x,y>0$.
 \begin{itemize}
-  \item $\psi(x)\psi(y)\subseteq\psi(xy)$: if $p<ab$ with positive $a\in\psi(x)$, $b\in\psi(y)$, then
+  \item $\psi(x)\psi(y)\subseteq\psi(xy)$: if $p<ab$ with positive
+  $a\in\psi(x)$, $b\in\psi(y)$, then
         $p_F<a_Fb_F<xy$, so $p\in\psi(xy)$.
-  \item $\psi(xy)\subseteq\psi(x)\psi(y)$: rationals $p\le0$ lie in the positive cut $\psi(x)\psi(y)$. If
-        $p\in\psi(xy)$ and $p>0$, then $0<\frac{p_F}y<x$, and density gives $q$ with $\frac{p_F}y<q_F<x$; so $q>0$.
-        Put $r=\frac pq>0$; then $r_F=\frac{p_F}{q_F}<y$, so $r\in\psi(y)$. Since $\psi(x)$ has no largest
-        element, some $q'\in\psi(x)$ has $q'>q$, and $p=qr<q'r$ with $q'\in\psi(x)$, $r\in\psi(y)$ positive.
+  \item $\psi(xy)\subseteq\psi(x)\psi(y)$: rationals $p\le0$ lie in the positive
+  cut $\psi(x)\psi(y)$. If
+        $p\in\psi(xy)$ and $p>0$, then $0<\frac{p_F}y<x$, and density gives $q$
+        with $\frac{p_F}y<q_F<x$; so $q>0$.
+        Put $r=\frac pq>0$; then $r_F=\frac{p_F}{q_F}<y$, so $r\in\psi(y)$.
+        Since $\psi(x)$ has no largest
+        element, some $q'\in\psi(x)$ has $q'>q$, and $p=qr<q'r$ with
+        $q'\in\psi(x)$, $r\in\psi(y)$ positive.
 \end{itemize}
-Other signs: Step~4 gives $\psi(x)+\psi(-x)=\psi(0)=O$, so $\psi(-x)=-\psi(x)$, and products with $0$ are
+Other signs: Step~4 gives $\psi(x)+\psi(-x)=\psi(0)=O$, so $\psi(-x)=-\psi(x)$,
+and products with $0$ are
 $O$ on both sides. If, say, $x<0<y$, then by the positive case and
 Step~2 of \cref{construction:prop:signs},
 $\psi(xy)=-\psi((-x)y)=-\bigl(\psi(-x)\psi(y)\bigr)=-\bigl((-\psi(x))\psi(y)\bigr)=\psi(x)\psi(y)$; the case $x,y<0$ is
