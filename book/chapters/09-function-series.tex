@@ -262,6 +262,8 @@ uniformly (and absolutely) on $A$.
 For $n>m$ and all $x$,
 $\abs{f_{m+1}(x)+\dots+f_n(x)}\le M_{m+1}+\dots+M_n$, which is small for $m$ large by the
 Cauchy criterion for $\sum M_n$. Apply \cref{function-series:thm:cauchy}.
+For each $x\in A$, $\sum\abs{f_n(x)}$ converges by comparison with $\sum M_n$
+(\cref{series:thm:comparison}).
 \end{proof}
 
 % =====================================================================
@@ -284,7 +286,8 @@ and its sum is continuous on $(-R,R)$.
 \emph{Step 1: root test.} For $x=0$ the series reduces to $a_0$. Let
 $x\ne0$; then
 $\limsup\abs{a_nx^n}^{1/n}=\abs x\limsup\abs{a_n}^{1/n}=\frac{\abs x}R$
-(with $\abs x\cdot\infty=\infty$ and $\frac{\abs x}0=\infty$). By
+by \cref{sequences:lem:limsup-scaling} (with $\abs x\cdot\infty=\infty$ and
+$\frac{\abs x}0=\infty$). By
 \cref{series:thm:root}, the series converges absolutely if $\abs x<R$ and
 diverges if $\abs x>R$.
 
@@ -328,10 +331,23 @@ is $C^\infty$ on $(-R,R)$ and $a_n=\frac{f^{(n)}(0)}{n!}$.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: same radius.} For $x\ne0$, $\sum na_nx^{n-1}$ converges if and only if
-$\sum na_nx^n$ does. Since $n^{1/n}\to1$ (\cref{sequences:prop:standard}), for every
-$\eta\in(0,1)$ we have $(1-\eta)\abs{a_n}^{1/n}\le\abs{na_n}^{1/n}\le(1+\eta)\abs{a_n}^{1/n}$ for large
-$n$, so the two $\limsup$s agree.
+\emph{Step 1: same radius.} Let $R'$ be the radius of $\sum na_nx^n$. If
+$\abs x<R$, choose $r$ with $\abs x<r<R$; then
+$\abs{na_nx^n}=\abs{a_n}r^n\cdot n(\frac{\abs x}r)^n\le\abs{a_n}r^n$ for large
+$n$, since $n(\frac{\abs x}r)^n\to0$ (\cref{sequences:prop:standard}(iv)),
+and $\sum\abs{a_n}r^n$ converges (\cref{function-series:thm:radius}); so
+$\sum na_nx^n$ converges by comparison (\cref{series:thm:comparison}). If
+$\abs x>R$ and $\sum na_nx^n$ converged, then $na_nx^n\to0$
+(\cref{series:thm:term-test}); for $R<\abs y<\abs x$ we would have
+$\abs{a_ny^n}=\frac{\abs{na_nx^n}}n(\frac{\abs y}{\abs x})^n\le
+(\frac{\abs y}{\abs x})^n$ for large $n$, so $\sum a_ny^n$ would converge,
+contradicting \cref{function-series:thm:radius}. So $\sum na_nx^n$
+converges for $\abs x<R$ and diverges for $\abs x>R$. By
+\cref{function-series:thm:radius} applied to it, $R'<R$ is impossible (take
+$R'<\abs x<R$), and so is $R'>R$; hence $R'=R$. Finally, for $x\ne0$,
+$\sum na_nx^{n-1}$ converges if and only if $\sum na_nx^n$ does (multiply
+the partial sums by $x$ or $\frac1x$), so the derived series converges for
+$\abs x<R$ and diverges for $\abs x>R$: its radius is $R$ as well.
 
 \emph{Step 2: differentiate.} Let $\abs{x_0}<r<R$. On $[-r,r]$ the derived series
 converges uniformly (\cref{function-series:thm:radius}), and the original
@@ -367,6 +383,24 @@ $b_k=x^k$ decrease, so by Step~1 $\abs{\sum_{k=m+1}^na_kx^k}\le\eps x^{m+1}\le\e
 \emph{Step 3.} By \cref{function-series:thm:cauchy} the convergence is uniform
 on $[0,1]$, so the sum is continuous there
 (\cref{function-series:thm:continuity}), in particular at $1$.
+\end{proof}
+
+\begin{corollary}[Abel's theorem at $\pm R$]
+\label{function-series:cor:abel}
+Let $\sum a_nx^n$ have radius $R\in(0,\infty)$. If $\sum a_nR^n$ converges,
+then $\sum a_nx^n$ converges uniformly on $[0,R]$, and its sum is continuous
+on $(-R,R]$. If $\sum a_n(-R)^n$ converges, the same holds on $[-R,0]$ and
+$[-R,R)$.
+\end{corollary}
+
+\begin{proof}
+Let $b_n=a_nR^n$. By \cref{function-series:thm:abel}, $\sum b_nt^n$
+converges uniformly for $t\in[0,1]$; with $t=\frac xR$, this is the uniform
+convergence of $\sum a_nx^n$ on $[0,R]$, and the sum is continuous on
+$[0,R]$ (\cref{function-series:thm:continuity}). It is continuous on
+$(-R,R)$ (\cref{function-series:thm:radius}), hence at every point of
+$(-R,R]$: at $R$ by continuity on $[0,R]$, a set of which $R$ is the
+right end. At $-R$, use $b_n=a_n(-R)^n$ and $t=-\frac xR$.
 \end{proof}
 
 \begin{example}[The alternating harmonic series again]
@@ -1082,7 +1116,7 @@ integrates uniform limits.
   \item The $M$-test gives uniform convergence of series. A power series
         converges on $(-R,R)$, $R=1/\limsup\abs{a_n}^{1/n}$, uniformly on smaller
         intervals, is $C^\infty$ there, and is continuous up to an endpoint where
-        it converges (Abel).
+        it converges (Abel, \cref{function-series:cor:abel}).
   \item Bernstein polynomials converge uniformly to any continuous function
         on $[0,1]$ (Weierstrass).
   \item $\sum_{n=0}^\infty(\frac34)^n\phi(4^nx)$

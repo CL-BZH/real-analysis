@@ -59,7 +59,7 @@ Let $f$ be continuous and strictly monotone on an interval $I$ with more than
 one point, and differentiable at $c\in I$ with $f'(c)\ne0$. Then $f^{-1}$ is
 differentiable at $d=f(c)$, and $(f^{-1})'(d)=\frac1{f'(c)}$. Hence
 $(x^r)'=rx^{r-1}$ on $(0,\infty)$ for rational $r$
-(\exr{derivative:exr:rational-powers}).
+(\bk{derivative:prop:rational-powers}).
 \end{essthm}
 
 \esssection{The mean value theorem}
@@ -233,8 +233,8 @@ differentiable function is a global minimum.
   \item \exr{derivative:exr:definition}: derivatives of $\sqrt x$, $\frac1x$
         and $x\abs x$ from the definition; $(x\abs x)'=2\abs x$ is not
         differentiable at $0$ (\stars{3}).
-  \item \exr{derivative:exr:rational-powers}: $(x^r)'=rx^{r-1}$ on $(0,\infty)$
-        for rational $r$ (\stars{2}).
+  \item \exr{derivative:exr:rational-powers}: the derivative of
+        $\sqrt[3]{x^2+1}$ by the chain rule and rational powers (\stars{1}).
   \item \exr{derivative:exr:one-point}: with Dirichlet's function $D=1$ on $\Q$,
         $0$ elsewhere, $x^2D(x)$ is differentiable at $0$ only (\stars{1}).
   \item \exr{derivative:exr:lipschitz}: a differentiable $f$ on an interval is
@@ -260,8 +260,8 @@ differentiable function is a global minimum.
         L2(y-x)^2$; gradient steps $x-\frac1Lf'(x)$ decrease $f$ by at least
         $\frac1{2L}f'(x)^2$; if $f$ is bounded below, the iterates have $\sum
         f'(x_k)^2<\infty$, so $f'(x_k)\to0$ (\stars{2}).
-  \item \exr{derivative:exr:ode}: for differentiable $f\colon\R\to\R$, $f'=f$
-        and $f(0)=0$ force $f=0$, so the solution of $f'=f$, $f(0)=1$ is
-        unique (\stars{2}).
+  \item \exr{derivative:exr:ode}: for differentiable $f\colon\R\to\R$,
+        $f'=2f$ and $f(0)=0$ force $f=0$, as in \bk{derivative:prop:ode}
+        (\stars{2}).
 \end{tight}
 \end{essexercises}

@@ -877,6 +877,21 @@ $x_k\le u_k\le u_N<M$ for $k\ge N$; conversely, if $x_k<M$ for all
 $k\ge N$, then $u_N\le M$, and $u_n\le M$ for $n\ge N$ as $(u_n)$
 decreases.
 
+\begin{lemma}[Scaling a $\limsup$]
+\label{sequences:lem:limsup-scaling}
+Let $x_n\ge0$ for all $n$ and $c>0$. Then $\limsup cx_n=c\limsup x_n$ in
+$[0,\infty]$, with $c\cdot\infty=\infty$.
+\end{lemma}
+
+\begin{proof}
+A number $b$ is an upper bound of $\{x_k:k\ge n\}$ if and only if $cb$ is
+an upper bound of $\{cx_k:k\ge n\}$, so $\sup_{k\ge n}cx_k=cu_n$ when the
+first supremum is finite. If $(x_n)$ is not bounded above, neither is
+$(cx_n)$, and both sides are $\infty$. Otherwise $u_n\ge0$, so $(u_n)$ is
+bounded below, $\limsup x_n=\lim u_n$, and
+$\limsup cx_n=\lim cu_n=c\lim u_n$ (\cref{sequences:thm:algebra}).
+\end{proof}
+
 % =====================================================================
 \section{Cauchy sequences}
 \label{sequences:sec:cauchy}

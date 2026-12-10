@@ -9,9 +9,12 @@ $\norm{f_n}_\infty\le\frac1n$.
 (b) The limit is $0$ ($f_n(0)=0$, and for $x>0$, $f_n(x)\le\frac1{nx}$). Not uniform:
 $f_n(\frac1n)=\frac12$ for every $n$.
 
-(c) The limit is $0$, uniformly. The derivative $x^{n-1}\bigl(n-(n+1)x\bigr)$ vanishes at
-$x=\frac n{n+1}$, where the maximum is
-$\bigl(\frac n{n+1}\bigr)^n\frac1{n+1}\le\frac1{n+1}\to0$.
+(c) The limit is $0$, uniformly. The derivative $x^{n-1}\bigl(n-(n+1)x\bigr)$ is
+$\ge0$ on $[0,\frac n{n+1}]$ and $\le0$ on $[\frac n{n+1},1]$, so $f_n$
+increases, then decreases
+(Corollary~\ref*{book-derivative:cor:mvt}), and its maximum on $[0,1]$ is
+$f_n(\frac n{n+1})=\bigl(\frac n{n+1}\bigr)^n\frac1{n+1}\le\frac1{n+1}\to0$;
+also $f_n\ge0$.
 
 (d) The limit is $0$ on $[0,1)$, $\frac12$ at $1$ and $1$ on $(1,2]$. It is
 discontinuous, so the convergence of these continuous functions is not

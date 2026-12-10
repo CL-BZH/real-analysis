@@ -16,22 +16,13 @@ once, but not twice.
 
 % ---------------------------------------------------------------------
 \solution{derivative:exr:rational-powers}
-\emph{Step 1: negative integers.} For $n\in\N$, the quotient rule gives
-$(x^{-n})'=\frac{-nx^{n-1}}{x^{2n}}=-nx^{-n-1}$. With
-Example~\ref*{book-derivative:ex:powers}(i), and since for $p=0$ the function
-is constant with derivative $0$, $(x^p)'=px^{p-1}$ for all $p\in\Z$.
-
-\emph{Step 2: $q$-th roots.} For $q\in\N$, $t\mapsto t^q$ is continuous, strictly
-increasing on $(0,\infty)$, with derivative $qt^{q-1}\ne0$; its inverse is $x^{1/q}$.
-By Theorem~\ref*{book-derivative:thm:inverse},
+By Proposition~\ref*{book-derivative:prop:rational-powers},
+$(u^{1/3})'=\frac13u^{-2/3}$ on $(0,\infty)$, and $u=x^2+1\ge1>0$ is
+differentiable with $u'=2x$. By the chain rule
+(Theorem~\ref*{book-derivative:thm:chain}),
 \[
-  (x^{1/q})'=\frac1{q(x^{1/q})^{q-1}}=\frac1qx^{\frac1q-1}.
-\]
-\emph{Step 3: $x^{p/q}=(x^{1/q})^p$.} By the chain rule and the rules for rational
-exponents (Exercise~\ref*{book-real-numbers:exr:rational-powers}),
-\[
-  (x^{p/q})'=p\,(x^{1/q})^{p-1}\cdot\frac1qx^{\frac1q-1}
-  =\frac pq\,x^{\frac{p-1}q+\frac1q-1}=\frac pq\,x^{\frac pq-1}.
+  \bigl(\sqrt[3]{x^2+1}\bigr)'=\frac13(x^2+1)^{-2/3}\cdot2x
+  =\frac{2x}{3(x^2+1)^{2/3}}.
 \]
 
 % ---------------------------------------------------------------------
@@ -155,13 +146,12 @@ the series converges, and its terms tend to $0$.
 
 % ---------------------------------------------------------------------
 \solution{derivative:exr:ode}
-\emph{Step 1: near a zero.} Suppose $f(a)=0$. On $J=[a-\frac12,a+\frac12]$, $f$ is
-continuous, so $M=\max_J\abs f$ exists. For $x\in J$, the mean value theorem gives
-$f(x)=f(x)-f(a)=f'(\xi)(x-a)=f(\xi)(x-a)$ with $\xi\in J$, so $\abs{f(x)}\le\frac M2$.
+\emph{Step 1: near a zero.} Suppose $f(a)=0$. On $J=[a-\frac14,a+\frac14]$,
+$M=\max_J\abs f$ exists (Theorem~\ref*{book-continuity:thm:evt}). For $x\in
+J$, the mean value theorem gives $\xi\in J$ with
+$f(x)=f'(\xi)(x-a)=2f(\xi)(x-a)$, so $\abs{f(x)}\le2M\cdot\frac14=\frac M2$.
 Hence $M\le\frac M2$, $M=0$: $f=0$ on $J$.
 
-\emph{Step 2: spread.} By Step~1 with $a=0$, $f=0$ on $[-\frac12,\frac12]$. If $f=0$ on
-$[-\frac k2,\frac k2]$, then $f(\pm\frac k2)=0$ and Step~1 gives $f=0$ on
-$[-\frac{k+1}2,\frac{k+1}2]$. By induction $f=0$ on $\R$.
-
-\emph{Uniqueness.} $h=f-g$ satisfies $h'=h$ and $h(0)=0$, so $h=0$.
+\emph{Step 2: spread.} By Step~1 with $a=0$, $f=0$ on $[-\frac14,\frac14]$;
+if $f=0$ on $[-\frac k4,\frac k4]$, Step~1 at $\pm\frac k4$ gives $f=0$ on
+$[-\frac{k+1}4,\frac{k+1}4]$. By induction $f=0$ on $\R$.

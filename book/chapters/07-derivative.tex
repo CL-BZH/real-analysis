@@ -117,7 +117,9 @@ Let $f,g$ be differentiable at $c$. Then
 \end{theorem}
 
 \begin{proof}
-(i) Add the difference quotients. (ii) Write
+(i) The difference quotient of $f+g$ is the sum of those of $f$ and $g$,
+and that of $kf$ is $k$ times that of $f$; let $x\to c$
+(\cref{continuity:cor:algebra}). (ii) Write
 \[
   \frac{f(x)g(x)-f(c)g(c)}{x-c}=f(x)\frac{g(x)-g(c)}{x-c}+g(c)\frac{f(x)-f(c)}{x-c}
 \]
@@ -181,6 +183,32 @@ too). Putting $x=g(y)$: $y-d=\varphi(g(y))(g(y)-c)$, so
 \emph{Step 3.} The factor $\frac1{\varphi\circ g}$ is continuous at $d$ (composition and
 quotient of functions continuous there, with non-zero denominator), with value
 $\frac1{f'(c)}$. Apply \cref{derivative:lem:caratheodory}.
+\end{proof}
+
+\begin{proposition}[Derivatives of rational powers]
+\label{derivative:prop:rational-powers}
+For every rational $r$, $x\mapsto x^r$ is differentiable on $(0,\infty)$,
+with $(x^r)'=rx^{r-1}$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: integers.} For $n\in\N$, $(x^n)'=nx^{n-1}$
+(\cref{derivative:ex:powers}(i)); the quotient rule gives
+$(x^{-n})'=\frac{-nx^{n-1}}{x^{2n}}=-nx^{-n-1}$; and for $r=0$ the function is
+constant, with derivative $0$. So $(x^p)'=px^{p-1}$ for all $p\in\Z$.
+
+\emph{Step 2: $q$-th roots.} For $q\in\N$, $t\mapsto t^q$ is continuous and
+strictly increasing on $(0,\infty)$, with derivative $qt^{q-1}\ne0$; its
+inverse is $x\mapsto x^{1/q}$. By \cref{derivative:thm:inverse},
+$(x^{1/q})'=\frac1{q(x^{1/q})^{q-1}}=\frac1qx^{\frac1q-1}$, by the laws of
+rational powers (\cref{real-numbers:prop:rational-powers}).
+
+\emph{Step 3: $x^{p/q}=(x^{1/q})^p$.} By the chain rule
+(\cref{derivative:thm:chain}) and \cref{real-numbers:prop:rational-powers},
+\[
+  (x^{p/q})'=p\,(x^{1/q})^{p-1}\cdot\frac1qx^{\frac1q-1}
+  =\frac pq\,x^{\frac{p-1}q+\frac1q-1}=\frac pq\,x^{\frac pq-1}.\qedhere
+\]
 \end{proof}
 
 % =====================================================================
@@ -271,6 +299,28 @@ $f(y)-f(x)=f'(\xi)(y-x)$ for some $\xi\in(x,y)$. Read off the sign or the size o
 $f'(\xi)$.
 \end{proof}
 
+\begin{proposition}[Uniqueness for $f'=f$]
+\label{derivative:prop:ode}
+Let $f\colon\R\to\R$ be differentiable with $f'=f$ and $f(0)=0$. Then
+$f=0$. Consequently, two differentiable functions $f,g\colon\R\to\R$ with
+$f'=f$, $g'=g$ and $f(0)=g(0)$ are equal.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: near a zero.} Suppose $f(a)=0$. On $J=[a-\frac12,a+\frac12]$,
+$f$ is continuous (\cref{derivative:cor:continuous}), so $M=\max_J\abs f$
+exists (\cref{continuity:thm:evt}). For $x\in J$, the mean value theorem
+gives $\xi$ between $a$ and $x$, so in $J$, with
+$f(x)=f(x)-f(a)=f'(\xi)(x-a)=f(\xi)(x-a)$; so $\abs{f(x)}\le
+M\abs{x-a}\le\frac M2$. Hence $M\le\frac M2$, so $M=0$: $f=0$ on $J$.
+
+\emph{Step 2: spread.} By Step~1 with $a=0$, $f=0$ on $[-\frac12,\frac12]$. If
+$f=0$ on $[-\frac k2,\frac k2]$, then $f(\pm\frac k2)=0$ and Step~1 gives $f=0$
+on $[-\frac{k+1}2,\frac{k+1}2]$. By induction $f=0$ on $\R$.
+
+\emph{Uniqueness.} $h=f-g$ satisfies $h'=h$ and $h(0)=0$, so $h=0$.
+\end{proof}
+
 \begin{theorem}[Cauchy's mean value theorem]
 \label{derivative:thm:cauchy-mvt}
 Let $f,g$ be continuous on $[a,b]$ and differentiable on $(a,b)$. Then for some
@@ -337,6 +387,13 @@ $\frac{f(x)}{g(x)}=\frac{f'(c_x)}{g'(c_x)}$.
 \emph{Step 3: the limit.} Given $\eps>0$, choose $\delta$ with
 $\abs{\frac{f'(t)}{g'(t)}-L}<\eps$ for $a<t<a+\delta$. If $a<x<a+\delta$, then $a<c_x<x<a+\delta$, so
 $\abs{\frac{f(x)}{g(x)}-L}<\eps$.
+
+\emph{Step 4: other sides.} For a left-hand limit at $b$, with $f,g$
+continuous on $(a,b]$, apply Steps~1--3 to $\tilde f(x)=f(-x)$ and
+$\tilde g(x)=g(-x)$ on $[-b,-a)$: by the chain rule $\tilde f'(x)=-f'(-x)$
+and $\tilde g'(x)=-g'(-x)$, so $\frac{\tilde f'}{\tilde g'}(x)=
+\frac{f'}{g'}(-x)\to L$ as $x\to-b^+$. Two-sided limits at an interior
+point then follow from \cref{continuity:lem:two-sided}.
 \end{proof}
 
 \begin{example}[Using the rule]
@@ -424,9 +481,11 @@ $(t-x_0)^{n+1}$ is $(n+1)!$, so $0=g^{(n+1)}(c)=f^{(n+1)}(c)-(n+1)!M$.
   \legend{$1/(1+x^2)$,$P_2$,$P_4$,$P_8$}
 \end{axis}
 \end{tikzpicture}
-\caption{Taylor polynomials of $\frac1{1+x^2}$ at $0$. They improve for $\abs x<1$
-and get worse for $\abs x>1$, although the function is perfectly smooth: the
-remainder in Taylor's theorem need not tend to $0$.}
+\caption{Taylor polynomials of $\frac1{1+x^2}$ at $0$, the partial sums of
+the geometric series $\sum(-x^2)^k$. They improve for $\abs x<1$, where the
+series converges, and get worse for $\abs x>1$, where it diverges
+(\cref{series:prop:geometric}), although the function is perfectly smooth:
+the remainder in Taylor's theorem need not tend to $0$.}
 \label{derivative:fig:taylor}
 \end{figure}
 
@@ -469,9 +528,13 @@ $z-x>0$ and rearranging gives each of
   (z-x)\bigl(f(y)-f(x)\bigr)\le(y-x)\bigl(f(z)-f(x)\bigr),\qquad
   (z-y)\bigl(f(y)-f(x)\bigr)\le(y-x)\bigl(f(z)-f(y)\bigr),
 \]
-which are $s(x,y)\le s(x,z)$ and $s(x,y)\le s(y,z)$; the remaining inequality
-$s(x,z)\le s(y,z)$ is obtained in the same way. All are rearrangements of one
-another.
+which are $s(x,y)\le s(x,z)$ and $s(x,y)\le s(y,z)$. Subtracting
+$(z-x)f(z)$ from both sides of $(z-x)f(y)\le(z-y)f(x)+(y-x)f(z)$ (the
+convexity inequality times $z-x$) gives
+\[
+  (z-y)\bigl(f(z)-f(x)\bigr)\le(z-x)\bigl(f(z)-f(y)\bigr),
+\]
+which is $s(x,z)\le s(y,z)$. All are rearrangements of one another.
 
 Conversely, assume the first inequality for all $x<y<z$ in $I$, and let
 $u,v\in I$, $t\in[0,1]$. If $t\in\{0,1\}$ or $u=v$, the convexity inequality
@@ -591,8 +654,8 @@ $f'$ is differentiable.
 
 \begin{exercise}[Rational powers]
 \label{derivative:exr:rational-powers}
-Using \cref{derivative:thm:inverse,derivative:thm:chain}, show that
-$(x^r)'=rx^{r-1}$ on $(0,\infty)$ for every rational $r$.
+Show that $x\mapsto\sqrt[3]{x^2+1}$ is differentiable on $\R$ and compute
+its derivative.
 \end{exercise}
 
 \begin{exercise}[Differentiable at one point only]
@@ -656,8 +719,7 @@ $\sum_kf'(x_k)^2<\infty$, so $f'(x_k)\to0$.
 
 \begin{exercise}[A differential equation]
 \label{derivative:exr:ode}
-Let $f\colon\R\to\R$ be differentiable with $f'=f$ and $f(0)=0$. Show that $f=0$.
-\hint{on $[-\frac12,\frac12]$, let $M=\max\abs f$ and use the mean value theorem to show
-$M\le\frac M2$; then move the base point.} Deduce that two differentiable
-functions with $f'=f$, $g'=g$ and $f(0)=g(0)$ coincide.
+Let $f\colon\R\to\R$ be differentiable with $f'=2f$ and $f(0)=0$. Show
+that $f=0$. \hint{adapt the proof of \cref{derivative:prop:ode} with
+intervals of length $\frac12$ instead of $1$.}
 \end{exercise}

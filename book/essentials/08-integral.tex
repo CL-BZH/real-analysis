@@ -41,7 +41,8 @@ $\Lsum(f,P)\le\int_a^bf\le\Usum(f,P)$ for every $P$.
 \end{essthm}
 
 \begin{essex}[3]{Dirichlet's function is not integrable}{integral:ex:dirichlet}
-For Dirichlet's function $D=\ind_\Q$ on $[0,1]$, every subinterval of every
+For Dirichlet's function $D$, equal to $1$ on $\Q$ and $0$ elsewhere, on
+$[0,1]$, every subinterval of every
 partition $P$ of $[0,1]$ contains rationals and irrationals:
 $\Lsum(D,P)=0$ and $\Usum(D,P)=1$ for every $P$, so $D$ is not Riemann
 integrable on $[0,1]$.
@@ -95,7 +96,8 @@ integrable on $[a,b]$.
 \end{essthm}
 
 \begin{essproof}[2]{Oscillation of $f^2$; polarisation}{integral:prop:products}
-Let $f,g\in\Riem[a,b]$. \emph{Step 1.} If $\abs f\le M$, then
+The setting is that of \bk{integral:prop:products}: $f,g\in\Riem[a,b]$.
+\emph{Step 1.} If $\abs f\le M$, then
 $\abs{f(x)^2-f(y)^2}\le2M\abs{f(x)-f(y)}$, so on each subinterval the
 oscillation of $f^2$ is at most $2M$ times that of $f$
 (\bk{integral:lem:oscillation}), and
@@ -113,7 +115,8 @@ numbers.
 \end{essthm}
 
 \begin{essproof}[3]{A non-negative quadratic in $t$}{integral:thm:cauchy-schwarz}
-Let $f,g\in\Riem[a,b]$. \emph{Step 1.} With $A=\int f^2$, $B=\int fg$,
+The setting is that of \bk{integral:thm:cauchy-schwarz}: $f,g\in\Riem[a,b]$.
+\emph{Step 1.} With $A=\int f^2$, $B=\int fg$,
 $C=\int g^2\ge0$, $0\le\int(f+tg)^2=A+2Bt+Ct^2$ for every $t\in\R$.
 \emph{Step 2.} If $C>0$, $t=-\frac BC$ gives $A-\frac{B^2}C\ge0$, that is
 $B^2\le AC$. If $C=0$, then $A+2Bt\ge0$ for every $t$ forces $B=0$, so
@@ -130,7 +133,8 @@ $\int_a^bf=F(b)-F(a)$.
 \end{essthm}
 
 \begin{essproof}[3]{Telescope and apply the mean value theorem}{integral:thm:ftc1}
-For any partition, $F(b)-F(a)=\sum_k(F(x_k)-F(x_{k-1}))=\sum_kf(t_k)\Delta x_k$
+The setting is that of \bk{integral:thm:ftc1}. For any partition,
+$F(b)-F(a)=\sum_k(F(x_k)-F(x_{k-1}))=\sum_kf(t_k)\Delta x_k$
 with $t_k\in I_k$ (mean value theorem), so $\Lsum(f,P)\le F(b)-F(a)\le\Usum(f,
 P)$ for every $P$; hence it equals $\int_a^bf$.
 \end{essproof}
@@ -249,8 +253,9 @@ $[1,\infty)$ also converges conditionally (\exr{elementary:exr:sinc}).
 
 \begin{essdef}[3]{Measure zero}{integral:def:measure-zero}
 A set $A\subseteq\R$ has measure zero if for every $\eps>0$ it is covered by a
-sequence of open intervals of total length $<\eps$. Countable sets, countable
-unions of sets of measure zero, and the Cantor set have measure zero
+sequence of bounded open intervals of total length $<\eps$. Subsets of sets
+of measure zero, countable sets, countable unions of sets of measure zero,
+and the Cantor set have measure zero
 (\bk{integral:prop:measure-zero}); intervals $[a,b]$ with $a<b$ do not
 (\exr{integral:exr:interval-measure}).
 \end{essdef}

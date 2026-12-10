@@ -188,7 +188,9 @@ $f$ be increasing on an interval $I$ and $c\in I$. Then $f(c^-)=\sup_{x<c}
 f(x)$ exists if $c$ is not the left endpoint, $f(c^+)=\inf_{x>c}f(x)$ exists
 if $c$ is not the right endpoint, $f(c^-)\le f(c)\le f(c^+)$, and $f$ is
 continuous at $c$ if and only if the one-sided limits that exist equal $f(c)$.
-Its discontinuities are jumps.
+Its discontinuities are jumps. At an end of $I$ (possibly $\pm\infty$) that
+does not belong to $I$, $f$ tends to $\sup_If$ at the right and to $\inf_If$
+at the left, finite or infinite (\bk{continuity:prop:monotone-ends}).
 \end{essthm}
 
 \begin{essthm}[2]{Discontinuities of monotone functions}{continuity:thm:monotone-countable}
@@ -211,11 +213,11 @@ $[0,\infty)$ (\bk{continuity:ex:roots-continuous}).
 \esssection{Oscillation}
 
 \begin{essdef}[1]{Oscillation}{continuity:def:oscillation}
-For $f\colon\R\to\R$ and $c\in\R$, the oscillation of $f$ at $c$ is
-$\osc_f(c)=\inf_{\delta>0}\sup\{\abs{f(x)-f(y)}:x,y\in(c-
-\delta,c+\delta)\}$. Then $f$ is continuous at $c$ if and only if $\osc_f(c)=0$,
-and $\{c:\osc_f(c)\ge\alpha\}$ is closed for every $\alpha>0$
-(\bk{continuity:prop:oscillation}).
+For $f\colon A\to\R$ and $c\in A$, the oscillation of $f$ at $c$ is
+$\osc_f(c)=\inf_{\delta>0}\sup\{\abs{f(x)-f(y)}:x,y\in A,\ \abs{x-c}<\delta,\
+\abs{y-c}<\delta\}$. Then $f$ is continuous at $c$ if and only if
+$\osc_f(c)=0$, and, if $A$ is closed, $\{c\in A:\osc_f(c)\ge\alpha\}$ is closed
+for every $\alpha>0$ (\bk{continuity:prop:oscillation}).
 \end{essdef}
 
 \begin{essthm}[1]{No function is continuous exactly at the rationals}{continuity:thm:discontinuity-set}

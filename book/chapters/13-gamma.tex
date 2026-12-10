@@ -42,8 +42,8 @@ positive.
 \begin{proof}
 \emph{Step 1: monotone limits.} The integrand is positive and continuous on
 $(0,\infty)$, so $\int_\eps^1$ increases as $\eps$ decreases and $\int_1^R$
-increases with $R$. An increasing bounded function has a limit (the argument
-of \cref{sequences:thm:monotone}, with $\eps$ or $R$ in place of $n$), so it
+increases with $R$. A bounded monotone function has a limit at each end
+(\cref{continuity:prop:monotone-ends}), so it
 suffices to bound both integrals.
 
 \emph{Step 2: near $0$.} On $(0,1]$,
@@ -184,10 +184,14 @@ $\frac{\int fg}{AB}\le\frac1p+\frac1q=1$.
   \le\Bigl(\int_\alpha^\beta
   f^p\Bigr)^{1/p}\Bigl(\int_\alpha^\beta g^q\Bigr)^{1/q},
 \]
-since $\int_c^df^p$ increases as $[c,d]$ grows ($f^p\ge0$). The left side
-also increases as $c$ decreases and $d$ increases, and is bounded, so it has
-a limit as $c\to\alpha^+$ and $d\to\beta^-$ (the argument of
-\cref{sequences:thm:monotone}), which satisfies the same bound.
+since $\int_c^df^p$ increases as $[c,d]$ grows ($f^p\ge0$). Fix
+$m\in(\alpha,\beta)$. Taking $c=m$, the function $d\mapsto\int_m^dfg$ is
+increasing ($fg\ge0$) and bounded by the right side $R$, so it has a
+limit as $d\to\beta^-$; taking $d=m$, $c\mapsto\int_c^mfg$ is decreasing
+and bounded by $R$, so it has a limit as $c\to\alpha^+$
+(\cref{continuity:prop:monotone-ends}). So the improper integral of $fg$ on
+$(\alpha,\beta)$ converges, and letting $c\to\alpha^+$ and then
+$d\to\beta^-$ in $\int_c^dfg=\int_c^mfg+\int_m^dfg\le R$ gives the bound.
 \end{proof}
 
 \begin{theorem}[$\Gamma$ is log-convex]

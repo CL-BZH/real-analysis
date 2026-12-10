@@ -746,6 +746,43 @@ inequalities $f(c^-)\le f(c)\le f(c^+)$ show that both equal $f(c)$ if and only
 if $f(c^-)=f(c^+)$.
 \end{proof}
 
+At an end of the interval that does not belong to it, possibly at
+$\pm\infty$, the same argument gives a limit in $\R$ or an infinite limit.
+
+\begin{proposition}[Monotone functions at the ends of an interval]
+\label{continuity:prop:monotone-ends}
+Let $f$ be increasing on an interval $I$.
+\begin{enumerate}
+  \item If $I$ is not bounded above and $s=\sup_If<\infty$, then
+        $\lim_{x\to\infty}f(x)=s$. If $\sup_If=\infty$, then for every $M$
+        there is $x_0\in I$ with $f(x)>M$ for all $x\in I$, $x>x_0$.
+  \item If $b=\sup I$ is finite, $b\notin I$, and $I$ has more than one
+        point, then $\lim_{x\to b^-}f(x)=\sup_If$ if this supremum is
+        finite, and $\lim_{x\to b^-}f(x)=\infty$ otherwise.
+  \item Symmetrically, at the left end $a=\inf I\notin I$ (finite or
+        $-\infty$), $f$ tends to $\inf_If$, finite or $-\infty$.
+\end{enumerate}
+For $f$ decreasing, apply this to $-f$: the roles of $\sup$ and $\inf$ are
+exchanged. In particular, a bounded monotone function has a limit in $\R$
+at each end of $I$ that does not belong to $I$.
+\end{proposition}
+
+\begin{proof}
+(i) Let $\eps>0$. Some $x_0\in I$ has $f(x_0)>s-\eps$, and for $x\in I$,
+$x>x_0$, $s-\eps<f(x_0)\le f(x)\le s$; so $M=x_0$ works. If
+$\sup_If=\infty$, for every $M$ some $x_0\in I$ has $f(x_0)>M$, and then
+$f(x)\ge f(x_0)>M$ for $x>x_0$.
+
+(ii) $I$ contains an interval $(b-r,b)$, so $b$ is a limit point of $I$
+and all points of $I$ are $<b$. If $s=\sup_If<\infty$ and $\eps>0$, some
+$x_0\in I$ has $f(x_0)>s-\eps$, and $\delta=b-x_0$ works as in (i). If
+$\sup_If=\infty$ and $M\in\R$, some $x_0$ has $f(x_0)>M$, and $f(x)>M$ for
+$0<b-x<b-x_0$.
+
+(iii) Apply (i) and (ii) to $x\mapsto-f(-x)$, which is increasing on
+$-I=\{-x:x\in I\}$, and whose supremum is $-\inf_If$.
+\end{proof}
+
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}
@@ -847,10 +884,10 @@ measuring the size of a discontinuity.
 
 \begin{definition}[Oscillation]
 \label{continuity:def:oscillation}
-For $f\colon\R\to\R$ and $c\in\R$, the \emph{oscillation} of $f$ at $c$ is
+For $f\colon A\to\R$ and $c\in A$, the \emph{oscillation} of $f$ at $c$ is
 \[
   \osc_f(c)=\inf_{\delta>0}\ \sup\{\abs{f(x)-f(y)}:x,y\in\ball
-  c\delta\}\in[0,\infty].
+  c\delta\cap A\}\in[0,\infty].
 \]
 \end{definition}
 
@@ -859,26 +896,27 @@ $\osc(0)=2$; for Dirichlet's function, $\osc=1$ everywhere.
 
 \begin{proposition}[Oscillation detects continuity]
 \label{continuity:prop:oscillation}
-$f$ is continuous at $c$ if and only if $\osc_f(c)=0$. For every $\alpha>0$ the
-set $D_\alpha=\{c:\osc_f(c)\ge\alpha\}$ is closed.
+Let $f\colon A\to\R$ and $c\in A$. Then $f$ is continuous at $c$ if and only
+if $\osc_f(c)=0$. If $A$ is closed, then for every $\alpha>0$ the set
+$D_\alpha=\{c\in A:\osc_f(c)\ge\alpha\}$ is closed.
 \end{proposition}
 
 \begin{proof}
-\emph{Continuity.} If $f$ is continuous at $c$ and $\eps>0$, choose $\delta$
-with
-$\abs{f(x)-f(c)}<\frac\eps2$ on $\ball c\delta$; then $\abs{f(x)-f(y)}<\eps$ for
-$x,y\in\ball c\delta$,
-so $\osc_f(c)\le\eps$. Conversely, if $\osc_f(c)=0$ and $\eps>0$, some $\delta$
-has
-$\abs{f(x)-f(y)}<\eps$ for $x,y\in\ball c\delta$; take $y=c$.
+Write $B_\delta(c)=\ball c\delta\cap A$.
 
-\emph{Closed.} We show that the complement is open. If $\osc_f(c)<\alpha$,
-choose $\delta$
-with $\sup\{\abs{f(x)-f(y)}:x,y\in\ball c\delta\}<\alpha$. For $c'\in\ball
-c\delta$, the ball
-$\ball{c'}{\delta'}$ with $\delta'=\delta-\abs{c'-c}$ lies inside $\ball
-c\delta$, so
-$\osc_f(c')<\alpha$ as well.
+\emph{Continuity.} If $f$ is continuous at $c$ and $\eps>0$, choose $\delta$
+with $\abs{f(x)-f(c)}<\frac\eps2$ on $B_\delta(c)$; then
+$\abs{f(x)-f(y)}<\eps$ for $x,y\in B_\delta(c)$, so $\osc_f(c)\le\eps$.
+Conversely, if $\osc_f(c)=0$ and $\eps>0$, some $\delta$ has
+$\abs{f(x)-f(y)}<\eps$ for $x,y\in B_\delta(c)$; take $y=c$.
+
+\emph{Closed.} Let $c_n\in D_\alpha$ with $c_n\to c$; by
+\cref{topology:prop:limit-point} it suffices to show $c\in D_\alpha$. Since
+$A$ is closed, $c\in A$. Suppose $\osc_f(c)<\alpha$, and choose $\delta$
+with $\sup\{\abs{f(x)-f(y)}:x,y\in B_\delta(c)\}<\alpha$. Take $n$ with
+$\abs{c_n-c}<\delta$; with $\delta'=\delta-\abs{c_n-c}>0$, the set
+$B_{\delta'}(c_n)$ lies inside $B_\delta(c)$, so $\osc_f(c_n)<\alpha$, a
+contradiction.
 \end{proof}
 
 \begin{theorem}[No function is continuous exactly at the rationals]

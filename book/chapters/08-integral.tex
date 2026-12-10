@@ -41,13 +41,15 @@ Throughout, $a<b$ and $f\colon[a,b]\to\R$ is bounded: $\abs{f}\le M$.
 \begin{definition}[Partition, lower and upper sums]
 \label{integral:def:darboux}
 A \emph{partition} of $[a,b]$ is a finite set $P=\{x_0,x_1,\dots,x_n\}$ with
-$a=x_0<x_1<\dots<x_n=b$. Write $I_k=[x_{k-1},x_k]$, $\Delta x_k=x_k-x_{k-1}$, and
+$a=x_0<x_1<\dots<x_n=b$. Write $I_k=[x_{k-1},x_k]$, $\Delta x_k=x_k-x_{k-1}$,
+and
 \[
   m_k=\inf_{I_k}f,\qquad M_k=\sup_{I_k}f .
 \]
 The \emph{lower} and \emph{upper sums} of $f$ for $P$ are
 \[
-  \Lsum(f,P)=\sum_{k=1}^nm_k\Delta x_k,\qquad \Usum(f,P)=\sum_{k=1}^nM_k\Delta x_k .
+  \Lsum(f,P)=\sum_{k=1}^nm_k\Delta x_k,\qquad \Usum(f,P)=\sum_{k=1}^nM_k\Delta
+  x_k .
 \]
 The \emph{mesh} of $P$ is $\max_k\Delta x_k$. A partition $Q\supseteq P$ is a
 \emph{refinement} of $P$.
@@ -90,20 +92,25 @@ integrable when it can be made arbitrarily small.}
 
 \begin{lemma}[Refinement]
 \label{integral:lem:refinement}
-If $Q$ refines $P$, then $\Lsum(f,P)\le\Lsum(f,Q)\le\Usum(f,Q)\le\Usum(f,P)$. For any two
+If $Q$ refines $P$, then $\Lsum(f,P)\le\Lsum(f,Q)\le\Usum(f,Q)\le\Usum(f,P)$.
+For any two
 partitions $P_1,P_2$, $\Lsum(f,P_1)\le\Usum(f,P_2)$.
 Hence $\sup_P\Lsum(f,P)$ and
 $\inf_P\Usum(f,P)$ are real numbers, and $\sup_P\Lsum(f,P)\le\inf_P\Usum(f,P)$.
 \end{lemma}
 
 \begin{proof}
-\emph{Step 1: one extra point.} Let $Q=P\cup\{y\}$ with $x_{k-1}<y<x_k$. The term
-$m_k\Delta x_k$ of $\Lsum(f,P)$ is replaced by $m'(y-x_{k-1})+m''(x_k-y)$, where $m',m''$ are
+\emph{Step 1: one extra point.} Let $Q=P\cup\{y\}$ with $x_{k-1}<y<x_k$. The
+term
+$m_k\Delta x_k$ of $\Lsum(f,P)$ is replaced by $m'(y-x_{k-1})+m''(x_k-y)$, where
+$m',m''$ are
 the infima over the two halves; both are $\ge m_k$ (infimum over a smaller set).
-So $\Lsum(f,P)\le\Lsum(f,Q)$. Similarly $\Usum(f,Q)\le\Usum(f,P)$, and $\Lsum\le\Usum$ for any
+So $\Lsum(f,P)\le\Lsum(f,Q)$. Similarly $\Usum(f,Q)\le\Usum(f,P)$, and
+$\Lsum\le\Usum$ for any
 single partition because $m_k\le M_k$.
 
-\emph{Step 2: finitely many points.} Add the points of $Q\setminus P$ one at a time.
+\emph{Step 2: finitely many points.} Add the points of $Q\setminus P$ one at a
+time.
 
 \emph{Step 3: two partitions.} With $Q=P_1\cup P_2$,
 $\Lsum(f,P_1)\le\Lsum(f,Q)\le\Usum(f,Q)\le\Usum(f,P_2)$.
@@ -125,22 +132,27 @@ The \emph{lower} and \emph{upper integrals} are
 (real numbers, by \cref{integral:lem:refinement}). $f$ is
 \emph{(Riemann) integrable} on $[a,b]$, written $f\in\Riem[a,b]$, if
 they are equal; their common value is $\int_a^bf=\int_a^bf(x)\dd x$. We put
-$\int_b^af=-\int_a^bf$ and $\int_a^af=0$. When the interval $[a,b]$ is fixed by the context, we
-write simply $\underline\int f$, $\overline\int f$ and $\int f$; whenever two intervals are in play, the bounds are
+$\int_b^af=-\int_a^bf$ and $\int_a^af=0$. When the interval $[a,b]$ is fixed by
+the context, we
+write simply $\underline\int f$, $\overline\int f$ and $\int f$; whenever two
+intervals are in play, the bounds are
 written.
 \end{definition}
 
 \begin{theorem}[Riemann's criterion]
 \label{integral:thm:criterion}
 $f\in\Riem[a,b]$ if and only if for every $\eps>0$ there is a partition $P$ with
-$\Usum(f,P)-\Lsum(f,P)<\eps$. Then $\Lsum(f,P)\le\int_a^bf\le\Usum(f,P)$ for every $P$.
+$\Usum(f,P)-\Lsum(f,P)<\eps$. Then $\Lsum(f,P)\le\int_a^bf\le\Usum(f,P)$ for
+every $P$.
 \end{theorem}
 
 \begin{proof}
 \emph{($\Leftarrow$)} For every $\eps$,
-$0\le\overline\int f-\underline\int f\le\Usum(f,P)-\Lsum(f,P)<\eps$, so the two are equal.
+$0\le\overline\int f-\underline\int f\le\Usum(f,P)-\Lsum(f,P)<\eps$, so the two
+are equal.
 
-\emph{($\Rightarrow$)} Let $I=\int_a^bf$ and $\eps>0$. Choose $P_1$ with $\Lsum(f,P_1)>I-\frac\eps2$
+\emph{($\Rightarrow$)} Let $I=\int_a^bf$ and $\eps>0$. Choose $P_1$ with
+$\Lsum(f,P_1)>I-\frac\eps2$
 and $P_2$ with $\Usum(f,P_2)<I+\frac\eps2$, and let $P=P_1\cup P_2$. By
 \cref{integral:lem:refinement},
 $\Usum(f,P)-\Lsum(f,P)\le\Usum(f,P_2)-\Lsum(f,P_1)<\eps$.
@@ -152,7 +164,8 @@ the infimum of upper sums.
 \begin{example}[A non-integrable function]
 \label{integral:ex:dirichlet}
 For Dirichlet's function $D$ on $[0,1]$, every subinterval contains rationals
-and irrationals, so $m_k=0$ and $M_k=1$: $\Lsum(D,P)=0$ and $\Usum(D,P)=1$ for every $P$.
+and irrationals, so $m_k=0$ and $M_k=1$: $\Lsum(D,P)=0$ and $\Usum(D,P)=1$ for
+every $P$.
 The lower integral is $0$, the upper is $1$: $D\notin\Riem[0,1]$.
 \end{example}
 
@@ -180,14 +193,18 @@ Every continuous $f\colon[a,b]\to\R$ is integrable.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: uniform continuity.} Let $\eps>0$. By \cref{continuity:thm:uniform}
-there is $\delta>0$ with $\abs{f(x)-f(y)}<\frac\eps{2(b-a)}$ whenever $\abs{x-y}<\delta$.
+\emph{Step 1: uniform continuity.} Let $\eps>0$. By
+\cref{continuity:thm:uniform}
+there is $\delta>0$ with $\abs{f(x)-f(y)}<\frac\eps{2(b-a)}$ whenever
+$\abs{x-y}<\delta$.
 
-\emph{Step 2: a fine partition.} Let $P$ have mesh $<\delta$. On each $I_k$, any two
+\emph{Step 2: a fine partition.} Let $P$ have mesh $<\delta$. On each $I_k$, any
+two
 values of $f$ differ by less than $\frac\eps{2(b-a)}$, so
 $M_k-m_k\le\frac\eps{2(b-a)}$ by \cref{integral:lem:oscillation}.
 
-\emph{Step 3: sum.} $\Usum(f,P)-\Lsum(f,P)=\sum(M_k-m_k)\Delta x_k\le\frac\eps{2(b-a)}(b-a)<\eps$.
+\emph{Step 3: sum.} $\Usum(f,P)-\Lsum(f,P)=\sum(M_k-m_k)\Delta
+x_k\le\frac\eps{2(b-a)}(b-a)<\eps$.
 \end{proof}
 
 \begin{theorem}[Monotone functions are integrable]
@@ -213,7 +230,8 @@ computation gives $\frac{(b-a)(f(a)-f(b))}n$.
 Thomae's function $t$ (\cref{continuity:ex:thomae}) is integrable on $[0,1]$
 with integral $0$, although it is discontinuous at every rational.
 
-\emph{Step 1: lower sums vanish.} Every $I_k$ contains irrationals, so $m_k=0$ and
+\emph{Step 1: lower sums vanish.} Every $I_k$ contains irrationals, so $m_k=0$
+and
 $\Lsum(t,P)=0$ for all $P$.
 
 \emph{Step 2: small upper sums.} Let $\eps>0$. Only finitely many points of
@@ -237,8 +255,10 @@ Let $f,g\in\Riem[a,b]$ and $k\in\R$.
   \item \emph{Linearity:} $f+g$ and $kf$ are integrable, with
         $\int(f+g)=\int f+\int g$ and $\int kf=k\int f$.
   \item \emph{Monotonicity:} if $f\le g$, then $\int f\le\int g$.
-  \item \emph{Absolute value:} $\abs f$ is integrable and $\abs{\int f}\le\int\abs f$.
-  \item \emph{Additivity:} for $a<c<b$, $f\in\Riem[a,b]$ if and only if $f\in\Riem[a,c]$
+  \item \emph{Absolute value:} $\abs f$ is integrable and $\abs{\int
+  f}\le\int\abs f$.
+  \item \emph{Additivity:} for $a<c<b$, $f\in\Riem[a,b]$ if and only if
+  $f\in\Riem[a,c]$
         and $f\in\Riem[c,b]$, and then $\int_a^bf=\int_a^cf+\int_c^bf$.
 \end{enumerate}
 \end{theorem}
@@ -249,30 +269,41 @@ $\inf(f+g)\ge\inf f+\inf g$, so for every $P$
 \[
   \Lsum(f,P)+\Lsum(g,P)\le\Lsum(f+g,P)\le\Usum(f+g,P)\le\Usum(f,P)+\Usum(g,P).
 \]
-Given $\eps$, take a common refinement $P$ of partitions that work for $f$ and $g$
+Given $\eps$, take a common refinement $P$ of partitions that work for $f$ and
+$g$
 with $\frac\eps2$ (\cref{integral:thm:criterion}). Then
-$\Usum(f+g,P)-\Lsum(f+g,P)<\eps$, so $f+g$ is integrable, and both $\int(f+g)$ and
-$\int f+\int g$ lie in the interval $[\Lsum(f,P)+\Lsum(g,P),\Usum(f,P)+\Usum(g,P)]$ of length
-$<\eps$. \emph{Multiple.} For $k\ge0$, $\Usum(kf,P)=k\Usum(f,P)$ and $\Lsum(kf,P)=k\Lsum(f,P)$; for
-$k<0$, $\Usum(kf,P)=k\Lsum(f,P)$ and $\Lsum(kf,P)=k\Usum(f,P)$. In both cases the claims follow.
+$\Usum(f+g,P)-\Lsum(f+g,P)<\eps$, so $f+g$ is integrable, and both $\int(f+g)$
+and
+$\int f+\int g$ lie in the interval
+$[\Lsum(f,P)+\Lsum(g,P),\Usum(f,P)+\Usum(g,P)]$ of length
+$<\eps$. \emph{Multiple.} For $k\ge0$, $\Usum(kf,P)=k\Usum(f,P)$ and
+$\Lsum(kf,P)=k\Lsum(f,P)$; for
+$k<0$, $\Usum(kf,P)=k\Lsum(f,P)$ and $\Lsum(kf,P)=k\Usum(f,P)$. In both cases
+the claims follow.
 
 (ii) $g-f\ge0$ is integrable by (i), and every lower sum of a non-negative
 function is $\ge0$, so $\int g-\int f=\int(g-f)\ge0$.
 
-(iii) By \cref{integral:lem:oscillation} and $\bigl|\abs{f(x)}-\abs{f(y)}\bigr|\le\abs{f(x)-f(y)}$,
+(iii) By \cref{integral:lem:oscillation} and
+$\bigl|\abs{f(x)}-\abs{f(y)}\bigr|\le\abs{f(x)-f(y)}$,
 on every $I_k$ the oscillation of $\abs f$ is at most that of $f$. So
-$\Usum(\abs f,P)-\Lsum(\abs f,P)\le\Usum(f,P)-\Lsum(f,P)$, and $\abs f$ is integrable. From
+$\Usum(\abs f,P)-\Lsum(\abs f,P)\le\Usum(f,P)-\Lsum(f,P)$, and $\abs f$ is
+integrable. From
 $-\abs f\le f\le\abs f$ and (ii), $-\int\abs f\le\int f\le\int\abs f$.
 
-(iv) For partitions $P$ of $[a,b]$ containing $c$, write $P=P_1\cup P_2$ with $P_1,P_2$
-the parts in $[a,c]$ and $[c,b]$; then $\Usum(f,P)=\Usum(f,P_1)+\Usum(f,P_2)$, and the same for
-$\Lsum$. Adding $c$ to a partition only decreases $\Usum-\Lsum$ (\cref{integral:lem:refinement}), so in Riemann's
+(iv) For partitions $P$ of $[a,b]$ containing $c$, write $P=P_1\cup P_2$ with
+$P_1,P_2$
+the parts in $[a,c]$ and $[c,b]$; then $\Usum(f,P)=\Usum(f,P_1)+\Usum(f,P_2)$,
+and the same for
+$\Lsum$. Adding $c$ to a partition only decreases $\Usum-\Lsum$
+(\cref{integral:lem:refinement}), so in Riemann's
 criterion we may restrict to partitions containing $c$.
 \begin{itemize}
   \item If $f\in\Riem[a,b]$ and $\Usum(f,P)-\Lsum(f,P)<\eps$ with $c\in P$, then
         $\bigl(\Usum(f,P_1)-\Lsum(f,P_1)\bigr)+\bigl(\Usum(f,P_2)-\Lsum(f,P_2)\bigr)<\eps$, and both terms are $\ge0$, so
         each is $<\eps$: $f\in\Riem[a,c]$ and $f\in\Riem[c,b]$.
-  \item Conversely, choose $P_1$ for $[a,c]$ and $P_2$ for $[c,b]$ with differences $<\frac\eps2$, and let
+  \item Conversely, choose $P_1$ for $[a,c]$ and $P_2$ for $[c,b]$ with
+  differences $<\frac\eps2$, and let
         $P=P_1\cup P_2$; its difference is $<\eps$.
   \item For such $P$, both $\int_a^bf$ and $\int_a^cf+\int_c^bf$ lie in
         $[\Lsum(f,P_1)+\Lsum(f,P_2),\,\Usum(f,P_1)+\Usum(f,P_2)]=[\Lsum(f,P),\Usum(f,P)]$, an interval of length $<\eps$.
@@ -288,43 +319,59 @@ all $a,b,c\in[\alpha,\beta]$.
 \end{corollary}
 
 \begin{proof}
-The integrals exist by \cref{integral:thm:properties}(iv). If two of the
-points are equal, the identity reduces to $\int_a^af=0$ or to
-$\int_b^af=-\int_a^bf$. If $a<c<b$, it is (iv). If $c<a<b$, (iv) on
-$[c,b]$ gives $\int_c^bf=\int_c^af+\int_a^bf$, that is
-$\int_a^bf=-\int_c^af+\int_c^bf=\int_a^cf+\int_c^bf$. The other four orders
-follow in the same way from (iv) applied to the interval whose end points
-are the smallest and the largest of $a,b,c$.
+The integrals exist by \cref{integral:thm:properties}(iv). Let
+$F(x)=\int_\alpha^xf$ for $x\in[\alpha,\beta]$.
+
+\emph{Step 1: $\int_u^vf=F(v)-F(u)$ for all $u,v\in[\alpha,\beta]$.} If
+$u=v$, both sides are $0$. If $\alpha=u<v$, it reads $\int_\alpha^vf=F(v)$,
+since $F(\alpha)=0$. If $\alpha<u<v$, (iv) on $[\alpha,v]$ gives
+$\int_\alpha^vf=\int_\alpha^uf+\int_u^vf$, which is the claim. If $v<u$, the
+convention and the case just treated give
+$\int_u^vf=-\int_v^uf=-(F(u)-F(v))=F(v)-F(u)$.
+
+\emph{Step 2.} By Step~1, for any $a,b,c$,
+$\int_a^cf+\int_c^bf=(F(c)-F(a))+(F(b)-F(c))=F(b)-F(a)=\int_a^bf$.
 \end{proof}
 
 \begin{definition}[Step function]
 \label{integral:def:step}
-A function $s\colon[a,b]\to\R$ is a \emph{step function} if there are a partition $a=x_0<x_1<\dots<x_n=b$ and real
-numbers $c_1,\dots,c_n$ with $s=c_k$ on each open interval $(x_{k-1},x_k)$. (The values at the $x_k$ are arbitrary.)
+A function $s\colon[a,b]\to\R$ is a \emph{step function} if there are a
+partition $a=x_0<x_1<\dots<x_n=b$ and real
+numbers $c_1,\dots,c_n$ with $s=c_k$ on each open interval $(x_{k-1},x_k)$. (The
+values at the $x_k$ are arbitrary.)
 \end{definition}
 
 \begin{proposition}[Finite changes and step functions]
 \label{integral:prop:finite-change}
 \begin{enumerate}
-  \item If $f\in\Riem[a,b]$ and $g$ differs from $f$ at finitely many points, then $g\in\Riem[a,b]$ and
+  \item If $f\in\Riem[a,b]$ and $g$ differs from $f$ at finitely many points,
+  then $g\in\Riem[a,b]$ and
         $\int_a^bg=\int_a^bf$.
-  \item A step function $s$ as in \cref{integral:def:step} is integrable, and $\int_a^bs=\sum_{k=1}^nc_k(x_k-x_{k-1})$.
+  \item A step function $s$ as in \cref{integral:def:step} is integrable, and
+  $\int_a^bs=\sum_{k=1}^nc_k(x_k-x_{k-1})$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(i) \emph{Step 1: the difference.} Let $h=g-f$; it vanishes except at points $p_1,\dots,p_m$ (if $m=0$ there is
+(i) \emph{Step 1: the difference.} Let $h=g-f$; it vanishes except at points
+$p_1,\dots,p_m$ (if $m=0$ there is
 nothing to prove), and $\abs h\le H$ for some $H>0$.
 
-\emph{Step 2: $h$ is integrable with integral $0$.} Let $\eps>0$ and let $P$ cut $[a,b]$ into subintervals of
-length $<\frac\eps{4mH}$. Each $p_j$ lies in at most two subintervals, and on the other subintervals $h=0$.
-So $\Usum(h,P)\le2m\cdot H\cdot\frac\eps{4mH}=\frac\eps2$ and likewise $\Lsum(h,P)\ge-\frac\eps2$. Hence
-$\Usum(h,P)-\Lsum(h,P)\le\eps$, $h$ is integrable, and $\int h\in[-\frac\eps2,\frac\eps2]$ for every $\eps$: $\int h=0$.
+\emph{Step 2: $h$ is integrable with integral $0$.} Let $\eps>0$ and let $P$ cut
+$[a,b]$ into subintervals of
+length $<\frac\eps{4mH}$. Each $p_j$ lies in at most two subintervals, and on
+the other subintervals $h=0$.
+So $\Usum(h,P)\le2m\cdot H\cdot\frac\eps{4mH}=\frac\eps2$ and likewise
+$\Lsum(h,P)\ge-\frac\eps2$. Hence
+$\Usum(h,P)-\Lsum(h,P)\le\eps$, $h$ is integrable, and $\int
+h\in[-\frac\eps2,\frac\eps2]$ for every $\eps$: $\int h=0$.
 
 \emph{Step 3.} $g=f+h$ is integrable with $\int g=\int f$ by linearity.
 
-(ii) On $[x_{k-1},x_k]$, $s$ differs from the constant $c_k$ at most at the two endpoints, so by (i)
-$s\in\Riem[x_{k-1},x_k]$ with integral $c_k(x_k-x_{k-1})$. By additivity (iv), $s\in\Riem[a,b]$ and the integrals
+(ii) On $[x_{k-1},x_k]$, $s$ differs from the constant $c_k$ at most at the two
+endpoints, so by (i)
+$s\in\Riem[x_{k-1},x_k]$ with integral $c_k(x_k-x_{k-1})$. By additivity (iv),
+$s\in\Riem[a,b]$ and the integrals
 add.
 \end{proof}
 
@@ -392,26 +439,33 @@ $(a,b)$ for some $f\in\Riem[a,b]$. Then $\int_a^bf=F(b)-F(a)$.
 $F(b)-F(a)=\sum_{k=1}^n\bigl(F(x_k)-F(x_{k-1})\bigr)$.
 
 \emph{Step 2: mean value theorem.} On each $I_k$,
-$F(x_k)-F(x_{k-1})=F'(t_k)\Delta x_k=f(t_k)\Delta x_k$ for some $t_k\in(x_{k-1},x_k)$,
+$F(x_k)-F(x_{k-1})=F'(t_k)\Delta x_k=f(t_k)\Delta x_k$ for some
+$t_k\in(x_{k-1},x_k)$,
 and $m_k\le f(t_k)\le M_k$.
 
-\emph{Step 3: squeeze.} So $\Lsum(f,P)\le F(b)-F(a)\le\Usum(f,P)$ for every $P$. A number $A$ with this property
-satisfies $\underline{\int}f\le A\le\overline{\int}f$ (take the supremum of the lower sums and the infimum of the
-upper sums), and these are equal to $\int_a^bf$ since $f$ is integrable; so $F(b)-F(a)=\int_a^bf$.
+\emph{Step 3: squeeze.} So $\Lsum(f,P)\le F(b)-F(a)\le\Usum(f,P)$ for every $P$.
+A number $A$ with this property
+satisfies $\underline{\int}f\le A\le\overline{\int}f$ (take the supremum of the
+lower sums and the infimum of the
+upper sums), and these are equal to $\int_a^bf$ since $f$ is integrable; so
+$F(b)-F(a)=\int_a^bf$.
 \end{proof}
 
 \begin{theorem}[Fundamental theorem of calculus, part 2]
 \label{integral:thm:ftc2}
-Let $f\in\Riem[a,b]$ and $F(x)=\int_a^xf$ for $x\in[a,b]$. Then $F$ is Lipschitz,
+Let $f\in\Riem[a,b]$ and $F(x)=\int_a^xf$ for $x\in[a,b]$. Then $F$ is
+Lipschitz,
 hence continuous. If $f$ is continuous at $c\in[a,b]$, then $F$ is
 differentiable at $c$ and $F'(c)=f(c)$.
 \end{theorem}
 
 \begin{proof}
-\emph{Lipschitz.} For $x<y$, $\abs{F(y)-F(x)}=\abs{\int_x^yf}\le\int_x^y\abs f\le M(y-x)$, by
+\emph{Lipschitz.} For $x<y$, $\abs{F(y)-F(x)}=\abs{\int_x^yf}\le\int_x^y\abs
+f\le M(y-x)$, by
 \cref{integral:thm:properties}.
 
-\emph{Derivative.} Let $\eps>0$ and choose $\delta$ with $\abs{f(t)-f(c)}<\eps$ for
+\emph{Derivative.} Let $\eps>0$ and choose $\delta$ with $\abs{f(t)-f(c)}<\eps$
+for
 $\abs{t-c}<\delta$. For $0<\abs{x-c}<\delta$, since $F(x)-F(c)=\int_c^xf$
 whether $x>c$ or $x<c$ (\cref{integral:cor:chasles}) and
 $\int_c^xf(c)\dd t=f(c)(x-c)$,
@@ -446,20 +500,26 @@ $\frac{F(x+h)-F(x)}h\to f(x)$ where $f$ is continuous.}
 \label{integral:cor:parts}
 (i) If $u,v$ are differentiable on $[a,b]$ with $u',v'$ continuous, then
 $\int_a^buv'=u(b)v(b)-u(a)v(a)-\int_a^bu'v$.
-(ii) If $\varphi$ is differentiable on $[a,b]$ with $\varphi'$ continuous, and $f$ is
+(ii) If $\varphi$ is differentiable on $[a,b]$ with $\varphi'$ continuous, and
+$f$ is
 continuous on an interval containing $\varphi([a,b])$, then
 \[
-  \int_a^bf(\varphi(t))\,\varphi'(t)\dd t=\int_{\varphi(a)}^{\varphi(b)}f(x)\dd x.
+  \int_a^bf(\varphi(t))\,\varphi'(t)\dd t=\int_{\varphi(a)}^{\varphi(b)}f(x)\dd
+  x.
 \]
 \end{corollary}
 
 \begin{proof}
 (i) $(uv)'=u'v+uv'$ is continuous, hence integrable; apply
 \cref{integral:thm:ftc1} to $uv$ and use linearity.
-(ii) $\varphi$ is continuous, so $\varphi([a,b])=[c,d]$ is a compact interval (extreme and intermediate value
-theorems). If $c=d$, $\varphi$ is constant, $\varphi'=0$, and both sides are $0$. Otherwise let $F(y)=\int_c^yf$ on
-$[c,d]$; by \cref{integral:thm:ftc2}, $F'=f$ on $[c,d]$ (one-sided at $c$ and $d$). By the chain rule
-$(F\circ\varphi)'=f(\varphi)\varphi'$, which is continuous. By \cref{integral:thm:ftc1}, the left side is
+(ii) $\varphi$ is continuous, so $\varphi([a,b])=[c,d]$ is a compact interval
+(extreme and intermediate value
+theorems). If $c=d$, $\varphi$ is constant, $\varphi'=0$, and both sides are
+$0$. Otherwise let $F(y)=\int_c^yf$ on
+$[c,d]$; by \cref{integral:thm:ftc2}, $F'=f$ on $[c,d]$ (one-sided at $c$ and
+$d$). By the chain rule
+$(F\circ\varphi)'=f(\varphi)\varphi'$, which is continuous. By
+\cref{integral:thm:ftc1}, the left side is
 $F(\varphi(b))-F(\varphi(a))$, which equals
 $\int_{\varphi(a)}^{\varphi(b)}f$ by additivity, in whatever order
 $\varphi(a)$ and $\varphi(b)$ lie (\cref{integral:cor:chasles}).
@@ -474,29 +534,45 @@ antiderivatives (inverse differentiation).
 
 \begin{pitfall}[Substituting from right to left]
 \label{integral:pit:substitution}
-To compute $\int_{a'}^{b'}f(x)\dd x$ by putting $x=\varphi(t)$, \cref{integral:cor:parts}(ii) needs: points $a,b$ with
-$\varphi(a)=a'$ and $\varphi(b)=b'$; $\varphi$ continuously differentiable on $[a,b]$; and $f$ continuous on an interval
-containing the whole image $\varphi([a,b])$, which may be larger than $[a',b']$. Then
-$\int_{a'}^{b'}f(x)\dd x=\int_a^bf(\varphi(t))\varphi'(t)\dd t$. The map $\varphi$ need not be injective: the proof only compares
+To compute $\int_{a'}^{b'}f(x)\dd x$ by putting $x=\varphi(t)$,
+\cref{integral:cor:parts}(ii) needs: points $a,b$ with
+$\varphi(a)=a'$ and $\varphi(b)=b'$; $\varphi$ continuously differentiable on
+$[a,b]$; and $f$ continuous on an interval
+containing the whole image $\varphi([a,b])$, which may be larger than $[a',b']$.
+Then
+$\int_{a'}^{b'}f(x)\dd x=\int_a^bf(\varphi(t))\varphi'(t)\dd t$. The map
+$\varphi$ need not be injective: the proof only compares
 $F\circ\varphi$ at $a$ and at $b$. (The examples use $\sin$, $\cos$ and $\pi$,
 defined in \cref{ch:elementary}; nothing in between depends on them.)
 \begin{itemize}
-  \item \emph{A non-injective $\varphi$ that works.} For $\int_0^1x\dd x=\frac12$, take $\varphi(t)=\sin t$ on $[0,\frac{5\pi}2]$: $\varphi(0)=0$ and
+  \item \emph{A non-injective $\varphi$ that works.} For $\int_0^1x\dd
+  x=\frac12$, take $\varphi(t)=\sin t$ on $[0,\frac{5\pi}2]$: $\varphi(0)=0$ and
         $\varphi(\frac{5\pi}2)=1$, although
         $\varphi$ goes up, down and up again. Indeed
-        $\int_0^{5\pi/2}\sin t\cos t\dd t=\bigl[\frac{\sin^2t}2\bigr]_0^{5\pi/2}=\frac12$: the extra oscillations are integrated forwards and
+        $\int_0^{5\pi/2}\sin t\cos t\dd
+        t=\bigl[\frac{\sin^2t}2\bigr]_0^{5\pi/2}=\frac12$: the extra
+        oscillations are integrated forwards and
         then backwards, and cancel.
-  \item \emph{The image condition.} For $\int_0^1\sqrt x\dd x$ with $\varphi(t)=2t^2-t$ on $[0,1]$, the endpoints are right
-        ($\varphi(0)=0$, $\varphi(1)=1$), but $\varphi(\frac14)=-\frac18$, so $\sqrt{\varphi(t)}$ is not even defined near $t=\frac14$: the
-        corollary does not apply. A monotone $\varphi$ cannot do this, since its image is exactly the interval
+  \item \emph{The image condition.} For $\int_0^1\sqrt x\dd x$ with
+  $\varphi(t)=2t^2-t$ on $[0,1]$, the endpoints are right
+        ($\varphi(0)=0$, $\varphi(1)=1$), but $\varphi(\frac14)=-\frac18$, so
+        $\sqrt{\varphi(t)}$ is not even defined near $t=\frac14$: the
+        corollary does not apply. A monotone $\varphi$ cannot do this, since its
+        image is exactly the interval
         between $a'$ and $b'$.
-  \item \emph{Simplifying the new integrand.} For $\int_0^1\sqrt{1-x^2}\dd x$ with $x=\sin t$, on $[0,\frac\pi2]$ we have
-        $\sqrt{1-\sin^2t}=\cos t$, and the integral is $\int_0^{\pi/2}\cos^2t\dd t=\frac\pi4$. On $[0,\frac{5\pi}2]$ the formula is still true,
-        but the integrand is $\abs{\cos t}\cos t$; writing $\cos^2t$ would give $\int_0^{5\pi/2}\cos^2t\dd t=\frac{5\pi}4$, which is wrong.
+  \item \emph{Simplifying the new integrand.} For $\int_0^1\sqrt{1-x^2}\dd x$
+  with $x=\sin t$, on $[0,\frac\pi2]$ we have
+        $\sqrt{1-\sin^2t}=\cos t$, and the integral is $\int_0^{\pi/2}\cos^2t\dd
+        t=\frac\pi4$. On $[0,\frac{5\pi}2]$ the formula is still true,
+        but the integrand is $\abs{\cos t}\cos t$; writing $\cos^2t$ would give
+        $\int_0^{5\pi/2}\cos^2t\dd t=\frac{5\pi}4$, which is wrong.
 \end{itemize}
-This is why one usually takes $\varphi$ strictly monotone, hence a bijection onto the interval between $a'$ and
-$b'$: then $a=\varphi^{-1}(a')$ and $b=\varphi^{-1}(b')$, the image condition holds automatically, and $t$ stays in one
-branch where the integrand simplifies safely. Bijectivity is convenient, not required.
+This is why one usually takes $\varphi$ strictly monotone, hence a bijection
+onto the interval between $a'$ and
+$b'$: then $a=\varphi^{-1}(a')$ and $b=\varphi^{-1}(b')$, the image condition
+holds automatically, and $t$ stays in one
+branch where the integrand simplifies safely. Bijectivity is convenient, not
+required.
 \end{pitfall}
 
 % =====================================================================
@@ -515,29 +591,38 @@ Always $\Lsum(f,P)\le S(f,P,t)\le\Usum(f,P)$.
 \begin{theorem}[Integrals as limits of Riemann sums]
 \label{integral:thm:riemann-sums}
 $f\in\Riem[a,b]$ if and only if for every $\eps>0$ there is $\delta>0$ with
-$\Usum(f,P)-\Lsum(f,P)<\eps$ for every partition $P$ of mesh $<\delta$. In that case
+$\Usum(f,P)-\Lsum(f,P)<\eps$ for every partition $P$ of mesh $<\delta$. In that
+case
 $\abs{S(f,P,t)-\int_a^bf}<\eps$ for every tagged partition of mesh $<\delta$.
 \end{theorem}
 
 \begin{proof}
 ($\Leftarrow$) is \cref{integral:thm:criterion}. ($\Rightarrow$):
 
-\emph{Step 1: a good partition.} Choose $P_0$ with $\Usum(f,P_0)-\Lsum(f,P_0)<\frac\eps2$;
-say $P_0$ has $N$ points. Let $\delta=\frac\eps{8MN}$ (if $M=0$, $f=0$ and there is
+\emph{Step 1: a good partition.} Choose $P_0$ with
+$\Usum(f,P_0)-\Lsum(f,P_0)<\frac\eps2$;
+say $P_0$ has $N$ points. Let $\delta=\frac\eps{8MN}$ (if $M=0$, $f=0$ and there
+is
 nothing to prove).
 
 \emph{Step 2: compare with the refinement.} Let $P$ have mesh $<\delta$, and
-$Q=P\cup P_0$. Only the subintervals of $P$ that contain a point of $P_0$ in their
+$Q=P\cup P_0$. Only the subintervals of $P$ that contain a point of $P_0$ in
+their
 interior are split in $Q$, and there are at most $N$ of them. Splitting an
 interval $J$ changes its contribution to the upper sum by
-$\sup_Jf\cdot\abs J-\sum_j\sup_{J_j}f\cdot\abs{J_j}=\sum_j(\sup_Jf-\sup_{J_j}f)\abs{J_j}\le2M\abs J<2M\delta$. Hence
-$\Usum(f,P)-\Usum(f,Q)<2MN\delta$, and likewise $\Lsum(f,Q)-\Lsum(f,P)<2MN\delta$.
+$\sup_Jf\cdot\abs
+J-\sum_j\sup_{J_j}f\cdot\abs{J_j}=\sum_j(\sup_Jf-\sup_{J_j}f)\abs{J_j}\le2M\abs
+J<2M\delta$. Hence
+$\Usum(f,P)-\Usum(f,Q)<2MN\delta$, and likewise
+$\Lsum(f,Q)-\Lsum(f,P)<2MN\delta$.
 
-\emph{Step 3: conclude.} Using $\Usum(f,Q)-\Lsum(f,Q)\le\Usum(f,P_0)-\Lsum(f,P_0)$,
+\emph{Step 3: conclude.} Using
+$\Usum(f,Q)-\Lsum(f,Q)\le\Usum(f,P_0)-\Lsum(f,P_0)$,
 \[
   \Usum(f,P)-\Lsum(f,P)<\Usum(f,Q)-\Lsum(f,Q)+4MN\delta<\frac\eps2+\frac\eps2=\eps.
 \]
-Both $S(f,P,t)$ and $\int_a^bf$ lie in $[\Lsum(f,P),\Usum(f,P)]$, so they differ by less
+Both $S(f,P,t)$ and $\int_a^bf$ lie in $[\Lsum(f,P),\Usum(f,P)]$, so they differ
+by less
 than $\eps$.
 \end{proof}
 
@@ -562,8 +647,14 @@ than $\eps$.
 \end{enumerate}
 \end{definition}
 
-By additivity (\cref{integral:cor:chasles}), neither the convergence nor the
-value in (iii) depends on $m$. If $f\in\Riem[a,b]$, (ii) gives back the
+Neither the convergence nor the value in (iii) depends on $m$. Indeed, let
+$m<m'$ in $(\alpha,\beta)$. By additivity (\cref{integral:cor:chasles}),
+$\int_c^{m'}f=\int_c^mf+\int_m^{m'}f$ for $c\in(\alpha,m)$, so the improper
+integrals on $(\alpha,m]$ and $(\alpha,m']$ converge together, with
+$\int_\alpha^{m'}f=\int_\alpha^mf+\int_m^{m'}f$; likewise
+$\int_{m'}^\beta f=\int_m^\beta f-\int_m^{m'}f$. Adding, the two sums
+$\int_\alpha^mf+\int_m^\beta f$ and $\int_\alpha^{m'}f+\int_{m'}^\beta f$ are
+equal. If $f\in\Riem[a,b]$, (ii) gives back the
 ordinary integral, since $\abs{\int_c^bf-\int_a^bf}=\abs{\int_a^cf}\le
 M(c-a)\to0$ with $M=\sup\abs f$.
 
@@ -575,11 +666,13 @@ the limit is known to exist; until then one works with the integrals
 $\int_a^cf$ over bounded intervals and studies their limit. (This is
 Bourbaki's convention.) The one extension is again for non-negative
 functions: if $f\ge0$, then $c\mapsto\int_a^cf$ is increasing, and we put
-$\int_a^\infty f=\sup_{c\ge a}\int_a^cf\in[0,\infty]$. By the argument of
-\cref{sequences:thm:monotone}, with $c$ in place of $n$, this is the value
+$\int_a^\infty f=\sup_{c\ge a}\int_a^cf\in[0,\infty]$. By
+\cref{continuity:prop:monotone-ends}(i), this is the value
 when the improper integral converges, and it is $\infty$ exactly when it
 diverges. So for $f\ge0$, $\int_a^\infty f<\infty$ means that the improper
-integral converges. The same holds on $(a,b]$ and on $(\alpha,\beta)$. A
+integral converges. The same holds on $(a,b]$, by
+\cref{continuity:prop:monotone-ends}(iii) for the function $c\mapsto\int_c^bf$,
+which decreases in $c$, and on $(\alpha,\beta)$. A
 series is the improper integral of a step function
 (\cref{integral:prop:series-integral} below), so the two conventions are one
 and the same.
@@ -592,10 +685,14 @@ $\bigl|\int_a^\infty f\bigr|\le\int_a^\infty\abs f$.
 \end{lemma}
 
 \begin{proof}
-By \cref{integral:thm:properties}, $\abs f$ and $f+\abs f$ are in $\Riem[a,c]$ for every $c$. Since $0\le f+\abs f\le2\abs f$,
-the function $c\mapsto\int_a^c(f+\abs f)$ is increasing and bounded by $2\int_a^\infty\abs f$, so it has a limit as $c\to\infty$
-(the argument of \cref{sequences:thm:monotone}, with $c$ in place of $n$). Subtracting $\int_a^c\abs f$, the integral
-$\int_a^cf$ has a limit. The inequality follows from $\bigl|\int_a^cf\bigr|\le\int_a^c\abs f\le\int_a^\infty\abs f$.
+By \cref{integral:thm:properties}, $\abs f$ and $f+\abs f$ are in $\Riem[a,c]$
+for every $c$. Since $0\le f+\abs f\le2\abs f$,
+the function $c\mapsto\int_a^c(f+\abs f)$ is increasing and bounded by
+$2\int_a^\infty\abs f$, so it has a limit as $c\to\infty$
+(\cref{continuity:prop:monotone-ends}(i)). Subtracting $\int_a^c\abs f$, the
+integral
+$\int_a^cf$ has a limit. The inequality follows from
+$\bigl|\int_a^cf\bigr|\le\int_a^c\abs f\le\int_a^\infty\abs f$.
 \end{proof}
 
 The improper integral of $f$ on $[a,\infty)$ \emph{converges absolutely} if
@@ -606,7 +703,7 @@ on $(a,b]$ and $(\alpha,\beta)$.
 \begin{example}[Powers]
 \label{integral:ex:powers}
 For rational $p\ne1$, $\int_1^c x^{-p}\dd x=\frac{c^{1-p}-1}{1-p}$ by
-\cref{integral:thm:ftc1} and \cref{derivative:exr:rational-powers}. For
+\cref{integral:thm:ftc1} and \cref{derivative:prop:rational-powers}. For
 rational $r=\frac mq>0$ ($m,q\in\N$), $c^r\to\infty$ as $c\to\infty$ and
 $c^r\to0$ as $c\to0^+$: for $c\ge1$, $c^r=(c^{1/q})^m\ge c^{1/q}>M$ once
 $c>M^q$, and for $0<c<1$, $c^r\le c^{1/q}<\eps$ once $c<\eps^q$. So the
@@ -620,7 +717,8 @@ diverge; see \cref{ch:elementary}, where $\int_1^c\frac{\dd x}x=\log c$.)
 
 \begin{theorem}[Integral test]
 \label{integral:thm:integral-test}
-Let $f\colon[1,\infty)\to[0,\infty)$ be decreasing. Then $\sum_{n\ge1}f(n)$ converges if
+Let $f\colon[1,\infty)\to[0,\infty)$ be decreasing. Then $\sum_{n\ge1}f(n)$
+converges if
 and only if the improper integral of $f$ on $[1,\infty)$ converges, and
 $\int_1^{N+1}f\le\sum_{n=1}^Nf(n)\le f(1)+\int_1^Nf$.
 \end{theorem}
@@ -665,7 +763,8 @@ $[k,k+1]$ lies between $f(k+1)$ (blue) and $f(k)$ (red outline).}
 \end{figure}
 
 \begin{mlthread}[Expectations and numerical integration]
-An expectation $\mathbb E[g(X)]=\int g(x)p(x)\dd x$ is an integral, and computing
+An expectation $\mathbb E[g(X)]=\int g(x)p(x)\dd x$ is an integral, and
+computing
 one numerically is a recurring task (marginal likelihoods, ELBOs, Bayesian
 predictions). In one dimension, a Riemann sum on a regular grid with $n$
 points has error $O(\frac1n)$ for Lipschitz integrands
@@ -686,44 +785,58 @@ exact dividing line is a notion of size.
 
 \begin{definition}[Measure zero]
 \label{integral:def:measure-zero}
-A set $A\subseteq\R$ has \emph{measure zero} if for every $\eps>0$ there is a
-sequence of open intervals $J_1,J_2,\dots$ (some of them possibly empty)
-covering $A$ with $\sum_{n=1}^\infty\abs{J_n}<\eps$.
+The \emph{length} of a bounded interval $J$ with end points $u\le v$ is
+$\abs J=v-u$; the empty interval has length $0$. A set $A\subseteq\R$ has
+\emph{measure zero} if for every $\eps>0$ there is a sequence of bounded open
+intervals $J_1,J_2,\dots$ (some of them possibly empty) covering $A$ with
+$\sum_{n=1}^\infty\abs{J_n}<\eps$.
 \end{definition}
 
 \begin{proposition}[Sets of measure zero]
 \label{integral:prop:measure-zero}
-Countable sets have measure zero, and a countable union of sets of measure
-zero has measure zero. The Cantor set has measure zero.
+Every subset of a set of measure zero has measure zero. Countable sets have
+measure zero, and a countable union of sets of measure zero has measure zero.
+The Cantor set has measure zero.
 \end{proposition}
 
 \begin{proof}
-\emph{Union.} Let $A=\bigcup_kA_k$ with each $A_k$ of measure zero, and $\eps>0$. Cover
+\emph{Subsets.} A cover of $A$ by open intervals is also a cover of every
+subset of $A$.
+
+\emph{Union.} Let $A=\bigcup_kA_k$ with each $A_k$ of measure zero, and
+$\eps>0$. Cover
 $A_k$ by open intervals of total length $<\frac\eps{2^k}$. All these intervals
-together (countably many) cover $A$. Their lengths form a family of non-negative numbers indexed by a
+together (countably many) cover $A$. Their lengths form a family of non-negative
+numbers indexed by a
 countable set, whose sum is the sum of the block sums
 (\cref{series:thm:blocks}), hence $<\sum_{k=1}^\infty\frac\eps{2^k}=\eps$;
-by \cref{series:thm:enumeration} this is the total length along any enumeration of the intervals.
+by \cref{series:thm:enumeration} this is the total length along any enumeration
+of the intervals.
 
 \emph{Countable sets.} A point is covered by one interval of length $<\eps$; use
 the union statement.
 
-\emph{Cantor set.} $C\subseteq C_n$, which consists of $2^n$ closed intervals of total
-length $(\frac23)^n$. Enlarge each slightly to an open interval; the total
-stays $<\eps$ when $n$ is large.
+\emph{Cantor set.} Let $\eps>0$. Since $(\frac23)^n\to0$
+(\cref{sequences:prop:standard}), choose $n$ with $(\frac23)^n<\frac\eps2$.
+By \cref{topology:lem:cantor-stages}, $C\subseteq C_n$, which is the union of
+$2^n$ closed intervals $[u_i,v_i]$ of length $3^{-n}$. Let
+$\eta=\frac\eps{2^{n+3}}$. The open intervals $(u_i-\eta,v_i+\eta)$,
+$i=1,\dots,2^n$ (followed by empty intervals), cover $C$, and their total
+length is $2^n(3^{-n}+2\eta)=(\frac23)^n+\frac\eps4<\eps$.
 \end{proof}
 
 \begin{theorem}[Lebesgue's criterion]
 \label{integral:thm:lebesgue}
-A bounded function $f\colon[a,b]\to\R$ is Riemann integrable if and only if its set
+A bounded function $f\colon[a,b]\to\R$ is Riemann integrable if and only if its
+set
 of points of discontinuity has measure zero.
 \end{theorem}
 
 \begin{proof}
-We use the oscillation $\osc_f(x)$ of \cref{continuity:def:oscillation},
-computed with points of $[a,b]$ only. Then $f$ is continuous at $x$ if and only
-if $\osc_f(x)=0$, and $D_\alpha=\{x:\osc_f(x)\ge\alpha\}$ is closed
-(\cref{continuity:prop:oscillation}, whose proof applies verbatim), hence
+We use the oscillation $\osc_f(x)$ of \cref{continuity:def:oscillation}
+with $A=[a,b]$. Then $f$ is continuous at $x$ if and only if $\osc_f(x)=0$,
+and, $[a,b]$ being closed, $D_\alpha=\{x\in[a,b]:\osc_f(x)\ge\alpha\}$ is
+closed (\cref{continuity:prop:oscillation}); it is bounded, hence
 compact. The set of discontinuities is $D=\bigcup_{n\ge1}D_{1/n}$.
 
 \emph{($\Rightarrow$)} By \cref{integral:prop:measure-zero} it suffices to show
@@ -732,27 +845,38 @@ $\Usum(f,P)-\Lsum(f,P)<\frac{\alpha\eps}2$.
 
 \emph{Step 1: bad subintervals are short.} If a point of $D_\alpha$ lies in the
 interior of $I_k$, then $I_k$ contains points where $f$ differs by values
-arbitrarily close to $\osc_f\ge\alpha$, so $M_k-m_k\ge\alpha$ (\cref{integral:lem:oscillation}).
-Summing over such $k$: $\alpha\sum\Delta x_k\le\Usum-\Lsum<\frac{\alpha\eps}2$, so these subintervals
+arbitrarily close to $\osc_f\ge\alpha$, so $M_k-m_k\ge\alpha$
+(\cref{integral:lem:oscillation}).
+Summing over such $k$: $\alpha\sum\Delta x_k\le\Usum-\Lsum<\frac{\alpha\eps}2$,
+so these subintervals
 have total length $<\frac\eps2$.
 
 \emph{Step 2: cover.} The rest of $D_\alpha$ consists of partition points,
 finitely many, covered by intervals of total length $<\frac\eps4$. Enlarging the
-bad closed subintervals of Step~1 to open intervals of total length $<\frac{3\eps}4$,
+bad closed subintervals of Step~1 to open intervals of total length
+$<\frac{3\eps}4$,
 we cover $D_\alpha$ with total length $<\eps$.
 
-\emph{($\Leftarrow$)} Let $\abs f\le M$ with $M>0$ (enlarge $M$ if needed), $\eps>0$, and $\alpha=\frac\eps{4(b-a)}$.
+\emph{($\Leftarrow$)} Let $\abs f\le M$ with $M>0$ (enlarge $M$ if needed),
+$\eps>0$, and $\alpha=\frac\eps{4(b-a)}$.
 
-\emph{Step 1: cover the bad set.} $D_\alpha\subseteq D$ has measure zero, so it is covered
+\emph{Step 1: cover the bad set.} $D_\alpha\subseteq D$ has measure zero, so it
+is covered
 by open intervals of total length $<\frac\eps{4M}$. Since $D_\alpha$ is compact,
 finitely many suffice (Heine--Borel); let $G$ be their union.
 
-\emph{Step 2: the good set.} $K=[a,b]\setminus G$ is a finite union of closed intervals
-on which $\osc_f<\alpha$. For each $x\in K$ choose $\delta_x>0$ such that any two values of
-$f$ on $\ball x{\delta_x}\cap[a,b]$ differ by less than $\alpha$. Cover $K$ by the balls
-$\ball x{\delta_x/2}$, extract a finite subcover with centres $x_1,\dots,x_m$, and let
-$\delta=\min_i\frac{\delta_{x_i}}2$. Then any interval $J\subseteq K$ of length $<\delta$ meets some
-$\ball{x_i}{\delta_{x_i}/2}$ and lies inside $\ball{x_i}{\delta_{x_i}}$, so $\sup_Jf-\inf_Jf\le\alpha$.
+\emph{Step 2: the good set.} $K=[a,b]\setminus G$ is a finite union of closed
+intervals
+on which $\osc_f<\alpha$. For each $x\in K$ choose $\delta_x>0$ such that any
+two values of
+$f$ on $\ball x{\delta_x}\cap[a,b]$ differ by less than $\alpha$. Cover $K$ by
+the balls
+$\ball x{\delta_x/2}$, extract a finite subcover with centres $x_1,\dots,x_m$,
+and let
+$\delta=\min_i\frac{\delta_{x_i}}2$. Then any interval $J\subseteq K$ of length
+$<\delta$ meets some
+$\ball{x_i}{\delta_{x_i}/2}$ and lies inside $\ball{x_i}{\delta_{x_i}}$, so
+$\sup_Jf-\inf_Jf\le\alpha$.
 
 \emph{Step 3: the partition.} Let $P$ consist of $a$, $b$, the endpoints of the
 intervals of $G$ that lie in $[a,b]$, and enough further points to cut $K$ into
@@ -781,19 +905,31 @@ cleverly, and integrates Dirichlet's function (to $0$).
 
 \begin{pitfall}[Where $f$ is discontinuous, not where it is unusual]
 \label{integral:pit:dirichlet}
-It is tempting to say that Dirichlet's function $D$ (equal to $1$ on $\Q$ and $0$ elsewhere) is
-discontinuous on $\Q\cap[0,1]$, a set of measure zero, and so is integrable. It is not: $D$ is
-discontinuous at \emph{every} point of $[0,1]$. At a rational $x_0$, irrationals $x_n\to x_0$ give
-$D(x_n)=0\not\to1=D(x_0)$; at an irrational $x_0$, rationals $r_n\to x_0$ give $D(r_n)=1\not\to0=D(x_0)$. Its set of
-discontinuities is $[0,1]$, which does not have measure zero (\cref{integral:exr:interval-measure}), in agreement
-with \cref{integral:ex:dirichlet}. The function whose discontinuities are exactly the rationals is
-Thomae's function (\cref{integral:ex:thomae}): near an irrational point the rationals have large
-denominators, so the function is small there and is continuous at every irrational.
+It is tempting to say that Dirichlet's function $D$ (equal to $1$ on $\Q$ and
+$0$ elsewhere) is
+discontinuous on $\Q\cap[0,1]$, a set of measure zero, and so is integrable. It
+is not: $D$ is
+discontinuous at \emph{every} point of $[0,1]$. At a rational $x_0$, irrationals
+$x_n\to x_0$ give
+$D(x_n)=0\not\to1=D(x_0)$; at an irrational $x_0$, rationals $r_n\to x_0$ give
+$D(r_n)=1\not\to0=D(x_0)$. Its set of
+discontinuities is $[0,1]$, which does not have measure zero
+(\cref{integral:exr:interval-measure}), in agreement
+with \cref{integral:ex:dirichlet}. The function whose discontinuities are
+exactly the rationals is
+Thomae's function (\cref{integral:ex:thomae}): near an irrational point the
+rationals have large
+denominators, so the function is small there and is continuous at every
+irrational.
 
-The small set $\Q\cap[0,1]$ does matter for $D$, but for the Lebesgue integral: $D$ differs from the zero
-function only on a set of measure zero, and that is why its Lebesgue integral is $0$. Lebesgue's criterion
-asks where $f$ is \emph{discontinuous}; the Lebesgue integral ignores where $f$ is \emph{changed}, as long as
-that set has measure zero. For $D$ the first set is everything and the second is negligible.
+The small set $\Q\cap[0,1]$ does matter for $D$, but for the Lebesgue integral:
+$D$ differs from the zero
+function only on a set of measure zero, and that is why its Lebesgue integral is
+$0$. Lebesgue's criterion
+asks where $f$ is \emph{discontinuous}; the Lebesgue integral ignores where $f$
+is \emph{changed}, as long as
+that set has measure zero. For $D$ the first set is everything and the second is
+negligible.
 \end{pitfall}
 
 
@@ -812,7 +948,8 @@ summable families of \cref{series:sec:summable} and the Lebesgue integral of
 
 \begin{proposition}[A series is an improper integral]
 \label{integral:prop:series-integral}
-Let $(a_n)_{n\ge0}$ be real numbers and $f(x)=a_{\floor x}$ for $x\ge0$, the step function equal to $a_n$
+Let $(a_n)_{n\ge0}$ be real numbers and $f(x)=a_{\floor x}$ for $x\ge0$, the
+step function equal to $a_n$
 on $[n,n+1)$. Then the improper integral of $f$ on $[0,\infty)$ converges if
 and only if $\sum_{n\ge0}a_n$ converges, and then
 $\int_0^\infty f=\sum_{n=0}^\infty a_n$. Likewise the improper integral of
@@ -820,21 +957,29 @@ $\abs f$ converges if and only if $\sum\abs{a_n}$ does.
 \end{proposition}
 
 \begin{proof}
-\emph{Step 1: the integral function.} On $[k,k+1]$, $f$ is a step function equal to $a_k$ except at $k+1$, and on
-$[n,c]$ with $n\le c<n+1$ it is the constant $a_n$. By \cref{integral:prop:finite-change}(ii) and additivity
-(\cref{integral:thm:properties}(iv)), $f\in\Riem[0,c]$ for every $c>0$, and for $n\le c<n+1$
+\emph{Step 1: the integral function.} On $[k,k+1]$, $f$ is a step function equal
+to $a_k$ except at $k+1$, and on
+$[n,c]$ with $n\le c<n+1$ it is the constant $a_n$. By
+\cref{integral:prop:finite-change}(ii) and additivity
+(\cref{integral:thm:properties}(iv)), $f\in\Riem[0,c]$ for every $c>0$, and for
+$n\le c<n+1$
 \[
   F(c)=\int_0^cf=\sum_{k<n}a_k+(c-n)\,a_n=s_{n-1}+(c-n)\,a_n,
 \]
-with $s_m$ the partial sums and $s_{-1}=0$. So $F$ is the broken line through the points
+with $s_m$ the partial sums and $s_{-1}=0$. So $F$ is the broken line through
+the points
 $(n,s_{n-1})$ (\cref{integral:fig:series-integral}).
 
-\emph{Step 2: integral $\Rightarrow$ series.} If $F(c)\to L$ as $c\to\infty$, then $s_{n-1}=F(n)\to L$.
+\emph{Step 2: integral $\Rightarrow$ series.} If $F(c)\to L$ as $c\to\infty$,
+then $s_{n-1}=F(n)\to L$.
 
-\emph{Step 3: series $\Rightarrow$ integral.} If $s_n\to S$, then $a_n=s_n-s_{n-1}\to0$, and for $n\le c<n+1$,
-$\abs{F(c)-S}\le\abs{s_{n-1}-S}+\abs{a_n}$, which tends to $0$ as $c\to\infty$ (and so $n\to\infty$).
+\emph{Step 3: series $\Rightarrow$ integral.} If $s_n\to S$, then
+$a_n=s_n-s_{n-1}\to0$, and for $n\le c<n+1$,
+$\abs{F(c)-S}\le\abs{s_{n-1}-S}+\abs{a_n}$, which tends to $0$ as $c\to\infty$
+(and so $n\to\infty$).
 
-\emph{Step 4: absolute values.} $\abs f$ is the step function of $(\abs{a_n})$; apply Steps 2 and 3 to it.
+\emph{Step 4: absolute values.} $\abs f$ is the step function of $(\abs{a_n})$;
+apply Steps 2 and 3 to it.
 \end{proof}
 
 \begin{figure}[ht]
@@ -844,26 +989,32 @@ $\abs{F(c)-S}\le\abs{s_{n-1}-S}+\abs{a_n}$, which tends to $0$ as $c\to\infty$ (
   xtick={0,...,8},ytick={-0.5,0,0.6931,1},yticklabels={$-\frac12$,$0$,$\log2$,$1$},
   legend style={at={(1.03,0.5)},anchor=west,font=\small,draw=none}]
   \addplot[const plot,fill=blue!15,draw=blue!60!black] coordinates
-    {(0,1) (1,-0.5) (2,0.3333) (3,-0.25) (4,0.2) (5,-0.1667) (6,0.1429) (7,-0.125) (8,-0.125)} \closedcycle;
+    {(0,1) (1,-0.5) (2,0.3333) (3,-0.25) (4,0.2) (5,-0.1667) (6,0.1429)
+    (7,-0.125) (8,-0.125)} \closedcycle;
   \addlegendentry{$f$}
   \addplot[thick,red!70!black,mark=*,mark size=1.4pt] coordinates
-    {(0,0) (1,1.0000) (2,0.5000) (3,0.8333) (4,0.5833) (5,0.7833) (6,0.6167) (7,0.7595) (8,0.6345)};
+    {(0,0) (1,1.0000) (2,0.5000) (3,0.8333) (4,0.5833) (5,0.7833) (6,0.6167)
+    (7,0.7595) (8,0.6345)};
   \addlegendentry{$F(c)=\int_0^cf$}
   \draw[dashed,gray] (axis cs:0,0.6931) -- (axis cs:8.3,0.6931);
   \draw[gray] (axis cs:0,0) -- (axis cs:8.3,0);
 \end{axis}
 \end{tikzpicture}
-\caption{The step function of $a_n=\frac{(-1)^n}{n+1}$ and its integral function: $F$ passes
-through the partial sums $1,\frac12,\frac56,\dots$ at the integers and tends to $\log2$. The improper
+\caption{The step function of $a_n=\frac{(-1)^n}{n+1}$ and its integral
+function: $F$ passes
+through the partial sums $1,\frac12,\frac56,\dots$ at the integers and tends to
+$\log2$. The improper
 integral converges conditionally, like the series.}
 \label{integral:fig:series-integral}
 \end{figure}
 
 \begin{example}[A conditionally convergent improper integral]
 \label{integral:ex:conditional}
-For $f(x)=\frac{(-1)^{\floor x}}{\floor x+1}$, \cref{integral:prop:series-integral} and the alternating
+For $f(x)=\frac{(-1)^{\floor x}}{\floor x+1}$,
+\cref{integral:prop:series-integral} and the alternating
 harmonic series give $\int_0^\infty f=1-\frac12+\frac13-\cdots=\log2$
-(\cref{function-series:ex:log2}), while $\int_0^\infty\abs
+(\cref{function-series:ex:log2}; \cref{elementary:thm:log}(iv)), while
+$\int_0^\infty\abs
 f=\sum_{n=0}^\infty\frac1{n+1}=\infty$. A continuous example is the improper
 integral of $\frac{\sin x}x$ on $[1,\infty)$ (\cref{elementary:exr:sinc}).
 \end{example}
@@ -878,45 +1029,58 @@ order-free notions.
 \toprule
  & sums & integrals over $[a,\infty)$ \\
 \midrule
-finitely many pieces & finite sums $\sum_{i\in J}u_i$ & $\int_a^cf$, $f\in\Riem[a,c]$ \\
+finitely many pieces & finite sums $\sum_{i\in J}u_i$ & $\int_a^cf$,
+$f\in\Riem[a,c]$ \\
 a limit in a given order & series $\sum a_n$
 & improper integral of $f$ on $[a,\infty)$ \\
 conditional convergence & $\sum\frac{(-1)^{n+1}}n$
 & $\frac{\sin x}x$ on $[1,\infty)$ \\
-no order; absolute only & summable family $\sum_{i\in I}u_i$ & Lebesgue integral $\int f\dd\lambda$ \\
+no order; absolute only & summable family $\sum_{i\in I}u_i$ & Lebesgue integral
+$\int f\dd\lambda$ \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \paragraph{The last row.} In \emph{Measure Theory} the Lebesgue integral of a
-measurable $f\ge0$ is defined as a supremum of integrals of simple functions lying below $f$,
-just as $\sum_{i\in I}u_i$ is a supremum of finite sums; and a measurable $f$ is integrable when
-$\int\abs f<\infty$, so there is no conditionally integrable function, as there is
+measurable $f\ge0$ is defined as a supremum of integrals of simple functions
+lying below $f$,
+just as $\sum_{i\in I}u_i$ is a supremum of finite sums; and a measurable $f$ is
+integrable when
+$\int\abs f<\infty$, so there is no conditionally integrable function, as there
+is
 no conditionally summable family. Two theorems proved there close the
 square:
 \begin{itemize}
-  \item for $f\in\Riem[a,c]$ for every $c>a$, $f$ is Lebesgue integrable on $[a,\infty)$ if and only if
+  \item for $f\in\Riem[a,c]$ for every $c>a$, $f$ is Lebesgue integrable on
+  $[a,\infty)$ if and only if
         $\int_a^\infty\abs f<\infty$, and
         then the improper integral of $f$ converges
         (\cref{integral:lem:absolute}) and its value
         $\int_a^\infty f$ is the Lebesgue integral of $f$
         over $[a,\infty)$: the integral version of \cref{series:cor:summable}
-        (\emph{Measure Theory}, Chapter~7, \emph{Riemann and Lebesgue}, section \emph{Improper integrals});
-  \item a family $(u_i)_{i\in I}$ is summable if and only if $i\mapsto u_i$ is integrable for the counting
-        measure on $I$, with the same value (\cref{series:rem:counting}; \emph{Measure Theory}, Chapter~6, remark
-        \emph{Summable families and series}, for countable $I$, which is the general case by
+        (\emph{Measure Theory}, Theorem~7.8);
+  \item a family $(u_i)_{i\in I}$ is summable if and only if $i\mapsto u_i$ is
+  integrable for the counting
+        measure on $I$, with the same value (\cref{series:rem:counting};
+        \emph{Measure Theory}, Remark~6.25,
+        for countable $I$, which is the general case by
         \cref{series:prop:countable-support}).
 \end{itemize}
-With \cref{integral:prop:series-integral}, the analogy is an identity: for a sequence
-$(a_n)$ with step function $f$, the series $\sum a_n$ is the improper Riemann integral
-of $f$, and the sum of the family $(a_n)_{n\ge0}$ is the Lebesgue integral of $f$ (and the
+With \cref{integral:prop:series-integral}, the analogy is an identity: for a
+sequence
+$(a_n)$ with step function $f$, the series $\sum a_n$ is the improper Riemann
+integral
+of $f$, and the sum of the family $(a_n)_{n\ge0}$ is the Lebesgue integral of
+$f$ (and the
 integral of $n\mapsto a_n$ for counting measure).
 
 \paragraph{Orders and exhaustions.} A series is computed along an enumeration of
-its terms, an improper integral along the exhaustion of $[a,\infty)$ by the intervals
+its terms, an improper integral along the exhaustion of $[a,\infty)$ by the
+intervals
 $[a,c]$. When the convergence is conditional, other exhaustions give other
 limits (\cref{integral:exr:exhaustion}), which is Riemann's rearrangement
-theorem for integrals. The symmetric sums $\sum_{n=-N}^N$ of \cref{series:ex:integers}
+theorem for integrals. The symmetric sums $\sum_{n=-N}^N$ of
+\cref{series:ex:integers}
 correspond to the principal value $\lim_{c\to\infty}\int_{-c}^cf$:
 for $f(x)=x$ it is $0$, but the improper
 integral of $x$ on $\R$ diverges (neither that on $[0,\infty)$ nor that on
@@ -925,12 +1089,15 @@ $(-\infty,0]$ converges), and $\int_{-c}^{2c}x\dd x=\frac32c^2\to\infty$.
 \paragraph{Where the analogy stops.} The comparison concerns the order of
 summation only. The Lebesgue integral also integrates functions that are not
 Riemann integrable on any interval, such as Dirichlet's function
-(\cref{integral:ex:dirichlet}), whose Lebesgue integral on $[0,1]$ is $0$. Nothing on the side of sums corresponds to this: every
+(\cref{integral:ex:dirichlet}), whose Lebesgue integral on $[0,1]$ is $0$.
+Nothing on the side of sums corresponds to this: every
 finite family has a sum, and the only difficulty with sums is the infinite
 number of terms. The Lebesgue integral repairs two defects of the Riemann
 integral, the dependence on an order and the restriction to nearly
-continuous functions (\cref{integral:thm:lebesgue}); summable families illustrate
-only the first. It removes the dependence on an order by giving up conditional convergence: the $f$ of
+continuous functions (\cref{integral:thm:lebesgue}); summable families
+illustrate
+only the first. It removes the dependence on an order by giving up conditional
+convergence: the $f$ of
 \cref{integral:ex:conditional} and $\frac{\sin x}x$ on $[1,\infty)$
 have convergent improper Riemann integrals but are not
 Lebesgue integrable.
@@ -950,7 +1117,8 @@ and improper integrals (5.5).
 properties (7.4), the fundamental theorem (7.5) and Lebesgue's criterion
 (7.6); Section~8.1 goes on to the generalised (gauge) integral.
 \textbf{Others.} Tao, Chapter~11; Candelpergher, \emph{Calcul int\'egral},
-Section~3.8 (series as integrals); Laczkovich \& S\'os, Chapters~14, 15 and~19; Ross,
+Section~3.8 (series as integrals); Laczkovich \& S\'os, Chapters~14, 15 and~19;
+Ross,
 Sections~32--34 and~36; Zorich, Chapter~6.
 \end{sources}
 
@@ -963,7 +1131,8 @@ Sections~32--34 and~36; Zorich, Chapter~6.
   \item The integral is linear, monotone, additive over intervals, and
         $\abs{\int f}\le\int\abs f$. Products of integrable functions are
         integrable, and $(\int fg)^2\le\int f^2\int g^2$.
-  \item $\int_a^bF'=F(b)-F(a)$, and $x\mapsto\int_a^xf$ is an antiderivative of continuous
+  \item $\int_a^bF'=F(b)-F(a)$, and $x\mapsto\int_a^xf$ is an antiderivative of
+  continuous
         $f$; integration by parts and substitution follow.
   \item Integrals are limits of Riemann sums as the mesh tends to $0$; improper
         integrals extend the theory, and compare with series.
@@ -983,14 +1152,18 @@ Sections~32--34 and~36; Zorich, Chapter~6.
 \begin{exercise}[An integral from the definition]
 \label{integral:exr:definition}
 Using the partition of $[0,1]$ into $n$ equal parts and
-$\sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}6$, show directly that $\int_0^1x^2\dd x=\frac13$.
+$\sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}6$, show directly that $\int_0^1x^2\dd
+x=\frac13$.
 \end{exercise}
 
 \begin{exercise}[Finitely many discontinuities]
 \label{integral:exr:finite-change}
-(a) Using \cref{integral:thm:lebesgue}, show that a bounded function on $[a,b]$ with finitely many discontinuities
-is integrable. (b) Give an example of such a function that does not differ at finitely many points from a
-continuous function on $[a,b]$, so that \cref{integral:prop:finite-change}(i) does not apply.
+(a) Using \cref{integral:thm:lebesgue}, show that a bounded function on $[a,b]$
+with finitely many discontinuities
+is integrable. (b) Give an example of such a function that does not differ at
+finitely many points from a
+continuous function on $[a,b]$, so that \cref{integral:prop:finite-change}(i)
+does not apply.
 \end{exercise}
 
 \begin{exercise}[Products and compositions]
@@ -1002,7 +1175,8 @@ proof that $fg$ is integrable (\cref{integral:prop:products}).
 
 \begin{exercise}[Positive integrals]
 \label{integral:exr:positive}
-Let $f$ be continuous on $[a,b]$ with $f\ge0$ and $\int_a^bf=0$. Show that $f=0$. Show
+Let $f$ be continuous on $[a,b]$ with $f\ge0$ and $\int_a^bf=0$. Show that
+$f=0$. Show
 that this fails for some integrable $f$.
 \end{exercise}
 
@@ -1040,8 +1214,10 @@ compare with $\int\frac{\dd u}u$.}
 
 \begin{exercise}[Intervals do not have measure zero]
 \label{integral:exr:interval-measure}
-Show that $[a,b]$ (with $a<b$) does not have measure zero. \hint{reduce to a finite
-cover by compactness, and show by induction on their number that finitely many intervals covering $[a,b]$
+Show that $[a,b]$ (with $a<b$) does not have measure zero. \hint{reduce to a
+finite
+cover by compactness, and show by induction on their number that finitely many
+intervals covering $[a,b]$
 have total length at least $b-a$.} Deduce that $\R\setminus\Q$ does not have
 measure zero, and again that Dirichlet's function is not integrable.
 \end{exercise}
@@ -1056,8 +1232,11 @@ derivative; its discontinuities form a set of positive measure.)
 
 \begin{exercise}[Exhaustions]
 \label{integral:exr:exhaustion}
-Let $f$ be the function of \cref{integral:ex:conditional} and $T\in\R$. Construct sets
-$E_1\subseteq E_2\subseteq\cdots$, each a finite union of intervals $[n,n+1]$, with $\bigcup_kE_k=[0,\infty)$ and
-$\int_{E_k}f\to T$, where $\int_Ef$ is the sum of the integrals of $f$ over the intervals $[n,n+1]$ making up $E$.
+Let $f$ be the function of \cref{integral:ex:conditional} and $T\in\R$.
+Construct sets
+$E_1\subseteq E_2\subseteq\cdots$, each a finite union of intervals $[n,n+1]$,
+with $\bigcup_kE_k=[0,\infty)$ and
+$\int_{E_k}f\to T$, where $\int_Ef$ is the sum of the integrals of $f$ over the
+intervals $[n,n+1]$ making up $E$.
 \hint{\cref{series:thm:riemann}.}
 \end{exercise}

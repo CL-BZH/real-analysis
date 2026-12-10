@@ -4,7 +4,8 @@
 \chaptersubtitle{Exponential, logarithm, powers and trigonometric functions}
 
 \begin{chapterintro}
-Until now, $e^x$, $\log x$, $x^p$ for irrational $p$, $\sin x$ and $\cos x$ have been
+Until now, $e^x$, $\log x$, $x^p$ for irrational $p$, $\sin x$ and $\cos x$ have
+been
 off limits: we had no definitions. This chapter defines them by power
 series (\cref{ch:function-series}) and derives every familiar property from
 the definitions: the functional equation $e^{x+y}=e^xe^y$, the logarithm as an
@@ -55,39 +56,47 @@ and differentiating term by term gives
   =\sum_{n=0}^\infty\frac{x^n}{n!}=E(x),
   \qquad E(0)=1 .
 \]
-By \cref{derivative:exr:ode}, $E$ is the \emph{only} differentiable function
+By \cref{derivative:prop:ode}, $E$ is the \emph{only} differentiable function
 with $f'=f$ and $f(0)=1$. Everything else follows.
 
 \begin{theorem}[Properties of the exponential]
 \label{elementary:thm:exp}
 \begin{enumerate}
   \item $E(x+y)=E(x)E(y)$ for all $x,y$.
-  \item $E(x)>0$, $E(-x)=\frac1{E(x)}$, and $E$ is strictly increasing and convex.
-  \item $E(x)\to\infty$ as $x\to\infty$, $E(x)\to0$ as $x\to-\infty$, and $E(\R)=(0,\infty)$.
+  \item $E(x)>0$, $E(-x)=\frac1{E(x)}$, and $E$ is strictly increasing and
+  convex.
+  \item $E(x)\to\infty$ as $x\to\infty$, $E(x)\to0$ as $x\to-\infty$, and
+  $E(\R)=(0,\infty)$.
   \item $E(1)=e$, and $E(q)=e^q$ for every rational $q$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(i) Fix $y$ and let $g(x)=E(x+y)-E(x)E(y)$. Then $g'=g$ and $g(0)=E(y)-E(y)=0$, so
-$g=0$ by \cref{derivative:exr:ode}.
+(i) Fix $y$ and let $g(x)=E(x+y)-E(x)E(y)$. Then $g'=g$ and $g(0)=E(y)-E(y)=0$,
+so
+$g=0$ by \cref{derivative:prop:ode}.
 
 (ii) By (i), $E(x)E(-x)=E(0)=1$, so $E(x)\ne0$, and $E(x)=E(\frac x2)^2>0$. Then
 $E'=E>0$ and $E''=E>0$: $E$ is strictly increasing and convex
 (\cref{derivative:cor:mvt,derivative:thm:convex}).
 
-(iii) For $x\ge0$, all terms of the series are $\ge0$, so $E(x)\ge1+x\to\infty$; then
-$E(-x)=\frac1{E(x)}\to0$. By the intermediate value theorem $E$ takes every value
+(iii) For $x\ge0$, all terms of the series are $\ge0$, so $E(x)\ge1+x\to\infty$;
+then
+$E(-x)=\frac1{E(x)}\to0$. By the intermediate value theorem $E$ takes every
+value
 in $(0,\infty)$.
 
 (iv) $E(1)=\sum_{n=0}^\infty\frac1{n!}=e$ by
 \cref{series:prop:e}. By (i) and induction,
-$E(n)=e^n$ and $E(-n)=e^{-n}$. For $q=\frac mn$, $E(q)^n=E(m)=e^m$, and $E(q)>0$, so $E(q)$
-is the positive $n$-th root of $e^m$. So is $e^{m/n}=(e^{1/n})^m$, whose $n$-th power is $(e^{1/n})^{nm}=e^m$; by
+$E(n)=e^n$ and $E(-n)=e^{-n}$. For $q=\frac mn$, $E(q)^n=E(m)=e^m$, and
+$E(q)>0$, so $E(q)$
+is the positive $n$-th root of $e^m$. So is $e^{m/n}=(e^{1/n})^m$, whose $n$-th
+power is $(e^{1/n})^{nm}=e^m$; by
 uniqueness of positive roots (\cref{real-numbers:thm:roots}), $E(q)=e^{m/n}$.
 \end{proof}
 
-By (iv), $E$ is the continuous extension to $\R$ of $q\mapsto e^q$ on $\Q$, and we write
+By (iv), $E$ is the continuous extension to $\R$ of $q\mapsto e^q$ on $\Q$, and
+we write
 $e^x=\exp x=E(x)$ for all real $x$.
 
 \begin{proposition}[Exponential growth]
@@ -107,7 +116,8 @@ $0<\frac{x^k}{e^x}\le\frac{(k+1)!}x\to0$.
 
 \begin{definition}[Logarithm]
 \label{elementary:def:log}
-$\log\colon(0,\infty)\to\R$ is the inverse of $\exp\colon\R\to(0,\infty)$, which is a bijection by
+$\log\colon(0,\infty)\to\R$ is the inverse of $\exp\colon\R\to(0,\infty)$, which
+is a bijection by
 \cref{elementary:thm:exp}(ii)--(iii).
 \end{definition}
 
@@ -126,10 +136,12 @@ $\log\colon(0,\infty)\to\R$ is the inverse of $\exp\colon\R\to(0,\infty)$, which
 
 \begin{proof}
 (i) By \cref{continuity:thm:inverse} and \cref{derivative:thm:inverse}, with
-$y=\log x$: $(\log x)'=\frac1{\exp'(y)}=\frac1{e^y}=\frac1x$. Its derivative $\frac1x$ is
+$y=\log x$: $(\log x)'=\frac1{\exp'(y)}=\frac1{e^y}=\frac1x$. Its derivative
+$\frac1x$ is
 decreasing, so $\log$ is concave.
 
-(ii) Apply $\log$ to $e^{\log x+\log y}=e^{\log x}e^{\log y}=xy$. The others follow from
+(ii) Apply $\log$ to $e^{\log x+\log y}=e^{\log x}e^{\log y}=xy$. The others
+follow from
 $e^0=1$ and $e^1=e$.
 
 (iii) Let $0<\alpha<1<\beta$. For $x\in[\alpha,\beta]$,
@@ -141,11 +153,14 @@ there by \cref{derivative:cor:mvt}(i). As $\alpha$ and $\beta$ are
 arbitrary, they agree on $(0,\infty)$.
 
 (iv) \emph{Step 1: inside.} For $\abs x<1$ let $L(x)$ be the series. By
-\cref{function-series:ex:log2}, $L'(x)=\frac1{1+x}$, which is also the derivative
+\cref{function-series:ex:log2}, $L'(x)=\frac1{1+x}$, which is also the
+derivative
 of $\log(1+x)$; both vanish at $0$, so they agree on $(-1,1)$.
 
-\emph{Step 2: at $x=1$.} The series converges at $1$ (alternating series test), so
-by Abel's theorem $L(1)=\lim_{x\to1^-}L(x)=\lim_{x\to1^-}\log(1+x)=\log2$, by continuity of
+\emph{Step 2: at $x=1$.} The series converges at $1$ (alternating series test),
+so
+by Abel's theorem (\cref{function-series:thm:abel})
+$L(1)=\lim_{x\to1^-}L(x)=\lim_{x\to1^-}\log(1+x)=\log2$, by continuity of
 $\log$.
 \end{proof}
 
@@ -170,25 +185,31 @@ $e^x$ equals its value; the slope of $\log x$ is $\frac1x$.}
 
 \begin{definition}[Real powers]
 \label{elementary:def:powers}
-For $a>0$ and $x\in\R$, $a^x=e^{x\log a}$, where $e^y=E(y)$. By \cref{elementary:lem:powers} this agrees with the
+For $a>0$ and $x\in\R$, $a^x=e^{x\log a}$, where $e^y=E(y)$. By
+\cref{elementary:lem:powers} this agrees with the
 earlier meanings of $a^x$ and $e^x$.
 \end{definition}
 
 \begin{lemma}[Consistency of $a^x$]
 \label{elementary:lem:powers}
-For rational $x=\frac mn$, $e^{x\log a}=(a^{1/n})^m$, the rational power of \cref{real-numbers:def:rational-powers}. For
+For rational $x=\frac mn$, $e^{x\log a}=(a^{1/n})^m$, the rational power of
+\cref{real-numbers:def:rational-powers}. For
 $a=e$, $e^{x\log e}=E(x)$ for all real $x$.
 \end{lemma}
 
 \begin{proof}
-$E(\frac1n\log a)$ is positive and, by \cref{elementary:thm:exp}(i), its $n$-th power is $E(\log a)=a$; so it is $a^{1/n}$
-(\cref{real-numbers:thm:roots}). Then $E(\frac mn\log a)=E(\frac1n\log a)^m=(a^{1/n})^m$, again by (i) (and
-$E(-y)=\frac1{E(y)}$ for $m<0$). For $a=e$: $E(1)=e$, so $\log e=1$ and $e^{x\log e}=E(x)$.
+$E(\frac1n\log a)$ is positive and, by \cref{elementary:thm:exp}(i), its $n$-th
+power is $E(\log a)=a$; so it is $a^{1/n}$
+(\cref{real-numbers:thm:roots}). Then $E(\frac mn\log a)=E(\frac1n\log
+a)^m=(a^{1/n})^m$, again by (i) (and
+$E(-y)=\frac1{E(y)}$ for $m<0$). For $a=e$: $E(1)=e$, so $\log e=1$ and
+$e^{x\log e}=E(x)$.
 \end{proof}
 
 \begin{proposition}[Rules for powers]
 \label{elementary:prop:powers}
-For $a,b>0$ and real $x,y,p$: $a^{x+y}=a^xa^y$, $(a^x)^y=a^{xy}$, $(ab)^x=a^xb^x$;
+For $a,b>0$ and real $x,y,p$: $a^{x+y}=a^xa^y$, $(a^x)^y=a^{xy}$,
+$(ab)^x=a^xb^x$;
 $(a^x)'=a^x\log a$; and $(x^p)'=px^{p-1}$ on $(0,\infty)$.
 \end{proposition}
 
@@ -205,12 +226,17 @@ $\int_1^c\frac{\dd x}x=\log c\to\infty$ settles the case $p=1$.
 
 \begin{mlthread}[Softmax, log-likelihoods and the log-sum-exp trick]
 Exponentials and logarithms are everywhere in machine learning. Softmax
-turns scores $z_1,\dots,z_k$ into probabilities $\frac{e^{z_i}}{\sum_je^{z_j}}$; cross-entropy
+turns scores $z_1,\dots,z_k$ into probabilities $\frac{e^{z_i}}{\sum_je^{z_j}}$;
+cross-entropy
 and log-likelihoods turn products of probabilities into sums via
-$\log(xy)=\log x+\log y$; the sigmoid $\sigma(x)=\frac1{1+e^{-x}}$ satisfies $\sigma'=\sigma(1-\sigma)$
-(\cref{elementary:exr:sigmoid}). Numerically, $e^{z}$ overflows for moderate $z$,
-so one computes $\log\sum_je^{z_j}=m+\log\sum_je^{z_j-m}$ with $m=\max_jz_j$, using only
-$e^{x+y}=e^xe^y$. The function $\log\sum e^{z_j}$ is a smooth, convex approximation of
+$\log(xy)=\log x+\log y$; the sigmoid $\sigma(x)=\frac1{1+e^{-x}}$ satisfies
+$\sigma'=\sigma(1-\sigma)$
+(\cref{elementary:exr:sigmoid}). Numerically, $e^{z}$ overflows for moderate
+$z$,
+so one computes $\log\sum_je^{z_j}=m+\log\sum_je^{z_j-m}$ with $m=\max_jz_j$,
+using only
+$e^{x+y}=e^xe^y$. The function $\log\sum e^{z_j}$ is a smooth, convex
+approximation of
 $\max_jz_j$.
 \end{mlthread}
 
@@ -307,17 +333,21 @@ For $x\in\R$,
 \]
 \end{definition}
 
-Both series converge absolutely for all $x$ (compare with $E(\abs x)$). Differentiating
-term by term, $\sin'=\cos$ and $\cos'=-\sin$; also $\sin0=0$, $\cos0=1$, $\sin$ is
+Both series converge absolutely for all $x$ (compare with $E(\abs x)$).
+Differentiating
+term by term, $\sin'=\cos$ and $\cos'=-\sin$; also $\sin0=0$, $\cos0=1$, $\sin$
+is
 odd and $\cos$ is even.
 
 \begin{lemma}[Uniqueness for $f''=-f$]
 \label{elementary:lem:harmonic}
-If $f$ is twice differentiable on $\R$ with $f''=-f$ and $f(0)=f'(0)=0$, then $f=0$.
+If $f$ is twice differentiable on $\R$ with $f''=-f$ and $f(0)=f'(0)=0$, then
+$f=0$.
 \end{lemma}
 
 \begin{proof}
-Let $h=f^2+(f')^2$. Then $h'=2ff'+2f'f''=2ff'-2f'f=0$, so $h$ is constant, equal to
+Let $h=f^2+(f')^2$. Then $h'=2ff'+2f'f''=2ff'-2f'f=0$, so $h$ is constant, equal
+to
 $h(0)=0$. Hence $f=0$.
 \end{proof}
 
@@ -326,22 +356,26 @@ $h(0)=0$. Hence $f=0$.
 For all $x,y\in\R$:
 \begin{enumerate}
   \item $\sin^2x+\cos^2x=1$; in particular $\abs{\sin x},\abs{\cos x}\le1$;
-  \item $\sin(x+y)=\sin x\cos y+\cos x\sin y$ and $\cos(x+y)=\cos x\cos y-\sin x\sin y$.
+  \item $\sin(x+y)=\sin x\cos y+\cos x\sin y$ and $\cos(x+y)=\cos x\cos y-\sin
+  x\sin y$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(i) The derivative of $\sin^2+\cos^2$ is $2\sin\cos-2\cos\sin=0$, and its value at $0$
+(i) The derivative of $\sin^2+\cos^2$ is $2\sin\cos-2\cos\sin=0$, and its value
+at $0$
 is $1$.
 
 (ii) Fix $y$ and let $f(x)=\sin(x+y)-\sin x\cos y-\cos x\sin y$. Then $f''=-f$,
-$f(0)=0$ and $f'(0)=\cos y-\cos y=0$, so $f=0$ by \cref{elementary:lem:harmonic}.
+$f(0)=0$ and $f'(0)=\cos y-\cos y=0$, so $f=0$ by
+\cref{elementary:lem:harmonic}.
 Differentiating the resulting identity in $x$ gives the formula for $\cos$.
 \end{proof}
 
 \begin{theorem}[The number $\pi$]
 \label{elementary:thm:pi}
-$\cos$ has a smallest positive zero, which lies in $(0,2)$; call it $\frac\pi2$. Then
+$\cos$ has a smallest positive zero, which lies in $(0,2)$; call it $\frac\pi2$.
+Then
 $\sin\frac\pi2=1$, and for all $x$:
 \begin{gather*}
   \sin(x+\tfrac\pi2)=\cos x,\qquad\cos(x+\tfrac\pi2)=-\sin x,\\
@@ -350,21 +384,28 @@ $\sin\frac\pi2=1$, and for all $x$:
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: $\cos2<0$.} For $x=2$, the terms $\frac{2^{2n}}{(2n)!}$ of the cosine series
-decrease from $n=1$ on (the ratio of consecutive terms is $\frac4{(2n+1)(2n+2)}<1$).
+\emph{Step 1: $\cos2<0$.} For $x=2$, the terms $\frac{2^{2n}}{(2n)!}$ of the
+cosine series
+decrease from $n=1$ on (the ratio of consecutive terms is
+$\frac4{(2n+1)(2n+2)}<1$).
 By the alternating series estimate applied from $n=1$ on,
 $\cos2\le1-2+\frac{16}{24}=-\frac13<0$.
 
-\emph{Step 2: the first zero.} By the intermediate value theorem $\cos$ has a zero
+\emph{Step 2: the first zero.} By the intermediate value theorem $\cos$ has a
+zero
 in $(0,2)$. The set of zeros in $[0,2]$ is closed and non-empty and does not
-contain $0$, so it has a least element $z>0$; put $\pi=2z$. Since $\cos0=1>0$ and $\cos$ has no zero in
-$[0,\frac\pi2)$, the intermediate value theorem gives $\cos>0$ on $[0,\frac\pi2)$.
+contain $0$, so it has a least element $z>0$; put $\pi=2z$. Since $\cos0=1>0$
+and $\cos$ has no zero in
+$[0,\frac\pi2)$, the intermediate value theorem gives $\cos>0$ on
+$[0,\frac\pi2)$.
 
-\emph{Step 3: $\sin\frac\pi2=1$.} On $[0,\frac\pi2]$, $\sin'=\cos\ge0$ (Step~2), so $\sin$ is increasing there,
+\emph{Step 3: $\sin\frac\pi2=1$.} On $[0,\frac\pi2]$, $\sin'=\cos\ge0$ (Step~2),
+so $\sin$ is increasing there,
 and $\sin\frac\pi2\ge\sin0=0$. As $\sin^2\frac\pi2=1-\cos^2\frac\pi2=1$,
 $\sin\frac\pi2=\pm1$, hence $\sin\frac\pi2=1$.
 
-\emph{Step 4: shifts.} The addition formulas with $y=\frac\pi2$ give the first two
+\emph{Step 4: shifts.} The addition formulas with $y=\frac\pi2$ give the first
+two
 identities. Applying them twice gives $\sin(x+\pi)=-\sin x$ and
 $\cos(x+\pi)=-\cos x$, and four times gives period $2\pi$.
 \end{proof}
@@ -381,7 +422,8 @@ $\cos(x+\pi)=-\cos x$, and four times gives period $2\pi$.
   \node[red!70!black] at (axis cs:5.6,1.12) {$\cos$};
 \end{axis}
 \end{tikzpicture}
-\caption{$\sin$ and $\cos$, defined by power series. $\frac\pi2$ is defined as the first
+\caption{$\sin$ and $\cos$, defined by power series. $\frac\pi2$ is defined as
+the first
 positive zero of $\cos$, and $2\pi$ turns out to be the period of both.}
 \label{elementary:fig:trig}
 \end{figure}
@@ -389,7 +431,8 @@ positive zero of $\cos$, and $2\pi$ turns out to be the period of both.}
 \begin{remark}[The circle]
 \label{elementary:rem:circle}
 By (i), the point $(\cos t,\sin t)$ lies on the unit circle, and it moves with
-speed $\sqrt{\sin^2t+\cos^2t}=1$. So $t$ is the arc length from $(1,0)$, and $2\pi$, the
+speed $\sqrt{\sin^2t+\cos^2t}=1$. So $t$ is the arc length from $(1,0)$, and
+$2\pi$, the
 time for one full turn, is the circumference of the unit circle. This
 connects the analytic definition with the geometric one (the length of a
 graph is defined in \cref{variation:def:length}).
@@ -397,7 +440,8 @@ graph is defined in \cref{variation:def:length}).
 
 \begin{theorem}[The inverse tangent]
 \label{elementary:thm:arctan}
-$\tan=\frac{\sin}{\cos}$ is a strictly increasing bijection from $(-\frac\pi2,\frac\pi2)$ onto
+$\tan=\frac{\sin}{\cos}$ is a strictly increasing bijection from
+$(-\frac\pi2,\frac\pi2)$ onto
 $\R$. Its inverse $\arctan$ is differentiable with
 $\arctan'x=\frac1{1+x^2}$, and
 \[
@@ -407,22 +451,28 @@ $\arctan'x=\frac1{1+x^2}$, and
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: $\tan$.} On $(-\frac\pi2,\frac\pi2)$, $\cos>0$ (it is even, and positive on $[0,\frac\pi2)$ by Step~2 of the
+\emph{Step 1: $\tan$.} On $(-\frac\pi2,\frac\pi2)$, $\cos>0$ (it is even, and
+positive on $[0,\frac\pi2)$ by Step~2 of the
 proof of \cref{elementary:thm:pi}). By
-the quotient rule, $\tan'=\frac{\cos^2+\sin^2}{\cos^2}=1+\tan^2>0$. As $x\to\frac\pi2^-$,
-$\cos x\to0^+$ and $\sin x\to1$, so $\tan x\to\infty$; similarly $\tan x\to-\infty$ at $-\frac\pi2$. By
+the quotient rule, $\tan'=\frac{\cos^2+\sin^2}{\cos^2}=1+\tan^2>0$. As
+$x\to\frac\pi2^-$,
+$\cos x\to0^+$ and $\sin x\to1$, so $\tan x\to\infty$; similarly $\tan
+x\to-\infty$ at $-\frac\pi2$. By
 the intermediate value theorem the image is $\R$.
 
 \emph{Step 2: $\arctan$.} By \cref{derivative:thm:inverse},
 $\arctan'x=\frac1{1+\tan^2(\arctan x)}=\frac1{1+x^2}$.
 
 \emph{Step 3: the series.} The series $T$ of \cref{function-series:exr:arctan}
-has $T'=\frac1{1+x^2}$ on $(-1,1)$ and $T(0)=0=\arctan0$, so $T=\arctan$ there; by
-Abel's theorem and continuity, also at $x=1$. Both $T$ (odd powers only) and $\arctan$ (as $\tan$ is odd) are odd, so
+has $T'=\frac1{1+x^2}$ on $(-1,1)$ and $T(0)=0=\arctan0$, so $T=\arctan$ there;
+by
+Abel's theorem (\cref{function-series:thm:abel}) and continuity, also at $x=1$.
+Both $T$ (odd powers only) and $\arctan$ (as $\tan$ is odd) are odd, so
 they agree at $x=-1$ too.
 
 \emph{Step 4: $\arctan1=\frac\pi4$.} From the addition formula,
-$\cos(\frac\pi2-x)=\sin x$, so $\cos\frac\pi4=\sin\frac\pi4$ and $\tan\frac\pi4=1$.
+$\cos(\frac\pi2-x)=\sin x$, so $\cos\frac\pi4=\sin\frac\pi4$ and
+$\tan\frac\pi4=1$.
 \end{proof}
 
 % =====================================================================
@@ -432,13 +482,16 @@ $\cos(\frac\pi2-x)=\sin x$, so $\cos\frac\pi4=\sin\frac\pi4$ and $\tan\frac\pi4=
 
 A function is \emph{analytic} at $x_0$ if it equals the sum of a power series in
 $x-x_0$ on some interval around $x_0$; then the series is its Taylor series
-(\cref{function-series:thm:power-derivative}). $\exp$, $\sin$, $\cos$ and $\log(1+x)$ are
+(\cref{function-series:thm:power-derivative}). $\exp$, $\sin$, $\cos$ and
+$\log(1+x)$ are
 analytic at $0$. Being $C^\infty$ is not enough.
 
 \begin{theorem}[A smooth, non-analytic function]
 \label{elementary:thm:smooth}
-Let $f(x)=e^{-1/x^2}$ for $x\ne0$ and $f(0)=0$. Then $f$ is $C^\infty$ on $\R$ and
-$f^{(n)}(0)=0$ for all $n$. So its Taylor series at $0$ is identically $0$, while
+Let $f(x)=e^{-1/x^2}$ for $x\ne0$ and $f(0)=0$. Then $f$ is $C^\infty$ on $\R$
+and
+$f^{(n)}(0)=0$ for all $n$. So its Taylor series at $0$ is identically $0$,
+while
 $f(x)>0$ for $x\ne0$.
 \end{theorem}
 
@@ -446,16 +499,20 @@ $f(x)>0$ for $x\ne0$.
 \emph{Step 1: derivatives away from $0$.} By induction, for $x\ne0$,
 $f^{(n)}(x)=P_n(\frac1x)e^{-1/x^2}$ for a polynomial $P_n$: indeed, if
 $g(x)=P(\frac1x)e^{-1/x^2}$, then
-$g'(x)=\bigl(-\frac1{x^2}P'(\frac1x)+\frac2{x^3}P(\frac1x)\bigr)e^{-1/x^2}$, again of this
+$g'(x)=\bigl(-\frac1{x^2}P'(\frac1x)+\frac2{x^3}P(\frac1x)\bigr)e^{-1/x^2}$,
+again of this
 form.
 
 \emph{Step 2: a limit.} For every polynomial $Q$,
-$Q(\frac1x)e^{-1/x^2}\to0$ as $x\to0$: with $t=\frac1{x^2}\to\infty$, each term $c\,x^{-k}e^{-1/x^2}$ has absolute value
-$\abs c\,t^{k/2}e^{-t}$. For $0<\abs x\le1$ we have $t\ge1$, so $t^{k/2}e^{-t}\le t^ke^{-t}$, which tends to $0$ by
+$Q(\frac1x)e^{-1/x^2}\to0$ as $x\to0$: with $t=\frac1{x^2}\to\infty$, each term
+$c\,x^{-k}e^{-1/x^2}$ has absolute value
+$\abs c\,t^{k/2}e^{-t}$. For $0<\abs x\le1$ we have $t\ge1$, so
+$t^{k/2}e^{-t}\le t^ke^{-t}$, which tends to $0$ by
 \cref{elementary:prop:growth} when $k\ge1$; for $k=0$, $e^{-t}\le\frac1t\to0$.
 
 \emph{Step 3: derivatives at $0$.} By induction, if $f^{(n)}(0)=0$, then
-$\frac{f^{(n)}(x)-f^{(n)}(0)}x=\frac1xP_n(\frac1x)e^{-1/x^2}\to0$ by Step~2, so $f^{(n+1)}(0)=0$.
+$\frac{f^{(n)}(x)-f^{(n)}(0)}x=\frac1xP_n(\frac1x)e^{-1/x^2}\to0$ by Step~2, so
+$f^{(n+1)}(0)=0$.
 Each $f^{(n)}$ is continuous at $0$ by Step~2 again.
 \end{proof}
 
@@ -470,7 +527,8 @@ Each $f^{(n)}$ is continuous at $0$ by Step~2 again.
   \addplot[dashed,red!70!black,domain=-3:3] {0};
 \end{axis}
 \end{tikzpicture}
-\caption{$e^{-1/x^2}$ is extremely flat at $0$: all its derivatives vanish there, so its
+\caption{$e^{-1/x^2}$ is extremely flat at $0$: all its derivatives vanish
+there, so its
 Taylor series at $0$ (dashed) is $0$, although the function is positive for
 $x\ne0$.}
 \label{elementary:fig:smooth}
@@ -478,7 +536,8 @@ $x\ne0$.}
 
 \begin{keyidea}
 Analytic functions are rigid: their values near one point determine them
-everywhere on an interval of convergence (\cref{function-series:exr:uniqueness}).
+everywhere on an interval of convergence
+(\cref{function-series:exr:uniqueness}).
 $C^\infty$ functions are flexible: \cref{elementary:exr:bump} builds smooth
 functions that vanish on one interval and not on another. The complex
 analysis book of this series explains the rigidity: a power series is really
@@ -1031,8 +1090,8 @@ index on) converge together.
 $M\ge c$. The function $\abs f$ is in $\Riem[c,d]$ for every $d>c$
 (\cref{integral:thm:properties}(iii)). For $d\ge M$, $\int_M^d\abs f$ is an
 increasing function of $d$, bounded by $C$ times the limit of $\int_M^dg$,
-so it has a limit as $d\to\infty$ (the argument of
-\cref{sequences:thm:monotone}, with $d$ in place of $n$). Adding
+so it has a limit as $d\to\infty$
+(\cref{continuity:prop:monotone-ends}(i)). Adding
 $\int_c^M\abs f$, the improper integral of $\abs f$ on $[c,\infty)$ converges,
 and so does that of $f$ (\cref{integral:lem:absolute}).
 
@@ -1077,7 +1136,8 @@ and the harmonic series.
 inverse, and the trigonometric functions through an angle defined by an
 area integral; we take the power series route instead. Exercises~5.51
 and 5.59 treat the hyperbolic functions and $\sinh^{-1}$.
-\textbf{Abbott.} Section~6.6 (Taylor series, including $e^{-1/x^2}$); Section~8.4
+\textbf{Abbott.} Section~6.6 (Taylor series, including $e^{-1/x^2}$);
+Section~8.4
 uses these functions to build the gamma function.
 \textbf{Others.} Tao, \emph{Analysis~II}, Sections~4.5--4.7 (exponential,
 logarithm and trigonometric functions by series); Laczkovich \& S\'os,
@@ -1099,13 +1159,15 @@ French texts treat this material as a chapter of its own
   \item $e^x=\sum_{n=0}^\infty\frac{x^n}{n!}$ is
   the unique solution of $f'=f$, $f(0)=1$; hence
         $e^{x+y}=e^xe^y$, positivity, monotonicity, convexity and $e^x\gg x^k$.
-  \item $\log$ is its inverse: $(\log x)'=\frac1x$, $\log x=\int_1^x\frac{\dd t}t$,
+  \item $\log$ is its inverse: $(\log x)'=\frac1x$, $\log x=\int_1^x\frac{\dd
+  t}t$,
         $\log(1+x)=\sum_{n=1}^\infty\frac{(-1)^{n+1}x^n}n$ ($-1<x\le1$) and
         $\log2=1-\frac12+\frac13-\cdots$. Real powers are $a^x=e^{x\log a}$.
         $\cosh x=\frac{e^x+e^{-x}}2$ and $\sinh x=\frac{e^x-e^{-x}}2$ satisfy
         $\cosh^2-\sinh^2=1$, and $\sinh^{-1}y=\log(y+\sqrt{y^2+1})$.
   \item $\sin,\cos$ are defined by series; $f''=-f$ gives the identities;
-        $\frac\pi2$ is the first positive zero of $\cos$; $\arctan'x=\frac1{1+x^2}$ and
+        $\frac\pi2$ is the first positive zero of $\cos$;
+        $\arctan'x=\frac1{1+x^2}$ and
         $\frac\pi4=1-\frac13+\frac15-\cdots$.
   \item $e^{-1/x^2}$ is $C^\infty$ but not analytic at $0$.
   \item $f=o(g)$, $f=O(g)$, $f\sim g$ compare functions near a point;
@@ -1127,33 +1189,38 @@ French texts treat this material as a chapter of its own
 
 \begin{exercise}[A limit for $e^x$]
 \label{elementary:exr:limit}
-Show that $\bigl(1+\frac xn\bigr)^n\to e^x$ for every $x\in\R$. \hint{take logarithms and
+Show that $\bigl(1+\frac xn\bigr)^n\to e^x$ for every $x\in\R$. \hint{take
+logarithms and
 use $\frac{\log(1+h)}h\to1$ as $h\to0$.}
 \end{exercise}
 
 \begin{exercise}[Slow growth of $\log$]
 \label{elementary:exr:log-growth}
-Show that $\frac{\log x}{x^a}\to0$ as $x\to\infty$ for every $a>0$, and that $x^a\log x\to0$ as
+Show that $\frac{\log x}{x^a}\to0$ as $x\to\infty$ for every $a>0$, and that
+$x^a\log x\to0$ as
 $x\to0^+$.
 \end{exercise}
 
 \begin{exercise}[Logarithmic inequalities]
 \label{elementary:exr:log-inequalities}
 Show that $\frac x{1+x}\le\log(1+x)\le x$ for $x>-1$. Deduce that
-$\sum_{k=1}^n\frac1k-\log n$ decreases and is bounded below, so it converges (to Euler's
+$\sum_{k=1}^n\frac1k-\log n$ decreases and is bounded below, so it converges (to
+Euler's
 constant $\gamma$).
 \end{exercise}
 
 \begin{exercise}[A functional equation]
 \label{elementary:exr:functional}
-Let $f\colon\R\to\R$ be continuous, not identically $0$, with $f(x+y)=f(x)f(y)$. Show
+Let $f\colon\R\to\R$ be continuous, not identically $0$, with $f(x+y)=f(x)f(y)$.
+Show
 that $f(x)=a^x$ with $a=f(1)>0$. \hint{show $f>0$ and apply
 \cref{continuity:exr:additive} to $\log f$.}
 \end{exercise}
 
 \begin{exercise}[A discontinuous derivative]
 \label{elementary:exr:discontinuous-derivative}
-Let $g(x)=x\sin\frac1x$ and $f(x)=x^2\sin\frac1x$ for $x\ne0$, with $f(0)=g(0)=0$.
+Let $g(x)=x\sin\frac1x$ and $f(x)=x^2\sin\frac1x$ for $x\ne0$, with
+$f(0)=g(0)=0$.
 (a) Show that $g$ is continuous on $\R$ but not differentiable at $0$.
 (b) Show that $f$ is differentiable on $\R$, but $f'$ is not continuous at $0$.
 \end{exercise}
@@ -1168,20 +1235,26 @@ $\cos1.6<0$, and deduce that $3<\pi<3.2$.
 \label{elementary:exr:log2}
 Show that $\log2=\sum_{n=1}^\infty\frac1{n2^n}$.
 \hint{$-\log(1-x)=\sum_{n=1}^\infty\frac{x^n}n$.} Which series
-gives $\log2$ to six decimals with fewer terms, this one or $1-\frac12+\frac13-\cdots$?
+gives $\log2$ to six decimals with fewer terms, this one or
+$1-\frac12+\frac13-\cdots$?
 \end{exercise}
 
 \begin{exercise}[Smooth bumps]
 \label{elementary:exr:bump}
-Let $h(x)=e^{-1/x}$ for $x>0$ and $h(x)=0$ for $x\le0$. (a) Show that $h$ is $C^\infty$.
-(b) Show that $s(x)=\frac{h(x)}{h(x)+h(1-x)}$ is $C^\infty$, $0$ for $x\le0$ and $1$ for $x\ge1$.
-(c) Build a $C^\infty$ function that is $1$ on $[-1,1]$ and $0$ outside $(-2,2)$.
+Let $h(x)=e^{-1/x}$ for $x>0$ and $h(x)=0$ for $x\le0$. (a) Show that $h$ is
+$C^\infty$.
+(b) Show that $s(x)=\frac{h(x)}{h(x)+h(1-x)}$ is $C^\infty$, $0$ for $x\le0$ and
+$1$ for $x\ge1$.
+(c) Build a $C^\infty$ function that is $1$ on $[-1,1]$ and $0$ outside
+$(-2,2)$.
 \end{exercise}
 
 \begin{exercise}[The sigmoid]
 \label{elementary:exr:sigmoid}
-Let $\sigma(x)=\frac1{1+e^{-x}}$. Show that $\sigma'=\sigma(1-\sigma)$, $\sigma(-x)=1-\sigma(x)$, that
-$\sigma$ is a bijection from $\R$ onto $(0,1)$ with inverse $\log\frac p{1-p}$, and that
+Let $\sigma(x)=\frac1{1+e^{-x}}$. Show that $\sigma'=\sigma(1-\sigma)$,
+$\sigma(-x)=1-\sigma(x)$, that
+$\sigma$ is a bijection from $\R$ onto $(0,1)$ with inverse $\log\frac p{1-p}$,
+and that
 $\max(x,y)\le\log(e^x+e^y)\le\max(x,y)+\log2$.
 \end{exercise}
 
@@ -1196,7 +1269,8 @@ the sigmoid $\sigma(x)=\frac1{1+e^{-x}}$ of \cref{elementary:exr:sigmoid}.
 \begin{exercise}[The Taylor series of $\exp$, directly]
 \label{elementary:exr:taylor-exp}
 Using only $E'=E$, $E(0)=1$ and Taylor's theorem with Lagrange remainder, show
-that $\abs{E(x)-\sum_{k=0}^n\frac{x^k}{k!}}\le\frac{\abs x^{n+1}}{(n+1)!}e^{\abs x}$, and deduce again that $E$ is the
+that $\abs{E(x)-\sum_{k=0}^n\frac{x^k}{k!}}\le\frac{\abs x^{n+1}}{(n+1)!}e^{\abs
+x}$, and deduce again that $E$ is the
 sum of its Taylor series.
 \end{exercise}
 
@@ -1204,7 +1278,8 @@ sum of its Taylor series.
 \label{elementary:exr:sinc}
 Show that the improper integral of $\frac{\sin x}x$ on $[1,\infty)$ converges,
 but that of $\frac{\abs{\sin x}}x$ diverges.
-\hint{integrate by parts; on $[k\pi,(k+1)\pi]$, $\frac1x\ge\frac1{(k+1)\pi}$.} Compare with
+\hint{integrate by parts; on $[k\pi,(k+1)\pi]$, $\frac1x\ge\frac1{(k+1)\pi}$.}
+Compare with
 \cref{integral:sec:series-integrals}.
 \end{exercise}
 
