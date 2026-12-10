@@ -18,7 +18,8 @@ mx\sin nx\dd x=0$, and $\int_{-\pi}^\pi\cos^2 nx\dd
 x=\int_{-\pi}^\pi\sin^2nx\dd x=\pi$ for $n\ge1$. By translation invariance
 (\bk{fourier:lem:translation}) and periodicity, the integral of a
 $2\pi$-periodic integrable function over any interval of length $2\pi$ is the
-same.
+same; and $\int_{-c}^ch=0$ for odd $h$, $2\int_0^ch$ for even $h$, by
+reflection $t\mapsto-t$ (\bk{fourier:cor:parity}).
 \end{essthm}
 
 \begin{essdef}[3]{Fourier series}{fourier:def:series}
@@ -27,7 +28,9 @@ the Fourier coefficients are $a_n=\frac1\pi\int_{-\pi}^\pi f(x)\cos nx\dd x$
 ($n\ge0$), $b_n=\frac1\pi\int_{-\pi}^\pi f(x)\sin nx\dd x$ ($n\ge1$); the
 Fourier series is $\frac{a_0}2+\sum_{n\ge1}(a_n\cos nx+b_n\sin nx)$, with
 partial sums $S_Nf(x)=\frac{a_0}2+\sum_{n=1}^N(a_n\cos nx+b_n\sin nx)$. An
-even $f$ has $b_n=0$, an odd one $a_n=0$ (\exr{fourier:exr:parity}). The
+even $f$ has $b_n=0$, an odd one $a_n=0$ (\bk{fourier:cor:parity}); we
+write $f\sim\frac{a_0}2+\sum_{n\ge1}(a_n\cos nx+b_n\sin nx)$, with no claim of
+convergence. The
 formulas are forced: for a trigonometric polynomial $T=\frac{c_0}2+\sum_{n\le
 N}(c_n\cos nx+d_n\sin nx)$, orthogonality gives back $c_n$ and $d_n$ as its
 coefficients.
@@ -116,7 +119,9 @@ $\sum\frac1{n^2}=\frac43\cdot\frac{\pi^2}8=\frac{\pi^2}6$.
 \begin{esspitfall}
 Continuity alone does not give pointwise convergence: there are continuous
 $2\pi$-periodic functions whose Fourier series diverge at some points (du
-Bois-Reymond, 1876; the book does not construct one). The reason is the size
+Bois-Reymond, 1876; the book does not construct one, see Stein \&
+Shakarchi, \emph{Fourier Analysis}, Chapter~3, Section~2.2). The reason is the
+size
 of the Dirichlet kernel: $\int_{-\pi}^\pi\abs{D_N}\ge c\log N$
 (\exr{fourier:exr:lebesgue-constants}).
 \end{esspitfall}
@@ -148,7 +153,10 @@ t$, as $F_N\ge0$ has integral $\pi$. \emph{Step 2.} $f$ is uniformly
 continuous: choose $\delta\in(0,\pi]$ with $\abs{f(x+t)-f(x)}<\frac\eps2$ for
 $\abs t<\delta$; this part is $<\frac\eps2$. \emph{Step 3.} For $\delta\le\abs
 t\le\pi$ the integrand is at most $2M\cdot\frac1{2(N+1)\sin^2(\delta/2)}$,
-$M=\max\abs f$, which is $<\frac\eps2$ for large $N$, uniformly in $x$.
+$M=\max\abs f$, so this part is at most
+$\frac1\pi\cdot2\pi\cdot\frac{M}{(N+1)\sin^2(\delta/2)}
+=\frac{2M}{(N+1)\sin^2(\delta/2)}$, which is $<\frac\eps2$ for large $N$,
+uniformly in $x$.
 \end{essproof}
 
 \begin{essthm}[3]{Density and uniqueness}{fourier:cor:uniqueness}
@@ -192,8 +200,8 @@ uniformly).
         $f$; for $C^k$, $n^ka_n,n^kb_n\to0$ (\stars{3}).
   \item \exr{fourier:exr:parity}:
         $x^2\sim\frac{\pi^2}3+4\sum_{n\ge1}\frac{(-1)^n}{n^2}\cos nx$ on
-        $[-\pi,\pi]$, and $\sum\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}$
-        (\stars{2}).
+        $[-\pi,\pi]$, and $\sum\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}$; the
+        series of $\abs{\sin x}$ (\stars{2}).
   \item \exr{fourier:exr:lebesgue-constants}: $\int_{-\pi}^\pi\abs{D_N}\ge
         c\log N$ (\stars{1}).
   \item \exr{fourier:exr:weierstrass}: the Weierstrass approximation

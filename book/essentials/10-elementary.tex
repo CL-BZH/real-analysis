@@ -27,8 +27,10 @@ $\frac{x^k}{e^x}\to0$ as $x\to\infty$ for every $k\in\N$
 (\bk{elementary:prop:growth}).
 \end{essthm}
 
-\begin{essproof}[2]{Uniqueness for $f'=f$}{elementary:thm:exp}
-For fixed $y$, $g(x)=E(x+y)-E(x)E(y)$ satisfies $g'=g$, $g(0)=0$, so $g=0$.
+\begin{essproof}[2]{The addition formula from uniqueness}{elementary:thm:exp}
+The setting is that of \bk{elementary:thm:exp}. For fixed $y$,
+$g(x)=E(x+y)-E(x)E(y)$ satisfies $g'=g$, $g(0)=0$, so $g=0$
+(\bk{derivative:prop:ode}).
 Then $E(x)E(-x)=1$, $E(x)=E(\frac x2)^2>0$, and $E'=E''=E>0$.
 \end{essproof}
 
@@ -45,8 +47,12 @@ $1-\frac12+\frac13-\cdots=\log2$.
 For $a>0$ and $x\in\R$, $a^x=e^{x\log a}$; this agrees with rational powers
 (\bk{elementary:lem:powers}). For $a,b>0$ and real $x,y,p$: $a^{x+y}=a^xa^y$,
 $(a^x)^y=a^{xy}$, $(ab)^x=a^xb^x$, $(a^x)'=a^x\log a$ and $(x^p)'=px^{p-1}$ on
-$(0,\infty)$ (\bk{elementary:prop:powers}). The $p$-series and the integrals of
-$x^{-p}$ then behave as for rational $p$, $p=1$ included.
+$(0,\infty)$; for $p>0$, $x^p$ increases strictly from $0$ to $\infty$ on
+$(0,\infty)$, and for $p<0$ it decreases from $\infty$ to $0$
+(\bk{elementary:prop:powers}). For real $p$, $\sum\frac1{n^p}$ and the
+improper integral of $x^{-p}$ on $[1,\infty)$ converge if and only if
+$p>1$, and that on $(0,1]$ if and only if $p<1$
+(\bk{elementary:cor:real-p}).
 \end{essdef}
 
 \begin{essdef}[3]{Hyperbolic functions}{elementary:def:hyperbolic}
@@ -240,7 +246,7 @@ e{2n}$.
 \end{essex}
 
 \begin{essthm}[3]{Comparison by equivalents}{elementary:thm:equivalent-tests}
-Let $(a_n)$, $(b_n)$ be real sequences. If $b_n\ge0$ for large $n$,
+Let $(a_n)$, $(b_n)$ be real sequences with $b_n\ge0$ for large $n$. If
 $a_n=O(b_n)$ and $\sum b_n$ converges, then $\sum a_n$ converges absolutely;
 if $a_n\sim b_n$, the two series converge or diverge together. Let $f,g$ be
 Riemann integrable on $[c,d]$ for every $d>c$, with $g\ge0$ on $[c,\infty)$:
@@ -279,15 +285,15 @@ the first diverges and that of the second converges.
         (\stars{1}).
   \item \exr{elementary:exr:log2}: $\log2=\sum\frac1{n2^n}$, which converges
         much faster than $1-\frac12+\frac13-\cdots$ (\stars{1}).
-  \item \exr{elementary:exr:tanh}: $\tanh=\frac{\sinh}{\cosh}$ has
-        $\tanh'=1-\tanh^2$, is a bijection of $\R$ onto $(-1,1)$ with inverse
-        $\frac12\log\frac{1+y}{1-y}$, and $\tanh x=2\sigma(2x)-1$ for the
-        sigmoid $\sigma$ (\stars{2}).
   \item \exr{elementary:exr:bump}: smooth functions equal to $0$ on one
         interval and $1$ on another (\stars{1}).
   \item \exr{elementary:exr:sigmoid}: the sigmoid $\sigma(x)=\frac1{1+e^{-x}}$
         has $\sigma'=\sigma(1-\sigma)$ and inverse $\log\frac p{1-p}$; and
         $\max(x,y)\le \log(e^x+e^y)\le\max(x,y)+\log2$ (\stars{2}).
+  \item \exr{elementary:exr:tanh}: $\tanh=\frac{\sinh}{\cosh}$ has
+        $\tanh'=1-\tanh^2$, is a bijection of $\R$ onto $(-1,1)$ with inverse
+        $\frac12\log\frac{1+y}{1-y}$, and $\tanh x=2\sigma(2x)-1$ for the
+        sigmoid $\sigma$ (\stars{2}).
   \item \exr{elementary:exr:taylor-exp}: $\abs{e^x-\sum_{k\le
         n}\frac{x^k}{k!}}\le \frac{\abs x^{n+1}}{(n+1)!}e^{\abs x}$ from
         $E'=E$ alone (\stars{2}).

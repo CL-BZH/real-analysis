@@ -7,7 +7,8 @@
 The factorial $n!$ is defined for integers. Is there a natural function of a
 real variable that takes the value $n!$ at $n+1$? Many functions do, so the
 question is which one is natural. Euler's integral
-$\Gamma(x)=\int_0^\infty t^{x-1}e^{-t}\dd t$ is the answer, and the Bohr--Mollerup theorem says why:
+$\Gamma(x)=\int_0^\infty t^{x-1}e^{-t}\dd t$ is the answer, and the
+Bohr--Mollerup theorem says why:
 it is the only one that satisfies $f(x+1)=xf(x)$ and is \emph{logarithmically
 convex}. The same circle of ideas gives Gauss's product formula, Wallis's
 product for $\pi$, the beta integrals, and Stirling's formula
@@ -48,7 +49,8 @@ suffices to bound both integrals.
 
 \emph{Step 2: near $0$.} On $(0,1]$,
 $t^{x-1}e^{-t}\le t^{x-1}$, and for $0<\eps<1$,
-$\int_\eps^1t^{x-1}\dd t=\frac{1-\eps^x}x\le\frac1x$, since $\frac{t^x}x$ has derivative $t^{x-1}$ (\cref{elementary:prop:powers}) and
+$\int_\eps^1t^{x-1}\dd t=\frac{1-\eps^x}x\le\frac1x$, since $\frac{t^x}x$ has
+derivative $t^{x-1}$ (\cref{elementary:prop:powers}) and
 \cref{integral:thm:ftc1} applies.
 
 \emph{Step 3: near $\infty$.} Let $k\in\N$ with $k\ge x$. For $t\ge2$, with
@@ -74,19 +76,22 @@ limits of \cref{gamma:prop:converges}; so $\Gamma(x)>0$.
 
 \begin{theorem}[Functional equation]
 \label{gamma:thm:functional}
-$\Gamma(x+1)=x\,\Gamma(x)$ for $x>0$, and $\Gamma(1)=1$. Hence $\Gamma(n+1)=n!$ for $n\in\N$.
+$\Gamma(x+1)=x\,\Gamma(x)$ for $x>0$, and $\Gamma(1)=1$. Hence $\Gamma(n+1)=n!$
+for $n\in\N$.
 \end{theorem}
 
 \begin{proof}
 On $[\eps,R]$, integration by parts with $u=t^x$, $v=-e^{-t}$ gives
 \[
-  \int_\eps^Rt^xe^{-t}\dd t=\bigl[-t^xe^{-t}\bigr]_\eps^R+x\int_\eps^Rt^{x-1}e^{-t}\dd t .
+  \int_\eps^Rt^xe^{-t}\dd
+  t=\bigl[-t^xe^{-t}\bigr]_\eps^R+x\int_\eps^Rt^{x-1}e^{-t}\dd t .
 \]
 As $\eps\to0^+$ and $R\to\infty$ the bracket tends to $0$:
 $\eps^xe^{-\eps}\le\eps^x=e^{x\log\eps}\to0$, and for $R\ge1$ and $k\in\N$
 with $k\ge x$, $R^xe^{-R}\le R^ke^{-R}\to0$ (\cref{elementary:prop:growth}).
 This gives the equation.
-$\Gamma(1)=\lim_R\int_0^Re^{-t}\dd t=\lim_R(1-e^{-R})=1$, and induction gives $\Gamma(n+1)=n!$.
+$\Gamma(1)=\lim_R\int_0^Re^{-t}\dd t=\lim_R(1-e^{-R})=1$, and induction gives
+$\Gamma(n+1)=n!$.
 \end{proof}
 
 \begin{figure}[ht]
@@ -133,14 +138,16 @@ $\Gamma(1)=\lim_R\int_0^Re^{-t}\dd t=\lim_R(1-e^{-R})=1$, and induction gives $\
   \node[below] at (axis cs:1.4616,0) {\small$x_{\min}$};
 \end{axis}
 \end{tikzpicture}
-\caption{$\Gamma$ on $(0,4.6)$. It passes through $(n+1,n!)$, tends to $\infty$ at $0$ (like
-$\frac1x$), and has its minimum near $x=1.46$.}
+\caption{$\Gamma$ on $(0,4.6)$. It passes through $(n+1,n!)$, tends to $\infty$
+at $0$ (like
+$\frac1x$, \cref{gamma:exr:continuity}), and has its minimum near $x=1.46$.}
 \label{gamma:fig:gamma}
 \end{figure}
 
 \begin{definition}[Log-convexity]
 \label{gamma:def:log-convex}
-A positive function $f$ on an interval is \emph{logarithmically convex} if $\log f$ is
+A positive function $f$ on an interval is \emph{logarithmically convex} if $\log
+f$ is
 convex, that is, $f\bigl(\lambda x+(1-\lambda)y\bigr)\le
 f(x)^\lambda f(y)^{1-\lambda}$ for all $x,y$ in
 the interval and $\lambda\in[0,1]$ (apply $\exp$, which is increasing, to the
@@ -148,13 +155,15 @@ convexity inequality for $\log f$).
 \end{definition}
 
 A log-convex function is convex (by the inequality between weighted
-geometric and arithmetic means, $a^\lambda b^{1-\lambda}\le\lambda a+(1-\lambda)b$, which is the concavity of
+geometric and arithmetic means, $a^\lambda b^{1-\lambda}\le\lambda
+a+(1-\lambda)b$, which is the concavity of
 $\log$), but not conversely: $x^2$ is convex, and $\log x^2$ is not convex on
 $(0,\infty)$.
 
 \begin{lemma}[H\"older's inequality]
 \label{gamma:lem:holder}
-Let $p,q>1$ with $\frac1p+\frac1q=1$, and $f,g\ge0$ integrable on $[a,b]$ with $f^p,g^q$
+Let $p,q>1$ with $\frac1p+\frac1q=1$, and $f,g\ge0$ integrable on $[a,b]$ with
+$f^p,g^q$
 integrable. Then
 $\int fg\le\bigl(\int f^p\bigr)^{1/p}\bigl(\int g^q\bigr)^{1/q}$.
 Moreover, let
@@ -168,12 +177,16 @@ $\int_\alpha^\beta fg\le\bigl(\int_\alpha^\beta f^p\bigr)^{1/p}
 \end{lemma}
 
 \begin{proof}
-\emph{Step 1: Young's inequality.} For $a,b\ge0$, $ab\le\frac{a^p}p+\frac{b^q}q$. This is clear if
+\emph{Step 1: Young's inequality.} For $a,b\ge0$,
+$ab\le\frac{a^p}p+\frac{b^q}q$. This is clear if
 $ab=0$; otherwise, by concavity of $\log$,
-$\log\bigl(\frac{a^p}p+\frac{b^q}q\bigr)\ge\frac1p\log a^p+\frac1q\log b^q=\log(ab)$.
+$\log\bigl(\frac{a^p}p+\frac{b^q}q\bigr)\ge\frac1p\log a^p+\frac1q\log
+b^q=\log(ab)$.
 
-\emph{Step 2: normalise.} Let $A=(\int f^p)^{1/p}$ and $B=(\int g^q)^{1/q}$. If $A=0$, then by Step~1
-$\int fg=\int(tf)(g/t)\le\frac{t^p}p\int f^p+\frac1{qt^q}\int g^q=\frac1{qt^q}\int g^q$ for every $t>0$, so
+\emph{Step 2: normalise.} Let $A=(\int f^p)^{1/p}$ and $B=(\int g^q)^{1/q}$. If
+$A=0$, then by Step~1
+$\int fg=\int(tf)(g/t)\le\frac{t^p}p\int f^p+\frac1{qt^q}\int
+g^q=\frac1{qt^q}\int g^q$ for every $t>0$, so
 $\int fg=0$; similarly if $B=0$. Otherwise
 apply Step~1 to $\frac{f(x)}A$ and $\frac{g(x)}B$ and integrate:
 $\frac{\int fg}{AB}\le\frac1p+\frac1q=1$.
@@ -200,10 +213,16 @@ $\log\Gamma$ is convex on $(0,\infty)$.
 \end{theorem}
 
 \begin{proof}
-Let $x,y>0$, $\lambda\in(0,1)$, $p=\frac1\lambda$, $q=\frac1{1-\lambda}$. The integrand of $\Gamma(\lambda x+(1-\lambda)y)$
+Let $x,y>0$, $\lambda\in(0,1)$, $p=\frac1\lambda$, $q=\frac1{1-\lambda}$. The
+integrand of $\Gamma(\lambda x+(1-\lambda)y)$
 factors as
-$t^{\lambda x+(1-\lambda)y-1}e^{-t}=\bigl(t^{x-1}e^{-t}\bigr)^\lambda\bigl(t^{y-1}e^{-t}\bigr)^{1-\lambda}$. By H\"older's inequality
-with $f=(t^{x-1}e^{-t})^\lambda$ and $g=(t^{y-1}e^{-t})^{1-\lambda}$, so that $f^p$ and $g^q$ are the
+\[
+  t^{\lambda x+(1-\lambda)y-1}e^{-t}
+  =\bigl(t^{x-1}e^{-t}\bigr)^\lambda\bigl(t^{y-1}e^{-t}\bigr)^{1-\lambda}.
+\]
+By H\"older's inequality
+with $f=(t^{x-1}e^{-t})^\lambda$ and $g=(t^{y-1}e^{-t})^{1-\lambda}$, so that
+$f^p$ and $g^q$ are the
 integrands of $\Gamma(x)$ and $\Gamma(y)$:
 $\Gamma(\lambda x+(1-\lambda)y)\le\Gamma(x)^\lambda\Gamma(y)^{1-\lambda}$.
 \end{proof}
@@ -228,12 +247,14 @@ Then $f=\Gamma$, and for every $x>0$,
 \end{theorem}
 
 \begin{proof}
-$\Gamma$ satisfies (i)--(iii) by \cref{gamma:thm:functional,gamma:thm:log-convex}.
+$\Gamma$ satisfies (i)--(iii) by
+\cref{gamma:thm:functional,gamma:thm:log-convex}.
 We show that any such $f$ is given by Gauss's formula; then $f=\Gamma$.
 
 \emph{Step 1: the integers.} By (i) and (ii), $f(n+1)=n!$.
 
-\emph{Step 2: three chords.} Let $0<x<1$ and $n\in\N$, and put $\varphi=\log f$. The points
+\emph{Step 2: three chords.} Let $0<x<1$ and $n\in\N$, and put $\varphi=\log f$.
+The points
 $n<n+1<n+1+x<n+2$ and the increasing chord slopes of the convex $\varphi$
 (\cref{derivative:lem:three-chords}) give
 \[
@@ -242,15 +263,18 @@ $n<n+1<n+1+x<n+2$ and the increasing chord slopes of the convex $\varphi$
 that is, $\log n\le\frac1x\log\frac{f(n+1+x)}{n!}\le\log(n+1)$.
 
 \emph{Step 3: unwind the functional equation.} By (i),
-$f(n+1+x)=(x+n)(x+n-1)\cdots(x+1)\,x\,f(x)$. Substituting, and subtracting $x\log n$,
+$f(n+1+x)=(x+n)(x+n-1)\cdots(x+1)\,x\,f(x)$. Substituting, and subtracting
+$x\log n$,
 \[
-  0\le\log f(x)-\log\frac{n!\,n^x}{x(x+1)\cdots(x+n)}\le x\log\Bigl(1+\frac1n\Bigr)\to0 .
+  0\le\log f(x)-\log\frac{n!\,n^x}{x(x+1)\cdots(x+n)}\le
+  x\log\Bigl(1+\frac1n\Bigr)\to0 .
 \]
 So Gauss's formula holds for $0<x<1$; it holds at $x=1$ because the quotient
 there is $\frac{n}{n+1}\to1$.
 
 \emph{Step 4: all $x>0$.} If the formula holds for $x$, write $g_n(x)$ for the
-quotient; then $g_n(x+1)=x\,g_n(x)\cdot\frac n{x+n+1}$, so the limit at $x+1$ is $x$ times
+quotient; then $g_n(x+1)=x\,g_n(x)\cdot\frac n{x+n+1}$, so the limit at $x+1$ is
+$x$ times
 the limit at $x$, as for $f$. By induction the formula holds for all $x>0$.
 \end{proof}
 
@@ -276,21 +300,34 @@ characterisation of $\exp$ by $f'=f$, $f(0)=1$ in \cref{ch:elementary}).
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: a recursion.} Let $I_n=\int_0^{\pi/2}\sin^nx\dd x$, so $I_0=\frac\pi2$ and $I_1=1$.
+\emph{Step 1: a recursion.} Let $I_n=\int_0^{\pi/2}\sin^nx\dd x$, so
+$I_0=\frac\pi2$ and $I_1=1$.
 Integrating $\sin^{n-1}x\cdot\sin x$ by parts, for $n\ge2$,
-$I_n=(n-1)\int_0^{\pi/2}\sin^{n-2}x\cos^2x\dd x=(n-1)(I_{n-2}-I_n)$, so $I_n=\frac{n-1}nI_{n-2}$.
+$I_n=(n-1)\int_0^{\pi/2}\sin^{n-2}x\cos^2x\dd x=(n-1)(I_{n-2}-I_n)$, so
+$I_n=\frac{n-1}nI_{n-2}$.
 
 \emph{Step 2: closed forms.} Hence
-$I_{2n}=\frac\pi2\prod_{k=1}^n\frac{2k-1}{2k}$ and $I_{2n+1}=\prod_{k=1}^n\frac{2k}{2k+1}$.
+$I_{2n}=\frac\pi2\prod_{k=1}^n\frac{2k-1}{2k}$ and
+$I_{2n+1}=\prod_{k=1}^n\frac{2k}{2k+1}$.
 
 \emph{Step 3: squeeze the ratio.} On $[0,\frac\pi2]$, $0\le\sin x\le1$, so
-$\sin^{2n+1}\le\sin^{2n}\le\sin^{2n-1}$ and $I_{2n+1}\le I_{2n}\le I_{2n-1}=\frac{2n+1}{2n}I_{2n+1}$. Thus
+$\sin^{2n+1}\le\sin^{2n}\le\sin^{2n-1}$ and $I_{2n+1}\le I_{2n}\le
+I_{2n-1}=\frac{2n+1}{2n}I_{2n+1}$. Thus
 $1\le\frac{I_{2n}}{I_{2n+1}}\le1+\frac1{2n}$, and the ratio tends to $1$.
 
 \emph{Step 4: conclude.} By Step~2,
-$\frac{I_{2n}}{I_{2n+1}}=\frac\pi2\prod_{k=1}^n\frac{(2k-1)(2k+1)}{(2k)^2}\to1$, which is the first form. For
-the second, $\prod(2k)=2^nn!$ and $\prod(2k-1)\cdot\prod(2k+1)=\frac{(2n)!}{2^nn!}\cdot\frac{(2n+1)!}{2^nn!}$.
+$\frac{I_{2n}}{I_{2n+1}}=\frac\pi2\prod_{k=1}^n\frac{(2k-1)(2k+1)}{(2k)^2}\to1$,
+which is the first form. For
+the second, $\prod(2k)=2^nn!$ and
+$\prod(2k-1)\cdot\prod(2k+1)=\frac{(2n)!}{2^nn!}\cdot\frac{(2n+1)!}{2^nn!}$.
 \end{proof}
+
+The same integrals satisfy $I_n\sim\sqrt{\frac\pi{2n}}$. Indeed, by Step~1,
+$(n+1)I_{n+1}I_n=(n+1)\frac n{n+1}I_{n-1}I_n=nI_nI_{n-1}$ for $n\ge1$, so
+$(n+1)I_{n+1}I_n=1\cdot I_1I_0=\frac\pi2$ for all $n\ge0$. As in Step~3,
+$I_{n+1}\le I_n\le I_{n-1}=\frac{n+1}nI_{n+1}$, so $\frac{I_{n+1}}{I_n}\to1$
+and $(n+1)I_n^2=\frac\pi2\cdot\frac{I_n}{I_{n+1}}\to\frac\pi2$; hence
+$\frac{I_n}{\sqrt{\pi/(2n)}}=\sqrt{\frac{2n}\pi I_n^2}\to1$.
 
 \begin{figure}[ht]
 \centering
@@ -302,8 +339,10 @@ the second, $\prod(2k)=2^nn!$ and $\prod(2k-1)\cdot\prod(2k+1)=\frac{(2n)!}{2^nn
   \node[blue!70!black] at (axis cs:0.75,0.85) {$\sin^nx$};
 \end{axis}
 \end{tikzpicture}
-\caption{$\sin^nx$ on $[0,\frac\pi2]$ for $n=1,2,4,\dots,32$. The areas $I_n$ decrease slowly
-(like $\sqrt{\pi/(2n)}$), so consecutive ones have ratio close to $1$: this is the
+\caption{$\sin^nx$ on $[0,\frac\pi2]$ for $n=1,2,4,\dots,32$. The areas $I_n$
+decrease slowly
+(like $\sqrt{\pi/(2n)}$, as shown after \cref{gamma:thm:wallis}), so consecutive
+ones have ratio close to $1$: this is the
 squeeze in Wallis's product.}
 \label{gamma:fig:wallis}
 \end{figure}
@@ -315,16 +354,20 @@ squeeze in Wallis's product.}
 
 \begin{theorem}[Stirling's formula]
 \label{gamma:thm:stirling}
-$n!\sim\sqrt{2\pi n}\,\bigl(\frac ne\bigr)^n$, that is, the ratio tends to $1$. More
+$n!\sim\sqrt{2\pi n}\,\bigl(\frac ne\bigr)^n$, that is, the ratio tends to $1$.
+More
 precisely, for every $n\ge1$,
 \[
-  \sqrt{2\pi n}\,\Bigl(\frac ne\Bigr)^n<n!<\sqrt{2\pi n}\,\Bigl(\frac ne\Bigr)^ne^{1/(12n)} .
+  \sqrt{2\pi n}\,\Bigl(\frac ne\Bigr)^n<n!<\sqrt{2\pi n}\,\Bigl(\frac
+  ne\Bigr)^ne^{1/(12n)} .
 \]
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: the right normalisation.} Let $d_n=\log n!-(n+\frac12)\log n+n$, so that
-$n!=e^{d_n}\sqrt n\,(\frac ne)^n$. We show $d_n$ converges and identify the limit.
+\emph{Step 1: the right normalisation.} Let $d_n=\log n!-(n+\frac12)\log n+n$,
+so that
+$n!=e^{d_n}\sqrt n\,(\frac ne)^n$. We show $d_n$ converges and identify the
+limit.
 
 \emph{Step 2: consecutive differences.} With $u=\frac1{2n+1}$ we have
 $\frac{n+1}n=\frac{1+u}{1-u}$ and $n+\frac12=\frac1{2u}$, so
@@ -340,11 +383,16 @@ $0<u<1$, so
 \[
   d_n-d_{n+1}=\frac{u^2}3+\frac{u^4}5+\frac{u^6}7+\cdots .
 \]
-\emph{Step 3: two-sided bounds.} The right side is positive, and strictly less than
-$\frac{u^2}3(1+u^2+u^4+\cdots)$ (compare term by term: $\frac{u^4}5<\frac{u^4}3$), which is $\frac{u^2}{3(1-u^2)}=\frac1{12n(n+1)}=\frac1{12n}-\frac1{12(n+1)}$. So $(d_n)$ is
+\emph{Step 3: two-sided bounds.} The right side is positive, and strictly less
+than
+$\frac{u^2}3(1+u^2+u^4+\cdots)$ (compare term by term:
+$\frac{u^4}5<\frac{u^4}3$), which is
+$\frac{u^2}{3(1-u^2)}=\frac1{12n(n+1)}=\frac1{12n}-\frac1{12(n+1)}$. So $(d_n)$
+is
 strictly decreasing and $\bigl(d_n-\frac1{12n}\bigr)$ is strictly increasing.
 
-\emph{Step 4: a limit.} Hence $d_1-\frac1{12}\le d_n-\frac1{12n}<d_n\le d_1$, so $(d_n)$ is bounded and
+\emph{Step 4: a limit.} Hence $d_1-\frac1{12}\le d_n-\frac1{12n}<d_n\le d_1$, so
+$(d_n)$ is bounded and
 monotone, with limit $L$, and $L<d_n<L+\frac1{12n}$ for all $n$. Put $C=e^L$, so
 $C\sqrt n(\frac ne)^n<n!<C\sqrt n(\frac ne)^ne^{1/(12n)}$.
 
@@ -375,7 +423,8 @@ So $\frac{C^2}4=\frac\pi2$ and $C=\sqrt{2\pi}$.
   \legend{$n!/\bigl(\sqrt{2\pi n}(n/e)^n\bigr)$,$e^{1/(12n)}$}
 \end{axis}
 \end{tikzpicture}
-\caption{The ratio of $n!$ to Stirling's approximation decreases to $1$ and stays
+\caption{The ratio of $n!$ to Stirling's approximation decreases to $1$ and
+stays
 below $e^{1/(12n)}$. Already at $n=1$ the approximation is within $9\%$.}
 \label{gamma:fig:stirling}
 \end{figure}
@@ -391,21 +440,32 @@ $\frac12\cdot\frac32\cdots(n+\frac12)=\frac{(2n+1)!}{2^{2n+1}n!}$,
 \[
   \Gamma(\tfrac12)=\lim_{n\to\infty}\frac{n!\sqrt n\,2^{2n+1}n!}{(2n+1)!} .
 \]
-By Stirling, $(n!)^2\sim2\pi n(\frac ne)^{2n}$ and $(2n+1)!=(2n+1)(2n)!\sim(2n+1)\sqrt{4\pi n}(\frac{2n}e)^{2n}$,
+By Stirling, $(n!)^2\sim2\pi n(\frac ne)^{2n}$ and
+$(2n+1)!=(2n+1)(2n)!\sim(2n+1)\sqrt{4\pi n}(\frac{2n}e)^{2n}$,
 so the quotient is asymptotic to
-$\frac{2\pi n\sqrt n\,2^{2n+1}}{(2n+1)\,2\sqrt{\pi n}\,2^{2n}}=\frac{2\sqrt\pi\,n}{2n+1}\to\sqrt\pi$. The second claim follows
-from the functional equation.
+$\frac{2\pi n\sqrt n\,2^{2n+1}}{(2n+1)\,2\sqrt{\pi
+n}\,2^{2n}}=\frac{2\sqrt\pi\,n}{2n+1}\to\sqrt\pi$.
+
+For the second claim, apply the functional equation
+(\cref{gamma:thm:functional}) $n$ times:
+$\Gamma(n+\frac12)=(n-\frac12)(n-\frac32)\cdots\frac12\,\Gamma(\frac12)
+=\frac{1\cdot3\cdots(2n-1)}{2^n}\sqrt\pi$. Since
+$1\cdot3\cdots(2n-1)=\frac{(2n)!}{2\cdot4\cdots(2n)}=\frac{(2n)!}{2^nn!}$,
+this is $\frac{(2n)!}{4^nn!}\sqrt\pi$.
 \end{proof}
 
 \begin{mlthread}[Stirling, entropy and log-gamma]
 Stirling's formula turns counting into entropy: for $0<p<1$,
-$\frac1n\log\binom n{\floor{pn}}\to-p\log p-(1-p)\log(1-p)$ (\cref{gamma:exr:entropy}), the
+$\frac1n\log\binom n{\floor{pn}}\to-p\log p-(1-p)\log(1-p)$
+(\cref{gamma:exr:entropy}), the
 binary entropy, which is why $2^{nH}$ sequences are ``typical'' in information
 theory and why cross-entropy losses measure the cost of coding with the
 wrong distribution. The gamma function itself is the normalising constant of
 the Gamma, Beta, Dirichlet and Student-$t$ distributions. Numerical libraries
-provide $\log\Gamma$ (\texttt{lgamma}) rather than $\Gamma$, because $\Gamma(x)$ overflows
-already for $x\approx172$ in double precision while $\log\Gamma$ grows only like $x\log x$,
+provide $\log\Gamma$ (\texttt{lgamma}) rather than $\Gamma$, because $\Gamma(x)$
+overflows
+already for $x\approx172$ in double precision while $\log\Gamma$ grows only like
+$x\log x$,
 by Stirling.
 \end{mlthread}
 
@@ -557,7 +617,8 @@ $\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$; Section~8.4
 (``inventing the factorial function'') builds $\Gamma$,
 proves the Bohr--Mollerup theorem and Gauss's product formula, and recovers
 Wallis's product from $\Gamma(\frac12)$ in its exercises.
-\textbf{Others.} Laczkovich \& S\'os, Chapter~15 (Wallis's formula and Stirling's
+\textbf{Others.} Laczkovich \& S\'os, Chapter~15 (Wallis's formula and
+Stirling's
 formula); Rudin, \emph{Principles of Mathematical Analysis}, Chapter~8
 (Bohr--Mollerup, beta function, Stirling); Zorich, volume~II, for Euler's
 integrals.
@@ -569,11 +630,14 @@ integrals.
         converges; its value $\Gamma(x)=\int_0^\infty t^{x-1}e^{-t}\dd t$
         satisfies $\Gamma(x+1)=x\Gamma(x)$, and
         $\Gamma(n+1)=n!$.
-  \item By H\"older's inequality, $\log\Gamma$ is convex; Bohr--Mollerup: $\Gamma$ is the only
+  \item By H\"older's inequality, $\log\Gamma$ is convex; Bohr--Mollerup:
+  $\Gamma$ is the only
         log-convex solution of $f(x+1)=xf(x)$, $f(1)=1$, and Gauss's product
         formula holds.
-  \item Wallis: $\frac\pi2=\prod\frac{(2k)^2}{(2k-1)(2k+1)}$, from the integrals of $\sin^nx$.
-  \item Stirling: $n!=\sqrt{2\pi n}(\frac ne)^ne^{\theta_n/(12n)}$ with $0<\theta_n<1$; and
+  \item Wallis: $\frac\pi2=\prod\frac{(2k)^2}{(2k-1)(2k+1)}$, from the integrals
+  of $\sin^nx$.
+  \item Stirling: $n!=\sqrt{2\pi n}(\frac ne)^ne^{\theta_n/(12n)}$ with
+  $0<\theta_n<1$; and
         $\Gamma(\frac12)=\sqrt\pi$.
   \item The beta function $B(x,y)=\int_0^1t^{x-1}(1-t)^{y-1}\dd t$ equals
         $\frac{\Gamma(x)\Gamma(y)}{\Gamma(x+y)}$, by Bohr--Mollerup; so
@@ -586,7 +650,8 @@ integrals.
 
 \begin{exercise}[Behaviour at $0$ and continuity]
 \label{gamma:exr:continuity}
-Show that $\Gamma$ is continuous on $(0,\infty)$ and that $x\Gamma(x)\to1$ as $x\to0^+$.
+Show that $\Gamma$ is continuous on $(0,\infty)$ and that $x\Gamma(x)\to1$ as
+$x\to0^+$.
 \hint{\cref{derivative:exr:convex-continuous}.}
 \end{exercise}
 
@@ -597,8 +662,10 @@ Show that $\binom{2n}n\sim\frac{4^n}{\sqrt{\pi n}}$.
 
 \begin{exercise}[Crude bounds]
 \label{gamma:exr:crude}
-Without Stirling, show that $n\log n-n+1\le\log n!\le(n+1)\log(n+1)-n$, by comparing
-$\sum_{k\le n}\log k$ with integrals of $\log x$. Deduce that $\frac{(n!)^{1/n}}n\to\frac1e$.
+Without Stirling, show that $n\log n-n+1\le\log n!\le(n+1)\log(n+1)-n$, by
+comparing
+$\sum_{k\le n}\log k$ with integrals of $\log x$. Deduce that
+$\frac{(n!)^{1/n}}n\to\frac1e$.
 \end{exercise}
 
 \begin{exercise}[Entropy]
@@ -609,20 +676,23 @@ $\frac1n\log\binom n{k_n}\to-p\log p-(1-p)\log(1-p)$.
 
 \begin{exercise}[Legendre's duplication formula]
 \label{gamma:exr:duplication}
-Show that $\Gamma(x)\Gamma(x+\frac12)=2^{1-2x}\sqrt\pi\,\Gamma(2x)$. \hint{apply Bohr--Mollerup
+Show that $\Gamma(x)\Gamma(x+\frac12)=2^{1-2x}\sqrt\pi\,\Gamma(2x)$. \hint{apply
+Bohr--Mollerup
 to $f(x)=\frac{2^{x-1}}{\sqrt\pi}\Gamma(\frac x2)\Gamma(\frac{x+1}2)$.}
 \end{exercise}
 
 \begin{exercise}[Values of $\Gamma$]
 \label{gamma:exr:values}
-Compute $\Gamma(\frac52)$ and $\Gamma(\frac72)$, and show that $\int_0^\infty e^{-s^2}\dd s=\frac{\sqrt\pi}2$. \hint{substitute
+Compute $\Gamma(\frac52)$ and $\Gamma(\frac72)$, and show that $\int_0^\infty
+e^{-s^2}\dd s=\frac{\sqrt\pi}2$. \hint{substitute
 $t=s^2$ in $\Gamma(\frac12)$.}
 \end{exercise}
 
 \begin{exercise}[A product for $\Gamma$]
 \label{gamma:exr:product}
 Show that for $x>0$,
-$\frac1{\Gamma(x)}=\lim_{n\to\infty}x\,n^{-x}\prod_{k=1}^n\Bigl(1+\frac xk\Bigr)$, and use it to show
+$\frac1{\Gamma(x)}=\lim_{n\to\infty}x\,n^{-x}\prod_{k=1}^n\Bigl(1+\frac
+xk\Bigr)$, and use it to show
 $\Gamma(x)\Gamma(1-x)=\lim_n\frac1x\prod_{k=1}^n\bigl(1-\frac{x^2}{k^2}\bigr)^{-1}$ for $0<x<1$. (With Euler's
 product for $\sin\pi x$, this gives $\Gamma(x)\Gamma(1-x)=\frac\pi{\sin\pi x}$.)
 \end{exercise}

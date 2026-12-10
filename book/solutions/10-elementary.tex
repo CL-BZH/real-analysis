@@ -91,26 +91,6 @@ the alternating series the error after $N$ terms is at most $\frac1{N+1}$ and in
 which needs of the order of a million terms. The new series is far better.
 
 % ---------------------------------------------------------------------
-\solution{elementary:exr:tanh}
-\emph{Derivative.} By the quotient rule and
-Proposition~\ref*{book-elementary:prop:hyperbolic}(i)--(ii),
-$\tanh'=\frac{\cosh^2-\sinh^2}{\cosh^2}=\frac1{\cosh^2}$, and
-$1-\tanh^2=\frac{\cosh^2-\sinh^2}{\cosh^2}=\frac1{\cosh^2}$ too.
-
-\emph{Bijection.} $\tanh'>0$, so $\tanh$ is strictly increasing. Writing
-$\tanh x=\frac{1-e^{-2x}}{1+e^{-2x}}$ shows $\tanh x\to1$ as $x\to\infty$, and
-$\tanh$ is odd, so $\tanh x\to-1$ as $x\to-\infty$. It is continuous, so by the
-intermediate value theorem its image is $(-1,1)$ (the values $\pm1$ are not
-attained, since $\abs{\sinh}<\cosh$ by $\cosh^2-\sinh^2=1$).
-
-\emph{Inverse.} If $y=\tanh x=\frac{e^{2x}-1}{e^{2x}+1}$, then
-$e^{2x}(1-y)=1+y$, so $e^{2x}=\frac{1+y}{1-y}$ and
-$x=\frac12\log\frac{1+y}{1-y}$.
-
-\emph{Sigmoid.}
-$2\sigma(2x)-1=\frac2{1+e^{-2x}}-1=\frac{1-e^{-2x}}{1+e^{-2x}}=\tanh x$.
-
-% ---------------------------------------------------------------------
 \solution{elementary:exr:bump}
 (a) As in Theorem~\ref*{book-elementary:thm:smooth}: for $x>0$,
 $h^{(n)}(x)=P_n(\frac1x)e^{-1/x}$ for polynomials $P_n$, and $Q(\frac1x)e^{-1/x}\to0$ as $x\to0^+$
@@ -137,6 +117,26 @@ onto $(0,1)$. Solving $p=\frac1{1+e^{-x}}$ gives $e^{-x}=\frac{1-p}p$, so $x=\lo
 
 \emph{Log-sum-exp.} Say $x\ge y$. Then $e^x\le e^x+e^y\le2e^x$; taking logarithms,
 $x\le\log(e^x+e^y)\le x+\log2$.
+
+% ---------------------------------------------------------------------
+\solution{elementary:exr:tanh}
+\emph{Derivative.} By the quotient rule and
+Proposition~\ref*{book-elementary:prop:hyperbolic}(i)--(ii),
+$\tanh'=\frac{\cosh^2-\sinh^2}{\cosh^2}=\frac1{\cosh^2}$, and
+$1-\tanh^2=\frac{\cosh^2-\sinh^2}{\cosh^2}=\frac1{\cosh^2}$ too.
+
+\emph{Bijection.} $\tanh'>0$, so $\tanh$ is strictly increasing. Writing
+$\tanh x=\frac{1-e^{-2x}}{1+e^{-2x}}$ shows $\tanh x\to1$ as $x\to\infty$, and
+$\tanh$ is odd, so $\tanh x\to-1$ as $x\to-\infty$. It is continuous, so by the
+intermediate value theorem its image is $(-1,1)$ (the values $\pm1$ are not
+attained, since $\abs{\sinh}<\cosh$ by $\cosh^2-\sinh^2=1$).
+
+\emph{Inverse.} If $y=\tanh x=\frac{e^{2x}-1}{e^{2x}+1}$, then
+$e^{2x}(1-y)=1+y$, so $e^{2x}=\frac{1+y}{1-y}$ and
+$x=\frac12\log\frac{1+y}{1-y}$.
+
+\emph{Sigmoid.}
+$2\sigma(2x)-1=\frac2{1+e^{-2x}}-1=\frac{1-e^{-2x}}{1+e^{-2x}}=\tanh x$.
 
 % ---------------------------------------------------------------------
 \solution{elementary:exr:taylor-exp}

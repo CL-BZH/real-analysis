@@ -11,22 +11,29 @@ $\TV abf=\abs{f(b)-f(a)}$ for monotone $f$.
 
 (b) $\sgn$ is increasing on $[-1,1]$: the variation is $\abs{1-(-1)}=2$.
 
-(c) $\sin$ increases on $[0,\frac\pi2]$, decreases on $[\frac\pi2,\frac{3\pi}2]$ and increases on
+(c) $\sin$ increases on $[0,\frac\pi2]$, decreases on $[\frac\pi2,\frac{3\pi}2]$
+and increases on
 $[\frac{3\pi}2,2\pi]$ (the sign of $\cos$), so the variation is $1+2+1=4$.
 
-(d) Take a partition containing $\frac1n<\frac1{n-1}<\dots<\frac12$ and an irrational point in each of the intervals
-$(0,\frac1n)$, $(\frac1k,\frac1{k-1})$ for $3\le k\le n$, and $(\frac12,1)$. Each $\frac1k$ ($2\le k\le n$) then contributes
+(d) Take a partition containing $\frac1n<\frac1{n-1}<\dots<\frac12$ and an
+irrational point in each of the intervals
+$(0,\frac1n)$, $(\frac1k,\frac1{k-1})$ for $3\le k\le n$, and $(\frac12,1)$.
+Each $\frac1k$ ($2\le k\le n$) then contributes
 $\abs{t(\frac1k)-0}$ twice, so $V(t,P)\ge\sum_{k=2}^n\frac2k\to\infty$.
 
 % ---------------------------------------------------------------------
 \solution{variation:exr:not-bv}
-\emph{First function.} $f(x)=x^2\sin\frac1x$ has $f'(0)=0$ (the quotient is $x\sin\frac1x\to0$)
-and $f'(x)=2x\sin\frac1x-\cos\frac1x$ for $x\ne0$, so $\abs{f'}\le3$ on $[0,1]$. By the mean
+\emph{First function.} $f(x)=x^2\sin\frac1x$ has $f'(0)=0$ (the quotient is
+$x\sin\frac1x\to0$)
+and $f'(x)=2x\sin\frac1x-\cos\frac1x$ for $x\ne0$, so $\abs{f'}\le3$ on $[0,1]$.
+By the mean
 value theorem $f$ is $3$-Lipschitz, hence of bounded variation.
 
-\emph{Second function.} $g(x)=x^2\sin\frac1{x^2}$ is differentiable at $0$ (the quotient
+\emph{Second function.} $g(x)=x^2\sin\frac1{x^2}$ is differentiable at $0$ (the
+quotient
 is $x\sin\frac1{x^2}$, bounded by $\abs x$) and elsewhere. At
-$x_k=\bigl((k+\frac12)\pi\bigr)^{-1/2}$ it takes the values $\pm x_k^2$ with alternating signs, so a
+$x_k=\bigl((k+\frac12)\pi\bigr)^{-1/2}$ it takes the values $\pm x_k^2$ with
+alternating signs, so a
 partition through $x_n<\dots<x_1$ gives
 \[
   V(g,P)\ge\sum_{k<n}x_k^2=\sum_{k<n}\frac1{(k+\frac12)\pi}\ge\frac1{2\pi}\sum_{k<n}\frac1k\to\infty .
@@ -34,7 +41,8 @@ partition through $x_n<\dots<x_1$ gives
 
 % ---------------------------------------------------------------------
 \solution{variation:exr:products}
-Let $\abs f\le F$ and $\abs g\le G$ (Proposition~\ref*{book-variation:prop:properties}(i)).
+Let $\abs f\le F$ and $\abs g\le G$
+(Proposition~\ref*{book-variation:prop:properties}(i)).
 For all $x,y$,
 \[
   \abs{f(x)g(x)-f(y)g(y)}\le\abs{f(x)}\abs{g(x)-g(y)}+\abs{g(y)}\abs{f(x)-f(y)},
@@ -46,19 +54,31 @@ $\TV ab{\frac1f}\le\frac1{c^2}\TV abf$.
 
 % ---------------------------------------------------------------------
 \solution{variation:exr:continuity}
-Let $g(x)=\TV axf$, which is increasing. We prove right continuity at $c\in[a,b)$;
-left continuity is analogous.
+Let $g(x)=\TV axf$, which is increasing. We prove right continuity at
+$c\in[a,b)$ (Steps 1--3), then left continuity at $c\in(a,b]$ (Step~4).
 
 \emph{Step 1: a good partition of $[c,b]$.} Let $\eps>0$. Choose a partition
-$c=y_0<y_1<\dots<y_m=b$ with $V(f,P)>\TV cbf-\frac\eps2$. Adding points does not decrease
+$c=y_0<y_1<\dots<y_m=b$ with $V(f,P)>\TV cbf-\frac\eps2$. Adding points does not
+decrease
 $V(f,P)$, so we may assume, by continuity of $f$ at $c$, that
 $\abs{f(y_1)-f(c)}<\frac\eps2$.
 
 \emph{Step 2: little variation near $c$.} Then
-$\TV cbf-\frac\eps2<\abs{f(y_1)-f(c)}+\sum_{k\ge2}\abs{\Delta f_k}<\frac\eps2+\TV{y_1}bf$, so by additivity
+$\TV cbf-\frac\eps2<\abs{f(y_1)-f(c)}+\sum_{k\ge2}\abs{\Delta
+f_k}<\frac\eps2+\TV{y_1}bf$, so by additivity
 $\TV c{y_1}f=\TV cbf-\TV{y_1}bf<\eps$.
 
 \emph{Step 3.} For $c\le x\le y_1$, $0\le g(x)-g(c)=\TV cxf\le\TV c{y_1}f<\eps$.
+
+\emph{Step 4: left continuity.} Let $c\in(a,b]$ and $\eps>0$. Choose a
+partition $a=z_0<\dots<z_m=c$ of $[a,c]$ with $V(f,P)>\TV acf-\frac\eps2$;
+adding a point close to $c$, which does not decrease $V(f,P)$, we may
+assume by continuity of $f$ at $c$ that $\abs{f(c)-f(z_{m-1})}<\frac\eps2$.
+Then
+$\TV acf-\frac\eps2<\sum_{k<m}\abs{\Delta f_k}+\frac\eps2\le\TV
+a{z_{m-1}}f+\frac\eps2$,
+so $\TV{z_{m-1}}cf=\TV acf-\TV a{z_{m-1}}f<\eps$ by additivity. For
+$z_{m-1}\le x\le c$, $0\le g(c)-g(x)=\TV xcf\le\TV{z_{m-1}}cf<\eps$.
 
 \emph{Consequence.} $f=g-(g-f)$ with $g$ and $g-f$ continuous and increasing.
 
@@ -79,8 +99,10 @@ $\int_0^nf\dd\floor x=\sum_{k=1}^nf(k)$.
 \solution{variation:exr:change}
 By Theorem~\ref*{book-variation:thm:properties}(iii),
 $\int_0^1x\dd(x^2)=\int_0^1x\cdot2x\dd x=\frac23$. By
-Exercise~\ref*{book-variation:exr:floor}, $\int_0^2x^2\dd\floor x=1+4=5$. For the
-check, $\int_0^1x^2\dd x=\frac13$, and indeed $\frac23+\frac13=1\cdot1^2-0\cdot0^2$.
+Exercise~\ref*{book-variation:exr:floor}, $\int_0^2x^2\dd\floor x=1+4=5$. For
+the
+check, $\int_0^1x^2\dd x=\frac13$, and indeed
+$\frac23+\frac13=1\cdot1^2-0\cdot0^2$.
 
 % ---------------------------------------------------------------------
 \solution{variation:exr:abel}
@@ -89,9 +111,11 @@ check, $\int_0^1x^2\dd x=\frac13$, and indeed $\frac23+\frac13=1\cdot1^2-0\cdot0
   \sum_{n=1}^Na_nf(n)=\sum_{n=1}^NA(n)f(n)-\sum_{n=0}^{N-1}A(n)f(n+1)
   =A(N)f(N)-\sum_{n=1}^{N-1}A(n)\bigl(f(n+1)-f(n)\bigr).
 \]
-\emph{Step 2: integrals.} On $[n,n+1)$, $A(t)=A(n)$, so (changing the integrand at
+\emph{Step 2: integrals.} On $[n,n+1)$, $A(t)=A(n)$, so (changing the integrand
+at
 the single point $n+1$ does not matter)
-$\int_n^{n+1}A(t)f'(t)\dd t=A(n)\bigl(f(n+1)-f(n)\bigr)$. Summing gives the formula.
+$\int_n^{n+1}A(t)f'(t)\dd t=A(n)\bigl(f(n+1)-f(n)\bigr)$. Summing gives the
+formula.
 
 \emph{Harmonic sums.} With $a_n=1$, $A(t)=\floor t$, $f(t)=\frac1t$:
 \[
@@ -105,21 +129,28 @@ $\int_n^{n+1}A(t)f'(t)\dd t=A(n)\bigl(f(n+1)-f(n)\bigr)$. Summing gives the form
 $F(x)=\frac x2+\frac12\ind_{[1/2,1]}(x)$ on $[0,1]$. By
 Theorem~\ref*{book-variation:thm:properties},
 \[
-  \int_0^1x\dd F=\int_0^1\frac x2\dd x+\frac12\cdot\frac12=\frac14+\frac14=\frac12,\qquad
+  \int_0^1x\dd F=\int_0^1\frac x2\dd
+  x+\frac12\cdot\frac12=\frac14+\frac14=\frac12,\qquad
   \int_0^1x^2\dd F=\frac16+\frac12\cdot\frac14=\frac7{24}.
 \]
-$F$ is the distribution function of a random variable $X$ equal to $\frac12$ with
-probability $\frac12$ and otherwise uniform on $[0,1]$. Then $\mathbb E X=\frac12$,
+$F$ is the distribution function of a random variable $X$ equal to $\frac12$
+with
+probability $\frac12$ and otherwise uniform on $[0,1]$. Then $\mathbb E
+X=\frac12$,
 $\mathbb E X^2=\frac7{24}$ and the variance is $\frac7{24}-\frac14=\frac1{24}$.
 
 % ---------------------------------------------------------------------
 \solution{variation:exr:monotone}
 \emph{Integrable.} If $f(b)=f(a)$, $f$ is constant. Otherwise let $\eps>0$; by
-uniform continuity of $\alpha$ choose $P$ with $\Delta\alpha_k<\frac\eps{f(b)-f(a)}$ for all $k$. As $f$
+uniform continuity of $\alpha$ choose $P$ with
+$\Delta\alpha_k<\frac\eps{f(b)-f(a)}$ for all $k$. As $f$
 increases, $M_k-m_k=f(x_k)-f(x_{k-1})$, so
 $\Usum-\Lsum=\sum(f(x_k)-f(x_{k-1}))\Delta\alpha_k<\eps$.
 
-\emph{Common jump.} Let $f=\alpha=\ind_{[1/2,1]}$ on $[0,1]$. In any partition, let $I_k$ be the
-subinterval with $x_{k-1}<\frac12\le x_k$. Then $\Delta\alpha_k=1$, $M_k=f(x_k)=1$ and $m_k=f(x_{k-1})=0$,
-so $\Usum(f,\alpha,P)-\Lsum(f,\alpha,P)\ge1$ for every $P$: $f$ is not integrable with respect
+\emph{Common jump.} Let $f=\alpha=\ind_{[1/2,1]}$ on $[0,1]$. In any partition,
+let $I_k$ be the
+subinterval with $x_{k-1}<\frac12\le x_k$. Then $\Delta\alpha_k=1$,
+$M_k=f(x_k)=1$ and $m_k=f(x_{k-1})=0$,
+so $\Usum(f,\alpha,P)-\Lsum(f,\alpha,P)\ge1$ for every $P$: $f$ is not
+integrable with respect
 to $\alpha$.

@@ -4,23 +4,29 @@
 % ---------------------------------------------------------------------
 \solution{fourier:exr:square}
 \emph{Coefficients.} $f$ is odd, so $a_n=0$, and
-$b_n=\frac2\pi\int_0^\pi\sin nx\dd x=\frac2{\pi n}(1-\cos n\pi)$, which is $\frac4{\pi n}$ for odd $n$ and $0$
+$b_n=\frac2\pi\int_0^\pi\sin nx\dd x=\frac2{\pi n}(1-\cos n\pi)$, which is
+$\frac4{\pi n}$ for odd $n$ and $0$
 for even $n$. Hence $f\sim\frac4\pi\sum_{k\ge0}\frac{\sin(2k+1)x}{2k+1}$.
 
-\emph{At $\frac\pi2$.} $f=1$ on $(0,\pi)$, so it is Lipschitz near $\frac\pi2$, and Dirichlet's
-theorem gives $S_Nf(\frac\pi2)\to1$. Since $\sin\bigl((2k+1)\frac\pi2\bigr)=(-1)^k$,
+\emph{At $\frac\pi2$.} $f=1$ on $(0,\pi)$, so it is Lipschitz near $\frac\pi2$,
+and Dirichlet's
+theorem gives $S_Nf(\frac\pi2)\to1$. Since
+$\sin\bigl((2k+1)\frac\pi2\bigr)=(-1)^k$,
 $1=\frac4\pi\sum_{k=0}^\infty\frac{(-1)^k}{2k+1}$,
 that is, $1-\frac13+\frac15-\cdots=\frac\pi4$.
 
 % ---------------------------------------------------------------------
 \solution{fourier:exr:zeta4}
-By Example~\ref*{book-fourier:ex:basel}, $a_0=\pi$ and $a_n=-\frac4{\pi n^2}$ for odd $n$, $0$
+By Example~\ref*{book-fourier:ex:basel}, $a_0=\pi$ and $a_n=-\frac4{\pi n^2}$
+for odd $n$, $0$
 otherwise. Parseval's identity gives
 \[
-  \frac{\pi^2}2+\frac{16}{\pi^2}\sum_{n\text{ odd}}\frac1{n^4}=\frac1\pi\int_{-\pi}^\pi x^2\dd x=\frac{2\pi^2}3,
+  \frac{\pi^2}2+\frac{16}{\pi^2}\sum_{n\text{
+  odd}}\frac1{n^4}=\frac1\pi\int_{-\pi}^\pi x^2\dd x=\frac{2\pi^2}3,
 \]
 so
-$\sum_{n\text{ odd}}\frac1{n^4}=\frac{\pi^2}{16}\cdot\frac{\pi^2}6=\frac{\pi^4}{96}$.
+$\sum_{n\text{
+odd}}\frac1{n^4}=\frac{\pi^2}{16}\cdot\frac{\pi^2}6=\frac{\pi^4}{96}$.
 The even terms of $\sum_{n=1}^\infty\frac1{n^4}$ make up $\frac1{16}$ of the
 total, so
 $\sum_{n=1}^\infty\frac1{n^4}
@@ -29,7 +35,8 @@ $\sum_{n=1}^\infty\frac1{n^4}
 % ---------------------------------------------------------------------
 \solution{fourier:exr:smoothness}
 (a) Integrating by parts (Corollary~\ref*{book-integral:cor:parts}),
-$\frac1\pi\int_{-\pi}^\pi f'\cos nx=\frac1\pi\bigl[f\cos nx\bigr]_{-\pi}^\pi+\frac n\pi\int_{-\pi}^\pi f\sin nx=nb_n$, the
+$\frac1\pi\int_{-\pi}^\pi f'\cos nx=\frac1\pi\bigl[f\cos
+nx\bigr]_{-\pi}^\pi+\frac n\pi\int_{-\pi}^\pi f\sin nx=nb_n$, the
 bracket vanishing by periodicity. Similarly the sine coefficient of $f'$ is
 $-na_n$.
 
@@ -50,80 +57,112 @@ uniformly to a continuous periodic $g$. Integrating term by term
 coefficients as $f$, so $f-g$ is continuous with all coefficients $0$, and $f=g$
 by Corollary~\ref*{book-fourier:cor:uniqueness}.
 
-(d) Applying (a) $k$ times, the coefficients of the continuous function $f^{(k)}$
+(d) Applying (a) $k$ times, the coefficients of the continuous function
+$f^{(k)}$
 are $\pm n^ka_n$ and $\pm n^kb_n$ (in some order); they tend to $0$ by
 Corollary~\ref*{book-fourier:cor:bessel}.
 
 % ---------------------------------------------------------------------
 \solution{fourier:exr:parity}
-\emph{Parity.} If $f$ is even, $f(x)\sin nx$ is odd, so $b_n=0$, and $f(x)\cos nx$ is even,
-so $a_n=\frac2\pi\int_0^\pi f\cos nx$. If $f$ is odd, $a_n=0$ and $b_n=\frac2\pi\int_0^\pi f\sin nx$.
-
-\emph{$x^2$.} $a_0=\frac2\pi\int_0^\pi x^2=\frac{2\pi^2}3$. For $n\ge1$, integrating by parts twice,
+\emph{$x^2$.} The function is even, so $b_n=0$ and
+$a_n=\frac2\pi\int_0^\pi x^2\cos nx\dd x$
+(Corollary~\ref*{book-fourier:cor:parity}). $a_0=\frac2\pi\int_0^\pi
+x^2=\frac{2\pi^2}3$. For $n\ge1$, integrating by parts twice,
 \[
   \int_0^\pi x^2\cos nx\dd x=-\frac2n\int_0^\pi x\sin nx\dd x
   =-\frac2n\cdot\frac{\pi(-1)^{n+1}}n,
 \]
-so $a_n=\frac{4(-1)^n}{n^2}$ and $x^2\sim\frac{\pi^2}3+4\sum_{n\ge1}\frac{(-1)^n}{n^2}\cos nx$.
+so $a_n=\frac{4(-1)^n}{n^2}$ and
+$x^2\sim\frac{\pi^2}3+4\sum_{n\ge1}\frac{(-1)^n}{n^2}\cos nx$.
 
 \emph{At $0$.} The periodic extension is continuous ($(\pm\pi)^2$ agree) and
 Lipschitz near $0$, so by Dirichlet's theorem
 $0=\frac{\pi^2}3+4\sum_{n=1}^\infty\frac{(-1)^n}{n^2}$, that is,
 $\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}$.
 
+\emph{$\abs{\sin x}$.} It is even and $2\pi$-periodic, so $b_n=0$ and
+$a_n=\frac2\pi\int_0^\pi\sin x\cos nx\dd x$. Now
+$\sin x\cos nx=\frac12\bigl(\sin(n+1)x-\sin(n-1)x\bigr)$, and for an integer
+$m\ne0$, $\int_0^\pi\sin mx\dd x=\frac{1-(-1)^m}m$, which is $\frac2m$ for odd
+$m$ and $0$ for even $m$. So $a_0=\frac2\pi\cdot2=\frac4\pi$; for odd $n$
+both $n\pm1$ are even (or $n-1=0$), and $a_n=0$; for even $n\ge2$,
+\[
+  a_n=\frac2\pi\cdot\frac12\Bigl(\frac2{n+1}-\frac2{n-1}\Bigr)
+  =-\frac4{\pi(n^2-1)} .
+\]
+With $n=2k$, $\abs{\sin
+x}\sim\frac2\pi-\frac4\pi\sum_{k\ge1}\frac{\cos2kx}{4k^2-1}$.
+
 % ---------------------------------------------------------------------
 \solution{fourier:exr:lebesgue-constants}
-\emph{Step 1: lower bound for the kernel.} For $0<t\le\pi$, $0<2\sin\frac t2\le t$, so
+\emph{Step 1: lower bound for the kernel.} For $0<t\le\pi$, $0<2\sin\frac t2\le
+t$, so
 $\abs{D_N(t)}\ge\frac{\abs{\sin(N+\frac12)t}}t$. Since $D_N$ is even,
 $\int_{-\pi}^\pi\abs{D_N}\ge2\int_0^\pi\frac{\abs{\sin(N+\frac12)t}}t\dd t$.
 
-\emph{Step 2: cut into arches.} Let $J_k=\bigl[\frac{k\pi}{N+\frac12},\frac{(k+1)\pi}{N+\frac12}\bigr]$ for
-$k=0,\dots,N-1$; these lie in $[0,\pi]$. On $J_k$, $\frac1t\ge\frac{N+\frac12}{(k+1)\pi}$, and
-$\int_{J_k}\abs{\sin(N+\frac12)t}\dd t=\frac2{N+\frac12}$. So the integral over $J_k$ is at least
+\emph{Step 2: cut into arches.} Let
+$J_k=\bigl[\frac{k\pi}{N+\frac12},\frac{(k+1)\pi}{N+\frac12}\bigr]$ for
+$k=0,\dots,N-1$; these lie in $[0,\pi]$. On $J_k$,
+$\frac1t\ge\frac{N+\frac12}{(k+1)\pi}$, and
+$\int_{J_k}\abs{\sin(N+\frac12)t}\dd t=\frac2{N+\frac12}$. So the integral over
+$J_k$ is at least
 $\frac2{(k+1)\pi}$.
 
 \emph{Step 3: sum.}
-$\int_{-\pi}^\pi\abs{D_N}\ge\frac4\pi\sum_{j=1}^N\frac1j\ge\frac4\pi\log(N+1)$, using
-$\log(1+\frac1j)\le\frac1j$ (Exercise~\ref*{book-elementary:exr:log-inequalities}). So
+$\int_{-\pi}^\pi\abs{D_N}\ge\frac4\pi\sum_{j=1}^N\frac1j\ge\frac4\pi\log(N+1)$,
+using
+$\log(1+\frac1j)\le\frac1j$
+(Exercise~\ref*{book-elementary:exr:log-inequalities}). So
 $c=\frac4\pi$ works.
 
 % ---------------------------------------------------------------------
 \solution{fourier:exr:weierstrass}
 Let $f\in C[0,\pi]$ and $\eps>0$.
 
-\emph{Step 1: extend.} Put $f(-x)=f(x)$ on $[-\pi,0]$; since $f(-\pi)=f(\pi)$, the
+\emph{Step 1: extend.} Put $f(-x)=f(x)$ on $[-\pi,0]$; since $f(-\pi)=f(\pi)$,
+the
 $2\pi$-periodic extension is continuous.
 
 \emph{Step 2: trigonometric approximation.} By
 Corollary~\ref*{book-fourier:cor:uniqueness} there is a trigonometric
-polynomial $T=\frac{c_0}2+\sum_{n\le N}(c_n\cos nx+d_n\sin nx)$ with $\abs{f-T}<\frac\eps2$ on $\R$.
+polynomial $T=\frac{c_0}2+\sum_{n\le N}(c_n\cos nx+d_n\sin nx)$ with
+$\abs{f-T}<\frac\eps2$ on $\R$.
 
-\emph{Step 3: algebraic approximation.} The power series of $\cos nx$ and $\sin nx$
+\emph{Step 3: algebraic approximation.} The power series of $\cos nx$ and $\sin
+nx$
 converge uniformly on $[0,\pi]$ (Theorem~\ref*{book-function-series:thm:radius},
 infinite radius). If $N=0$, $T$ is constant and $p=T$ will do. Otherwise,
 replacing each of the $2N$ functions by a partial sum
-within $\frac\eps{4N(1+\max(\abs{c_n},\abs{d_n}))}$ of it on $[0,\pi]$ gives a polynomial $p$ with
-$\abs{T-p}<\frac\eps2$, hence $\abs{f-p}<\eps$ on $[0,\pi]$. An affine change of variable gives any
+within $\frac\eps{4N(1+\max(\abs{c_n},\abs{d_n}))}$ of it on $[0,\pi]$ gives a
+polynomial $p$ with
+$\abs{T-p}<\frac\eps2$, hence $\abs{f-p}<\eps$ on $[0,\pi]$. An affine change of
+variable gives any
 $[a,b]$.
 
 % ---------------------------------------------------------------------
 \solution{fourier:exr:integrable-uniqueness}
-All $S_kf$ vanish, so $\sigma_Nf=0$ for all $N$. We show $\sigma_Nf(x)\to f(x)$ at a point $x$
+All $S_kf$ vanish, so $\sigma_Nf=0$ for all $N$. We show $\sigma_Nf(x)\to f(x)$
+at a point $x$
 of continuity, which gives $f(x)=0$. As in the proof of
 Theorem~\ref*{book-fourier:thm:fejer},
 \[
-  \abs{\sigma_Nf(x)-f(x)}\le\frac1\pi\int_{-\pi}^\pi\abs{f(x+t)-f(x)}F_N(t)\dd t .
+  \abs{\sigma_Nf(x)-f(x)}\le\frac1\pi\int_{-\pi}^\pi\abs{f(x+t)-f(x)}F_N(t)\dd t
+  .
 \]
 Given $\eps>0$, continuity
-at $x$ gives $\delta$ with $\abs{f(x+t)-f(x)}<\frac\eps2$ for $\abs t<\delta$, and that part of the
-integral is $<\frac\eps2$. With $\abs f\le M$ (integrable functions are bounded), the rest
+at $x$ gives $\delta$ with $\abs{f(x+t)-f(x)}<\frac\eps2$ for $\abs t<\delta$,
+and that part of the
+integral is $<\frac\eps2$. With $\abs f\le M$ (integrable functions are
+bounded), the rest
 is at most $\frac{4M}{2(N+1)\sin^2(\delta/2)}<\frac\eps2$ for $N$ large.
 
 % ---------------------------------------------------------------------
 \solution{fourier:exr:convolution}
-\emph{Continuity.} $f$ is uniformly continuous; if $\abs{f(u)-f(v)}<\eta$ whenever
+\emph{Continuity.} $f$ is uniformly continuous; if $\abs{f(u)-f(v)}<\eta$
+whenever
 $\abs{u-v}<\delta$, then for $\abs{x-y}<\delta$,
-$\abs{(f*g)(x)-(f*g)(y)}\le\frac1\pi\int\abs{f(x-t)-f(y-t)}\abs{g(t)}\dd t\le2\eta\sup\abs g$.
+$\abs{(f*g)(x)-(f*g)(y)}\le\frac1\pi\int\abs{f(x-t)-f(y-t)}\abs{g(t)}\dd
+t\le2\eta\sup\abs g$.
 Periodicity is clear.
 
 \emph{Cosines and sines.} Substituting $s=x-t$ and using periodicity,
@@ -131,6 +170,8 @@ Periodicity is clear.
   (f*\cos n\cdot)(x)=\frac1\pi\int_{-\pi}^\pi f(s)\cos n(x-s)\dd s
   =a_n\cos nx+b_n\sin nx,
 \]
-by the addition formula, and similarly $(f*\sin n\cdot)(x)=a_n\sin nx-b_n\cos nx$. With
-$f*\frac12=\frac{a_0}2$, this gives $f*D_N=S_Nf$, and averaging, $f*F_N=\sigma_Nf$ (both kernels
+by the addition formula, and similarly $(f*\sin n\cdot)(x)=a_n\sin nx-b_n\cos
+nx$. With
+$f*\frac12=\frac{a_0}2$, this gives $f*D_N=S_Nf$, and averaging,
+$f*F_N=\sigma_Nf$ (both kernels
 are even, so $f*D_N(x)=\frac1\pi\int f(x+t)D_N(t)\dd t$).

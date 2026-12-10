@@ -8,8 +8,10 @@ The total variation of $f$ on $[a,b]$ measures the total vertical distance
 travelled by its graph, up and down. Functions with finite variation are
 exactly the differences of two increasing functions (Jordan), they are the
 functions with rectifiable graphs, and they are the right integrators for the
-Riemann--Stieltjes integral $\int f\dd\alpha$, in which the length $\Delta x$ of a
-subinterval is replaced by the increment $\Delta\alpha$. That integral treats sums
+Riemann--Stieltjes integral $\int f\dd\alpha$, in which the length $\Delta x$ of
+a
+subinterval is replaced by the increment $\Delta\alpha$. That integral treats
+sums
 and integrals on the same footing; in probability it is how expectations
 $\int g\dd F$ are written for an arbitrary distribution function $F$.
 
@@ -34,8 +36,10 @@ You will learn:
 \begin{definition}[Total variation]
 \label{variation:def:variation}
 For $f\colon[a,b]\to\R$ and a partition $P=\{x_0<\dots<x_n\}$ let
-$V(f,P)=\sum_{k=1}^n\abs{f(x_k)-f(x_{k-1})}$. The \emph{total variation} of $f$ on
-$[a,b]$ is $\TV ab f=\sup_PV(f,P)\in[0,\infty]$, and $f$ is of \emph{bounded variation}
+$V(f,P)=\sum_{k=1}^n\abs{f(x_k)-f(x_{k-1})}$. The \emph{total variation} of $f$
+on
+$[a,b]$ is $\TV ab f=\sup_PV(f,P)\in[0,\infty]$, and $f$ is of \emph{bounded
+variation}
 if $\TV abf<\infty$. For a partition we write $\Delta f_k=f(x_k)-f(x_{k-1})$.
 \end{definition}
 
@@ -227,7 +231,8 @@ $V(f,P)\ge\sum_{k=1}^{n-1}(x_k+x_{k+1})\ge\frac1{2\pi}\sum_{k=1}^{n-1}\frac1k\to
   \addplot[dashed,gray,domain=0:1] {-x};
 \end{axis}
 \end{tikzpicture}
-\caption{$x\sin\frac1x$ oscillates between $\pm x$ infinitely often near $0$; the
+\caption{$x\sin\frac1x$ oscillates between $\pm x$ infinitely often near $0$;
+the
 heights of the oscillations add up like the harmonic series, so the variation
 is infinite.}
 \label{variation:fig:xsin}
@@ -251,10 +256,13 @@ triangle inequality term by term; take the supremum over $P$. Also
 $V(cf,P)=\abs c\,V(f,P)$ for every $P$, so the suprema satisfy
 $\TV ab{cf}=\abs c\TV abf$.
 
-(iii) \emph{$\le$.} For any $P$, $V(f,P)\le V(f,P\cup\{c\})$, and the latter splits into a
+(iii) \emph{$\le$.} For any $P$, $V(f,P)\le V(f,P\cup\{c\})$, and the latter
+splits into a
 sum over a partition of $[a,c]$ and one of $[c,b]$, hence is at most
-$\TV acf+\TV cbf$. \emph{$\ge$.} For partitions $P_1$ of $[a,c]$ and $P_2$ of $[c,b]$,
-$P_1\cup P_2$ is a partition of $[a,b]$ with $V(f,P_1)+V(f,P_2)=V(f,P_1\cup P_2)\le\TV abf$; take
+$\TV acf+\TV cbf$. \emph{$\ge$.} For partitions $P_1$ of $[a,c]$ and $P_2$ of
+$[c,b]$,
+$P_1\cup P_2$ is a partition of $[a,b]$ with $V(f,P_1)+V(f,P_2)=V(f,P_1\cup
+P_2)\le\TV abf$; take
 suprema over $P_1$ and $P_2$.
 \end{proof}
 
@@ -335,9 +343,15 @@ limits at every point, and has at most countably many discontinuities.
 \end{corollary}
 
 \begin{proof}
-Each property holds for increasing functions
-(\cref{integral:thm:monotone,continuity:prop:monotone-limits,continuity:thm:monotone-countable})
-and passes to differences.
+By \cref{variation:thm:jordan}, $f=g-h$ with $g,h$ increasing.
+\emph{Integrable:} $g,h\in\Riem[a,b]$ (\cref{integral:thm:monotone}), so
+$f\in\Riem[a,b]$ (\cref{integral:thm:properties}(i)). \emph{One-sided
+limits:} $g$ and $h$ have them (\cref{continuity:prop:monotone-limits}),
+and the limit of a difference is the difference of the limits
+(\cref{continuity:cor:algebra}). \emph{Discontinuities:} if $g$ and $h$ are
+continuous at $x$, so is $f$; so the discontinuities of $f$ lie in the
+union of those of $g$ and $h$, two countable sets
+(\cref{continuity:thm:monotone-countable}), and this union is countable.
 \end{proof}
 
 \begin{theorem}[Variation of a $C^1$ function]
@@ -346,18 +360,24 @@ If $f$ is $C^1$ on $[a,b]$, then $\TV abf=\int_a^b\abs{f'}$.
 \end{theorem}
 
 \begin{proof}
-\emph{$\le$.} For any $P$, $\abs{f(x_k)-f(x_{k-1})}=\abs{\int_{I_k}f'}\le\int_{I_k}\abs{f'}$; sum over $k$.
+\emph{$\le$.} For any $P$,
+$\abs{f(x_k)-f(x_{k-1})}=\abs{\int_{I_k}f'}\le\int_{I_k}\abs{f'}$; sum over $k$.
 
-\emph{$\ge$.} By the mean value theorem, $V(f,P)=\sum\abs{f'(t_k)}\Delta x_k$ for some
-$t_k\in I_k$: a Riemann sum of the continuous function $\abs{f'}$. As the mesh tends
-to $0$ these sums tend to $\int\abs{f'}$ (\cref{integral:thm:riemann-sums}), and each
+\emph{$\ge$.} By the mean value theorem, $V(f,P)=\sum\abs{f'(t_k)}\Delta x_k$
+for some
+$t_k\in I_k$: a Riemann sum of the continuous function $\abs{f'}$. As the mesh
+tends
+to $0$ these sums tend to $\int\abs{f'}$ (\cref{integral:thm:riemann-sums}), and
+each
 is $\le\TV abf$.
 \end{proof}
 
 \begin{definition}[Arc length of a graph]
 \label{variation:def:length}
-The \emph{length} of the graph of $f$ on $[a,b]$ is the supremum over partitions of
-the lengths $\Lambda(f,P)=\sum_k\sqrt{(\Delta x_k)^2+(\Delta f_k)^2}$ of inscribed polygons. The
+The \emph{length} of the graph of $f$ on $[a,b]$ is the supremum over partitions
+of
+the lengths $\Lambda(f,P)=\sum_k\sqrt{(\Delta x_k)^2+(\Delta f_k)^2}$ of
+inscribed polygons. The
 graph is \emph{rectifiable} if this is finite.
 \end{definition}
 
@@ -390,14 +410,21 @@ $f$ is $C^1$, its length is $\int_a^b\sqrt{1+f'(x)^2}\dd x$.
 \end{proposition}
 
 \begin{proof}
-\emph{Rectifiable.} $\abs{\Delta f_k}\le\sqrt{\Delta x_k^2+\Delta f_k^2}\le\Delta x_k+\abs{\Delta f_k}$, so
+\emph{Rectifiable.} $\abs{\Delta f_k}\le\sqrt{\Delta x_k^2+\Delta
+f_k^2}\le\Delta x_k+\abs{\Delta f_k}$, so
 $V(f,P)\le\Lambda(f,P)\le(b-a)+V(f,P)$.
 
-\emph{Length.} By the mean value theorem $\Lambda(f,P)=\sum\sqrt{1+f'(t_k)^2}\,\Delta x_k$, a
-Riemann sum of a continuous function, so $\Lambda(f,P)\to\int_a^b\sqrt{1+f'^2}$ as the mesh of $P$ tends to $0$
-(\cref{integral:thm:riemann-sums}). Every $\Lambda(f,P)$ is at most the length, so the integral is at most the length.
-Conversely, adding points to $P$ increases $\Lambda(f,P)$ (triangle inequality); so for any $P$, the refinements
-$Q\supseteq P$ with mesh tending to $0$ satisfy $\Lambda(f,P)\le\Lambda(f,Q)\to\int_a^b\sqrt{1+f'^2}$, and every $\Lambda(f,P)$ is at most
+\emph{Length.} By the mean value theorem
+$\Lambda(f,P)=\sum\sqrt{1+f'(t_k)^2}\,\Delta x_k$, a
+Riemann sum of a continuous function, so $\Lambda(f,P)\to\int_a^b\sqrt{1+f'^2}$
+as the mesh of $P$ tends to $0$
+(\cref{integral:thm:riemann-sums}). Every $\Lambda(f,P)$ is at most the length,
+so the integral is at most the length.
+Conversely, adding points to $P$ increases $\Lambda(f,P)$ (triangle inequality);
+so for any $P$, the refinements
+$Q\supseteq P$ with mesh tending to $0$ satisfy
+$\Lambda(f,P)\le\Lambda(f,Q)\to\int_a^b\sqrt{1+f'^2}$, and every $\Lambda(f,P)$
+is at most
 the integral. Hence the length equals the integral.
 \end{proof}
 
@@ -413,62 +440,115 @@ $\Delta\alpha_k=\alpha(x_k)-\alpha(x_{k-1})\ge0$ and
 \[
   \Lsum(f,\alpha,P)=\sum_km_k\Delta\alpha_k,\qquad\Usum(f,\alpha,P)=\sum_kM_k\Delta\alpha_k .
 \]
-$f$ is \emph{integrable with respect to $\alpha$} if $\sup_P\Lsum(f,\alpha,P)=\inf_P\Usum(f,\alpha,P)$; the
+$f$ is \emph{integrable with respect to $\alpha$} if
+$\sup_P\Lsum(f,\alpha,P)=\inf_P\Usum(f,\alpha,P)$; the
 common value is $\int_a^bf\dd\alpha$.
 \end{definition}
 
-For $\alpha(x)=x$ this is the Riemann integral. The refinement lemma and
-Riemann's criterion (\cref{integral:lem:refinement,integral:thm:criterion})
-hold with the same proofs, since they only use $\Delta\alpha_k\ge0$.
+For $\alpha(x)=x$ this is the Riemann integral.
+
+\begin{lemma}[Riemann's criterion for an increasing integrator]
+\label{variation:lem:criterion}
+Let $\alpha$ be increasing and $f$ bounded on $[a,b]$.
+\begin{enumerate}
+  \item If $Q$ refines $P$, then $\Lsum(f,\alpha,P)\le\Lsum(f,\alpha,Q)\le
+        \Usum(f,\alpha,Q)\le\Usum(f,\alpha,P)$; and
+        $\Lsum(f,\alpha,P_1)\le\Usum(f,\alpha,P_2)$ for all $P_1,P_2$.
+  \item $f$ is integrable with respect to $\alpha$ if and only if for every
+        $\eps>0$ there is $P$ with $\Usum(f,\alpha,P)-\Lsum(f,\alpha,P)<\eps$;
+        then $\Lsum(f,\alpha,P)\le\int_a^bf\dd\alpha\le\Usum(f,\alpha,P)$
+        for every $P$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $Q=P\cup\{y\}$ with $x_{k-1}<y<x_k$. The term $m_k\Delta\alpha_k$ becomes
+$m'(\alpha(y)-\alpha(x_{k-1}))+m''(\alpha(x_k)-\alpha(y))$ with
+$m',m''\ge m_k$, and both increments of $\alpha$ are $\ge0$, so the lower sum
+does not decrease; likewise the upper sum does not increase, and
+$m_k\le M_k$ gives $\Lsum\le\Usum$. Add the points of $Q\setminus P$ one at
+a time; for $P_1,P_2$, compare both with $P_1\cup P_2$. This is the proof
+of \cref{integral:lem:refinement}, with $\Delta\alpha_k$ in place of
+$\Delta x_k$.
+
+(ii) By (i), $\sup_P\Lsum(f,\alpha,P)\le\inf_P\Usum(f,\alpha,P)$, and both
+lie in $[\Lsum(f,\alpha,P),\Usum(f,\alpha,P)]$ for every $P$. If some $P$
+has $\Usum-\Lsum<\eps$ for each $\eps$, the supremum and the infimum differ
+by less than every $\eps$, so they are equal. Conversely, if they are equal
+to $I$ and $\eps>0$, choose $P_1$ with $\Lsum(f,\alpha,P_1)>I-\frac\eps2$
+and $P_2$ with $\Usum(f,\alpha,P_2)<I+\frac\eps2$; by (i),
+$P=P_1\cup P_2$ has $\Usum(f,\alpha,P)-\Lsum(f,\alpha,P)<\eps$.
+\end{proof}
 
 \begin{theorem}[Continuous functions are Stieltjes integrable]
 \label{variation:thm:continuous}
-Let $\alpha$ be increasing and $f$ continuous on $[a,b]$. Then $\int_a^bf\dd\alpha$ exists, and
+Let $\alpha$ be increasing and $f$ continuous on $[a,b]$. Then
+$\int_a^bf\dd\alpha$ exists, and
 for every tagged partition the Riemann--Stieltjes sum
-$S(f,\alpha,P,t)=\sum_kf(t_k)\Delta\alpha_k$ tends to it as the mesh of $P$ tends to $0$.
+$S(f,\alpha,P,t)=\sum_kf(t_k)\Delta\alpha_k$ tends to it as the mesh of $P$
+tends to $0$.
 \end{theorem}
 
 \begin{proof}
-Let $\eps>0$ and choose $\delta$ by uniform continuity with $\abs{f(s)-f(t)}<\eps$ when
+Let $\eps>0$ and choose $\delta$ by uniform continuity with
+$\abs{f(s)-f(t)}<\eps$ when
 $\abs{s-t}<\delta$. For $P$ of mesh $<\delta$, $M_k-m_k\le\eps$, so
 $\Usum(f,\alpha,P)-\Lsum(f,\alpha,P)\le\eps(\alpha(b)-\alpha(a))$.
 As $\eps$ is arbitrary,
-Riemann's criterion (in its form for $\alpha$) shows that $\int_a^bf\dd\alpha$
+Riemann's criterion (\cref{variation:lem:criterion}(ii)) shows that
+$\int_a^bf\dd\alpha$
 exists, and it lies in $[\Lsum(f,\alpha,P),\Usum(f,\alpha,P)]$
 for every $P$. Both the integral and every sum
-$S(f,\alpha,P,t)$ lie in $[\Lsum(f,\alpha,P),\Usum(f,\alpha,P)]$, so they differ by at most
+$S(f,\alpha,P,t)$ lie in $[\Lsum(f,\alpha,P),\Usum(f,\alpha,P)]$, so they differ
+by at most
 $\eps(\alpha(b)-\alpha(a))$.
 \end{proof}
 
 \begin{lemma}[Stieltjes sums converge]
 \label{variation:lem:bv-sums}
-Let $\alpha$ be of bounded variation and $f$ continuous on $[a,b]$. Then the sums $S(f,\alpha,P,t)=\sum_kf(t_k)\Delta\alpha_k$
-have a limit as the mesh of $P$ tends to $0$, and for every decomposition $\alpha=\alpha_1-\alpha_2$ into increasing
+Let $\alpha$ be of bounded variation and $f$ continuous on $[a,b]$. Then the
+sums $S(f,\alpha,P,t)=\sum_kf(t_k)\Delta\alpha_k$
+have a limit as the mesh of $P$ tends to $0$, and for every decomposition
+$\alpha=\alpha_1-\alpha_2$ into increasing
 functions this limit equals $\int_a^bf\dd\alpha_1-\int_a^bf\dd\alpha_2$.
 \end{lemma}
 
 \begin{proof}
 Such a decomposition exists (\cref{variation:thm:jordan}). For any one,
-$S(f,\alpha,P,t)=S(f,\alpha_1,P,t)-S(f,\alpha_2,P,t)$, since $\Delta\alpha_k=\Delta(\alpha_1)_k-\Delta(\alpha_2)_k$. By
-\cref{variation:thm:continuous}, the two sums on the right tend to $\int f\dd\alpha_1$ and $\int f\dd\alpha_2$. A limit is
+$S(f,\alpha,P,t)=S(f,\alpha_1,P,t)-S(f,\alpha_2,P,t)$, since
+$\Delta\alpha_k=\Delta(\alpha_1)_k-\Delta(\alpha_2)_k$. By
+\cref{variation:thm:continuous}, the two sums on the right tend to $\int
+f\dd\alpha_1$ and $\int f\dd\alpha_2$. A limit is
 unique, so the difference does not depend on the decomposition.
 \end{proof}
 
 \begin{definition}[Integrators of bounded variation]
 \label{variation:def:bv-integrator}
-Let $\alpha$ be of bounded variation and $f$ continuous on $[a,b]$. Then $\int_a^bf\dd\alpha$ is the limit of the sums
-$S(f,\alpha,P,t)$ of \cref{variation:lem:bv-sums}, that is, $\int_a^bf\dd\alpha_1-\int_a^bf\dd\alpha_2$ for any decomposition
+Let $\alpha$ be of bounded variation and $f$ continuous on $[a,b]$. Then
+$\int_a^bf\dd\alpha$ is the limit of the sums
+$S(f,\alpha,P,t)$ of \cref{variation:lem:bv-sums}, that is,
+$\int_a^bf\dd\alpha_1-\int_a^bf\dd\alpha_2$ for any decomposition
 $\alpha=\alpha_1-\alpha_2$ into increasing functions.
 \end{definition}
+
+When $\alpha$ is increasing, the two definitions give the same number. By
+\cref{variation:thm:continuous}, the sums $S(f,\alpha,P,t)$ tend to the
+integral of \cref{variation:def:stieltjes} as the mesh tends to $0$, and
+this limit is the integral of \cref{variation:def:bv-integrator}. (In terms
+of decompositions: take $\alpha_1=\alpha$ and $\alpha_2=0$, whose sums all
+vanish.)
 
 \begin{theorem}[Properties of the Stieltjes integral]
 \label{variation:thm:properties}
 Let $f,g$ be continuous and $\alpha,\beta$ of bounded variation on $[a,b]$.
 \begin{enumerate}
-  \item $\int f\dd\alpha$ is linear in $f$ and in $\alpha$, and additive over intervals.
+  \item $\int f\dd\alpha$ is linear in $f$ and in $\alpha$, and additive over
+  intervals.
   \item $\bigl|\int_a^bf\dd\alpha\bigr|\le\max\abs f\cdot\TV ab\alpha$.
-  \item If $\alpha$ is $C^1$, then $\int_a^bf\dd\alpha=\int_a^bf(x)\alpha'(x)\dd x$.
-  \item If $\alpha=\ind_{[c,b]}$ with $a<c\le b$ (a unit jump at $c$), then $\int_a^bf\dd\alpha=f(c)$.
+  \item If $\alpha$ is $C^1$, then $\int_a^bf\dd\alpha=\int_a^bf(x)\alpha'(x)\dd
+  x$.
+  \item If $\alpha=\ind_{[c,b]}$ with $a<c\le b$ (a unit jump at $c$), then
+  $\int_a^bf\dd\alpha=f(c)$.
 \end{enumerate}
 \end{theorem}
 
@@ -479,26 +559,34 @@ $S(f,\alpha,P,t)$ as the mesh tends to $0$ (\cref{variation:lem:bv-sums}).
 (i) The sums are linear in $f$ and in $\alpha$; for additivity use partitions
 containing the intermediate point.
 
-(ii) $\abs{S(f,\alpha,P,t)}\le\max\abs f\sum\abs{\Delta\alpha_k}\le\max\abs f\cdot\TV ab\alpha$.
+(ii) $\abs{S(f,\alpha,P,t)}\le\max\abs f\sum\abs{\Delta\alpha_k}\le\max\abs
+f\cdot\TV ab\alpha$.
 
-(iii) By the mean value theorem, $\Delta\alpha_k=\alpha'(s_k)\Delta x_k$ with $s_k\in I_k$. Hence
+(iii) By the mean value theorem, $\Delta\alpha_k=\alpha'(s_k)\Delta x_k$ with
+$s_k\in I_k$. Hence
 \[
   \Bigl|S(f,\alpha,P,t)-\sum_kf(t_k)\alpha'(t_k)\Delta x_k\Bigr|
   \le\max\abs f\sum_k\abs{\alpha'(s_k)-\alpha'(t_k)}\Delta x_k ,
 \]
-which tends to $0$ with the mesh by uniform continuity of $\alpha'$; and the second
+which tends to $0$ with the mesh by uniform continuity of $\alpha'$; and the
+second
 sum is a Riemann sum of $f\alpha'$, which tends to $\int f\alpha'$.
 
-(iv) Only the subinterval $I_k$ with $x_{k-1}<c\le x_k$ has $\Delta\alpha_k\ne0$, and there
-$\Delta\alpha_k=1$. So $S(f,\alpha,P,t)=f(t_k)$ with $t_k\in I_k$, which tends to $f(c)$ as the mesh
+(iv) Only the subinterval $I_k$ with $x_{k-1}<c\le x_k$ has
+$\Delta\alpha_k\ne0$, and there
+$\Delta\alpha_k=1$. So $S(f,\alpha,P,t)=f(t_k)$ with $t_k\in I_k$, which tends
+to $f(c)$ as the mesh
 tends to $0$, by continuity of $f$.
 \end{proof}
 
 \begin{example}[Sums as integrals]
 \label{variation:ex:sums}
-If $\alpha$ is a right-continuous step function with jumps $p_1,\dots,p_m$ at points $c_1<\dots<c_m$ in
-$(a,b]$ (as distribution functions are), then $\alpha=\alpha(a)+\sum_ip_i\ind_{[c_i,b]}$ and by (i) and (iv),
-$\int_a^bf\dd\alpha=\sum_ip_if(c_i)$. If moreover $\alpha$ has a $C^1$ part, the integral
+If $\alpha$ is a right-continuous step function with jumps $p_1,\dots,p_m$ at
+points $c_1<\dots<c_m$ in
+$(a,b]$ (as distribution functions are), then
+$\alpha=\alpha(a)+\sum_ip_i\ind_{[c_i,b]}$ and by (i) and (iv),
+$\int_a^bf\dd\alpha=\sum_ip_if(c_i)$. If moreover $\alpha$ has a $C^1$ part, the
+integral
 combines a sum and an ordinary integral. A single formula covers discrete,
 continuous and mixed situations.
 \end{example}
@@ -519,8 +607,10 @@ If $f$ and $\alpha$ are continuous and of bounded variation on $[a,b]$, then
 \]
 and the right side is $f(b)\alpha(b)-f(a)\alpha(a)$.
 
-\emph{Step 2: limits.} The first sum is $S(f,\alpha,P,t)$ with right endpoints as
-tags, the second is $S(\alpha,f,P,t')$ with left endpoints. As the mesh tends to $0$,
+\emph{Step 2: limits.} The first sum is $S(f,\alpha,P,t)$ with right endpoints
+as
+tags, the second is $S(\alpha,f,P,t')$ with left endpoints. As the mesh tends to
+$0$,
 they tend to $\int f\dd\alpha$ and $\int\alpha\dd f$.
 \end{proof}
 
@@ -539,8 +629,10 @@ they tend to $\int f\dd\alpha$ and $\int\alpha\dd f$.
     (axis cs:0.53,0.75);
 \end{axis}
 \end{tikzpicture}
-\caption{The distribution function $F$ of a random variable that equals $\frac12$
-with probability $\frac12$ and is otherwise uniform on $[0,1]$. Its expectation is
+\caption{The distribution function $F$ of a random variable that equals
+$\frac12$
+with probability $\frac12$ and is otherwise uniform on $[0,1]$. Its expectation
+is
 $\int_0^1x\dd F=\frac12\cdot\frac12+\int_0^1x\cdot\frac12\dd x=\frac12$
 (\cref{variation:exr:expectation}).}
 \label{variation:fig:cdf}
@@ -552,7 +644,8 @@ increasing, $\mathbb E[g(X)]=\int_a^bg\dd F$ for continuous $g$, on an
 interval $[a,b]$ with $F(a)=0$ and $F(b)=1$: the
 Stieltjes integral handles discrete, continuous and mixed
 distributions with one formula. Total variation also appears directly in
-machine learning: the \emph{total variation regulariser} $\sum_k\abs{u_{k}-u_{k-1}}$, the
+machine learning: the \emph{total variation regulariser}
+$\sum_k\abs{u_{k}-u_{k-1}}$, the
 discrete $V(u,P)$, is used in signal and image denoising because it penalises
 oscillation while allowing jumps (edges); and in one dimension the
 Wasserstein-$1$ distance between two distributions is $\int\abs{F-G}\dd x$.
@@ -561,24 +654,30 @@ Wasserstein-$1$ distance between two distributions is $\int\abs{F-G}\dd x$.
 \begin{sources}
 \textbf{Sasane.} Section~5.7 (arc length of a smooth curve) only.
 \textbf{Abbott.} Exercise~7.5.9 (total variation of a $C^1$ function) only.
-\textbf{Others.} Tao, Section~11.8 (the Riemann--Stieltjes integral for increasing integrators); Laczkovich \& S\'os, Section~16.4 (arc length) and
-Chapters~17 (functions of bounded variation) and~18 (the Stieltjes integral); Ross, Section~35
+\textbf{Others.} Tao, Section~11.8 (the Riemann--Stieltjes integral for
+increasing integrators); Laczkovich \& S\'os, Section~16.4 (arc length) and
+Chapters~17 (functions of bounded variation) and~18 (the Stieltjes integral);
+Ross, Section~35
 (Riemann--Stieltjes integrals); Zorich, Section~6.4, for arc length. Apostol's
 \emph{Mathematical Analysis}, Chapters~6--7, treats both topics in full.
 \end{sources}
 
 \begin{chaptersummary}
 \begin{itemize}
-  \item $\TV abf$ is the supremum of $\sum\abs{\Delta f_k}$; it is additive over intervals.
-        Monotone and Lipschitz functions have bounded variation; $x\sin\frac1x$ does
+  \item $\TV abf$ is the supremum of $\sum\abs{\Delta f_k}$; it is additive over
+  intervals.
+        Monotone and Lipschitz functions have bounded variation; $x\sin\frac1x$
+        does
         not.
   \item $f$ has bounded variation iff it is a difference of increasing
         functions; then it is integrable, has one-sided limits, and countably
         many discontinuities.
   \item For $C^1$ functions, $\TV abf=\int\abs{f'}$ and the graph has length
         $\int\sqrt{1+f'^2}$.
-  \item $\int f\dd\alpha$ replaces $\Delta x$ by $\Delta\alpha$; it exists for continuous $f$ and bounded
-        variation $\alpha$, equals $\int f\alpha'$ for $C^1$ integrators and a sum for step
+  \item $\int f\dd\alpha$ replaces $\Delta x$ by $\Delta\alpha$; it exists for
+  continuous $f$ and bounded
+        variation $\alpha$, equals $\int f\alpha'$ for $C^1$ integrators and a
+        sum for step
         integrators, and satisfies an integration by parts formula.
 \end{itemize}
 \end{chaptersummary}
@@ -588,13 +687,15 @@ Chapters~17 (functions of bounded variation) and~18 (the Stieltjes integral); Ro
 
 \begin{exercise}[Computing variations]
 \label{variation:exr:compute}
-Compute (a) $\TV{-1}2{x^2}$; (b) $\TV{-1}1{\sgn}$; (c) $\TV0{2\pi}{\sin}$. (d) Show
+Compute (a) $\TV{-1}2{x^2}$; (b) $\TV{-1}1{\sgn}$; (c) $\TV0{2\pi}{\sin}$. (d)
+Show
 that Thomae's function is not of bounded variation on $[0,1]$.
 \end{exercise}
 
 \begin{exercise}[Differentiable but not of bounded variation]
 \label{variation:exr:not-bv}
-Show that $x^2\sin\frac1x$ ($0$ at $0$) is of bounded variation on $[0,1]$, but that
+Show that $x^2\sin\frac1x$ ($0$ at $0$) is of bounded variation on $[0,1]$, but
+that
 $x^2\sin\frac1{x^2}$ ($0$ at $0$) is differentiable on $[0,1]$ without being of
 bounded variation.
 \end{exercise}
@@ -608,7 +709,8 @@ variation, and that $\frac1f$ is if $\abs f\ge c>0$.
 \begin{exercise}[Continuity of the variation function]
 \label{variation:exr:continuity}
 Let $f$ be of bounded variation and continuous on $[a,b]$. Show that
-$x\mapsto\TV axf$ is continuous. Deduce that $f$ is a difference of two continuous
+$x\mapsto\TV axf$ is continuous. Deduce that $f$ is a difference of two
+continuous
 increasing functions.
 \end{exercise}
 
@@ -619,7 +721,8 @@ Show that the graph of $\cosh$ on $[0,a]$ has length $\sinh a$.
 
 \begin{exercise}[Integrating against the floor function]
 \label{variation:exr:floor}
-For continuous $f$ on $[0,n]$, show that $\int_0^nf\dd\floor x=\sum_{k=1}^nf(k)$.
+For continuous $f$ on $[0,n]$, show that $\int_0^nf\dd\floor
+x=\sum_{k=1}^nf(k)$.
 \end{exercise}
 
 \begin{exercise}[A change of variable]
@@ -630,22 +733,29 @@ Compute $\int_0^1x\dd(x^2)$ and $\int_0^2x^2\dd\floor x$, and check
 
 \begin{exercise}[Abel summation]
 \label{variation:exr:abel}
-Let $a_1,a_2,\dots$ be real, $A(t)=\sum_{n\le t}a_n$, and $f$ be $C^1$ on $[1,N]$. Show
+Let $a_1,a_2,\dots$ be real, $A(t)=\sum_{n\le t}a_n$, and $f$ be $C^1$ on
+$[1,N]$. Show
 directly that
-$\sum_{n=1}^Na_nf(n)=A(N)f(N)-\int_1^NA(t)f'(t)\dd t$. \hint{$A$ is constant on each
-$[n,n+1)$.} Deduce $\sum_{n\le N}\frac1n=\log N+1-\int_1^N\frac{t-\floor t}{t^2}\dd t$.
+$\sum_{n=1}^Na_nf(n)=A(N)f(N)-\int_1^NA(t)f'(t)\dd t$. \hint{$A$ is constant on
+each
+$[n,n+1)$.} Deduce $\sum_{n\le N}\frac1n=\log N+1-\int_1^N\frac{t-\floor
+t}{t^2}\dd t$.
 \end{exercise}
 
 \begin{exercise}[An expectation]
 \label{variation:exr:expectation}
-Let $F$ be the function of \cref{variation:fig:cdf}: $F(x)=\frac x2$ for $0\le x<\frac12$ and
-$F(x)=\frac12+\frac x2$ for $\frac12\le x\le1$. Compute $\int_0^1x\dd F$ and $\int_0^1x^2\dd F$, and
+Let $F$ be the function of \cref{variation:fig:cdf}: $F(x)=\frac x2$ for $0\le
+x<\frac12$ and
+$F(x)=\frac12+\frac x2$ for $\frac12\le x\le1$. Compute $\int_0^1x\dd F$ and
+$\int_0^1x^2\dd F$, and
 interpret them as moments of a random variable.
 \end{exercise}
 
 \begin{exercise}[Monotone integrands]
 \label{variation:exr:monotone}
-Let $\alpha$ be continuous and increasing and $f$ increasing on $[a,b]$. Show that $f$ is
-integrable with respect to $\alpha$. Show by an example that $\int f\dd\alpha$ may fail to
+Let $\alpha$ be continuous and increasing and $f$ increasing on $[a,b]$. Show
+that $f$ is
+integrable with respect to $\alpha$. Show by an example that $\int f\dd\alpha$
+may fail to
 exist if $f$ and $\alpha$ jump at the same point.
 \end{exercise}

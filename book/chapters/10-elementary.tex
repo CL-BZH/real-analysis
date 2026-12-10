@@ -208,21 +208,82 @@ $e^{x\log e}=E(x)$.
 
 \begin{proposition}[Rules for powers]
 \label{elementary:prop:powers}
-For $a,b>0$ and real $x,y,p$: $a^{x+y}=a^xa^y$, $(a^x)^y=a^{xy}$,
-$(ab)^x=a^xb^x$;
-$(a^x)'=a^x\log a$; and $(x^p)'=px^{p-1}$ on $(0,\infty)$.
+Let $a,b>0$ and $x,y,p\in\R$.
+\begin{enumerate}
+  \item $a^{x+y}=a^xa^y$, $(a^x)^y=a^{xy}$ and $(ab)^x=a^xb^x$.
+  \item $(a^x)'=a^x\log a$, and $(x^p)'=px^{p-1}$ on $(0,\infty)$.
+  \item If $p>0$, then $x\mapsto x^p$ is strictly increasing on
+        $(0,\infty)$, $x^p\to\infty$ as $x\to\infty$ and $x^p\to0$ as
+        $x\to0^+$. If $p<0$, it is strictly decreasing, $x^p\to0$ as
+        $x\to\infty$ and $x^p\to\infty$ as $x\to0^+$.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
-The rules follow from those of $\exp$ and $\log$; for instance
-$(a^x)^y=e^{y\log(a^x)}=e^{yx\log a}$. For the derivatives use the chain rule:
-$(e^{x\log a})'=e^{x\log a}\log a$, and
-$(e^{p\log x})'=e^{p\log x}\frac px=px^{p-1}$.
+We use $\log(e^u)=u$ for all $u$ ($\log$ is the inverse of $\exp$).
+
+(i) $a^{x+y}=e^{(x+y)\log a}=e^{x\log a}e^{y\log a}=a^xa^y$ by
+\cref{elementary:thm:exp}(i). Next $\log(a^x)=\log(e^{x\log a})=x\log a$, so
+$(a^x)^y=e^{y\log(a^x)}=e^{xy\log a}=a^{xy}$. Finally, by
+\cref{elementary:thm:log}(ii),
+$(ab)^x=e^{x\log a+x\log b}=e^{x\log a}e^{x\log b}=a^xb^x$.
+
+(ii) By the chain rule and $\exp'=\exp$,
+$(e^{x\log a})'=e^{x\log a}\log a$. For $x>0$, by the chain rule and
+$(\log x)'=\frac1x$ (\cref{elementary:thm:log}(i)),
+$(e^{p\log x})'=e^{p\log x}\frac px=px^px^{-1}=px^{p-1}$, using (i) and
+$x^{-1}=e^{-\log x}=\frac1x$ (\cref{elementary:thm:exp}(ii)).
+
+(iii) Let $p>0$. As $\log$ and $u\mapsto e^{pu}$ are strictly increasing,
+so is $x^p=e^{p\log x}$. Since $\log$ is increasing from $(0,\infty)$ onto
+$\R$, \cref{continuity:prop:monotone-ends} gives, for every $Y$, some $X$
+with $\log x>Y$ for $x>X$, and some $\delta>0$ with $\log x<-Y$ for
+$0<x<\delta$. Given $M>0$, choose $Y$ with $e^u>M$ for $u>Y$
+(\cref{elementary:thm:exp}(iii)); then $x^p=e^{p\log x}>M$ for
+$x>X$, $X$ chosen for $\frac Yp$. Given $\eps>0$, choose $Y$ with $e^u<\eps$
+for $u<-Y$; then $x^p<\eps$ for $0<x<\delta$, $\delta$ chosen for
+$\frac Yp$. For $p<0$, $x^p=\frac1{x^{-p}}$ by (i), and the claims follow
+from the case $-p>0$.
 \end{proof}
 
-With real powers available, \cref{series:cor:p-series} and
-\cref{integral:ex:powers} hold for all real $p$, with the same proofs, and
-$\int_1^c\frac{\dd x}x=\log c\to\infty$ settles the case $p=1$.
+\begin{corollary}[Real exponents in series and integrals]
+\label{elementary:cor:real-p}
+Let $p\in\R$.
+\begin{enumerate}
+  \item $\sum\frac1{n^p}$ converges if and only if $p>1$.
+  \item The improper integral of $x^{-p}$ on $[1,\infty)$ converges if and
+        only if $p>1$, and then $\int_1^\infty x^{-p}\dd x=\frac1{p-1}$.
+  \item The improper integral of $x^{-p}$ on $(0,1]$ converges if and only
+        if $p<1$, and then $\int_0^1x^{-p}\dd x=\frac1{1-p}$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) If $p\le0$, then $n^{-p}\ge1^{-p}=1$ by \cref{elementary:prop:powers}(iii)
+(or $n^0=1$), so the terms do not tend to $0$
+(\cref{series:thm:term-test}). If $p>0$, the terms $a_n=n^{-p}$ are
+positive and decreasing by \cref{elementary:prop:powers}(iii), and
+$2^ka_{2^k}=2^k2^{-kp}=(2^{1-p})^k$ by \cref{elementary:prop:powers}(i).
+This geometric series converges if and only if $2^{1-p}<1$, that is $p>1$
+(\cref{elementary:prop:powers}(iii) with exponent $1-p$, and
+\cref{series:prop:geometric}); conclude by the condensation test
+(\cref{series:thm:condensation}).
+
+(ii) For $p\ne1$, $\bigl(\frac{x^{1-p}}{1-p}\bigr)'=x^{-p}$
+(\cref{elementary:prop:powers}(ii)), so
+$\int_1^cx^{-p}\dd x=\frac{c^{1-p}-1}{1-p}$ (\cref{integral:thm:ftc1}). As
+$c\to\infty$, $c^{1-p}\to0$ if $p>1$ and $c^{1-p}\to\infty$ if $p<1$
+(\cref{elementary:prop:powers}(iii)). For $p=1$,
+$\int_1^c\frac{\dd x}x=\log c$ (\cref{elementary:thm:log}(iii)), which tends
+to $\infty$ (proof of \cref{elementary:prop:powers}(iii)).
+
+(iii) For $p\ne1$ and $0<c<1$, $\int_c^1x^{-p}\dd x=\frac{1-c^{1-p}}{1-p}$, and
+as $c\to0^+$, $c^{1-p}\to0$ if $p<1$ and $c^{1-p}\to\infty$ if $p>1$. For
+$p=1$, $\int_c^1\frac{\dd x}x=-\log c\to\infty$.
+\end{proof}
+
+So \cref{series:cor:p-series} and \cref{integral:ex:powers}, proved there
+for rational $p$, hold for all real $p$.
 
 \begin{mlthread}[Softmax, log-likelihoods and the log-sum-exp trick]
 Exponentials and logarithms are everywhere in machine learning. Softmax
@@ -463,14 +524,35 @@ the intermediate value theorem the image is $\R$.
 \emph{Step 2: $\arctan$.} By \cref{derivative:thm:inverse},
 $\arctan'x=\frac1{1+\tan^2(\arctan x)}=\frac1{1+x^2}$.
 
-\emph{Step 3: the series.} The series $T$ of \cref{function-series:exr:arctan}
-has $T'=\frac1{1+x^2}$ on $(-1,1)$ and $T(0)=0=\arctan0$, so $T=\arctan$ there;
-by
-Abel's theorem (\cref{function-series:thm:abel}) and continuity, also at $x=1$.
-Both $T$ (odd powers only) and $\arctan$ (as $\tan$ is odd) are odd, so
-they agree at $x=-1$ too.
+\emph{Step 3: radius $1$.} Consider the power series
+$\sum_{n\ge0}\frac{(-1)^nx^{2n+1}}{2n+1}$. For $\abs x<1$, its terms are at
+most $\abs x^{2n+1}\le\abs x^n$ in absolute value, so it converges by
+comparison with a geometric series
+(\cref{series:thm:comparison,series:prop:geometric}). For $\abs x>1$, with
+$q=\frac1{\abs x}<1$, $mq^m\to0$ (\cref{sequences:prop:standard}(iv)), so
+$\frac{\abs x^m}m\ge1$ for large $m$; the terms do not tend to $0$ and the
+series diverges (\cref{series:thm:term-test}). By
+\cref{function-series:thm:radius}, the radius $R$ is $1$: $R<1$ or $R>1$
+would contradict one of these two facts at some $\abs x$ between $R$
+and $1$.
 
-\emph{Step 4: $\arctan1=\frac\pi4$.} From the addition formula,
+\emph{Step 4: the series on $(-1,1)$.} Let
+$T(x)=\sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{2n+1}$ for $\abs x<1$. By
+\cref{function-series:thm:power-derivative},
+$T'(x)=\sum_{n=0}^\infty(-1)^nx^{2n}=\frac1{1+x^2}$, a geometric series of
+ratio $-x^2\in(-1,0]$. So $T-\arctan$ has derivative $0$ on $(-1,1)$, hence
+is constant (\cref{derivative:cor:mvt}), equal to $T(0)-\arctan0=0$.
+
+\emph{Step 5: at $x=\pm1$.} At $x=1$ the series is
+$\sum\frac{(-1)^n}{2n+1}$, which converges by the alternating series test
+(\cref{series:thm:alternating}), since $\frac1{2n+1}$ decreases to $0$. By
+Abel's theorem (\cref{function-series:thm:abel}), its sum is
+$\lim_{x\to1^-}T(x)=\lim_{x\to1^-}\arctan x=\arctan1$, as $\arctan$ is
+continuous (Step~2). At $x=-1$ every term changes sign, so the series
+converges to $-\arctan1$, and $\arctan(-1)=-\arctan1$ because $\tan$ is
+odd.
+
+\emph{Step 6: $\arctan1=\frac\pi4$.} From the addition formula,
 $\cos(\frac\pi2-x)=\sin x$, so $\cos\frac\pi4=\sin\frac\pi4$ and
 $\tan\frac\pi4=1$.
 \end{proof}
@@ -824,6 +906,10 @@ differentiable on $I$ ($n\ge2$), the mean value theorem
 So $R(x)=o((x-x_0)^n)$.
 \end{proof}
 
+The case $n=0$ is left out on purpose: the formula
+$f(x)=f(x_0)+o(1)$ says that $f$ is continuous at $x_0$, which is an
+assumption, not a conclusion, when $f$ is only defined near $x_0$.
+
 Taylor's theorem with Lagrange remainder (\cref{derivative:thm:taylor})
 needs $f^{(n+1)}$ on the whole interval and gives a bound on the error at
 every $x$; Taylor--Young needs only $f^{(n)}(x_0)$ and describes the error only
@@ -844,7 +930,10 @@ where, for $x<x_0$, $\int_{x_0}^x=-\int_x^{x_0}$ (\cref{integral:cor:chasles}).
 \emph{Step 1: $n=0$.} The formula reads $f(x)=f(x_0)+\int_{x_0}^xf'$. This is
 the fundamental theorem of calculus, part~1 (\cref{integral:thm:ftc1}),
 applied to $F=f$ on the interval between $x_0$ and $x$: $f'$ is continuous,
-hence integrable (\cref{integral:thm:continuous}).
+hence integrable (\cref{integral:thm:continuous}). If $x>x_0$ this is
+\cref{integral:thm:ftc1} on $[x_0,x]$; if $x<x_0$, it gives
+$f(x_0)-f(x)=\int_x^{x_0}f'=-\int_{x_0}^xf'$, the same formula; if $x=x_0$
+both sides are $f(x_0)$.
 
 \emph{Step 2: from $n-1$ to $n$.} Suppose the formula holds for $n-1$, and let
 $f$ satisfy the hypotheses for $n$ (so also for $n-1$). Integrate the
@@ -1101,9 +1190,10 @@ $[M,\infty)$. So $f=O(g)$, and $g=O(f)$ with $f\ge0$ on $[M,\infty)$; Step~1,
 applied in both directions on $[M,\infty)$, shows that the two improper
 integrals converge together.
 
-\emph{The case $(\gamma,c]$.} The same proof applies with $d\to\gamma^+$,
-using the version of \cref{integral:lem:absolute} on $(\gamma,c]$, whose
-proof is the same.
+\emph{The case $(\gamma,c]$.} The same proof applies with $d\to\gamma^+$:
+on some $(\gamma,M]$, $d\mapsto\int_d^M\abs f$ decreases in $d$ and is
+bounded, so it has a limit (\cref{continuity:prop:monotone-ends}(iii)), and
+\cref{integral:lem:absolute} on $(\gamma,c]$ concludes.
 \end{proof}
 
 \begin{example}[Using equivalents]

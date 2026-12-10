@@ -5,7 +5,8 @@
 
 \begin{chapterintro}
 A $2\pi$-periodic function can often be written as
-$\frac{a_0}2+\sum_{n\ge1}(a_n\cos nx+b_n\sin nx)$, a superposition of pure oscillations.
+$\frac{a_0}2+\sum_{n\ge1}(a_n\cos nx+b_n\sin nx)$, a superposition of pure
+oscillations.
 Which functions, and in what sense? This question, raised by Fourier's work
 on heat, drove much of nineteenth-century analysis (it is why Riemann
 defined his integral and why Cantor studied sets of points). This chapter
@@ -29,20 +30,50 @@ You will learn:
 (uniform convergence) and \cref{ch:elementary} (sine and cosine).}
 \end{chapterintro}
 
-Throughout, $f\colon\R\to\R$ is $2\pi$-periodic and Riemann integrable on $[-\pi,\pi]$.
+Throughout, $f\colon\R\to\R$ is $2\pi$-periodic and Riemann integrable on
+$[-\pi,\pi]$.
 
-\begin{lemma}[Translation]
+\begin{lemma}[Translation and reflection]
 \label{fourier:lem:translation}
-If $g\in\Riem[a+c,b+c]$, then $t\mapsto g(t+c)$ is in $\Riem[a,b]$ and
-$\int_a^bg(t+c)\dd t=\int_{a+c}^{b+c}g$.
+\leavevmode
+\begin{enumerate}
+  \item If $g\in\Riem[a+c,b+c]$, then $t\mapsto g(t+c)$ is in $\Riem[a,b]$
+        and $\int_a^bg(t+c)\dd t=\int_{a+c}^{b+c}g$.
+  \item If $g\in\Riem[-b,-a]$, then $t\mapsto g(-t)$ is in $\Riem[a,b]$ and
+        $\int_a^bg(-t)\dd t=\int_{-b}^{-a}g$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Translating a partition by $c$ ($x_k\mapsto x_k+c$) is a bijection between
+(i) Translating a partition by $c$ ($x_k\mapsto x_k+c$) is a bijection between
 the partitions of $[a,b]$ and those of $[a+c,b+c]$. On $[x_{k-1},x_k]$ the
 function $t\mapsto g(t+c)$ takes exactly the values of $g$ on
-$[x_{k-1}+c,x_k+c]$, so corresponding lower sums are equal, and so are
-upper sums. Hence the lower integrals are equal, and so are the upper ones.
+$[x_{k-1}+c,x_k+c]$, which has the same length, so corresponding lower sums
+are equal, and so are upper sums. Hence the lower integrals are equal, and
+so are the upper ones.
+
+(ii) The same argument with the bijection sending the partition
+$a=x_0<\dots<x_n=b$ to $-b=-x_n<\dots<-x_0=-a$: on $[x_{k-1},x_k]$ the
+function $t\mapsto g(-t)$ takes exactly the values of $g$ on
+$[-x_k,-x_{k-1}]$, of the same length.
+\end{proof}
+
+\begin{corollary}[Odd and even integrands]
+\label{fourier:cor:parity}
+Let $h\in\Riem[-c,c]$, $c>0$. If $h$ is odd ($h(-t)=-h(t)$), then
+$\int_{-c}^ch=0$; if $h$ is even ($h(-t)=h(t)$), then
+$\int_{-c}^ch=2\int_0^ch$. Consequently, if $f$ is even, then $b_n=0$ and
+$a_n=\frac2\pi\int_0^\pi f(x)\cos nx\dd x$; if $f$ is odd, then $a_n=0$ and
+$b_n=\frac2\pi\int_0^\pi f(x)\sin nx\dd x$ (\cref{fourier:def:series}).
+\end{corollary}
+
+\begin{proof}
+By \cref{integral:thm:properties}(iv), $\int_{-c}^ch=\int_{-c}^0h+\int_0^ch$,
+and by \cref{fourier:lem:translation}(ii),
+$\int_{-c}^0h=\int_0^ch(-t)\dd t$, which is $-\int_0^ch$ if $h$ is odd and
+$\int_0^ch$ if $h$ is even. For the coefficients: $\cos$ is even and $\sin$
+is odd, so for even $f$, $f(x)\sin nx$ is odd and $f(x)\cos nx$ is even;
+for odd $f$ it is the other way round.
 \end{proof}
 
 By periodicity and this lemma, $f$ is integrable on every
@@ -55,7 +86,8 @@ pieces then make up $[-\pi+2k\pi,\pi+2k\pi]$. The products $f(x)\cos nx$,
 $f(x)\sin nx$ and $f^2$ are integrable on $[-\pi,\pi]$
 (\cref{integral:prop:products}). In this
 chapter an integral written without bounds is
-over $[-\pi,\pi]$ (except in \cref{fourier:lem:riemann-lebesgue}, where it is over $[a,b]$), and we write
+over $[-\pi,\pi]$ (except in \cref{fourier:lem:riemann-lebesgue}, where it is
+over $[a,b]$), and we write
 $\norm f_2=\bigl(\int_{-\pi}^\pi f^2\bigr)^{1/2}$.
 
 % =====================================================================
@@ -67,7 +99,8 @@ $\norm f_2=\bigl(\int_{-\pi}^\pi f^2\bigr)^{1/2}$.
 \label{fourier:prop:orthogonality}
 For integers $m,n\ge0$,
 \[
-  \int_{-\pi}^\pi\cos mx\cos nx\dd x=\int_{-\pi}^\pi\sin mx\sin nx\dd x=0\ (m\ne n),\qquad
+  \int_{-\pi}^\pi\cos mx\cos nx\dd x=\int_{-\pi}^\pi\sin mx\sin nx\dd x=0\ (m\ne
+  n),\qquad
   \int_{-\pi}^\pi\cos mx\sin nx\dd x=0,
 \]
 and $\int_{-\pi}^\pi\cos^2nx\dd x=\int_{-\pi}^\pi\sin^2nx\dd x=\pi$ for $n\ge1$.
@@ -100,28 +133,35 @@ The \emph{Fourier coefficients} of $f$ are
   a_n=\frac1\pi\int_{-\pi}^\pi f(x)\cos nx\dd x\quad(n\ge0),\qquad
   b_n=\frac1\pi\int_{-\pi}^\pi f(x)\sin nx\dd x\quad(n\ge1),
 \]
-and its \emph{Fourier series} is $\frac{a_0}2+\sum_{n\ge1}(a_n\cos nx+b_n\sin nx)$, with partial
-sums $S_Nf(x)=\frac{a_0}2+\sum_{n=1}^N(a_n\cos nx+b_n\sin nx)$.
+and its \emph{Fourier series} is $\frac{a_0}2+\sum_{n\ge1}(a_n\cos nx+b_n\sin
+nx)$, with partial
+sums $S_Nf(x)=\frac{a_0}2+\sum_{n=1}^N(a_n\cos nx+b_n\sin nx)$. We write
+$f\sim\frac{a_0}2+\sum_{n\ge1}(a_n\cos nx+b_n\sin nx)$ to say that the right
+side is the Fourier series of $f$; the symbol $\sim$ makes no claim of
+convergence.
 \end{definition}
 
 The formulas are forced: if $f$ were a finite sum
-$\frac{c_0}2+\sum(c_n\cos nx+d_n\sin nx)$ (a \emph{trigonometric polynomial}), multiplying by
+$\frac{c_0}2+\sum(c_n\cos nx+d_n\sin nx)$ (a \emph{trigonometric polynomial}),
+multiplying by
 $\cos mx$ or $\sin mx$ and integrating would give $c_m=a_m$ and $d_m=b_m$, by
 orthogonality.
 
 \begin{example}[The sawtooth]
 \label{fourier:ex:sawtooth}
-Let $f(x)=x$ on $(-\pi,\pi]$, extended periodically. As $f(-x)=-f(x)$ for
-$\abs x<\pi$, the integrand $f(x)\cos nx$ is odd except at the two points
-$\pm\pi$, which do not change the integral
-(\cref{integral:prop:finite-change}); so $a_n=0$, and
+Let $f(x)=x$ on $(-\pi,\pi]$, extended periodically. On $[-\pi,\pi]$, $f$
+differs from the odd function $x\mapsto x$ only at $-\pi$, which does not
+change the coefficients (\cref{integral:prop:finite-change}); so $a_n=0$ by
+\cref{fourier:cor:parity}, and
 integrating by parts,
 \[
   b_n=\frac1\pi\int_{-\pi}^\pi x\sin nx\dd x
-  =\frac1\pi\Bigl[-\frac{x\cos nx}n\Bigr]_{-\pi}^\pi+\frac1{\pi n}\int_{-\pi}^\pi\cos nx\dd x
+  =\frac1\pi\Bigl[-\frac{x\cos nx}n\Bigr]_{-\pi}^\pi+\frac1{\pi
+  n}\int_{-\pi}^\pi\cos nx\dd x
   =\frac{2(-1)^{n+1}}n,
 \]
-using $\cos n\pi=(-1)^n$. So $x\sim2\bigl(\sin x-\frac{\sin2x}2+\frac{\sin3x}3-\cdots\bigr)$
+using $\cos n\pi=(-1)^n$. So $x\sim2\bigl(\sin
+x-\frac{\sin2x}2+\frac{\sin3x}3-\cdots\bigr)$
 (\cref{fourier:fig:sawtooth}).
 \end{example}
 
@@ -495,7 +535,8 @@ large $N$ is (the Gibbs phenomenon).}
 For every trigonometric polynomial
 $T=\frac{c_0}2+\sum_{n=1}^N(c_n\cos nx+d_n\sin nx)$ of degree $\le N$,
 \[
-  \frac1\pi\norm{f-T}_2^2=\frac1\pi\norm f_2^2-\Bigl(\frac{a_0^2}2+\sum_{n=1}^N(a_n^2+b_n^2)\Bigr)
+  \frac1\pi\norm{f-T}_2^2=\frac1\pi\norm
+  f_2^2-\Bigl(\frac{a_0^2}2+\sum_{n=1}^N(a_n^2+b_n^2)\Bigr)
   +\Bigl(\frac{(c_0-a_0)^2}2+\sum_{n=1}^N\bigl((c_n-a_n)^2+(d_n-b_n)^2\bigr)\Bigr).
 \]
 In particular $S_Nf$ is the unique closest trigonometric polynomial of degree
@@ -509,22 +550,27 @@ $\le N$ to $f$ in the norm $\norm\cdot_2$.
 $\int fT=\pi\bigl(\frac{c_0a_0}2+\sum(c_na_n+d_nb_n)\bigr)$.
 
 \emph{Step 3: the square.} By orthogonality,
-$\int T^2=\pi\bigl(\frac{c_0^2}2+\sum(c_n^2+d_n^2)\bigr)$ (the constant term gives
+$\int T^2=\pi\bigl(\frac{c_0^2}2+\sum(c_n^2+d_n^2)\bigr)$ (the constant term
+gives
 $\frac{c_0^2}4\cdot2\pi$).
 
-\emph{Step 4: complete the squares.} Writing $c_n^2-2c_na_n=(c_n-a_n)^2-a_n^2$, and
+\emph{Step 4: complete the squares.} Writing $c_n^2-2c_na_n=(c_n-a_n)^2-a_n^2$,
+and
 similarly for the other terms, gives the formula. The last bracket is $\ge0$,
 with equality exactly when $T=S_Nf$.
 \end{proof}
 
 \begin{corollary}[Bessel's inequality and Riemann--Lebesgue]
 \label{fourier:cor:bessel}
-$\frac{a_0^2}2+\sum_{n=1}^\infty(a_n^2+b_n^2)\le\frac1\pi\int_{-\pi}^\pi f^2$. In particular $a_n\to0$ and $b_n\to0$.
+$\frac{a_0^2}2+\sum_{n=1}^\infty(a_n^2+b_n^2)\le\frac1\pi\int_{-\pi}^\pi f^2$.
+In particular $a_n\to0$ and $b_n\to0$.
 \end{corollary}
 
 \begin{proof}
-Take $T=S_Nf$: the left side of the identity is $\ge0$, so the partial sums of the
-series are bounded by $\frac1\pi\norm f_2^2$. The terms of a convergent series tend to
+Take $T=S_Nf$: the left side of the identity is $\ge0$, so the partial sums of
+the
+series are bounded by $\frac1\pi\norm f_2^2$. The terms of a convergent series
+tend to
 $0$.
 \end{proof}
 
@@ -532,7 +578,8 @@ We shall need a version for non-integer frequencies.
 
 \begin{lemma}[Riemann--Lebesgue lemma]
 \label{fourier:lem:riemann-lebesgue}
-If $g\in\Riem[a,b]$, then $\int_a^bg(t)\sin(Mt)\dd t\to0$ and $\int_a^bg(t)\cos(Mt)\dd t\to0$ as
+If $g\in\Riem[a,b]$, then $\int_a^bg(t)\sin(Mt)\dd t\to0$ and
+$\int_a^bg(t)\cos(Mt)\dd t\to0$ as
 $M\to\infty$ through real values.
 \end{lemma}
 
@@ -545,12 +592,17 @@ $\int s(t)\sin Mt\dd t=\sum_km_k\int_{I_k}\sin Mt\dd t$ (additivity and
 \cref{integral:prop:finite-change}), and
 $\abs{\int s(t)\sin Mt\dd t}\le\frac{2n\max\abs{m_k}}M$.
 
-\emph{Step 2: approximate.} Let $\eps>0$ and choose $P$ with $\Usum(g,P)-\Lsum(g,P)<\frac\eps2$.
-Let $s$ be the step function equal to $m_k$ on the interior of each $I_k$. Then
-$s\le g$ there and $\int(g-s)=\int g-\Lsum(g,P)<\frac\eps2$.
+\emph{Step 2: approximate.} Let $\eps>0$ and choose $P$ with
+$\Usum(g,P)-\Lsum(g,P)<\frac\eps2$.
+Let $s$ be the step function equal to $m_k$ on the interior of each $I_k$
+and to $g$ at the points of $P$. Then $s\le g$ on $[a,b]$, $\int s=\Lsum(g,P)$
+(\cref{integral:prop:finite-change}), and
+$\int(g-s)=\int g-\Lsum(g,P)<\frac\eps2$.
 
 \emph{Step 3: combine.}
-$\abs{\int g\sin Mt}\le\int(g-s)+\abs{\int s\sin Mt}<\frac\eps2+\frac{2n\max\abs{m_k}}M$, which is
+Since $\abs{(g-s)\sin Mt}\le g-s$,
+$\abs{\int g\sin Mt}\le\int(g-s)+\abs{\int s\sin
+Mt}<\frac\eps2+\frac{2n\max\abs{m_k}}M$, which is
 below $\eps$ for $M>\frac{4n\max\abs{m_k}}\eps$
 (for every $M>0$ if all $m_k=0$).
 The cosine is the same.
@@ -565,7 +617,8 @@ The cosine is the same.
 \label{fourier:lem:dirichlet-kernel}
 $S_Nf(x)=\frac1\pi\int_{-\pi}^\pi f(x+t)D_N(t)\dd t$, where
 \[
-  D_N(t)=\frac12+\sum_{n=1}^N\cos nt=\frac{\sin\bigl((N+\frac12)t\bigr)}{2\sin\frac t2}\quad(t\notin2\pi\Z).
+  D_N(t)=\frac12+\sum_{n=1}^N\cos
+  nt=\frac{\sin\bigl((N+\frac12)t\bigr)}{2\sin\frac t2}\quad(t\notin2\pi\Z).
 \]
 $D_N$ is even, and $\frac1\pi\int_0^\pi D_N=\frac12$.
 \end{lemma}
@@ -574,13 +627,15 @@ $D_N$ is even, and $\frac1\pi\int_0^\pi D_N=\frac12$.
 \emph{Step 1: the integral.} Insert the definitions of $a_n,b_n$ and use
 $\cos nx\cos nt+\sin nx\sin nt=\cos n(t-x)$:
 \[
-  S_Nf(x)=\frac1\pi\int_{-\pi}^\pi f(t)\Bigl(\frac12+\sum_{n=1}^N\cos n(t-x)\Bigr)\dd t
+  S_Nf(x)=\frac1\pi\int_{-\pi}^\pi f(t)\Bigl(\frac12+\sum_{n=1}^N\cos
+  n(t-x)\Bigr)\dd t
   =\frac1\pi\int_{-\pi}^\pi f(x+u)D_N(u)\dd u,
 \]
 after substituting $t=x+u$ (\cref{fourier:lem:translation}) and using
 periodicity to move the interval back to $[-\pi,\pi]$.
 
-\emph{Step 2: closed form.} $2\sin\frac t2\cos nt=\sin(n+\frac12)t-\sin(n-\frac12)t$, so
+\emph{Step 2: closed form.} $2\sin\frac t2\cos
+nt=\sin(n+\frac12)t-\sin(n-\frac12)t$, so
 $2\sin\frac t2\,D_N(t)$ telescopes to $\sin(N+\frac12)t$.
 
 \emph{Step 3: integral.} Each $\cos nt$ integrates to $0$ over $[0,\pi]$, so
@@ -790,38 +845,50 @@ near $0$. Both have $\frac1\pi\int_{-\pi}^\pi=1$.}
 
 \begin{theorem}[Dirichlet's theorem]
 \label{fourier:thm:dirichlet}
-Suppose that at the point $x$ the one-sided limits $f(x^\pm)$ exist and there are
+Suppose that at the point $x$ the one-sided limits $f(x^\pm)$ exist and there
+are
 $K,\delta>0$ with $\abs{f(x\pm t)-f(x^\pm)}\le Kt$ for $0<t\le\delta$. Then
 \[
   S_Nf(x)\to\frac{f(x^+)+f(x^-)}2 .
 \]
-In particular $S_Nf(x)\to f(x)$ if $f$ is differentiable at $x$, or Lipschitz near
+In particular $S_Nf(x)\to f(x)$ if $f$ is differentiable at $x$, or Lipschitz
+near
 $x$.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: subtract the target.} Since $D_N$ is even and $\frac1\pi\int_0^\pi D_N=\frac12$,
+\emph{Step 1: subtract the target.} Split the integral of
+\cref{fourier:lem:dirichlet-kernel} at $0$; on $[-\pi,0]$, the reflection
+$t\mapsto-t$ (\cref{fourier:lem:translation}(ii)) and the evenness of $D_N$
+give $\frac1\pi\int_0^\pi f(x-t)D_N(t)\dd t$. Since
+$\frac1\pi\int_0^\pi D_N=\frac12$,
 \begin{align*}
   S_Nf(x)-\frac{f(x^+)+f(x^-)}2={}&\frac1\pi\int_0^\pi\bigl(f(x+t)-f(x^+)\bigr)D_N(t)\dd t\\
   &+\frac1\pi\int_0^\pi\bigl(f(x-t)-f(x^-)\bigr)D_N(t)\dd t .
 \end{align*}
 \emph{Step 2: the first integral.} It equals
-$\frac1\pi\int_0^\pi g(t)\sin\bigl((N+\frac12)t\bigr)\dd t$ with $g(t)=\frac{f(x+t)-f(x^+)}{2\sin(t/2)}$. For
-$0<t\le\pi$, $\sin\frac t2\ge\frac t\pi$ (concavity of $\sin$ on $[0,\frac\pi2]$), so $\abs{g(t)}\le\frac{\pi K}2$ for
-$t\le\delta$; for $t\ge\delta$, $g$ is bounded because $f$ is and $\sin\frac t2\ge\sin\frac\delta2$. So $g$ is
+$\frac1\pi\int_0^\pi g(t)\sin\bigl((N+\frac12)t\bigr)\dd t$ with
+$g(t)=\frac{f(x+t)-f(x^+)}{2\sin(t/2)}$. For
+$0<t\le\pi$, $\sin\frac t2\ge\frac t\pi$ (concavity of $\sin$ on
+$[0,\frac\pi2]$), so $\abs{g(t)}\le\frac{\pi K}2$ for
+$t\le\delta$; for $t\ge\delta$, $g$ is bounded because $f$ is and $\sin\frac
+t2\ge\sin\frac\delta2$. So $g$ is
 bounded, and it is continuous wherever $f(x+\cdot)$ is, except possibly at $0$;
 by Lebesgue's criterion $g\in\Riem[0,\pi]$ (defining $g(0)=0$).
 
 \emph{Step 3: Riemann--Lebesgue.} By \cref{fourier:lem:riemann-lebesgue} with
-$M=N+\frac12$, the first integral tends to $0$. The second is treated in the same
+$M=N+\frac12$, the first integral tends to $0$. The second is treated in the
+same
 way.
 \end{proof}
 
 \begin{example}[$\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$]
 \label{fourier:ex:basel}
 Let $f(x)=\abs x$ on $[-\pi,\pi]$, extended periodically; it is continuous and
-Lipschitz. It is even, so $b_n=0$; $a_0=\pi$, and for $n\ge1$, integrating by parts,
-$a_n=\frac2\pi\int_0^\pi x\cos nx\dd x=\frac2{\pi n^2}\bigl((-1)^n-1\bigr)$, which is $-\frac4{\pi n^2}$ for odd $n$
+Lipschitz. It is even, so $b_n=0$ and $a_n=\frac2\pi\int_0^\pi x\cos nx\dd x$
+(\cref{fourier:cor:parity}); $a_0=\pi$, and for $n\ge1$, integrating by parts,
+$a_n=\frac2\pi\int_0^\pi x\cos nx\dd x=\frac2{\pi n^2}\bigl((-1)^n-1\bigr)$,
+which is $-\frac4{\pi n^2}$ for odd $n$
 and $0$ for even $n$. By Dirichlet's theorem at $x=0$,
 \[
   0=\frac\pi2-\frac4\pi\sum_{k=0}^\infty\frac1{(2k+1)^2},\qquad\text{so}\qquad
@@ -835,7 +902,9 @@ $Z=\frac{\pi^2}6$.
 \begin{pitfall}
 Continuity alone does not guarantee pointwise convergence: there are
 continuous functions whose Fourier series diverge at some points (du
-Bois-Reymond, 1876). The size of the Dirichlet kernel is to blame:
+Bois-Reymond, 1876; a construction is in Stein \& Shakarchi,
+\emph{Fourier Analysis}, Chapter~3, Section~2.2). The size of the Dirichlet
+kernel is to blame:
 $\int_{-\pi}^\pi\abs{D_N}\to\infty$ (\cref{fourier:exr:lebesgue-constants}).
 \end{pitfall}
 
@@ -856,7 +925,8 @@ $\sigma_Nf(x)=\frac1\pi\int_{-\pi}^\pi f(x+t)F_N(t)\dd t$ with
   F_N(t)=\frac1{N+1}\sum_{k=0}^ND_k(t)=\frac{\sin^2\bigl(\frac{N+1}2t\bigr)}{2(N+1)\sin^2\frac t2}
   \quad(t\notin2\pi\Z).
 \]
-Moreover $F_N\ge0$, $\frac1\pi\int_{-\pi}^\pi F_N=1$, and for $0<\delta\le\abs t\le\pi$,
+Moreover $F_N\ge0$, $\frac1\pi\int_{-\pi}^\pi F_N=1$, and for $0<\delta\le\abs
+t\le\pi$,
 $F_N(t)\le\frac1{2(N+1)\sin^2(\delta/2)}$.
 \end{lemma}
 
@@ -865,31 +935,41 @@ The integral formula follows from \cref{fourier:lem:dirichlet-kernel} by
 averaging. For the closed form,
 $2\sin\frac t2\sin(k+\frac12)t=\cos kt-\cos(k+1)t$, so
 \[
-  2\sin\tfrac t2\cdot2\sin\tfrac t2\sum_{k=0}^ND_k(t)=\sum_{k=0}^N\bigl(\cos kt-\cos(k+1)t\bigr)
+  2\sin\tfrac t2\cdot2\sin\tfrac t2\sum_{k=0}^ND_k(t)=\sum_{k=0}^N\bigl(\cos
+  kt-\cos(k+1)t\bigr)
   =1-\cos(N+1)t=2\sin^2\tfrac{(N+1)t}2 .
 \]
 The other properties are read off: $\frac1\pi\int D_k=1$ for each $k$, and
-$\sin^2\le1$ in the numerator while $\sin^2\frac t2\ge\sin^2\frac\delta2$ in the denominator.
+$\sin^2\le1$ in the numerator while $\sin^2\frac t2\ge\sin^2\frac\delta2$ in the
+denominator.
 \end{proof}
 
 \begin{theorem}[Fej\'er's theorem]
 \label{fourier:thm:fejer}
-If $f$ is continuous and $2\pi$-periodic, then $\sigma_Nf\to f$ uniformly on $\R$.
+If $f$ is continuous and $2\pi$-periodic, then $\sigma_Nf\to f$ uniformly on
+$\R$.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: an average of differences.} Since $\frac1\pi\int F_N=1$ and $F_N\ge0$,
+\emph{Step 1: an average of differences.} Since $\frac1\pi\int F_N=1$ and
+$F_N\ge0$,
 \[
   \abs{\sigma_Nf(x)-f(x)}=\Bigl|\frac1\pi\int_{-\pi}^\pi\bigl(f(x+t)-f(x)\bigr)F_N(t)\dd t\Bigr|
   \le\frac1\pi\int_{-\pi}^\pi\abs{f(x+t)-f(x)}F_N(t)\dd t .
 \]
-\emph{Step 2: near $0$.} $f$ is uniformly continuous ($\R$ is covered by translates of
-the compact $[-\pi,\pi]$, as in \cref{continuity:exr:periodic}). Given $\eps>0$,
-choose $\delta\in(0,\pi]$ with $\abs{f(x+t)-f(x)}<\frac\eps2$
-for $\abs t<\delta$ and all $x$; this part of the
+\emph{Step 2: near $0$.} $f$ is uniformly continuous on $\R$. Indeed, let
+$\eps>0$. On the compact $[-2\pi,2\pi]$, $f$ is uniformly continuous
+(\cref{continuity:thm:uniform}): some $\delta\in(0,\pi]$ has
+$\abs{f(u)-f(v)}<\frac\eps2$ for $u,v\in[-2\pi,2\pi]$, $\abs{u-v}<\delta$.
+Given $x$ and $\abs t<\delta$, choose $k\in\Z$ with $u=x-2k\pi\in[-\pi,\pi]$;
+then $u+t\in[-2\pi,2\pi]$, and by periodicity
+$\abs{f(x+t)-f(x)}=\abs{f(u+t)-f(u)}<\frac\eps2$. So
+$\abs{f(x+t)-f(x)}<\frac\eps2$ for $\abs t<\delta$ and all $x$, and this part of
+the
 integral is $<\frac\eps2\cdot\frac1\pi\int F_N=\frac\eps2$.
 
-\emph{Step 3: away from $0$.} With $\abs f\le M$, the part with $\delta\le\abs t\le\pi$ is at most
+\emph{Step 3: away from $0$.} With $\abs f\le M$, the part with $\delta\le\abs
+t\le\pi$ is at most
 $\frac1\pi\cdot2M\cdot2\pi\cdot\frac1{2(N+1)\sin^2(\delta/2)}
 =\frac{2M}{(N+1)\sin^2(\delta/2)}$,
 which is $<\frac\eps2$ for
@@ -904,7 +984,8 @@ coefficients all vanish is identically zero.
 \end{corollary}
 
 \begin{proof}
-Each $\sigma_Nf$ is a trigonometric polynomial. If all coefficients vanish, every
+Each $\sigma_Nf$ is a trigonometric polynomial. If all coefficients vanish,
+every
 $S_kf=0$, so $\sigma_Nf=0$ and $f=\lim\sigma_Nf=0$.
 \end{proof}
 
@@ -917,17 +998,21 @@ If $f$ is continuous and $2\pi$-periodic, then $\norm{f-S_Nf}_2\to0$ and
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: compare with Fej\'er.} $\sigma_Nf$ is a trigonometric polynomial of
+\emph{Step 1: compare with Fej\'er.} $\sigma_Nf$ is a trigonometric polynomial
+of
 degree $\le N$, so by \cref{fourier:thm:best},
 $\norm{f-S_Nf}_2\le\norm{f-\sigma_Nf}_2\le\sqrt{2\pi}\sup\abs{f-\sigma_Nf}\to0$.
 
-\emph{Step 2: read off.} With $T=S_Nf$ the identity of \cref{fourier:thm:best} says
-$\frac1\pi\norm{f-S_Nf}_2^2=\frac1\pi\norm f_2^2-\bigl(\frac{a_0^2}2+\sum_{n\le N}(a_n^2+b_n^2)\bigr)$; let $N\to\infty$.
+\emph{Step 2: read off.} With $T=S_Nf$ the identity of \cref{fourier:thm:best}
+says
+$\frac1\pi\norm{f-S_Nf}_2^2=\frac1\pi\norm f_2^2-\bigl(\frac{a_0^2}2+\sum_{n\le
+N}(a_n^2+b_n^2)\bigr)$; let $N\to\infty$.
 \end{proof}
 
 \begin{keyidea}
 Fourier analysis is linear algebra in infinite dimensions. The functions
-$\frac1{\sqrt{2\pi}},\frac{\cos nx}{\sqrt\pi},\frac{\sin nx}{\sqrt\pi}$ form an orthonormal family; $S_Nf$ is the
+$\frac1{\sqrt{2\pi}},\frac{\cos nx}{\sqrt\pi},\frac{\sin nx}{\sqrt\pi}$ form an
+orthonormal family; $S_Nf$ is the
 orthogonal projection of $f$ onto the first $2N+1$ of them; Bessel's inequality
 says a projection is no longer than the vector; Parseval's identity says
 that, for continuous $f$, nothing is lost in the limit: the family is
@@ -938,9 +1023,11 @@ geometry in Hilbert spaces.
 \begin{mlthread}[Fourier features]
 Sines and cosines appear in machine learning as \emph{features}. Transformers
 encode the position $p$ of a token by the vector
-$(\sin\omega_1p,\cos\omega_1p,\dots,\sin\omega_kp,\cos\omega_kp)$ for a range of frequencies; random
+$(\sin\omega_1p,\cos\omega_1p,\dots,\sin\omega_kp,\cos\omega_kp)$ for a range of
+frequencies; random
 Fourier features approximate shift-invariant kernels $k(x-y)$ by
-$\cos(\omega\cdot x+b)$ with random $\omega$; and Fourier feature mappings help networks fit
+$\cos(\omega\cdot x+b)$ with random $\omega$; and Fourier feature mappings help
+networks fit
 high-frequency detail, which they otherwise learn slowly (the
 \emph{spectral bias} of neural networks: low Fourier modes are learned first).
 Each rests on the facts of this chapter: smooth functions have rapidly
@@ -949,8 +1036,10 @@ capture most of their energy.
 \end{mlthread}
 
 \begin{sources}
-\textbf{Sasane} does not treat Fourier series in the text; Exercises~5.71 (coefficients of a
-trigonometric polynomial) and~6.19 (uniqueness of coefficients under uniform convergence) touch on them.
+\textbf{Sasane} does not treat Fourier series in the text; Exercises~5.71
+(coefficients of a
+trigonometric polynomial) and~6.19 (uniqueness of coefficients under uniform
+convergence) touch on them.
 \textbf{Abbott.} Section~8.5: Fourier coefficients, the Dirichlet kernel,
 pointwise convergence at points of differentiability, and Ces\`aro means.
 \textbf{Others.} Tao, \emph{Analysis~II}, Chapter~5 (in the complex form, with
@@ -966,10 +1055,12 @@ uses it.
         coefficients are inner products with it.
   \item $S_Nf$ is the best mean-square approximation of degree $\le N$; Bessel's
         inequality and the Riemann--Lebesgue lemma follow.
-  \item $S_Nf(x)=\frac1\pi\int f(x+t)D_N(t)\dd t$, and $S_Nf(x)\to\frac12(f(x^+)+f(x^-))$ where $f$
+  \item $S_Nf(x)=\frac1\pi\int f(x+t)D_N(t)\dd t$, and
+  $S_Nf(x)\to\frac12(f(x^+)+f(x^-))$ where $f$
         is one-sidedly Lipschitz (Dirichlet). Example:
         $\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$.
-  \item Ces\`aro means $\sigma_Nf$ use the non-negative Fej\'er kernel and converge
+  \item Ces\`aro means $\sigma_Nf$ use the non-negative Fej\'er kernel and
+  converge
         uniformly for continuous $f$; hence density, uniqueness and Parseval's
         identity.
 \end{itemize}
@@ -981,7 +1072,8 @@ uses it.
 \begin{exercise}[A square wave]
 \label{fourier:exr:square}
 Let $f=\sgn$ on $(-\pi,\pi)$, with $f(\pi)=0$, extended periodically. Show that
-$f\sim\frac4\pi\sum_{k\ge0}\frac{\sin(2k+1)x}{2k+1}$, and deduce from Dirichlet's theorem at
+$f\sim\frac4\pi\sum_{k\ge0}\frac{\sin(2k+1)x}{2k+1}$, and deduce from
+Dirichlet's theorem at
 $x=\frac\pi2$ that $1-\frac13+\frac15-\cdots=\frac\pi4$.
 \end{exercise}
 
@@ -1002,22 +1094,27 @@ uniformly to $f$. (d) If $f$ is $C^k$, show that $n^ka_n\to0$ and $n^kb_n\to0$.
 
 \begin{exercise}[Odd and even functions]
 \label{fourier:exr:parity}
-Show that if $f$ is even then $b_n=0$ and $a_n=\frac2\pi\int_0^\pi f\cos nx\dd x$, and state
-the analogue for odd $f$. Compute the Fourier series of $f(x)=x^2$ on $[-\pi,\pi]$
-and deduce $\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}$.
+Using \cref{fourier:cor:parity}, compute the Fourier series of $f(x)=x^2$
+on $[-\pi,\pi]$ and deduce
+$\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}$. Show also that
+$\abs{\sin x}\sim\frac2\pi-\frac4\pi\sum_{k\ge1}\frac{\cos2kx}{4k^2-1}$.
 \end{exercise}
 
 \begin{exercise}[Lebesgue constants]
 \label{fourier:exr:lebesgue-constants}
-Show that $\int_{-\pi}^\pi\abs{D_N(t)}\dd t\ge c\log N$ for some $c>0$ and all $N\ge2$.
-\hint{$\abs{D_N(t)}\ge\frac{\abs{\sin(N+\frac12)t}}t$ on $(0,\pi]$; on each interval where
-$(N+\frac12)t\in[k\pi,(k+1)\pi]$, compare $\frac1t$ with its value at the right end.}
+Show that $\int_{-\pi}^\pi\abs{D_N(t)}\dd t\ge c\log N$ for some $c>0$ and all
+$N\ge2$.
+\hint{$\abs{D_N(t)}\ge\frac{\abs{\sin(N+\frac12)t}}t$ on $(0,\pi]$; on each
+interval where
+$(N+\frac12)t\in[k\pi,(k+1)\pi]$, compare $\frac1t$ with its value at the right
+end.}
 \end{exercise}
 
 \begin{exercise}[Trigonometric Weierstrass implies Weierstrass]
 \label{fourier:exr:weierstrass}
 Deduce the Weierstrass approximation theorem on $[0,\pi]$ from
-\cref{fourier:cor:uniqueness}. \hint{extend $f\in C[0,\pi]$ to an even continuous
+\cref{fourier:cor:uniqueness}. \hint{extend $f\in C[0,\pi]$ to an even
+continuous
 $2\pi$-periodic function, approximate it by a trigonometric polynomial, and
 replace each $\cos nx$, $\sin nx$ by a Taylor polynomial.}
 \end{exercise}
@@ -1032,7 +1129,8 @@ the proof of Fej\'er's theorem to a single point of continuity.}
 \begin{exercise}[Convolution]
 \label{fourier:exr:convolution}
 For continuous $2\pi$-periodic $f,g$ define
-$(f*g)(x)=\frac1\pi\int_{-\pi}^\pi f(x-t)g(t)\dd t$. Show that $f*g$ is continuous and
+$(f*g)(x)=\frac1\pi\int_{-\pi}^\pi f(x-t)g(t)\dd t$. Show that $f*g$ is
+continuous and
 periodic, and compute $f*\cos n(\cdot)$ and $f*\sin n(\cdot)$ in terms of the
 coefficients of $f$. (So $S_Nf=f*D_N$ and $\sigma_Nf=f*F_N$.)
 \end{exercise}

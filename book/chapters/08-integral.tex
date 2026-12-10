@@ -681,7 +681,8 @@ and the same.
 \label{integral:lem:absolute}
 Let $f\in\Riem[a,c]$ for every $c>a$. If the improper integral of $\abs f$ on
 $[a,\infty)$ converges, then so does that of $f$, and
-$\bigl|\int_a^\infty f\bigr|\le\int_a^\infty\abs f$.
+$\bigl|\int_a^\infty f\bigr|\le\int_a^\infty\abs f$. The same holds on
+$(a,b]$ for $f\in\Riem[c,b]$ for every $c\in(a,b]$.
 \end{lemma}
 
 \begin{proof}
@@ -693,6 +694,11 @@ $2\int_a^\infty\abs f$, so it has a limit as $c\to\infty$
 integral
 $\int_a^cf$ has a limit. The inequality follows from
 $\bigl|\int_a^cf\bigr|\le\int_a^c\abs f\le\int_a^\infty\abs f$.
+
+On $(a,b]$, the function $c\mapsto\int_c^b(f+\abs f)$ is decreasing in $c$
+and bounded by $2\int_a^b\abs f$, so it has a limit as $c\to a^+$
+(\cref{continuity:prop:monotone-ends}(iii)); subtract $\int_c^b\abs f$ as
+before.
 \end{proof}
 
 The improper integral of $f$ on $[a,\infty)$ \emph{converges absolutely} if
