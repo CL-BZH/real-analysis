@@ -111,6 +111,12 @@
 
 \newcommand{\hint}[1]{\par\noindent{\small\itshape Hint: #1}}
 
+% ---------- page anchors for unnumbered items ------------------------------
+% An unnumbered box, example or titled paragraph that later text cites is
+% given a title and \pagelabel{slug:box:name}; it is then cited as
+% "<title> (p.~\pageref{slug:box:name})", never by its position.
+\newcommand{\pagelabel}[1]{\phantomsection\label{#1}}
+
 % ---------- lists right after a run-in theorem head start on a new line ----
 \makeatletter
 \newcommand{\book@listnewline}{\if@inlabel\leavevmode\fi}

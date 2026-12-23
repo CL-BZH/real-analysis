@@ -266,6 +266,7 @@ $f_n$ are continuous on $A$ and the pointwise limit $f$ is not, then the
 convergence is not uniform on $A$}.
 
 \begin{pitfall}[A continuous limit does not make the convergence uniform]
+\pagelabel{function-series:box:continuous-limit}%
 The converse of \cref{function-series:thm:continuity} is false. On $[0,1]$
 let $f_n(x)=\frac{nx}{1+n^2x^2}$. Each $f_n$ is continuous, $f_n(0)=0$, and
 for $x>0$, $0\le f_n(x)\le\frac{nx}{n^2x^2}=\frac1{nx}\to0$: the pointwise
@@ -326,7 +327,8 @@ compact set $[0,1]$, $x^n$ decreases to a discontinuous limit, and the
 convergence is not uniform (\cref{function-series:ex:powers}).
 \emph{Monotone in $n$.} On $[0,1]$ the continuous functions
 $\frac{nx}{1+n^2x^2}$ converge pointwise to the continuous limit $0$, not
-uniformly (pitfall after \cref{function-series:thm:continuity}); they are
+uniformly (pitfall \emph{A continuous limit does not make the convergence
+uniform}, p.~\pageref{function-series:box:continuous-limit}); they are
 not monotone in $n$, since the bump at $\frac1n$ moves.
 \Cref{function-series:exr:dini} asks for the details.
 \end{pitfall}
@@ -609,6 +611,7 @@ The proof also bounds the remainder: letting $n\to\infty$ in the display,
 a bound that does not depend on $x$.
 
 \begin{example*}[The geometric series]
+\pagelabel{function-series:ex:geometric-uniform}%
 Let $f_n(x)=x^n$, $n\ge0$. For $\abs x<1$,
 $\sum_{n=0}^\infty x^n=\frac1{1-x}$ (\cref{series:prop:geometric}).
 
@@ -751,8 +754,8 @@ at $-1$ (alternating series test). The third converges at both points
 (comparison with $\sum\frac1{n^2}$).
 
 \emph{Uniform convergence holds on each $[-r,r]$, $r<R$, in general not on
-$(-R,R)$}: see the example of the geometric series after
-\cref{function-series:thm:m-test}.
+$(-R,R)$}: see the example \emph{The geometric series}
+(p.~\pageref{function-series:ex:geometric-uniform}).
 Continuity on $(-R,R)$ is nevertheless obtained, because continuity is a
 local property: each point of $(-R,R)$ lies inside some $[-r,r]$ (Step~3 of
 the proof).
@@ -996,16 +999,14 @@ with $0^0=1$ at $x=0$ and $x=1$ (\cref{real-numbers:def:powers}).
 
 Each $p_{n,k}$ is a polynomial of degree $n$ in $x$, so $B_nf$ is a
 polynomial of degree at most $n$. For $x\in[0,1]$ the numbers
-$p_{n,0}(x),\dots,p_{n,n}(x)$ are non-negative, and by the lemma below
-their sum is $1$: $B_nf(x)$ is a weighted average of the values of $f$ at
-the points $0,\frac1n,\frac2n,\dots,1$, the value $f(\frac kn)$ having the
-weight $p_{n,k}(x)$. For example, with $n=2$ the weights are
-$(1-x)^2$, $2x(1-x)$, $x^2$, and
-\[
-  B_2f(x)=f(0)(1-x)^2+2f(\tfrac12)x(1-x)+f(1)x^2 .
-\]
-At the ends, $p_{n,0}(0)=1$ and $p_{n,n}(1)=1$ while the other weights
-vanish, so $B_nf(0)=f(0)$ and $B_nf(1)=f(1)$ for every $n$.
+$p_{n,0}(x),\dots,p_{n,n}(x)$ are non-negative, and by
+\cref{function-series:lem:bernstein} below their sum is $1$: $B_nf(x)$ is a
+weighted average of the values of $f$ at the points
+$0,\frac1n,\frac2n,\dots,1$, the value $f(\frac kn)$ having the weight
+$p_{n,k}(x)$. For example, with $n=2$ the weights are $(1-x)^2$, $2x(1-x)$,
+$x^2$, and \[ B_2f(x)=f(0)(1-x)^2+2f(\tfrac12)x(1-x)+f(1)x^2 . \] At the ends,
+$p_{n,0}(0)=1$ and $p_{n,n}(1)=1$ while the other weights vanish, so
+$B_nf(0)=f(0)$ and $B_nf(1)=f(1)$ for every $n$.
 
 % this paragraph and the figure it describes stay on one page
 \needspace{17\baselineskip}

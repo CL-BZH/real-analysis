@@ -179,7 +179,8 @@ and $\int_{-\pi}^\pi\cos^2nx\dd x=\int_{-\pi}^\pi\sin^2nx\dd x=\pi$ for $n\ge1$.
 
 \begin{proof}
 \emph{Step 1: single cosines and sines.} Recall that $\sin k\pi=0$ and
-$\cos k\pi=(-1)^k$ for every $k\in\Z$ (after \cref{elementary:thm:pi}).
+$\cos k\pi=(-1)^k$ for every $k\in\Z$ (\emph{Signs, zeros, values and
+period}, p.~\pageref{elementary:par:signs}).
 For an integer $k\ne0$, $\frac{\sin kx}k$ is an antiderivative of
 $\cos kx$, so by \cref{integral:thm:ftc1}
 \[
@@ -379,10 +380,11 @@ $\norm{f-T}_2\ge\norm{f-S_Nf}_2$, with equality only for $T=S_Nf$.
 \end{proof}
 
 Taking $T=S_Nf$ in the formula, the last bracket vanishes and
-\[
+\begin{equation}
+\label{fourier:eq:best}
   \frac1\pi\norm{f-S_Nf}_2^2
   =\frac1\pi\norm f_2^2-\Bigl(\frac{a_0^2}2+\sum_{n=1}^N(a_n^2+b_n^2)\Bigr).
-\]
+\end{equation}
 This identity is the form in which the theorem is used below. Note that
 the best coefficients $a_n,b_n$ do not depend on $N$: passing from $N$ to
 $N+1$ adds one frequency and leaves the earlier coefficients unchanged
@@ -395,7 +397,8 @@ In particular $a_n\to0$ and $b_n\to0$.
 \end{corollary}
 
 \begin{proof}
-In the identity just displayed the left-hand side is $\ge0$; hence, for
+In the identity \eqref{fourier:eq:best} the left-hand side is $\ge0$;
+hence, for
 every $N$,
 \[
   \frac{a_0^2}2+\sum_{n=1}^N(a_n^2+b_n^2)\le\frac1\pi\norm f_2^2 .
@@ -734,7 +737,8 @@ which jumps and whose coefficients decrease only like $\frac1n$.}
 \label{fourier:fig:triangle}
 \end{figure}
 
-\begin{pitfall}
+\begin{pitfall}[Continuity is not enough for pointwise convergence]
+\pagelabel{fourier:box:du-bois-reymond}%
 Continuity alone does not guarantee pointwise convergence: there are
 continuous functions whose Fourier series diverge at some points (du
 Bois-Reymond, 1876; a construction is in Stein \& Shakarchi,
@@ -899,7 +903,8 @@ uniformly on $\R$.
 
 \begin{pitfall}[What Fej\'er's theorem does not say]
 It does not say that $S_Nf\to f$: for a continuous $f$ the partial sums
-may diverge at some points (pitfall after \cref{fourier:ex:basel}). It
+may diverge at some points (pitfall \emph{Continuity is not enough for
+pointwise convergence}, p.~\pageref{fourier:box:du-bois-reymond}). It
 does say that \emph{if} $S_Nf(x)$ converges for a continuous $f$, its
 limit is $f(x)$: the means $\sigma_Nf(x)$ then have the same limit
 (\cref{sequences:prop:cesaro}), and they tend to $f(x)$. And continuity
@@ -951,7 +956,7 @@ chapter,
 \]
 by Fej\'er's theorem.
 
-\emph{Step 2: read off.} The identity after \cref{fourier:thm:best} says
+\emph{Step 2: read off.} The identity \eqref{fourier:eq:best} says
 \[
   \frac{a_0^2}2+\sum_{n=1}^N(a_n^2+b_n^2)
   =\frac1\pi\norm f_2^2-\frac1\pi\norm{f-S_Nf}_2^2 .

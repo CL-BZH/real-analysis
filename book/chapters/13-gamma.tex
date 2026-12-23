@@ -535,7 +535,8 @@ The integrals $I_n$ are the areas under the curves of
 \caption{$\sin^nx$ on $[0,\frac\pi2]$ for $n=1,2,4,8,16,32$ (from top to
 bottom). The areas $I_n$
 decrease slowly
-(like $\sqrt{\pi/(2n)}$, as shown after \cref{gamma:thm:wallis}), so consecutive
+(like $\sqrt{\pi/(2n)}$: \emph{The size of $I_n$},
+p.~\pageref{gamma:par:wallis-size}), so consecutive
 ones have ratio close to $1$: this is the
 squeeze in Wallis's product.}
 \label{gamma:fig:wallis}
@@ -568,7 +569,9 @@ $\prod(2k+1)=\frac{(2n+1)!}{2^nn!}$. Hence
 \]
 \end{proof}
 
-The same integrals satisfy $I_n\sim\sqrt{\frac\pi{2n}}$. Indeed, by Step~1,
+\paragraph{The size of $I_n$.}\pagelabel{gamma:par:wallis-size}
+The same integrals satisfy $I_n\sim\sqrt{\frac\pi{2n}}$. Indeed, by
+Step~1,
 $(n+1)I_{n+1}I_n=(n+1)\frac n{n+1}I_{n-1}I_n=nI_nI_{n-1}$ for $n\ge1$, so
 $(n+1)I_{n+1}I_n=1\cdot I_1I_0=\frac\pi2$ for all $n\ge0$. As in Step~3,
 $I_{n+1}\le I_n\le I_{n-1}=\frac{n+1}nI_{n+1}$, so $\frac{I_{n+1}}{I_n}\to1$

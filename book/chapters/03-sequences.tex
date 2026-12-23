@@ -52,6 +52,7 @@ A sequence that converges to some $x$ is \emph{convergent}; otherwise it is
 \emph{divergent}.
 \end{definition}
 
+\paragraph{Shift of index.}\pagelabel{sequences:par:shift}
 Shifting the index does not change convergence: for $k\in\N$,
 $(x_{n+k})_n$ converges to $x$ if and only if $(x_n)$ does. Let $\eps>0$.
 If $\abs{x_m-x}<\eps$ for all $m\ge N$, then $\abs{x_{n+k}-x}<\eps$ for all
@@ -137,6 +138,7 @@ $2=\abs{1-(-1)}\le\abs{1-x}+\abs{x+1}<2$: a contradiction.
 \end{example}
 
 \begin{keyidea}[Three ways to read the definition]
+\pagelabel{sequences:box:readings}%
 \emph{The distance to the limit tends to $0$.} The statements $x_n\to x$
 and $\abs{x_n-x}\to0$ are the same statement: the second one says that for
 every $\eps>0$ there is $N$ with $\bigl|\abs{x_n-x}-0\bigr|<\eps$ for
@@ -264,7 +266,8 @@ show $\frac1{y_n}\to\frac1y$.
 is
 $N_1$ with $\abs{y_n-y}<\frac{\abs y}2$ for $n\ge N_1$; then
 $\abs{y_n}\ge\abs y-\abs{y-y_n}>\frac{\abs y}2$ (the first form of the
-triangle inequality in the box after \cref{real-numbers:thm:triangle}). In
+triangle inequality in the box \emph{The forms used later},
+p.~\pageref{real-numbers:box:triangle-forms}). In
 particular $y_n\ne0$ for
 $n\ge N_1$: only the terms with $n<N_1$ can vanish, which is why the
 statement speaks of finitely many discarded terms.
@@ -366,7 +369,8 @@ $(1+h)^n\ge1+nh>nh$, so $0\le\abs{q^n}<\frac1{nh}$. Since $\frac1{nh}\to0$
 (\cref{sequences:ex:one-over-n} and \cref{sequences:thm:algebra}), the
 squeeze theorem gives $\abs{q^n}\to0$, hence $q^n\to0$ (a sequence tends
 to $0$ if and only if its absolute values do: first reading in the box
-before \cref{sequences:def:infinity}).
+\emph{Three ways to read the definition},
+p.~\pageref{sequences:box:readings}).
 
 (ii) \emph{Case $a\ge1$.} Write $a^{1/n}=1+h_n$ with $h_n\ge0$. Bernoulli gives
 $a=(1+h_n)^n\ge1+nh_n$, so $0\le h_n\le\frac{a-1}n\to0$. By the squeeze
@@ -442,8 +446,8 @@ $\frac1n$; the others are all small.
 (ii) Apply (i) to $y_k=x_{k+1}-x_k$, which tends to $\ell$: the averages
 $\tau_m=\frac{y_1+\dots+y_m}m$ tend to $\ell$. The sum telescopes, so for
 $n\ge2$, $\tau_{n-1}=\frac{x_n-x_1}{n-1}$; as $n\to\infty$, $\tau_{n-1}\to\ell$
-(a shift of index does not change the limit, as noted after
-\cref{sequences:def:limit}). Then
+(a shift of index does not change the limit: \emph{Shift of index},
+p.~\pageref{sequences:par:shift}). Then
 $\frac{x_n}n=\frac{x_n-x_1}{n-1}\cdot\frac{n-1}n+\frac{x_1}n\to\ell\cdot1+0$ by
 \cref{sequences:thm:algebra}.
 \end{proof}
@@ -536,7 +540,7 @@ by $0$, so $x_n\to L$ by \cref{sequences:thm:monotone}; and $L^2\ge2$ by
 
 \emph{Step 4: identify $L$.} Letting $n\to\infty$ in the recursion, with
 \cref{sequences:thm:algebra} and the fact that $(x_{n+1})$ has the same limit
-as $(x_n)$ (shift of index, after \cref{sequences:def:limit}), gives
+as $(x_n)$ (\emph{Shift of index}, p.~\pageref{sequences:par:shift}), gives
 $L=\frac12(L+\frac2L)$, that is $L^2=2$. So $L=\sqrt2$.
 
 \emph{Step 5: the speed.} From the recursion,
@@ -837,6 +841,7 @@ diverges; this gives a second proof for $(-1)^n$
 the odd-indexed terms are all $-1$.
 
 \begin{keyidea}[Even and odd terms]
+\pagelabel{sequences:box:even-odd}%
 In the other direction, two subsequences that together contain every term
 decide convergence: \emph{if $x_{2n}\to L$ and $x_{2n-1}\to L$, then
 $x_n\to L$.} Let $\eps>0$. Choose $N_1$ with $\abs{x_{2n}-L}<\eps$ for
@@ -1033,6 +1038,7 @@ with $\ell_n\to L$ and $u_n\to L$, and the squeeze theorem gives $x_n\to L$.
 \end{proof}
 
 \begin{keyidea}[The form used in the convergence tests]
+\pagelabel{sequences:box:limsup-form}%
 Let $(x_n)$ be bounded and $\overline x=\limsup x_n$. For every $\eps>0$:
 \begin{itemize}
   \item there is $N$ with $x_n<\overline x+\eps$ for \emph{all} $n\ge N$;

@@ -795,7 +795,7 @@ $f(b)$. Then $f(c)=L$ for some $c\in(a,b)$.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=10cm,height=6cm,xmin=0,xmax=4.3,ymin=-0.3,ymax=3.2,
+\begin{axis}[width=10cm,height=5.3cm,xmin=0,xmax=4.3,ymin=-0.3,ymax=3.2,
   axis lines=left,xtick={0.5,4},xticklabels={$a$,$b$},
   ytick={0.4,1.5,\figval{continuity}{fb}},yticklabels={$f(a)$,$L$,$f(b)$}]
   \addplot[thick,blue!70!black,domain=0.5:4,samples=150]
@@ -1117,8 +1117,9 @@ $y\mapsto-y$ with $(-f)^{-1}$: it is continuous
 $y<y'$ gives $-y>-y'$ and then $(-f)^{-1}(-y)>(-f)^{-1}(-y')$.
 \end{proof}
 
-\begin{pitfall}
-The domain must be an interval. Let $A=[0,1)\cup[2,3]$ and
+\begin{pitfall}[The domain must be an interval]
+\pagelabel{continuity:box:inverse-domain}%
+Let $A=[0,1)\cup[2,3]$ and
 \[
   f(x)=x\ \text{ for }0\le x<1,\qquad f(x)=x-1\ \text{ for }2\le x\le3
 \]
@@ -1132,7 +1133,7 @@ interval: the values between $1$ and $2$ may be skipped.
 
 \begin{figure}[ht]
 \noindent
-\begin{tikzpicture}[scale=1.45]
+\begin{tikzpicture}[scale=1.25]
   \draw[->] (-0.2,0) -- (3.5,0) node[below] {$x$};
   \draw[->] (0,-0.2) -- (0,2.5) node[left] {$y$};
   \foreach \x in {1,2,3}{\draw (\x,0.05) -- (\x,-0.05) node[below] {$\x$};}
@@ -1143,9 +1144,9 @@ interval: the values between $1$ and $2$ may be skipped.
     (3,2) circle (1.6pt);
   \draw[blue!70!black,fill=white] (1,1) circle (1.6pt);
   \draw[dashed] (0,1) -- (2,1);
-  \node[blue!70!black] at (2.2,1.75) {$y=f(x)$};
+  \node[blue!70!black] at (1.5,1.8) {$y=f(x)$};
 \end{tikzpicture}\hfill
-\begin{tikzpicture}[scale=1.45]
+\begin{tikzpicture}[scale=1.25]
   \draw[->] (-0.2,0) -- (2.5,0) node[below] {$y$};
   \draw[->] (0,-0.2) -- (0,3.4) node[left] {$x$};
   \foreach \x in {1,2}{\draw (\x,0.05) -- (\x,-0.05) node[below] {$\x$};}
@@ -1156,10 +1157,12 @@ interval: the values between $1$ and $2$ may be skipped.
     (2,3) circle (1.6pt);
   \draw[red!70!black,fill=white] (1,1) circle (1.6pt);
   \draw[dashed] (1,0) -- (1,2);
-  \node[red!70!black] at (1.75,1.9) {$x=g(y)$};
+  \node[red!70!black] at (2.05,2.0) {$x=g(y)$};
 \end{tikzpicture}
-\caption{Left: the function $f$ of the pitfall (blue), continuous and strictly
-increasing on $[0,1)\cup[2,3]$, with image $[0,2]$; the open circle marks the
+\caption{Left: the function $f$ (blue) of the pitfall \emph{The domain
+must be an interval} (p.~\pageref{continuity:box:inverse-domain}),
+continuous and strictly increasing on $[0,1)\cup[2,3]$, with image $[0,2]$; the
+open circle marks the
 missing point $(1,1)$. Right: its inverse $g$ (red) on $[0,2]$ jumps from
 values near $1$ to the value $2$ at $y=1$.}
 \label{continuity:fig:inverse-jump}

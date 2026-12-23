@@ -225,7 +225,11 @@ variation on $[a,c]$ and on $[c,b]$.)
 The inequality in (ii) can be strict: for $f(x)=x$ and $g(x)=-x$ on
 $[0,1]$, $\TV01f=\TV01g=1$ but $f+g=0$ has variation $0$: the rises of $f$
 and the falls of $g$ cancel in the sum. By (ii), the functions of bounded
-variation on $[a,b]$ form a vector space. By (iii), the variation is
+variation on $[a,b]$ form a vector space.
+
+\paragraph{Computing a variation piece by piece.}%
+\pagelabel{variation:par:pieces}
+By (iii), the variation is
 computed piece by piece: cut $[a,b]$ at the points where $f$ changes
 direction and add the variations $\abs{f(d)-f(c)}$ of the monotone pieces
 (\cref{variation:ex:examples}(i)). For $\sin$ on $[0,2\pi]$, which
@@ -370,7 +374,8 @@ the limit satisfies $\int_a^b\abs{f'}\le\TV abf$.
 
 For instance $\TV0{2\pi}\sin=\int_0^{2\pi}\abs{\cos x}\dd x=4$ (the
 integral of $\abs\cos$ over each of the four quarter-periods is $1$), in
-agreement with the computation after \cref{variation:prop:properties}.
+agreement with the computation \emph{piece by piece} of
+p.~\pageref{variation:par:pieces}.
 
 \begin{definition}[Arc length of a graph]
 \label{variation:def:length}
@@ -431,8 +436,8 @@ numbers $u_1,v_1,u_2,v_2$,
 (the triangle inequality in the plane): squaring both sides, it is
 equivalent to
 $u_1u_2+v_1v_2\le\sqrt{u_1^2+v_1^2}\sqrt{u_2^2+v_2^2}$, which is the
-Cauchy--Schwarz inequality for two terms (after
-\cref{integral:thm:cauchy-schwarz}). If $Q=P\cup\{y\}$ with
+Cauchy--Schwarz inequality for two terms (\emph{Cauchy--Schwarz for finite
+sums}, p.~\pageref{integral:par:cauchy-schwarz-sums}). If $Q=P\cup\{y\}$ with
 $x_{k-1}<y<x_k$, apply this with $(u_1,v_1)$ and $(u_2,v_2)$ the increments
 of $(x,f(x))$ from $x_{k-1}$ to $y$ and from $y$ to $x_k$: the term of
 $\Lambda(f,P)$ for $I_k$ is at most the sum of the two terms of
