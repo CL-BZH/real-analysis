@@ -26,14 +26,26 @@ contradiction. So $x\le y$.
 % ---------------------------------------------------------------------
 \solution{real-numbers:exr:sqrt}
 (a) \emph{$\sqrt3$.} Suppose $\sqrt3=\frac mn$ with $m,n\in\N$ and $n$ minimal.
-Then $m^2=3n^2$. If $m=3k\pm1$, then $m^2=9k^2\pm6k+1$ is not divisible by
-$3$; so $m=3k$. Then $9k^2=3n^2$, $n^2=3k^2$, and by the same argument $n=3l$.
-Then $\sqrt3=\frac kl$ with $l<n$: a contradiction.
+Then $m^2=3n^2$. Every natural number is of one of the forms $3k$, $3k+1$,
+$3k-1$ with $k$ an integer (the set of such natural numbers contains
+$1=3\cdot0+1$, and with $3k-1$, $3k$, $3k+1$ it contains the next numbers
+$3k$, $3k+1$, $3(k+1)-1$; induction). If $m=3k\pm1$, then
+$m^2=9k^2\pm6k+1=3(3k^2\pm2k)+1$, which is not of the form $3j$: an
+equality $3j=3i+1$ between integers would give $3(j-i)=1$, impossible since
+$3t\le0$ for an integer $t\le0$ and $3t\ge3$ for $t\ge1$. But $m^2=3n^2$ is
+of the form $3j$; so $m=3k$, with $k\in\N$. Then $9k^2=3n^2$, that is
+$n^2=3k^2$, and the same argument applied to $n$ gives $n=3l$ with
+$l\in\N$. Then $\sqrt3=\frac{3k}{3l}=\frac kl$ with $l<3l=n$: this
+contradicts the minimality of $n$.
 
 \emph{$\sqrt6$.} If $\sqrt6=\frac mn$, $n$ minimal, then $m^2=6n^2$ is even, so
-$m=2k$ (squares of odd numbers are odd). Then $4k^2=6n^2$, $2k^2=3n^2$, so
-$3n^2$ is even; since $3$ is odd, $n^2$ is even and $n=2l$. Then
-$\sqrt6=\frac kl$ with $l<n$: a contradiction.
+$m=2k$ (squares of odd numbers are odd, Step~2 of the proof of
+Theorem~\ref*{book-real-numbers:thm:sqrt2}). Then $4k^2=6n^2$, that is
+$2k^2=3n^2$, so $3n^2$ is even. If $n$ were odd, $n=2j-1$, then
+$n^2$ would be odd, $n^2=2i-1$, and $3n^2=6i-3=2(3i-1)-1$ would be odd.
+So $n$ is even: $n=2l$. Then
+$\sqrt6=\frac{2k}{2l}=\frac kl$ with $l<2l=n$: this contradicts the
+minimality of $n$.
 
 (b) Suppose $\sqrt n=\frac pq$ with $p,q\in\N$ and $q$ minimal. The set
 $\{j\in\N:j^2>n\}$ contains $n+1$, so it has a least element $j$

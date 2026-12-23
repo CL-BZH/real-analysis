@@ -59,19 +59,32 @@ below, rest on \cref{real-numbers:lem:naturals}, which does not use the
 present theorem).
 
 \emph{Step 2: $m$ is even.} From $\frac{m^2}{n^2}=2$ we get $m^2=2n^2$, so
-$m^2$ is even. Every natural number is even or odd, that is, of the form
-$2k$ or $2k-1$ with $k\in\N$ (the set of such numbers contains $1=2\cdot1-1$,
-and with $2k-1$ and $2k$ it contains $2k$ and $2k+1=2(k+1)-1$), and not
-both ($2k=2j-1$ would give $2(j-k)=1$, but an integer $t$ has $2t\le0$ if
-$t\le0$ and $2t\ge2$ if $t\ge1$). If $m$ were odd, $m=2k-1$, then
-$m^2=4k^2-4k+1=2(2k^2-2k+1)-1$ would be odd, with $2k^2-2k+1=2k(k-1)+1\in\N$.
-So $m$ is even: $m=2k$ with $k\in\N$.
+$m^2$ is even. A natural number is \emph{even} if it is of the form $2k$
+with $k\in\N$, and \emph{odd} if it is of the form $2k-1$ with $k\in\N$.
+Three facts are needed.
+\begin{itemize}
+  \item \emph{Every natural number is even or odd.} Let $S$ be the set of
+        natural numbers that are even or odd. Then $1=2\cdot1-1\in S$. If
+        $n\in S$, then either $n=2k-1$, and $n+1=2k$ is even, or $n=2k$,
+        and $n+1=2k+1=2(k+1)-1$ is odd; in both cases $n+1\in S$. By
+        induction, $S=\N$.
+  \item \emph{No natural number is both.} If $2k=2j-1$ with $j,k\in\N$,
+        then $2(j-k)=1$ with $t=j-k$ an integer. But $2t\le0$ if $t\le0$,
+        and $2t\ge2$ if $t\ge1$; so $2t=1$ is impossible.
+  \item \emph{The square of an odd number is odd.} If $m=2k-1$, then
+        $m^2=4k^2-4k+1=2(2k^2-2k+1)-1$, and $2k^2-2k+1=2k(k-1)+1\in\N$
+        (it is $1$ if $k=1$, and a sum of natural numbers if $k\ge2$).
+\end{itemize}
+Since $m^2$ is even, $m^2$ is not odd (second fact); therefore $m$ is not
+odd (third fact), and so $m$ is even (first fact): $m=2k$ with $k\in\N$.
 
 \emph{Step 3: $n$ is even.} Substituting, $4k^2=2n^2$, that is $n^2=2k^2$.
 By the argument of Step~2, $n$ is even: $n=2l$ with $l\in\N$.
 
-\emph{Step 4: the contradiction.} Then $q=\frac{2k}{2l}=\frac kl$ with
-$l<n$, against the choice of $n$ in Step~1. So no such $q$ exists.
+\emph{Step 4: the contradiction.} Then $q=\frac mn=\frac{2k}{2l}=\frac kl$,
+a representation of $q$ with denominator $l$, and $l<l+l=n$. This
+contradicts the choice of $n$ as the smallest possible denominator in
+Step~1. So no such $q$ exists.
 \end{proof}
 
 \begin{intuition}
@@ -223,9 +236,11 @@ $\frac1x\cdot x=1\ne0$; so $\frac1x>0$, and likewise $\frac1y>0$. By (O4),
 $\frac1{xy}=\frac1x\cdot\frac1y>0\cdot\frac1y=0$, and multiplying $x<y$ by
 $\frac1{xy}>0$ (O4) gives $\frac1y<\frac1x$.
 
-(v) $x+z<y+z<y+w$ by (O3) twice, and (O2). For the product,
-$xz\le yz$ (with equality only if $z=0$) and $yz<yw$ since $y>0$; so
-$xz<yw$.
+(v) By (O3), $x+z<y+z$ (add $z$ to $x<y$) and $y+z<y+w$ (add $y$ to
+$z<w$); by (O2), $x+z<y+w$. For the product, first $xz\le yz$: if $z=0$
+both sides are $0$, and if $z>0$ then $xz<yz$ by (O4). Next, $y>x\ge0$
+gives $y>0$, so multiplying $z<w$ by $y$ gives $yz<yw$ by (O4). Together,
+$xz\le yz<yw$.
 \end{proof}
 
 \subsection{The natural numbers and induction}
@@ -254,6 +269,13 @@ If $S\subseteq\N$, $1\in S$, and $n+1\in S$ whenever $n\in S$, then $S=\N$.
 $S$ is inductive, so $\N\subseteq S$ by the definition of $\N$ as the
 intersection of all inductive sets. With $S\subseteq\N$, $S=\N$.
 \end{proof}
+
+In practice the theorem is used as follows. To prove that a statement
+$P(n)$ holds for every $n\in\N$, let $S=\{n\in\N:P(n)\text{ holds}\}$;
+prove $P(1)$ (so $1\in S$), and prove that $P(n)$ implies $P(n+1)$ (so
+$n+1\in S$ whenever $n\in S$); then $S=\N$, that is, $P(n)$ holds for every
+$n$. The proofs by induction below are written in this form, without
+naming $S$ each time.
 
 The familiar facts about $\N$ follow by induction.
 
@@ -495,7 +517,8 @@ $-\abs{x-y}\le\abs x-\abs y\le\abs{x-y}$, which is the claim by
 \end{proof}
 
 \begin{intuition}
-In terms of distances, $\abs{x-z}\le\abs{x-y}+\abs{y-z}$: going from $x$ to
+In terms of distances, $\abs{x-z}\le\abs{x-y}+\abs{y-z}$ (apply the first
+inequality to $x-z=(x-y)+(y-z)$): going from $x$ to
 $z$ through $y$ is never shorter than going directly. On the line the
 detour is visible (\cref{real-numbers:fig:triangle}).
 \end{intuition}
@@ -514,6 +537,35 @@ detour is visible (\cref{real-numbers:fig:triangle}).
 the detour through $y$ is at least as long as the direct path.}
 \label{real-numbers:fig:triangle}
 \end{figure}
+
+\begin{keyidea}[The forms used later]
+The two inequalities of \cref{real-numbers:thm:triangle} are used in the
+rest of the book mostly in the following three forms.
+\begin{itemize}
+  \item \emph{A point close to $a$ has an absolute value close to $\abs
+        a$.} If $\abs{x-a}\le r$, then
+        \[
+          \abs a-r\le\abs x\le\abs a+r .
+        \]
+        Proof: the second inequality of \cref{real-numbers:thm:triangle}
+        gives $\bigl|\abs x-\abs a\bigr|\le\abs{x-a}\le r$, and
+        \cref{real-numbers:prop:abs}(iii), applied to the number
+        $\abs x-\abs a$, turns this into $-r\le\abs x-\abs a\le r$. The
+        right half bounds $\abs x$ from above; the left half, with
+        $r=\frac{\abs a}2$ and $a\ne0$, keeps $x$ away from $0$:
+        $\abs x\ge\frac{\abs a}2>0$.
+  \item \emph{Inserting an intermediate point.} To bound $\abs{x-z}$,
+        choose a convenient $y$ and bound $\abs{x-y}$ and $\abs{y-z}$
+        separately: $\abs{x-z}\le\abs{x-y}+\abs{y-z}$.
+  \item \emph{Finite sums.} For $x_1,\dots,x_n$,
+        $\abs{x_1+\dots+x_n}\le\abs{x_1}+\dots+\abs{x_n}$. For $n=1$ this
+        is an equality. If the inequality holds for $n$ numbers, then, by
+        the first inequality of \cref{real-numbers:thm:triangle} applied to
+        $x_1+\dots+x_n$ and $x_{n+1}$,
+        $\abs{(x_1+\dots+x_n)+x_{n+1}}\le\abs{x_1+\dots+x_n}+\abs{x_{n+1}}
+        \le\abs{x_1}+\dots+\abs{x_n}+\abs{x_{n+1}}$; induction concludes.
+\end{itemize}
+\end{keyidea}
 
 \begin{definition}[Intervals]
 \label{real-numbers:def:intervals}
@@ -630,7 +682,8 @@ point, as the next example shows.
 \label{real-numbers:ex:no-sup-in-Q}
 Let $A=\{q\in\Q: q>0,\ q^2<2\}$. It is non-empty ($1\in A$) and bounded
 above by $2$ (if $q\ge2$ then $q^2\ge4>2$). We show that $A$ has no
-supremum in $\Q$. Suppose $s\in\Q$ is one. Then $s\ge1>0$, and by
+supremum in $\Q$. Suppose $s\in\Q$ is one. Then $s\ge1>0$ (because
+$1\in A$ and $s$ is an upper bound of $A$), and by
 \cref{real-numbers:thm:sqrt2} either $s^2<2$ or $s^2>2$.
 \begin{itemize}
   \item If $s^2<2$, take $h=\frac{2-s^2}{2s+1}$, a positive rational with
@@ -638,9 +691,12 @@ supremum in $\Q$. Suppose $s\in\Q$ is one. Then $s\ge1>0$, and by
         $(s+h)^2=s^2+h(2s+h)<s^2+h(2s+1)=2$, so $s+h\in A$ and $s+h>s$: $s$
         is not an upper bound.
   \item If $s^2>2$, take $h=\frac{s^2-2}{2s}$, a positive rational with
-        $h<s$. Then $(s-h)^2=s^2-2sh+h^2>s^2-2sh=2$, so $s-h>0$ and every
-        $q\in A$ satisfies $q^2<2<(s-h)^2$, hence $q<s-h$. So $s-h$ is an
-        upper bound smaller than $s$, and $s$ is not the least one.
+        $h<\frac{s^2}{2s}=\frac s2<s$, so that $s-h$ is a positive
+        rational. Then $(s-h)^2=s^2-2sh+h^2>s^2-2sh=s^2-(s^2-2)=2$. Every
+        $q\in A$ satisfies $q^2<2<(s-h)^2$, hence $q<s-h$: otherwise
+        $q\ge s-h>0$ would give $q^2\ge(s-h)^2$
+        (\cref{real-numbers:prop:order}(v), or equality). So $s-h$ is an
+        upper bound of $A$ smaller than $s$, and $s$ is not the least one.
 \end{itemize}
 Both cases are impossible, so $A$ has no supremum in $\Q$.
 \end{example}
@@ -707,6 +763,14 @@ interval $(s-\eps,s]$ contains a point $a$ of $A$.}
 \label{real-numbers:fig:approx}
 \end{figure}
 
+\emph{The mirror statement for infima.} Let $A\subseteq\R$ be non-empty
+and $t$ a lower bound of $A$. Then $t=\inf A$ if and only if for every
+$\eps>0$ there is $a\in A$ with $a<t+\eps$. To see this, apply
+\cref{real-numbers:prop:approx} to the set $-A$ and its upper bound $-t$:
+by \cref{real-numbers:prop:inf}, $t=\inf A$ means $-t=\sup(-A)$, which
+holds if and only if for every $\eps>0$ some element $-a$ of $-A$ satisfies
+$-a>-t-\eps$, that is, $a<t+\eps$.
+
 \begin{example}[Computing a supremum]
 \label{real-numbers:ex:sup}
 Let $A=\{1-\frac1n: n\in\N\}=\{0,\frac12,\frac23,\frac34,\dots\}$. We claim
@@ -719,14 +783,30 @@ $\sup A=1$.
         whose proof does not use this example). For instance, for
         $\eps=0.01$ take $n=101$: $1-\frac1{101}\approx0.9901>0.99$.
 \end{itemize}
-By \cref{real-numbers:prop:approx}, $\sup A=1$. Since $1\notin A$, $A$ has
-no maximum. Its infimum is $0$, which is also its minimum.
+By \cref{real-numbers:prop:approx}, $\sup A=1$. Since $1\notin A$
+(every element of $A$ is $<1$), $A$ has
+no maximum. The infimum of $A$ is $0$, which is also the minimum of $A$:
+$0=1-\frac11$ belongs to $A$, and $0$ is a lower bound because
+$\frac1n\le1$ gives $1-\frac1n\ge0$ for every $n\in\N$.
 \end{example}
 
 \begin{keyidea}
 To prove that $s=\sup A$: first check that $s$ is an upper bound, then, for
 an arbitrary $\eps>0$, exhibit an element of $A$ larger than $s-\eps$.
+
+To prove only an inequality $\sup A\le M$, no $\eps$ is needed: it is
+enough that $a\le M$ for every $a\in A$. Then $M$ is an upper bound of
+$A$, and $\sup A$ is the least upper bound, so $\sup A\le M$. In the same
+way, $\inf A\ge m$ as soon as $a\ge m$ for every $a\in A$.
 \end{keyidea}
+
+\begin{pitfall}[Strict inequalities do not pass to the supremum]
+If $a<M$ for every $a\in A$, the conclusion is still only $\sup A\le M$,
+not $\sup A<M$. For $A=(0,1)$ and $M=1$, every $a\in A$ satisfies $a<1$,
+and yet $\sup A=1$: the number $1$ is an upper bound, and for every
+$\eps$ with $0<\eps\le1$ the element $a=1-\frac\eps2$ of $A$ satisfies
+$a>1-\eps$ (for $\eps>1$ any element of $A$ does, since $1-\eps<0$).
+\end{pitfall}
 
 \begin{definition}[Extended real line]
 \label{real-numbers:def:extended}
@@ -799,20 +879,26 @@ form a grid of step $\frac1n$, smaller than the length of $(a,b)$
 (\cref{real-numbers:fig:density}).
 
 \emph{Step 2: the first grid point after $a$.} We look for $m\in\Z$ with
-$m-1\le na<m$. The set $\{m\in\Z: m>na\}$ is non-empty
-(\cref{real-numbers:thm:archimedes}) and bounded below by $na$; since its
-elements are integers, it has a least element $m$ (by the well-ordering of
-$\N$ applied after a shift, \cref{sets:thm:well-ordering}). Then $m>na$,
-and $m-1\le na$ because $m-1$ is a smaller integer.
+$m-1\le na<m$. Let $E=\{m\in\Z: m>na\}$. The set $E$ is non-empty: by
+\cref{real-numbers:thm:archimedes} there is a natural number larger than
+$na$. The set $E$ is bounded below by the real number $na$. A non-empty set
+of integers that is bounded below has a least element (the second statement
+of \cref{sets:thm:well-ordering}); let $m$ be the least element of $E$.
+Then $m>na$ because $m\in E$. Moreover $m-1$ is an integer smaller than
+the least element of $E$, so $m-1\notin E$, which means $m-1\le na$.
 
-\emph{Step 3: $\frac mn$ lies in $(a,b)$.} From $m>na$, $\frac mn>a$. From
-$m\le na+1$, $\frac mn\le a+\frac1n<a+(b-a)=b$.
+\emph{Step 3: $\frac mn$ lies in $(a,b)$.} Dividing $m>na$ by $n>0$ gives
+$\frac mn>a$. Dividing $m\le na+1$ by $n>0$ gives
+$\frac mn\le a+\frac1n<a+(b-a)=b$, by the choice of $n$ in Step~1.
 
 \emph{Step 4: an irrational.} Apply Steps~1--3 to $\frac a{\sqrt2}<\frac
 b{\sqrt2}$ (the number $\sqrt2$ exists by \cref{real-numbers:thm:roots}
 below, whose proof does not use this theorem). This gives $q\in\Q$ with
 $\frac a{\sqrt2}<q<\frac b{\sqrt2}$, and we may take $q\ne0$ (if $q=0$,
-apply Steps~1--3 again to $(0,\frac b{\sqrt2})$). Then $a<q\sqrt2<b$, and
+then $0<\frac b{\sqrt2}$, and Steps~1--3 applied to $0<\frac b{\sqrt2}$
+give a rational $q'$ with $0<q'<\frac b{\sqrt2}$, which also satisfies
+$\frac a{\sqrt2}<0<q'$; replace $q$ by $q'$). Multiplying by $\sqrt2>0$,
+$a<q\sqrt2<b$, and
 $q\sqrt2$ is irrational: if it were rational, so would be
 $\sqrt2=\frac{q\sqrt2}q$, against \cref{real-numbers:thm:sqrt2}.
 \end{proof}
@@ -849,15 +935,27 @@ written $\sqrt[n]a$ or $a^{1/n}$.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: two facts about powers.} For $0<x<y$ we have $x^n<y^n$
-(induction on $n$, using \cref{real-numbers:prop:order}(v)). Moreover, for
-$0<x<y$,
-multiplying out and cancelling the telescoping terms gives
+\emph{Step 1: two facts about powers.} \emph{First fact:} for $0<x<y$ we
+have $x^n<y^n$. This is the hypothesis for $n=1$; and if $0<x^n<y^n$, then
+multiplying the inequalities $0<x^n<y^n$ and $0<x<y$
+(\cref{real-numbers:prop:order}(v)) gives $x^{n+1}<y^{n+1}$; induction
+concludes. \emph{Second fact:} for $0<x<y$,
 \[
-  y^n-x^n=(y-x)\sum_{k=0}^{n-1}y^kx^{n-1-k}\le n\,y^{n-1}(y-x),
+  y^n-x^n=(y-x)\sum_{k=0}^{n-1}y^kx^{n-1-k}\le n\,y^{n-1}(y-x).
 \]
-since each of the $n$ terms of the sum is at most $y^{n-1}$. Hence, for
-$0<h\le1$ and $x>0$,
+For the equality, multiply out: the product $(y-x)\sum_{k=0}^{n-1}
+y^kx^{n-1-k}$ is
+\[
+  \sum_{k=0}^{n-1}y^{k+1}x^{n-1-k}-\sum_{k=0}^{n-1}y^kx^{n-k}
+  =\sum_{j=1}^{n}y^{j}x^{n-j}-\sum_{k=0}^{n-1}y^kx^{n-k}
+  =y^n-x^n ,
+\]
+because the terms with index $1,\dots,n-1$ appear in both sums and
+cancel, leaving the term $j=n$ of the first sum, $y^n$, and the term $k=0$
+of the second, $x^n$. For the inequality, each of the $n$ terms of the sum
+satisfies $y^kx^{n-1-k}\le y^ky^{n-1-k}=y^{n-1}$ (as $0<x<y$), and
+$y-x>0$. Hence, for
+$0<h\le1$ and $x>0$ (take $y=x+h$),
 \[
   (x+h)^n-x^n\le n(x+h)^{n-1}h\le h\,c(x),\qquad c(x)=n(x+1)^{n-1}>0 ,
 \]
@@ -867,10 +965,48 @@ are $1$; otherwise the first fact applied to the power $n-1$).
 \emph{Step 2: uniqueness.} If $0<x<y$, then $x^n<y^n$ by Step~1, so at most
 one positive $x$ satisfies $x^n=a$.
 
-\emph{Step 3: the candidate.} Let $A=\{t>0: t^n<a\}$. It is non-empty:
-$t=\frac a{1+a}$ satisfies $0<t<1$ and $t<a$, so $t^n\le t<a$. It is bounded
-above by $1+a$: if $t\ge1+a$, then $t\ge1$ and $t^n\ge t>a$. Let $x=\sup A$;
-then $x\ge\frac a{1+a}>0$.
+\emph{Step 3: the candidate.} Let $A=\{t>0: t^n<a\}$. The set $A$ is
+non-empty: $t=\frac a{1+a}$ satisfies $0<t<1$ and $t<a$ (as $1+a>1$), and
+$0<t<1$ gives $t^n\le t$ (for $n=1$ an equality; and if $t^n\le t$, then
+$t^{n+1}=t^n\cdot t\le t\cdot t<t$); so $t^n\le t<a$ and $t\in A$. The set
+$A$ is bounded above by $1+a$: if $t\ge1+a$, then $t\ge1$, so $t^n\ge t$
+(for $n=1$ an equality; and if $t^n\ge t$, then $t^{n+1}=t^n\cdot t\ge
+t\cdot t\ge t$), and $t^n\ge t>a$ shows $t\notin A$. Let $x=\sup A$, which
+exists by completeness; then $x\ge\frac a{1+a}>0$, because
+$\frac a{1+a}\in A$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.15]
+  % case x^n < a
+  \node[anchor=west] at (-0.6,1.75) {Step 4: if $x^n<a$};
+  \draw[->] (-0.5,1) -- (9.3,1);
+  \draw[very thick,blue!70!black] (0.3,1) -- (5,1);
+  \node[blue!70!black,above] at (2.2,1.03) {$A=\{t>0:t^n<a\}$};
+  \draw[thick] (5,1.15) -- (5,0.85) node[below] {$x=\sup A$};
+  \fill[orange!80!black] (6.3,1) circle (2pt);
+  \node[orange!80!black,above] at (6.3,1.1) {$x+h$};
+  \node[orange!80!black,anchor=west] at (6.9,1.42)
+    {$(x+h)^n<a$: in $A$, beyond $x$};
+  % case x^n > a
+  \node[anchor=west] at (-0.6,-0.25) {Step 5: if $x^n>a$};
+  \draw[->] (-0.5,-1) -- (9.3,-1);
+  \draw[very thick,blue!70!black] (0.3,-1) -- (3.4,-1);
+  \node[blue!70!black,above] at (1.8,-0.97) {$A$};
+  \draw[thick] (5,-0.85) -- (5,-1.15) node[below] {$x=\sup A$};
+  \fill[red!70!black] (3.9,-1) circle (2pt);
+  \node[red!70!black,above] at (3.9,-0.9) {$y=x-h$};
+  \node[red!70!black,anchor=west] at (5.4,-0.58)
+    {$y^n>a$: an upper bound below $x$};
+\end{tikzpicture}
+\caption{The two impossible cases in the proof of
+\cref{real-numbers:thm:roots}. Top (Step~4): if $x^n<a$, a small step $h$
+to the right gives a point $x+h$ (orange) that is still in $A$ (blue), so
+$x$ is not an upper bound of $A$. Bottom (Step~5): if $x^n>a$, a small
+step to the left gives a point $y=x-h$ (red) that is still an upper bound
+of $A$, so $x$ is not the least upper bound.}
+\label{real-numbers:fig:roots}
+\end{figure}
 
 \emph{Step 4: $x^n<a$ is impossible.} Suppose $x^n<a$. Choose
 $h=\min\bigl(1,\frac{a-x^n}{2c(x)}\bigr)>0$. By Step~1,
@@ -893,6 +1029,7 @@ $x$. Contradiction.
 
 \emph{Step 6: conclusion.} By trichotomy, $x^n=a$.
 \end{proof}
+
 
 \begin{remark}
 The proof is \cref{real-numbers:ex:no-sup-in-Q} carried out in $\R$: there
@@ -989,20 +1126,6 @@ decrease, and the supremum of the left ends lies in every interval.}
 \label{real-numbers:fig:nested}
 \end{figure}
 
-\begin{pitfall}
-Both hypotheses matter. The open intervals $(0,\frac1n)$ are nested and have
-empty intersection (\cref{real-numbers:fig:nested-open}):
-a point $x>0$ in all of them would satisfy $x<\frac1n$
-for every $n$, against the Archimedean property. The closed unbounded
-intervals $[n,\infty)$ are nested and also have empty intersection. And in
-$\Q$ the theorem fails. Let $a_n$ be the largest decimal with $n$ digits
-after the point and $a_n^2<2$ ($a_1=1.4$, $a_2=1.41$, \dots), and
-$b_n=a_n+10^{-n}$, so $b_n^2>2$ and $a_n\le a_{n+1}<b_{n+1}\le b_n$. A
-rational $q$ in every $[a_n,b_n]$ would satisfy $\abs{q^2-2}\le
-b_n^2-a_n^2=(b_n+a_n)10^{-n}\le4\cdot10^{-n}$ for all $n$, so $q^2=2$,
-which no rational satisfies (\cref{real-numbers:thm:sqrt2}).
-\end{pitfall}
-
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[scale=1.3]
@@ -1023,6 +1146,38 @@ $x>0$ is left out as soon as $\frac1n\le x$. Compare the closed intervals of
 \cref{real-numbers:fig:nested}.}
 \label{real-numbers:fig:nested-open}
 \end{figure}
+
+\begin{pitfall}
+Both hypotheses matter. The open intervals $(0,\frac1n)$ are nested and have
+empty intersection (\cref{real-numbers:fig:nested-open}):
+a point $x>0$ in all of them would satisfy $x<\frac1n$
+for every $n$, against the Archimedean property. The closed unbounded
+intervals $[n,\infty)$ are nested and also have empty intersection. And in
+$\Q$ the theorem fails. Let $a_n$ be the largest positive decimal with
+$n$ digits after the point and $a_n^2<2$ ($a_1=1.4$, $a_2=1.41$,
+$a_3=1.414$, \dots), and $b_n=a_n+10^{-n}$ ($b_1=1.5$, $b_2=1.42$,
+$b_3=1.415$, \dots). The number $b_n$ is the next decimal with $n$ digits,
+so $b_n^2\ge2$ by the choice of $a_n$, and $b_n^2\ne2$
+(\cref{real-numbers:thm:sqrt2}); so $b_n^2>2$. The numbers $a_n$ and $b_n$ are
+also decimals with $n+1$ digits. Hence $a_n\le a_{n+1}$ ($a_{n+1}$ is the
+largest such decimal with square $<2$), and $b_n>a_{n+1}$ (as
+$b_n^2>2>a_{n+1}^2$), so $b_n\ge a_{n+1}+10^{-(n+1)}=b_{n+1}$. Thus
+$a_n\le a_{n+1}<b_{n+1}\le b_n$: the
+intervals $[a_n,b_n]$ are nested. A rational $q$ in every
+$[a_n,b_n]$ (positive, since $a_n>0$) would satisfy $a_n^2\le q^2\le b_n^2$, and also
+$a_n^2<2<b_n^2$; two numbers of $[a_n^2,b_n^2]$ differ by at most the
+length of that interval, so
+\[
+  \abs{q^2-2}\le b_n^2-a_n^2=(b_n+a_n)(b_n-a_n)=(b_n+a_n)\,10^{-n}
+  \le3\cdot10^{-n}\qquad\text{for all }n,
+\]
+using $a_n<b_n\le b_1=1.5$. As $10^n\ge1+9n>n$
+(\cref{real-numbers:lem:bernoulli}), this gives $\abs{q^2-2}<\frac3n$ for
+every $n$, which forces $\abs{q^2-2}=0$ by the Archimedean property. So
+$q^2=2$, which no rational satisfies (\cref{real-numbers:thm:sqrt2}): the
+nested rational intervals $[a_n,b_n]\cap\Q$ have no common point in $\Q$.
+\end{pitfall}
+
 
 % =====================================================================
 \section{Countable and uncountable sets}
@@ -1112,25 +1267,6 @@ $i+j=2,3,4,\dots$, and within a diagonal by increasing $i$
 \[
   (1,1),\ (1,2),(2,1),\ (1,3),(2,2),(3,1),\ \dots
 \]
-The diagonal $i+j=d$ has $d-1$ pairs, so the pair $(i,j)$ appears at
-position $f(i,j)=\frac{(i+j-2)(i+j-1)}2+i$. With $T_d=\frac{(d-2)(d-1)}2$, the
-pairs of the
-diagonal $i+j=d$ are sent bijectively onto
-$\{T_d+1,\dots,T_d+d-1\}=\{T_d+1,\dots,T_{d+1}\}$, and these
-blocks, for $d=2,3,\dots$, partition $\N$ because $T_2=0$ and
-$T_{d+1}=T_d+(d-1)$. So $f$ is a bijection
-$\N\times\N\to\N$.
-
-\emph{Step 2: $\Z$.} The list $0,1,-1,2,-2,3,-3,\dots$ contains each integer
-once: $g(1)=0$, $g(2k)=k$, $g(2k+1)=-k$ is a bijection $\N\to\Z$.
-
-\emph{Step 3: $\Q$.} The map $\Z\times\N\to\Q$, $(m,n)\mapsto\frac mn$, is onto.
-Since $\Z\times\N$ is countable (Steps~1--2: $(k,n)\mapsto(g(k),n)$ is a
-bijection $\N\times\N\to\Z\times\N$), $\Q$ is the image of a countable set,
-hence countable (\cref{real-numbers:lem:countable}); it is infinite since
-$\N\subseteq\Q$ and $\N$ is not finite (\cref{real-numbers:lem:finite}).
-\end{proof}
-
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[scale=0.9]
@@ -1150,6 +1286,38 @@ reached after finitely many steps.}
 \label{real-numbers:fig:zigzag}
 \end{figure}
 
+The diagonal $i+j=d$ consists of the $d-1$ pairs $(1,d-1),(2,d-2),\dots,
+(d-1,1)$. The diagonals before it, $i+j=2,\dots,d-1$, contain
+\[
+  T_d=1+2+\dots+(d-2)=\frac{(d-2)(d-1)}2
+\]
+pairs in total (the sum $1+2+\dots+m=\frac{m(m+1)}2$ is proved by induction
+on $m$: it holds for $m=1$, and $\frac{m(m+1)}2+(m+1)=\frac{(m+1)(m+2)}2$),
+and $(i,j)$ is the $i$-th pair of its own diagonal $d=i+j$. So the pair
+$(i,j)$ appears at position
+\[
+  f(i,j)=T_{i+j}+i=\frac{(i+j-2)(i+j-1)}2+i .
+\]
+For instance $f(2,2)=\frac{2\cdot3}2+2=5$, and $(2,2)$ is indeed the fifth
+pair of the list. The map $f$ sends the pairs of the diagonal $i+j=d$
+bijectively onto the block
+$\{T_d+1,\dots,T_d+d-1\}=\{T_d+1,\dots,T_{d+1}\}$ of consecutive natural
+numbers, and these blocks, for $d=2,3,\dots$, partition $\N$: the first
+starts at $T_2+1=1$, and each starts right after the previous one ends,
+because $T_{d+1}=T_d+(d-1)$. Therefore $f$ is a bijection
+$\N\times\N\to\N$.
+
+\emph{Step 2: $\Z$.} The list $0,1,-1,2,-2,3,-3,\dots$ contains each integer
+once: $g(1)=0$, $g(2k)=k$, $g(2k+1)=-k$ is a bijection $\N\to\Z$.
+
+\emph{Step 3: $\Q$.} The map $\Z\times\N\to\Q$, $(m,n)\mapsto\frac mn$, is onto.
+Since $\Z\times\N$ is countable (Steps~1--2: $(k,n)\mapsto(g(k),n)$ is a
+bijection $\N\times\N\to\Z\times\N$), $\Q$ is the image of a countable set,
+hence countable (\cref{real-numbers:lem:countable}); it is infinite since
+$\N\subseteq\Q$ and $\N$ is not finite (\cref{real-numbers:lem:finite}).
+\end{proof}
+
+
 \begin{theorem}[$\R$ is uncountable]
 \label{real-numbers:thm:R-uncountable}
 No sequence $x_1,x_2,x_3,\dots$ of real numbers contains every point of
@@ -1163,7 +1331,40 @@ At least one of them does not contain $x_1$ (a point lies in at most two
 of them); call it $I_1$. Divide $I_1$ into three closed thirds and choose
 one, $I_2$, that does not contain $x_2$. Continuing, we obtain closed
 intervals $I_1\supseteq I_2\supseteq\cdots$ with $x_n\notin I_n$ and length
-$3^{-n}$.
+$3^{-n}$ (\cref{real-numbers:fig:thirds}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.25]
+  % level 0
+  \draw[thick] (0,0) -- (9,0);
+  \foreach \x/\l in {0/0,3/{\frac13},6/{\frac23},9/1}
+    \draw (\x,0.1) -- (\x,-0.1) node[below] {$\l$};
+  \fill[red!70!black] (3,0) circle (2pt);
+  \node[red!70!black,above] at (3,0.12) {$x_1$};
+  \draw[very thick,blue!70!black] (6,0) -- (9,0);
+  \node[blue!70!black,above] at (7.5,0.05) {$I_1$};
+  % level 1
+  \draw[thick] (0,-1.5) -- (9,-1.5);
+  \foreach \x/\l in {0/{\frac23},3/{\frac79},6/{\frac89},9/1}
+    \draw (\x,-1.4) -- (\x,-1.6) node[below] {$\l$};
+  \fill[red!70!black] (7.2,-1.5) circle (2pt);
+  \node[red!70!black,above] at (7.2,-1.38) {$x_2$};
+  \draw[very thick,blue!70!black] (0,-1.5) -- (3,-1.5);
+  \node[blue!70!black,below] at (1.5,-1.58) {$I_2$};
+  \draw[dashed,gray] (6,-0.45) -- (0,-1.35);
+  \draw[dashed,gray] (9,-0.45) -- (9,-1.35);
+  \node[gray,anchor=west] at (9.15,-0.9) {zoom on $I_1$};
+\end{tikzpicture}
+\caption{The first two steps of the proof of
+\cref{real-numbers:thm:R-uncountable}, for a sequence with
+$x_1=\frac13$ and $x_2=\frac{14}{15}$ (red). The point $x_1$ lies in two of
+the three closed thirds of $[0,1]$; the third one, $I_1=[\frac23,1]$
+(blue), avoids $x_1$. The lower line is $I_1$ enlarged: $x_2$ lies in its
+last third only, and $I_2=[\frac23,\frac79]$ (blue) is one of the two
+thirds of $I_1$ that avoid $x_2$.}
+\label{real-numbers:fig:thirds}
+\end{figure}
 
 \emph{Step 2: a point that is missed.} By \cref{real-numbers:thm:nested}
 there is $x\in\bigcap_nI_n\subseteq[0,1]$. For every $n$, $x\in I_n$ and
@@ -1175,6 +1376,7 @@ would produce a point of $[0,1]$ missing from the list. So $[0,1]$ is
 uncountable, and so is $\R\supseteq[0,1]$ (a subset of a countable set is
 countable).
 \end{proof}
+
 
 \begin{theorem}[Cantor]
 \label{real-numbers:thm:cantor}
@@ -1194,8 +1396,19 @@ not onto.
 $f(x)$ is a set, and $B$ is built to disagree with $f(x)$ about the point
 $x$, for every $x$. This ``diagonal'' idea is the same as in
 \cref{real-numbers:thm:R-uncountable}, where the point $x$ was built to
-avoid $x_n$ at stage $n$. In particular $\Pow(\N)$ is uncountable, and
-there are infinitely many different infinite sizes:
+avoid $x_n$ at stage $n$.
+
+A small case shows the mechanism. Let $X=\{1,2,3\}$ and
+$f(1)=\{1,2\}$, $f(2)=\emptyset$, $f(3)=\{1,2\}$. Then $1\in f(1)$,
+$2\notin f(2)$ and $3\notin f(3)$, so $B=\{2,3\}$. The set $B$ differs from
+$f(1)$ at the point $1$ (which is in $f(1)$, not in $B$), from $f(2)$ at
+the point $2$ and from $f(3)$ at the point $3$ (which are in $B$, not in
+$f(2)$, $f(3)$): $B$ is none of the three values of $f$.
+
+In particular $\Pow(\N)$ is uncountable: it is infinite (it contains the
+sets $\{n\}$, $n\in\N$), and a bijection $\N\to\Pow(\N)$ would be a
+surjection. Applying the theorem again and again, there are infinitely
+many different infinite sizes:
 $\N,\Pow(\N),\Pow(\Pow(\N)),\dots$
 \end{intuition}
 

@@ -67,7 +67,8 @@ $\sum_{k=0}^nr^k=\frac{1-r^{n+1}}{1-r}$ for $r\ne1$, and $k!\ge2^{k-1}$
 In an ordered field, let $\abs x=x$ for $x\ge0$ and $\abs x=-x$ for $x<0$.
 Then $\abs{xy}=\abs x\abs y$; for $r\ge0$, $\abs x\le r$ if and only if $-r\le
 x\le r$ (\bk{real-numbers:prop:abs}); $\abs{x+y}\le\abs x+\abs y$ and
-$\bigl|\abs x-\abs y\bigr|\le\abs{x-y}$. For $r>0$ the set $\{y:\abs{y-x}<r\}$
+$\bigl|\abs x-\abs y\bigr|\le\abs{x-y}$. The form used most: if
+$\abs{x-a}\le r$, then $\abs a-r\le\abs x\le\abs a+r$. For $r>0$ the set $\{y:\abs{y-x}<r\}$
 is the interval $(x-r,x+r)$ (\bk{real-numbers:def:ball}); intervals $[a,b]$,
 $(a,b)$, $[a,\infty)$, \dots{} are defined as usual
 (\bk{real-numbers:def:intervals}).
@@ -210,6 +211,9 @@ points $x<y$ would force $b_n-a_n\ge y-x>0$ for all $n$.
         intervals shrinking to $\sqrt2$ have no common rational point.
   \item Completeness gives the set of upper bounds a least element, not
         the set a maximum: $\sup\,[0,1)=1\notin[0,1)$.
+  \item Strict inequalities do not pass to the supremum: if $a<M$ for
+        every $a\in A$, then only $\sup A\le M$. For $A=(0,1)$, every
+        $a\in A$ is $<1$ and $\sup A=1$.
   \item The supremum of a product of sets is not the product of the
         suprema without positivity: for $A=B=\{-1,-2\}$, $AB=\{1,2,4\}$
         has supremum $4\ne(-1)(-1)$ (\exr{real-numbers:exr:sup-product}).
