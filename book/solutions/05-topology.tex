@@ -4,8 +4,12 @@
 % ---------------------------------------------------------------------
 \solution{topology:exr:classify}
 (a) $[0,1)$ is not open (no interval around $0$ lies inside) and not closed
-($1$ is a limit point outside). Its limit points form $[0,1]$, which is the
-closure.
+($1$ is a limit point outside: every $\ball1\eps$ contains a point
+$1-\frac12\min(\eps,1)$ of $[0,1)$). Every $x\in[0,1]$ is a limit point: an
+interval $\ball x\eps$ contains infinitely many points of $[0,1)$. A point
+$x<0$ is not one, because $\ball x{\abs x}$ misses $[0,1)$, and neither is a
+point $x>1$, because $\ball x{x-1}$ misses $[0,1)$. So the set of limit points
+is $[0,1]$, and the closure is $[0,1)\cup[0,1]=[0,1]$.
 
 (b) $\Z$ is closed: its complement $\bigcup_n(n,n+1)$ is open. It is not open. It
 has no limit points, since $\ball x{1/2}$ contains at most one integer; so
@@ -17,17 +21,34 @@ only finitely many points $\frac1n$ exceed $\frac x2$, so a small ball around $x
 contains no point of $A$ other than possibly $x$. Hence $A$ is closed,
 $\cl A=A$; it is not open.
 
-(d) $\Q\cap[0,1]$: neither open nor closed; by density every point of $[0,1]$
-is a limit point, so the limit points and the closure are $[0,1]$.
+(d) $A=\Q\cap[0,1]$. By density of $\Q$
+(Theorem~\ref*{book-real-numbers:thm:density}), every interval $\ball x\eps$
+with $x\in[0,1]$ contains a rational of $[0,1]$ other than $x$ (take one in
+$(x,x+\eps)\cap(0,1)$ if $x<1$, in $(1-\eps,1)\cap(0,1)$ if $x=1$); so every
+point of $[0,1]$ is a limit point. Points outside $[0,1]$ are not, as in (a).
+So the limit points and the closure are $[0,1]$. The set $A$ is not closed
+(the irrational $\frac1{\sqrt2}\in[0,1]$ is a limit point outside $A$) and
+not open (every interval around a point of $A$ contains irrationals).
 
 (e) The union is $(0,1)\setminus\{\frac1n:n\ge2\}$. It is open (a union of open
-intervals) and not closed ($0$ is a limit point outside). Its limit points
-and closure are $[0,1]$.
+intervals) and not closed ($0$ is a limit point outside). Every point
+$x\in[0,1]$ is a limit point: each $\ball x\eps$ contains an interval of
+positive length inside $(0,1)$, hence infinitely many points of $(0,1)$ that
+are not of the form $\frac1n$. Points outside $[0,1]$ are not limit points,
+as in (a). So the limit points and the closure are $[0,1]$.
 
 % ---------------------------------------------------------------------
 \solution{topology:exr:infinite}
-$\bigcap_{n\ge1}(-\frac1n,1+\frac1n)=[0,1]$, which is closed and not open.
-$\bigcup_{n\ge3}[\frac1n,1-\frac1n]=(0,1)$, which is open and not closed.
+\emph{Open sets.} $\bigcap_{n\ge1}(-\frac1n,1+\frac1n)=[0,1]$. Indeed, a
+point of $[0,1]$ lies in every $(-\frac1n,1+\frac1n)$. A point $x<0$ is not in
+$(-\frac1n,1+\frac1n)$ once $\frac1n\le-x$, and a point $x>1$ is not in it once
+$\frac1n\le x-1$. The set $[0,1]$ is closed and not open (no interval around
+$0$ lies inside).
+
+\emph{Closed sets.} $\bigcup_{n\ge3}[\frac1n,1-\frac1n]=(0,1)$. Indeed, each
+$[\frac1n,1-\frac1n]$ lies in $(0,1)$; and a point $x\in(0,1)$ lies in
+$[\frac1n,1-\frac1n]$ as soon as $\frac1n\le\min(x,1-x)$. The set $(0,1)$ is
+open and not closed ($0$ is a limit point outside).
 
 % ---------------------------------------------------------------------
 \solution{topology:exr:interior}
@@ -66,14 +87,21 @@ $a\in A$. Then $a\in\ball x\eps$ and $a\ne x$. As $\eps$ was arbitrary, $x\in A'
 
 % ---------------------------------------------------------------------
 \solution{topology:exr:compact-ops}
-\emph{Union and intersection.} Both are closed
-(Theorem~\ref*{book-topology:thm:complement}) and bounded, hence compact by
-Heine--Borel.
+\emph{Union and intersection.} By Heine--Borel
+(Theorem~\ref*{book-topology:thm:heine-borel}), $K$ and $L$ are closed and
+bounded, say $K,L\subseteq[-M,M]$. Then $K\cup L$ and $K\cap L$ are closed
+(a finite union and an intersection of closed sets,
+Theorem~\ref*{book-topology:thm:complement}) and contained in $[-M,M]$;
+therefore, by Heine--Borel again, both are compact.
 
-\emph{Sum.} Let $z_n=x_n+y_n$ with $x_n\in K$, $y_n\in L$. A subsequence $x_{n_k}\to x\in K$;
-a further subsequence of $(y_{n_k})$ converges to some $y\in L$, and along it the
-$x$-terms still converge to $x$. Along this sub-subsequence $z\to x+y\in K+L$. So
-$K+L$ is compact.
+\emph{Sum.} Let $(z_n)$ be a sequence in $K+L$, and write $z_n=x_n+y_n$ with
+$x_n\in K$, $y_n\in L$. As $K$ is compact, there is a subsequence
+$x_{n_k}\to x\in K$. As $L$ is compact, the sequence $(y_{n_k})_k$ has a
+subsequence $y_{n_{k_j}}\to y\in L$. Along the same indices,
+$x_{n_{k_j}}\to x$ (Proposition~\ref*{book-sequences:prop:subsequence}). So
+$z_{n_{k_j}}=x_{n_{k_j}}+y_{n_{k_j}}\to x+y\in K+L$
+(Theorem~\ref*{book-sequences:thm:algebra}). Every sequence in $K+L$ has a
+subsequence converging to a point of $K+L$: the set $K+L$ is compact.
 
 \emph{Closed sets.} Let $F=\N$ and $G=\{-n+\frac1n:n\ge2\}$. Both are closed: their
 points are at distance at least $\frac12$ from each other, so neither has limit
