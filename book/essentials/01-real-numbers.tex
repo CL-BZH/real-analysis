@@ -68,7 +68,7 @@ In an ordered field, let $\abs x=x$ for $x\ge0$ and $\abs x=-x$ for $x<0$.
 Then $\abs{xy}=\abs x\abs y$; for $r\ge0$, $\abs x\le r$ if and only if $-r\le
 x\le r$ (\bk{real-numbers:prop:abs}); $\abs{x+y}\le\abs x+\abs y$ and
 $\bigl|\abs x-\abs y\bigr|\le\abs{x-y}$. The form used most: if
-$\abs{x-a}\le r$, then $\abs a-r\le\abs x\le\abs a+r$. For $r>0$ the set $\{y:\abs{y-x}<r\}$
+$\abs{x-a}\le r$, then $\abs a-r\le\abs x\le\abs a+r$. For $r>0$ the set $\ball xr=\{y:\abs{y-x}<r\}$
 is the interval $(x-r,x+r)$ (\bk{real-numbers:def:ball}); intervals $[a,b]$,
 $(a,b)$, $[a,\infty)$, \dots{} are defined as usual
 (\bk{real-numbers:def:intervals}).
@@ -181,7 +181,7 @@ $0<x<y$ (\bk{real-numbers:prop:rational-powers}).
 \begin{essproof}[1]{The supremum of $\{t>0:t^n<a\}$}{real-numbers:thm:roots}
 The setting is that of \bk{real-numbers:thm:roots}.
 \emph{Step 1.} For $0<h\le1$ and $x>0$, $(x+h)^n-x^n\le h\,c(x)$ with $c(x)=
-n(x+1)^{n-1}$, from $y^n-x^n=(y-x)\sum_ky^kx^{n-1-k}$. \emph{Step 2.} The set
+n(x+1)^{n-1}$, from $y^n-x^n=(y-x)\sum_{k=0}^{n-1}y^kx^{n-1-k}$ for $0<x<y$. \emph{Step 2.} The set
 $A=\{t>0:t^n<a\}$ contains $\frac a{1+a}$ and is bounded above by $1+a$; let
 $x=\sup A$. If $x^n<a$, a small $h$ gives $(x+h)^n<a$, so $x$ is not an upper
 bound. \emph{Step 3.} If $x^n>a$, a small $h$ gives $(x-h)^n>a$, so $x-h$ is a
@@ -257,6 +257,7 @@ set $B=\{x\in X:x\notin f(x)\}$ is not of the form $f(b)$, since $b\in B$
 if and only if $b\notin f(b)$.
 \end{essthm}
 
+\needspace{0.36\textheight}
 \esssection{Exercises}
 
 \begin{essexercises}

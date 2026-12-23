@@ -18,7 +18,7 @@ element. $\R$ is the set of cuts, ordered by $A<B$ if $A\subsetneq B$
 
 \begin{essex}[2]{Rational and irrational cuts}{construction:ex:cuts}
 For $q\in\Q$, $q^*=\{r\in\Q:r<q\}$ is a cut, which does not contain $q$
-itself. The set $\{r\in\Q:r\le0\}\cup\{r\in\Q:r>0,\ r^2<2\}$ is a cut that
+itself. The set $S=\{r\in\Q:r\le0\}\cup\{r\in\Q:r>0,\ r^2<2\}$ is a cut that
 is not of the form $q^*$: it is $\sqrt2$. A cut $A$ is some $q^*$ if and only
 if $\Q\setminus A$ has a least element (\exr{construction:exr:rational-cuts}).
 \end{essex}
@@ -57,6 +57,7 @@ A\abs B$ if $A,B$ have the same sign and $AB=-(\abs A\abs B)$ otherwise
 (\bk{construction:def:product}).
 \end{essdef}
 
+\needspace{8\baselineskip}
 \begin{essthm}[2]{The real numbers exist}{construction:thm:exists}
 The set $\R$ of cuts, with the sum and product of
 \bk{construction:def:addition} and \bk{construction:def:product} and the order
@@ -120,7 +121,8 @@ reals with the same rationals below them are equal, so $\chi=\psi$.
   \item \exr{construction:exr:automorphisms}: every field automorphism of
         $\R$ preserves order, hence is the identity (\stars{1}).
   \item \exr{construction:exr:non-archimedean}: in an ordered field with an
-        element $t$ above every $n_F$, $\{n_F\}$ is bounded with no supremum:
+        element $t$ above every $n_F$, $\{n_F:n\in\N\}$ is bounded above with
+        no supremum:
         a non-Archimedean field is not complete (\stars{2}).
 \end{tight}
 \end{essexercises}
