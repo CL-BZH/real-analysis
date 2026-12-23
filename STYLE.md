@@ -172,6 +172,17 @@ gives the translation once.
   and the caption says which earlier figure or example it relates to.
 - Data of figures that are read quantitatively are computed by a script in
   `tools/`, not sketched by hand.
+- A figure sits on the page of the text that uses it. It is placed with
+  `\begin{figure}[H]` (package `float`) right after the paragraph or the
+  proof step that cites it, and `\needspace{<n>\baselineskip}` (package
+  `needspace`) before that text keeps the two together; `\needspace` goes
+  before a section heading or a box, never inside a box. After a change
+  that moves text, check the pages again (figure and citing text on the
+  same page, no page more than about a quarter empty).
+- An unnumbered box, example or titled paragraph that later text cites
+  gets a title and `\pagelabel{slug:box:name}` (or `slug:par:name`); it is
+  cited as "*title* (p.~`\pageref{...}`)", never by its position ("the
+  box after Theorem ...").
 - Results used by the other books of the series keep stable labels, so
   that those books can cite them instead of proving them again.
 - Prose over bullet lists; lists only for genuinely parallel items.
