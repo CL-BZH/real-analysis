@@ -28,8 +28,9 @@ $\sgn x$ at $0$ (\bk{continuity:ex:sign}).
 
 \begin{essproof}[2]{Choose $x_n$ with $\delta=\frac1n$}{continuity:thm:sequential}
 The setting is that of \bk{continuity:thm:sequential}.
-If the limit is $L$, the $\delta$ for $\eps$ is eventually beaten by
-$\abs{x_n-c}$. Conversely, if it is not, some $\eps_0$ defeats every $\delta=
+If the limit is $L$ and $x_n\to c$ in $A\setminus\{c\}$, then, for the
+$\delta$ that the definition gives for $\eps$, $0<\abs{x_n-c}<\delta$ for all
+large $n$, so $\abs{f(x_n)-L}<\eps$. Conversely, if the limit is not $L$, some $\eps_0$ defeats every $\delta=
 \frac1n$: there is $x_n$ with $0<\abs{x_n-c}<\frac1n$ and
 $\abs{f(x_n)-L}\ge\eps_0$.
 \end{essproof}
@@ -127,10 +128,11 @@ with constant $M\ge0$ if $\abs{f(x)-f(y)}\le M\abs{x-y}$ for all $x,y\in A$
 (\bk{continuity:def:lipschitz}).
 \end{essdef}
 
-\begin{essthm}[2]{Lipschitz implies uniformly continuous}{}
+\begin{essthm}[2]{Lipschitz implies uniformly continuous}{continuity:def:lipschitz}
 A Lipschitz function with constant $M$ is uniformly continuous: take $\delta=
 \frac\eps{M+1}$. The converse fails: $\sqrt x$ on $[0,1]$ is uniformly
-continuous but not Lipschitz (book, after \bk{continuity:def:lipschitz}).
+continuous but not Lipschitz (the paragraph after
+Definition~\bk{continuity:def:lipschitz}).
 \end{essthm}
 
 \begin{essex}[3]{Not uniformly continuous}{continuity:ex:not-uniform}

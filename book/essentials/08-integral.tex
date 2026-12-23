@@ -116,8 +116,8 @@ numbers.
 
 \begin{essproof}[3]{A non-negative quadratic in $t$}{integral:thm:cauchy-schwarz}
 The setting is that of \bk{integral:thm:cauchy-schwarz}: $f,g\in\Riem[a,b]$.
-\emph{Step 1.} With $A=\int f^2$, $B=\int fg$,
-$C=\int g^2\ge0$, $0\le\int(f+tg)^2=A+2Bt+Ct^2$ for every $t\in\R$.
+\emph{Step 1.} With $A=\int_a^bf^2$, $B=\int_a^bfg$,
+$C=\int_a^bg^2\ge0$, $0\le\int_a^b(f+tg)^2=A+2Bt+Ct^2$ for every $t\in\R$.
 \emph{Step 2.} If $C>0$, $t=-\frac BC$ gives $A-\frac{B^2}C\ge0$, that is
 $B^2\le AC$. If $C=0$, then $A+2Bt\ge0$ for every $t$ forces $B=0$, so
 $B^2\le AC$ again. For sums, take $A=\sum a_k^2$, $B=\sum a_kb_k$,
@@ -192,6 +192,7 @@ $[0,\frac{5\pi}2]$, $\sqrt{1-\sin^2t}=\abs{\cos t}$, not $\cos t$. A strictly
 monotone $\varphi$ avoids both problems (book, after \bk{integral:cor:parts}).
 \end{esspitfall}
 
+\needspace{13\baselineskip}
 \esssection{Riemann sums}
 
 \begin{essthm}[3]{Integrals as limits of Riemann sums}{integral:thm:riemann-sums}
@@ -300,10 +301,10 @@ by finitely many short intervals, and use the small oscillation on the rest.
 
 \begin{esspitfall}
 Dirichlet's function is discontinuous at every point of $[0,1]$, not only
-at the rationals: so it is not integrable, although $\Q\cap[0,1]$ has measure
-zero. The set to look at is where $f$ is discontinuous, not where it is
-unusual; Thomae's function is discontinuous exactly on the rationals, and
-is integrable.
+on $\Q$: so it is not integrable, although $\Q\cap[0,1]$ has measure
+zero. What counts is where $f$ is discontinuous, not where it is
+unusual; Thomae's function is discontinuous exactly at the rationals, and is
+integrable.
 \end{esspitfall}
 
 \esssection{Exercises}
@@ -315,20 +316,20 @@ is integrable.
   \item \exr{integral:exr:finite-change}: bounded functions with finitely
         many discontinuities on $[a,b]$ are integrable (\stars{2}).
   \item \exr{integral:exr:products}: by Lebesgue's criterion, $\varphi\circ f$
-        is integrable for $f,g$ integrable on $[a,b]$ and continuous
-        $\varphi$, and so is $fg$ (\stars{2}).
+        and $fg$ are integrable for $f,g$ integrable on $[a,b]$ and
+        $\varphi\colon\R\to\R$ continuous (\stars{2}).
   \item \exr{integral:exr:positive}: a continuous $f\ge0$ on $[a,b]$ with
         $\int_a^bf=0$ vanishes; not so for integrable $f$ (\stars{3}).
-  \item \exr{integral:exr:mean-value}: $\int_a^bfg=f(c)\int_a^bg$ for some $c\in
-        [a,b]$, for $f$ continuous and $g\ge0$ integrable on $[a,b]$
-        (\stars{2}).
+  \item \exr{integral:exr:mean-value}: if $f$ is continuous and $g\ge0$
+        integrable on $[a,b]$, then $\int_a^bfg=f(c)\int_a^bg$ for some
+        $c\in[a,b]$ (\stars{2}).
   \item \exr{integral:exr:variable-limits}: for $f$ continuous on $\R$,
         $\bigl(\int_0^{x^2}f\bigr)'=2xf(x^2)$ (\stars{3}).
   \item \exr{integral:exr:power-sums}: $\frac1{n^{p+1}}\sum_{k\le
         n}k^p\to\frac1{p+1}$ for $p\in\N$ (\stars{2}).
-  \item \exr{integral:exr:riemann-error}: the left Riemann sum of an
-        $L$-Lipschitz function is within $\frac{L(b-a)^2}{2n}$ of the integral
-        (\stars{2}).
+  \item \exr{integral:exr:riemann-error}: the left Riemann sum with $n$ equal parts
+        of an $L$-Lipschitz $f$ on $[a,b]$ is within $\frac{L(b-a)^2}{2n}$ of
+        $\int_a^bf$ (\stars{2}).
   \item \exr{integral:exr:improper}: which improper integrals converge:
         $\frac1{1+x^2}$ on $[0,\infty)$, $\frac1{\sqrt x}$ on $(0,1]$ and
         $\frac1{x^{3/2}+x}$ on $[1,\infty)$ do, $\frac x{1+x^2}$ on
@@ -338,7 +339,8 @@ is integrable.
   \item \exr{integral:exr:volterra}: a bounded derivative with countably
         many discontinuities is integrable (\stars{1}).
   \item \exr{integral:exr:exhaustion}: for $f$ of \bk{integral:ex:conditional}
-        and any $T$, finite unions $E_k$ of intervals $[n,n+1]$ increasing to
-        $[0,\infty)$ with $\int_{E_k}f\to T$ (\stars{1}).
+        and every $T\in\R$, some finite unions $E_1\subseteq E_2\subseteq\cdots$
+        of intervals $[n,n+1]$ with union $[0,\infty)$ have $\int_{E_k}f\to T$
+        (\stars{1}).
 \end{tight}
 \end{essexercises}

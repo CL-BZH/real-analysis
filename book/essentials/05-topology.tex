@@ -19,8 +19,8 @@ intersection of open sets is open (\bk{topology:prop:open}).
 \end{essdef}
 
 \begin{essdef}[3]{Limit point, closed set, closure}{topology:def:closed}
-Let $A\subseteq\R$. A point $x$ is a limit point of $A$ if every
-$(x-\eps,x+\eps)$ contains a point of $A$ other than $x$; a point of $A$
+Let $A\subseteq\R$. A point $x\in\R$ is a limit point of $A$ if every
+interval $(x-\eps,x+\eps)$, $\eps>0$, contains a point of $A$ other than $x$; a point of $A$
 that is not a limit point is isolated. $A$ is closed if it contains its
 limit points, and its closure is $\cl A=A\cup A'$, $A'$ being the set of
 limit points.
@@ -31,7 +31,7 @@ Let $A\subseteq\R$ and $x\in\R$. Then $x$ is a limit point of $A$ if and only
 if $x=\lim a_n$ for some sequence of points $a_n\in A$ with $a_n\ne x$. So $A$
 is closed if and only if every convergent sequence of
 points of $A$ has its limit in $A$. Moreover $x\in\cl A$ if and only if
-every $(x-\eps,x+\eps)$ meets $A$, if and only if $x$ is the limit of a
+every interval $(x-\eps,x+\eps)$, $\eps>0$, meets $A$, if and only if $x$ is the limit of a
 sequence in $A$; $\cl A$ is the smallest closed set containing $A$
 (\bk{topology:prop:closure}).
 \end{essthm}
@@ -91,7 +91,8 @@ in the closed set. \emph{Closed and bounded $\Rightarrow$ finite subcovers.}
 repeatedly, keeping a closed half $I_n$ where $K\cap I_n$ has no finite
 subcover. \emph{Step 2.} Points $x_n\in K\cap I_n$ converge to the common
 point $x$ of the $I_n$, and $x\in K$ as $K$ is closed. \emph{Step 3.} One open
-set of the cover contains a ball around $x$, hence the short interval $I_n$: a
+set of the cover contains an interval $(x-\eps,x+\eps)$, hence the short
+interval $I_n$ for large $n$: a
 contradiction. \emph{Finite subcovers $\Rightarrow$ closed and bounded.} Use
 the covers by the $(-n,n)$, and by the complements of the
 $[x-\frac1n,x+\frac1n]$ for a limit point $x\notin K$.
@@ -202,6 +203,7 @@ then $I_2$ inside the interior of $I_1$ and inside $O_2$, and so on; a common
 point of the $I_n$ lies in $J$ and in every $O_n$.
 \end{essproof}
 
+\needspace{10\baselineskip}
 \esssection{Exercises}
 
 \begin{essexercises}
@@ -211,11 +213,14 @@ point of the $I_n$ lies in $J$ and in every $O_n$.
         $\{\frac1n\}\cup\{0\}$ is closed, with the single limit point $0$;
         $\Q\cap[0,1]$ is neither, with closure $[0,1]$; $\bigcup_n(\frac1{n+1},
         \frac1n)$ is open, not closed, with closure $[0,1]$ (\stars{3}).
-  \item \exr{topology:exr:infinite}: countable intersections of open sets
-        that are closed, countable unions of closed sets that are open
+  \item \exr{topology:exr:infinite}: a countable intersection of open sets
+        can be closed and not open, $\bigcap_n(-\frac1n,1+\frac1n)=[0,1]$, and
+        a countable union of closed sets open and not closed,
+        $\bigcup_{n\ge3}[\frac1n,1-\frac1n]=(0,1)$
         (\stars{2}).
-  \item \exr{topology:exr:interior}: the interior is the largest open subset
-        of $A$, and $\R\setminus\interior A=\cl{\R\setminus A}$; $\cl{A\cup
+  \item \exr{topology:exr:interior}: the interior $\interior A$ (the points $x$ with
+        $(x-\eps,x+\eps)\subseteq A$ for some $\eps>0$) is the largest open
+        subset of $A$, and $\R\setminus\interior A=\cl{\R\setminus A}$; $\cl{A\cup
         B}=\cl A\cup \cl B$ and $\cl{A\cap B}\subseteq\cl A\cap\cl B$, strict
         for $A=\Q$, $B=\R\setminus\Q$ (\stars{2}).
   \item \exr{topology:exr:clopen}: only $\emptyset$ and $\R$ are both open
@@ -229,8 +234,10 @@ point of the $I_n$ lies in $J$ and in every $O_n$.
         $\{\frac1n\}$ without finite subcovers (\stars{2}).
   \item \exr{topology:exr:nearest}: a closed non-empty set has a nearest
         point to every $x$; not $F=(0,1)$ for $x=0$ (\stars{2}).
-  \item \exr{topology:exr:ternary}: $C$ is the set of $\sum t_k3^{-k}$ with
-        $t_k\in\{0,2\}$; $\frac14\in C$ is not an endpoint (\stars{1}).
+  \item \exr{topology:exr:ternary}: the Cantor set $C$ is the set of the sums
+        $\sum_{k=1}^\infty t_k3^{-k}$ with all $t_k\in\{0,2\}$; so $\frac14\in C$,
+        although $\frac14$ is not an endpoint of an interval of any $C_n$
+        (\stars{1}).
   \item \exr{topology:exr:cantor-sum}: $C+C=[0,2]$ (\stars{1}).
   \item \exr{topology:exr:nowhere-dense}: finite unions of nowhere dense
         sets are nowhere dense, countable ones can be dense (\stars{1}).
