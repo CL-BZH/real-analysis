@@ -168,29 +168,22 @@ $2\pi$-periodic functions, and a continuous $2\pi$-periodic function with
 all Fourier coefficients (\bk{fourier:def:series}) zero is identically zero.
 \end{essthm}
 
-\begin{essthm}[3]{Parseval's identity}{fourier:thm:parseval}
-If $f\colon\R\to\R$ is continuous and $2\pi$-periodic, with Fourier
-coefficients $a_n,b_n$ and partial sums $S_Nf$ (\bk{fourier:def:series}), and
-$\norm g_2=(\int_{-\pi}^\pi g^2)^{1/2}$, then $\norm{f-S_Nf}_2\to0$ and
-$\frac{a_0^2}2+ \sum_{n\ge1}(a_n^2+b_n^2)=\frac1\pi\int_{-\pi}^\pi f^2$
-($S_Nf$ is closer than the Ces\`aro mean $\sigma_Nf$, which converges
-uniformly).
-\end{essthm}
-
-\begin{essthm}[2]{Parseval's identity for integrable
-  functions}{fourier:thm:parseval-integrable}
+\begin{essthm}[3]{Parseval's identity}{fourier:thm:parseval-integrable}
 Let $f\colon\R\to\R$ be $2\pi$-periodic and Riemann integrable on
 $[-\pi,\pi]$, with Fourier coefficients $a_n,b_n$ and partial sums $S_Nf$
 (\bk{fourier:def:series}), and $\norm g_2=(\int_{-\pi}^\pi g^2)^{1/2}$.
-Then $\norm{f-S_Nf}_2\to0$ and $\frac{a_0^2}2+\sum_{n\ge1}(a_n^2+b_n^2)=
-\frac1\pi\int_{-\pi}^\pi f^2$: continuity is not needed. The proof
-approximates $f$: for every $\eps>0$ there is a continuous $2\pi$-periodic
-$g$ with $\norm{f-g}_2<\eps$ (\bk{fourier:lem:mean-square-density}; replace
-$f$ by a step function, then join the steps by short straight segments),
-and $\norm{f-S_Nf}_2\le\norm{f-S_Ng}_2$ because $S_Nf$ is the closest
-trigonometric polynomial of degree $\le N$ to $f$. For the sawtooth
-(\bk{fourier:ex:sawtooth}) the identity gives
-$\sum\frac1{n^2}=\frac{\pi^2}6$ again.
+Then $\norm{f-S_Nf}_2\to0$ and
+$\frac{a_0^2}2+\sum_{n\ge1}(a_n^2+b_n^2)=\frac1\pi\int_{-\pi}^\pi f^2$.
+The continuous case comes first (\bk{fourier:thm:parseval}; there $S_Nf$ is
+closer than the Ces\`aro mean $\sigma_Nf$, which converges uniformly). The
+general case approximates $f$: for every $\eps>0$ there is a continuous
+$2\pi$-periodic $g$ with $\norm{f-g}_2<\eps$
+(\bk{fourier:lem:mean-square-density}; replace $f$ by a step function, then
+join the steps by short straight segments), and
+$\norm{f-S_Nf}_2\le\norm{f-S_Ng}_2$ because $S_Nf$ is the closest
+trigonometric polynomial of degree $\le N$ to $f$. The general case is the
+one used in practice: for the sawtooth (\bk{fourier:ex:sawtooth}), which is
+not continuous, it gives $\sum\frac1{n^2}=\frac{\pi^2}6$.
 \end{essthm}
 
 \begin{esspitfall}
