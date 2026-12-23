@@ -4,99 +4,357 @@
 
 % ---------------------------------------------------------------------
 \solution{gamma:exr:continuity}
-$\log\Gamma$ is convex on the open interval $(0,\infty)$, hence continuous
-(Exercise~\ref*{book-derivative:exr:convex-continuous}), and so is
-$\Gamma=\exp\circ\log\Gamma$. Then $x\Gamma(x)=\Gamma(x+1)\to\Gamma(1)=1$ as $x\to0^+$, by continuity at $1$.
+\emph{Step 1: $\Gamma$ is continuous.} By
+Theorem~\ref*{book-gamma:thm:log-convex}, the function $\log\Gamma$ is
+convex on the open interval $(0,\infty)$. A convex function on an open
+interval is continuous
+(Exercise~\ref*{book-derivative:exr:convex-continuous}); so $\log\Gamma$
+is continuous. Since $\exp$ is continuous and
+$\Gamma(x)=\exp\bigl(\log\Gamma(x)\bigr)$, the function $\Gamma$ is
+continuous on $(0,\infty)$, as a composition of continuous functions
+(Proposition~\ref*{book-continuity:prop:operations}).
+
+\emph{Step 2: the limit at $0$.} For $x>0$ the functional equation
+(Theorem~\ref*{book-gamma:thm:functional}) gives $x\,\Gamma(x)=\Gamma(x+1)$.
+As $x\to0^+$, $x+1\to1$, and $\Gamma$ is continuous at $1$ by Step~1;
+therefore
+\[
+  x\,\Gamma(x)=\Gamma(x+1)\to\Gamma(1)=1 .
+\]
+So $\Gamma(x)$ behaves like $\frac1x$ near $0$: it tends to $\infty$, and
+the product $x\,\Gamma(x)$ does not.
 
 % ---------------------------------------------------------------------
 \solution{gamma:exr:central}
-By Stirling's formula,
+\emph{Step 1: Stirling's formula with its ratio.} Let
+$s_n=\sqrt{2\pi n}\,\bigl(\frac ne\bigr)^n$ and $\rho_n=\frac{n!}{s_n}$. By
+Theorem~\ref*{book-gamma:thm:stirling}, $\rho_n\to1$; hence also
+$\rho_{2n}\to1$ (a subsequence of a convergent sequence,
+Proposition~\ref*{book-sequences:prop:subsequence}).
+
+\emph{Step 2: the quotient of the Stirling terms.} Since
+$s_{2n}=\sqrt{4\pi n}\,\bigl(\frac{2n}e\bigr)^{2n}$ and
+$s_n^2=2\pi n\,\bigl(\frac ne\bigr)^{2n}$,
 \[
-  \binom{2n}n=\frac{(2n)!}{(n!)^2}\sim\frac{\sqrt{4\pi n}\,(2n/e)^{2n}}{2\pi n\,(n/e)^{2n}}
-  =\frac{2\sqrt{\pi n}\,4^n}{2\pi n}=\frac{4^n}{\sqrt{\pi n}} .
+  \frac{s_{2n}}{s_n^2}
+  =\frac{\sqrt{4\pi n}}{2\pi n}\cdot\frac{(2n/e)^{2n}}{(n/e)^{2n}}
+  =\frac{2\sqrt{\pi n}}{2\pi n}\cdot2^{2n}
+  =\frac{4^n}{\sqrt{\pi n}} ,
 \]
+because $\frac{(2n/e)^{2n}}{(n/e)^{2n}}=\bigl(\frac{2n}n\bigr)^{2n}=2^{2n}=4^n$
+and $\frac{\sqrt{\pi n}}{\pi n}=\frac1{\sqrt{\pi n}}$.
+
+\emph{Step 3: the binomial coefficient.} By definition
+$\binom{2n}n=\frac{(2n)!}{(n!)^2}=\frac{s_{2n}\rho_{2n}}{s_n^2\rho_n^2}$, so
+by Step~2
+\[
+  \binom{2n}n\Bigm/\frac{4^n}{\sqrt{\pi n}}=\frac{\rho_{2n}}{\rho_n^2}
+  \to\frac1{1^2}=1 .
+\]
+This is the statement $\binom{2n}n\sim\frac{4^n}{\sqrt{\pi n}}$
+(Definition~\ref*{book-elementary:def:landau}). For instance, for $n=10$:
+$\binom{20}{10}=184\,756$ and
+$\frac{4^{10}}{\sqrt{10\pi}}=\frac{1\,048\,576}{5.6050\ldots}=187\,079.0\ldots$;
+the ratio is $0.9876$.
 
 % ---------------------------------------------------------------------
 \solution{gamma:exr:crude}
-\emph{Step 1: compare with integrals.} As $\log$ is increasing,
-$\int_{k-1}^k\log x\dd x\le\log k\le\int_k^{k+1}\log x\dd x$. Summing over $k=2,\dots,n$ (and using
-$\log1=0$),
+\emph{Step 1: compare one term with two integrals.} Let $k\ge2$ be an
+integer. The function $\log$ is increasing
+(Theorem~\ref*{book-elementary:thm:log}(i)). For $x\in[k-1,k]$,
+$\log x\le\log k$, and for $x\in[k,k+1]$, $\log k\le\log x$. Integrating
+over these intervals of length $1$ (monotonicity of the integral),
 \[
-  \int_1^n\log x\dd x\le\log n!\le\int_2^{n+1}\log x\dd x\le\int_1^{n+1}\log x\dd x .
+  \int_{k-1}^k\log x\dd x\le\log k\le\int_k^{k+1}\log x\dd x .
 \]
-\emph{Step 2: evaluate.} An antiderivative of $\log x$ is $x\log x-x$, so the bounds
-are $n\log n-n+1$ and $(n+1)\log(n+1)-n$.
 
-\emph{Step 3: the limit.} Dividing by $n$ and subtracting $\log n$,
+\emph{Step 2: sum.} Since $\log1=0$, $\log n!=\sum_{k=2}^n\log k$. Adding
+the inequalities of Step~1 for $k=2,\dots,n$ and joining the intervals
+(additivity),
 \[
-  -1+\frac1n\le\log\frac{(n!)^{1/n}}n\le\log\frac{n+1}n+\frac{\log(n+1)}n-1,
+  \int_1^n\log x\dd x\le\log n!\le\int_2^{n+1}\log x\dd x
+  \le\int_1^{n+1}\log x\dd x ;
 \]
-and both bounds tend to $-1$ (Exercise~\ref*{book-elementary:exr:log-growth}). So
-$\frac{(n!)^{1/n}}n\to e^{-1}$.
+the last step holds because $\log x\ge0$ on $[1,2]$, so
+$\int_1^2\log x\dd x\ge0$. (For $n=1$ the sum is empty and the chain reads
+$0\le0\le\int_1^2\log x\dd x$.)
+
+\emph{Step 3: evaluate.} The function $F(x)=x\log x-x$ has derivative
+$\log x+x\cdot\frac1x-1=\log x$, so by
+Theorem~\ref*{book-integral:thm:ftc1}, for $c\ge1$,
+$\int_1^c\log x\dd x=F(c)-F(1)=c\log c-c+1$. With $c=n$ and $c=n+1$:
+\[
+  n\log n-n+1\le\log n!\le(n+1)\log(n+1)-(n+1)+1=(n+1)\log(n+1)-n .
+\]
+
+\emph{Step 4: the limit.} We have
+$\log\frac{(n!)^{1/n}}n=\frac1n\log n!-\log n$. Dividing the inequalities
+of Step~3 by $n$ and subtracting $\log n$: on the left
+$\frac{n\log n-n+1}n-\log n=-1+\frac1n$, and on the right
+\begin{align*}
+  \frac{(n+1)\log(n+1)-n}n-\log n
+  &=\log(n+1)-\log n+\frac{\log(n+1)}n-1\\
+  &=\log\frac{n+1}n+\frac{\log(n+1)}n-1 .
+\end{align*}
+So
+\[
+  -1+\frac1n\le\log\frac{(n!)^{1/n}}n
+  \le\log\frac{n+1}n+\frac{\log(n+1)}n-1 .
+\]
+Here $\frac1n\to0$; $\log\frac{n+1}n\to\log1=0$ because $\frac{n+1}n\to1$
+and $\log$ is continuous; and
+$\frac{\log(n+1)}n=\frac{\log(n+1)}{n+1}\cdot\frac{n+1}n\to0\cdot1=0$,
+because $\frac{\log x}x\to0$ as $x\to\infty$
+(Proposition~\ref*{book-elementary:prop:compared}(i)). Both bounds tend to
+$-1$; by the squeeze theorem $\log\frac{(n!)^{1/n}}n\to-1$, and since
+$\exp$ is continuous,
+\[
+  \frac{(n!)^{1/n}}n\to e^{-1}=\frac1e .
+\]
 
 % ---------------------------------------------------------------------
 \solution{gamma:exr:entropy}
-\emph{Step 1: Stirling in logarithmic form.} By
-Theorem~\ref*{book-gamma:thm:stirling}, $\log m!=m\log m-m+\frac12\log(2\pi m)+r_m$ with
-$0<r_m<\frac1{12m}$.
+Let $h(q)=-q\log q-(1-q)\log(1-q)$ for $0<q<1$; we must show
+$\frac1n\log\binom n{k_n}\to h(p)$.
 
-\emph{Step 2: expand.} Let $k=k_n$; for $n$ large, $1\le k\le n-1$, and $k,n-k\to\infty$.
-The terms $-m$ cancel ($-n+k+(n-k)=0$), so
+\emph{Step 1: Stirling in logarithmic form.} Taking logarithms in the
+two-sided inequality of Theorem~\ref*{book-gamma:thm:stirling}: for every
+$m\ge1$,
+\[
+  \log m!=m\log m-m+\tfrac12\log(2\pi m)+r_m\qquad\text{with }
+  0<r_m<\frac1{12m}\le\frac1{12} .
+\]
+
+\emph{Step 2: the size of $k_n$.} Write $k=k_n=\floor{pn}$. By the
+definition of the integer part, $pn-1<k\le pn$. Since $pn<n$, the integer
+$k$ satisfies $k\le n-1$; and $k\ge1$ as soon as $pn\ge1$. From now on
+$n\ge\frac1p$ and $n\ge2$, so that $1\le k\le n-1$, and both $k$ and $n-k$
+are integers $\ge1$.
+
+\emph{Step 3: expand.} Since $\binom nk=\frac{n!}{k!\,(n-k)!}$, Step~1
+applied to $m=n$, $m=k$ and $m=n-k$ gives
 \begin{align*}
-  \log\binom nk&=n\log n-k\log k-(n-k)\log(n-k)+\rho_n\\
-  &=-k\log\frac kn-(n-k)\log\frac{n-k}n+\rho_n,
+  \log\binom nk
+  &=\bigl(n\log n-k\log k-(n-k)\log(n-k)\bigr)
+    -\bigl(n-k-(n-k)\bigr)\\
+  &\quad+\tfrac12\bigl(\log(2\pi n)-\log(2\pi k)-\log(2\pi(n-k))\bigr)
+    +r_n-r_k-r_{n-k} .
 \end{align*}
-where $\rho_n=\frac12\log\frac n{2\pi k(n-k)}+r_n-r_k-r_{n-k}$.
+The second bracket is $0$. In the first, write
+$n\log n=k\log n+(n-k)\log n$:
+\[
+  n\log n-k\log k-(n-k)\log(n-k)
+  =-k\log\frac kn-(n-k)\log\frac{n-k}n .
+\]
+The third is $\frac12\log\frac{2\pi n}{2\pi k\cdot2\pi(n-k)}
+=\frac12\log\frac n{2\pi k(n-k)}$. Altogether
+\[
+  \log\binom nk=-k\log\frac kn-(n-k)\log\frac{n-k}n+\rho_n,\qquad
+  \rho_n=\tfrac12\log\frac n{2\pi k(n-k)}+r_n-r_k-r_{n-k} .
+\]
 
-\emph{Step 3: the remainder.} Since $n-1\le k(n-k)\le\frac{n^2}4$, for $n\ge2$
-the number $\frac n{2\pi k(n-k)}$ lies in $[\frac2{\pi n},\frac1\pi]$, so its
-logarithm has absolute value at most $\log\frac{\pi n}2$. Each $r_m$ lies in
-$(0,\frac1{12})$, so $\abs{r_n-r_k-r_{n-k}}<\frac14$. Hence
-$\abs{\rho_n}\le\frac12\log\frac{\pi n}2+\frac14$, and
-$\frac{\rho_n}n\to0$ (Exercise~\ref*{book-elementary:exr:log-growth}).
+\emph{Step 4: the remainder $\rho_n$ is small compared with $n$.} For
+$1\le k\le n-1$,
+\[
+  n-1\le k(n-k)\le\frac{n^2}4 :
+\]
+the left inequality is $k(n-k)-(n-1)=(k-1)(n-k-1)\ge0$, and the right one
+is $\frac{n^2}4-k(n-k)=\bigl(\frac n2-k\bigr)^2\ge0$. Hence
+\[
+  \frac2{\pi n}=\frac n{2\pi\cdot n^2/4}\le\frac n{2\pi k(n-k)}
+  \le\frac n{2\pi(n-1)}\le\frac1\pi ,
+\]
+the last step because $\frac n{n-1}\le2$ for $n\ge2$. A number $y$ with
+$\frac2{\pi n}\le y\le\frac1\pi<1$ has $\log y<0$ and
+$\abs{\log y}=\log\frac1y\le\log\frac{\pi n}2$. Also, by Step~1,
+$\abs{r_n-r_k-r_{n-k}}\le r_n+r_k+r_{n-k}<\frac3{12}=\frac14$. So
+\[
+  \abs{\rho_n}\le\tfrac12\log\frac{\pi n}2+\frac14,\qquad\text{and}\qquad
+  \frac{\abs{\rho_n}}n\le\frac{\log\frac\pi2+\log n}{2n}+\frac1{4n}\to0 ,
+\]
+since $\frac{\log n}n\to0$
+(Proposition~\ref*{book-elementary:prop:compared}(i)).
 
-\emph{Step 4: divide by $n$.} With $q_n=\frac kn\to p$,
-$\frac1n\log\binom nk=-q_n\log q_n-(1-q_n)\log(1-q_n)+\frac{\rho_n}n$, which
-tends to $-p\log p-(1-p)\log(1-p)$ by continuity.
+\emph{Step 5: divide by $n$.} Let $q_n=\frac kn$. Then
+$\frac{n-k}n=1-q_n$, and Step~3 divided by $n$ reads
+\[
+  \frac1n\log\binom nk=-q_n\log q_n-(1-q_n)\log(1-q_n)+\frac{\rho_n}n
+  =h(q_n)+\frac{\rho_n}n .
+\]
+By Step~2, $p-\frac1n<q_n\le p$, so $q_n\to p$, with
+$0<q_n<1$. The function $h$ is continuous on $(0,1)$ (products, sums and
+compositions of continuous functions), so $h(q_n)\to h(p)$; and
+$\frac{\rho_n}n\to0$ by Step~4. Therefore
+\[
+  \frac1n\log\binom n{k_n}\to-p\log p-(1-p)\log(1-p) .
+\]
 
 % ---------------------------------------------------------------------
 \solution{gamma:exr:duplication}
-\emph{Step 1: the hypotheses.} $f(1)=\frac1{\sqrt\pi}\Gamma(\frac12)\Gamma(1)=1$. Next,
-\[
-  f(x+1)=\frac{2^x}{\sqrt\pi}\Gamma\Bigl(\frac{x+1}2\Bigr)\Gamma\Bigl(\frac x2+1\Bigr)
-  =\frac{2^x}{\sqrt\pi}\Gamma\Bigl(\frac{x+1}2\Bigr)\frac x2\Gamma\Bigl(\frac x2\Bigr)=xf(x).
-\]
-And $\log f(x)=(x-1)\log2+\log\Gamma(\frac x2)+\log\Gamma(\frac{x+1}2)-\log\sqrt\pi$ is convex, as a sum of
-convex functions (a convex function composed with an affine map is
-convex).
+Let $f(x)=\frac{2^{x-1}}{\sqrt\pi}\,\Gamma\bigl(\frac x2\bigr)
+\Gamma\bigl(\frac{x+1}2\bigr)$ for $x>0$. Since $\Gamma>0$, $f$ maps
+$(0,\infty)$ into $(0,\infty)$. We check the three hypotheses of the
+Bohr--Mollerup theorem (Theorem~\ref*{book-gamma:thm:bohr-mollerup}).
 
-\emph{Step 2.} By Bohr--Mollerup, $\Gamma(x)=\frac{2^{x-1}}{\sqrt\pi}\Gamma(\frac x2)\Gamma(\frac{x+1}2)$. Replacing $x$ by $2x$:
-$\Gamma(2x)=\frac{2^{2x-1}}{\sqrt\pi}\Gamma(x)\Gamma(x+\frac12)$, which is the claim.
+\emph{Step 1: $f(1)=1$.} By Corollary~\ref*{book-gamma:cor:half} and
+$\Gamma(1)=1$,
+$f(1)=\frac{2^0}{\sqrt\pi}\,\Gamma\bigl(\frac12\bigr)\Gamma(1)
+=\frac1{\sqrt\pi}\cdot\sqrt\pi\cdot1=1$.
+
+\emph{Step 2: $f(x+1)=xf(x)$.} Replacing $x$ by $x+1$, the two arguments
+of $\Gamma$ become $\frac{x+1}2$ and $\frac{x+2}2=\frac x2+1$. By the
+functional equation (Theorem~\ref*{book-gamma:thm:functional}),
+$\Gamma\bigl(\frac x2+1\bigr)=\frac x2\,\Gamma\bigl(\frac x2\bigr)$. So
+\begin{align*}
+  f(x+1)&=\frac{2^x}{\sqrt\pi}\,\Gamma\Bigl(\frac{x+1}2\Bigr)
+  \Gamma\Bigl(\frac x2+1\Bigr)
+  =\frac{2^x}{\sqrt\pi}\cdot\frac x2\,\Gamma\Bigl(\frac x2\Bigr)
+  \Gamma\Bigl(\frac{x+1}2\Bigr)\\
+  &=x\cdot\frac{2^{x-1}}{\sqrt\pi}\,\Gamma\Bigl(\frac x2\Bigr)
+  \Gamma\Bigl(\frac{x+1}2\Bigr)=x\,f(x) .
+\end{align*}
+
+\emph{Step 3: $\log f$ is convex.} We have
+\[
+  \log f(x)=(x-1)\log2-\log\sqrt\pi+\log\Gamma\Bigl(\frac x2\Bigr)
+  +\log\Gamma\Bigl(\frac{x+1}2\Bigr) .
+\]
+The first two terms form an affine function, which is convex. For the
+others, let $\varphi=\log\Gamma$, convex on $(0,\infty)$
+(Theorem~\ref*{book-gamma:thm:log-convex}), and let
+$\ell(x)=\frac x2+\beta$ with $\beta=0$ or $\beta=\frac12$. For $x,y>0$
+and $\lambda\in[0,1]$,
+$\ell\bigl(\lambda x+(1-\lambda)y\bigr)=\lambda\ell(x)+(1-\lambda)\ell(y)$,
+so
+\[
+  \varphi\bigl(\ell(\lambda x+(1-\lambda)y)\bigr)
+  =\varphi\bigl(\lambda\ell(x)+(1-\lambda)\ell(y)\bigr)
+  \le\lambda\,\varphi(\ell(x))+(1-\lambda)\,\varphi(\ell(y)) :
+\]
+$\varphi\circ\ell$ is convex. A sum of convex functions is convex (add
+the convexity inequalities). Hence $\log f$ is convex.
+
+\emph{Step 4: conclusion.} By
+Theorem~\ref*{book-gamma:thm:bohr-mollerup}, $f=\Gamma$:
+\[
+  \Gamma(x)=\frac{2^{x-1}}{\sqrt\pi}\,\Gamma\Bigl(\frac x2\Bigr)
+  \Gamma\Bigl(\frac{x+1}2\Bigr)\qquad(x>0) .
+\]
+Replace $x$ by $2x$ (any $x>0$):
+$\Gamma(2x)=\frac{2^{2x-1}}{\sqrt\pi}\,\Gamma(x)\Gamma\bigl(x+\frac12\bigr)$.
+Multiplying by $\sqrt\pi\,2^{1-2x}$,
+\[
+  \Gamma(x)\,\Gamma\bigl(x+\tfrac12\bigr)=2^{1-2x}\sqrt\pi\,\Gamma(2x) .
+\]
+Check at $x=\frac12$: the left side is
+$\Gamma(\frac12)\Gamma(1)=\sqrt\pi$, the right side
+$2^0\sqrt\pi\,\Gamma(1)=\sqrt\pi$.
 
 % ---------------------------------------------------------------------
 \solution{gamma:exr:values}
-By the functional equation and $\Gamma(\frac12)=\sqrt\pi$:
-$\Gamma(\frac52)=\frac32\cdot\frac12\sqrt\pi=\frac34\sqrt\pi$ and $\Gamma(\frac72)=\frac52\cdot\frac34\sqrt\pi=\frac{15}8\sqrt\pi$. With $t=s^2$ on
-compact subintervals of $(0,\infty)$ and then limits,
-$\sqrt\pi=\Gamma(\frac12)=\int_0^\infty t^{-1/2}e^{-t}\dd t=\int_0^\infty\frac1se^{-s^2}\,2s\dd s=2\int_0^\infty e^{-s^2}\dd s$.
+\emph{The values.} By the functional equation
+$\Gamma(x+1)=x\,\Gamma(x)$ (Theorem~\ref*{book-gamma:thm:functional}) and
+$\Gamma(\frac12)=\sqrt\pi$ (Corollary~\ref*{book-gamma:cor:half}):
+\[
+  \Gamma\bigl(\tfrac32\bigr)=\tfrac12\,\Gamma\bigl(\tfrac12\bigr)
+  =\tfrac12\sqrt\pi,\qquad
+  \Gamma\bigl(\tfrac52\bigr)=\tfrac32\,\Gamma\bigl(\tfrac32\bigr)
+  =\tfrac34\sqrt\pi,\qquad
+  \Gamma\bigl(\tfrac72\bigr)=\tfrac52\,\Gamma\bigl(\tfrac52\bigr)
+  =\tfrac{15}8\sqrt\pi .
+\]
+This agrees with the formula
+$\Gamma(n+\frac12)=\frac{(2n)!}{4^nn!}\sqrt\pi$ of the same corollary:
+for $n=2$, $\frac{24}{16\cdot2}=\frac34$; for $n=3$,
+$\frac{720}{64\cdot6}=\frac{15}8$.
+
+\emph{The Gaussian integral. Step 1: substitute on a bounded interval.}
+Let $0<\eps<R$. Apply the substitution rule
+(Corollary~\ref*{book-integral:cor:parts}(ii)) on $[\sqrt\eps,\sqrt R]$
+with $\varphi(s)=s^2$, $\varphi'(s)=2s$, and the function
+$t\mapsto t^{-1/2}e^{-t}$, continuous on
+$[\eps,R]=\varphi([\sqrt\eps,\sqrt R])$. For $s>0$,
+$(s^2)^{-1/2}=\frac1s$, so
+\[
+  \int_\eps^Rt^{-1/2}e^{-t}\dd t
+  =\int_{\sqrt\eps}^{\sqrt R}\frac1s\,e^{-s^2}\cdot2s\dd s
+  =2\int_{\sqrt\eps}^{\sqrt R}e^{-s^2}\dd s .
+\]
+
+\emph{Step 2: the limits.} As $\eps\to0^+$ and $R\to\infty$, the left-hand
+side tends to $\Gamma(\frac12)=\sqrt\pi$
+(Definition~\ref*{book-gamma:def:gamma} with $x=\frac12$). On the right,
+$e^{-s^2}$ is continuous on $[0,\infty)$ and $0<e^{-s^2}\le1$, so
+$\int_{\sqrt\eps}^{\sqrt R}e^{-s^2}\dd s
+=\int_0^{\sqrt R}e^{-s^2}\dd s-\int_0^{\sqrt\eps}e^{-s^2}\dd s$ with
+$0\le\int_0^{\sqrt\eps}e^{-s^2}\dd s\le\sqrt\eps\to0$. Hence
+$\int_0^ce^{-s^2}\dd s$ has a limit as $c=\sqrt R\to\infty$: the improper
+integral of $e^{-s^2}$ on $[0,\infty)$ converges
+(Definition~\ref*{book-integral:def:improper}), and
+\[
+  \sqrt\pi=2\int_0^\infty e^{-s^2}\dd s,\qquad\text{that is,}\qquad
+  \int_0^\infty e^{-s^2}\dd s=\frac{\sqrt\pi}2 .
+\]
 
 % ---------------------------------------------------------------------
 \solution{gamma:exr:product}
-\emph{Step 1: the product.} Gauss's formula gives
-$\frac1{\Gamma(x)}=\lim\frac{x(x+1)\cdots(x+n)}{n!\,n^x}$, and
-$\frac{(x+1)\cdots(x+n)}{n!}=\prod_{k=1}^n\bigl(1+\frac xk\bigr)$.
-
-\emph{Step 2: the factor for $1-x$.} With $1-x$ in place of $x$,
+\emph{Step 1: the product for $\frac1{\Gamma(x)}$.} Let $x>0$. Gauss's
+formula (Theorem~\ref*{book-gamma:thm:bohr-mollerup}) says that
+$\frac{n!\,n^x}{x(x+1)\cdots(x+n)}\to\Gamma(x)$ as $n\to\infty$, and
+$\Gamma(x)>0$; so the reciprocals converge to the reciprocal of the
+limit:
 \[
-  (1-x)\prod_{k=1}^n\Bigl(1+\frac{1-x}k\Bigr)=\frac{\prod_{j=1}^{n+1}(j-x)}{n!}
-  =(n+1)\prod_{j=1}^{n+1}\Bigl(1-\frac xj\Bigr).
+  \frac1{\Gamma(x)}=\lim_{n\to\infty}\frac{x(x+1)\cdots(x+n)}{n!\,n^x} .
 \]
-\emph{Step 3: multiply.} Hence
-\begin{align*}
+Now $\frac{(x+1)(x+2)\cdots(x+n)}{n!}=\prod_{k=1}^n\frac{x+k}k
+=\prod_{k=1}^n\bigl(1+\frac xk\bigr)$, and $\frac1{n^x}=n^{-x}$. Hence
+\[
+  \frac1{\Gamma(x)}
+  =\lim_{n\to\infty}x\,n^{-x}\prod_{k=1}^n\Bigl(1+\frac xk\Bigr) .
+\]
+
+\emph{Step 2: the same product for $1-x$.} Let $0<x<1$; then $1-x>0$ and
+Step~1 applies to $1-x$:
+$\frac1{\Gamma(1-x)}=\lim_n(1-x)\,n^{-(1-x)}\prod_{k=1}^n\bigl(1+\frac{1-x}k
+\bigr)$. Since $1+\frac{1-x}k=\frac{k+1-x}k$, and with $j=k+1$,
+\[
+  (1-x)\prod_{k=1}^n\Bigl(1+\frac{1-x}k\Bigr)
+  =\frac{(1-x)\prod_{j=2}^{n+1}(j-x)}{n!}
+  =\frac{\prod_{j=1}^{n+1}(j-x)}{n!} .
+\]
+Writing $j-x=j\bigl(1-\frac xj\bigr)$ and $\prod_{j=1}^{n+1}j=(n+1)!$,
+\[
+  \frac{\prod_{j=1}^{n+1}(j-x)}{n!}
+  =\frac{(n+1)!}{n!}\prod_{j=1}^{n+1}\Bigl(1-\frac xj\Bigr)
+  =(n+1)\prod_{j=1}^{n+1}\Bigl(1-\frac xj\Bigr) .
+\]
+So
+$\frac1{\Gamma(1-x)}=\lim_nn^{x-1}(n+1)\prod_{j=1}^{n+1}\bigl(1-\frac
+xj\bigr)$.
+
+\emph{Step 3: multiply.} The product of two convergent sequences
+converges to the product of the limits. In the product of the $n$-th
+terms, $n^{-x}\cdot n^{x-1}=\frac1n$; the factor with $j=n+1$ is
+$1-\frac x{n+1}$; and
+$\bigl(1+\frac xk\bigr)\bigl(1-\frac xk\bigr)=1-\frac{x^2}{k^2}$ for
+$k=1,\dots,n$. Hence
+\[
   \frac1{\Gamma(x)\Gamma(1-x)}
-  &=\lim_n x\,n^{-x}\prod_{k=1}^n\Bigl(1+\frac xk\Bigr)\cdot n^{x-1}(n+1)
-    \prod_{j=1}^{n+1}\Bigl(1-\frac xj\Bigr)\\
-  &=\lim_nx\frac{n+1}n\Bigl(1-\frac x{n+1}\Bigr)\prod_{k=1}^n\Bigl(1-\frac{x^2}{k^2}\Bigr),
-\end{align*}
-and the factors $\frac{n+1}n$ and $1-\frac x{n+1}$ tend to $1$. Taking reciprocals gives the
-claim (the limit is positive, being $\frac1{\Gamma(x)\Gamma(1-x)}$).
+  =\lim_{n\to\infty}\ \frac{n+1}n\Bigl(1-\frac x{n+1}\Bigr)\cdot
+  x\prod_{k=1}^n\Bigl(1-\frac{x^2}{k^2}\Bigr) .
+\]
+
+\emph{Step 4: remove the two factors that tend to $1$.} Let
+$P_n=x\prod_{k=1}^n\bigl(1-\frac{x^2}{k^2}\bigr)$ and
+$c_n=\frac{n+1}n\bigl(1-\frac x{n+1}\bigr)$. Then $c_n\to1\cdot1=1$,
+$c_n\ne0$, and $c_nP_n\to\frac1{\Gamma(x)\Gamma(1-x)}$ by Step~3; so
+$P_n=\frac{c_nP_n}{c_n}\to\frac1{\Gamma(x)\Gamma(1-x)}$. This limit is
+positive, and $P_n>0$ (each factor $1-\frac{x^2}{k^2}$ is positive because
+$0<x<1\le k$). Taking reciprocals,
+\[
+  \Gamma(x)\,\Gamma(1-x)=\lim_{n\to\infty}\frac1{P_n}
+  =\lim_{n\to\infty}\frac1x\prod_{k=1}^n\Bigl(1-\frac{x^2}{k^2}\Bigr)^{-1} .
+\]
+(Euler's product $\sin\pi x=\pi x\prod_{k=1}^\infty\bigl(1-\frac{x^2}{k^2}
+\bigr)$, which is not proved in the book, then gives the reflection
+formula $\Gamma(x)\Gamma(1-x)=\frac\pi{\sin\pi x}$.)
