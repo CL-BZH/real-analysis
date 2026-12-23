@@ -56,6 +56,16 @@ The \emph{mesh} of $P$ is $\max_k\Delta x_k$. A partition $Q\supseteq P$ is a
 \emph{refinement} of $P$.
 \end{definition}
 
+As $f$ is bounded, the infimum $m_k$ and the supremum $M_k$ exist, and
+$m_k\le f(x)\le M_k$ for all $x\in I_k$. When $f\ge0$, the rectangle with base
+$I_k$ and height $m_k$ lies below the graph and the one with height $M_k$
+reaches above it: a lower sum under-estimates the area under the graph, an
+upper sum over-estimates it (\cref{integral:fig:darboux}). Since
+$-M\le m_k\le M_k\le M$ and $\sum_k\Delta x_k=b-a$, every partition satisfies
+\[
+  -M(b-a)\le\Lsum(f,P)\le\Usum(f,P)\le M(b-a).
+\]
+
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}
@@ -122,18 +132,26 @@ $\inf_P\Usum(f,P)$ are real numbers, and $\sup_P\Lsum(f,P)\le\inf_P\Usum(f,P)$.
 
 \begin{proof}
 \emph{Step 1: one extra point.} Let $Q=P\cup\{y\}$ with $x_{k-1}<y<x_k$. The
-term
-$m_k\Delta x_k$ of $\Lsum(f,P)$ is replaced by $m'(y-x_{k-1})+m''(x_k-y)$, where
-$m',m''$ are
-the infima over the two halves; both are $\ge m_k$ (infimum over a smaller set).
-So $\Lsum(f,P)\le\Lsum(f,Q)$. Similarly $\Usum(f,Q)\le\Usum(f,P)$, and
-$\Lsum\le\Usum$ for any
-single partition because $m_k\le M_k$.
+sums $\Lsum(f,P)$ and $\Lsum(f,Q)$ have the same terms, except that the term
+$m_k\Delta x_k$ of $\Lsum(f,P)$ is replaced by
+$m'(y-x_{k-1})+m''(x_k-y)$, where $m'$ and $m''$ are the infima of $f$ over
+$[x_{k-1},y]$ and $[y,x_k]$. Both are $\ge m_k$ (an infimum over a subset of
+$I_k$). So
+\[
+  m'(y-x_{k-1})+m''(x_k-y)\ge m_k(y-x_{k-1})+m_k(x_k-y)=m_k\Delta x_k,
+\]
+that is, $\Lsum(f,P)\le\Lsum(f,Q)$ (\cref{integral:fig:refinement}). In the
+same way the suprema $M'$, $M''$ over the two halves are $\le M_k$, so
+$\Usum(f,Q)\le\Usum(f,P)$. Finally $\Lsum(f,Q)\le\Usum(f,Q)$ for any
+partition, because each infimum is at most the corresponding supremum.
 
-\emph{Step 2: finitely many points.} Add the points of $Q\setminus P$ one at a
-time.
+\emph{Step 2: finitely many points.} If $Q\setminus P$ has $r$ points, add
+them one at a time: this gives partitions $P=Q_0\subset Q_1\subset\dots
+\subset Q_r=Q$, and Step~1 applies to each pair $Q_{j-1}$, $Q_j$. So
+$\Lsum(f,P)\le\Lsum(f,Q)$ and $\Usum(f,Q)\le\Usum(f,P)$.
 
-\emph{Step 3: two partitions.} With $Q=P_1\cup P_2$,
+\emph{Step 3: two partitions.} The partition $Q=P_1\cup P_2$ refines both
+$P_1$ and $P_2$, so by Step~2
 $\Lsum(f,P_1)\le\Lsum(f,Q)\le\Usum(f,Q)\le\Usum(f,P_2)$.
 
 \emph{Step 4: suprema and infima.} Fix $P_2$. By Step~3, $\Usum(f,P_2)$ is an
@@ -142,6 +160,40 @@ $\sup_P\Lsum(f,P)\le\Usum(f,P_2)$. This holds for every $P_2$, so
 $\sup_P\Lsum(f,P)$ is a lower bound of all upper sums; their infimum exists
 and is at least $\sup_P\Lsum(f,P)$.
 \end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[xscale=1.9,yscale=1.05,
+  declare function={rf(\x)=0.6+0.1*(\x)^2;}]
+  \draw[->] (0.4,0) -- (5.8,0);
+  \draw[->] (0.5,-0.1) -- (0.5,3.5);
+  \fill[blue!20] (1,0) rectangle (5,{rf(1)});
+  \fill[green!45!black,opacity=0.35] (3,{rf(1)}) rectangle (5,{rf(3)});
+  \fill[red!30] (1,{rf(3)}) rectangle (3,{rf(5)});
+  \draw[blue!70!black] (1,0) rectangle (5,{rf(1)});
+  \draw[green!35!black] (3,{rf(1)}) rectangle (5,{rf(3)});
+  \draw[red!70!black] (1,{rf(3)}) rectangle (3,{rf(5)});
+  \draw[red!70!black,dashed] (3,{rf(5)}) -- (5,{rf(5)}) -- (5,{rf(3)});
+  \draw[very thick,domain=0.7:5.3,samples=50] plot (\x,{rf(\x)});
+  \draw[dashed] (3,0) -- (3,{rf(1)});
+  \node[below] at (1,0) {$x_{k-1}$};
+  \node[below] at (3,0) {$y$};
+  \node[below] at (5,0) {$x_k$};
+  \node[blue!60!black] at (2,0.35) {$m_k\Delta x_k$};
+  \node[green!30!black] at (4,1.1) {gain};
+  \node[red!70!black] at (2,2.3) {loss};
+  \node[left] at (0.5,{rf(1)}) {$m_k$};
+  \node[left] at (0.5,{rf(5)}) {$M_k$};
+  \draw[dotted] (0.5,{rf(1)}) -- (1,{rf(1)});
+  \draw[dotted] (0.5,{rf(5)}) -- (1,{rf(5)});
+\end{tikzpicture}
+\caption{Adding a point $y$ to a partition, on one subinterval
+$[x_{k-1},x_k]$ (here $f$ is increasing). The lower sum gains the green
+rectangle, because on $[y,x_k]$ the infimum is larger than $m_k$; the upper
+sum loses the red rectangle, because on $[x_{k-1},y]$ the supremum is smaller
+than $M_k$. The blue rectangle is the old term $m_k\Delta x_k$.}
+\label{integral:fig:refinement}
+\end{figure}
 
 \begin{definition}[Riemann integrable]
 \label{integral:def:integrable}
@@ -160,6 +212,13 @@ intervals are in play, the bounds are
 written.
 \end{definition}
 
+For a constant function $f=c$, every $m_k$ and $M_k$ equals $c$, so
+$\Lsum(f,P)=\Usum(f,P)=c\sum_k\Delta x_k=c(b-a)$ for every partition: a
+constant is integrable and $\int_a^bc\dd x=c(b-a)$. In general the lower
+integral is the best under-estimate of the area that lower sums can give, the
+upper integral the best over-estimate, and $f$ is integrable when the two
+leave no gap. They can differ (\cref{integral:ex:dirichlet}).
+
 \begin{theorem}[Riemann's criterion]
 \label{integral:thm:criterion}
 $f\in\Riem[a,b]$ if and only if for every $\eps>0$ there is a partition $P$ with
@@ -168,19 +227,49 @@ every $P$.
 \end{theorem}
 
 \begin{proof}
-\emph{($\Leftarrow$)} For every $\eps$,
-$0\le\overline\int f-\underline\int f\le\Usum(f,P)-\Lsum(f,P)<\eps$, so the two
-are equal.
+\emph{($\Leftarrow$)} Let $\eps>0$ and let $P$ be a partition with
+$\Usum(f,P)-\Lsum(f,P)<\eps$. By the definition of the lower and upper
+integrals and \cref{integral:lem:refinement},
+\[
+  \Lsum(f,P)\le\underline\int f\le\overline\int f\le\Usum(f,P).
+\]
+Hence $0\le\overline\int f-\underline\int f\le\Usum(f,P)-\Lsum(f,P)<\eps$.
+As $\eps>0$ was arbitrary, $\overline\int f=\underline\int f$.
 
-\emph{($\Rightarrow$)} Let $I=\int_a^bf$ and $\eps>0$. Choose $P_1$ with
-$\Lsum(f,P_1)>I-\frac\eps2$
-and $P_2$ with $\Usum(f,P_2)<I+\frac\eps2$, and let $P=P_1\cup P_2$. By
+\emph{($\Rightarrow$)} Let $I=\int_a^bf$ and $\eps>0$. Since $I$ is the
+supremum of the lower sums, there is $P_1$ with
+$\Lsum(f,P_1)>I-\frac\eps2$ (\cref{real-numbers:prop:approx}); since $I$ is
+the infimum of the upper sums, there is $P_2$ with
+$\Usum(f,P_2)<I+\frac\eps2$. Let $P=P_1\cup P_2$, which refines both. By
 \cref{integral:lem:refinement},
-$\Usum(f,P)-\Lsum(f,P)\le\Usum(f,P_2)-\Lsum(f,P_1)<\eps$.
-
-The last statement holds because $I$ is both the supremum of lower sums and
-the infimum of upper sums.
+$\Lsum(f,P_1)\le\Lsum(f,P)\le\Usum(f,P)\le\Usum(f,P_2)$, so
+\[
+  \Usum(f,P)-\Lsum(f,P)\le\Usum(f,P_2)-\Lsum(f,P_1)
+  <\bigl(I+\tfrac\eps2\bigr)-\bigl(I-\tfrac\eps2\bigr)=\eps.
+\]
+The last statement holds because $\int_a^bf$ is both the supremum of the
+lower sums and the infimum of the upper sums.
 \end{proof}
+
+The criterion is mostly used with a sequence of partitions: \emph{if
+$(P_n)$ are partitions with $\Usum(f,P_n)-\Lsum(f,P_n)\to0$, then $f$ is
+integrable, and}
+\[
+  \Lsum(f,P_n)\to\int_a^bf,\qquad\Usum(f,P_n)\to\int_a^bf .
+\]
+Indeed, the criterion gives integrability, and then
+$0\le\int_a^bf-\Lsum(f,P_n)\le\Usum(f,P_n)-\Lsum(f,P_n)\to0$; likewise for
+the upper sums. For example, let $f(x)=x$ on $[0,1]$ and let $P_n$ cut
+$[0,1]$ into $n$ equal parts. On $I_k=[\frac{k-1}n,\frac kn]$ we have
+$m_k=\frac{k-1}n$ and $M_k=\frac kn$, so, with $\sum_{k=1}^nk=\frac{n(n+1)}2$,
+\[
+  \Lsum(f,P_n)=\sum_{k=1}^n\frac{k-1}n\cdot\frac1n=\frac{(n-1)n}{2n^2}
+  =\frac{n-1}{2n},\qquad
+  \Usum(f,P_n)=\sum_{k=1}^n\frac kn\cdot\frac1n=\frac{n+1}{2n}.
+\]
+For $n=4$ these are $\frac38$ and $\frac58$. The difference is $\frac1n\to0$,
+so $f$ is integrable and $\int_0^1x\dd x=\lim\frac{n-1}{2n}=\frac12$, the
+area of the triangle under the graph.
 
 \begin{example}[A non-integrable function]
 \label{integral:ex:dirichlet}
@@ -214,18 +303,22 @@ Every continuous $f\colon[a,b]\to\R$ is integrable.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: uniform continuity.} Let $\eps>0$. By
-\cref{continuity:thm:uniform}
+\emph{Step 1: uniform continuity.} Let $\eps>0$. The interval $[a,b]$ is
+compact, so $f$ is uniformly continuous (\cref{continuity:thm:uniform}):
 there is $\delta>0$ with $\abs{f(x)-f(y)}<\frac\eps{2(b-a)}$ whenever
-$\abs{x-y}<\delta$.
+$x,y\in[a,b]$ and $\abs{x-y}<\delta$.
 
-\emph{Step 2: a fine partition.} Let $P$ have mesh $<\delta$. On each $I_k$, any
-two
-values of $f$ differ by less than $\frac\eps{2(b-a)}$, so
-$M_k-m_k\le\frac\eps{2(b-a)}$ by \cref{integral:lem:oscillation}.
-
-\emph{Step 3: sum.} $\Usum(f,P)-\Lsum(f,P)=\sum(M_k-m_k)\Delta
-x_k\le\frac\eps{2(b-a)}(b-a)<\eps$.
+\emph{Step 2: a fine partition.} Let $P$ be a partition of mesh $<\delta$,
+for instance the one cutting $[a,b]$ into $n$ equal parts with
+$\frac{b-a}n<\delta$. If $x,y\in I_k$, then $\abs{x-y}\le\Delta x_k<\delta$, so
+$\abs{f(x)-f(y)}<\frac\eps{2(b-a)}$. By \cref{integral:lem:oscillation},
+\[
+  M_k-m_k=\sup\{\abs{f(x)-f(y)}:x,y\in I_k\}\le\frac\eps{2(b-a)} .
+\]
+\emph{Step 3: sum.}
+$\Usum(f,P)-\Lsum(f,P)=\sum_k(M_k-m_k)\Delta x_k
+\le\frac\eps{2(b-a)}\sum_k\Delta x_k=\frac\eps2<\eps$. Therefore, by
+\cref{integral:thm:criterion}, $f$ is integrable.
 \end{proof}
 
 \begin{theorem}[Monotone functions are integrable]
@@ -234,8 +327,10 @@ Every monotone $f\colon[a,b]\to\R$ is integrable.
 \end{theorem}
 
 \begin{proof}
-Say $f$ is increasing, and let $P$ divide $[a,b]$ into $n$ equal parts. Then
-$m_k=f(x_{k-1})$ and $M_k=f(x_k)$, so the sum telescopes:
+Say $f$ is increasing; it is bounded, since $f(a)\le f(x)\le f(b)$. Let $P$
+divide $[a,b]$ into $n$ equal parts, so $\Delta x_k=\frac{b-a}n$. For
+$x\in I_k$, $f(x_{k-1})\le f(x)\le f(x_k)$, and these bounds are values of
+$f$ on $I_k$; so $m_k=f(x_{k-1})$ and $M_k=f(x_k)$. The sum telescopes:
 \[
   \Usum(f,P)-\Lsum(f,P)=\frac{b-a}n\sum_{k=1}^n\bigl(f(x_k)-f(x_{k-1})\bigr)
   =\frac{(b-a)\bigl(f(b)-f(a)\bigr)}n.
@@ -246,6 +341,10 @@ $f$ is decreasing, then $m_k=f(x_k)$, $M_k=f(x_{k-1})$, and the same
 computation gives $\frac{(b-a)(f(a)-f(b))}n$.
 \end{proof}
 
+No continuity is assumed here: a monotone function may have infinitely many
+jumps (\cref{continuity:thm:monotone-countable,continuity:exr:jumps}), and it
+is still integrable.
+
 \begin{example}[Thomae's function]
 \label{integral:ex:thomae}
 Thomae's function $t$ (\cref{continuity:ex:thomae}) is integrable on $[0,1]$
@@ -255,13 +354,26 @@ with integral $0$, although it is discontinuous at every rational.
 and
 $\Lsum(t,P)=0$ for all $P$.
 
-\emph{Step 2: small upper sums.} Let $\eps>0$. Only finitely many points of
-$[0,1]$, say $N$ of them, have $t\ge\frac\eps2$ (if there are none, every
-partition has $\Usum(t,P)\le\frac\eps2$). Take a partition in which these
-points lie in subintervals of total length $<\frac\eps2$ (say $2N$ intervals of
-length $<\frac\eps{4N}$), and the remaining subintervals contain none of them.
-On the first kind $M_k\le1$, on the second $M_k<\frac\eps2$. So
-$\Usum(t,P)<\frac\eps2+\frac\eps2\cdot1=\eps$.
+\emph{Step 2: small upper sums.} Let $\eps>0$. The set $B$ of points
+$x\in[0,1]$ with $t(x)\ge\frac\eps2$ is finite: these points are rationals
+$\frac pq$ in lowest terms with $\frac1q\ge\frac\eps2$, that is,
+$q\le\frac2\eps$, and for each such $q$ there are at most $q+1$ numerators
+$0\le p\le q$. Let $N$ be the number of points of $B$. If $N=0$, then
+$M_k\le\frac\eps2$ for every $k$, and $\Usum(t,P)\le\frac\eps2<\eps$ for
+every partition $P$. Otherwise let $P$ cut $[0,1]$ into $n$ equal parts,
+with $n>\frac{4N}\eps$. A point of $B$ lies in at most two of the
+subintervals (two when it is a partition point), so at most $2N$
+subintervals contain a point of $B$. Their total length is at most
+$\frac{2N}n<\frac\eps2$, and on them $M_k\le1$. On the other subintervals
+every value of $t$ is $<\frac\eps2$, so $M_k\le\frac\eps2$, and their total
+length is at most $1$. Hence
+\[
+  \Usum(t,P)<1\cdot\frac\eps2+\frac\eps2\cdot1=\eps.
+\]
+\emph{Step 3: conclude.} So $\Usum(t,P)-\Lsum(t,P)=\Usum(t,P)<\eps$: by
+\cref{integral:thm:criterion}, $t$ is integrable, and
+$0=\Lsum(t,P)\le\int_0^1t\le\Usum(t,P)<\eps$ for every $\eps>0$ gives
+$\int_0^1t=0$.
 \end{example}
 
 % =====================================================================
@@ -285,32 +397,62 @@ Let $f,g\in\Riem[a,b]$ and $k\in\R$.
 \end{theorem}
 
 \begin{proof}
-(i) \emph{Sum.} On each $I_k$, $\sup(f+g)\le\sup f+\sup g$ and
-$\inf(f+g)\ge\inf f+\inf g$, so for every $P$
-\[
+(i) \emph{Sum.} Let $J$ be a subinterval. For $x\in J$,
+$f(x)+g(x)\le\sup_Jf+\sup_Jg$, so $\sup_J(f+g)\le\sup_Jf+\sup_Jg$; in the
+same way $\inf_J(f+g)\ge\inf_Jf+\inf_Jg$. Multiplying by $\Delta x_k$ and
+summing over the subintervals of a partition $P$,
+\begin{equation}
+\label{integral:eq:sum-sums}
   \Lsum(f,P)+\Lsum(g,P)\le\Lsum(f+g,P)\le\Usum(f+g,P)\le\Usum(f,P)+\Usum(g,P).
+\end{equation}
+Let $\eps>0$. By \cref{integral:thm:criterion} there are partitions $P_f$,
+$P_g$ with $\Usum(f,P_f)-\Lsum(f,P_f)<\frac\eps2$ and
+$\Usum(g,P_g)-\Lsum(g,P_g)<\frac\eps2$; for $P=P_f\cup P_g$ both
+inequalities still hold (\cref{integral:lem:refinement}). By
+\eqref{integral:eq:sum-sums},
+\[
+  \Usum(f+g,P)-\Lsum(f+g,P)
+  \le\bigl(\Usum(f,P)-\Lsum(f,P)\bigr)+\bigl(\Usum(g,P)-\Lsum(g,P)\bigr)<\eps,
 \]
-Given $\eps$, take a common refinement $P$ of partitions that work for $f$ and
-$g$
-with $\frac\eps2$ (\cref{integral:thm:criterion}). Then
-$\Usum(f+g,P)-\Lsum(f+g,P)<\eps$, so $f+g$ is integrable, and both $\int(f+g)$
-and
-$\int f+\int g$ lie in the interval
-$[\Lsum(f,P)+\Lsum(g,P),\Usum(f,P)+\Usum(g,P)]$ of length
-$<\eps$. \emph{Multiple.} For $k\ge0$, $\Usum(kf,P)=k\Usum(f,P)$ and
-$\Lsum(kf,P)=k\Lsum(f,P)$; for
-$k<0$, $\Usum(kf,P)=k\Lsum(f,P)$ and $\Lsum(kf,P)=k\Usum(f,P)$. In both cases
-the claims follow.
+so $f+g$ is integrable. Moreover the two numbers $\int(f+g)$ and
+$\int f+\int g$ both lie in the interval
+$[\Lsum(f,P)+\Lsum(g,P),\Usum(f,P)+\Usum(g,P)]$, of length $<\eps$: the first
+by \eqref{integral:eq:sum-sums}, the second because
+$\Lsum(f,P)\le\int f\le\Usum(f,P)$ and the same for $g$. So they differ by
+less than $\eps$, for every $\eps>0$: they are equal.
 
-(ii) $g-f\ge0$ is integrable by (i), and every lower sum of a non-negative
-function is $\ge0$, so $\int g-\int f=\int(g-f)\ge0$.
+\emph{Multiple.} Let $k\ge0$. On each subinterval $\sup(kf)=k\sup f$ and
+$\inf(kf)=k\inf f$, so $\Usum(kf,P)=k\Usum(f,P)$ and
+$\Lsum(kf,P)=k\Lsum(f,P)$. Given $\eps>0$, take $P$ with
+$\Usum(f,P)-\Lsum(f,P)<\frac\eps{k+1}$; then
+$\Usum(kf,P)-\Lsum(kf,P)=k\bigl(\Usum(f,P)-\Lsum(f,P)\bigr)<\eps$, so $kf$ is
+integrable, and $\int kf$ and $k\int f$ both lie in
+$[k\Lsum(f,P),k\Usum(f,P)]$, of length $<\eps$; so they are equal. For $k<0$,
+multiplying by $k$ exchanges suprema and infima: $\sup(kf)=k\inf f$ and
+$\inf(kf)=k\sup f$, so $\Usum(kf,P)=k\Lsum(f,P)$ and
+$\Lsum(kf,P)=k\Usum(f,P)$. Then
+$\Usum(kf,P)-\Lsum(kf,P)=\abs k\bigl(\Usum(f,P)-\Lsum(f,P)\bigr)$, and
+$\int kf$ and $k\int f$ both lie in $[k\Usum(f,P),k\Lsum(f,P)]$; the same
+argument applies.
 
-(iii) By \cref{integral:lem:oscillation} and
-$\bigl|\abs{f(x)}-\abs{f(y)}\bigr|\le\abs{f(x)-f(y)}$,
-on every $I_k$ the oscillation of $\abs f$ is at most that of $f$. So
-$\Usum(\abs f,P)-\Lsum(\abs f,P)\le\Usum(f,P)-\Lsum(f,P)$, and $\abs f$ is
-integrable. From
-$-\abs f\le f\le\abs f$ and (ii), $-\int\abs f\le\int f\le\int\abs f$.
+(ii) $g-f\ge0$ is integrable by (i). Every lower sum of a non-negative
+function is $\ge0$, so $\int(g-f)\ge0$, and by (i)
+$\int g-\int f=\int(g-f)\ge0$.
+
+(iii) Let $x,y\in I_k$. By the reverse triangle inequality and
+\cref{integral:lem:oscillation},
+$\bigl|\abs{f(x)}-\abs{f(y)}\bigr|\le\abs{f(x)-f(y)}\le M_k-m_k$. Taking the
+supremum over $x,y\in I_k$ and using \cref{integral:lem:oscillation} for
+$\abs f$,
+\[
+  \sup_{I_k}\abs f-\inf_{I_k}\abs f\le M_k-m_k .
+\]
+Multiplying by $\Delta x_k$ and summing,
+$\Usum(\abs f,P)-\Lsum(\abs f,P)\le\Usum(f,P)-\Lsum(f,P)$ for every $P$; so
+$\abs f$ is integrable by \cref{integral:thm:criterion}. From
+$-\abs f\le f\le\abs f$ and (i)--(ii),
+$-\int\abs f\le\int f\le\int\abs f$, that is,
+$\bigl|\int f\bigr|\le\int\abs f$.
 
 (iv) For partitions $P$ of $[a,b]$ containing $c$, write $P=P_1\cup P_2$ with
 $P_1,P_2$
@@ -328,9 +470,25 @@ criterion we may restrict to partitions containing $c$.
         $P=P_1\cup P_2$; its difference is $<\eps$.
   \item For such $P$, both $\int_a^bf$ and $\int_a^cf+\int_c^bf$ lie in
         $[\Lsum(f,P_1)+\Lsum(f,P_2),\,\Usum(f,P_1)+\Usum(f,P_2)]=[\Lsum(f,P),\Usum(f,P)]$, an interval of length $<\eps$.
-        As $\eps$ is arbitrary, they are equal.
+        As $\eps$ is arbitrary, they are equal.\qedhere
 \end{itemize}
 \end{proof}
+
+\begin{pitfall}
+Two things the theorem does \emph{not} say.
+
+\emph{The converse of (iii) is false.} Let $f=1$ on $\Q\cap[0,1]$ and $f=-1$
+on the irrationals of $[0,1]$. Then $\abs f=1$ is integrable, but $f$ is
+not: as in \cref{integral:ex:dirichlet}, $\Lsum(f,P)=-1$ and $\Usum(f,P)=1$
+for every $P$.
+
+\emph{The integral of a product is not the product of the integrals.} For
+$f(x)=g(x)=x$ on $[0,1]$, $\int_0^1x\cdot x\dd x=\frac13$
+(\cref{integral:exr:definition}), whereas
+$\int_0^1x\dd x\cdot\int_0^1x\dd x=\frac14$. What is true for products is
+\cref{integral:prop:products} and the Cauchy--Schwarz inequality
+(\cref{integral:thm:cauchy-schwarz}) below.
+\end{pitfall}
 
 \begin{corollary}[Additivity in any order]
 \label{integral:cor:chasles}
@@ -433,10 +591,15 @@ $t\in\R$, $(f+tg)^2\ge0$, so by linearity and monotonicity
 \[
   0\le\int_a^b(f+tg)^2=A+2Bt+Ct^2 .
 \]
-\emph{Step 2: choose $t$.} $C\ge0$ by monotonicity. If $C>0$, take
-$t=-\frac BC$: then $A-\frac{B^2}C\ge0$, that is $B^2\le AC$. If $C=0$, then
-$A+2Bt\ge0$ for every $t$, which forces $B=0$ (otherwise take
-$t=-\frac{A+1}{2B}$), and again $B^2\le AC$.
+\emph{Step 2: choose $t$.} $C=\int_a^bg^2\ge0$ by monotonicity. If $C>0$,
+take $t=-\frac BC$:
+\[
+  0\le A+2B\Bigl(-\frac BC\Bigr)+C\,\frac{B^2}{C^2}
+  =A-\frac{2B^2}C+\frac{B^2}C=A-\frac{B^2}C,
+\]
+that is, $B^2\le AC$. If $C=0$, then $A+2Bt\ge0$ for every $t$. This forces
+$B=0$: if $B\ne0$, the choice $t=-\frac{A+1}{2B}$ gives $A+2Bt=-1<0$. So
+$B^2=0\le AC$ again.
 \end{proof}
 
 The same argument, with sums in place of integrals, gives the
@@ -472,6 +635,21 @@ upper sums), and these are equal to $\int_a^bf$ since $f$ is integrable; so
 $F(b)-F(a)=\int_a^bf$.
 \end{proof}
 
+We write $\bigl[F(x)\bigr]_a^b$ for $F(b)-F(a)$. For example, $F(x)=\frac{x^3}3$
+has the continuous derivative $x^2$, so
+\[
+  \int_0^1x^2\dd x=\Bigl[\frac{x^3}3\Bigr]_0^1=\frac13,
+\]
+in agreement with \cref{integral:exr:definition}, and without any sum. More
+generally, for rational $r\ne-1$ and $0<a<b$,
+$\int_a^bx^r\dd x=\frac{b^{r+1}-a^{r+1}}{r+1}$, by
+\cref{derivative:prop:rational-powers}.
+
+The hypothesis $f\in\Riem[a,b]$ is automatic when $F'$ is continuous on
+$[a,b]$ (\cref{integral:thm:continuous}), which is the usual situation. It
+cannot be omitted in general: a derivative, even a bounded one, need not be
+integrable (\cref{integral:exr:volterra}).
+
 \begin{theorem}[Fundamental theorem of calculus, part 2]
 \label{integral:thm:ftc2}
 Let $f\in\Riem[a,b]$ and $F(x)=\int_a^xf$ for $x\in[a,b]$. Then $F$ is
@@ -481,19 +659,36 @@ differentiable at $c$ and $F'(c)=f(c)$.
 \end{theorem}
 
 \begin{proof}
-\emph{Lipschitz.} For $x<y$, $\abs{F(y)-F(x)}=\abs{\int_x^yf}\le\int_x^y\abs
-f\le M(y-x)$, by
-\cref{integral:thm:properties}.
-
-\emph{Derivative.} Let $\eps>0$ and choose $\delta$ with $\abs{f(t)-f(c)}<\eps$
-for
-$\abs{t-c}<\delta$. For $0<\abs{x-c}<\delta$, since $F(x)-F(c)=\int_c^xf$
-whether $x>c$ or $x<c$ (\cref{integral:cor:chasles}) and
-$\int_c^xf(c)\dd t=f(c)(x-c)$,
+\emph{Lipschitz.} Let $x<y$ in $[a,b]$. By additivity
+(\cref{integral:cor:chasles}),
+$F(y)-F(x)=\int_a^yf-\int_a^xf=\int_x^yf$. By
+\cref{integral:thm:properties}(iii) and (ii), and $\abs f\le M$,
 \[
-  \Bigl|\frac{F(x)-F(c)}{x-c}-f(c)\Bigr|=\frac1{\abs{x-c}}\Bigl|\int_c^x\bigl(f(t)-f(c)\bigr)\dd t\Bigr|
-  \le\frac1{\abs{x-c}}\,\eps\abs{x-c}=\eps.\qedhere
+  \abs{F(y)-F(x)}=\Bigl|\int_x^yf\Bigr|\le\int_x^y\abs f\le\int_x^yM\dd t
+  =M(y-x).
 \]
+So $F$ is Lipschitz with constant $M$, hence (uniformly) continuous
+(\cref{continuity:def:lipschitz}).
+
+\emph{Derivative.} Let $f$ be continuous at $c$. Let $\eps>0$ and choose
+$\delta>0$ with $\abs{f(t)-f(c)}<\eps$ for all $t\in[a,b]$ with
+$\abs{t-c}<\delta$. Let $x\in[a,b]$ with $0<\abs{x-c}<\delta$. By
+\cref{integral:cor:chasles}, $F(x)-F(c)=\int_c^xf$, whether $x>c$ or $x<c$;
+and $\int_c^xf(c)\dd t=f(c)(x-c)$, the integral of a constant. So
+\[
+  \frac{F(x)-F(c)}{x-c}-f(c)
+  =\frac1{x-c}\int_c^x\bigl(f(t)-f(c)\bigr)\dd t .
+\]
+Every $t$ between $c$ and $x$ satisfies $\abs{t-c}<\delta$, so
+$\abs{f(t)-f(c)}\le\eps$ there; by \cref{integral:thm:properties}(ii)--(iii)
+on the interval with ends $c$ and $x$,
+$\bigl|\int_c^x(f(t)-f(c))\dd t\bigr|\le\eps\abs{x-c}$. Hence
+\[
+  \Bigl|\frac{F(x)-F(c)}{x-c}-f(c)\Bigr|
+  \le\frac1{\abs{x-c}}\,\eps\abs{x-c}=\eps
+  \qquad\text{for }0<\abs{x-c}<\delta .
+\]
+As $\eps>0$ was arbitrary, $\lim_{x\to c}\frac{F(x)-F(c)}{x-c}=f(c)$.
 \end{proof}
 
 \begin{figure}[ht]
@@ -517,6 +712,17 @@ $\frac{F(x+h)-F(x)}h\to f(x)$ where $f$ is continuous.}
 \label{integral:fig:ftc}
 \end{figure}
 
+\begin{pitfall}
+Where $f$ is not continuous, $F$ need not be differentiable, and if it is,
+$F'$ need not equal $f$. For $f=\sgn$ on $[-1,1]$:
+$F(x)=\int_{-1}^x(-1)\dd t=-(x+1)$ for $x\le0$, and
+$F(x)=F(0)+\int_0^x1\dd t=-1+x$ for $x\ge0$; so $F(x)=\abs x-1$, which is
+Lipschitz but not differentiable at $0$
+(\cref{derivative:ex:powers}(ii)). In the other direction, let $f=0$ on
+$[-1,1]$ except $f(0)=1$: then $F=0$ (\cref{integral:prop:finite-change}),
+so $F'(0)=0\ne f(0)$.
+\end{pitfall}
+
 \begin{corollary}[Integration by parts and substitution]
 \label{integral:cor:parts}
 (i) If $u,v$ are differentiable on $[a,b]$ with $u',v'$ continuous, then
@@ -531,8 +737,15 @@ continuous on an interval containing $\varphi([a,b])$, then
 \end{corollary}
 
 \begin{proof}
-(i) $(uv)'=u'v+uv'$ is continuous, hence integrable; apply
-\cref{integral:thm:ftc1} to $uv$ and use linearity.
+(i) By the product rule, $(uv)'=u'v+uv'$. The functions $u,v$ are continuous
+(they are differentiable) and $u',v'$ are continuous, so $u'v$, $uv'$ and
+$(uv)'$ are continuous, hence integrable. By \cref{integral:thm:ftc1}
+applied to $F=uv$ and linearity,
+\[
+  u(b)v(b)-u(a)v(a)=\int_a^b(uv)'=\int_a^bu'v+\int_a^buv',
+\]
+which is the formula after subtracting $\int_a^bu'v$.
+
 (ii) $\varphi$ is continuous, so $\varphi([a,b])=[c,d]$ is a compact interval
 (extreme and intermediate value
 theorems). If $c=d$, $\varphi$ is constant, $\varphi'=0$, and both sides are
@@ -545,6 +758,21 @@ $F(\varphi(b))-F(\varphi(a))$, which equals
 $\int_{\varphi(a)}^{\varphi(b)}f$ by additivity, in whatever order
 $\varphi(a)$ and $\varphi(b)$ lie (\cref{integral:cor:chasles}).
 \end{proof}
+
+For example, to compute $\int_0^1x(1-x)^5\dd x$ by parts, take $u(x)=x$ and
+$v(x)=-\frac{(1-x)^6}6$, so that $u'=1$ and $v'(x)=(1-x)^5$:
+\[
+  \int_0^1x(1-x)^5\dd x=\Bigl[-\frac{x(1-x)^6}6\Bigr]_0^1
+  +\int_0^1\frac{(1-x)^6}6\dd x
+  =0+\Bigl[-\frac{(1-x)^7}{42}\Bigr]_0^1=\frac1{42}.
+\]
+For a substitution, take $\int_0^12t(1+t^2)^3\dd t$: with
+$\varphi(t)=1+t^2$, $\varphi'(t)=2t$ and $f(x)=x^3$, we have $\varphi(0)=1$,
+$\varphi(1)=2$, and (ii) gives
+\[
+  \int_0^12t(1+t^2)^3\dd t=\int_1^2x^3\dd x=\Bigl[\frac{x^4}4\Bigr]_1^2
+  =\frac{16-1}4=\frac{15}4 .
+\]
 
 \begin{keyidea}
 Part~2 says every continuous function has an antiderivative, namely
@@ -618,34 +846,73 @@ $\abs{S(f,P,t)-\int_a^bf}<\eps$ for every tagged partition of mesh $<\delta$.
 \end{theorem}
 
 \begin{proof}
-($\Leftarrow$) is \cref{integral:thm:criterion}. ($\Rightarrow$):
+\emph{($\Leftarrow$)} Partitions of mesh $<\delta$ exist (cut $[a,b]$ into
+$n$ equal parts with $\frac{b-a}n<\delta$), so this is
+\cref{integral:thm:criterion}.
 
-\emph{Step 1: a good partition.} Choose $P_0$ with
-$\Usum(f,P_0)-\Lsum(f,P_0)<\frac\eps2$;
-say $P_0$ has $N$ points. Let $\delta=\frac\eps{8MN}$ (if $M=0$, $f=0$ and there
-is
-nothing to prove).
+\emph{($\Rightarrow$)} Let $\eps>0$.
 
-\emph{Step 2: compare with the refinement.} Let $P$ have mesh $<\delta$, and
-$Q=P\cup P_0$. Only the subintervals of $P$ that contain a point of $P_0$ in
-their
-interior are split in $Q$, and there are at most $N$ of them. Splitting an
-interval $J$ changes its contribution to the upper sum by
-$\sup_Jf\cdot\abs
-J-\sum_j\sup_{J_j}f\cdot\abs{J_j}=\sum_j(\sup_Jf-\sup_{J_j}f)\abs{J_j}\le2M\abs
-J<2M\delta$. Hence
-$\Usum(f,P)-\Usum(f,Q)<2MN\delta$, and likewise
-$\Lsum(f,Q)-\Lsum(f,P)<2MN\delta$.
+\emph{Step 1: a good partition.} By \cref{integral:thm:criterion} choose
+$P_0$ with $\Usum(f,P_0)-\Lsum(f,P_0)<\frac\eps2$; say $P_0$ has $N$ points.
+Let $\delta=\frac\eps{8MN}$ (if $M=0$, then $f=0$ and there is nothing to
+prove).
 
-\emph{Step 3: conclude.} Using
-$\Usum(f,Q)-\Lsum(f,Q)\le\Usum(f,P_0)-\Lsum(f,P_0)$,
+\emph{Step 2: compare $P$ with a refinement.} Let $P$ be any partition of
+mesh $<\delta$, and $Q=P\cup P_0$. A subinterval of $P$ whose interior
+contains no point of $P_0$ is also a subinterval of $Q$, and contributes the
+same term to $\Usum(f,P)$ and to $\Usum(f,Q)$. Each point of $P_0$ lies in
+the interior of at most one subinterval of $P$; so at most $N$ subintervals
+$J$ of $P$ are cut by $Q$ into smaller pieces $J_1,\dots,J_r$, with
+$\abs{J_1}+\dots+\abs{J_r}=\abs J$. For such a $J$, its term in
+$\Usum(f,P)$ minus the terms of its pieces in $\Usum(f,Q)$ is
 \[
-  \Usum(f,P)-\Lsum(f,P)<\Usum(f,Q)-\Lsum(f,Q)+4MN\delta<\frac\eps2+\frac\eps2=\eps.
+  \sup_Jf\cdot\abs J-\sum_{j=1}^r\sup_{J_j}f\cdot\abs{J_j}
+  =\sum_{j=1}^r\Bigl(\sup_Jf-\sup_{J_j}f\Bigr)\abs{J_j}
+  \le2M\sum_{j=1}^r\abs{J_j}=2M\abs J<2M\delta,
 \]
-Both $S(f,P,t)$ and $\int_a^bf$ lie in $[\Lsum(f,P),\Usum(f,P)]$, so they differ
-by less
-than $\eps$.
+because both suprema lie in $[-M,M]$. Summing over the at most $N$ such
+$J$, and arguing in the same way for the lower sums,
+\[
+  0\le\Usum(f,P)-\Usum(f,Q)<2MN\delta,\qquad
+  0\le\Lsum(f,Q)-\Lsum(f,P)<2MN\delta .
+\]
+\emph{Step 3: conclude.} As $Q$ refines $P_0$,
+$\Usum(f,Q)-\Lsum(f,Q)\le\Usum(f,P_0)-\Lsum(f,P_0)<\frac\eps2$
+(\cref{integral:lem:refinement}). Hence
+\begin{align*}
+  \Usum(f,P)-\Lsum(f,P)
+  &=\bigl(\Usum(f,P)-\Usum(f,Q)\bigr)+\bigl(\Usum(f,Q)-\Lsum(f,Q)\bigr)
+    +\bigl(\Lsum(f,Q)-\Lsum(f,P)\bigr)\\
+  &<2MN\delta+\frac\eps2+2MN\delta=\frac\eps2+4MN\cdot\frac\eps{8MN}=\eps.
+\end{align*}
+\emph{Step 4: Riemann sums.} For a tagged partition, $m_k\le f(t_k)\le M_k$
+gives $\Lsum(f,P)\le S(f,P,t)\le\Usum(f,P)$; and
+$\Lsum(f,P)\le\int_a^bf\le\Usum(f,P)$. If the mesh is $<\delta$, the two
+numbers $S(f,P,t)$ and $\int_a^bf$ lie in an interval of length $<\eps$, so
+they differ by less than $\eps$.
 \end{proof}
+
+In terms of sequences: \emph{if $f\in\Riem[a,b]$ and $(P_n,t^{(n)})$ are
+tagged partitions whose meshes tend to $0$, then
+$S(f,P_n,t^{(n)})\to\int_a^bf$}. The most used case is the partition into $n$
+equal parts with the right endpoints as tags:
+\begin{equation}
+\label{integral:eq:riemann-sum-limit}
+  \lim_{n\to\infty}\frac{b-a}n\sum_{k=1}^nf\Bigl(a+k\,\frac{b-a}n\Bigr)
+  =\int_a^bf\qquad(f\in\Riem[a,b]).
+\end{equation}
+For instance $\frac1n\sum_{k=1}^n\bigl(\frac kn\bigr)^2\to\int_0^1x^2\dd
+x=\frac13$.
+
+\begin{pitfall}
+Formula \eqref{integral:eq:riemann-sum-limit} assumes that $f$ is
+integrable; the convergence of the Riemann sums for \emph{one} choice of
+tags proves nothing. For Dirichlet's function $D$ on $[0,1]$, the sums with
+tags $\frac kn$ are all equal to $1$, and the sums with irrational tags are
+all equal to $0$; both sequences converge, and $D$ is not integrable
+(\cref{integral:ex:dirichlet}). The theorem requires \emph{all} tagged
+partitions of small mesh to give nearly the same sum.
+\end{pitfall}
 
 \begin{definition}[Improper integrals]
 \label{integral:def:improper}
@@ -729,17 +996,37 @@ on $(a,b]$ and $(\alpha,\beta)$.
 
 \begin{example}[Powers]
 \label{integral:ex:powers}
-For rational $p\ne1$, $\int_1^c x^{-p}\dd x=\frac{c^{1-p}-1}{1-p}$ by
-\cref{integral:thm:ftc1} and \cref{derivative:prop:rational-powers}. For
-rational $r=\frac mq>0$ ($m,q\in\N$), $c^r\to\infty$ as $c\to\infty$ and
-$c^r\to0$ as $c\to0^+$: for $c\ge1$, $c^r=(c^{1/q})^m\ge c^{1/q}>M$ once
-$c>M^q$, and for $0<c<1$, $c^r\le c^{1/q}<\eps$ once $c<\eps^q$. So the
-improper integral of $x^{-p}$ on $[1,\infty)$ converges if and only if
-$p>1$, and then $\int_1^\infty x^{-p}\dd x=\frac1{p-1}$. Similarly, for $0<p<1$
-the improper integral of $x^{-p}$ on $(0,1]$ converges, with
-$\int_0^1x^{-p}\dd x=\frac1{1-p}$, and for $p>1$ it diverges; for $p\le0$ the
-integrand is bounded and the integral is an ordinary one. (For $p=1$ both
-diverge; see \cref{ch:elementary}, where $\int_1^c\frac{\dd x}x=\log c$.)
+Let $p\ne1$ be rational. On $(0,\infty)$ the function $\frac{x^{1-p}}{1-p}$
+has derivative $x^{-p}$ (\cref{derivative:prop:rational-powers}), which is
+continuous. By \cref{integral:thm:ftc1}, for $c>0$,
+\[
+  \int_1^cx^{-p}\dd x=\Bigl[\frac{x^{1-p}}{1-p}\Bigr]_1^c
+  =\frac{c^{1-p}-1}{1-p}.
+\]
+We need the limits of powers: for rational $r=\frac mq>0$ ($m,q\in\N$),
+$c^r\to\infty$ as $c\to\infty$ and $c^r\to0$ as $c\to0^+$. Indeed, for
+$c\ge1$, $c^r=(c^{1/q})^m\ge c^{1/q}>M$ once $c>M^q$; and for $0<c<1$,
+$c^r\le c^{1/q}<\eps$ once $c<\eps^q$.
+
+\emph{On $[1,\infty)$.} If $p>1$, then $c^{1-p}=\frac1{c^{p-1}}\to0$ as
+$c\to\infty$, so $\int_1^cx^{-p}\dd x\to\frac{0-1}{1-p}=\frac1{p-1}$: the
+improper integral converges, and $\int_1^\infty x^{-p}\dd x=\frac1{p-1}$. If
+$p<1$, then $c^{1-p}\to\infty$ and the improper integral diverges.
+
+\emph{On $(0,1]$.} For $0<c\le1$,
+$\int_c^1x^{-p}\dd x=\frac{1-c^{1-p}}{1-p}$. If $0<p<1$, then $c^{1-p}\to0$
+as $c\to0^+$: the improper integral converges, and
+$\int_0^1x^{-p}\dd x=\frac1{1-p}$. If $p>1$, then
+$c^{1-p}=\frac1{c^{p-1}}\to\infty$, and it diverges. For $p\le0$ the
+integrand is bounded and the integral is an ordinary one.
+
+So the two ends pull in opposite directions: near $\infty$ the function
+$x^{-p}$ must decay fast enough ($p>1$), near $0$ it must not blow up too
+fast ($p<1$). For instance $\int_1^\infty\frac{\dd x}{x^2}=1$ and
+$\int_0^1\frac{\dd x}{\sqrt x}=2$, while the improper integrals of
+$\frac1{\sqrt x}$ on $[1,\infty)$ and of $\frac1{x^2}$ on $(0,1]$ diverge.
+(For $p=1$ both diverge; see \cref{ch:elementary}, where
+$\int_1^c\frac{\dd x}x=\log c$.)
 \end{example}
 
 \begin{theorem}[Integral test]
@@ -751,11 +1038,32 @@ $\int_1^{N+1}f\le\sum_{n=1}^Nf(n)\le f(1)+\int_1^Nf$.
 \end{theorem}
 
 \begin{proof}
-$f$ is integrable on bounded intervals (\cref{integral:thm:monotone}). For
-$k\le x\le k+1$, $f(k+1)\le f(x)\le f(k)$, so $f(k+1)\le\int_k^{k+1}f\le f(k)$
-(\cref{integral:fig:integral-test}). Summing over $k$ gives the inequalities.
-Both the partial sums and $c\mapsto\int_1^cf$ increase, so each converges if and
-only if it is bounded, and the inequalities transfer boundedness.
+The function $f$ is monotone, hence integrable on every bounded interval
+$[1,c]$ (\cref{integral:thm:monotone}).
+
+\emph{Step 1: one unit interval.} Let $k\in\N$. For $k\le x\le k+1$,
+$f(k+1)\le f(x)\le f(k)$, because $f$ is decreasing. Integrating over
+$[k,k+1]$, an interval of length $1$
+(\cref{integral:thm:properties}(ii)),
+\[
+  f(k+1)\le\int_k^{k+1}f\le f(k)
+\]
+(\cref{integral:fig:integral-test}).
+
+\emph{Step 2: sum.} Adding the right-hand inequalities for $k=1,\dots,N$ and
+using additivity, $\int_1^{N+1}f\le\sum_{k=1}^Nf(k)$. Adding the left-hand
+inequalities for $k=1,\dots,N-1$,
+$\sum_{n=2}^Nf(n)=\sum_{k=1}^{N-1}f(k+1)\le\int_1^Nf$; adding $f(1)$ gives
+$\sum_{n=1}^Nf(n)\le f(1)+\int_1^Nf$.
+
+\emph{Step 3: convergence.} As $f\ge0$, the partial sums
+$s_N=\sum_{n=1}^Nf(n)$ increase with $N$ and $c\mapsto\int_1^cf$ increases
+with $c$; so each converges if and only if it is bounded
+(\cref{sequences:thm:monotone,continuity:prop:monotone-ends}). If the
+improper integral converges, then $s_N\le f(1)+\int_1^Nf\le
+f(1)+\int_1^\infty f$ for all $N$: the partial sums are bounded. If the
+series converges, with sum $S$, then for $c\ge1$ and an integer $N\ge c$,
+$\int_1^cf\le\int_1^{N+1}f\le s_N\le S$: the integrals are bounded.
 \end{proof}
 
 \begin{figure}[ht]
@@ -789,6 +1097,16 @@ $[k,k+1]$ lies between $f(k+1)$ (blue) and $f(k)$ (red outline).}
 \label{integral:fig:integral-test}
 \end{figure}
 
+For example, $f(x)=x^{-p}$ with rational $p>0$ is decreasing, so
+$\sum\frac1{n^p}$ converges if and only if the improper integral of
+$x^{-p}$ on $[1,\infty)$ does, that is, if and only if $p>1$
+(\cref{integral:ex:powers}); this agrees with \cref{series:cor:p-series}.
+For $p=2$ the inequalities give
+$\sum_{n=1}^N\frac1{n^2}\le1+\int_1^N\frac{\dd x}{x^2}=1+\bigl(1-\frac1N\bigr)
+<2$. The test compares the series with the integral; it does not say that
+they are equal: here $\int_1^\infty\frac{\dd x}{x^2}=1$, while the sum of the
+series lies between $1$ and $2$.
+
 \begin{mlthread}[Expectations and numerical integration]
 An expectation $\mathbb E[g(X)]=\int g(x)p(x)\dd x$ is an integral, and
 computing
@@ -819,6 +1137,15 @@ intervals $J_1,J_2,\dots$ (some of them possibly empty) covering $A$ with
 $\sum_{n=1}^\infty\abs{J_n}<\eps$.
 \end{definition}
 
+\begin{intuition}
+A set of measure zero can be covered by intervals whose total length is as
+small as we please. Countably many intervals are allowed, and this is what
+makes every countable set negligible, however it is spread out. For
+example a one-point set $\{x\}$ has measure zero: take
+$J_1=(x-\frac\eps4,x+\frac\eps4)$, of length $\frac\eps2<\eps$, and all
+other $J_n$ empty.
+\end{intuition}
+
 \begin{proposition}[Sets of measure zero]
 \label{integral:prop:measure-zero}
 Every subset of a set of measure zero has measure zero. Countable sets have
@@ -840,8 +1167,12 @@ countable set, whose sum is the sum of the block sums
 by \cref{series:thm:enumeration} this is the total length along any enumeration
 of the intervals.
 
-\emph{Countable sets.} A point is covered by one interval of length $<\eps$; use
-the union statement.
+\emph{Countable sets.} A one-point set has measure zero (cover it by one
+interval of length $\frac\eps2$), and a countable set is a countable union of
+one-point sets; use the union statement. Explicitly, for
+$A=\{x_1,x_2,\dots\}$ the intervals
+$J_n=(x_n-\frac\eps{2^{n+2}},x_n+\frac\eps{2^{n+2}})$ have lengths
+$\frac\eps{2^{n+1}}$, of sum $\frac\eps2<\eps$.
 
 \emph{Cantor set.} Let $\eps>0$. Since $(\frac23)^n\to0$
 (\cref{sequences:prop:standard}), choose $n$ with $(\frac23)^n<\frac\eps2$.
@@ -851,6 +1182,17 @@ $\eta=\frac\eps{2^{n+3}}$. The open intervals $(u_i-\eta,v_i+\eta)$,
 $i=1,\dots,2^n$ (followed by empty intervals), cover $C$, and their total
 length is $2^n(3^{-n}+2\eta)=(\frac23)^n+\frac\eps4<\eps$.
 \end{proof}
+
+\begin{pitfall}
+Measure zero is a notion of smallness different from those of
+\cref{ch:topology}. The set $\Q\cap[0,1]$ is dense in $[0,1]$, and it has
+measure zero: the intervals $J_n$ around the rationals $q_n$, of lengths
+$\frac\eps{2^{n+1}}$, cover every rational of $[0,1]$, and yet they are far
+from covering $[0,1]$, which does not have measure zero
+(\cref{integral:exr:interval-measure}). The Cantor set is uncountable, and
+it has measure zero. So ``measure zero'' implies neither ``countable'' nor
+``nowhere dense'', and a dense set can have measure zero.
+\end{pitfall}
 
 \begin{theorem}[Lebesgue's criterion]
 \label{integral:thm:lebesgue}
@@ -866,48 +1208,109 @@ and, $[a,b]$ being closed, $D_\alpha=\{x\in[a,b]:\osc_f(x)\ge\alpha\}$ is
 closed (\cref{continuity:prop:oscillation}); it is bounded, hence
 compact. The set of discontinuities is $D=\bigcup_{n\ge1}D_{1/n}$.
 
-\emph{($\Rightarrow$)} By \cref{integral:prop:measure-zero} it suffices to show
-that each $D_\alpha$ has measure zero. Let $\eps>0$, and choose $P$ with
-$\Usum(f,P)-\Lsum(f,P)<\frac{\alpha\eps}2$.
+\emph{($\Rightarrow$)} Let $f$ be integrable. By
+\cref{integral:prop:measure-zero} (countable unions) it suffices to show
+that each $D_\alpha$, $\alpha>0$, has measure zero. Let $\eps>0$, and choose a
+partition $P=\{x_0,\dots,x_n\}$ with
+$\Usum(f,P)-\Lsum(f,P)<\frac{\alpha\eps}2$ (\cref{integral:thm:criterion}).
 
-\emph{Step 1: bad subintervals are short.} If a point of $D_\alpha$ lies in the
-interior of $I_k$, then $I_k$ contains points where $f$ differs by values
-arbitrarily close to $\osc_f\ge\alpha$, so $M_k-m_k\ge\alpha$
-(\cref{integral:lem:oscillation}).
-Summing over such $k$: $\alpha\sum\Delta x_k\le\Usum-\Lsum<\frac{\alpha\eps}2$,
-so these subintervals
-have total length $<\frac\eps2$.
+\emph{Step 1: bad subintervals are short.} Call $I_k$ \emph{bad} if its
+interior $(x_{k-1},x_k)$ contains a point of $D_\alpha$. For a bad $I_k$ we
+have $M_k-m_k\ge\alpha$: let $x\in D_\alpha\cap(x_{k-1},x_k)$ and choose
+$\delta>0$ with $\ball x\delta\subseteq I_k$; then, by
+\cref{continuity:def:oscillation,integral:lem:oscillation},
+\[
+  \alpha\le\osc_f(x)\le\sup\{\abs{f(u)-f(v)}:u,v\in\ball x\delta\}
+  \le\sup\{\abs{f(u)-f(v)}:u,v\in I_k\}=M_k-m_k .
+\]
+Summing over the bad $k$ only,
+\[
+  \alpha\sum_{k\text{ bad}}\Delta x_k\le\sum_{k\text{ bad}}(M_k-m_k)\Delta x_k
+  \le\Usum(f,P)-\Lsum(f,P)<\frac{\alpha\eps}2,
+\]
+so the bad subintervals have total length $<\frac\eps2$.
 
-\emph{Step 2: cover.} The rest of $D_\alpha$ consists of partition points,
-finitely many, covered by intervals of total length $<\frac\eps4$. Enlarging the
-bad closed subintervals of Step~1 to open intervals of total length
-$<\frac{3\eps}4$,
-we cover $D_\alpha$ with total length $<\eps$.
+\emph{Step 2: cover.} A point of $D_\alpha$ lies in the interior
+$(x_{k-1},x_k)$ of a bad subinterval, or it is one of the $n+1$ points of
+$P$. So $D_\alpha$ is covered by the open intervals $(x_{k-1},x_k)$ for the
+bad $k$, of total length $<\frac\eps2$, together with the open intervals
+$(x_j-\eta,x_j+\eta)$, $j=0,\dots,n$, where $\eta=\frac\eps{8(n+1)}$, of
+total length $2\eta(n+1)=\frac\eps4$. The total length is
+$<\frac\eps2+\frac\eps4<\eps$. So $D_\alpha$ has measure zero.
 
-\emph{($\Leftarrow$)} Let $\abs f\le M$ with $M>0$ (enlarge $M$ if needed),
-$\eps>0$, and $\alpha=\frac\eps{4(b-a)}$.
+\emph{($\Leftarrow$)} Suppose $D$ has measure zero. Let $\abs f\le M$ with
+$M>0$ (enlarge $M$ if needed), $\eps>0$, and $\alpha=\frac\eps{4(b-a)}$. We
+construct a partition $P$ with $\Usum(f,P)-\Lsum(f,P)<\eps$
+(\cref{integral:fig:lebesgue}).
 
-\emph{Step 1: cover the bad set.} $D_\alpha\subseteq D$ has measure zero, so it
-is covered
-by open intervals of total length $<\frac\eps{4M}$. Since $D_\alpha$ is compact,
-finitely many suffice (Heine--Borel); let $G$ be their union.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.25]
+  \draw[very thick,blue!70!black] (0,0) -- (11,0);
+  \foreach \u/\v in {1.6/2.5,4.9/5.5,7.0/8.3}{
+    \draw[white,line width=3pt] (\u,0) -- (\v,0);
+    \draw[very thick,red!70!black] (\u,0) -- (\v,0);
+    \draw[red!70!black,fill=white] (\u,0) circle (1.8pt);
+    \draw[red!70!black,fill=white] (\v,0) circle (1.8pt);}
+  \foreach \x in {1.9,2.05,2.3,5.2,7.3,7.6,7.65,8.0}{
+    \fill[red!70!black] (\x,0.28) circle (1.2pt);}
+  \foreach \x in {0,0.4,0.8,1.2,2.9,3.3,3.7,4.1,4.5,5.9,6.3,6.7,8.7,9.1,9.5,
+    9.9,10.3,10.7,11}{
+    \draw[blue!70!black] (\x,-0.12) -- (\x,0.12);}
+  \node[below=4pt] at (0,0) {$a$};
+  \node[below=4pt] at (11,0) {$b$};
+  \node[red!70!black,above] at (4.7,0.45) {points of $D_\alpha$};
+  \draw[red!70!black,->] (3.8,0.62) -- (2.4,0.34);
+  \draw[red!70!black,->] (5.05,0.5) -- (5.18,0.36);
+  \draw[red!70!black,->] (5.6,0.62) -- (7.2,0.34);
+  \node[red!70!black,below=5pt] at (2.05,0) {$J_1$};
+  \node[red!70!black,below=5pt] at (5.2,0) {$J_2$};
+  \node[red!70!black,below=5pt] at (7.65,0) {$J_3$};
+  \draw[decorate,decoration={brace,amplitude=4pt,mirror}]
+    (8.7,-0.3) -- (9.1,-0.3) node[midway,below=4pt] {$<\delta$};
+\end{tikzpicture}
+\caption{The partition in the proof of \cref{integral:thm:lebesgue}
+($\Leftarrow$). The points of $D_\alpha$ (red dots, drawn above the axis)
+are covered by finitely many open intervals $J_i$ (red) of small total
+length; there $f$ may oscillate by as much as $2M$. The rest of $[a,b]$
+(blue) is cut into pieces of length $<\delta$ (blue ticks), on each of which
+$f$ oscillates by at most $\alpha$.}
+\label{integral:fig:lebesgue}
+\end{figure}
 
-\emph{Step 2: the good set.} $K=[a,b]\setminus G$ is a finite union of closed
-intervals
-on which $\osc_f<\alpha$. For each $x\in K$ choose $\delta_x>0$ such that any
-two values of
-$f$ on $\ball x{\delta_x}\cap[a,b]$ differ by less than $\alpha$. Cover $K$ by
-the balls
-$\ball x{\delta_x/2}$, extract a finite subcover with centres $x_1,\dots,x_m$,
-and let
-$\delta=\min_i\frac{\delta_{x_i}}2$. Then any interval $J\subseteq K$ of length
-$<\delta$ meets some
-$\ball{x_i}{\delta_{x_i}/2}$ and lies inside $\ball{x_i}{\delta_{x_i}}$, so
-$\sup_Jf-\inf_Jf\le\alpha$.
+\emph{Step 1: cover the bad set.} The set $D_\alpha\subseteq D$ has measure
+zero, so it is covered by open intervals of total length $<\frac\eps{4M}$.
+Since $D_\alpha$ is compact, finitely many of them, $J_1,\dots,J_p$, already
+cover $D_\alpha$ (\cref{topology:thm:heine-borel}); let
+$G=J_1\cup\dots\cup J_p$.
 
-\emph{Step 3: the partition.} Let $P$ consist of $a$, $b$, the endpoints of the
-intervals of $G$ that lie in $[a,b]$, and enough further points to cut $K$ into
-pieces of length $<\delta$. The interior $(x_{k-1},x_k)$ of each $I_k$
+\emph{Step 2: the good set.} The set $K=[a,b]\setminus G$ is closed and
+bounded, hence compact, and it contains no point of $D_\alpha$: so
+$\osc_f(x)<\alpha$ for every $x\in K$. As the oscillation is an infimum
+over $\delta$ (\cref{continuity:def:oscillation}), for each $x\in K$ there
+is $\delta_x>0$ such that any two values of $f$ on
+$\ball x{\delta_x}\cap[a,b]$ differ by less than $\alpha$. The intervals
+$\ball x{\delta_x/2}$, $x\in K$, form an open cover of $K$; extract a
+finite subcover, with centres $x_1,\dots,x_m$
+(\cref{topology:thm:heine-borel}), and let
+$\delta=\min_i\frac{\delta_{x_i}}2$. (If $K$ is empty, take $\delta=1$.)
+
+\emph{Claim: if $J\subseteq[a,b]$ is an interval of length $<\delta$ that
+contains a point of $K$, then $\sup_Jf-\inf_Jf\le\alpha$.} Let $y\in J\cap
+K$. Then $y\in\ball{x_i}{\delta_{x_i}/2}$ for some $i$, and every $z\in J$
+satisfies
+\[
+  \abs{z-x_i}\le\abs{z-y}+\abs{y-x_i}<\delta+\frac{\delta_{x_i}}2
+  \le\delta_{x_i}.
+\]
+So $J\subseteq\ball{x_i}{\delta_{x_i}}\cap[a,b]$, any two values of $f$ on
+$J$ differ by less than $\alpha$, and $\sup_Jf-\inf_Jf\le\alpha$ by
+\cref{integral:lem:oscillation}.
+
+\emph{Step 3: the partition.} Let $P$ consist of $a$, $b$, the endpoints of
+the intervals $J_1,\dots,J_p$ that lie in $[a,b]$, and enough further points
+to make the mesh of $P$ smaller than $\delta$. The interior
+$(x_{k-1},x_k)$ of each $I_k$
 contains no point of $P$, in particular no end point of a covering
 interval. So either it meets no covering interval, and then it lies in
 $K$, hence so does $I_k$ ($K$ is closed); or it meets a covering interval

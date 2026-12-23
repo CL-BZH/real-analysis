@@ -154,6 +154,21 @@ $\bigl|\frac{F(x)-F(c)}{x-c}-f(c)\bigr|
 $\abs{f(t)-f(c)}<\eps$ for $\abs{t-c}<\delta$ and $0<\abs{x-c} <\delta$.
 \end{essproof}
 
+\begin{esspitfall}
+\begin{tight}
+  \item If $f$ is integrable on $[a,b]$, so is $\abs f$
+        (\bk{integral:thm:properties}), but not conversely: $f=1$ on
+        $\Q\cap[0,1]$ and $f=-1$ on the irrationals of $[0,1]$ is not
+        integrable, although $\abs f=1$ is. And the integral of a product is
+        not the product of the integrals: $\int_0^1x\cdot x\dd x=\frac13$,
+        but $\int_0^1x\dd x\cdot\int_0^1x\dd x=\frac14$.
+  \item For $f$ integrable on $[a,b]$, $F(x)=\int_a^xf$ is differentiable
+        with $F'(c)=f(c)$ where $f$ is continuous
+        (\bk{integral:thm:ftc2}), not necessarily elsewhere: for $f=\sgn$
+        on $[-1,1]$, $F(x)=\abs x-1$ is not differentiable at $0$.
+\end{tight}
+\end{esspitfall}
+
 \begin{essthm}[3]{Integration by parts and substitution}{integral:cor:parts}
 Let $a<b$. If $u,v$ are differentiable on $[a,b]$ with $u',v'$ continuous,
 then $\int_a^buv'=u(b)v(b)-u(a)v(a)-\int_a^bu'v$. If $\varphi$ is
