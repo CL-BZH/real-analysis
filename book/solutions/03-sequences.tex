@@ -115,9 +115,12 @@ $x_n=\frac{n!}{n^n}$,
 \]
 by Example~\ref*{book-sequences:ex:e} (where $e\ge2$). Part (a) applies to both.
 
-(c) Choose $q$ with $1<q<L$, and $N$ with $\frac{x_{n+1}}{x_n}>q$ for $n\ge N$. Then
+(c) Choose $q$ with $1<q<L$, and, with tolerance $L-q$, $N$ with
+$\frac{x_{n+1}}{x_n}>q$ for $n\ge N$. By induction,
 $x_n\ge x_Nq^{n-N}$ for $n\ge N$. By Bernoulli's inequality
-$q^{n-N}\ge1+(n-N)(q-1)$, which exceeds any given $M$ for large $n$. So
+$q^{n-N}\ge1+(n-N)(q-1)$. Given $M\in\R$, the Archimedean property gives
+$N'\ge N$ with $x_N(N'-N)(q-1)>M$; for $n\ge N'$,
+$x_n\ge x_N\bigl(1+(n-N)(q-1)\bigr)>x_N(N'-N)(q-1)>M$. So
 $x_n\to\infty$.
 
 % ---------------------------------------------------------------------

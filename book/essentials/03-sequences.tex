@@ -194,7 +194,8 @@ but the sequence is $1,2,1,2,\dots$ and diverges.
 For natural numbers $n_1<n_2<\cdots$, the sequence $(x_{n_k})_{k\ge1}$ is a
 subsequence of $(x_n)$. If $x_n\to x$, every subsequence converges to $x$
 (\bk{sequences:prop:subsequence}), because $n_k\ge k$. So two subsequences
-with different limits prove divergence, as for $(-1)^n$.
+with different limits prove divergence, as for $(-1)^n$. In the other
+direction, if $x_{2n}\to L$ and $x_{2n-1}\to L$, then $x_n\to L$.
 \end{essdef}
 
 \begin{essthm}[3]{Bolzano--Weierstrass}{sequences:thm:bw}
@@ -227,6 +228,9 @@ For a bounded sequence $(x_n)$: $\liminf x_n\le\limsup x_n$; some subsequence
 converges to $\limsup x_n$, and every convergent subsequence has a limit
 $\le\limsup x_n$ (likewise for $\liminf$ with $\ge$); and $(x_n)$ converges if
 and only if $\liminf x_n=\limsup x_n$, the limit being this common value.
+The form used in the convergence tests: for every $\eps>0$,
+$x_n<\limsup x_n+\eps$ for all $n$ from some index on, and
+$x_n>\limsup x_n-\eps$ for infinitely many $n$.
 For $x_n\ge0$ and $c>0$, $\limsup cx_n=c\limsup x_n$ in $[0,\infty]$
 (\bk{sequences:lem:limsup-scaling}).
 \end{essthm}
