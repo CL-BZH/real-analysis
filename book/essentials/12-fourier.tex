@@ -33,8 +33,7 @@ partial sums $S_Nf(x)=\frac{a_0}2+\sum_{n=1}^N(a_n\cos nx+b_n\sin nx)$. An
 even $f$ has $b_n=0$, an odd one $a_n=0$ (\bk{fourier:cor:parity}); we
 write $f\sim\frac{a_0}2+\sum_{n\ge1}(a_n\cos nx+b_n\sin nx)$, with no claim of
 convergence. The
-formulas are forced: for a trigonometric polynomial $T=\frac{c_0}2+\sum_{n\le
-N}(c_n\cos nx+d_n\sin nx)$, orthogonality gives back $c_n$ and $d_n$ as its
+formulas are forced: for a trigonometric polynomial $T=\frac{c_0}2+\sum_{n=1}^N(c_n\cos nx+d_n\sin nx)$, orthogonality gives back $c_n$ and $d_n$ as its
 coefficients.
 \end{essdef}
 
@@ -52,17 +51,17 @@ $2\pi$ for $N=160$): the Gibbs phenomenon.
 Let $f\colon\R\to\R$ be $2\pi$-periodic and Riemann integrable on
 $[-\pi,\pi]$, with Fourier coefficients $a_n,b_n$ and partial sums $S_Nf$
 (\bk{fourier:def:series}), $\norm f_2=(\int_{-\pi}^\pi f^2)^{1/2}$, and
-$T=\frac{c_0}2+\sum_{n\le N}(c_n\cos nx+d_n\sin nx)$ a trigonometric
+$T=\frac{c_0}2+\sum_{n=1}^N(c_n\cos nx+d_n\sin nx)$ a trigonometric
 polynomial of degree $\le N$. Then $\frac1\pi\norm{f-T}_2^2=\frac1\pi\norm
-f_2^2-(\frac{a_0^2}2+\sum_{n\le
-N}(a_n^2+b_n^2))+(\frac{(c_0-a_0)^2}2+\sum_{n\le N}((c_n-
+f_2^2-(\frac{a_0^2}2+\sum_{n=1}^N(a_n^2+b_n^2))+(\frac{(c_0-a_0)^2}2+\sum_{n=1}^N((c_n-
 a_n)^2+(d_n-b_n)^2))$. So $S_Nf$ is the unique closest one, and
-$\frac{a_0^2}2+ \sum_{n\ge1}(a_n^2+b_n^2)\le\frac1\pi\int_{-\pi}^\pi f^2$
+$\frac{a_0^2}2+ \sum_{n=1}^\infty(a_n^2+b_n^2)\le\frac1\pi\int_{-\pi}^\pi f^2$
 (Bessel, \bk{fourier:cor:bessel}); in particular $a_n,b_n\to0$. In the
 language of linear algebra, $S_Nf$ is the orthogonal projection of $f$ on the
 trigonometric polynomials of degree $\le N$.
 \end{essthm}
 
+\needspace{8\baselineskip}
 \begin{essproof}[2]{Expand the square and complete squares}{fourier:thm:best}
 The setting is that of \bk{fourier:thm:best}. \emph{Step 1.}
 $\norm{f-T}_2^2=\int_{-\pi}^\pi f^2-2\int_{-\pi}^\pi fT+\int_{-\pi}^\pi T^2$.
@@ -110,13 +109,13 @@ K}2$ since $\sin\frac t2\ge\frac t\pi$; for $t\ge\delta$, $\sin\frac t2\ge
 3.} Riemann--Lebesgue makes the integral tend to $0$; the second is the same.
 \end{essproof}
 
-\begin{essex}[3]{$\sum\frac1{n^2}=\frac{\pi^2}6$}{fourier:ex:basel}
+\begin{essex}[3]{$\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$}{fourier:ex:basel}
 For $f(x)=\abs x$ on $[-\pi,\pi]$, extended $2\pi$-periodically, the Fourier
 coefficients (\bk{fourier:def:series}) are $b_n=0$, $a_0=\pi$,
 $a_n=-\frac4{\pi n^2}$ for odd $n$ and $0$ for even $n\ge2$. Dirichlet's
 theorem (\bk{fourier:thm:dirichlet}) at $x=0$ gives
-$\sum_k\frac1{(2k+1)^2}=\frac{\pi^2}8$, and then
-$\sum\frac1{n^2}=\frac43\cdot\frac{\pi^2}8=\frac{\pi^2}6$.
+$\sum_{k=0}^\infty\frac1{(2k+1)^2}=\frac{\pi^2}8$, and then
+$\sum_{n=1}^\infty\frac1{n^2}=\frac43\cdot\frac{\pi^2}8=\frac{\pi^2}6$.
 \end{essex}
 
 \begin{esspitfall}
@@ -129,6 +128,7 @@ of the Dirichlet kernel: $\int_{-\pi}^\pi\abs{D_N}\ge c\log N$
 (\exr{fourier:exr:lebesgue-constants}).
 \end{esspitfall}
 
+\needspace{14\baselineskip}
 \esssection{Ces\`aro means and Parseval}
 
 \begin{essdef}[2]{Ces\`aro means and Fej\'er kernel}{fourier:def:fejer}
@@ -173,7 +173,7 @@ Let $f\colon\R\to\R$ be $2\pi$-periodic and Riemann integrable on
 $[-\pi,\pi]$, with Fourier coefficients $a_n,b_n$ and partial sums $S_Nf$
 (\bk{fourier:def:series}), and $\norm g_2=(\int_{-\pi}^\pi g^2)^{1/2}$.
 Then $\norm{f-S_Nf}_2\to0$ and
-$\frac{a_0^2}2+\sum_{n\ge1}(a_n^2+b_n^2)=\frac1\pi\int_{-\pi}^\pi f^2$.
+$\frac{a_0^2}2+\sum_{n=1}^\infty(a_n^2+b_n^2)=\frac1\pi\int_{-\pi}^\pi f^2$.
 The continuous case comes first (\bk{fourier:thm:parseval}; there $S_Nf$ is
 closer than the Ces\`aro mean $\sigma_Nf$, which converges uniformly). The
 general case approximates $f$: for every $\eps>0$ there is a continuous
@@ -183,7 +183,7 @@ join the steps by short straight segments), and
 $\norm{f-S_Nf}_2\le\norm{f-S_Ng}_2$ because $S_Nf$ is the closest
 trigonometric polynomial of degree $\le N$ to $f$. The general case is the
 one used in practice: for the sawtooth (\bk{fourier:ex:sawtooth}), which is
-not continuous, it gives $\sum\frac1{n^2}=\frac{\pi^2}6$.
+not continuous, it gives $\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$.
 \end{essthm}
 
 \begin{esspitfall}
@@ -200,28 +200,30 @@ equal to $0$. Such an $f$ vanishes at every point where it is continuous
         coefficients involve the terms of the series.
   \item Compute the coefficients, using parity.
   \item Evaluate at a point where Dirichlet's theorem applies ($\abs x$ at $0$
-        gives $\sum\frac1{n^2}=\frac{\pi^2}6$), or apply Parseval ($\abs x$
-        gives $\sum\frac1{n^4}=\frac{\pi^4}{90}$, \exr{fourier:exr:zeta4}).
+        gives $\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$), or apply Parseval ($\abs x$
+        gives $\sum_{n=1}^\infty\frac1{n^4}=\frac{\pi^4}{90}$, \exr{fourier:exr:zeta4}).
 \end{steps}
 \end{essmethod}
 
+\needspace{25\baselineskip}
 \esssection{Exercises}
 
 \begin{essexercises}
 \begin{tight}
   \item \exr{fourier:exr:square}: the square wave, $\sgn$ on $(-\pi,\pi)$
         extended periodically, has the series
-        $\frac4\pi\sum\frac{\sin(2k+1)x}{2k+1}$, and
+        $\frac4\pi\sum_{k\ge0}\frac{\sin(2k+1)x}{2k+1}$, and
         $1-\frac13+\frac15-\cdots=\frac\pi4$ (\stars{3}).
-  \item \exr{fourier:exr:zeta4}: Parseval for $\abs x$ gives $\sum\frac1{n^4}=
+  \item \exr{fourier:exr:zeta4}: Parseval for $\abs x$ gives $\sum_{n=1}^\infty\frac1{n^4}=
         \frac{\pi^4}{90}$ (\stars{3}).
   \item \exr{fourier:exr:smoothness}: for $2\pi$-periodic $f$ of class $C^1$
         the coefficients are summable and the series converges uniformly to
         $f$; for $C^k$, $n^ka_n,n^kb_n\to0$ (\stars{3}).
   \item \exr{fourier:exr:parity}:
         $x^2\sim\frac{\pi^2}3+4\sum_{n\ge1}\frac{(-1)^n}{n^2}\cos nx$ on
-        $[-\pi,\pi]$, and $\sum\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}$; the
-        series of $\abs{\sin x}$ (\stars{2}).
+        $[-\pi,\pi]$, and $\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}$;
+        $\abs{\sin x}\sim\frac2\pi-\frac4\pi\sum_{k\ge1}\frac{\cos2kx}{4k^2-1}$
+        (\stars{2}).
   \item \exr{fourier:exr:lebesgue-constants}: $\int_{-\pi}^\pi\abs{D_N}\ge
         c\log N$ (\stars{1}).
   \item \exr{fourier:exr:weierstrass}: the Weierstrass approximation

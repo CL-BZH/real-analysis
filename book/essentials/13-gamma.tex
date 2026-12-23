@@ -93,10 +93,9 @@ $\frac\pi2=\lim_{n\to\infty}\prod_{k=1}^n\frac{(2k)^2}{(2k-1)(2k+1)}
 The setting is that of \bk{gamma:thm:wallis}. \emph{Step 1.}
 $I_n=\int_0^{\pi/2}\sin^nx\dd x$ has $I_0=\frac\pi2$, $I_1=1$ and
 $I_n=\frac{n-1}n I_{n-2}$ (by parts). \emph{Step 2.} So
-$I_{2n}=\frac\pi2\prod_{k\le n}\frac{2k-1}{2k}$ and $I_{2n+1}=\prod_{k\le
-n}\frac{2k}{2k+1}$. \emph{Step 3.} $I_{2n+1}\le I_{2n}\le I_{2n-1}=\frac{2n+1}
+$I_{2n}=\frac\pi2\prod_{k=1}^n\frac{2k-1}{2k}$ and $I_{2n+1}=\prod_{k=1}^n\frac{2k}{2k+1}$. \emph{Step 3.} $I_{2n+1}\le I_{2n}\le I_{2n-1}=\frac{2n+1}
 {2n}I_{2n+1}$, so $\frac{I_{2n}}{I_{2n+1}}\to1$. \emph{Step 4.} This ratio is
-$\frac\pi2\prod_{k\le n} \frac{(2k-1)(2k+1)}{(2k)^2}$.
+$\frac\pi2\prod_{k=1}^n \frac{(2k-1)(2k+1)}{(2k)^2}$.
 \end{essproof}
 
 \begin{essthm}[3]{Stirling's formula}{gamma:thm:stirling}
@@ -185,7 +184,8 @@ $f(x+1)=xf(x)$, and $\log f$ is convex, so $f=\Gamma$ by Bohr--Mollerup.
         $\Gamma(\frac72)= \frac{15}8\sqrt\pi$, and $\int_0^\infty e^{-s^2}\dd
         s=\frac{\sqrt\pi}2$ (\stars{3}).
   \item \exr{gamma:exr:product}: for $x>0$,
-        $\frac1{\Gamma(x)}=\lim_nx\,n^{-x}\prod_{k\le n}(1+\frac xk)$, and
-        $\Gamma(x)\Gamma(1-x)$ as a product (\stars{1}).
+        $\frac1{\Gamma(x)}=\lim_nx\,n^{-x}\prod_{k=1}^n(1+\frac xk)$; hence, for
+        $0<x<1$, $\Gamma(x)\Gamma(1-x)=\lim_n\frac1x\prod_{k=1}^n
+        (1-\frac{x^2}{k^2})^{-1}$ (\stars{1}).
 \end{tight}
 \end{essexercises}

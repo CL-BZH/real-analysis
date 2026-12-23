@@ -57,6 +57,7 @@ f_N(x)}+\abs{f_N(x)-f_N(c)}+\abs{f_N(c)-f(c)}<\eps$.
 \end{steps}
 \end{essmethod}
 
+\needspace{8\baselineskip}
 \begin{essthm}[2]{Dini's theorem}{function-series:thm:dini}
 Let $K\subseteq\R$ be compact, $f_n,f$ continuous on $K$, $f_n\to f$ pointwise
 on $K$, and $f_1\ge f_2\ge\cdots$ pointwise. Then $f_n\to f$ uniformly on $K$:
@@ -111,7 +112,7 @@ anything can happen.
 \begin{essthm}[3]{Term-by-term differentiation}{function-series:thm:power-derivative}
 If the power series $\sum_{n\ge0}a_nx^n$ has radius of convergence $R>0$ and
 $f$ is its sum on $(-R,R)$, the derived series $\sum na_nx^{n-1}$ has radius
-$R$, $f$ is differentiable on $(-R,R)$, and $f'(x)=\sum_{n\ge1}na_nx^{n-1}$.
+$R$, $f$ is differentiable on $(-R,R)$, and $f'(x)=\sum_{n=1}^\infty na_nx^{n-1}$.
 Hence $f$ is $C^\infty$ on $(-R,R)$ and $a_n=\frac{f^{(n)}(0)}{n!}$: the
 series is the Taylor series of its sum, and its coefficients are unique
 (\exr{function-series:exr:uniqueness}).
@@ -178,10 +179,11 @@ M{\eps\delta^2}$, independently of $x$.
 
 \begin{essthm}[1]{A continuous, nowhere differentiable function}{function-series:thm:nowhere}
 Let $\phi(x)$ be the distance from $x$ to the nearest even integer ($\abs x$ on
-$[-1,1]$, of period $2$). Then $g(x)=\sum_{n\ge0}(\frac34)^n\phi(4^nx)$ is
+$[-1,1]$, of period $2$). Then $g(x)=\sum_{n=0}^\infty(\frac34)^n\phi(4^nx)$ is
 continuous on $\R$ ($M$-test) and differentiable at no point.
 \end{essthm}
 
+\needspace{27\baselineskip}
 \esssection{Exercises}
 
 \begin{essexercises}
@@ -195,16 +197,18 @@ continuous on $\R$ ($M$-test) and differentiable at no point.
         uniformly; this fails for $f_n=g_n=x+\frac1n$ on $\R$ (\stars{2}).
   \item \exr{function-series:exr:dini}: each hypothesis of Dini's theorem
         is needed (\stars{2}).
-  \item \exr{function-series:exr:m-test}: continuity of $\sum\frac{x^n}{n^2}$
-        on $[-1,1]$, and continuity and differentiability of
-        $\sum\frac1{n^2+x^2}$ on $\R$ (\stars{3}).
+  \item \exr{function-series:exr:m-test}: the sum of $\sum_{n\ge1}\frac{x^n}{n^2}$
+        is continuous on $[-1,1]$, and the sum of $\sum_{n\ge1}\frac1{n^2+x^2}$
+        is continuous and differentiable on $\R$ (\stars{3}).
   \item \exr{function-series:exr:radii}: radii $1$, $\infty$, $0$, $2$ for
         $\sum nx^n$, $\sum\frac{x^n}{n!}$, $\sum n!x^n$,
         $\sum\frac{x^n}{n2^n}$, and $1$ for $\sum x^{n^2}$; $\sum nx^n$ and
         $\sum x^{n^2}$ diverge at $\pm1$, and $\sum\frac{x^n}{n2^n}$ diverges
         at $2$, converges at $-2$ (\stars{3}).
-  \item \exr{function-series:exr:arctan}: $T(x)=\sum\frac{(-1)^nx^{2n+1}}{2n+1}$
-        has radius $1$, $T'=\frac1{1+x^2}$, and converges at $1$; with
+  \item \exr{function-series:exr:arctan}: the series
+        $\sum_{n\ge0}\frac{(-1)^nx^{2n+1}}{2n+1}$ has radius $1$ and converges
+        at $1$, and its sum $T$ has $T'(x)=\frac1{1+x^2}$ on $(-1,1)$ and
+        $T(1)=\lim_{x\to1^-}T(x)$; with
         \bk{elementary:thm:arctan}, $\frac\pi4=1-\frac13+\frac15-\cdots$
         (\stars{2}).
   \item \exr{function-series:exr:uniqueness}: two power series with the same
@@ -216,7 +220,7 @@ continuous on $\R$ ($M$-test) and differentiable at no point.
   \item \exr{function-series:exr:arzela}: uniformly bounded, equi-Lipschitz
         sequences on $[a,b]$ have uniformly convergent subsequences (\stars{1}).
   \item \exr{function-series:exr:term-integration}: $\int_0^x\frac{\dd t}{1-t}=
-        \sum_{n\ge1}\frac{x^n}n$ for $\abs x<1$, by integrating term by term
+        \sum_{n=1}^\infty\frac{x^n}n$ for $\abs x<1$, by integrating term by term
         (\stars{2}).
 \end{tight}
 \end{essexercises}

@@ -17,7 +17,7 @@ $x\in\R$.
 \end{essdef}
 
 \begin{essthm}[3]{Properties of the exponential}{elementary:thm:exp}
-The series of the exponential $E(x)=\sum_{n\ge0}\frac{x^n}{n!}$ has radius
+The series $\sum_{n\ge0}\frac{x^n}{n!}$ that defines the exponential $E$ has radius
 $\infty$, and $E'=E$, $E(0)=1$, which determines $E$
 (\bk{derivative:prop:ode}). Moreover, for all $x,y\in\R$, $E(x+y)=E(x)E(y)$;
 $E>0$, $E(-x)= \frac1{E(x)}$, $E$ is strictly increasing and convex;
@@ -39,7 +39,7 @@ $\log\colon(0,\infty)\to\R$ is the inverse of $\exp$
 (\bk{elementary:def:log}). It is continuous, strictly increasing, concave,
 with $(\log x)'=\frac1x$; for $x,y>0$, $\log(xy)=\log x+\log y$,
 $\log\frac1x=-\log x$, $\log1=0$, $\log e=1$; $\log x=\int_1^x\frac{\dd t}t$;
-and for $-1<x\le1$, $\log(1+x)=\sum_{n\ge1} \frac{(-1)^{n+1}}nx^n$, so
+and for $-1<x\le1$, $\log(1+x)=\sum_{n=1}^\infty \frac{(-1)^{n+1}}nx^n$, so
 $1-\frac12+\frac13-\cdots=\log2$.
 \end{essthm}
 
@@ -59,10 +59,11 @@ $p>1$, and that on $(0,1]$ if and only if $p<1$
 For $x\in\R$, $\cosh x=\frac{e^x+e^{-x}}2$ and $\sinh x=\frac{e^x-e^{-x}}2$.
 \end{essdef}
 
+\needspace{9\baselineskip}
 \begin{essthm}[3]{Properties of the hyperbolic functions}{elementary:prop:hyperbolic}
 $\cosh$ is even and $\sinh$ is odd; $\cosh^2x-\sinh^2x=1$ and $\cosh x\ge1$;
-$\sinh'=\cosh$ and $\cosh'=\sinh$; $\cosh x=\sum_{n\ge0}\frac{x^{2n}}{(2n)!}$
-and $\sinh x=\sum_{n\ge0}\frac{x^{2n+1}}{(2n+1)!}$ for all $x\in\R$. $\sinh$
+$\sinh'=\cosh$ and $\cosh'=\sinh$; $\cosh x=\sum_{n=0}^\infty\frac{x^{2n}}{(2n)!}$
+and $\sinh x=\sum_{n=0}^\infty\frac{x^{2n+1}}{(2n+1)!}$ for all $x\in\R$. $\sinh$
 is a strictly increasing bijection of $\R$ onto $\R$, with inverse
 $\sinh^{-1}y=\log\bigl(y+\sqrt{y^2+1}\bigr)$ (solve $(e^x)^2-2ye^x-1=0$ for
 $e^x>0$) and $(\sinh^{-1})'(y)=\frac1{\sqrt{1+y^2}}$.
@@ -71,8 +72,8 @@ $e^x>0$) and $(\sinh^{-1})'(y)=\frac1{\sqrt{1+y^2}}$.
 \esssection{Trigonometric functions}
 
 \begin{essdef}[3]{Sine and cosine}{elementary:def:trig}
-For $x\in\R$, $\sin x=\sum_{n\ge0}\frac{(-1)^nx^{2n+1}}{(2n+1)!}$ and $\cos
-x=\sum_{n\ge0} \frac{(-1)^nx^{2n}}{(2n)!}$; and $\tan=\frac\sin\cos$ where
+For $x\in\R$, $\sin x=\sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{(2n+1)!}$ and $\cos
+x=\sum_{n=0}^\infty \frac{(-1)^nx^{2n}}{(2n)!}$; and $\tan=\frac\sin\cos$ where
 $\cos\ne0$.
 \end{essdef}
 
@@ -99,7 +100,7 @@ circle (\bk{elementary:rem:circle}).
 $\tan=\frac\sin\cos$ is a strictly increasing bijection from
 $(-\frac\pi2,\frac\pi2)$ onto $\R$, with $\tan'=1+\tan^2$; its inverse has
 $\arctan'x=\frac1{1+x^2}$, and $\arctan x=
-\sum_{n\ge0}\frac{(-1)^nx^{2n+1}}{2n+1}$ for $\abs x\le1$, so
+\sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{2n+1}$ for $\abs x\le1$, so
 $\frac\pi4=1-\frac13+\frac15-\cdots$.
 \end{essthm}
 
@@ -120,6 +121,7 @@ for some $C\ge0$; $f=o(g)$ if for every $\eps>0$, $\abs f\le\eps\abs g$ near
 $a$; $f\sim g$ if $f-g=o(g)$. We write $f=g+o(h)$ for $f-g=o(h)$.
 \end{essdef}
 
+\needspace{9\baselineskip}
 \begin{essthm}[3]{Comparison through quotients}{elementary:lem:quotient}
 Let $a\in\R\cup\{\pm\infty\}$ and $f,g$ be defined near $a$
 (\bk{elementary:def:landau}). If $g(x)\ne0$ near $a$, then, as $x\to a$,
@@ -179,6 +181,7 @@ differentiable at $x_0$ ($n\ge1$), then $f(x)=\sum_{k=0}^n
 \frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+o((x-x_0)^n)$ as $x\to x_0$.
 \end{essthm}
 
+\needspace{8\baselineskip}
 \begin{essproof}[2]{Induction with the mean value theorem}{elementary:thm:taylor-young}
 The setting is that of \bk{elementary:thm:taylor-young}.
 \emph{Step 1.} With $P_n$ the Taylor polynomial of $f$ at $x_0$, $R=f-P_n$ has
@@ -201,13 +204,8 @@ expresses it exactly, so that its sign can be read off
 \end{essthm}
 
 \begin{essthm}[3]{Standard expansions at $0$}{elementary:thm:standard-expansions}
-As $x\to0$, for every $n\ge0$ and every real $\alpha$: $e^x=\sum_{k\le
-n}\frac{x^k}{k!}+o(x^n)$; $\frac1{1-x}=\sum_{k\le n}x^k+o(x^n)$;
-$\log(1+x)=\sum_{k=1}^n\frac{(-1)^{k+1}x^k}k+o(x^n)$; $\sin x=\sum_{k\le
-n}\frac{(-1)^kx^{2k+1}}{(2k+1)!}+o(x^{2n+2})$; $\cos x=\sum_{k\le
-n}\frac{(-1)^kx^{2k}}{(2k)!}+o(x^{2n+1})$; $\arctan x=\sum_{k\le
-n}\frac{(-1)^kx^{2k+1}}{2k+1}+o(x^{2n+2})$; $(1+x)^\alpha=\sum_{k\le
-n}\binom\alpha kx^k+o(x^n)$ with $\binom\alpha k=\frac{\alpha(\alpha-1)
+As $x\to0$, for every $n\ge0$ and every real $\alpha$: $e^x=\sum_{k=0}^n\frac{x^k}{k!}+o(x^n)$; $\frac1{1-x}=\sum_{k=0}^nx^k+o(x^n)$;
+$\log(1+x)=\sum_{k=1}^n\frac{(-1)^{k+1}x^k}k+o(x^n)$; $\sin x=\sum_{k=0}^n\frac{(-1)^kx^{2k+1}}{(2k+1)!}+o(x^{2n+2})$; $\cos x=\sum_{k=0}^n\frac{(-1)^kx^{2k}}{(2k)!}+o(x^{2n+1})$; $\arctan x=\sum_{k=0}^n\frac{(-1)^kx^{2k+1}}{2k+1}+o(x^{2n+2})$; $(1+x)^\alpha=\sum_{k=0}^n\binom\alpha kx^k+o(x^n)$ with $\binom\alpha k=\frac{\alpha(\alpha-1)
 \cdots(\alpha-k+1)}{k!}$. A power series gives an expansion of every order,
 with error $O(x^{n+1})$, if its radius is positive
 (\bk{elementary:prop:series-expansion}).
@@ -245,6 +243,7 @@ $(1+\frac1n)^n=e(1-\frac1{2n}+o(\frac1n))$, so $e-(1+\frac1n)^n\sim\frac
 e{2n}$.
 \end{essex}
 
+\needspace{11\baselineskip}
 \begin{essthm}[3]{Comparison by equivalents}{elementary:thm:equivalent-tests}
 Let $(a_n)$, $(b_n)$ be real sequences with $b_n\ge0$ for large $n$. If
 $a_n=O(b_n)$ and $\sum b_n$ converges, then $\sum a_n$ converges absolutely;
@@ -283,7 +282,7 @@ the first diverges and that of the second converges.
         discontinuous at $0$ (\stars{2}).
   \item \exr{elementary:exr:pi}: $3<\pi<3.2$ from the cosine series
         (\stars{1}).
-  \item \exr{elementary:exr:log2}: $\log2=\sum\frac1{n2^n}$, which converges
+  \item \exr{elementary:exr:log2}: $\log2=\sum_{n=1}^\infty\frac1{n2^n}$, which converges
         much faster than $1-\frac12+\frac13-\cdots$ (\stars{1}).
   \item \exr{elementary:exr:bump}: smooth functions equal to $0$ on one
         interval and $1$ on another (\stars{1}).
