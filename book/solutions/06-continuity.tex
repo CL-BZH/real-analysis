@@ -10,9 +10,12 @@ $\abs{3x+5}<14$. With $\delta=\min(1,\frac\eps{14})$, $0<\abs{x-2}<\delta$ gives
 $\abs{3x^2-x-10}<14\cdot\frac\eps{14}=\eps$.
 
 (b) $\abs{\frac1x-1}=\frac{\abs{x-1}}{\abs x}$. If $\abs{x-1}<\frac12$, then $x>\frac12$ and the
-quotient is below $2\abs{x-1}$. Take $\delta=\min(\frac12,\frac\eps2)$.
+quotient is below $2\abs{x-1}$. Take $\delta=\min(\frac12,\frac\eps2)$: then
+$0<\abs{x-1}<\delta$ gives $\abs{\frac1x-1}<2\abs{x-1}<2\cdot\frac\eps2=\eps$.
 
-(c) For $x\ge0$, $\abs{\sqrt x-2}=\frac{\abs{x-4}}{\sqrt x+2}\le\frac{\abs{x-4}}2$. Take $\delta=2\eps$.
+(c) For $x\ge0$, $\abs{\sqrt x-2}=\frac{\abs{(\sqrt x-2)(\sqrt x+2)}}{\sqrt x+2}
+=\frac{\abs{x-4}}{\sqrt x+2}\le\frac{\abs{x-4}}2$. Take $\delta=2\eps$: then
+$0<\abs{x-4}<\delta$ gives $\abs{\sqrt x-2}<\frac{2\eps}2=\eps$.
 
 (d) For $M>0$ take $\delta=\frac1M$: if $0<x<\delta$, then $\frac1x>M$. For $M\le0$ any
 $\delta$ works, since $\frac1x>0$ for $x>0$.
@@ -66,8 +69,14 @@ $\sqrt x\le\sqrt y+\sqrt{x-y}$, since squaring gives
 $x\le y+(x-y)+2\sqrt{y(x-y)}$. So $\abs{\sqrt x-\sqrt y}\le\sqrt{\abs{x-y}}$, and
 $\delta=\eps^2$ works.
 
-(b) \emph{Not.} With $x_n=n+\frac1n$ and $y_n=n$, $\abs{x_n-y_n}\to0$, but
-$x_n^3-y_n^3\ge3n^2\cdot\frac1n=3n$.
+(b) \emph{Not.} With $x_n=n+\frac1n$ and $y_n=n$,
+$\abs{x_n-y_n}=\frac1n\to0$, but
+\[
+  x_n^3-y_n^3=\Bigl(n+\frac1n\Bigr)^3-n^3
+  =3n^2\cdot\frac1n+3n\cdot\frac1{n^2}+\frac1{n^3}\ge3n\ge3.
+\]
+So $\eps=3$ admits no $\delta$: for every $\delta>0$ there is $n$ with
+$\abs{x_n-y_n}<\delta$ and $\abs{x_n^3-y_n^3}\ge3$.
 
 (c) \emph{Uniformly continuous.} $\abs{\frac1x-\frac1y}=\frac{\abs{x-y}}{xy}\le\abs{x-y}$ for
 $x,y\ge1$: the function is $1$-Lipschitz.
