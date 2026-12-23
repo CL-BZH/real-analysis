@@ -973,10 +973,250 @@ $\frac{\pi^2}2+\frac{16}{\pi^2}\sum_{k\ge0}\frac1{(2k+1)^4}=\frac{2\pi^2}3$,
 that is, $\sum_{k=0}^\infty\frac1{(2k+1)^4}=\frac{\pi^4}{96}$
 (\cref{fourier:exr:zeta4} deduces $\sum\frac1{n^4}$). The theorem asserts
 convergence in the mean square norm only: $\norm{f-S_Nf}_2\to0$ does not
-imply that $S_Nf(x)\to f(x)$ at every point. (Parseval's identity holds
-for every Riemann integrable $f$; the proof needs an approximation of $f$
-by continuous functions in the mean square norm, which we do not carry
-out.)
+imply that $S_Nf(x)\to f(x)$ at every point.
+
+% the lemma, Step 1 of its proof and the figure of Step 1 stay on one page
+\needspace{45\baselineskip}
+\paragraph{From continuous to integrable functions.}
+Parseval's identity does not need continuity: it holds for every function
+$f$ of this chapter, that is, $2\pi$-periodic and Riemann integrable on
+$[-\pi,\pi]$ (\cref{fourier:thm:parseval-integrable} below). The proof
+approximates $f$ by a continuous function, not uniformly, which is
+impossible when $f$ jumps, but in the mean square norm.
+
+\begin{lemma}[Continuous functions are dense in the mean square norm]
+\label{fourier:lem:mean-square-density}
+Let $f\colon\R\to\R$ be $2\pi$-periodic and Riemann integrable on
+$[-\pi,\pi]$. For every $\eps>0$ there is a continuous $2\pi$-periodic
+function $g\colon\R\to\R$ with $\norm{f-g}_2<\eps$.
+\end{lemma}
+
+\begin{proof}
+An integrable function is bounded: let $\abs f\le M$ on $[-\pi,\pi]$, with
+$M>0$. Let $\eps>0$.
+
+\emph{Step 1: the construction} (\cref{fourier:fig:density}). By Riemann's
+criterion (\cref{integral:thm:criterion}) there is a partition
+$P=\{x_0,\dots,x_n\}$ of $[-\pi,\pi]$, with
+$-\pi=x_0<x_1<\dots<x_n=\pi$, such that
+$\Usum(f,P)-\Lsum(f,P)<\frac{\eps^2}{8M}$. Let $I_k=[x_{k-1},x_k]$ and
+$m_k=\inf_{I_k}f$. Choose a number $\eta>0$ such that
+\[
+  \eta<\frac12\min_{1\le k\le n}(x_k-x_{k-1})
+  \qquad\text{and}\qquad
+  \eta<\frac{\eps^2}{32M^2n} ;
+\]
+by the first condition, $x_{k-1}+\eta<x_k-\eta$ for every $k$.
+
+Let $s$ be the step function equal to $m_k$ on the open interval
+$(x_{k-1},x_k)$, $k=1,\dots,n$, and to $f$ at the points of $P$.
+
+Let $g$ be the following function on $[-\pi,\pi]$; it keeps the values of
+$s$ away from the points of $P$ and joins them by straight segments near
+these points.
+\begin{itemize}
+  \item On $[x_{k-1}+\eta,\,x_k-\eta]$, $k=1,\dots,n$: $g(x)=m_k$.
+  \item On $[x_k-\eta,\,x_k+\eta]$, $k=1,\dots,n-1$:
+        $g(x)=m_k+(m_{k+1}-m_k)\frac{x-(x_k-\eta)}{2\eta}$, which is $m_k$
+        at $x_k-\eta$ and $m_{k+1}$ at $x_k+\eta$.
+  \item On $[-\pi,\,-\pi+\eta]$: $g(x)=m_1\frac{x+\pi}\eta$, which is $0$
+        at $-\pi$ and $m_1$ at $-\pi+\eta$.
+  \item On $[\pi-\eta,\,\pi]$: $g(x)=m_n\frac{\pi-x}\eta$, which is $m_n$
+        at $\pi-\eta$ and $0$ at $\pi$.
+\end{itemize}
+These $2n+1$ closed intervals cover $[-\pi,\pi]$; two consecutive ones
+have one point in common, and there the two formulas give the same value.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[xscale=1.3,yscale=1.0]
+  % the set E (grey): around the points of P, and at the two ends
+  \foreach \a/\b in {0/0.3,1.7/2.3,3.2/3.8,5.7/6.3,7.7/8}
+    \fill[gray!22] (\a,0) rectangle (\b,2.9);
+  \draw[->] (-0.4,0) -- (8.6,0) node[right] {$x$};
+  \foreach \x/\l in {0/{-\pi=x_0},2/{x_1},3.5/{x_2},6/{x_3},8/{x_4=\pi}}
+    \draw (\x,0.07) -- (\x,-0.07) node[below] {$\l$};
+  % f: on each interval it stays above its infimum m_k
+  \draw[thick,domain=0:2,samples=40] plot (\x,{1.2+0.35*(1-cos(180*\x))});
+  \draw[thick,domain=2:3.5,samples=40]
+    plot (\x,{2.0+0.3*(1-cos(240*(\x-2)))});
+  \draw[thick,domain=3.5:6,samples=40]
+    plot (\x,{0.8+0.4*(1-cos(144*(\x-3.5)))});
+  \draw[thick,domain=6:8,samples=40]
+    plot (\x,{1.6+0.3*(1-cos(180*(\x-6)))});
+  \node[above] at (1,1.92) {$f$};
+  % s: the step function of the infima
+  \foreach \a/\b/\m in {0/2/1.2,2/3.5/2.0,3.5/6/0.8,6/8/1.6}
+    \draw[line width=2.4pt,blue!40] (\a,\m) -- (\b,\m);
+  \node[blue!70!black,below] at (4.75,0.75) {$s=m_3$};
+  % g: equal to s away from the points of P, affine near them
+  \draw[thick,red!75!black] (0,0) -- (0.3,1.2) -- (1.7,1.2) -- (2.3,2.0)
+    -- (3.2,2.0) -- (3.8,0.8) -- (5.7,0.8) -- (6.3,1.6) -- (7.7,1.6)
+    -- (8,0);
+  \node[red!75!black,right] at (3.62,1.45) {$g$};
+  \draw[decorate,decoration={brace,amplitude=3pt}] (3.2,2.98) -- (3.8,2.98)
+    node[midway,above=3pt] {$2\eta$};
+  \draw[decorate,decoration={brace,amplitude=2pt}] (0,2.98) -- (0.3,2.98)
+    node[midway,above=3pt] {$\eta$};
+\end{tikzpicture}
+\caption{The construction of Step~1, for $n=4$. Black: the integrable
+function $f$, with jumps at $x_1,x_2,x_3$. Blue: the step function $s$,
+equal on each interval to the infimum $m_k$ of $f$. Red: the continuous
+function $g$, equal to $s$ outside the grey set $E$ and affine on each
+grey interval, with $g(-\pi)=g(\pi)=0$. The set $E$ has total length
+$2n\eta$.}
+\label{fourier:fig:density}
+\end{figure}
+
+\emph{Step 2: $\int(f-s)^2<\frac{\eps^2}4$.} By
+\cref{integral:prop:finite-change}, $s$ is integrable and
+$\int s=\sum_{k=1}^nm_k(x_k-x_{k-1})=\Lsum(f,P)$. Since
+$\int f\le\Usum(f,P)$ (\cref{integral:thm:criterion}),
+\[
+  \int(f-s)=\int f-\Lsum(f,P)\le\Usum(f,P)-\Lsum(f,P)<\frac{\eps^2}{8M} .
+\]
+At a point $x$ of $(x_{k-1},x_k)$, $s(x)=m_k\le f(x)$, and $-M\le m_k$,
+$f(x)\le M$; so $0\le f(x)-s(x)\le M-(-M)=2M$. At a point of $P$,
+$f(x)-s(x)=0$. Hence $0\le f-s\le2M$ on $[-\pi,\pi]$. Multiplying
+$f-s\le2M$ by the number $f(x)-s(x)\ge0$ gives $(f-s)^2\le2M(f-s)$. The
+function $(f-s)^2$ is integrable (\cref{integral:prop:products}); by
+monotonicity and linearity (\cref{integral:thm:properties}),
+\[
+  \int(f-s)^2\le2M\int(f-s)<2M\cdot\frac{\eps^2}{8M}=\frac{\eps^2}4 .
+\]
+
+\emph{Step 3: $g$ is continuous, and so is its periodic extension.} On
+each of the $2n+1$ intervals of Step~1, $g$ is an affine function, hence
+continuous. At a common end $c$ of two of them, the left-hand limit of $g$
+is computed with the formula on the left interval and the right-hand limit
+with the formula on the right interval; both are equal to $g(c)$.
+Therefore, by \cref{continuity:lem:two-sided}, $g$ is continuous at $c$.
+So $g$ is continuous on $[-\pi,\pi]$.
+
+Since $g(-\pi)=0=g(\pi)$, the function $g$ on $(-\pi,\pi]$ and its
+$2\pi$-periodic extension, again written $g$, agree on all of
+$[-\pi,\pi]$. So $g$ is continuous at every point of each open interval
+$(-\pi+2j\pi,\pi+2j\pi)$, $j\in\Z$. Let $c=\pi+2j\pi$ be a point between
+two of these intervals; by periodicity $g(c)=g(\pi)=0$, and for
+$0<t<2\pi$, $g(c-t)=g(\pi-t)$ and $g(c+t)=g(-\pi+t)$. As $t\to0^+$,
+$g(\pi-t)\to g(\pi)=0$ and $g(-\pi+t)\to g(-\pi)=0$, because $g$ is
+continuous on $[-\pi,\pi]$. Both one-sided limits of $g$ at $c$ are equal
+to $g(c)$; therefore, by \cref{continuity:lem:two-sided}, $g$ is
+continuous at $c$.
+
+\emph{Step 4: $\int(s-g)^2<\frac{\eps^2}4$.} First, $\abs s\le M$ and
+$\abs g\le M$. Each value of $s$ is a number $m_k$ or a value of $f$, and
+$-M\le m_k\le M$. Each value of $g$ is a number $m_k$ or lies between two
+of the numbers $0,m_1,\dots,m_n$ (an affine function on an interval takes
+its values between its values at the two ends). All these numbers are in
+$[-M,M]$.
+
+Let $E$ be the union of the $n+1$ intervals
+\[
+  [-\pi,\,-\pi+\eta],\qquad[x_k-\eta,\,x_k+\eta]\ \ (k=1,\dots,n-1),
+  \qquad[\pi-\eta,\,\pi],
+\]
+whose lengths add up to $\eta+2\eta(n-1)+\eta=2n\eta$. The rest of
+$[-\pi,\pi]$ is covered by the intervals $[x_{k-1}+\eta,\,x_k-\eta]$,
+$k=1,\dots,n$. Such an interval lies inside the open interval
+$(x_{k-1},x_k)$, so both $s$ and $g$ are equal to $m_k$ on it, and
+$(s-g)^2=0$ there. On $E$, $\abs{s-g}\le\abs s+\abs g\le2M$, so
+$(s-g)^2\le4M^2$. The function $(s-g)^2$ is integrable
+(\cref{integral:thm:properties}(i) and \cref{integral:prop:products}).
+Cutting $[-\pi,\pi]$ at the points $-\pi+\eta$, $x_k-\eta$ and $x_k+\eta$
+($k=1,\dots,n-1$) and $\pi-\eta$ (additivity,
+\cref{integral:thm:properties}(iv)), the integral of $(s-g)^2$ over each
+interval $[x_{k-1}+\eta,\,x_k-\eta]$ is $0$, and its integral over each
+interval of $E$ is at most $4M^2$ times the length of that interval
+(monotonicity). Adding,
+\[
+  \int(s-g)^2\le4M^2\cdot2n\eta=8M^2n\eta
+  <8M^2n\cdot\frac{\eps^2}{32M^2n}=\frac{\eps^2}4 .
+\]
+So $\int(s-g)^2$ is small because $E$ is short, although $\abs{s-g}$ is
+not small on $E$.
+
+\emph{Step 5: from $f$ to $g$.} For real numbers $u,v$,
+$(u+v)^2\le2u^2+2v^2$, because $2u^2+2v^2-(u+v)^2=(u-v)^2\ge0$. With
+$u=f(x)-s(x)$ and $v=s(x)-g(x)$, $u+v=f(x)-g(x)$; so
+$(f-g)^2\le2(f-s)^2+2(s-g)^2$ on $[-\pi,\pi]$, and by Steps~2 and~4
+\[
+  \norm{f-g}_2^2=\int(f-g)^2\le2\int(f-s)^2+2\int(s-g)^2
+  <2\cdot\frac{\eps^2}4+2\cdot\frac{\eps^2}4=\eps^2 .
+\]
+Hence $\norm{f-g}_2<\eps$.
+\end{proof}
+
+The function $g$ is close to $f$ in the mean square norm only; a uniform
+approximation would not do, and Fej\'er's theorem is not available for
+$f$, because a uniform limit of continuous functions is continuous
+(\cref{function-series:thm:continuity}). If $f$
+has a jump, no continuous function is uniformly close to $f$: the
+sawtooth of \cref{fourier:ex:sawtooth} has one-sided limits $\pi$ and
+$-\pi$ at the point $\pi$, so a continuous $g$ with
+$\sup\abs{f-g}\le\delta$ would satisfy $\abs{g(\pi)-\pi}\le\delta$ and
+$\abs{g(\pi)+\pi}\le\delta$ (let $x\to\pi$ from the left and from the
+right), hence $2\pi\le2\delta$: impossible for $\delta<\pi$.
+
+\begin{theorem}[Parseval's identity for integrable functions]
+\label{fourier:thm:parseval-integrable}
+Let $f\colon\R\to\R$ be $2\pi$-periodic and Riemann integrable on
+$[-\pi,\pi]$, with Fourier coefficients $a_n,b_n$. Then
+$\norm{f-S_Nf}_2\to0$ and
+\[
+  \frac{a_0^2}2+\sum_{n=1}^\infty(a_n^2+b_n^2)=\frac1\pi\int_{-\pi}^\pi f^2 .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: a continuous function near $f$.} Let $\eps>0$. By
+\cref{fourier:lem:mean-square-density} there is a continuous
+$2\pi$-periodic function $g$ with $\norm{f-g}_2<\eps$. By
+\cref{fourier:thm:parseval} applied to $g$, $\norm{g-S_Ng}_2\to0$; so
+there is $N_0$ with $\norm{g-S_Ng}_2<\eps$ for all $N\ge N_0$.
+
+\emph{Step 2: $S_Ng$ is a competitor for $S_Nf$.} Let $N\ge N_0$. The
+function $S_Ng$ is a trigonometric polynomial of degree $\le N$, and
+$S_Nf$ is the closest one to $f$ (\cref{fourier:thm:best}); hence
+$\norm{f-S_Nf}_2\le\norm{f-S_Ng}_2$. By the inequality
+$(u+v)^2\le2u^2+2v^2$ with $u=f-g$ and $v=g-S_Ng$, integrated over
+$[-\pi,\pi]$,
+\[
+  \norm{f-S_Ng}_2^2\le2\norm{f-g}_2^2+2\norm{g-S_Ng}_2^2
+  <2\eps^2+2\eps^2=4\eps^2 .
+\]
+So $\norm{f-S_Nf}_2<2\eps$ for all $N\ge N_0$. As $\eps>0$ was
+arbitrary, $\norm{f-S_Nf}_2\to0$.
+
+\emph{Step 3: read off.} The identity \eqref{fourier:eq:best} holds for
+$f$:
+\[
+  \frac{a_0^2}2+\sum_{n=1}^N(a_n^2+b_n^2)
+  =\frac1\pi\norm f_2^2-\frac1\pi\norm{f-S_Nf}_2^2 .
+\]
+As $N\to\infty$ the last term tends to $0$ by Step~2, and the left-hand
+side tends to the sum of the series.
+\end{proof}
+
+For the sawtooth (\cref{fourier:ex:sawtooth}), which is not continuous,
+$a_n=0$, $b_n^2=\frac4{n^2}$ and
+$\frac1\pi\int_{-\pi}^\pi x^2\dd x=\frac1\pi\cdot\frac{2\pi^3}3
+=\frac{2\pi^2}3$; the identity reads
+$\sum_{n=1}^\infty\frac4{n^2}=\frac{2\pi^2}3$, that is,
+$\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$ once more
+(\cref{fourier:ex:basel}).
+
+\begin{pitfall}[Zero coefficients do not force $f=0$ everywhere]
+If all the Fourier coefficients of $f$ are $0$, the theorem gives
+$\int_{-\pi}^\pi f^2=0$. For a continuous $f$ this forces $f=0$
+(\cref{fourier:cor:uniqueness}). For an integrable $f$ it does not: the
+$2\pi$-periodic function equal to $1$ at the points $2k\pi$, $k\in\Z$, and
+to $0$ elsewhere differs from the zero function at one point of
+$(-\pi,\pi]$, so all its coefficients are $0$
+(\cref{integral:prop:finite-change}), and it is not the zero function.
+What remains true is that $f(x)=0$ at every point $x$ where $f$ is
+continuous (\cref{fourier:exr:integrable-uniqueness}).
+\end{pitfall}
 
 \begin{keyidea}
 Fourier analysis is linear algebra in infinite dimensions. The functions
@@ -984,8 +1224,8 @@ $\frac1{\sqrt{2\pi}},\frac{\cos nx}{\sqrt\pi},\frac{\sin nx}{\sqrt\pi}$ form an
 orthonormal family; $S_Nf$ is the
 orthogonal projection of $f$ onto the first $2N+1$ of them; Bessel's inequality
 says a projection is no longer than the vector; Parseval's identity says
-that, for continuous $f$, nothing is lost in the limit: the family is
-complete. The functional analysis book of this series develops this
+that nothing is lost in the limit: the family is complete. The functional
+analysis book of this series develops this
 geometry in Hilbert spaces.
 \end{keyidea}
 
@@ -1032,6 +1272,9 @@ uses it.
   converge
         uniformly for continuous $f$; hence density, uniqueness and Parseval's
         identity.
+  \item Every integrable periodic function is a limit of continuous ones
+        in the mean square norm; hence $\norm{f-S_Nf}_2\to0$ and
+        Parseval's identity hold for every integrable $f$.
 \end{itemize}
 \end{chaptersummary}
 

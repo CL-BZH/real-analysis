@@ -291,17 +291,26 @@ $\{1,\dots,n-1\}\subseteq S$ then $n\in S$. Then $S=\N$.
 Let $T=\{n\in\N:\{1,\dots,n\}\subseteq S\}$. Then $1\in T$: the hypothesis
 with $n=1$ (where $\{1,\dots,0\}=\emptyset\subseteq S$) gives $1\in S$. If
 $n\in T$, then $\{1,\dots,n\}\subseteq S$, so the hypothesis gives $n+1\in S$,
-hence $n+1\in T$, because there is no natural number strictly between $n$ and $n+1$
-(\cref{real-numbers:lem:naturals}(iv)), so $\{1,\dots,n+1\}=\{1,\dots,n\}\cup\{n+1\}$. By induction $T=\N$, and since $n\in T$ implies $n\in S$,
-$S=\N$.
+hence $n+1\in T$, because there is no natural number strictly between $n$
+and $n+1$ (\cref{real-numbers:lem:naturals}(iv)), so
+$\{1,\dots,n+1\}=\{1,\dots,n\}\cup\{n+1\}$. By induction $T=\N$, and
+since $n\in T$ implies $n\in S$, $S=\N$.
 \end{proof}
+
+A \emph{prime number} is a natural number $p\ge2$ whose only positive
+divisors are $1$ and $p$; here a natural number $a$ is a \emph{divisor} of
+$n$ if $n=ab$ for some natural number $b$. So $2,3,5,7$ are prime, and
+$6=2\cdot3$ is not.
 
 For example: \emph{every integer $n\ge2$ is a product of prime numbers}
 (a single prime counts as a product with one factor). Let $n\ge2$ and
 suppose the claim holds for all integers $m$ with $2\le m<n$. If $n$ is
-prime, there is nothing to prove. Otherwise $n=ab$ with integers
-$2\le a,b<n$; by the hypothesis $a$ and $b$ are products of primes, and so
-is $n=ab$. Here the case $n$ uses the cases $a$ and $b$, which are in
+prime, there is nothing to prove. Otherwise $n$ has a positive divisor $a$
+with $a\ne1$ and $a\ne n$: $n=ab$ with natural numbers $a,b$. Then
+$a\ge2$; and $b\ge2$, because $b=1$ would give $a=n$. Hence
+$n=ab\ge2b>b$ and $n=ab\ge2a>a$, that is, $2\le a,b<n$. By the
+hypothesis $a$ and $b$ are products of primes, and so is $n=ab$. Here the case
+$n$ uses the cases $a$ and $b$, which are in
 general not $n-1$. (To fit the theorem, let $S$ be the set of $n\in\N$
 such that $n=1$ or $n$ is a product of primes.) No separate base case is
 needed: for the smallest value the hypothesis ``for all smaller
