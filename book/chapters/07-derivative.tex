@@ -47,6 +47,8 @@ is \emph{differentiable on} $I$ if it is differentiable at every point, and
 then $f'\colon I\to\R$ is its \emph{derivative}.
 \end{definition}
 
+% this paragraph and the figure it describes stay on one page
+\needspace{27\baselineskip}
 The quotient $\frac{f(x)-f(c)}{x-c}$ is a function of $x\in I\setminus\{c\}$,
 and $c$ is a limit point of $I\setminus\{c\}$ because $I$ is an interval with
 more than one point; so the limit makes sense
@@ -61,7 +63,7 @@ where $h$ ranges over the non-zero numbers with $c+h\in I$ (the conditions
 $0<\abs{x-c}<\delta$ and $0<\abs h<\delta$ are the same). Both forms are
 used.
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=10cm,height=6.5cm,xmin=0,xmax=3.2,ymin=0,ymax=4.2,
@@ -408,25 +410,30 @@ $f(c)$ is a \emph{local} maximum or minimum, that is, $f(x)\le f(c)$ (or
 $f(x)\ge f(c)$) for all $x\in I\cap(c-r,c+r)$, for some $r>0$: apply the
 theorem on this smaller interval, of which $c$ is still an interior point.
 
-\begin{pitfall}
-Three warnings about \cref{derivative:thm:fermat}
-(\cref{derivative:fig:fermat}).
-\begin{itemize}
-  \item \emph{Interior.} At an endpoint the derivative need not vanish:
-        $f(x)=x$ on $[0,1]$ has its maximum at $1$ and its minimum at $0$,
-        and $f'=1$ everywhere. The proof breaks down because only one side
-        is available.
-  \item \emph{No converse.} $f'(c)=0$ does not imply an extremum:
-        $f(x)=x^3$ has $f'(0)=0$, but $f(x)<0$ for $x<0$ and $f(x)>0$ for
-        $x>0$.
-  \item \emph{Differentiable.} An extremum can occur where $f$ is not
-        differentiable: $\abs x$ has its minimum at $0$.
-\end{itemize}
-So, to find the extrema of a function on $[a,b]$, compare its values at the
-zeros of $f'$, at the endpoints, and at the points where $f'$ does not exist.
-\end{pitfall}
+\begin{theorem}[Rolle's theorem]
+\label{derivative:thm:rolle}
+Let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$, with
+$f(a)=f(b)$. Then $f'(c)=0$ for some $c\in(a,b)$.
+\end{theorem}
 
-\begin{figure}[ht]
+\begin{proof}
+By the extreme value theorem (\cref{continuity:thm:evt}), $f$ attains a
+maximum $f(x^*)$ and a minimum $f(x_*)$ on $[a,b]$.
+
+\emph{Case 1: both $x^*$ and $x_*$ are endpoints.} Since $f(a)=f(b)$, the
+maximum and the minimum are both equal to $f(a)$. Then
+$f(a)\le f(x)\le f(a)$ for all $x$: the function $f$ is constant, and
+$f'(c)=0$ for every $c\in(a,b)$ (\cref{derivative:ex:powers}(iii)).
+
+\emph{Case 2: one of $x^*$, $x_*$ lies in $(a,b)$.} Call it $c$. Then $f$
+has a maximum or a minimum on $[a,b]$ at the interior point $c$, and $f$ is
+differentiable at $c$; therefore, by \cref{derivative:thm:fermat},
+$f'(c)=0$.
+\end{proof}
+
+% the figure and the warnings it illustrates stay on one page
+\needspace{27\baselineskip}
+\begin{figure}[H]
 \noindent
 \begin{tikzpicture}[scale=2.6]
   \draw[->] (-0.2,0) -- (1.5,0) node[below] {$x$};
@@ -456,26 +463,23 @@ maximum nor a minimum.}
 \label{derivative:fig:fermat}
 \end{figure}
 
-\begin{theorem}[Rolle's theorem]
-\label{derivative:thm:rolle}
-Let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$, with
-$f(a)=f(b)$. Then $f'(c)=0$ for some $c\in(a,b)$.
-\end{theorem}
-
-\begin{proof}
-By the extreme value theorem (\cref{continuity:thm:evt}), $f$ attains a
-maximum $f(x^*)$ and a minimum $f(x_*)$ on $[a,b]$.
-
-\emph{Case 1: both $x^*$ and $x_*$ are endpoints.} Since $f(a)=f(b)$, the
-maximum and the minimum are both equal to $f(a)$. Then
-$f(a)\le f(x)\le f(a)$ for all $x$: the function $f$ is constant, and
-$f'(c)=0$ for every $c\in(a,b)$ (\cref{derivative:ex:powers}(iii)).
-
-\emph{Case 2: one of $x^*$, $x_*$ lies in $(a,b)$.} Call it $c$. Then $f$
-has a maximum or a minimum on $[a,b]$ at the interior point $c$, and $f$ is
-differentiable at $c$; therefore, by \cref{derivative:thm:fermat},
-$f'(c)=0$.
-\end{proof}
+\begin{pitfall}
+Three warnings about the interior extremum theorem,
+\cref{derivative:thm:fermat} (\cref{derivative:fig:fermat}).
+\begin{itemize}
+  \item \emph{Interior.} At an endpoint the derivative need not vanish:
+        $f(x)=x$ on $[0,1]$ has its maximum at $1$ and its minimum at $0$,
+        and $f'=1$ everywhere. The proof breaks down because only one side
+        is available.
+  \item \emph{No converse.} $f'(c)=0$ does not imply an extremum:
+        $f(x)=x^3$ has $f'(0)=0$, but $f(x)<0$ for $x<0$ and $f(x)>0$ for
+        $x>0$.
+  \item \emph{Differentiable.} An extremum can occur where $f$ is not
+        differentiable: $\abs x$ has its minimum at $0$.
+\end{itemize}
+So, to find the extrema of a function on $[a,b]$, compare its values at the
+zeros of $f'$, at the endpoints, and at the points where $f'$ does not exist.
+\end{pitfall}
 
 \begin{pitfall}
 Each hypothesis is used. \emph{Differentiable on all of $(a,b)$:}
@@ -496,6 +500,7 @@ Let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$. Then
 \]
 \end{theorem}
 
+\needspace{30\baselineskip}
 \begin{proof}
 \emph{Step 1: subtract the chord.} Let $m=\frac{f(b)-f(a)}{b-a}$ be the slope
 of the chord, and
@@ -513,17 +518,7 @@ with $h'(x)=f'(x)-m$ (\cref{derivative:thm:rules,derivative:ex:powers}). By
 $f'(c)=m=\frac{f(b)-f(a)}{b-a}$.
 \end{proof}
 
-The theorem is mostly used in the form
-\[
-  f(b)-f(a)=f'(c)\,(b-a)\qquad\text{for some $c$ strictly between $a$ and
-  $b$},
-\]
-which also holds when $b<a$ (exchange $a$ and $b$; both sides change sign).
-The theorem says that $c$ exists, not where it is. For $f(x)=x^2$ one can
-compute it: $\frac{b^2-a^2}{b-a}=a+b$ and $f'(c)=2c$, so $c=\frac{a+b}2$, the
-midpoint.
-
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=10.5cm,height=6.5cm,xmin=0,xmax=4.4,ymin=0,ymax=3.6,
@@ -549,6 +544,16 @@ parallel to the chord. The proof applies Rolle's theorem to the vertical
 distance between graph and chord.}
 \label{derivative:fig:mvt}
 \end{figure}
+
+The theorem is mostly used in the form
+\[
+  f(b)-f(a)=f'(c)\,(b-a)\qquad\text{for some $c$ strictly between $a$ and
+  $b$},
+\]
+which also holds when $b<a$ (exchange $a$ and $b$; both sides change sign).
+The theorem says that $c$ exists, not where it is. For $f(x)=x^2$ one can
+compute it: $\frac{b^2-a^2}{b-a}=a+b$ and $f'(c)=2c$, so $c=\frac{a+b}2$, the
+midpoint.
 
 \begin{corollary}[Consequences of the mean value theorem]
 \label{derivative:cor:mvt}

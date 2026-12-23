@@ -130,6 +130,8 @@ Hence $\sup_P\Lsum(f,P)$ and
 $\inf_P\Usum(f,P)$ are real numbers, and $\sup_P\Lsum(f,P)\le\inf_P\Usum(f,P)$.
 \end{lemma}
 
+% Step 1 and the figure it uses stay on one page
+\needspace{24\baselineskip}
 \begin{proof}
 \emph{Step 1: one extra point.} Let $Q=P\cup\{y\}$ with $x_{k-1}<y<x_k$. The
 sums $\Lsum(f,P)$ and $\Lsum(f,Q)$ have the same terms, except that the term
@@ -145,23 +147,7 @@ same way the suprema $M'$, $M''$ over the two halves are $\le M_k$, so
 $\Usum(f,Q)\le\Usum(f,P)$. Finally $\Lsum(f,Q)\le\Usum(f,Q)$ for any
 partition, because each infimum is at most the corresponding supremum.
 
-\emph{Step 2: finitely many points.} If $Q\setminus P$ has $r$ points, add
-them one at a time: this gives partitions $P=Q_0\subset Q_1\subset\dots
-\subset Q_r=Q$, and Step~1 applies to each pair $Q_{j-1}$, $Q_j$. So
-$\Lsum(f,P)\le\Lsum(f,Q)$ and $\Usum(f,Q)\le\Usum(f,P)$.
-
-\emph{Step 3: two partitions.} The partition $Q=P_1\cup P_2$ refines both
-$P_1$ and $P_2$, so by Step~2
-$\Lsum(f,P_1)\le\Lsum(f,Q)\le\Usum(f,Q)\le\Usum(f,P_2)$.
-
-\emph{Step 4: suprema and infima.} Fix $P_2$. By Step~3, $\Usum(f,P_2)$ is an
-upper bound of all lower sums, so their supremum exists and
-$\sup_P\Lsum(f,P)\le\Usum(f,P_2)$. This holds for every $P_2$, so
-$\sup_P\Lsum(f,P)$ is a lower bound of all upper sums; their infimum exists
-and is at least $\sup_P\Lsum(f,P)$.
-\end{proof}
-
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[xscale=1.9,yscale=1.05,
   declare function={rf(\x)=0.6+0.1*(\x)^2;}]
@@ -194,6 +180,22 @@ sum loses the red rectangle, because on $[x_{k-1},y]$ the supremum is smaller
 than $M_k$. The blue rectangle is the old term $m_k\Delta x_k$.}
 \label{integral:fig:refinement}
 \end{figure}
+
+\emph{Step 2: finitely many points.} If $Q\setminus P$ has $r$ points, add
+them one at a time: this gives partitions $P=Q_0\subset Q_1\subset\dots
+\subset Q_r=Q$, and Step~1 applies to each pair $Q_{j-1}$, $Q_j$. So
+$\Lsum(f,P)\le\Lsum(f,Q)$ and $\Usum(f,Q)\le\Usum(f,P)$.
+
+\emph{Step 3: two partitions.} The partition $Q=P_1\cup P_2$ refines both
+$P_1$ and $P_2$, so by Step~2
+$\Lsum(f,P_1)\le\Lsum(f,Q)\le\Usum(f,Q)\le\Usum(f,P_2)$.
+
+\emph{Step 4: suprema and infima.} Fix $P_2$. By Step~3, $\Usum(f,P_2)$ is an
+upper bound of all lower sums, so their supremum exists and
+$\sup_P\Lsum(f,P)\le\Usum(f,P_2)$. This holds for every $P_2$, so
+$\sup_P\Lsum(f,P)$ is a lower bound of all upper sums; their infimum exists
+and is at least $\sup_P\Lsum(f,P)$.
+\end{proof}
 
 \begin{definition}[Riemann integrable]
 \label{integral:def:integrable}
@@ -650,6 +652,7 @@ $[a,b]$ (\cref{integral:thm:continuous}), which is the usual situation. It
 cannot be omitted in general: a derivative, even a bounded one, need not be
 integrable (\cref{integral:exr:volterra}).
 
+\needspace{19\baselineskip}
 \begin{theorem}[Fundamental theorem of calculus, part 2]
 \label{integral:thm:ftc2}
 Let $f\in\Riem[a,b]$ and $F(x)=\int_a^xf$ for $x\in[a,b]$. Then $F$ is
@@ -657,6 +660,27 @@ Lipschitz,
 hence continuous. If $f$ is continuous at $c\in[a,b]$, then $F$ is
 differentiable at $c$ and $F'(c)=f(c)$.
 \end{theorem}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10.5cm,height=6cm,xmin=0,xmax=4.3,ymin=0,ymax=2.6,
+  axis lines=left,xtick={0.4,2.3,3.0},xticklabels={$a$,$x$,$x{+}h$},ytick=\empty]
+  \addplot[fill=blue!20,draw=none,domain=0.4:2.3,samples=60]
+    {1+0.6*sin(deg(1.3*x))} \closedcycle;
+  \addplot[fill=red!40,draw=none,domain=2.3:3.0,samples=20]
+    {1+0.6*sin(deg(1.3*x))} \closedcycle;
+  \addplot[very thick,domain=0.2:4.2,samples=100] {1+0.6*sin(deg(1.3*x))};
+  \node at (axis cs:1.4,0.6) {$F(x)$};
+  \draw[->,red!70!black] (axis cs:3.4,1.6) node[right] {$\approx f(x)h$}
+    -- (axis cs:2.75,0.55);
+\end{axis}
+\end{tikzpicture}
+\caption{The fundamental theorem: $F(x)=\int_a^xf$ is the area up to $x$. Moving
+from $x$ to $x+h$ adds a thin strip of area close to $f(x)h$, so
+$\frac{F(x+h)-F(x)}h\to f(x)$ where $f$ is continuous.}
+\label{integral:fig:ftc}
+\end{figure}
 
 \begin{proof}
 \emph{Lipschitz.} Let $x<y$ in $[a,b]$. By additivity
@@ -690,27 +714,6 @@ $\bigl|\int_c^x(f(t)-f(c))\dd t\bigr|\le\eps\abs{x-c}$. Hence
 \]
 As $\eps>0$ was arbitrary, $\lim_{x\to c}\frac{F(x)-F(c)}{x-c}=f(c)$.
 \end{proof}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}
-\begin{axis}[width=10.5cm,height=6cm,xmin=0,xmax=4.3,ymin=0,ymax=2.6,
-  axis lines=left,xtick={0.4,2.3,3.0},xticklabels={$a$,$x$,$x{+}h$},ytick=\empty]
-  \addplot[fill=blue!20,draw=none,domain=0.4:2.3,samples=60]
-    {1+0.6*sin(deg(1.3*x))} \closedcycle;
-  \addplot[fill=red!40,draw=none,domain=2.3:3.0,samples=20]
-    {1+0.6*sin(deg(1.3*x))} \closedcycle;
-  \addplot[very thick,domain=0.2:4.2,samples=100] {1+0.6*sin(deg(1.3*x))};
-  \node at (axis cs:1.4,0.6) {$F(x)$};
-  \draw[->,red!70!black] (axis cs:3.4,1.6) node[right] {$\approx f(x)h$}
-    -- (axis cs:2.75,0.55);
-\end{axis}
-\end{tikzpicture}
-\caption{The fundamental theorem: $F(x)=\int_a^xf$ is the area up to $x$. Moving
-from $x$ to $x+h$ adds a thin strip of area close to $f(x)h$, so
-$\frac{F(x+h)-F(x)}h\to f(x)$ where $f$ is continuous.}
-\label{integral:fig:ftc}
-\end{figure}
 
 \begin{pitfall}
 Where $f$ is not continuous, $F$ need not be differentiable, and if it is,
@@ -1029,6 +1032,43 @@ $\frac1{\sqrt x}$ on $[1,\infty)$ and of $\frac1{x^2}$ on $(0,1]$ diverge.
 $\int_1^c\frac{\dd x}x=\log c$.)
 \end{example}
 
+% the figure, the theorem and Step 1 of its proof stay on one page
+\needspace{24\baselineskip}
+The next theorem compares a series $\sum f(n)$ with the area under the
+graph of $f$, one unit interval at a time
+(\cref{integral:fig:integral-test}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=5.5cm,xmin=0.6,xmax=7.4,ymin=0,ymax=1.1,
+  axis lines=left,xtick={1,...,7},ytick=\empty]
+  \fill[red!15] (axis cs:1,0) rectangle (axis cs:2,1.0);
+  \draw[red!70!black] (axis cs:1,0) rectangle (axis cs:2,1.0);
+  \fill[blue!25] (axis cs:1,0) rectangle (axis cs:2,{2^(-1.2)});
+  \fill[red!15] (axis cs:2,0) rectangle (axis cs:3,{2^(-1.2)});
+  \draw[red!70!black] (axis cs:2,0) rectangle (axis cs:3,{2^(-1.2)});
+  \fill[blue!25] (axis cs:2,0) rectangle (axis cs:3,{3^(-1.2)});
+  \fill[red!15] (axis cs:3,0) rectangle (axis cs:4,{3^(-1.2)});
+  \draw[red!70!black] (axis cs:3,0) rectangle (axis cs:4,{3^(-1.2)});
+  \fill[blue!25] (axis cs:3,0) rectangle (axis cs:4,{4^(-1.2)});
+  \fill[red!15] (axis cs:4,0) rectangle (axis cs:5,{4^(-1.2)});
+  \draw[red!70!black] (axis cs:4,0) rectangle (axis cs:5,{4^(-1.2)});
+  \fill[blue!25] (axis cs:4,0) rectangle (axis cs:5,{5^(-1.2)});
+  \fill[red!15] (axis cs:5,0) rectangle (axis cs:6,{5^(-1.2)});
+  \draw[red!70!black] (axis cs:5,0) rectangle (axis cs:6,{5^(-1.2)});
+  \fill[blue!25] (axis cs:5,0) rectangle (axis cs:6,{6^(-1.2)});
+  \fill[red!15] (axis cs:6,0) rectangle (axis cs:7,{6^(-1.2)});
+  \draw[red!70!black] (axis cs:6,0) rectangle (axis cs:7,{6^(-1.2)});
+  \fill[blue!25] (axis cs:6,0) rectangle (axis cs:7,{7^(-1.2)});
+  \addplot[very thick,domain=1:7.3,samples=80] {1/x^1.2};
+\end{axis}
+\end{tikzpicture}
+\caption{The integral test for a decreasing $f$: the area under the graph on
+$[k,k+1]$ lies between $f(k+1)$ (blue) and $f(k)$ (red outline).}
+\label{integral:fig:integral-test}
+\end{figure}
+
 \begin{theorem}[Integral test]
 \label{integral:thm:integral-test}
 Let $f\colon[1,\infty)\to[0,\infty)$ be decreasing. Then $\sum_{n\ge1}f(n)$
@@ -1065,37 +1105,6 @@ f(1)+\int_1^\infty f$ for all $N$: the partial sums are bounded. If the
 series converges, with sum $S$, then for $c\ge1$ and an integer $N\ge c$,
 $\int_1^cf\le\int_1^{N+1}f\le s_N\le S$: the integrals are bounded.
 \end{proof}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}
-\begin{axis}[width=11cm,height=5.5cm,xmin=0.6,xmax=7.4,ymin=0,ymax=1.1,
-  axis lines=left,xtick={1,...,7},ytick=\empty]
-  \fill[red!15] (axis cs:1,0) rectangle (axis cs:2,1.0);
-  \draw[red!70!black] (axis cs:1,0) rectangle (axis cs:2,1.0);
-  \fill[blue!25] (axis cs:1,0) rectangle (axis cs:2,{2^(-1.2)});
-  \fill[red!15] (axis cs:2,0) rectangle (axis cs:3,{2^(-1.2)});
-  \draw[red!70!black] (axis cs:2,0) rectangle (axis cs:3,{2^(-1.2)});
-  \fill[blue!25] (axis cs:2,0) rectangle (axis cs:3,{3^(-1.2)});
-  \fill[red!15] (axis cs:3,0) rectangle (axis cs:4,{3^(-1.2)});
-  \draw[red!70!black] (axis cs:3,0) rectangle (axis cs:4,{3^(-1.2)});
-  \fill[blue!25] (axis cs:3,0) rectangle (axis cs:4,{4^(-1.2)});
-  \fill[red!15] (axis cs:4,0) rectangle (axis cs:5,{4^(-1.2)});
-  \draw[red!70!black] (axis cs:4,0) rectangle (axis cs:5,{4^(-1.2)});
-  \fill[blue!25] (axis cs:4,0) rectangle (axis cs:5,{5^(-1.2)});
-  \fill[red!15] (axis cs:5,0) rectangle (axis cs:6,{5^(-1.2)});
-  \draw[red!70!black] (axis cs:5,0) rectangle (axis cs:6,{5^(-1.2)});
-  \fill[blue!25] (axis cs:5,0) rectangle (axis cs:6,{6^(-1.2)});
-  \fill[red!15] (axis cs:6,0) rectangle (axis cs:7,{6^(-1.2)});
-  \draw[red!70!black] (axis cs:6,0) rectangle (axis cs:7,{6^(-1.2)});
-  \fill[blue!25] (axis cs:6,0) rectangle (axis cs:7,{7^(-1.2)});
-  \addplot[very thick,domain=1:7.3,samples=80] {1/x^1.2};
-\end{axis}
-\end{tikzpicture}
-\caption{The integral test for a decreasing $f$: the area under the graph on
-$[k,k+1]$ lies between $f(k+1)$ (blue) and $f(k)$ (red outline).}
-\label{integral:fig:integral-test}
-\end{figure}
 
 For example, $f(x)=x^{-p}$ with rational $p>0$ is decreasing, so
 $\sum\frac1{n^p}$ converges if and only if the improper integral of
@@ -1243,7 +1252,7 @@ $M>0$ (enlarge $M$ if needed), $\eps>0$, and $\alpha=\frac\eps{4(b-a)}$. We
 construct a partition $P$ with $\Usum(f,P)-\Lsum(f,P)<\eps$
 (\cref{integral:fig:lebesgue}).
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.25]
   \draw[very thick,blue!70!black] (0,0) -- (11,0);

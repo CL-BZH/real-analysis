@@ -151,7 +151,12 @@ left by a limiting process: whatever its points approach is again one of its
 points (\cref{topology:prop:limit-point} makes this precise).
 \end{intuition}
 
-\begin{figure}[ht]
+\Cref{topology:fig:limit-point} shows both kinds of points on the set
+$A=\{\frac1n:n\in\N\}$: the point $0$ is a limit point of $A$ that does not
+belong to $A$, and each point $\frac1n$ of $A$ is isolated
+(\cref{topology:ex:closed}(ii) below gives the computation).
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=11cm,y=1cm]
   \draw[->] (-0.12,0) -- (1.1,0);
@@ -339,7 +344,33 @@ Every open set $O\subseteq\R$ is a union of countably many pairwise disjoint
 open intervals (possibly unbounded).
 \end{theorem}
 
-\begin{figure}[ht]
+\begin{proof}
+Call a set $I\subseteq\R$ \emph{order-convex} (for this proof only) if
+$u<v<w$ and $u,w\in I$ imply $v\in I$. Intervals are order-convex.
+
+\emph{Step 1: an open order-convex set is an open interval.} Let
+$I\ne\emptyset$ be open and order-convex, and put
+$a=\inf I\in[-\infty,\infty)$ and $b=\sup I\in(-\infty,\infty]$
+(\cref{real-numbers:def:extended}). We show $I=(a,b)$.
+
+Let $v\in I$. Then $a\le v\le b$. As $I$ is open, $(v-\eps,v+\eps)\subseteq I$
+for some $\eps>0$; so $I$ contains the points $v-\frac\eps2<v$ and
+$v+\frac\eps2>v$, and $v$ is neither a lower bound nor an upper bound of $I$.
+Thus $v\ne a$ and $v\ne b$, that is, $v\in(a,b)$.
+
+Conversely, let $a<v<b$. There is $u\in I$ with $u<v$: if $a$ is a real
+number, this is the approximation property of the infimum
+(\cref{real-numbers:prop:approx}), since $v>a$; if $a=-\infty$, the set $I$
+is not bounded below, so $v$ is not a lower bound of $I$. In the same way
+there is $w\in I$ with $w>v$. As $I$ is order-convex, $v\in I$.
+
+% the first sentence of Step 2 and the figure it describes stay on one page
+\needspace{14\baselineskip}
+\emph{Step 2: the component of a point.} For $x\in O$, let $I_x$ be the union
+of all open intervals $J$ with $x\in J\subseteq O$
+(\cref{topology:fig:components}).
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.25]
   \draw[->] (-0.5,0) -- (9.6,0);
@@ -363,28 +394,7 @@ and $b$ are not in $O$.}
 \label{topology:fig:components}
 \end{figure}
 
-\begin{proof}
-Call a set $I\subseteq\R$ \emph{order-convex} (for this proof only) if
-$u<v<w$ and $u,w\in I$ imply $v\in I$. Intervals are order-convex.
-
-\emph{Step 1: an open order-convex set is an open interval.} Let
-$I\ne\emptyset$ be open and order-convex, and put
-$a=\inf I\in[-\infty,\infty)$ and $b=\sup I\in(-\infty,\infty]$
-(\cref{real-numbers:def:extended}). We show $I=(a,b)$.
-
-Let $v\in I$. Then $a\le v\le b$. As $I$ is open, $(v-\eps,v+\eps)\subseteq I$
-for some $\eps>0$; so $I$ contains the points $v-\frac\eps2<v$ and
-$v+\frac\eps2>v$, and $v$ is neither a lower bound nor an upper bound of $I$.
-Thus $v\ne a$ and $v\ne b$, that is, $v\in(a,b)$.
-
-Conversely, let $a<v<b$. There is $u\in I$ with $u<v$: if $a$ is a real
-number, this is the approximation property of the infimum
-(\cref{real-numbers:prop:approx}), since $v>a$; if $a=-\infty$, the set $I$
-is not bounded below, so $v$ is not a lower bound of $I$. In the same way
-there is $w\in I$ with $w>v$. As $I$ is order-convex, $v\in I$.
-
-\emph{Step 2: the component of a point.} For $x\in O$, let $I_x$ be the union
-of all open intervals $J$ with $x\in J\subseteq O$. There is at least one such
+There is at least one such
 $J$, because $O$ is open: some $\ball x\eps\subseteq O$. The set $I_x$ is open
 (\cref{topology:prop:open}), and $x\in I_x\subseteq O$. It is order-convex:
 let $u<v<w$ with $u,w\in I_x$, say $u\in J_1$ and $w\in J_2$, where $J_1,J_2$
@@ -392,7 +402,7 @@ are open intervals containing $x$ and contained in $O$. If $v\le x$, then
 $u<v\le x$ with $u,x\in J_1$, so $v\in J_1\subseteq I_x$. If $v>x$, then
 $x<v<w$ with $x,w\in J_2$, so $v\in J_2\subseteq I_x$. By Step~1, $I_x$ is an
 open interval; by its definition it contains every open interval $J$ with
-$x\in J\subseteq O$, so it is the largest one (\cref{topology:fig:components}).
+$x\in J\subseteq O$, so it is the largest one.
 
 \emph{Step 3: two components are disjoint or equal.} Let $x,y\in O$ and
 suppose that some point $z$ lies in $I_x\cap I_y$. Put $U=I_x\cup I_y$. The
@@ -501,7 +511,33 @@ because $K$ is; so it has a subsequence $(x_{n_k})$ converging to some
 $x\in\R$ (\cref{sequences:thm:bw}). As $K$ is closed and $x_{n_k}\in K$, the
 limit $x$ is in $K$ (\cref{topology:prop:limit-point}).
 
-\begin{figure}[ht]
+\emph{(iii)$\Rightarrow$(ii).} \emph{Bounded.} The intervals $(-n,n)$,
+$n\in\N$, are open and their union is $\R$ (every real $x$ satisfies
+$\abs x<n$ for some $n$, \cref{real-numbers:thm:archimedes}); so they cover
+$K$. By (iii), finitely many of them, $(-n_1,n_1),\dots,(-n_p,n_p)$, cover
+$K$. With $N=\max(n_1,\dots,n_p)$, each of them is contained in $(-N,N)$;
+hence $K\subseteq(-N,N)$.
+
+\emph{Closed.} Let $x$ be a limit point of $K$ and suppose $x\notin K$. For
+$n\in\N$ put $O_n=\R\setminus[x-\frac1n,x+\frac1n]$. Each $O_n$ is open (the
+complement of a closed set, \cref{topology:thm:complement}). Every $y\ne x$
+lies in some $O_n$: take $n$ with $\frac1n<\abs{y-x}$. So the sets $O_n$ cover
+$\R\setminus\{x\}$, which contains $K$. By (iii), finitely many of them,
+$O_{n_1},\dots,O_{n_p}$, cover $K$. The sets $O_n$ increase with $n$ (as $n$
+grows, the removed interval $[x-\frac1n,x+\frac1n]$ shrinks), so with
+$N=\max(n_1,\dots,n_p)$ we get $K\subseteq O_N$. Then
+$K\cap[x-\frac1N,x+\frac1N]=\emptyset$; in particular $\ball x{1/N}$ contains
+no point of $K$, and $x$ is not a limit point of $K$. This contradiction
+shows that $K$ contains all its limit points.
+
+% Steps 1--3 and the figure they use stay on one page.
+\needspace{40\baselineskip}
+\emph{(ii)$\Rightarrow$(iii).} Let $\{O_\lambda\}$ be an open cover of $K$. Say
+that a subset $S\subseteq K$ is \emph{finitely covered} if finitely many of
+the sets $O_\lambda$ cover $S$. Suppose that $K$ is not finitely covered; we
+derive a contradiction (\cref{topology:fig:halving}).
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.2]
   \draw[->] (0,0) -- (12.3,0);
@@ -528,11 +564,6 @@ than $\eps$ (here $I_5$), the interval $I_n$ lies inside the red interval
 $\ball x\eps$, hence inside the single set $O_{\lambda_0}$.}
 \label{topology:fig:halving}
 \end{figure}
-
-\emph{(ii)$\Rightarrow$(iii).} Let $\{O_\lambda\}$ be an open cover of $K$. Say
-that a subset $S\subseteq K$ is \emph{finitely covered} if finitely many of
-the sets $O_\lambda$ cover $S$. Suppose that $K$ is not finitely covered; we
-derive a contradiction (\cref{topology:fig:halving}).
 
 \emph{Step 1: halve.} As $K$ is bounded, $K\subseteq I_1=[-M,M]$ for some
 $M>0$, and $K\cap I_1=K$ is not finitely covered. Suppose that
@@ -565,28 +596,17 @@ $\abs{y-x}\le b_n-a_n<\eps$, because $x\in I_n$ too. So
   K\cap I_n\subseteq I_n\subseteq\ball x\eps\subseteq O_{\lambda_0}:
 \]
 the single set $O_{\lambda_0}$ covers $K\cap I_n$. This contradicts Step~1.
-
-\emph{(iii)$\Rightarrow$(ii).} \emph{Bounded.} The intervals $(-n,n)$,
-$n\in\N$, are open and their union is $\R$ (every real $x$ satisfies
-$\abs x<n$ for some $n$, \cref{real-numbers:thm:archimedes}); so they cover
-$K$. By (iii), finitely many of them, $(-n_1,n_1),\dots,(-n_p,n_p)$, cover
-$K$. With $N=\max(n_1,\dots,n_p)$, each of them is contained in $(-N,N)$;
-hence $K\subseteq(-N,N)$.
-
-\emph{Closed.} Let $x$ be a limit point of $K$ and suppose $x\notin K$. For
-$n\in\N$ put $O_n=\R\setminus[x-\frac1n,x+\frac1n]$. Each $O_n$ is open (the
-complement of a closed set, \cref{topology:thm:complement}). Every $y\ne x$
-lies in some $O_n$: take $n$ with $\frac1n<\abs{y-x}$. So the sets $O_n$ cover
-$\R\setminus\{x\}$, which contains $K$. By (iii), finitely many of them,
-$O_{n_1},\dots,O_{n_p}$, cover $K$. The sets $O_n$ increase with $n$ (as $n$
-grows, the removed interval $[x-\frac1n,x+\frac1n]$ shrinks), so with
-$N=\max(n_1,\dots,n_p)$ we get $K\subseteq O_N$. Then
-$K\cap[x-\frac1N,x+\frac1N]=\emptyset$; in particular $\ball x{1/N}$ contains
-no point of $K$, and $x$ is not a limit point of $K$. This contradiction
-shows that $K$ contains all its limit points.
 \end{proof}
 
-\begin{figure}[ht]
+\begin{keyidea}
+Compactness turns ``for each point, something local'' into ``something
+global'' by keeping only finitely many of the local pieces. This is the
+mechanism behind every theorem of the form ``continuous on $[a,b]$ implies
+bounded, attains its maximum, is uniformly continuous''.
+\end{keyidea}
+
+\needspace{15\baselineskip}
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.2]
   \draw[->] (-0.6,0) -- (8.6,0);
@@ -612,13 +632,6 @@ $(\frac1n,2)$, drawn for $n\le6$, cover $(0,1]$ when all $n\in\N$ are used,
 but no finitely many of them do, because $(0,1]$ is not closed.}
 \label{topology:fig:cover}
 \end{figure}
-
-\begin{keyidea}
-Compactness turns ``for each point, something local'' into ``something
-global'' by keeping only finitely many of the local pieces. This is the
-mechanism behind every theorem of the form ``continuous on $[a,b]$ implies
-bounded, attains its maximum, is uniformly continuous''.
-\end{keyidea}
 
 \begin{pitfall}
 Each word of \cref{topology:thm:heine-borel} matters.
@@ -813,7 +826,44 @@ thirds that are kept.
 \end{enumerate}
 \end{theorem}
 
-\begin{figure}[ht]
+\begin{proof}
+(i) Each $C_n$ is a finite union of closed intervals, so it is closed
+(\cref{topology:thm:complement}); hence the intersection $C$ of the sets
+$C_n$ is closed (\cref{topology:thm:complement} again). Also
+$C\subseteq C_0=[0,1]$ is bounded. Therefore, by
+\cref{topology:thm:heine-borel}, $C$ is compact.
+
+Let $e$ be an endpoint of one of the intervals of $C_n$. By
+\cref{topology:lem:cantor-stages}, removing the open middle third of that
+interval keeps $e$, and $e$ is then an endpoint of an interval of $C_{n+1}$.
+By induction, $e\in C_m$ for all $m\ge n$. For $m<n$, $e\in C_n\subseteq C_m$.
+So $e\in C$. In particular $0$ and $1$, the endpoints of $C_0$, are in $C$,
+and $C\ne\emptyset$.
+
+(ii) Suppose $[a,b]\subseteq C$ with $a<b$, and fix $n$. Then
+$[a,b]\subseteq C_n$. We show that $a$ and $b$ lie in the same interval of
+$C_n$. Otherwise $a\in I$ and $b\in I'$ for two different intervals of $C_n$,
+with $I$ to the left of $I'$. Let $d$ be the right endpoint of $I$, and let
+$c'$ be the smallest of the left endpoints of the finitely many intervals of
+$C_n$ lying to the right of $I$. Then $a\le d<c'\le b$, and the points of
+$(d,c')$ belong to no interval of $C_n$. So $(d,c')\subseteq[a,b]$ contains
+points that are not in $C_n$: a contradiction. Hence $a$ and $b$ lie in one
+interval of $C_n$, of length $3^{-n}$, and $0<b-a\le3^{-n}$. This holds for
+every $n$, and $3^{-n}\to0$; so $b-a\le0$, a contradiction.
+
+\needspace{21\baselineskip}
+(iii) \emph{Step 1: addresses.} Let $\sigma=(\sigma_1,\sigma_2,\dots)$ be a
+sequence of $0$s and $1$s. Put $J_0=[0,1]$. Given an interval $J_{n-1}$ of
+$C_{n-1}$, \cref{topology:lem:cantor-stages} says that $C_n\cap J_{n-1}$
+consists of the two outer thirds of $J_{n-1}$; let $J_n$ be the left one if
+$\sigma_n=0$ and the right one if $\sigma_n=1$ (\cref{topology:fig:address}).
+The intervals $J_0\supseteq J_1\supseteq\cdots$ are closed and nested, and
+$J_n$ has length $3^{-n}$, with $\inf_n3^{-n}=0$. By the nested intervals
+theorem (\cref{real-numbers:thm:nested}) their intersection is a single
+point, which we call $x_\sigma$. Since $x_\sigma\in J_n\subseteq C_n$ for
+every $n$, $x_\sigma\in C$.
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[xscale=10,yscale=0.62]
   \foreach \row in {0,1,2,3}{\node[left] at (-0.02,-\row) {$C_{\row}$};}
@@ -843,42 +893,6 @@ are grey. At each stage $\sigma_n$ says which outer third of $J_{n-1}$ is
 kept.}
 \label{topology:fig:address}
 \end{figure}
-
-\begin{proof}
-(i) Each $C_n$ is a finite union of closed intervals, so it is closed
-(\cref{topology:thm:complement}); hence the intersection $C$ of the sets
-$C_n$ is closed (\cref{topology:thm:complement} again). Also
-$C\subseteq C_0=[0,1]$ is bounded. Therefore, by
-\cref{topology:thm:heine-borel}, $C$ is compact.
-
-Let $e$ be an endpoint of one of the intervals of $C_n$. By
-\cref{topology:lem:cantor-stages}, removing the open middle third of that
-interval keeps $e$, and $e$ is then an endpoint of an interval of $C_{n+1}$.
-By induction, $e\in C_m$ for all $m\ge n$. For $m<n$, $e\in C_n\subseteq C_m$.
-So $e\in C$. In particular $0$ and $1$, the endpoints of $C_0$, are in $C$,
-and $C\ne\emptyset$.
-
-(ii) Suppose $[a,b]\subseteq C$ with $a<b$, and fix $n$. Then
-$[a,b]\subseteq C_n$. We show that $a$ and $b$ lie in the same interval of
-$C_n$. Otherwise $a\in I$ and $b\in I'$ for two different intervals of $C_n$,
-with $I$ to the left of $I'$. Let $d$ be the right endpoint of $I$, and let
-$c'$ be the smallest of the left endpoints of the finitely many intervals of
-$C_n$ lying to the right of $I$. Then $a\le d<c'\le b$, and the points of
-$(d,c')$ belong to no interval of $C_n$. So $(d,c')\subseteq[a,b]$ contains
-points that are not in $C_n$: a contradiction. Hence $a$ and $b$ lie in one
-interval of $C_n$, of length $3^{-n}$, and $0<b-a\le3^{-n}$. This holds for
-every $n$, and $3^{-n}\to0$; so $b-a\le0$, a contradiction.
-
-(iii) \emph{Step 1: addresses.} Let $\sigma=(\sigma_1,\sigma_2,\dots)$ be a
-sequence of $0$s and $1$s. Put $J_0=[0,1]$. Given an interval $J_{n-1}$ of
-$C_{n-1}$, \cref{topology:lem:cantor-stages} says that $C_n\cap J_{n-1}$
-consists of the two outer thirds of $J_{n-1}$; let $J_n$ be the left one if
-$\sigma_n=0$ and the right one if $\sigma_n=1$ (\cref{topology:fig:address}).
-The intervals $J_0\supseteq J_1\supseteq\cdots$ are closed and nested, and
-$J_n$ has length $3^{-n}$, with $\inf_n3^{-n}=0$. By the nested intervals
-theorem (\cref{real-numbers:thm:nested}) their intersection is a single
-point, which we call $x_\sigma$. Since $x_\sigma\in J_n\subseteq C_n$ for
-every $n$, $x_\sigma\in C$.
 
 \emph{Step 2: $\sigma\mapsto x_\sigma$ is injective.} Let $\sigma\ne\tau$ be
 two such sequences, with intervals $J_n$ and $J_n'$, and let $n$ be the first
@@ -1070,32 +1084,14 @@ $\cl A\cap B=\emptyset$. In the same way $\cl B\subseteq[c,\infty)$ and
 $A\subseteq(-\infty,c)$ give $A\cap\cl B=\emptyset$. So $A$ and $B$ are
 separated, and $E$ is disconnected.
 
+\needspace{13\baselineskip}
 \emph{(Interval $\Rightarrow$ connected.)} Let $E$ be an interval and suppose
 $E=A\cup B$ with $A,B$ non-empty and separated; we derive a contradiction
 (\cref{topology:fig:connected}). Pick $a\in A$ and $b\in B$. Then $a\ne b$,
 because $A\cap B\subseteq\cl A\cap B=\emptyset$; say $a<b$ (otherwise
 exchange the names of $A$ and $B$).
 
-\emph{Step 1: a last point of $A$.} As $E$ is an interval containing $a$ and
-$b$, $[a,b]\subseteq E$. The set $A\cap[a,b]$ contains $a$ and is bounded
-above by $b$; let $s=\sup(A\cap[a,b])$. Then $a\le s\le b$, so $s\in E$. For
-every $\eps>0$ there is a point of $A\cap[a,b]$ in $(s-\eps,s]$
-(\cref{real-numbers:prop:approx}), so every $\ball s\eps$ meets $A$; hence
-$s\in\cl A$ (\cref{topology:prop:closure}).
-
-\emph{Step 2: $s\in A$ and $s<b$.} As $\cl A\cap B=\emptyset$ and
-$s\in\cl A$, $s\notin B$. But $s\in E=A\cup B$; so $s\in A$. Since $b\in B$
-and $s\notin B$, $s\ne b$, that is, $s<b$.
-
-\emph{Step 3: contradiction.} As $A\cap\cl B=\emptyset$ and $s\in A$,
-$s\notin\cl B$; by \cref{topology:prop:closure} some $\ball s\delta$ contains
-no point of $B$. Take a point $t$ with $s<t<\min(s+\delta,b)$. Then
-$t\in[a,b]\subseteq E$ and $t\in\ball s\delta$, so $t\notin B$, and therefore
-$t\in A$. Thus $t\in A\cap[a,b]$ and $t>s$, which contradicts
-$s=\sup(A\cap[a,b])$.
-\end{proof}
-
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.2]
   \draw[->] (-0.5,0) -- (8.5,0);
@@ -1116,6 +1112,25 @@ before $b$ would have to be in $A$, and then the points just to the right of
 $s$ (at the question mark) could belong neither to $B$ nor to $A$.}
 \label{topology:fig:connected}
 \end{figure}
+
+\emph{Step 1: a last point of $A$.} As $E$ is an interval containing $a$ and
+$b$, $[a,b]\subseteq E$. The set $A\cap[a,b]$ contains $a$ and is bounded
+above by $b$; let $s=\sup(A\cap[a,b])$. Then $a\le s\le b$, so $s\in E$. For
+every $\eps>0$ there is a point of $A\cap[a,b]$ in $(s-\eps,s]$
+(\cref{real-numbers:prop:approx}), so every $\ball s\eps$ meets $A$; hence
+$s\in\cl A$ (\cref{topology:prop:closure}).
+
+\emph{Step 2: $s\in A$ and $s<b$.} As $\cl A\cap B=\emptyset$ and
+$s\in\cl A$, $s\notin B$. But $s\in E=A\cup B$; so $s\in A$. Since $b\in B$
+and $s\notin B$, $s\ne b$, that is, $s<b$.
+
+\emph{Step 3: contradiction.} As $A\cap\cl B=\emptyset$ and $s\in A$,
+$s\notin\cl B$; by \cref{topology:prop:closure} some $\ball s\delta$ contains
+no point of $B$. Take a point $t$ with $s<t<\min(s+\delta,b)$. Then
+$t\in[a,b]\subseteq E$ and $t\in\ball s\delta$, so $t\notin B$, and therefore
+$t\in A$. Thus $t\in A\cap[a,b]$ and $t>s$, which contradicts
+$s=\sup(A\cap[a,b])$.
+\end{proof}
 
 For instance $\Q$ is disconnected (it contains $1$ and $2$ but not
 $\sqrt2$), and so is $(0,1)\cup(1,2)$, which contains $\frac12$ and

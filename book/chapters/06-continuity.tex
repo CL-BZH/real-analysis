@@ -32,6 +32,8 @@ Bolzano--Weierstrass) and \cref{ch:topology} (open, closed, compact sets).}
 Throughout, $A\subseteq\R$ is the domain of the function $f\colon A\to\R$ under
 discussion.
 
+% the definition of a limit and its figure stay on one page
+\needspace{24\baselineskip}
 % =====================================================================
 \section{Limits of functions}
 \label{continuity:sec:limits}
@@ -53,7 +55,7 @@ points $x$ to test, so that the limit is unique
 (\cref{continuity:prop:unique-limit}; see also
 \cref{continuity:fig:eps-delta}).
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=10cm,height=6.5cm,xmin=0.5,xmax=2.5,ymin=0.5,ymax=3.2,
@@ -446,6 +448,21 @@ $q\ge1$, and $t(x)=0$ if $x$ is irrational (\cref{continuity:fig:thomae}). For
 example $t(\frac12)=\frac12$, $t(\frac34)=\frac14$, $t(3)=t(\frac31)=1$ and
 $t(\sqrt2)=0$.
 
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=4.6cm,xmin=-0.02,xmax=1.02,ymin=0,ymax=1.08,
+  axis lines=left,xtick={0,0.5,1},ytick={0.5,1},xlabel={$x$}]
+  \addplot[only marks,mark=*,mark size=0.9pt,blue!70!black] table
+  {figures/continuity-thomae.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Thomae's function on $[0,1]$ (rationals with denominator up to $25$).
+Near any irrational the dots are low; near a rational $\frac pq$ the value
+$\frac1q$ stands above points where the function is $0$.}
+\label{continuity:fig:thomae}
+\end{figure}
+
 It is discontinuous at every rational $r$: take irrationals $x_n\to r$ (as
 in (i)); then $t(x_n)=0\to0$, whereas $t(r)>0$.
 
@@ -470,12 +487,11 @@ every point of $F$; so $q>\frac1\eps$ and $t(x)=\frac1q<\eps$. In both cases
 \[
   \abs{t(x)-t(c)}=\abs{t(x)-0}=t(x)<\eps.
 \]
-\end{example}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=9.5cm,height=6.5cm,xmin=0.55,xmax=0.87,ymin=0,ymax=0.36,
+\begin{axis}[width=9.5cm,height=4.4cm,xmin=0.55,xmax=0.87,ymin=0,ymax=0.36,
   axis lines=left,xtick={0.6,\figval{continuity}{twothirds},0.75,0.8},
   xticklabels={$\frac35$,$\frac23$,$\frac34$,$\frac45$},
   ytick={0.18},yticklabels={$\eps$},clip=false]
@@ -508,32 +524,17 @@ every point of $F$; so $q>\frac1\eps$ and $t(x)=\frac1q<\eps$. In both cases
 \end{axis}
 \end{tikzpicture}
 \caption{Thomae's function near the irrational point
-$c=\frac1{\sqrt2}\approx\figval{continuity}{c}$, with $\eps=0.18$; all
-rationals with denominator $q\le40$ are drawn. Step~1: only finitely many points
-of the graph lie on or above
-the dashed line $y=\eps$ (red: here $\frac35,\frac23,\frac34,\frac45$, with
-$q\le5<\frac1\eps$). Step~2: $\delta$ is
-chosen smaller than the distance from $c$ to the nearest of them (here
-$\frac23$, at distance $\figval{continuity}{dist}$; we take
-$\delta=0.038$). Step~3: inside the green band every value is $0$ or a blue
-point below $\eps$.}
+$c=\frac1{\sqrt2}\approx\figval{continuity}{c}$, with $\eps=0.18$
+(rationals with $q\le40$). Step~1: finitely many points lie on or above the
+dashed line $y=\eps$ (red: $\frac35,\frac23,\frac34,\frac45$, with
+$q\le5<\frac1\eps$). Step~2: $\delta=0.038$ is smaller than the distance
+$\figval{continuity}{dist}$ from $c$ to the nearest of them, $\frac23$.
+Step~3: inside the green band every value is $0$ or a blue point below
+$\eps$.}
 \label{continuity:fig:thomae-continuity}
 \end{figure}
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}
-\begin{axis}[width=11cm,height=6cm,xmin=-0.02,xmax=1.02,ymin=0,ymax=1.08,
-  axis lines=left,xtick={0,0.5,1},ytick={0.5,1},xlabel={$x$}]
-  \addplot[only marks,mark=*,mark size=0.9pt,blue!70!black] table
-  {figures/continuity-thomae.dat};
-\end{axis}
-\end{tikzpicture}
-\caption{Thomae's function on $[0,1]$ (rationals with denominator up to $25$).
-Near any irrational the dots are low; near a rational $\frac pq$ the value
-$\frac1q$ stands above points where the function is $0$.}
-\label{continuity:fig:thomae}
-\end{figure}
+\end{example}
 
 % =====================================================================
 \section{Continuous functions on compact sets}
@@ -654,6 +655,7 @@ such sequences exist, then for every $\delta>0$ there is $n$ with
 $\abs{x_n-y_n}<\delta$ and $\abs{f(x_n)-f(y_n)}\ge\eps_0$, so no $\delta$
 works for $\eps=\eps_0$.
 
+\needspace{21\baselineskip}
 \begin{example}[Not uniformly continuous]
 \label{continuity:ex:not-uniform}
 (i) $f(x)=\frac1x$ on $(0,1)$. Take $x_n=\frac1{n+1}$ and $y_n=\frac1{n+2}$.
@@ -666,18 +668,7 @@ By \eqref{continuity:eq:not-uniform} with $\eps_0=1$, $f$ is not uniformly
 continuous (\cref{continuity:fig:uniform}), although it is continuous on
 $(0,1)$ (\cref{continuity:ex:continuous}(i)).
 
-(ii) $f(x)=x^2$ on $\R$. Take $x_n=n+\frac1n$ and $y_n=n$. Then
-$\abs{x_n-y_n}=\frac1n\to0$, but
-\[
-  f(x_n)-f(y_n)=\Bigl(n+\frac1n\Bigr)^2-n^2=2+\frac1{n^2}>2.
-\]
-By \eqref{continuity:eq:not-uniform} with $\eps_0=2$, $f$ is not uniformly
-continuous on $\R$. In (i) the trouble is near the missing endpoint $0$; in
-(ii) it is at infinity. On a compact set neither can happen
-(\cref{continuity:thm:uniform}).
-\end{example}
-
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=10cm,height=6cm,xmin=0,xmax=1.05,ymin=0,ymax=10.5,
@@ -704,6 +695,17 @@ it shrinks to $0$ as $c$ approaches $0$, so $\frac1x$ is continuous but not
 uniformly continuous on $(0,1)$.}
 \label{continuity:fig:uniform}
 \end{figure}
+
+(ii) $f(x)=x^2$ on $\R$. Take $x_n=n+\frac1n$ and $y_n=n$. Then
+$\abs{x_n-y_n}=\frac1n\to0$, but
+\[
+  f(x_n)-f(y_n)=\Bigl(n+\frac1n\Bigr)^2-n^2=2+\frac1{n^2}>2.
+\]
+By \eqref{continuity:eq:not-uniform} with $\eps_0=2$, $f$ is not uniformly
+continuous on $\R$. In (i) the trouble is near the missing endpoint $0$; in
+(ii) it is at infinity. On a compact set neither can happen
+(\cref{continuity:thm:uniform}).
+\end{example}
 
 \begin{theorem}[Continuity on compact sets is uniform]
 \label{continuity:thm:uniform}
@@ -777,6 +779,7 @@ and compositions multiply Lipschitz constants
 the whole network.
 \end{mlthread}
 
+\needspace{19\baselineskip}
 % =====================================================================
 \section{The intermediate value theorem}
 \label{continuity:sec:ivt}
@@ -788,6 +791,27 @@ Let $f\colon[a,b]\to\R$ be continuous and let $L$ lie strictly between $f(a)$
 and
 $f(b)$. Then $f(c)=L$ for some $c\in(a,b)$.
 \end{theorem}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=6cm,xmin=0,xmax=4.3,ymin=-0.3,ymax=3.2,
+  axis lines=left,xtick={0.5,4},xticklabels={$a$,$b$},
+  ytick={0.4,1.5,\figval{continuity}{fb}},yticklabels={$f(a)$,$L$,$f(b)$}]
+  \addplot[thick,blue!70!black,domain=0.5:4,samples=150]
+    {0.4+0.5*(x-0.5)+0.6*sin(deg(4*(x-0.5)))};
+  \draw[dashed,red!70!black] (axis cs:0,1.5) -- (axis cs:4.3,1.5);
+  \addplot[only marks,mark=*,mark size=1.8pt,red!70!black] table
+  {figures/continuity-ivt.dat};
+  \node[below right,red!70!black] at (axis cs:\figval{continuity}{clast},1.5)
+  {$c$};
+\end{axis}
+\end{tikzpicture}
+\caption{The intermediate value theorem: the graph of a continuous function
+from $(a,f(a))$ to $(b,f(b))$ must cross the level $L$; here it does so three
+times. The proof finds the last crossing point $c=\sup\{x:f(x)<L\}$.}
+\label{continuity:fig:ivt}
+\end{figure}
 
 \begin{proof}
 Replacing $f$ by $-f$ and $L$ by $-L$ if necessary, assume $f(a)<L<f(b)$.
@@ -813,27 +837,6 @@ $S$ smaller than $c=\sup S$: a contradiction.
 \emph{Step 4.} Hence $f(c)=L$. Finally $c\ne a$ and $c\ne b$, since
 $f(a)\ne L$ and $f(b)\ne L$; so $c\in(a,b)$.
 \end{proof}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}
-\begin{axis}[width=10cm,height=6cm,xmin=0,xmax=4.3,ymin=-0.3,ymax=3.2,
-  axis lines=left,xtick={0.5,4},xticklabels={$a$,$b$},
-  ytick={0.4,1.5,\figval{continuity}{fb}},yticklabels={$f(a)$,$L$,$f(b)$}]
-  \addplot[thick,blue!70!black,domain=0.5:4,samples=150]
-    {0.4+0.5*(x-0.5)+0.6*sin(deg(4*(x-0.5)))};
-  \draw[dashed,red!70!black] (axis cs:0,1.5) -- (axis cs:4.3,1.5);
-  \addplot[only marks,mark=*,mark size=1.8pt,red!70!black] table
-  {figures/continuity-ivt.dat};
-  \node[below right,red!70!black] at (axis cs:\figval{continuity}{clast},1.5)
-  {$c$};
-\end{axis}
-\end{tikzpicture}
-\caption{The intermediate value theorem: the graph of a continuous function
-from $(a,f(a))$ to $(b,f(b))$ must cross the level $L$; here it does so three
-times. The proof finds the last crossing point $c=\sup\{x:f(x)<L\}$.}
-\label{continuity:fig:ivt}
-\end{figure}
 
 \begin{pitfall}
 Each hypothesis is needed, and so is the completeness of $\R$.

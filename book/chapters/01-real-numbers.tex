@@ -725,6 +725,8 @@ $l\le-s$. Hence $-s$ is the greatest lower bound.
 The definition of the supremum is hard to use directly. The following
 characterisation is the form in which it enters almost every proof.
 
+% the proposition and its figure stay on one page
+\needspace{13\baselineskip}
 \begin{proposition}[Approximation property]
 \label{real-numbers:prop:approx}
 Let $A\subseteq\R$ be non-empty and $s$ an upper bound of $A$. Then
@@ -732,18 +734,7 @@ $s=\sup A$ if and only if for every $\eps>0$ there is $a\in A$ with
 $a>s-\eps$.
 \end{proposition}
 
-\begin{proof}
-\emph{Only if.} Let $s=\sup A$ and $\eps>0$. Since $s-\eps<s$ and $s$ is the
-least upper bound, $s-\eps$ is not an upper bound. So some $a\in A$
-satisfies $a>s-\eps$.
-
-\emph{If.} Suppose the condition holds and let $u$ be an upper bound of $A$.
-We show $s\le u$. If not, $u<s$; put $\eps=s-u>0$. The condition gives
-$a\in A$ with $a>s-\eps=u$, contradicting that $u$ is an upper bound. So
-$s\le u$ for every upper bound $u$, and $s=\sup A$.
-\end{proof}
-
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.2]
   \draw[->] (-0.5,0) -- (8,0);
@@ -762,6 +753,17 @@ $s\le u$ for every upper bound $u$, and $s=\sup A$.
 interval $(s-\eps,s]$ contains a point $a$ of $A$.}
 \label{real-numbers:fig:approx}
 \end{figure}
+
+\begin{proof}
+\emph{Only if.} Let $s=\sup A$ and $\eps>0$. Since $s-\eps<s$ and $s$ is the
+least upper bound, $s-\eps$ is not an upper bound. So some $a\in A$
+satisfies $a>s-\eps$.
+
+\emph{If.} Suppose the condition holds and let $u$ be an upper bound of $A$.
+We show $s\le u$. If not, $u<s$; put $\eps=s-u>0$. The condition gives
+$a\in A$ with $a>s-\eps=u$, contradicting that $u$ is an upper bound. So
+$s\le u$ for every upper bound $u$, and $s=\sup A$.
+\end{proof}
 
 \emph{The mirror statement for infima.} Let $A\subseteq\R$ be non-empty
 and $t$ a lower bound of $A$. Then $t=\inf A$ if and only if for every
@@ -873,10 +875,36 @@ irrational number.
 \end{theorem}
 
 \begin{proof}
+\needspace{11\baselineskip}
 \emph{Step 1: choosing a fine grid.} By \cref{real-numbers:thm:archimedes}
 there is $n\in\N$ with $\frac1n<b-a$. The rationals $\frac mn$, $m\in\Z$,
 form a grid of step $\frac1n$, smaller than the length of $(a,b)$
 (\cref{real-numbers:fig:density}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.4]
+  \draw[->] (-0.3,0) -- (7.3,0);
+  \foreach \k in {0,...,9}
+    \draw (0.7*\k,0.08) -- (0.7*\k,-0.08);
+  \node[below] at (2.8,-0.1) {$\frac{m-1}n$};
+  \node[below] at (3.5,-0.1) {$\frac mn$};
+  \draw[very thick,blue!70!black] (3.05,0) -- (4.3,0);
+  \draw[blue!70!black] (3.05,0.15) -- (3.05,-0.15);
+  \draw[blue!70!black] (4.3,0.15) -- (4.3,-0.15);
+  \node[blue!70!black,above] at (3.05,0.15) {$a$};
+  \node[blue!70!black,above] at (4.3,0.15) {$b$};
+  \fill[orange!80!black] (3.5,0) circle (2pt);
+  \draw[decorate,decoration={brace,amplitude=3pt}] (0.7,0.3) -- (1.4,0.3)
+    node[midway,above=3pt] {$\frac1n$};
+  \draw[decorate,decoration={brace,amplitude=3pt}] (3.05,0.65) -- (4.3,0.65)
+    node[midway,above=3pt] {$b-a$};
+\end{tikzpicture}
+\caption{Density of $\Q$: when the grid step $\frac1n$ is smaller than
+$b-a$, the first grid point $\frac mn$ to the right of $a$ cannot jump over
+$b$.}
+\label{real-numbers:fig:density}
+\end{figure}
 
 \emph{Step 2: the first grid point after $a$.} We look for $m\in\Z$ with
 $m-1\le na<m$. Let $E=\{m\in\Z: m>na\}$. The set $E$ is non-empty: by
@@ -902,31 +930,6 @@ $a<q\sqrt2<b$, and
 $q\sqrt2$ is irrational: if it were rational, so would be
 $\sqrt2=\frac{q\sqrt2}q$, against \cref{real-numbers:thm:sqrt2}.
 \end{proof}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=1.4]
-  \draw[->] (-0.3,0) -- (7.3,0);
-  \foreach \k in {0,...,9}
-    \draw (0.7*\k,0.08) -- (0.7*\k,-0.08);
-  \node[below] at (2.8,-0.1) {$\frac{m-1}n$};
-  \node[below] at (3.5,-0.1) {$\frac mn$};
-  \draw[very thick,blue!70!black] (3.05,0) -- (4.3,0);
-  \draw[blue!70!black] (3.05,0.15) -- (3.05,-0.15);
-  \draw[blue!70!black] (4.3,0.15) -- (4.3,-0.15);
-  \node[blue!70!black,above] at (3.05,0.15) {$a$};
-  \node[blue!70!black,above] at (4.3,0.15) {$b$};
-  \fill[orange!80!black] (3.5,0) circle (2pt);
-  \draw[decorate,decoration={brace,amplitude=3pt}] (0.7,0.3) -- (1.4,0.3)
-    node[midway,above=3pt] {$\frac1n$};
-  \draw[decorate,decoration={brace,amplitude=3pt}] (3.05,0.65) -- (4.3,0.65)
-    node[midway,above=3pt] {$b-a$};
-\end{tikzpicture}
-\caption{Density of $\Q$: when the grid step $\frac1n$ is smaller than
-$b-a$, the first grid point $\frac mn$ to the right of $a$ cannot jump over
-$b$.}
-\label{real-numbers:fig:density}
-\end{figure}
 
 \begin{theorem}[Existence of $n$-th roots]
 \label{real-numbers:thm:roots}
@@ -975,7 +978,7 @@ t\cdot t\ge t$), and $t^n\ge t>a$ shows $t\notin A$. Let $x=\sup A$, which
 exists by completeness; then $x\ge\frac a{1+a}>0$, because
 $\frac a{1+a}\in A$.
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.15]
   % case x^n < a

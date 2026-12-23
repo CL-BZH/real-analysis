@@ -34,38 +34,15 @@ You will learn:
 \label{gamma:sec:gamma}
 % =====================================================================
 
-For $x>0$ consider the function $t\mapsto t^{x-1}e^{-t}$ on $(0,\infty)$
-(\cref{gamma:fig:integrand}). We want to integrate it over the whole of
-$(0,\infty)$. This is an improper integral for two reasons
+For $x>0$ consider the function $t\mapsto t^{x-1}e^{-t}$ on $(0,\infty)$.
+We want to integrate it over the whole of $(0,\infty)$. This is an
+improper integral for two reasons
 (\cref{integral:def:improper}): the interval is unbounded, and for
 $0<x<1$ the integrand is unbounded near $0$, since
 $t^{x-1}=\frac1{t^{1-x}}\to\infty$ as $t\to0^+$. So the integral is cut at
 $1$ (any other point would do) and each piece is treated as a limit:
 near $0$ the factor $e^{-t}$ is harmless and the power $t^{x-1}$ decides;
 near $\infty$ the exponential decides.
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}
-\begin{axis}[width=10.5cm,height=5.2cm,xmin=0,xmax=7.2,ymin=0,ymax=1.6,
-  axis lines=left,xtick={1,2,3,4,5,6},ytick={0.5,1,1.5},xlabel={$t$},
-  xlabel style={at={(axis description cs:1.02,0)},anchor=west},
-  legend style={font=\small,at={(0.98,0.97)},anchor=north east}]
-  \addplot[thick,red!70!black,domain=0.03:7.2,samples=200,
-    restrict y to domain=0:1.6] {x^(-0.5)*exp(-x)};
-  \addplot[thick,black,domain=0:7.2,samples=100] {exp(-x)};
-  \addplot[thick,blue!70!black,domain=0:7.2,samples=100] {x*exp(-x)};
-  \addplot[thick,green!50!black,domain=0:7.2,samples=100] {x^2*exp(-x)};
-  \legend{$x=\frac12$,$x=1$,$x=2$,$x=3$}
-\end{axis}
-\end{tikzpicture}
-\caption{The integrand $t^{x-1}e^{-t}$ of Euler's integral for
-$x=\frac12$ (red), $x=1$ (black), $x=2$ (blue) and $x=3$ (green). For
-$x<1$ it is unbounded near $t=0$; for every $x$ it tends to $0$ quickly as
-$t\to\infty$. The area under each curve is $\Gamma(x)$: $\sqrt\pi$, $1$,
-$1$ and $2$ (\cref{gamma:thm:functional,gamma:cor:half}).}
-\label{gamma:fig:integrand}
-\end{figure}
 
 \begin{proposition}[Euler's integral converges]
 \label{gamma:prop:converges}
@@ -84,6 +61,35 @@ In the same way $R\mapsto\int_1^Rt^{x-1}e^{-t}\dd t$ increases with $R$. A
 bounded monotone function has a limit at each end of its interval
 (\cref{continuity:prop:monotone-ends}), so it suffices to bound both
 integrals independently of $\eps$ and $R$.
+
+% this sentence, the figure and Step 2, which reads it, stay on one page
+\needspace{21\baselineskip}
+\Cref{gamma:fig:integrand} shows the integrand for four values of $x$.
+Step~2 bounds the area under it near $0$, and Step~3 the area near
+$\infty$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10.5cm,height=4.7cm,xmin=0,xmax=7.2,ymin=0,ymax=1.6,
+  axis lines=left,xtick={1,2,3,4,5,6},ytick={0.5,1,1.5},xlabel={$t$},
+  xlabel style={at={(axis description cs:1.02,0)},anchor=west},
+  legend style={font=\small,at={(0.98,0.97)},anchor=north east}]
+  \addplot[thick,red!70!black,domain=0.03:7.2,samples=200,
+    restrict y to domain=0:1.6] {x^(-0.5)*exp(-x)};
+  \addplot[thick,black,domain=0:7.2,samples=100] {exp(-x)};
+  \addplot[thick,blue!70!black,domain=0:7.2,samples=100] {x*exp(-x)};
+  \addplot[thick,green!50!black,domain=0:7.2,samples=100] {x^2*exp(-x)};
+  \legend{$x=\frac12$,$x=1$,$x=2$,$x=3$}
+\end{axis}
+\end{tikzpicture}
+\caption{The integrand $t^{x-1}e^{-t}$ of Euler's integral for
+$x=\frac12$ (red), $x=1$ (black), $x=2$ (blue) and $x=3$ (green). For
+$x<1$ it is unbounded near $t=0$; for every $x$ it tends to $0$ quickly as
+$t\to\infty$. The area under each curve is $\Gamma(x)$: $\sqrt\pi$, $1$,
+$1$ and $2$ (\cref{gamma:thm:functional,gamma:cor:half}).}
+\label{gamma:fig:integrand}
+\end{figure}
 
 \emph{Step 2: near $0$.} On $(0,1]$,
 $t^{x-1}e^{-t}\le t^{x-1}$, and for $0<\eps<1$,
@@ -354,9 +360,41 @@ The strategy: conditions (i) and (ii) fix $f$ at the integers,
 $f(n+1)=n!$. Between two integers, convexity of $\log f$ traps the value
 between two chords of the graph; and (i) transports the information from
 far to the right, where the chords are nearly parallel, back to any
-$x\in(0,1)$ (\cref{gamma:fig:bohr-mollerup}).
+$x\in(0,1)$.
 
-\begin{figure}[ht]
+\begin{proof}
+$\Gamma$ satisfies (i)--(iii) by
+\cref{gamma:thm:functional,gamma:thm:log-convex}. We show that for any
+$f$ satisfying (i)--(iii) and every $x>0$,
+\[
+  f(x)=\lim_{n\to\infty}g_n(x),\qquad\text{where}\qquad
+  g_n(x)=\frac{n!\,n^x}{x(x+1)\cdots(x+n)} .
+\]
+Applied to $\Gamma$ this is Gauss's formula; applied to $f$ it then gives
+$f(x)=\lim g_n(x)=\Gamma(x)$.
+
+\emph{Step 1: the integers.} By (ii), $f(1)=1$; by (i),
+$f(n+1)=n\,f(n)$; so by induction $f(n+1)=n!$ for $n\in\N$. Hence, with
+$\varphi=\log f$, $\varphi(n+1)-\varphi(n)=\log\frac{n!}{(n-1)!}=\log n$.
+
+% Step 2 and the figure of the three chords stay on one page
+\needspace{26\baselineskip}
+\emph{Step 2: three chords.} Let $0<x<1$ and $n\in\N$. The points
+$n<n+1<n+1+x<n+2$ are in increasing order. For a convex function the
+slope of a chord increases when either end moves to the right
+(\cref{derivative:lem:three-chords}); comparing the chords
+$[n,n+1]$, $[n+1,n+1+x]$ and $[n+1,n+2]$ of $\varphi$
+(\cref{gamma:fig:bohr-mollerup}),
+\[
+  \varphi(n+1)-\varphi(n)\le\frac{\varphi(n+1+x)-\varphi(n+1)}x\le\varphi(n+2)-\varphi(n+1).
+\]
+By Step~1 the outer terms are $\log n$ and $\log(n+1)$, and
+$\varphi(n+1)=\log n!$. Multiplying by $x>0$,
+\[
+  x\log n\le\log f(n+1+x)-\log n!\le x\log(n+1).
+\]
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=3.4cm,y=1.0cm]
   \draw[->] (0.6,0) -- (3.5,0);
@@ -386,35 +424,6 @@ which is $\log(n+1)$. As $n\to\infty$ these two slopes differ by
 $\log(1+\frac1n)\to0$.}
 \label{gamma:fig:bohr-mollerup}
 \end{figure}
-
-\begin{proof}
-$\Gamma$ satisfies (i)--(iii) by
-\cref{gamma:thm:functional,gamma:thm:log-convex}. We show that for any
-$f$ satisfying (i)--(iii) and every $x>0$,
-\[
-  f(x)=\lim_{n\to\infty}g_n(x),\qquad\text{where}\qquad
-  g_n(x)=\frac{n!\,n^x}{x(x+1)\cdots(x+n)} .
-\]
-Applied to $\Gamma$ this is Gauss's formula; applied to $f$ it then gives
-$f(x)=\lim g_n(x)=\Gamma(x)$.
-
-\emph{Step 1: the integers.} By (ii), $f(1)=1$; by (i),
-$f(n+1)=n\,f(n)$; so by induction $f(n+1)=n!$ for $n\in\N$. Hence, with
-$\varphi=\log f$, $\varphi(n+1)-\varphi(n)=\log\frac{n!}{(n-1)!}=\log n$.
-
-\emph{Step 2: three chords.} Let $0<x<1$ and $n\in\N$. The points
-$n<n+1<n+1+x<n+2$ are in increasing order. For a convex function the
-slope of a chord increases when either end moves to the right
-(\cref{derivative:lem:three-chords}); comparing the chords
-$[n,n+1]$, $[n+1,n+1+x]$ and $[n+1,n+2]$ of $\varphi$,
-\[
-  \varphi(n+1)-\varphi(n)\le\frac{\varphi(n+1+x)-\varphi(n+1)}x\le\varphi(n+2)-\varphi(n+1).
-\]
-By Step~1 the outer terms are $\log n$ and $\log(n+1)$, and
-$\varphi(n+1)=\log n!$. Multiplying by $x>0$,
-\[
-  x\log n\le\log f(n+1+x)-\log n!\le x\log(n+1).
-\]
 
 \emph{Step 3: unwind the functional equation.} Applying (i) $n+1$ times,
 \begin{align*}
@@ -508,6 +517,30 @@ $I_0$ for even indices and to $I_1$ for odd ones,
 \end{align*}
 For instance $I_2=\frac\pi4$, $I_3=\frac23$, $I_4=\frac{3\pi}{16}$.
 
+% this sentence, the figure and Step 3 stay on one page
+\needspace{21\baselineskip}
+The integrals $I_n$ are the areas under the curves of
+\cref{gamma:fig:wallis}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=9.5cm,height=6cm,xmin=0,xmax=1.6,ymin=0,ymax=1.08,
+  axis lines=left,xtick={0,pi/2},xticklabels={$0$,$\frac\pi2$},ytick={1}]
+  \pgfplotsinvokeforeach{1,2,4,8,16,32}{
+    \addplot[blue!70!black,domain=0:pi/2,samples=100] {sin(deg(x))^#1};}
+  \node[blue!70!black] at (axis cs:0.75,0.85) {$\sin^nx$};
+\end{axis}
+\end{tikzpicture}
+\caption{$\sin^nx$ on $[0,\frac\pi2]$ for $n=1,2,4,8,16,32$ (from top to
+bottom). The areas $I_n$
+decrease slowly
+(like $\sqrt{\pi/(2n)}$, as shown after \cref{gamma:thm:wallis}), so consecutive
+ones have ratio close to $1$: this is the
+squeeze in Wallis's product.}
+\label{gamma:fig:wallis}
+\end{figure}
+
 \emph{Step 3: squeeze the ratio.} On $[0,\frac\pi2]$, $0\le\sin x\le1$, so
 $\sin^{2n+1}\le\sin^{2n}\le\sin^{2n-1}$ and $I_{2n+1}\le I_{2n}\le
 I_{2n-1}=\frac{2n+1}{2n}I_{2n+1}$. Thus
@@ -535,26 +568,7 @@ $\prod(2k+1)=\frac{(2n+1)!}{2^nn!}$. Hence
 \]
 \end{proof}
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}
-\begin{axis}[width=9.5cm,height=6cm,xmin=0,xmax=1.6,ymin=0,ymax=1.08,
-  axis lines=left,xtick={0,pi/2},xticklabels={$0$,$\frac\pi2$},ytick={1}]
-  \pgfplotsinvokeforeach{1,2,4,8,16,32}{
-    \addplot[blue!70!black,domain=0:pi/2,samples=100] {sin(deg(x))^#1};}
-  \node[blue!70!black] at (axis cs:0.75,0.85) {$\sin^nx$};
-\end{axis}
-\end{tikzpicture}
-\caption{$\sin^nx$ on $[0,\frac\pi2]$ for $n=1,2,4,8,16,32$ (from top to
-bottom). The areas $I_n$
-decrease slowly
-(like $\sqrt{\pi/(2n)}$, as shown after \cref{gamma:thm:wallis}), so consecutive
-ones have ratio close to $1$: this is the
-squeeze in Wallis's product.}
-\label{gamma:fig:wallis}
-\end{figure}
-
-The same integrals satisfy $I_n\sim\sqrt{\frac\pi{2n}}$. (\cref{gamma:fig:wallis}) Indeed, by Step~1,
+The same integrals satisfy $I_n\sim\sqrt{\frac\pi{2n}}$. Indeed, by Step~1,
 $(n+1)I_{n+1}I_n=(n+1)\frac n{n+1}I_{n-1}I_n=nI_nI_{n-1}$ for $n\ge1$, so
 $(n+1)I_{n+1}I_n=1\cdot I_1I_0=\frac\pi2$ for all $n\ge0$. As in Step~3,
 $I_{n+1}\le I_n\le I_{n-1}=\frac{n+1}nI_{n+1}$, so $\frac{I_{n+1}}{I_n}\to1$
@@ -562,6 +576,8 @@ and $(n+1)I_n^2=\frac\pi2\cdot\frac{I_n}{I_{n+1}}\to\frac\pi2$; hence
 $\frac{I_n}{\sqrt{\pi/(2n)}}=\sqrt{\frac{2n}\pi I_n^2}\to1$.
 
 
+% the theorem, its numerical example and the figure stay on one page
+\needspace{26\baselineskip}
 % =====================================================================
 \section{Stirling's formula}
 \label{gamma:sec:stirling}
@@ -583,7 +599,7 @@ $\sqrt{20\pi}\,(\frac{10}e)^{10}=3\,598\,695.6\ldots$; the ratio is
 $1.008365\ldots$, just below $e^{1/120}=1.008368\ldots$ The relative error
 of Stirling's approximation is about $\frac1{12n}$ (\cref{gamma:fig:stirling}).
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=10cm,height=5.5cm,xmin=0,xmax=15.5,ymin=0.99,ymax=1.1,

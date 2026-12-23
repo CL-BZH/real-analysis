@@ -256,7 +256,37 @@ of $f$ over a period. For a general $f$ the coefficients are
 \emph{defined} by the same formulas; whether the series then converges to
 $f$ is the subject of the chapter.
 
-\begin{figure}[ht]
+\begin{example}[The sawtooth]
+\label{fourier:ex:sawtooth}
+Let $f(x)=x$ on $(-\pi,\pi]$, extended periodically. On $[-\pi,\pi]$, $f$
+differs from the odd function $x\mapsto x$ only at $-\pi$, which does not
+change the coefficients (\cref{integral:prop:finite-change}); so $a_n=0$ by
+\cref{fourier:cor:parity}. For $b_n$, integrate by parts
+(\cref{integral:cor:parts}(i)) with $u(x)=x$ and $v(x)=-\frac{\cos nx}n$,
+so that $v'(x)=\sin nx$:
+\[
+  b_n=\frac1\pi\int_{-\pi}^\pi x\sin nx\dd x
+  =\frac1\pi\Bigl[-\frac{x\cos nx}n\Bigr]_{-\pi}^\pi+\frac1{\pi
+  n}\int_{-\pi}^\pi\cos nx\dd x .
+\]
+The last integral is $0$ (\cref{fourier:prop:orthogonality}, Step~1). In
+the bracket, $\cos(\pm n\pi)=(-1)^n$, so
+$\bigl[-\frac{x\cos nx}n\bigr]_{-\pi}^\pi
+=-\frac{\pi(-1)^n}n-\frac{\pi(-1)^n}n=-\frac{2\pi(-1)^n}n$. Hence
+\[
+  b_n=\frac{2(-1)^{n+1}}n,\qquad
+  x\sim2\Bigl(\sin x-\frac{\sin2x}2+\frac{\sin3x}3-\cdots\Bigr)
+\]
+\end{example}
+
+% this paragraph and the figure it describes stay on one page
+\needspace{19\baselineskip}
+\Cref{fourier:fig:sawtooth} shows the partial sums $S_3$, $S_{10}$ and
+$S_{40}$ of this series. At $x=\pi$ every term $\sin n\pi$ is $0$, so the
+series converges to $0$ there, not to $f(\pi)=\pi$: a Fourier series need
+not converge to the function at a point of discontinuity.
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=11cm,height=5.6cm,xmin=-3.3,xmax=3.3,ymin=-3.9,ymax=3.9,
@@ -280,33 +310,6 @@ for $N=10$, $40$ and $160$: the overshoot does not die out as $N$ grows (the
 Gibbs phenomenon).}
 \label{fourier:fig:sawtooth}
 \end{figure}
-
-\begin{example}[The sawtooth]
-\label{fourier:ex:sawtooth}
-Let $f(x)=x$ on $(-\pi,\pi]$, extended periodically. On $[-\pi,\pi]$, $f$
-differs from the odd function $x\mapsto x$ only at $-\pi$, which does not
-change the coefficients (\cref{integral:prop:finite-change}); so $a_n=0$ by
-\cref{fourier:cor:parity}. For $b_n$, integrate by parts
-(\cref{integral:cor:parts}(i)) with $u(x)=x$ and $v(x)=-\frac{\cos nx}n$,
-so that $v'(x)=\sin nx$:
-\[
-  b_n=\frac1\pi\int_{-\pi}^\pi x\sin nx\dd x
-  =\frac1\pi\Bigl[-\frac{x\cos nx}n\Bigr]_{-\pi}^\pi+\frac1{\pi
-  n}\int_{-\pi}^\pi\cos nx\dd x .
-\]
-The last integral is $0$ (\cref{fourier:prop:orthogonality}, Step~1). In
-the bracket, $\cos(\pm n\pi)=(-1)^n$, so
-$\bigl[-\frac{x\cos nx}n\bigr]_{-\pi}^\pi
-=-\frac{\pi(-1)^n}n-\frac{\pi(-1)^n}n=-\frac{2\pi(-1)^n}n$. Hence
-\[
-  b_n=\frac{2(-1)^{n+1}}n,\qquad
-  x\sim2\Bigl(\sin x-\frac{\sin2x}2+\frac{\sin3x}3-\cdots\Bigr)
-\]
-(\cref{fourier:fig:sawtooth}). At $x=\pi$ every term $\sin n\pi$ is $0$,
-so the series converges to $0$ there, not to $f(\pi)=\pi$: a Fourier series
-need not converge to the function at a point of discontinuity.
-\end{example}
-
 
 % =====================================================================
 \section{Best approximation and Bessel's inequality}
@@ -803,9 +806,12 @@ $\sin^2\frac t2\ge\sin^2\frac\delta2$; and the numerator is at most $1$.
 Hence $F_N(t)\le\frac1{2(N+1)\sin^2(\delta/2)}$.
 \end{proof}
 
+% this paragraph and the figure it describes stay on one page
+\needspace{24\baselineskip}
 The three properties say that $F_N$ is a \emph{non-negative} weight of
 total mass $1$ (with respect to $\frac1\pi\dd t$) which, as $N\to\infty$,
-concentrates near $t=0$: away from $0$ it is uniformly small. So
+concentrates near $t=0$: away from $0$ it is uniformly small
+(\cref{fourier:fig:fejer-kernel}). So
 $\sigma_Nf(x)$ is a weighted average of the values $f(x+t)$, with almost
 all the weight on small $t$, exactly as $B_nf(x)$ was a weighted average
 of values of $f$ near $x$ in the proof of the Weierstrass theorem
@@ -813,6 +819,37 @@ of values of $f$ near $x$ in the proof of the Weierstrass theorem
 two parts. The Dirichlet kernel also has total mass $1$ and a peak at
 $0$, but it changes sign, and $\int_{-\pi}^\pi\abs{D_N}\to\infty$: the
 argument breaks down for it.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=5cm,xmin=-3.3,xmax=3.3,ymin=-0.6,ymax=5.2,
+  axis lines=middle,xtick={-3.14159,-1,1,3.14159},
+  xticklabels={$-\pi$,$-\delta$,$\delta$,$\pi$},
+  ytick={4.5},yticklabels={$4.5$},clip=false]
+  \addplot[red!70!black,thick] table {figures/fourier-fejer.dat};
+  % the bound 1/(2(N+1)sin^2(delta/2)) of the lemma, N = 8, delta = 1
+  \pgfmathsetmacro{\fejerbound}{1/(18*sin(deg(0.5))^2)}
+  \draw[dashed,blue!70!black] (axis cs:1,\fejerbound) --
+    (axis cs:3.14159,\fejerbound);
+  \draw[dashed,blue!70!black] (axis cs:-3.14159,\fejerbound) --
+    (axis cs:-1,\fejerbound);
+  \draw[densely dotted] (axis cs:1,0) -- (axis cs:1,1.2);
+  \draw[densely dotted] (axis cs:-1,0) -- (axis cs:-1,1.2);
+  \node[blue!70!black,anchor=south,font=\small] at (axis cs:2.2,0.3)
+    {bound for $\abs t\ge\delta$};
+  \node[red!70!black,anchor=west,font=\small] at (axis cs:0.35,3.6) {$F_8$};
+\end{axis}
+\end{tikzpicture}
+\caption{The Fej\'er kernel $F_N$ for $N=8$ (red; the same curve as in
+\cref{fourier:fig:kernels}): it is non-negative, with the peak
+$F_8(0)=\frac19\sum_{k=0}^8D_k(0)=\frac19\sum_{k=0}^8(k+\frac12)=4.5$.
+For $\delta=1$ the bound
+$\frac1{2(N+1)\sin^2(\delta/2)}=\frac1{18\sin^2(1/2)}\approx0.24$ of
+\cref{fourier:lem:fejer-kernel} (dashed blue) holds for $\delta\le\abs t\le\pi$;
+it tends to $0$ as $N\to\infty$.}
+\label{fourier:fig:fejer-kernel}
+\end{figure}
 
 \begin{theorem}[Fej\'er's theorem]
 \label{fourier:thm:fejer}

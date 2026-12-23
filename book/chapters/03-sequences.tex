@@ -724,7 +724,55 @@ f(\ell)$ by hypothesis. Limits are unique (\cref{sequences:prop:unique}), so
 $f(\ell)=\ell$.
 \end{proof}
 
-\begin{figure}[ht]
+\begin{pitfall}
+The fixed point equation identifies a limit only once the limit is known to
+exist. With $y_1=1$ and $y_{n+1}=3-y_n$, ``letting $n\to\infty$'' gives
+$y=3-y$, so $y=\frac32$; but the sequence is $1,2,1,2,\dots$ and diverges.
+Here $f(y)=3-y$ is decreasing, and by
+\cref{sequences:prop:recursive}(ii) only the odd and the even terms are
+monotone (both are constant).
+\end{pitfall}
+
+\begin{mlthread}[Convergence rates of iterative algorithms]
+Training a model means running an iteration $x_{n+1}=T(x_n)$, and two
+questions are always asked: does $x_n$ converge, and how fast? Monotone
+convergence answers the first for many algorithms (a loss that decreases and
+is bounded below converges, although not necessarily to the minimum).
+For speed, an error $\abs{x_n-x}\le Cq^n$ with $q<1$ is \emph{linear}
+convergence, typical of gradient descent; $\abs{x_{n+1}-x}\le C\abs{x_n-x}^2$
+is \emph{quadratic} convergence, typical of Newton's method
+(\cref{sequences:ex:babylonian}), where each step doubles the number of
+correct digits. \Cref{sequences:prop:contractive} below is the prototype of a
+linear convergence proof.
+\end{mlthread}
+
+% the example and its staircase figure stay on one page
+\needspace{28\baselineskip}
+\begin{example}[A recursive sequence with two fixed points]
+\label{sequences:ex:recursive}
+Let $f(x)=\frac{x^2+2}3$, $x_1\ge0$ and $x_{n+1}=f(x_n)$. The function $f$ is
+increasing on $[0,\infty)$, and $f(x)-x=\frac{(x-1)(x-2)}3$, so its fixed
+points are $1$ and $2$, $f(x)>x$ outside $[1,2]$ and $f(x)<x$ inside $(1,2)$.
+\begin{itemize}
+  \item If $0\le x_1<1$: $f$ maps $I=[0,1]$ into $[\frac23,1]\subseteq I$, and
+        $x_2>x_1$. By \cref{sequences:prop:recursive}(i) the sequence
+        increases; it is bounded by $1$, so it converges to some $\ell\in
+        [x_1,1]$, and $f(\ell)=\ell$ by (iii) ($f$ is a polynomial, so
+        $f(y_n)\to f(\ell)$ by \cref{sequences:thm:algebra}). Hence $\ell=1$.
+  \item If $1<x_1<2$: $f$ maps $[1,2]$ into itself, and $x_2<x_1$. The
+        sequence decreases, is bounded below by $1$, and its limit is a
+        fixed point in $[1,x_1]$: again $\ell=1$.
+  \item If $x_1>2$: the sequence increases, since $x_2>x_1$ and $f$ maps
+        $[2,\infty)$ into itself. A finite limit would be a fixed point $\ge
+        x_1>2$, and there is none; so $x_n\to\infty$
+        (\cref{sequences:thm:monotone}).
+  \item If $x_1=1$ or $x_1=2$, the sequence is constant.
+\end{itemize}
+The fixed point $1$ attracts the sequences that start near it; the fixed
+point $2$ repels them (\cref{sequences:fig:recursive}).
+\end{example}
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=8.5cm,height=8.5cm,xmin=0,xmax=2.3,ymin=0,ymax=2.3,
@@ -750,52 +798,6 @@ the fixed point $1$, and away from the fixed point $2$. (Data:
 \texttt{tools/sequences\_data.py}.)}
 \label{sequences:fig:recursive}
 \end{figure}
-
-\begin{example}[A recursive sequence with two fixed points]
-\label{sequences:ex:recursive}
-Let $f(x)=\frac{x^2+2}3$, $x_1\ge0$ and $x_{n+1}=f(x_n)$. The function $f$ is
-increasing on $[0,\infty)$, and $f(x)-x=\frac{(x-1)(x-2)}3$, so its fixed
-points are $1$ and $2$, $f(x)>x$ outside $[1,2]$ and $f(x)<x$ inside $(1,2)$.
-\begin{itemize}
-  \item If $0\le x_1<1$: $f$ maps $I=[0,1]$ into $[\frac23,1]\subseteq I$, and
-        $x_2>x_1$. By \cref{sequences:prop:recursive}(i) the sequence
-        increases; it is bounded by $1$, so it converges to some $\ell\in
-        [x_1,1]$, and $f(\ell)=\ell$ by (iii) ($f$ is a polynomial, so
-        $f(y_n)\to f(\ell)$ by \cref{sequences:thm:algebra}). Hence $\ell=1$.
-  \item If $1<x_1<2$: $f$ maps $[1,2]$ into itself, and $x_2<x_1$. The
-        sequence decreases, is bounded below by $1$, and its limit is a
-        fixed point in $[1,x_1]$: again $\ell=1$.
-  \item If $x_1>2$: the sequence increases, since $x_2>x_1$ and $f$ maps
-        $[2,\infty)$ into itself. A finite limit would be a fixed point $\ge
-        x_1>2$, and there is none; so $x_n\to\infty$
-        (\cref{sequences:thm:monotone}).
-  \item If $x_1=1$ or $x_1=2$, the sequence is constant.
-\end{itemize}
-The fixed point $1$ attracts the sequences that start near it; the fixed
-point $2$ repels them (\cref{sequences:fig:recursive}).
-\end{example}
-
-\begin{pitfall}
-The fixed point equation identifies a limit only once the limit is known to
-exist. With $y_1=1$ and $y_{n+1}=3-y_n$, ``letting $n\to\infty$'' gives
-$y=3-y$, so $y=\frac32$; but the sequence is $1,2,1,2,\dots$ and diverges.
-Here $f(y)=3-y$ is decreasing, and by
-\cref{sequences:prop:recursive}(ii) only the odd and the even terms are
-monotone (both are constant).
-\end{pitfall}
-
-\begin{mlthread}[Convergence rates of iterative algorithms]
-Training a model means running an iteration $x_{n+1}=T(x_n)$, and two
-questions are always asked: does $x_n$ converge, and how fast? Monotone
-convergence answers the first for many algorithms (a loss that decreases and
-is bounded below converges, although not necessarily to the minimum).
-For speed, an error $\abs{x_n-x}\le Cq^n$ with $q<1$ is \emph{linear}
-convergence, typical of gradient descent; $\abs{x_{n+1}-x}\le C\abs{x_n-x}^2$
-is \emph{quadratic} convergence, typical of Newton's method
-(\cref{sequences:ex:babylonian}), where each step doubles the number of
-correct digits. \Cref{sequences:prop:contractive} below is the prototype of a
-linear convergence proof.
-\end{mlthread}
 
 % =====================================================================
 \section{Subsequences and the Bolzano--Weierstrass theorem}
@@ -873,7 +875,7 @@ $\frac{2M}{2^{K-1}}<\eps$ (possible by \cref{sequences:prop:standard}(i)); then
 $\abs{x_{n_k}-x}<\eps$ for $k\ge K$, since the lengths decrease.
 \end{proof}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.1]
   \draw[thick] (0,0) -- (8,0);
@@ -945,7 +947,7 @@ Let $(x_n)$ be bounded, with $u_n$ and $\ell_n$ as in
 \]
 \end{definition}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=11cm,height=6cm,xmin=0,xmax=31,ymin=-2.8,ymax=2.6,
@@ -1092,6 +1094,24 @@ A sequence $(x_n)$ is \emph{Cauchy} if for every $\eps>0$ there is $N$ such that
 $\abs{x_m-x_n}<\eps$ for all $m,n\ge N$.
 \end{definition}
 
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=5cm,xmin=0,xmax=31,ymin=0,ymax=2.2,clip=false,
+  axis lines=left,xlabel={$n$},ytick=\empty,xtick={10},xticklabels={$N$}]
+  \fill[orange!15] (axis cs:10,1.15) rectangle (axis cs:31,1.5);
+  \draw[dotted] (axis cs:10,0) -- (axis cs:10,2.2);
+  \addplot[only marks,mark=*,mark size=1.4pt,blue!70!black,samples
+  at={1,...,30}]
+    {1.3+0.9*(-0.8)^x+0.05*sin(deg(3*x))};
+  \draw[<->] (axis cs:31.5,1.15) -- node[right] {$\eps$} (axis cs:31.5,1.5);
+\end{axis}
+\end{tikzpicture}
+\caption{A Cauchy sequence: after $N$, any two terms are within $\eps$ of each
+other. The band is not centred at a known limit.}
+\label{sequences:fig:cauchy}
+\end{figure}
+
 The condition compares \emph{any} two terms beyond $N$, not only
 consecutive ones. The sequence $x_n=\sqrt n$ has
 $x_{n+1}-x_n=\frac1{\sqrt{n+1}+\sqrt n}\to0$, and yet it is not Cauchy:
@@ -1123,24 +1143,6 @@ $\abs{x_m-x_n}<\frac\eps2$ for $m,n\ge N$, and then $k$ with $n_k\ge N$ and
 $\abs{x_{n_k}-x}<\frac\eps2$. For $n\ge N$,
 $\abs{x_n-x}\le\abs{x_n-x_{n_k}}+\abs{x_{n_k}-x}<\eps$.
 \end{proof}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}
-\begin{axis}[width=11cm,height=5cm,xmin=0,xmax=31,ymin=0,ymax=2.2,clip=false,
-  axis lines=left,xlabel={$n$},ytick=\empty,xtick={10},xticklabels={$N$}]
-  \fill[orange!15] (axis cs:10,1.15) rectangle (axis cs:31,1.5);
-  \draw[dotted] (axis cs:10,0) -- (axis cs:10,2.2);
-  \addplot[only marks,mark=*,mark size=1.4pt,blue!70!black,samples
-  at={1,...,30}]
-    {1.3+0.9*(-0.8)^x+0.05*sin(deg(3*x))};
-  \draw[<->] (axis cs:31.5,1.15) -- node[right] {$\eps$} (axis cs:31.5,1.5);
-\end{axis}
-\end{tikzpicture}
-\caption{A Cauchy sequence: after $N$, any two terms are within $\eps$ of each
-other. The band is not centred at a known limit.}
-\label{sequences:fig:cauchy}
-\end{figure}
 
 \begin{keyidea}
 Completeness of $\R$ has four faces: the least upper bound property, the
