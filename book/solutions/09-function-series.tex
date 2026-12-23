@@ -3,36 +3,57 @@
 
 % ---------------------------------------------------------------------
 \solution{function-series:exr:which}
-(a) The limit is $0$, uniformly: for $x>0$, $0\le\frac x{1+nx}<\frac x{nx}=\frac1n$, so
-$\norm{f_n}_\infty\le\frac1n$.
+In each part $f_n$ is the given function and $f$ its pointwise limit; the
+convergence is uniform if and only if
+$\norm{f_n-f}_\infty=\sup\abs{f_n-f}\to0$.
 
-(b) The limit is $0$ ($f_n(0)=0$, and for $x>0$, $f_n(x)\le\frac1{nx}$). Not uniform:
-$f_n(\frac1n)=\frac12$ for every $n$.
+(a) The limit is $0$, uniformly: $f_n(0)=0$, and for $x>0$,
+$0\le\frac x{1+nx}<\frac x{nx}=\frac1n$. So
+$\norm{f_n-0}_\infty\le\frac1n\to0$.
 
-(c) The limit is $0$, uniformly. The derivative $x^{n-1}\bigl(n-(n+1)x\bigr)$ is
+(b) The limit is $0$: $f_n(0)=0$, and for $x>0$,
+$0\le f_n(x)=\frac{nx}{1+n^2x^2}\le\frac{nx}{n^2x^2}=\frac1{nx}\to0$. The
+convergence is not uniform: $\frac1n\in[0,1]$ and
+$f_n(\frac1n)=\frac1{1+1}=\frac12$ for every $n$, so
+$\norm{f_n-0}_\infty\ge\frac12$.
+
+(c) The limit is $0$: at $x=1$ every $f_n(1)=0$, and for $0\le x<1$,
+$x^n\to0$. The convergence is uniform. The derivative of
+$f_n(x)=x^n-x^{n+1}$ is $nx^{n-1}-(n+1)x^n=x^{n-1}\bigl(n-(n+1)x\bigr)$,
+which is
 $\ge0$ on $[0,\frac n{n+1}]$ and $\le0$ on $[\frac n{n+1},1]$, so $f_n$
 increases, then decreases
 (Corollary~\ref*{book-derivative:cor:mvt}), and its maximum on $[0,1]$ is
-$f_n(\frac n{n+1})=\bigl(\frac n{n+1}\bigr)^n\frac1{n+1}\le\frac1{n+1}\to0$;
-also $f_n\ge0$.
+$f_n(\frac n{n+1})=\bigl(\frac n{n+1}\bigr)^n\frac1{n+1}\le\frac1{n+1}$.
+Since also $f_n\ge0$, $\norm{f_n-0}_\infty\le\frac1{n+1}\to0$.
 
-(d) The limit is $0$ on $[0,1)$, $\frac12$ at $1$ and $1$ on $(1,2]$. It is
-discontinuous, so the convergence of these continuous functions is not
-uniform (Theorem~\ref*{book-function-series:thm:continuity}).
+(d) For $0\le x<1$, $x^n\to0$, so $f_n(x)\to\frac0{1+0}=0$. At $x=1$,
+$f_n(1)=\frac12$ for all $n$. For $1<x\le2$,
+$f_n(x)=\frac1{x^{-n}+1}$ and $x^{-n}=(\frac1x)^n\to0$, so $f_n(x)\to1$.
+The limit ($0$ on $[0,1)$, $\frac12$ at $1$, $1$ on $(1,2]$) is
+discontinuous at $1$, whereas every $f_n$ is continuous on $[0,2]$.
+Therefore, by Theorem~\ref*{book-function-series:thm:continuity}, the
+convergence is not uniform.
 
 % ---------------------------------------------------------------------
 \solution{function-series:exr:products}
 \emph{Step 1: a uniform bound.} Let $\abs f,\abs g\le B$. Choose $N$ with
 $\norm{f_n-f}_\infty\le1$ for $n\ge N$; then $\abs{f_n}\le B+1$ for $n\ge N$.
 
-\emph{Step 2: estimate.} For $n\ge N$ and all $x$,
+\emph{Step 2: estimate.} Write
+$f_ng_n-fg=f_n(g_n-g)+(f_n-f)g$. For $n\ge N$ and all $x\in A$,
 \[
   \abs{f_ng_n-fg}\le\abs{f_n}\abs{g_n-g}+\abs g\abs{f_n-f}
-  \le(B+1)\norm{g_n-g}_\infty+B\norm{f_n-f}_\infty\to0 .
+  \le(B+1)\norm{g_n-g}_\infty+B\norm{f_n-f}_\infty .
 \]
-\emph{Counterexample.} $f_n=g_n=x+\frac1n$ converge uniformly to $x$ on $\R$, but
-$f_ng_n-x^2=\frac{2x}n+\frac1{n^2}$ is unbounded on $\R$ for each $n$, so
-$\norm{f_ng_n-x^2}_\infty=\infty$.
+The right-hand side does not depend on $x$ and tends to $0$; hence
+$\norm{f_ng_n-fg}_\infty\to0$.
+\emph{Counterexample.} $f_n(x)=g_n(x)=x+\frac1n$ converge uniformly to
+$f(x)=g(x)=x$ on $\R$ ($\norm{f_n-f}_\infty=\frac1n$), and $f$ is
+unbounded. Here
+$f_n(x)g_n(x)-x^2=(x+\frac1n)^2-x^2=\frac{2x}n+\frac1{n^2}$ is unbounded on
+$\R$ for each $n$, so $\norm{f_ng_n-fg}_\infty=\infty$ for every $n$: the
+products converge pointwise to $x^2$, not uniformly.
 
 % ---------------------------------------------------------------------
 \solution{function-series:exr:dini}
@@ -52,68 +73,112 @@ and $\sum_{n=1}^\infty\frac1{n^2}<\infty$; by the
 $M$-test and Theorem~\ref*{book-function-series:thm:continuity}, the sum is
 continuous.
 
-\emph{Second series.} $0<\frac1{n^2+x^2}\le\frac1{n^2}$, so the sum is continuous on $\R$. The
-derived series is $\sum\frac{-2x}{(n^2+x^2)^2}$. Since $2\abs xn\le n^2+x^2$,
+\emph{Second series.} For all $x\in\R$,
+$0<\frac1{n^2+x^2}\le\frac1{n^2}$; by the $M$-test the series converges
+uniformly on $\R$, and its sum is continuous on $\R$
+(Theorem~\ref*{book-function-series:thm:continuity}). The term
+$\frac1{n^2+x^2}$ has derivative $\frac{-2x}{(n^2+x^2)^2}$. Since
+$(n-\abs x)^2\ge0$ gives $2n\abs x\le n^2+x^2$,
 \[
-  \frac{2\abs x}{(n^2+x^2)^2}\le\frac{1}{n(n^2+x^2)}\le\frac1{n^3},
+  \frac{2\abs x}{(n^2+x^2)^2}=\frac{2n\abs x}{n(n^2+x^2)^2}
+  \le\frac{n^2+x^2}{n(n^2+x^2)^2}=\frac{1}{n(n^2+x^2)}\le\frac1{n^3},
 \]
-so the derived series converges uniformly on $\R$. On any $[a,b]$,
+and $\sum\frac1{n^3}$ converges; so, by the $M$-test, the series of
+derivatives converges uniformly on $\R$. Let $[a,b]$ be any interval. The
+series itself converges at every point, the terms are differentiable, and
+the series of derivatives converges uniformly on $[a,b]$; therefore, by
 Theorem~\ref*{book-function-series:thm:derivative} applied to the partial
-sums shows that the sum is differentiable, with the derived series as
-derivative.
+sums, the sum is differentiable on $[a,b]$, with derivative
+$\sum_{n=1}^\infty\frac{-2x}{(n^2+x^2)^2}$. Every real number lies in the
+interior of such an interval, so the sum is differentiable on $\R$.
 
 % ---------------------------------------------------------------------
 \solution{function-series:exr:radii}
 (a) $n^{1/n}\to1$, so $R=1$; at $\pm1$ the terms do not tend to $0$: divergence.
 
-(b) $n!\ge(\frac n2)^{n/2}$ (the largest $\frac n2$ factors are at least $\frac n2$), so
-$(n!)^{1/n}\ge\sqrt{n/2}\to\infty$ and $(\frac1{n!})^{1/n}\to0$: $R=\infty$.
+(b) With $a_n=\frac1{n!}$, $\frac{a_{n+1}}{a_n}=\frac{n!}{(n+1)!}=\frac1{n+1}\to0$.
+For every $x\ne0$ the ratio of consecutive terms,
+$\frac{\abs x}{n+1}$, tends to $0<1$, so the series converges absolutely
+by the ratio test (Theorem~\ref*{book-series:thm:ratio}): $R=\infty$, and
+there are no endpoints. (With the root formula: among the factors of
+$n!=1\cdot2\cdots n$, at least $\frac n2$ are $\ge\frac n2$, so
+$n!\ge(\frac n2)^{n/2}$, $(n!)^{1/n}\ge\sqrt{n/2}\to\infty$ and
+$(\frac1{n!})^{1/n}\to0$.)
 
-(c) By the same estimate, $(n!)^{1/n}\to\infty$: $R=0$.
+(c) With $a_n=n!$, for every $x\ne0$ the ratio of consecutive terms is
+$(n+1)\abs x$, which is $\ge1$ as soon as $n+1\ge\frac1{\abs x}$; so the
+series diverges by the ratio test: $R=0$. (With the root formula:
+$(n!)^{1/n}\to\infty$ by the estimate in (b).)
 
-(d) $\bigl(\frac1{n2^n}\bigr)^{1/n}=\frac12n^{-1/n}\to\frac12$: $R=2$. At $x=2$ the series is $\sum\frac1n$,
-divergent; at $x=-2$ it is $\sum\frac{(-1)^n}n$, convergent.
+(d) $\bigl(\frac1{n2^n}\bigr)^{1/n}=\frac12n^{-1/n}\to\frac12$, since
+$n^{1/n}\to1$: $R=2$. At $x=2$ the series is $\sum\frac{2^n}{n2^n}=\sum\frac1n$,
+divergent; at $x=-2$ it is $\sum\frac{(-1)^n}n$, convergent by the
+alternating series test (Theorem~\ref*{book-series:thm:alternating}).
 
 (e) The coefficient of $x^k$ is $1$ if $k$ is a square and $0$ otherwise, so
-$\limsup\abs{a_k}^{1/k}=1$ (along the squares) and $R=1$. At $x=\pm1$ the terms are $\pm1$:
+$\abs{a_k}^{1/k}$ is $1$ for infinitely many $k$ (the squares) and $0$ for
+the others: every tail supremum is $1$, $\limsup\abs{a_k}^{1/k}=1$ and
+$R=1$. At $x=\pm1$ the terms $x^{n^2}$ are $\pm1$ and do not tend to $0$:
 divergence.
 
 % ---------------------------------------------------------------------
 \solution{function-series:exr:arctan}
-\emph{Radius.} The non-zero coefficients are $a_{2n+1}=\frac{(-1)^n}{2n+1}$, and
-$(2n+1)^{-1/(2n+1)}\to1$. Hence $\limsup\abs{a_k}^{1/k}=1$, and $R=1$.
+\emph{Radius.} The coefficient $a_k$ of $x^k$ is $0$ for even $k$ and
+$\frac{(-1)^n}{2n+1}$ for $k=2n+1$. So $\abs{a_k}^{1/k}=0$ for even $k$ and
+$\abs{a_k}^{1/k}=k^{-1/k}$ for odd $k$; since $k^{1/k}\to1$, the tail
+suprema of $(\abs{a_k}^{1/k})$ tend to $1$. Hence
+$\limsup\abs{a_k}^{1/k}=1$, and $R=1$.
 
 \emph{Derivative.} By Theorem~\ref*{book-function-series:thm:power-derivative},
 for $\abs x<1$, $T'(x)=\sum_{n=0}^\infty(-1)^nx^{2n}=\frac1{1+x^2}$,
 a geometric series with ratio
 $-x^2$.
 
-\emph{At $1$.} $\sum\frac{(-1)^n}{2n+1}$ converges by the alternating series test, so by
-Abel's theorem the series converges uniformly on $[0,1]$ and
-$T(1)=\lim_{x\to1^-}T(x)$.
+\emph{At $1$.} The numbers $\frac1{2n+1}$ decrease to $0$, so
+$\sum\frac{(-1)^n}{2n+1}$ converges by the alternating series test
+(Theorem~\ref*{book-series:thm:alternating}). This is the series
+$\sum a_k$ of the coefficients, so by Abel's theorem
+(Theorem~\ref*{book-function-series:thm:abel}) the power series converges
+uniformly on $[0,1]$, its sum $T$ is continuous on $[0,1]$, and
+$\lim_{x\to1^-}T(x)=T(1)=1-\frac13+\frac15-\cdots$.
 
 % ---------------------------------------------------------------------
 \solution{function-series:exr:uniqueness}
-Both series converge on $(-r,r)$, so both have radius at least $r$, and they
-define the same function $f$ there. By
+Both series converge on $(-r,r)$, so both have radius at least $r$ (a
+power series diverges at every point beyond its radius,
+Theorem~\ref*{book-function-series:thm:radius}), and they define the same
+function $f$ on $(-r,r)$. Let $R_a\ge r$ be the radius of the first series
+and $f_a$ its sum on $(-R_a,R_a)$. By
 Theorem~\ref*{book-function-series:thm:power-derivative},
-$a_n=\frac{f^{(n)}(0)}{n!}=b_n$; the derivatives at $0$ depend only on $f$ near $0$.
+$a_n=\frac{f_a^{(n)}(0)}{n!}$. The derivatives at $0$ depend only on the
+values of the function near $0$, and $f_a=f$ on $(-r,r)$; so
+$a_n=\frac{f^{(n)}(0)}{n!}$. In the same way $b_n=\frac{f^{(n)}(0)}{n!}$.
+Hence $a_n=b_n$ for all $n$.
 
 % ---------------------------------------------------------------------
 \solution{function-series:exr:polynomials-R}
 \emph{Step 1: bounded polynomials are constant.} If $q$ has degree $d\ge1$ and
 leading coefficient $c\ne0$, then $\frac{q(x)}{x^d}\to c$ as $x\to\infty$, so $\abs{q(x)}\to\infty$.
 
-\emph{Step 2.} Choose $N$ with $\norm{p_n-f}_\infty<\frac12$ for $n\ge N$. Then $\abs{p_n-p_N}\le1$ on $\R$,
-so $p_n-p_N=c_n$ is constant. As $n\to\infty$, $c_n=p_n(0)-p_N(0)\to f(0)-p_N(0)=c$.
+Hence a polynomial that is bounded on $\R$ has degree $0$ (or is $0$): it
+is constant.
+
+\emph{Step 2.} Choose $N$ with $\norm{p_n-f}_\infty<\frac12$ for $n\ge N$.
+For $n\ge N$ and all $x$,
+$\abs{p_n(x)-p_N(x)}\le\abs{p_n(x)-f(x)}+\abs{f(x)-p_N(x)}<1$. So the
+polynomial $p_n-p_N$ is bounded on $\R$; by Step~1 it is a constant $c_n$. As $n\to\infty$, $c_n=p_n(0)-p_N(0)\to f(0)-p_N(0)=c$.
 
 \emph{Step 3.} For every $x$, $f(x)=\lim p_n(x)=p_N(x)+c$: a polynomial.
 
 % ---------------------------------------------------------------------
 \solution{function-series:exr:moments}
-By linearity, $\int_0^1fp=0$ for every polynomial $p$. By the Weierstrass theorem,
-choose polynomials $p_k\to f$ uniformly. With $\abs f\le M$,
-$\abs{fp_k-f^2}\le M\norm{p_k-f}_\infty$, so $fp_k\to f^2$ uniformly, and by
+A polynomial $p(x)=\sum_{n=0}^dc_nx^n$ gives, by linearity,
+$\int_0^1fp=\sum_{n=0}^dc_n\int_0^1f(x)x^n\dd x=0$. By the Weierstrass
+theorem (Theorem~\ref*{book-function-series:thm:weierstrass}), choose
+polynomials $p_k\to f$ uniformly on $[0,1]$. The continuous function $f$ is
+bounded on $[0,1]$, say $\abs f\le M$; then
+$\abs{fp_k-f^2}=\abs f\abs{p_k-f}\le M\norm{p_k-f}_\infty$, so
+$fp_k\to f^2$ uniformly, and by
 Theorem~\ref*{book-function-series:thm:integral}
 $\int_0^1f^2=\lim\int_0^1fp_k=0$. Since $f^2$ is continuous and non-negative,
 $f^2=0$ (Exercise~\ref*{book-integral:exr:positive}), so $f=0$.
