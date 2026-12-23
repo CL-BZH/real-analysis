@@ -60,10 +60,13 @@ means that $\sum a_n$ converges.
 Series starting at $n=0$ or elsewhere are treated in the same way:
 $\sum_{n\ge0}a_n$ is the series and $\sum_{n=0}^\infty a_n$ its sum. Changing
 finitely many terms does not affect convergence (it changes the sum, of
-course). Indeed, for $n\ge N$, $s_n=s_{N-1}+\sum_{k=N}^na_k$, so $\sum a_n$
-converges if and only if its \emph{tail} $\sum_{k\ge N}a_k$ does, and then
-$\sum_{k=1}^\infty a_k=s_{N-1}+\sum_{k=N}^\infty a_k$; changing finitely many
-terms changes only $s_{N-1}$ for $N$ large.
+course). The reason is the identity $s_n=s_{N-1}+\sum_{k=N}^na_k$, valid
+for $n\ge N$: the partial sums of $\sum a_n$ and those of its \emph{tail}
+$\sum_{k\ge N}a_k$ differ by the constant $s_{N-1}$. Therefore $\sum a_n$
+converges if and only if the tail $\sum_{k\ge N}a_k$ converges, and then
+$\sum_{k=1}^\infty a_k=s_{N-1}+\sum_{k=N}^\infty a_k$. If finitely many
+terms are changed, choose $N$ beyond the last changed term: the tail is the
+same for both series, and only the constant $s_{N-1}$ differs.
 
 \begin{proposition}[Geometric series]
 \label{series:prop:geometric}
@@ -76,9 +79,13 @@ $\sum_{n=0}^\infty r^n=\frac1{1-r}$. For $\abs r\ge1$ it diverges.
 $s_n=1+r+\dots+r^n=\frac{1-r^{n+1}}{1-r}$ (\cref{real-numbers:lem:geometric}).
 
 \emph{Step 2: the limit.} If $\abs r<1$, then $r^{n+1}\to0$
-(\cref{sequences:prop:standard}), so $s_n\to\frac1{1-r}$. If $\abs r\ge1$, the
+(\cref{sequences:prop:standard}), so $s_n\to\frac1{1-r}$. If $\abs r\ge1$,
+then $\abs{r^n}=\abs r^n\ge1$ for every $n$, so the
 terms $r^n$ do not tend to $0$, and the series diverges by
-\cref{series:thm:term-test} below.
+\cref{series:thm:term-test} below (whose proof does not use the present
+proposition). For instance, with $r=\frac12$ the sum is
+$1+\frac12+\frac14+\dots=\frac1{1-\frac12}=2$; removing the first term gives
+$\frac12+\frac14+\frac18+\dots=1$ (\cref{series:fig:geometric}).
 \end{proof}
 
 \begin{figure}[ht]
@@ -121,7 +128,9 @@ If $\sum a_n$ converges, then $a_n\to0$.
 \end{theorem}
 
 \begin{proof}
-If $s_n\to S$, then also $s_{n-1}\to S$, so $a_n=s_n-s_{n-1}\to S-S=0$.
+If $s_n\to S$, then also $s_{n-1}\to S$ (shift of index, after
+\cref{sequences:def:limit}), so, for $n\ge2$, $a_n=s_n-s_{n-1}\to S-S=0$ by
+\cref{sequences:thm:algebra}.
 \end{proof}
 
 \begin{example}[The harmonic series]
@@ -134,11 +143,17 @@ lengths $1,2,4,8,\dots$:
   +\bigl(\tfrac15+\dots+\tfrac18\bigr)+\dots
   +\bigl(\tfrac1{2^{k-1}+1}+\dots+\tfrac1{2^k}\bigr).
 \]
-Each bracket has $2^{j-1}$ terms, each at least $\frac1{2^j}$, so each bracket
+The $j$-th bracket, from $\frac1{2^{j-1}+1}$ to $\frac1{2^j}$, has
+$2^j-2^{j-1}=2^{j-1}$ terms, each at least $\frac1{2^j}$, so the bracket
 is
-at least $\frac12$, and $s_{2^k}\ge1+\frac k2$. Since $(s_n)$ is increasing, it
+at least $2^{j-1}\cdot\frac1{2^j}=\frac12$. There are $k$ brackets
+($j=1,\dots,k$, the first being the single term $\frac12$), so
+$s_{2^k}\ge1+\frac k2$; for instance $s_{16}\ge3$ and $s_{1024}\ge6$. Since
+$(s_n)$ is increasing, it
 is
-unbounded, and $s_n\to\infty$ by \cref{sequences:thm:monotone}.
+unbounded, and $s_n\to\infty$ by \cref{sequences:thm:monotone}. The
+divergence is slow: the bound gives $s_{2^{20}}\ge11$, and in fact the sum
+of the first $2^{20}=1\,048\,576$ terms is only about $14.44$.
 \end{example}
 
 \begin{pitfall}
@@ -181,10 +196,13 @@ Let $0\le a_n\le b_n$ for all $n$ (or for all $n$ from some point on).
 \end{theorem}
 
 \begin{proof}
-(i) The partial sums satisfy
-$s_n\le t_n\le\sum_{k=1}^\infty b_k$, so $(s_n)$ is bounded and
+(i) Let $s_n=a_1+\dots+a_n$ and $t_n=b_1+\dots+b_n$. Adding the
+inequalities $a_k\le b_k$ for $k\le n$, and using that the increasing
+sequence $(t_n)$ is below its limit, the partial sums satisfy
+$s_n\le t_n\le\sum_{k=1}^\infty b_k$. So the increasing sequence $(s_n)$ is
+bounded; therefore, by \cref{sequences:thm:monotone}, $(s_n)$
 converges, and $\lim s_n\le\lim t_n$ by \cref{sequences:thm:order}. (ii) is
-the contrapositive of (i). If the inequality only holds for $n\ge N$, apply
+the contrapositive of (i): if $\sum b_n$ converged, so would $\sum a_n$. If the inequality only holds for $n\ge N$, apply
 this to the tails starting at $N$; a series converges if and only if its tail
 does, and only
 $\sum_{n=N}^\infty a_n\le\sum_{n=N}^\infty b_n$ survives
@@ -198,11 +216,28 @@ $\sum a_n$ and $\sum b_n$ converge or diverge together.
 \end{corollary}
 
 \begin{proof}
-With tolerance $\frac L2$, there is $N$ such that $\frac L2b_n\le
-a_n\le\frac{3L}2b_n$
-for $n\ge N$. Apply \cref{series:thm:comparison} to each inequality, with
-\cref{series:prop:linear} for the constant factors.
+With tolerance $\frac L2$, there is $N$ such that
+$\abs{\frac{a_n}{b_n}-L}<\frac L2$, that is,
+$\frac L2<\frac{a_n}{b_n}<\frac{3L}2$, for $n\ge N$. Multiplying by $b_n>0$,
+\[
+  \frac L2\,b_n\le a_n\le\frac{3L}2\,b_n\qquad(n\ge N).
+\]
+If $\sum b_n$ converges, so does $\sum\frac{3L}2b_n$
+(\cref{series:prop:linear}), and the right inequality with
+\cref{series:thm:comparison}(i) shows that $\sum a_n$ converges. If
+$\sum a_n$ converges, so does $\sum\frac2La_n$, and the left inequality,
+written $b_n\le\frac2La_n$, shows that $\sum b_n$ converges. So each series
+converges if and only if the other does.
 \end{proof}
+
+\begin{pitfall}[The limit must be neither $0$ nor $\infty$]
+If $\frac{a_n}{b_n}\to0$, only half of the conclusion survives: from some
+index on $a_n\le b_n$, so the convergence of $\sum b_n$ implies that of
+$\sum a_n$, but not conversely. For $a_n=\frac1{n^2}$ and $b_n=\frac1n$,
+$\frac{a_n}{b_n}=\frac1n\to0$; the series $\sum\frac1{n^2}$ converges
+(\cref{series:cor:p-series} below) and $\sum\frac1n$ diverges
+(\cref{series:ex:harmonic}).
+\end{pitfall}
 
 \begin{theorem}[Cauchy condensation test]
 \label{series:thm:condensation}
@@ -296,17 +331,24 @@ If $\alpha=1$ the test is inconclusive.
 (i) \emph{Step 1: a geometric bound.} Choose $q$ with $\alpha<q<1$. The tail
 suprema $u_n=\sup_{k\ge n}\abs{a_k}^{1/k}$ decrease to $\alpha$, so $u_N<q$ for
 some
-$N$, and then $\abs{a_n}^{1/n}<q$, that is $\abs{a_n}<q^n$, for $n\ge N$.
+$N$, and then $\abs{a_n}^{1/n}\le u_n\le u_N<q$, that is $\abs{a_n}<q^n$,
+for $n\ge N$ (this is the first statement of the box before
+\cref{sequences:def:limsup-unbounded}; taking $n$-th powers preserves the
+inequality, by Step~1 of the proof of \cref{real-numbers:thm:roots}).
 
 \emph{Step 2: compare.} $\sum q^n$ converges, so $\sum\abs{a_n}$ converges by
 \cref{series:thm:comparison}.
 
 (ii) If $\alpha>1$ (or $\alpha=\infty$), then $\abs{a_n}^{1/n}>1$, that is
 $\abs{a_n}>1$,
-for infinitely many $n$: for finite $\alpha$ by
-\cref{sequences:prop:limsup}(ii), and for $\alpha=\infty$ because the sequence
+for infinitely many $n$: for finite $\alpha$ because a subsequence of
+$(\abs{a_n}^{1/n})$ converges to $\alpha>1$
+(\cref{sequences:prop:limsup}(ii)), so its terms exceed $1$ from some index
+on; and for $\alpha=\infty$ because the sequence
 is
-not bounded above. So $a_n\not\to0$, and the series diverges by the term
+not bounded above. A sequence with $\abs{a_n}>1$ for infinitely many $n$
+does not tend to $0$ (for $\eps=1$, no $N$ works). So $a_n\not\to0$, and
+the series diverges by the term
 test.
 
 \emph{Inconclusive at $1$.} For both $\sum\frac1n$ and $\sum\frac1{n^2}$,
@@ -327,12 +369,20 @@ Let $a_n\ne0$ for all $n$.
 \end{theorem}
 
 \begin{proof}
-(i) Choose $q$ with $\limsup\abs{a_{n+1}/a_n}<q<1$. As in the root test, there
+(i) Choose $q$ with $\limsup\abs{a_{n+1}/a_n}<q<1$. As in Step~1 of the root
+test, the tail suprema of the sequence $(\abs{a_{n+1}/a_n})$ decrease to
+its upper limit, which is $<q$; so there
 is
-$N$ with $\abs{a_{n+1}}\le q\abs{a_n}$ for $n\ge N$. By induction
-$\abs{a_n}\le\abs{a_N}q^{n-N}$ for $n\ge N$, and $\sum\abs{a_N}q^{-N}q^n$
+$N$ with $\abs{a_{n+1}/a_n}<q$, hence $\abs{a_{n+1}}\le q\abs{a_n}$, for
+$n\ge N$. By induction
+$\abs{a_n}\le\abs{a_N}q^{n-N}$ for $n\ge N$: this is an equality for $n=N$,
+and if it holds for $n$, then
+$\abs{a_{n+1}}\le q\abs{a_n}\le\abs{a_N}q^{n+1-N}$. The series
+$\sum_n\abs{a_N}q^{-N}q^n$ is a constant times a convergent geometric
+series, so it
 converges.
-Apply the comparison test.
+Apply the comparison test (\cref{series:thm:comparison}) to
+$\abs{a_n}\le\bigl(\abs{a_N}q^{-N}\bigr)q^n$, $n\ge N$.
 
 (ii) If $\liminf\abs{a_{n+1}/a_n}>1$, then some tail infimum $\ell_N$ of
 $(\abs{a_{n+1}/a_n})$ exceeds $1$ (\cref{sequences:lem:tails}), so
@@ -341,14 +391,27 @@ $\abs{a_{n+1}}\ge\abs{a_n}$, so by induction $\abs{a_n}\ge\abs{a_N}>0$ for
 $n\ge N$, and $a_n\not\to0$.
 \end{proof}
 
+\begin{pitfall}[What the ratio test does not decide]
+If $\abs{\frac{a_{n+1}}{a_n}}\to1$, the test says nothing: for
+$a_n=\frac1n$ the ratio is $\frac n{n+1}\to1$ and the series diverges; for
+$a_n=\frac1{n^2}$ the ratio is $\frac{n^2}{(n+1)^2}\to1$ and the series
+converges. Note also the asymmetry between (i) and (ii): for divergence it
+is not enough that $\limsup\abs{\frac{a_{n+1}}{a_n}}>1$. The series of
+\cref{series:exr:root-ratio}(b) has ratios that are arbitrarily large for
+odd $n$, and it converges.
+\end{pitfall}
+
 \begin{example}[Using the tests]
 \label{series:ex:tests}
 (i) $\sum\frac{n^3}{2^n}$ converges: the ratio is
-$\frac{(n+1)^3}{2n^3}\to\frac12$. (ii) $\sum\frac{\abs x^n}{n!}$ converges for
+$\frac{(n+1)^3}{2^{n+1}}\cdot\frac{2^n}{n^3}
+=\frac12\bigl(1+\frac1n\bigr)^3\to\frac12<1$. (ii) $\sum\frac{\abs x^n}{n!}$ converges for
 every $x\in\R$: for $x\ne0$ the ratio is $\frac{\abs x}{n+1}\to0$, and for
 $x=0$ only the first term is non-zero. (iii)
-$\sum\frac{n}{n^2+1}$ diverges, by limit comparison with $\sum\frac1n$ (the
-quotient of the terms tends to $1$).
+$\sum\frac{n}{n^2+1}$ diverges, by limit comparison with $\sum\frac1n$:
+the quotient of the terms is
+$\frac n{n^2+1}\cdot n=\frac{n^2}{n^2+1}=\frac1{1+1/n^2}\to1$, and
+$\sum\frac1n$ diverges.
 \end{example}
 
 \begin{proposition}[$e$ as a series]
@@ -381,7 +444,14 @@ s$.
   &<\frac1{(n+1)!}\sum_{j=0}^\infty\frac1{(n+1)^j}
   =\frac1{(n+1)!}\cdot\frac{n+1}n=\frac1{n\cdot n!},
 \end{align*}
-the inequality being strict because $\frac1{(n+2)(n+3)}<\frac1{(n+1)^2}$.
+where the $j$-th term of the bracket,
+$\frac1{(n+2)(n+3)\cdots(n+j+1)}$, is at most $\frac1{(n+1)^j}$, and the
+geometric series has sum $\frac1{1-\frac1{n+1}}=\frac{n+1}n$. The inequality
+is strict: the difference of the two series is a series of non-negative
+terms whose term $j=2$,
+$\frac1{(n+1)^2}-\frac1{(n+2)(n+3)}$, is positive, so its sum is positive.
+The left inequality $0<e-s_n$ holds because $e-s_n$ is the sum of the
+positive terms $\frac1{k!}$, $k>n$.
 \end{proof}
 
 \begin{theorem}[$e$ is irrational]
@@ -423,8 +493,12 @@ Let $\eps>0$. By the Cauchy criterion for $\sum\abs{a_n}$
 $\abs{a_{m+1}}+\dots+\abs{a_n}<\eps$ for $n>m\ge N$. By the triangle
 inequality, $\abs{a_{m+1}+\dots+a_n}\le\abs{a_{m+1}}+\dots+\abs{a_n}<\eps$
 for the same $m,n$, so $\sum a_n$ converges by the same criterion.
-The inequality follows from $\abs{s_n}\le\sum_{k\le n}\abs{a_k}$
-by letting $n\to\infty$.
+For the inequality: the triangle inequality for finite sums gives
+$\abs{s_n}\le\sum_{k\le n}\abs{a_k}\le\sum_{k=1}^\infty\abs{a_k}$ for every
+$n$. As $n\to\infty$, $\abs{s_n}\to\bigl|\sum_{k=1}^\infty a_k\bigr|$
+(because $\bigl|\abs{s_n}-\abs S\bigr|\le\abs{s_n-S}$ for the sum $S$), and
+the order limit theorem (\cref{sequences:thm:order}) gives
+$\bigl|\sum_{k=1}^\infty a_k\bigr|\le\sum_{k=1}^\infty\abs{a_k}$.
 \end{proof}
 
 \begin{theorem}[Alternating series test]
@@ -447,12 +521,19 @@ $s_{2n+1}-s_{2n-1}=-a_{2n}+a_{2n+1}\le0$.
 \emph{Step 3: they are nested.} $s_{2n+1}-s_{2n}=a_{2n+1}\ge0$, so
 $s_2\le s_{2n}\le s_{2n+1}\le s_1$.
 
-\emph{Step 4: a common limit.} By monotone convergence, $s_{2n}\to L$ and
-$s_{2n+1}\to L'$; and $L'-L=\lim a_{2n+1}=0$. Given $\eps>0$, both the even and
-the
-odd partial sums are within $\eps$ of $L$ from some index on, so $s_n\to S=L$.
+\emph{Step 4: a common limit.} By Step~3 the increasing sequence
+$(s_{2n})$ is bounded above by $s_1$ and the decreasing sequence
+$(s_{2n+1})$ is bounded below by $s_2$. By monotone convergence
+(\cref{sequences:thm:monotone}), $s_{2n}\to L$ and
+$s_{2n+1}\to L'$; and $L'-L=\lim(s_{2n+1}-s_{2n})=\lim a_{2n+1}=0$. So the
+even-indexed and the odd-indexed partial sums have the same limit $L$;
+therefore $s_n\to L$ (box after \cref{sequences:prop:subsequence}), and
+$S=L$.
 
-\emph{Step 5: the error.} By Steps~1--3, $S$ lies between any two consecutive
+\emph{Step 5: the error.} An increasing sequence is below its limit and a
+decreasing one above it (\cref{sequences:thm:monotone}): for every $k$,
+$s_{2k}\le S\le s_{2k+1}$ and $s_{2k+2}\le S\le s_{2k+1}$. So $S$ lies
+between any two consecutive
 partial sums $s_n$ and $s_{n+1}$ (\cref{series:fig:alternating}). Hence
 $\abs{S-s_n}\le\abs{s_{n+1}-s_n}=a_{n+1}$.
 \end{proof}
@@ -475,6 +556,21 @@ consecutive ones. (We shall see in \cref{ch:elementary} that $S=\log2$.)}
 \label{series:fig:alternating}
 \end{figure}
 
+\begin{pitfall}[Decreasing terms are needed]
+Alternating signs and $a_n\to0$ are not enough. Let $a_n=\frac1n$ for odd
+$n$ and $a_n=\frac1{n^2}$ for even $n$: then $a_n\ge0$ and $a_n\to0$, but
+$(a_n)$ is not decreasing ($a_2=\frac14<a_3=\frac13$). The even partial
+sums of $\sum(-1)^{n+1}a_n$ are
+\[
+  s_{2N}=\sum_{k=1}^N\frac1{2k-1}-\sum_{k=1}^N\frac1{(2k)^2}
+  \ge\frac12\sum_{k=1}^N\frac1k-\frac14\sum_{k=1}^N\frac1{k^2},
+\]
+using $\frac1{2k-1}\ge\frac1{2k}$. The first sum on the right is unbounded
+(\cref{series:ex:harmonic}) and the second is bounded
+(\cref{series:cor:p-series}); so $s_{2N}\to\infty$ and the series diverges.
+The positive terms are too large for the negative ones to cancel them.
+\end{pitfall}
+
 \begin{example}[Conditional convergence]
 \label{series:ex:alt-harmonic}
 The alternating harmonic series $\sum\frac{(-1)^{n+1}}n$ converges by
@@ -492,6 +588,19 @@ The alternating harmonic series $\sum\frac{(-1)^{n+1}}n$ converges by
 A \emph{rearrangement} of $\sum a_n$ is a series $\sum_ka_{f(k)}$, where
 $f\colon\N\to\N$ is a bijection.
 \end{definition}
+
+A rearrangement uses every term of the series exactly once, in another
+order. For example
+\[
+  1+\tfrac13-\tfrac12+\tfrac15+\tfrac17-\tfrac14+\tfrac19+\tfrac1{11}
+  -\tfrac16+\cdots
+\]
+(two positive terms, then one negative) is a rearrangement of the
+alternating harmonic series $1-\frac12+\frac13-\frac14+\cdots$. For finite
+sums the order never matters. For series it can:
+\cref{series:exr:rearrange} shows that this rearrangement converges to
+$\frac32$ times the sum of the original series. The next two theorems say
+exactly when this can happen.
 
 \begin{theorem}[Rearranging absolutely convergent series]
 \label{series:thm:rearrange-absolute}
@@ -530,14 +639,24 @@ rearrangement of $\sum a_n$ converges to $T$.
 \begin{proof}
 \emph{Step 1: two divergent halves.} Let $p_1,p_2,\dots$ be the terms with
 $a_n\ge0$ and $-q_1,-q_2,\dots$ those with $a_n<0$, each list in its original
-order. Both $\sum p_k$ and $\sum q_k$ diverge. Indeed, if, say, $\sum p_k$ had
-bounded partial sums, then since every partial sum of $\sum a_n$ equals a
-partial sum of $\sum p_k$ minus one of $\sum q_k$, the partial sums of $\sum
-q_k$
-would be bounded too (the $a_n$ partial sums being bounded), and then those
-of $\sum\abs{a_n}$, which are sums of partial sums of the two, would be
-bounded: against conditional convergence. In particular both lists are
-infinite, and $p_k\to0$, $q_k\to0$ because $a_n\to0$.
+order. Both $\sum p_k$ and $\sum q_k$ diverge. To see this, let $P_n$ be the
+sum of the terms $a_k\ge0$ with $k\le n$, and $Q_n$ the sum of the numbers
+$-a_k=\abs{a_k}$ over the terms $a_k<0$ with $k\le n$. Then $(P_n)$ and
+$(Q_n)$ are increasing, and
+\[
+  s_n=a_1+\dots+a_n=P_n-Q_n,\qquad
+  \abs{a_1}+\dots+\abs{a_n}=P_n+Q_n .
+\]
+The sequence $(s_n)$ converges, so it is bounded. If $(P_n)$ were bounded,
+then $Q_n=P_n-s_n$ would be bounded, and so would $P_n+Q_n$: the series
+$\sum\abs{a_n}$ would converge, against conditional convergence. If $(Q_n)$
+were bounded, then $P_n=s_n+Q_n$ would be bounded, with the same
+contradiction. So $(P_n)$ and $(Q_n)$ are unbounded. Each $P_n$ is a partial
+sum of $\sum p_k$ and each $Q_n$ a partial sum of $\sum q_k$; hence
+$\sum_{k=1}^\infty p_k=\infty$ and $\sum_{k=1}^\infty q_k=\infty$. In
+particular both lists are
+infinite, and $p_k\to0$, $q_k\to0$ because $a_n\to0$
+(\cref{series:thm:term-test}).
 
 \emph{Step 2: the construction.} Take terms $p_1,p_2,\dots$ until the running
 total first exceeds $T$; then terms $-q_1,-q_2,\dots$ until it is first $\le T$;
@@ -606,20 +725,36 @@ converges absolutely, and $\sum_{n=0}^\infty c_n=AB$.
 Let $A_N,B_N,C_N$ be the partial sums up to index $N$, and
 $\alpha=\sum_{i=0}^\infty\abs{a_i}$, $\beta=\sum_{j=0}^\infty\abs{b_j}$.
 
-\emph{Step 1: absolute convergence.}
-$\sum_{n\le N}\abs{c_n}\le\sum_{i+j\le N}\abs{a_i}\abs{b_j}\le\alpha\beta$.
+\emph{Step 1: absolute convergence.} By the triangle inequality,
+$\abs{c_n}\le\sum_{i+j=n}\abs{a_i}\abs{b_j}$. The pairs $(i,j)$ with
+$i+j\le N$ are among the pairs with $0\le i,j\le N$, and all terms are
+$\ge0$, so
+\[
+  \sum_{n\le N}\abs{c_n}\le\sum_{i+j\le N}\abs{a_i}\abs{b_j}
+  \le\Bigl(\sum_{i=0}^N\abs{a_i}\Bigr)\Bigl(\sum_{j=0}^N\abs{b_j}\Bigr)
+  \le\alpha\beta .
+\]
+The partial sums of $\sum\abs{c_n}$ are bounded; therefore $\sum c_n$
+converges absolutely.
 
 \emph{Step 2: square minus triangle.} $A_NB_N$ is the sum of $a_ib_j$ over the
 square $0\le i,j\le N$, and $C_N$ over the triangle $i+j\le N$
 (\cref{series:fig:cauchy-product}). The difference is a sum over pairs with
 $i,j\le N$ and $i+j>N$; for these, $i\ge K$ or $j\ge K$, where $K$ is the
-least integer $>\frac N2$. Hence
+least integer $>\frac N2$ (if both $i<K$ and $j<K$, then $i,j\le\frac N2$
+and $i+j\le N$). The pairs with $i\ge K$ contribute at most
+$\sum_{i\ge K}\abs{a_i}\sum_j\abs{b_j}$ in absolute value, and those with
+$j\ge K$ at most $\sum_i\abs{a_i}\sum_{j\ge K}\abs{b_j}$. Hence
 \[
   \abs{A_NB_N-C_N}\le\Bigl(\sum_{i=K}^\infty\abs{a_i}\Bigr)\beta
   +\alpha\Bigl(\sum_{j=K}^\infty\abs{b_j}\Bigr).
 \]
-\emph{Step 3: conclude.} The tails tend to $0$ as $N\to\infty$, so
-$C_N-A_NB_N\to0$, and $C_N\to AB$.
+\emph{Step 3: conclude.} As $N\to\infty$, also $K\to\infty$ (as
+$K>\frac N2$), and the tail $\sum_{i=K}^\infty\abs{a_i}=\alpha-
+\sum_{i<K}\abs{a_i}$ of a convergent series tends to $0$; likewise for
+$(b_j)$. So
+$C_N-A_NB_N\to0$. Since $A_NB_N\to AB$ (\cref{sequences:thm:algebra}),
+$C_N=A_NB_N+(C_N-A_NB_N)\to AB$.
 \end{proof}
 
 \begin{figure}[ht]
@@ -641,6 +776,14 @@ collects the blue ones ($i+j\le N$); the red ones, which make up $A_NB_N-C_N$,
 all have $i>\frac N2$ or $j>\frac N2$.}
 \label{series:fig:cauchy-product}
 \end{figure}
+
+\begin{pitfall}[Absolute convergence is needed]
+For two series that converge only conditionally, the Cauchy product can
+diverge: for $a_n=b_n=\frac{(-1)^n}{\sqrt{n+1}}$, both series converge by
+the alternating series test, but $\abs{c_n}\ge1$ for every $n$
+(\cref{series:exr:cauchy-product-fails}), so $\sum c_n$ diverges by the term
+test.
+\end{pitfall}
 
 \begin{mlthread}[Discounting and step sizes]
 Two series run through reinforcement learning and stochastic optimisation.
@@ -726,7 +869,23 @@ sum is
 \]
 \end{definition}
 
-For finite $I$ this is the usual sum (take $J=I$). Directly from the
+For finite $I$ this is the usual sum: the terms are $\ge0$, so every
+$\sum_{i\in J}u_i$ with $J\subseteq I$ is at most $\sum_{i\in I}u_i$, and
+$J=I$ is allowed.
+
+Two examples with infinite $I$. If $u_i=1$ for every
+$i$, then $\sum_{i\in J}u_i$ is the number of elements of $J$, which can be
+any natural number; so $\sum_{i\in I}1=\infty$. If $I=\Z$ and
+$u_n=2^{-\abs n}$, a finite $J\subseteq\Z$ is contained in
+$\{-N,\dots,N\}$ for some $N$, and
+\[
+  \sum_{n\in J}2^{-\abs n}\le\sum_{n=-N}^N2^{-\abs n}
+  =1+2\sum_{n=1}^N2^{-n}=1+2\bigl(1-2^{-N}\bigr)=3-2^{1-N}<3 ;
+\]
+since the values $3-2^{1-N}$ come as close to $3$ as we wish, the supremum
+is $3$: $\sum_{n\in\Z}2^{-\abs n}=3$. No order on $\Z$ was chosen.
+
+Directly from the
 definition, the sum increases with the family ($u_i\le v_i$ for all $i$ gives
 $\sum_Iu_i\le\sum_Iv_i$) and with the index set ($I'\subseteq I$ gives
 $\sum_{I'}u_i\le\sum_Iu_i$).
@@ -878,9 +1037,13 @@ terms.
 
 \begin{example}[Sums over $\Z$]
 \label{series:ex:integers}
-Let $u_n=\frac1n$ for $n\in\Z\setminus\{0\}$. The symmetric sums
-$\sum_{n=-N}^Nu_n$ (with $u_0=0$) are all $0$,
-but $\sum_{n\in\Z}\abs{u_n}=\infty$: the family is not summable, and
+Let $u_n=\frac1n$ for $n\in\Z\setminus\{0\}$, and $u_0=0$. The symmetric sums
+$\sum_{n=-N}^Nu_n$ are all $0$, because $u_{-n}=-u_n$.
+But $\sum_{n\in\Z}\abs{u_n}\ge\sum_{n=1}^N\frac1n$ for every $N$, so
+$\sum_{n\in\Z}\abs{u_n}=\infty$ (\cref{series:ex:harmonic}): the family is
+not summable. Accordingly, sums over other finite sets behave differently:
+in the lopsided sum $\sum_{n=-M}^{2M}u_n$ the terms with $\abs n\le M$
+cancel in pairs, and
 $\sum_{n=-M}^{2M}u_n=\sum_{n=M+1}^{2M}\frac1n$. With
 $H_n=1+\frac12+\dots+\frac1n$, this is
 $H_{2M}-H_M=H_{2M}-2\bigl(\frac12+\frac14+\dots+\frac1{2M}\bigr)
@@ -971,6 +1134,42 @@ columns or diagonals is
 indexed by $\N_0$, which is enumerated by $n\mapsto n-1$), and the diagonals are
 finite sets.
 \end{proof}
+
+\begin{figure}[ht]
+\centering
+\noindent
+\begin{tikzpicture}[scale=0.55]
+  \foreach \m in {0,...,4} \foreach \n in {0,...,4}
+    \fill (\n,-\m) circle (2.2pt);
+  \foreach \m in {0,...,4}
+    \draw[blue!70!black,thick,rounded corners=3pt]
+      (-0.3,-\m-0.25) rectangle (4.3,-\m+0.25);
+  \node at (2,-5.2) {rows ($m$ fixed)};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.55]
+  \foreach \m in {0,...,4} \foreach \n in {0,...,4}
+    \fill (\n,-\m) circle (2.2pt);
+  \foreach \n in {0,...,4}
+    \draw[red!70!black,thick,rounded corners=3pt]
+      (\n-0.25,0.3) rectangle (\n+0.25,-4.3);
+  \node at (2,-5.2) {columns ($n$ fixed)};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.55]
+  \foreach \m in {0,...,4} \foreach \n in {0,...,4}
+    \fill (\n,-\m) circle (2.2pt);
+  \foreach \k in {0,...,4}
+    \draw[green!45!black,thick] (-0.3,-\k-0.3) -- (\k+0.3,0.3);
+  \foreach \k in {1,...,4}
+    \draw[green!45!black,thick] (\k-0.3,-4.3) -- (4.3,-\k+0.3);
+  \node at (2,-5.2) {diagonals ($m+n=k$)};
+\end{tikzpicture}
+\caption{Three ways of cutting $\N_0^2$ into blocks, shown on the pairs
+$(m,n)$ with $m,n\le4$ ($m$ downwards, $n$ to the right): rows (blue,
+left), columns (red, middle) and diagonals $m+n=k$ (green lines, right).
+\Cref{series:cor:double} says that for a summable family the three ways of
+summing, block by block, give the same result.}
+\label{series:fig:blocks}
+\end{figure}
 
 For the Cauchy product (\cref{series:thm:cauchy-product}) this gives a second
 proof: the family $(a_mb_n)$ is summable because

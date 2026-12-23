@@ -154,8 +154,32 @@ it gives $N$ with $\abs{x_n-x}<C\eps'=\eps$ for all $n\ge N$.
 every $N\in\N$ there is $n\ge N$ with $\abs{x_n-x}\ge\eps$. In words:
 some band around $x$ is left again and again, however far one goes. For
 $x_n=(-1)^n$ and $x=1$, the value $\eps=1$ works: every odd $n$ has
-$\abs{x_n-1}=2\ge1$, and there are odd numbers beyond every $N$.
+$\abs{x_n-1}=2\ge1$, and there are odd numbers beyond every $N$
+(\cref{sequences:fig:negation}).
 \end{keyidea}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=4.6cm,xmin=0,xmax=21,ymin=-1.6,ymax=2.4,
+  axis lines=left,xlabel={$n$},
+  ytick={-1,0,1,2},yticklabels={$-1$,$x-\eps=0$,$x=1$,$x+\eps=2$},
+  xtick={5,10,15,20}]
+  \fill[blue!10] (axis cs:0,0) rectangle (axis cs:21,2);
+  \draw[dashed] (axis cs:0,1) -- (axis cs:21,1);
+  \addplot[only marks,mark=*,mark size=1.7pt,blue!70!black,
+    samples at={2,4,...,20}] {1};
+  \addplot[only marks,mark=square*,mark size=1.7pt,red!70!black,
+    samples at={1,3,...,19}] {-1};
+\end{axis}
+\end{tikzpicture}
+\caption{The negation of convergence, for $x_n=(-1)^n$ and the candidate
+limit $x=1$, with $\eps=1$. The even-indexed terms (blue discs) lie in the
+shaded band between $x-\eps=0$ and $x+\eps=2$; the odd-indexed terms (red
+squares) lie outside it. Beyond every $N$ there is an odd index, so the
+sequence never stays in the band: it does not converge to $1$.}
+\label{sequences:fig:negation}
+\end{figure}
 
 \begin{definition}[Divergence to infinity]
 \label{sequences:def:infinity}
