@@ -34,6 +34,21 @@ means that both implications hold. The implication $P\Rightarrow Q$ is
 equivalent to its \emph{contrapositive} $\neg Q\Rightarrow\neg P$, not to its
 converse $Q\Rightarrow P$.
 
+Two points deserve attention. First, an implication with a false
+hypothesis is true, whatever its conclusion: ``if $x\in\emptyset$, then
+$x>0$'' is true, because there is no $x$ for which it could fail. This is
+why $\emptyset\subseteq A$ for every set $A$, and why a statement of the
+form ``for all $x\in\emptyset$, $P(x)$'' is true (one says
+\emph{vacuously} true). Second, an implication and its converse are
+different statements. For a real number $x$: ``if $x>2$ then $x^2>4$'' is
+true; its converse ``if $x^2>4$ then $x>2$'' is false ($x=-3$); its
+contrapositive ``if $x^2\le4$ then $x\le2$'' is true, and says the same
+thing as the original. The negation of $P\Rightarrow Q$ is ``$P$ and
+$\neg Q$'': to disprove an implication one exhibits a case where the
+hypothesis holds and the conclusion fails (a \emph{counterexample}). The
+negations of ``$P$ and $Q$'' and of ``$P$ or $Q$'' are
+``$\neg P$ or $\neg Q$'' and ``$\neg P$ and $\neg Q$''.
+
 The quantifiers are ``for all'' ($\forall$) and ``there exists'' ($\exists$).
 Negation exchanges them:
 \[
@@ -42,14 +57,35 @@ Negation exchanges them:
 \]
 The order of quantifiers matters. ``For every $\eps>0$ there is $N$ such
 that \dots'' allows $N$ to depend on $\eps$; ``there is $N$ such that for
-every $\eps>0$ \dots'' does not. For example, the negation of ``for every
+every $\eps>0$ \dots'' does not. A simple example: ``for every real $x$
+there is a natural number $n$ with $n>x$'' is true (the Archimedean
+property, \cref{real-numbers:thm:archimedes}: $n$ is chosen after $x$);
+``there is a natural number $n$ such that $n>x$ for every real $x$'' is
+false (one $n$ would have to exceed all real numbers, in particular
+$n+1$). In general
+\[
+  \exists y\ \forall x\ P(x,y)\implies\forall x\ \exists y\ P(x,y),
+\]
+and the converse fails. The difference between pointwise and uniform
+convergence (\cref{function-series:def:uniform}) and between continuity and
+uniform continuity (\cref{continuity:def:uniform}) is of exactly this
+kind.
+
+To negate a statement with several quantifiers, exchange each $\forall$
+with $\exists$, from left to right, and negate the final property; a
+restriction such as ``$\eps>0$'' or ``$n\ge N$'' stays unchanged. For
+example, the negation of ``for every
 $\eps>0$ there is $N$ such that for all $n\ge N$, $\abs{a_n-a}<\eps$'' is
 ``there is $\eps>0$ such that for every $N$ there is $n\ge N$ with
 $\abs{a_n-a}\ge\eps$''.
 
 A \emph{proof by contradiction} of $P$ assumes $\neg P$ and derives a false
 statement. A \emph{proof by contraposition} of $P\Rightarrow Q$ proves
-$\neg Q\Rightarrow\neg P$.
+$\neg Q\Rightarrow\neg P$. To prove an equivalence $P\Leftrightarrow Q$ one
+proves the two implications separately. To prove ``for all $x\in A$,
+$P(x)$'' one takes an arbitrary element $x$ of $A$, about which nothing
+is assumed except $x\in A$, and proves $P(x)$; to prove ``there is
+$x\in A$ with $P(x)$'' it suffices to exhibit one such $x$.
 
 % =====================================================================
 \section{Sets}
@@ -58,7 +94,13 @@ $\neg Q\Rightarrow\neg P$.
 
 We write $x\in A$ when $x$ is an element of $A$. $A\subseteq B$ means that
 every element of $A$ is in $B$, and $A=B$ means $A\subseteq B$ and
-$B\subseteq A$. The empty set is $\emptyset$. For sets $A,B$ and a family
+$B\subseteq A$: two sets are equal when they have the same elements, and
+the standard way to prove $A=B$ is to prove the two inclusions. A set is
+described by listing its elements, as in $\{1,2,3\}$ (order and repetition
+do not matter: $\{1,2,2\}=\{2,1\}$), or by a property, as in
+$\{x\in\R:x^2<2\}$. An element and the set containing only it are
+different objects: $1\in\{1\}$, but $1\ne\{1\}$. The empty set is
+$\emptyset$. For sets $A,B$ and a family
 $(A_i)_{i\in I}$:
 \begin{gather*}
   A\cup B=\{x: x\in A\text{ or }x\in B\},\qquad
@@ -72,7 +114,14 @@ $A^c=X\setminus A$, and De~Morgan's laws hold:
 $\bigl(\bigcup_iA_i\bigr)^c=\bigcap_iA_i^c$ and
 $\bigl(\bigcap_iA_i\bigr)^c=\bigcup_iA_i^c$. (Proof: $x$ is not in the union
 iff it is in no $A_i$ iff it is in every $A_i^c$; the second law is the
-first applied to the complements.) The \emph{product} $A\times B$ is the set
+first applied to the sets $A_i^c$, followed by taking complements, since
+$(A^c)^c=A$.) These laws are the set form of the negation of quantifiers:
+``not (there is $i$ with $x\in A_i$)'' is ``for all $i$, $x\notin A_i$''.
+For example, with $A_n=[\frac1n,1]$ for $n\in\N$:
+$\bigcup_nA_n=(0,1]$, because every $x\in(0,1]$ satisfies $x\ge\frac1n$
+for some $n$ while $0$ belongs to no $A_n$; and
+$\bigcap_nA_n=A_1=\{1\}$. An infinite union or intersection is defined
+directly by the formulas above, not as a limit of finite ones. The \emph{product} $A\times B$ is the set
 of ordered pairs $(a,b)$ with $a\in A$, $b\in B$, and the \emph{power set}
 $\Pow(X)$ is the set of all subsets of $X$.
 
@@ -90,6 +139,23 @@ $E$ is $f(E)=\{f(a): a\in E\}$ and the \emph{preimage} of $F$ is
 $f^{-1}(F)=\{a\in A: f(a)\in F\}$.
 \end{definition}
 
+The domain and the codomain are part of the function: two functions are
+equal when they have the same domain, the same codomain and the same
+value at every point of the domain. The preimage $f^{-1}(F)$ is defined
+for \emph{every} function $f$ and every set $F\subseteq B$; the notation
+does not suppose that $f$ has an inverse. For example, let
+$f\colon\R\to\R$, $f(x)=x^2$. Then
+\begin{gather*}
+  f([0,2])=[0,4],\qquad f([-1,2])=[0,4],\\
+  f^{-1}([1,4])=[-2,-1]\cup[1,2],\qquad f^{-1}([-3,-1])=\emptyset .
+\end{gather*}
+The example also shows that $f^{-1}(f(E))$ can be larger than $E$
+($f^{-1}(f([0,2]))=[-2,2]$) and $f(f^{-1}(F))$ smaller than $F$
+($f(f^{-1}([-1,4]))=[0,4]$). In general
+$E\subseteq f^{-1}(f(E))$, with equality for all $E$ when $f$ is
+injective, and $f(f^{-1}(F))\subseteq F$, with equality for all $F$ when
+$f$ is surjective.
+
 \begin{definition}[Injective, surjective, bijective]
 \label{sets:def:bijective}
 $f\colon A\to B$ is \emph{injective} if $f(a)=f(a')$ implies $a=a'$;
@@ -97,6 +163,59 @@ $f\colon A\to B$ is \emph{injective} if $f(a)=f(a')$ implies $a=a'$;
 \emph{composition} of $f\colon A\to B$ and $g\colon B\to C$ is
 $g\circ f\colon A\to C$, $(g\circ f)(a)=g(f(a))$.
 \end{definition}
+
+In terms of the equation $f(a)=b$, for a given $b\in B$: $f$ is injective
+when the equation has at most one solution $a$ for every $b$, surjective
+when it has at least one, and bijective when it has exactly one
+(\cref{sets:fig:maps}). These properties depend on the domain and the
+codomain, not only on the formula. The rule $x\mapsto x^2$ defines a
+function $\R\to\R$ that is neither injective ($(-1)^2=1^2$) nor surjective
+($-1$ is not a square); as a function $[0,\infty)\to\R$ it is injective,
+not surjective; as a function $\R\to[0,\infty)$ it is surjective, not
+injective; and as a function $[0,\infty)\to[0,\infty)$ it is bijective,
+with inverse $y\mapsto\sqrt y$ (\cref{real-numbers:thm:roots}). In a
+composition the order matters: for $f(x)=x+1$ and $g(x)=x^2$ on $\R$,
+$(g\circ f)(x)=(x+1)^2$ and $(f\circ g)(x)=x^2+1$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.75cm]
+  \foreach \ox/\t in {0/{injective, not surjective},5.3/{surjective, not
+  injective},10.6/{bijective}}{
+    \draw (\ox,1.5) ellipse (0.55 and 1.7);
+    \draw (\ox+2.4,1.5) ellipse (0.55 and 1.7);
+    \node at (\ox,3.9) {$A$};
+    \node at (\ox+2.4,3.9) {$B$};
+    \node[below] at (\ox+1.2,-0.75) {\small\t};}
+  % injective, not surjective
+  \foreach \y in {2.3,1.5,0.7} \fill (0,\y) circle (1.6pt);
+  \foreach \y in {2.6,1.9,1.2,0.5} \fill (2.4,\y) circle (1.6pt);
+  \draw[->,blue!70!black] (0.08,2.3) -- (2.3,2.6);
+  \draw[->,blue!70!black] (0.08,1.5) -- (2.3,1.9);
+  \draw[->,blue!70!black] (0.08,0.7) -- (2.3,0.5);
+  \draw[red!70!black] (2.4,1.2) circle (4pt);
+  % surjective, not injective
+  \foreach \y in {2.6,1.9,1.2,0.5} \fill (5.3,\y) circle (1.6pt);
+  \foreach \y in {2.3,1.5,0.7} \fill (7.7,\y) circle (1.6pt);
+  \draw[->,blue!70!black] (5.38,2.6) -- (7.6,2.3);
+  \draw[->,red!70!black] (5.38,1.9) -- (7.6,1.52);
+  \draw[->,red!70!black] (5.38,1.2) -- (7.6,1.48);
+  \draw[->,blue!70!black] (5.38,0.5) -- (7.6,0.7);
+  % bijective
+  \foreach \y in {2.3,1.5,0.7} \fill (10.6,\y) circle (1.6pt);
+  \foreach \y in {2.3,1.5,0.7} \fill (13,\y) circle (1.6pt);
+  \draw[->,blue!70!black] (10.68,2.3) -- (12.9,1.5);
+  \draw[->,blue!70!black] (10.68,1.5) -- (12.9,2.3);
+  \draw[->,blue!70!black] (10.68,0.7) -- (12.9,0.7);
+\end{tikzpicture}
+\caption{Three maps $f\colon A\to B$ between finite sets; an arrow goes from
+$a$ to $f(a)$. Left: injective (no two arrows end at the same point) but
+not surjective (the circled point of $B$ is not reached). Middle:
+surjective (every point of $B$ is reached) but not injective (the two red
+arrows end at the same point). Right: bijective; reversing the arrows
+gives the inverse map $f^{-1}\colon B\to A$.}
+\label{sets:fig:maps}
+\end{figure}
 
 \begin{proposition}[Inverse function]
 \label{sets:prop:inverse}
@@ -107,12 +226,32 @@ $f^{-1}$.
 \end{proposition}
 
 \begin{proof}
-If $f$ is bijective, for each $b\in B$ there is exactly one $a$ with
-$f(a)=b$ (one by surjectivity, at most one by injectivity); set $g(b)=a$.
-Then $f(g(b))=b$ and $g(f(a))=a$. Conversely, if such a $g$ exists,
-$f(a)=f(a')$ gives $a=g(f(a))=g(f(a'))=a'$, and every $b$ equals $f(g(b))$.
-If $g'$ is another such map, $g'=g'\circ(f\circ g)=(g'\circ f)\circ g=g$.
+\emph{($\Rightarrow$)} Let $f$ be bijective. For each $b\in B$ there is
+exactly one $a\in A$ with $f(a)=b$ (at least one by surjectivity, at most
+one by injectivity); define $g(b)$ to be this $a$. Then $f(g(b))=b$ by the
+choice of $g(b)$. And for $a\in A$, $g(f(a))$ is the unique element whose
+image is $f(a)$, which is $a$ itself.
+
+\emph{($\Leftarrow$)} Let $g$ be as in the statement. Injective: if
+$f(a)=f(a')$, then $a=g(f(a))=g(f(a'))=a'$. Surjective: every $b\in B$ is
+$b=f(g(b))$, the image of the element $g(b)$.
+
+\emph{Uniqueness.} If $g'$ is another such map, then, since composition is
+associative, $g'=g'\circ\id_B=g'\circ(f\circ g)=(g'\circ f)\circ g
+=\id_A\circ g=g$.
 \end{proof}
+
+Both conditions are needed. For $f\colon[0,\infty)\to\R$, $f(x)=x^2$, and
+$g\colon\R\to[0,\infty)$, $g(y)=\sqrt{\abs y}$, we have $g(f(x))=x$ for
+all $x\ge0$, so $g\circ f$ is the identity; but $f(g(-1))=1\ne-1$, and $f$
+is not bijective. When $f$ is bijective, the preimage $f^{-1}(F)$ of
+\cref{sets:def:function} is the image of $F$ under the inverse map
+$f^{-1}$, so the two meanings of the notation agree; and
+$f^{-1}(\{b\})=\{f^{-1}(b)\}$. If $f\colon A\to B$ and $g\colon B\to C$ are
+bijective, so is $g\circ f$, with
+$(g\circ f)^{-1}=f^{-1}\circ g^{-1}$ (the order is reversed): indeed
+$(f^{-1}\circ g^{-1})\circ(g\circ f)=f^{-1}\circ\id_B\circ f=\id_A$, and
+likewise in the other order.
 
 Preimages behave well with all set operations:
 $f^{-1}\bigl(\bigcup_iF_i\bigr)=\bigcup_if^{-1}(F_i)$,
@@ -135,7 +274,12 @@ written $(a_n)_{n\ge1}$ or $(a_n)$.
 
 Induction (\cref{real-numbers:thm:induction}) is proved in
 \cref{ch:real-numbers} from the definition of $\N$ as the smallest inductive
-subset of $\R$. Two equivalent forms are used.
+subset of $\R$. Two equivalent forms are used. In ordinary induction, the
+step from $n$ to $n+1$ may use the statement for $n$ only; in strong
+induction it may use the statement for \emph{all} smaller integers. This
+is convenient when the case $n$ reduces to some smaller case that is not
+necessarily $n-1$. In the statement below, $S$ is the set of the integers
+for which the property to be proved holds.
 
 \begin{theorem}[Strong induction]
 \label{sets:thm:strong-induction}
@@ -151,6 +295,17 @@ hence $n+1\in T$, because there is no natural number strictly between $n$ and $n
 (\cref{real-numbers:lem:naturals}(iv)), so $\{1,\dots,n+1\}=\{1,\dots,n\}\cup\{n+1\}$. By induction $T=\N$, and since $n\in T$ implies $n\in S$,
 $S=\N$.
 \end{proof}
+
+For example: \emph{every integer $n\ge2$ is a product of prime numbers}
+(a single prime counts as a product with one factor). Let $n\ge2$ and
+suppose the claim holds for all integers $m$ with $2\le m<n$. If $n$ is
+prime, there is nothing to prove. Otherwise $n=ab$ with integers
+$2\le a,b<n$; by the hypothesis $a$ and $b$ are products of primes, and so
+is $n=ab$. Here the case $n$ uses the cases $a$ and $b$, which are in
+general not $n-1$. (To fit the theorem, let $S$ be the set of $n\in\N$
+such that $n=1$ or $n$ is a product of primes.) No separate base case is
+needed: for the smallest value the hypothesis ``for all smaller
+integers'' is vacuously true, and the step must cover that value too.
 
 \begin{theorem}[Well-ordering]
 \label{sets:thm:well-ordering}
@@ -173,6 +328,14 @@ a non-empty subset of $\N$: for $m\in E$, $m-k\in\Z$ and $m-k\ge0$, so $m-k$ is 
 $m-k+1\in\N$ either way (\cref{real-numbers:lem:naturals}). Its least element $m_0-k+1$ gives the least
 element $m_0$ of $E$.
 \end{proof}
+
+Well-ordering is special to $\N$ and to subsets of $\Z$ bounded below.
+The set $\Z$ itself has no least element; and the set
+$\{x\in\Q:x>0\}$ is bounded below by $0$ but has no least element (if $x$
+is in it, so is $\frac x2<x$). It is the tool behind ``take the smallest
+$n$ such that \dots'': for instance, the smallest natural number $n$ with
+$n>x$ exists for every real $x$, because the set of such $n$ is a
+non-empty subset of $\N$ (\cref{real-numbers:thm:archimedes}).
 
 \begin{sources}
 \textbf{Sasane.} Section~1.9 (functions). \textbf{Abbott.} Section~1.2

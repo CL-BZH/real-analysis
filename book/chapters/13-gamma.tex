@@ -34,6 +34,39 @@ You will learn:
 \label{gamma:sec:gamma}
 % =====================================================================
 
+For $x>0$ consider the function $t\mapsto t^{x-1}e^{-t}$ on $(0,\infty)$
+(\cref{gamma:fig:integrand}). We want to integrate it over the whole of
+$(0,\infty)$. This is an improper integral for two reasons
+(\cref{integral:def:improper}): the interval is unbounded, and for
+$0<x<1$ the integrand is unbounded near $0$, since
+$t^{x-1}=\frac1{t^{1-x}}\to\infty$ as $t\to0^+$. So the integral is cut at
+$1$ (any other point would do) and each piece is treated as a limit:
+near $0$ the factor $e^{-t}$ is harmless and the power $t^{x-1}$ decides;
+near $\infty$ the exponential decides.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10.5cm,height=5.2cm,xmin=0,xmax=7.2,ymin=0,ymax=1.6,
+  axis lines=left,xtick={1,2,3,4,5,6},ytick={0.5,1,1.5},xlabel={$t$},
+  xlabel style={at={(axis description cs:1.02,0)},anchor=west},
+  legend style={font=\small,at={(0.98,0.97)},anchor=north east}]
+  \addplot[thick,red!70!black,domain=0.03:7.2,samples=200,
+    restrict y to domain=0:1.6] {x^(-0.5)*exp(-x)};
+  \addplot[thick,black,domain=0:7.2,samples=100] {exp(-x)};
+  \addplot[thick,blue!70!black,domain=0:7.2,samples=100] {x*exp(-x)};
+  \addplot[thick,green!50!black,domain=0:7.2,samples=100] {x^2*exp(-x)};
+  \legend{$x=\frac12$,$x=1$,$x=2$,$x=3$}
+\end{axis}
+\end{tikzpicture}
+\caption{The integrand $t^{x-1}e^{-t}$ of Euler's integral for
+$x=\frac12$ (red), $x=1$ (black), $x=2$ (blue) and $x=3$ (green). For
+$x<1$ it is unbounded near $t=0$; for every $x$ it tends to $0$ quickly as
+$t\to\infty$. The area under each curve is $\Gamma(x)$: $\sqrt\pi$, $1$,
+$1$ and $2$ (\cref{gamma:thm:functional,gamma:cor:half}).}
+\label{gamma:fig:integrand}
+\end{figure}
+
 \begin{proposition}[Euler's integral converges]
 \label{gamma:prop:converges}
 Let $x>0$. The limits $\lim_{\eps\to0^+}\int_\eps^1t^{x-1}e^{-t}\dd t$ and
@@ -42,26 +75,41 @@ positive.
 \end{proposition}
 
 \begin{proof}
-\emph{Step 1: monotone limits.} The integrand is positive and continuous on
-$(0,\infty)$, so $\int_\eps^1$ increases as $\eps$ decreases and $\int_1^R$
-increases with $R$. A bounded monotone function has a limit at each end
-(\cref{continuity:prop:monotone-ends}), so it
-suffices to bound both integrals.
+\emph{Step 1: monotone limits.} The integrand $t^{x-1}e^{-t}$ is positive
+and continuous on $(0,\infty)$, hence integrable on every $[\eps,1]$ and
+$[1,R]$. If $0<\eps'<\eps<1$, then
+$\int_{\eps'}^1=\int_{\eps'}^\eps+\int_\eps^1\ge\int_\eps^1$: the function
+$\eps\mapsto\int_\eps^1t^{x-1}e^{-t}\dd t$ increases as $\eps$ decreases.
+In the same way $R\mapsto\int_1^Rt^{x-1}e^{-t}\dd t$ increases with $R$. A
+bounded monotone function has a limit at each end of its interval
+(\cref{continuity:prop:monotone-ends}), so it suffices to bound both
+integrals independently of $\eps$ and $R$.
 
 \emph{Step 2: near $0$.} On $(0,1]$,
 $t^{x-1}e^{-t}\le t^{x-1}$, and for $0<\eps<1$,
-$\int_\eps^1t^{x-1}\dd t=\frac{1-\eps^x}x\le\frac1x$, since $\frac{t^x}x$ has
+$\int_\eps^1t^{x-1}\dd t=\frac{1-\eps^x}x\le\frac1x$ (the red curve of
+\cref{gamma:fig:integrand} is unbounded near $0$, but the area under it is
+finite), since $\frac{t^x}x$ has
 derivative $t^{x-1}$ (\cref{elementary:prop:powers}) and
 \cref{integral:thm:ftc1} applies.
 
-\emph{Step 3: near $\infty$.} Let $k\in\N$ with $k\ge x$. For $t\ge2$, with
+\emph{Step 3: near $\infty$.} The idea is to split
+$e^{-t}=e^{-t/2}e^{-t/2}$: one factor absorbs the power, the other is
+integrated. Let $k\in\N$ with $k\ge x$. For $t\ge2$, with
 $s=\frac t2\ge1$,
-$t^{x-1}e^{-t/2}=2^{x-1}s^{x-1}e^{-s}\le2^{x-1}s^ke^{-s}$, which tends to $0$
-as $t\to\infty$ by \cref{elementary:prop:growth}. So $t^{x-1}e^{-t/2}$, which
-is continuous on $[1,\infty)$, is at most $1$ beyond some $T\ge1$, and is
-bounded on $[1,T]$ by the extreme value theorem; say it is at most $C$ on
-$[1,\infty)$. Then $t^{x-1}e^{-t}\le Ce^{-t/2}$ for $t\ge1$, and
-$\int_1^Re^{-t/2}\dd t\le2e^{-1/2}$.
+\[
+  t^{x-1}e^{-t/2}=2^{x-1}s^{x-1}e^{-s}\le2^{x-1}s^ke^{-s},
+\]
+which tends to $0$ as $t\to\infty$ by \cref{elementary:prop:growth}. So
+the continuous function $t\mapsto t^{x-1}e^{-t/2}$ is at most $1$ on some
+$[T,\infty)$, $T\ge1$, and it is bounded on $[1,T]$ by the extreme value
+theorem; let $C$ be a bound of this function on $[1,\infty)$. Then
+$t^{x-1}e^{-t}\le Ce^{-t/2}$ for $t\ge1$, and, since $-2e^{-t/2}$ is an
+antiderivative of $e^{-t/2}$,
+\[
+  \int_1^Rt^{x-1}e^{-t}\dd t\le C\int_1^Re^{-t/2}\dd t
+  =2C\bigl(e^{-1/2}-e^{-R/2}\bigr)\le2Ce^{-1/2}.
+\]
 
 \emph{Step 4: positivity.} The second limit is at least
 $\int_1^2t^{x-1}e^{-t}\dd t$, which is at least the minimum of the integrand
@@ -75,6 +123,20 @@ For $x>0$, $\Gamma(x)=\int_0^\infty t^{x-1}e^{-t}\dd t$ is the sum of the two
 limits of \cref{gamma:prop:converges}; so $\Gamma(x)>0$.
 \end{definition}
 
+Equivalently, $\Gamma(x)=\lim\int_\eps^Rt^{x-1}e^{-t}\dd t$ as
+$\eps\to0^+$ and $R\to\infty$, in either order, since
+$\int_\eps^R=\int_\eps^1+\int_1^R$.
+
+\begin{pitfall}[Why $x>0$]
+The integral does not converge for $x\le0$. On $(0,1]$, $e^{-t}\ge e^{-1}$,
+so $\int_\eps^1t^{x-1}e^{-t}\dd t\ge e^{-1}\int_\eps^1t^{x-1}\dd t$, and for
+$x\le0$ the last integral tends to $\infty$ as $\eps\to0^+$
+(\cref{elementary:cor:real-p}(iii) with $p=1-x\ge1$). The variable $x$
+enters only through the exponent $x-1$: with this shift,
+$\Gamma(n+1)=n!$, not $\Gamma(n)$. And $\Gamma$ is a function of $x$; the
+letter $t$ is the variable of integration.
+\end{pitfall}
+
 \begin{theorem}[Functional equation]
 \label{gamma:thm:functional}
 $\Gamma(x+1)=x\,\Gamma(x)$ for $x>0$, and $\Gamma(1)=1$. Hence $\Gamma(n+1)=n!$
@@ -82,18 +144,40 @@ for $n\in\N$.
 \end{theorem}
 
 \begin{proof}
-On $[\eps,R]$, integration by parts with $u=t^x$, $v=-e^{-t}$ gives
+\emph{Step 1: integrate by parts on $[\eps,R]$.} Let $0<\eps<R$. With
+$u(t)=t^x$ and $v(t)=-e^{-t}$, so that $u'(t)=xt^{x-1}$
+(\cref{elementary:prop:powers}(ii)) and $v'(t)=e^{-t}$,
+\cref{integral:cor:parts}(i) gives
 \[
   \int_\eps^Rt^xe^{-t}\dd
-  t=\bigl[-t^xe^{-t}\bigr]_\eps^R+x\int_\eps^Rt^{x-1}e^{-t}\dd t .
+  t=\bigl[-t^xe^{-t}\bigr]_\eps^R+x\int_\eps^Rt^{x-1}e^{-t}\dd t
+  =\eps^xe^{-\eps}-R^xe^{-R}+x\int_\eps^Rt^{x-1}e^{-t}\dd t .
 \]
-As $\eps\to0^+$ and $R\to\infty$ the bracket tends to $0$:
-$\eps^xe^{-\eps}\le\eps^x=e^{x\log\eps}\to0$, and for $R\ge1$ and $k\in\N$
-with $k\ge x$, $R^xe^{-R}\le R^ke^{-R}\to0$ (\cref{elementary:prop:growth}).
-This gives the equation.
-$\Gamma(1)=\lim_R\int_0^Re^{-t}\dd t=\lim_R(1-e^{-R})=1$, and induction gives
-$\Gamma(n+1)=n!$.
+
+\emph{Step 2: the limits.} As $\eps\to0^+$,
+$0<\eps^xe^{-\eps}\le\eps^x\to0$ (\cref{elementary:prop:powers}(iii)). As
+$R\to\infty$, for $R\ge1$ and $k\in\N$ with $k\ge x$,
+$0<R^xe^{-R}\le R^ke^{-R}\to0$ (\cref{elementary:prop:growth}). The
+integral on the left is the integrand of $\Gamma(x+1)$, since
+$t^x=t^{(x+1)-1}$; so the left-hand side tends to $\Gamma(x+1)$ and the
+last integral to $\Gamma(x)$. Hence $\Gamma(x+1)=0-0+x\,\Gamma(x)$.
+
+\emph{Step 3: the integers.} For $x=1$ the integrand is $e^{-t}$, which is
+bounded near $0$:
+$\Gamma(1)=\lim_{R\to\infty}\int_0^Re^{-t}\dd t=\lim_{R\to\infty}(1-e^{-R})=1$.
+Then $\Gamma(2)=1\cdot\Gamma(1)=1$, $\Gamma(3)=2\,\Gamma(2)=2$,
+$\Gamma(4)=3\,\Gamma(3)=6$, and by induction: if $\Gamma(n)=(n-1)!$, then
+$\Gamma(n+1)=n\,\Gamma(n)=n!$.
 \end{proof}
+
+The functional equation determines $\Gamma$ on $(0,\infty)$ from its values
+on $(0,1]$: for instance
+$\Gamma(\frac52)=\frac32\,\Gamma(\frac32)=\frac32\cdot\frac12\,\Gamma(\frac12)$.
+Read backwards, $\Gamma(x)=\frac{\Gamma(x+1)}x$ shows that
+$x\,\Gamma(x)=\Gamma(x+1)$ stays near $\Gamma(1)=1$ for small $x$, so that
+$\Gamma(x)$ behaves like $\frac1x$ as $x\to0^+$
+(\cref{gamma:exr:continuity}). \Cref{gamma:fig:gamma} shows the graph.
+
 
 \begin{figure}[ht]
 \centering
@@ -110,7 +194,8 @@ $\Gamma(n+1)=n!$.
   \node[below] at (axis cs:\figval{gamma}{xmin},0) {\small$x_{\min}$};
 \end{axis}
 \end{tikzpicture}
-\caption{$\Gamma$ on $(0,4.6)$. It passes through $(n+1,n!)$, tends to $\infty$
+\caption{$\Gamma$ on $(0,4.6)$ (blue). It passes through the points
+$(n+1,n!)$ (red dots: $(1,1)$, $(2,1)$, $(3,2)$, $(4,6)$), tends to $\infty$
 at $0$ (like
 $\frac1x$, \cref{gamma:exr:continuity}), and has its minimum near
 $x=\figval{gamma}{xminshort}$.}
@@ -127,11 +212,25 @@ the interval and $\lambda\in[0,1]$ (apply $\exp$, which is increasing, to the
 convexity inequality for $\log f$).
 \end{definition}
 
-A log-convex function is convex (by the inequality between weighted
-geometric and arithmetic means, $a^\lambda b^{1-\lambda}\le\lambda
-a+(1-\lambda)b$, which is the concavity of
-$\log$), but not conversely: $x^2$ is convex, and $\log x^2$ is not convex on
-$(0,\infty)$.
+\emph{A log-convex function is convex.} For $a,b>0$ and
+$\lambda\in[0,1]$, the concavity of $\log$ (\cref{elementary:thm:log}(i))
+gives $\log\bigl(\lambda a+(1-\lambda)b\bigr)\ge\lambda\log a
++(1-\lambda)\log b=\log\bigl(a^\lambda b^{1-\lambda}\bigr)$; as $\log$ is
+increasing,
+\[
+  a^\lambda b^{1-\lambda}\le\lambda a+(1-\lambda)b
+\]
+(the inequality between the weighted geometric and arithmetic means). So
+if $f$ is log-convex,
+$f(\lambda x+(1-\lambda)y)\le f(x)^\lambda f(y)^{1-\lambda}
+\le\lambda f(x)+(1-\lambda)f(y)$. The converse fails: $x^2$ is convex on
+$(0,\infty)$, but $\log x^2=2\log x$ is concave and not convex. Examples
+of log-convex functions: $e^{cx}$ ($\log$ is the linear function $cx$),
+$\frac1x$ on $(0,\infty)$ ($\log\frac1x=-\log x$ is convex), and every
+product of log-convex functions (the logarithms add). Log-convexity is the
+property that singles out $\Gamma$ among the solutions of the functional
+equation (\cref{gamma:thm:bohr-mollerup}); to prove that $\Gamma$ has it we
+need an inequality for integrals of products.
 
 \begin{lemma}[H\"older's inequality]
 \label{gamma:lem:holder}
@@ -149,20 +248,32 @@ $\int_\alpha^\beta fg\le\bigl(\int_\alpha^\beta f^p\bigr)^{1/p}
 \bigl(\int_\alpha^\beta g^q\bigr)^{1/q}$.
 \end{lemma}
 
+For $p=q=2$ this is the Cauchy--Schwarz inequality
+(\cref{integral:thm:cauchy-schwarz}) for non-negative functions.
+
 \begin{proof}
 \emph{Step 1: Young's inequality.} For $a,b\ge0$,
-$ab\le\frac{a^p}p+\frac{b^q}q$. This is clear if
-$ab=0$; otherwise, by concavity of $\log$,
-$\log\bigl(\frac{a^p}p+\frac{b^q}q\bigr)\ge\frac1p\log a^p+\frac1q\log
-b^q=\log(ab)$.
+$ab\le\frac{a^p}p+\frac{b^q}q$. This is clear if $ab=0$. Otherwise
+$a,b>0$, and the inequality of the means above, with $\lambda=\frac1p$,
+$1-\lambda=\frac1q$ and the numbers $a^p$, $b^q$, gives
+\[
+  ab=(a^p)^{1/p}(b^q)^{1/q}\le\frac{a^p}p+\frac{b^q}q .
+\]
 
-\emph{Step 2: normalise.} Let $A=(\int f^p)^{1/p}$ and $B=(\int g^q)^{1/q}$. If
-$A=0$, then by Step~1
-$\int fg=\int(tf)(g/t)\le\frac{t^p}p\int f^p+\frac1{qt^q}\int
-g^q=\frac1{qt^q}\int g^q$ for every $t>0$, so
-$\int fg=0$; similarly if $B=0$. Otherwise
-apply Step~1 to $\frac{f(x)}A$ and $\frac{g(x)}B$ and integrate:
-$\frac{\int fg}{AB}\le\frac1p+\frac1q=1$.
+\emph{Step 2: normalise.} Let $A=(\int f^p)^{1/p}$ and
+$B=(\int g^q)^{1/q}$, integrals over $[a,b]$. Suppose first $A>0$ and
+$B>0$. Apply Step~1 at each point $x$ to the numbers $\frac{f(x)}A$ and
+$\frac{g(x)}B$, and integrate:
+\[
+  \frac1{AB}\int fg\le\frac1{pA^p}\int f^p+\frac1{qB^q}\int g^q
+  =\frac1p+\frac1q=1 ,
+\]
+because $\int f^p=A^p$ and $\int g^q=B^q$. So $\int fg\le AB$. If $A=0$,
+apply Step~1 to $tf(x)$ and $\frac{g(x)}t$ for a number $t>0$:
+$\int fg=\int(tf)\frac gt\le\frac{t^p}p\int f^p+\frac1{qt^q}\int
+g^q=\frac1{qt^q}\int g^q$. This holds for every $t>0$ and the right-hand
+side tends to $0$ as $t\to\infty$; so $\int fg\le0=AB$. The case $B=0$
+is symmetric.
 
 \emph{Step 3: improper integrals.} For $[c,d]\subset(\alpha,\beta)$,
 \[
@@ -193,12 +304,32 @@ factors as
   t^{\lambda x+(1-\lambda)y-1}e^{-t}
   =\bigl(t^{x-1}e^{-t}\bigr)^\lambda\bigl(t^{y-1}e^{-t}\bigr)^{1-\lambda}.
 \]
-By H\"older's inequality
-with $f=(t^{x-1}e^{-t})^\lambda$ and $g=(t^{y-1}e^{-t})^{1-\lambda}$, so that
-$f^p$ and $g^q$ are the
-integrands of $\Gamma(x)$ and $\Gamma(y)$:
-$\Gamma(\lambda x+(1-\lambda)y)\le\Gamma(x)^\lambda\Gamma(y)^{1-\lambda}$.
+Indeed the exponent of $t$ on the right is
+$\lambda(x-1)+(1-\lambda)(y-1)=\lambda x+(1-\lambda)y-1$, and
+$e^{-\lambda t}e^{-(1-\lambda)t}=e^{-t}$. Put
+$f(t)=(t^{x-1}e^{-t})^\lambda$ and $g(t)=(t^{y-1}e^{-t})^{1-\lambda}$.
+These are positive continuous functions on $(0,\infty)$, with
+$f^p=t^{x-1}e^{-t}$ and $g^q=t^{y-1}e^{-t}$, whose improper integrals on
+$(0,\infty)$ converge to $\Gamma(x)$ and $\Gamma(y)$
+(\cref{gamma:prop:converges}). Therefore, by H\"older's inequality in its
+form for improper integrals (\cref{gamma:lem:holder} with
+$(\alpha,\beta)=(0,\infty)$), and since $\frac1p=\lambda$,
+$\frac1q=1-\lambda$,
+\[
+  \Gamma(\lambda x+(1-\lambda)y)=\int_0^\infty fg
+  \le\Bigl(\int_0^\infty f^p\Bigr)^{1/p}\Bigl(\int_0^\infty g^q\Bigr)^{1/q}
+  =\Gamma(x)^\lambda\,\Gamma(y)^{1-\lambda}.
+\]
+For $\lambda=0$ or $1$ the inequality is an equality. Taking logarithms,
+$\log\Gamma(\lambda x+(1-\lambda)y)\le\lambda\log\Gamma(x)
++(1-\lambda)\log\Gamma(y)$.
 \end{proof}
+
+In particular $\Gamma$ is convex (a log-convex function is convex). Since
+$\Gamma(1)=\Gamma(2)=1$, convexity gives $\Gamma\le1$ on $[1,2]$ (the graph
+is below the chord) and $\Gamma\ge1$ outside $(1,2)$ (increasing chord
+slopes, \cref{derivative:lem:three-chords}): the smallest values of
+$\Gamma$ are taken between $1$ and $2$ (\cref{gamma:fig:gamma}).
 
 % =====================================================================
 \section{The Bohr--Mollerup theorem}
@@ -219,41 +350,113 @@ Then $f=\Gamma$, and for every $x>0$,
 \]
 \end{theorem}
 
+The strategy: conditions (i) and (ii) fix $f$ at the integers,
+$f(n+1)=n!$. Between two integers, convexity of $\log f$ traps the value
+between two chords of the graph; and (i) transports the information from
+far to the right, where the chords are nearly parallel, back to any
+$x\in(0,1)$ (\cref{gamma:fig:bohr-mollerup}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=3.4cm,y=1.0cm]
+  \draw[->] (0.6,0) -- (3.5,0);
+  \draw[very thick,blue!70!black,domain=0.8:3.08,samples=60]
+    plot (\x,{0.4+1.2*(\x-1)*(\x-1)});
+  \foreach \x/\l in {1/n,2/n+1,2.55/n+1+x,3/n+2}{
+    \draw[dotted] (\x,0) -- (\x,{0.4+1.2*(\x-1)*(\x-1)});
+    \node[below] at (\x,0) {$\l$};}
+  \draw[red!70!black,thick] (1,0.4) -- (2,1.6);
+  \draw[orange!85!black,thick] (2,1.6) -- (3,5.2);
+  \draw[green!45!black,thick] (2,1.6) -- (2.55,3.283);
+  \foreach \x in {1,2,2.55,3}
+    \fill (\x,{0.4+1.2*(\x-1)*(\x-1)}) circle (1.6pt);
+  \draw[<-,red!70!black] (1.5,1.06) -- (1.25,1.9)
+    node[above] {slope $\log n$};
+  \draw[<-,green!45!black] (2.27,2.5) -- (1.75,3.1)
+    node[left] {slope of the middle chord};
+  \draw[<-,orange!85!black] (2.72,4.3) -- (2.3,4.7)
+    node[left] {slope $\log(n+1)$};
+  \node[blue!70!black,right] at (3.08,5.6) {$\varphi=\log f$};
+\end{tikzpicture}
+\caption{Step~2 of the proof of \cref{gamma:thm:bohr-mollerup}. On the
+convex graph of $\varphi=\log f$ (blue), the chord from $n+1$ to $n+1+x$
+(green) has a slope between that of the chord from $n$ to $n+1$ (red),
+which is $\log n$, and that of the chord from $n+1$ to $n+2$ (orange),
+which is $\log(n+1)$. As $n\to\infty$ these two slopes differ by
+$\log(1+\frac1n)\to0$.}
+\label{gamma:fig:bohr-mollerup}
+\end{figure}
+
 \begin{proof}
 $\Gamma$ satisfies (i)--(iii) by
-\cref{gamma:thm:functional,gamma:thm:log-convex}.
-We show that any such $f$ is given by Gauss's formula; then $f=\Gamma$.
-
-\emph{Step 1: the integers.} By (i) and (ii), $f(n+1)=n!$.
-
-\emph{Step 2: three chords.} Let $0<x<1$ and $n\in\N$, and put $\varphi=\log f$.
-The points
-$n<n+1<n+1+x<n+2$ and the increasing chord slopes of the convex $\varphi$
-(\cref{derivative:lem:three-chords}) give
+\cref{gamma:thm:functional,gamma:thm:log-convex}. We show that for any
+$f$ satisfying (i)--(iii) and every $x>0$,
 \[
-  \varphi(n+1)-\varphi(n)\le\frac{\varphi(n+1+x)-\varphi(n+1)}x\le\varphi(n+2)-\varphi(n+1),
+  f(x)=\lim_{n\to\infty}g_n(x),\qquad\text{where}\qquad
+  g_n(x)=\frac{n!\,n^x}{x(x+1)\cdots(x+n)} .
 \]
-that is, $\log n\le\frac1x\log\frac{f(n+1+x)}{n!}\le\log(n+1)$.
+Applied to $\Gamma$ this is Gauss's formula; applied to $f$ it then gives
+$f(x)=\lim g_n(x)=\Gamma(x)$.
 
-\emph{Step 3: unwind the functional equation.} By (i),
-$f(n+1+x)=(x+n)(x+n-1)\cdots(x+1)\,x\,f(x)$. Substituting, and subtracting
-$x\log n$,
+\emph{Step 1: the integers.} By (ii), $f(1)=1$; by (i),
+$f(n+1)=n\,f(n)$; so by induction $f(n+1)=n!$ for $n\in\N$. Hence, with
+$\varphi=\log f$, $\varphi(n+1)-\varphi(n)=\log\frac{n!}{(n-1)!}=\log n$.
+
+\emph{Step 2: three chords.} Let $0<x<1$ and $n\in\N$. The points
+$n<n+1<n+1+x<n+2$ are in increasing order. For a convex function the
+slope of a chord increases when either end moves to the right
+(\cref{derivative:lem:three-chords}); comparing the chords
+$[n,n+1]$, $[n+1,n+1+x]$ and $[n+1,n+2]$ of $\varphi$,
 \[
-  0\le\log f(x)-\log\frac{n!\,n^x}{x(x+1)\cdots(x+n)}\le
+  \varphi(n+1)-\varphi(n)\le\frac{\varphi(n+1+x)-\varphi(n+1)}x\le\varphi(n+2)-\varphi(n+1).
+\]
+By Step~1 the outer terms are $\log n$ and $\log(n+1)$, and
+$\varphi(n+1)=\log n!$. Multiplying by $x>0$,
+\[
+  x\log n\le\log f(n+1+x)-\log n!\le x\log(n+1).
+\]
+
+\emph{Step 3: unwind the functional equation.} Applying (i) $n+1$ times,
+\begin{align*}
+  f(n+1+x)&=(x+n)\,f(x+n)=(x+n)(x+n-1)\,f(x+n-1)=\cdots\\
+  &=(x+n)(x+n-1)\cdots(x+1)\,x\,f(x) .
+\end{align*}
+Take logarithms, insert into Step~2 and subtract $x\log n$ throughout:
+\[
+  0\le\log f(x)+\log\bigl(x(x+1)\cdots(x+n)\bigr)-\log n!-x\log n
+  \le x\log(n+1)-x\log n .
+\]
+The middle expression is $\log f(x)-\log g_n(x)$, and the right-hand side
+is $x\log\bigl(1+\frac1n\bigr)$:
+\[
+  0\le\log f(x)-\log g_n(x)\le
   x\log\Bigl(1+\frac1n\Bigr)\to0 .
 \]
-So Gauss's formula holds for $0<x<1$; it holds at $x=1$ because the quotient
-there is $\frac{n}{n+1}\to1$.
+So $\log g_n(x)\to\log f(x)$, and by continuity of $\exp$,
+$g_n(x)\to f(x)$ for $0<x<1$. At $x=1$:
+$g_n(1)=\frac{n!\,n}{1\cdot2\cdots(n+1)}=\frac n{n+1}\to1=f(1)$.
 
-\emph{Step 4: all $x>0$.} If the formula holds for $x$, write $g_n(x)$ for the
-quotient; then $g_n(x+1)=x\,g_n(x)\cdot\frac n{x+n+1}$, so the limit at $x+1$ is
-$x$ times
-the limit at $x$, as for $f$. By induction the formula holds for all $x>0$.
+\emph{Step 4: all $x>0$.} Directly from the definition of $g_n$,
+\[
+  g_n(x+1)=\frac{n!\,n^{x+1}}{(x+1)(x+2)\cdots(x+n+1)}
+  =x\,g_n(x)\cdot\frac n{x+n+1} ,
+\]
+and $\frac n{x+n+1}\to1$. So if $g_n(x)\to f(x)$, then
+$g_n(x+1)\to x\,f(x)=f(x+1)$ by (i). Since the limit holds on $(0,1]$, it
+holds on $(1,2]$, then on $(2,3]$, and by induction for all $x>0$.
 \end{proof}
+
+Gauss's formula converges slowly, but it shows what $\Gamma$ is made of.
+For $x=\frac12$ the quotient $g_n(\frac12)$ is $1.5085$, $1.7401$,
+$1.7691$ for $n=2$, $20$, $200$, and
+$\Gamma(\frac12)=\sqrt\pi=1.7724\ldots$ (\cref{gamma:cor:half}).
 
 \begin{keyidea}
 The functional equation alone does not determine $\Gamma$: multiply it by any
-$1$-periodic positive function equal to $1$ at the integers. Log-convexity
+$1$-periodic positive function equal to $1$ at the integers. For example
+$f(x)=\Gamma(x)\bigl(1+\frac12\sin2\pi x\bigr)$ is positive, has $f(1)=1$,
+and satisfies $f(x+1)=x\,\Gamma(x)\bigl(1+\frac12\sin(2\pi x+2\pi)\bigr)
+=x\,f(x)$; by the theorem it cannot be log-convex. Log-convexity
 removes these wiggles. Characterising a function by a few structural
 properties, rather than by a formula, is a recurring strategy (compare the
 characterisation of $\exp$ by $f'=f$, $f(0)=1$ in \cref{ch:elementary}).
@@ -272,35 +475,65 @@ characterisation of $\exp$ by $f'=f$, $f(0)=1$ in \cref{ch:elementary}).
 \]
 \end{theorem}
 
-\begin{proof}
-\emph{Step 1: a recursion.} Let $I_n=\int_0^{\pi/2}\sin^nx\dd x$, so
-$I_0=\frac\pi2$ and $I_1=1$.
-Integrating $\sin^{n-1}x\cdot\sin x$ by parts, for $n\ge2$,
-$I_n=(n-1)\int_0^{\pi/2}\sin^{n-2}x\cos^2x\dd x=(n-1)(I_{n-2}-I_n)$, so
-$I_n=\frac{n-1}nI_{n-2}$.
+The first partial products are $\frac43=1.333\ldots$,
+$\frac43\cdot\frac{16}{15}=1.422\ldots$, and after $10$ and $100$ factors
+$1.5339$ and $1.5669$, to be compared with $\frac\pi2=1.5708$: the
+convergence is slow, but the formula links $\pi$ to the integers, and it
+is what fixes the constant in Stirling's formula.
 
-\emph{Step 2: closed forms.} Hence
-$I_{2n}=\frac\pi2\prod_{k=1}^n\frac{2k-1}{2k}$ and
-$I_{2n+1}=\prod_{k=1}^n\frac{2k}{2k+1}$.
+\begin{proof}
+\emph{Step 1: a recursion.} Let $I_n=\int_0^{\pi/2}\sin^nx\dd x$ for
+$n\ge0$, so $I_0=\frac\pi2$ and
+$I_1=\bigl[-\cos x\bigr]_0^{\pi/2}=1$. Let $n\ge2$ and integrate
+$\sin^nx=\sin^{n-1}x\cdot\sin x$ by parts, with $u=\sin^{n-1}x$
+($u'=(n-1)\sin^{n-2}x\cos x$) and $v=-\cos x$ ($v'=\sin x$):
+\[
+  I_n=\bigl[-\sin^{n-1}x\cos x\bigr]_0^{\pi/2}
+  +(n-1)\int_0^{\pi/2}\sin^{n-2}x\cos^2x\dd x .
+\]
+The bracket vanishes ($\cos\frac\pi2=0$ and $\sin0=0$), and
+$\cos^2x=1-\sin^2x$; so $I_n=(n-1)(I_{n-2}-I_n)$, that is,
+$nI_n=(n-1)I_{n-2}$ and
+\[
+  I_n=\frac{n-1}n\,I_{n-2}\qquad(n\ge2).
+\]
+
+\emph{Step 2: closed forms.} Applying the recursion repeatedly, down to
+$I_0$ for even indices and to $I_1$ for odd ones,
+\begin{align*}
+  I_{2n}&=\frac{2n-1}{2n}\cdot\frac{2n-3}{2n-2}\cdots\frac12\cdot I_0
+  =\frac\pi2\prod_{k=1}^n\frac{2k-1}{2k},\\
+  I_{2n+1}&=\frac{2n}{2n+1}\cdot\frac{2n-2}{2n-1}\cdots\frac23\cdot I_1
+  =\prod_{k=1}^n\frac{2k}{2k+1} .
+\end{align*}
+For instance $I_2=\frac\pi4$, $I_3=\frac23$, $I_4=\frac{3\pi}{16}$.
 
 \emph{Step 3: squeeze the ratio.} On $[0,\frac\pi2]$, $0\le\sin x\le1$, so
 $\sin^{2n+1}\le\sin^{2n}\le\sin^{2n-1}$ and $I_{2n+1}\le I_{2n}\le
 I_{2n-1}=\frac{2n+1}{2n}I_{2n+1}$. Thus
 $1\le\frac{I_{2n}}{I_{2n+1}}\le1+\frac1{2n}$, and the ratio tends to $1$.
+(\cref{gamma:fig:wallis}: consecutive areas are nearly equal).
 
 \emph{Step 4: conclude.} By Step~2,
-$\frac{I_{2n}}{I_{2n+1}}=\frac\pi2\prod_{k=1}^n\frac{(2k-1)(2k+1)}{(2k)^2}\to1$,
-which is the first form. For
-the second, $\prod(2k)=2^nn!$ and
-$\prod(2k-1)\cdot\prod(2k+1)=\frac{(2n)!}{2^nn!}\cdot\frac{(2n+1)!}{2^nn!}$.
-\end{proof}
+\[
+  \frac{I_{2n}}{I_{2n+1}}
+  =\frac\pi2\prod_{k=1}^n\frac{2k-1}{2k}\cdot\frac{2k+1}{2k}
+  =\frac\pi2\Big/\prod_{k=1}^n\frac{(2k)^2}{(2k-1)(2k+1)} ,
+\]
+and this tends to $1$ by Step~3; so the product tends to $\frac\pi2$,
+which is the first form.
 
-The same integrals satisfy $I_n\sim\sqrt{\frac\pi{2n}}$. Indeed, by Step~1,
-$(n+1)I_{n+1}I_n=(n+1)\frac n{n+1}I_{n-1}I_n=nI_nI_{n-1}$ for $n\ge1$, so
-$(n+1)I_{n+1}I_n=1\cdot I_1I_0=\frac\pi2$ for all $n\ge0$. As in Step~3,
-$I_{n+1}\le I_n\le I_{n-1}=\frac{n+1}nI_{n+1}$, so $\frac{I_{n+1}}{I_n}\to1$
-and $(n+1)I_n^2=\frac\pi2\cdot\frac{I_n}{I_{n+1}}\to\frac\pi2$; hence
-$\frac{I_n}{\sqrt{\pi/(2n)}}=\sqrt{\frac{2n}\pi I_n^2}\to1$.
+\emph{Step 5: the second form.} All products are over $1\le k\le n$.
+First, $\prod(2k)=2^nn!$. The product of all integers from $1$ to $2n$ is
+the product of the even ones times the product of the odd ones, so
+$\prod(2k-1)=\frac{(2n)!}{2^nn!}$; likewise, from $1$ to $2n+1$,
+$\prod(2k+1)=\frac{(2n+1)!}{2^nn!}$. Hence
+\[
+  \prod_{k=1}^n\frac{(2k)^2}{(2k-1)(2k+1)}
+  =\frac{(2^nn!)^2\,(2^nn!)^2}{(2n)!\,(2n+1)!}
+  =\frac{2^{4n}(n!)^4}{\bigl((2n)!\bigr)^2(2n+1)} .\qedhere
+\]
+\end{proof}
 
 \begin{figure}[ht]
 \centering
@@ -312,13 +545,22 @@ $\frac{I_n}{\sqrt{\pi/(2n)}}=\sqrt{\frac{2n}\pi I_n^2}\to1$.
   \node[blue!70!black] at (axis cs:0.75,0.85) {$\sin^nx$};
 \end{axis}
 \end{tikzpicture}
-\caption{$\sin^nx$ on $[0,\frac\pi2]$ for $n=1,2,4,\dots,32$. The areas $I_n$
+\caption{$\sin^nx$ on $[0,\frac\pi2]$ for $n=1,2,4,8,16,32$ (from top to
+bottom). The areas $I_n$
 decrease slowly
 (like $\sqrt{\pi/(2n)}$, as shown after \cref{gamma:thm:wallis}), so consecutive
 ones have ratio close to $1$: this is the
 squeeze in Wallis's product.}
 \label{gamma:fig:wallis}
 \end{figure}
+
+The same integrals satisfy $I_n\sim\sqrt{\frac\pi{2n}}$. (\cref{gamma:fig:wallis}) Indeed, by Step~1,
+$(n+1)I_{n+1}I_n=(n+1)\frac n{n+1}I_{n-1}I_n=nI_nI_{n-1}$ for $n\ge1$, so
+$(n+1)I_{n+1}I_n=1\cdot I_1I_0=\frac\pi2$ for all $n\ge0$. As in Step~3,
+$I_{n+1}\le I_n\le I_{n-1}=\frac{n+1}nI_{n+1}$, so $\frac{I_{n+1}}{I_n}\to1$
+and $(n+1)I_n^2=\frac\pi2\cdot\frac{I_n}{I_{n+1}}\to\frac\pi2$; hence
+$\frac{I_n}{\sqrt{\pi/(2n)}}=\sqrt{\frac{2n}\pi I_n^2}\to1$.
+
 
 % =====================================================================
 \section{Stirling's formula}
@@ -336,47 +578,10 @@ precisely, for every $n\ge1$,
 \]
 \end{theorem}
 
-\begin{proof}
-\emph{Step 1: the right normalisation.} Let $d_n=\log n!-(n+\frac12)\log n+n$,
-so that
-$n!=e^{d_n}\sqrt n\,(\frac ne)^n$. We show $d_n$ converges and identify the
-limit.
-
-\emph{Step 2: consecutive differences.} With $u=\frac1{2n+1}$ we have
-$\frac{n+1}n=\frac{1+u}{1-u}$ and $n+\frac12=\frac1{2u}$, so
-\[
-  d_n-d_{n+1}=\Bigl(n+\frac12\Bigr)\log\frac{n+1}n-1=\frac1{2u}\log\frac{1+u}{1-u}-1 .
-\]
-By \cref{elementary:thm:log}(iv) with $x=u$ and $x=-u$,
-$\log(1+u)=u-\frac{u^2}2+\frac{u^3}3-\cdots$ and
-$\log(1-u)=-u-\frac{u^2}2-\frac{u^3}3-\cdots$; subtracting these two
-convergent series term by term,
-$\log\frac{1+u}{1-u}=2\bigl(u+\frac{u^3}3+\frac{u^5}5+\cdots\bigr)$ for
-$0<u<1$, so
-\[
-  d_n-d_{n+1}=\frac{u^2}3+\frac{u^4}5+\frac{u^6}7+\cdots .
-\]
-\emph{Step 3: two-sided bounds.} The right side is positive, and strictly less
-than
-$\frac{u^2}3(1+u^2+u^4+\cdots)$ (compare term by term:
-$\frac{u^4}5<\frac{u^4}3$), which is
-$\frac{u^2}{3(1-u^2)}=\frac1{12n(n+1)}=\frac1{12n}-\frac1{12(n+1)}$. So $(d_n)$
-is
-strictly decreasing and $\bigl(d_n-\frac1{12n}\bigr)$ is strictly increasing.
-
-\emph{Step 4: a limit.} Hence $d_1-\frac1{12}\le d_n-\frac1{12n}<d_n\le d_1$, so
-$(d_n)$ is bounded and
-monotone, with limit $L$, and $L<d_n<L+\frac1{12n}$ for all $n$. Put $C=e^L$, so
-$C\sqrt n(\frac ne)^n<n!<C\sqrt n(\frac ne)^ne^{1/(12n)}$.
-
-\emph{Step 5: $C=\sqrt{2\pi}$.} Substitute $n!\sim C\sqrt n(\frac ne)^n$ and
-$(2n)!\sim C\sqrt{2n}(\frac{2n}e)^{2n}$ into Wallis's product:
-\[
-  \frac{2^{4n}(n!)^4}{((2n)!)^2(2n+1)}\sim\frac{2^{4n}C^4n^2(n/e)^{4n}}{C^2\,2n\,(2n/e)^{4n}(2n+1)}
-  =\frac{C^2n}{2(2n+1)}\to\frac{C^2}4 .
-\]
-So $\frac{C^2}4=\frac\pi2$ and $C=\sqrt{2\pi}$.
-\end{proof}
+For example, for $n=10$: $10!=3\,628\,800$, while
+$\sqrt{20\pi}\,(\frac{10}e)^{10}=3\,598\,695.6\ldots$; the ratio is
+$1.008365\ldots$, just below $e^{1/120}=1.008368\ldots$ The relative error
+of Stirling's approximation is about $\frac1{12n}$ (\cref{gamma:fig:stirling}).
 
 \begin{figure}[ht]
 \centering
@@ -391,11 +596,114 @@ So $\frac{C^2}4=\frac\pi2$ and $C=\sqrt{2\pi}$.
   \legend{$n!/\bigl(\sqrt{2\pi n}(n/e)^n\bigr)$,$e^{1/(12n)}$}
 \end{axis}
 \end{tikzpicture}
-\caption{The ratio of $n!$ to Stirling's approximation decreases to $1$ and
-stays
-below $e^{1/(12n)}$. Already at $n=1$ the ratio is $\figval{gamma}{rone}$.}
+\caption{The ratio of $n!$ to Stirling's approximation (blue dots) decreases
+to $1$ (dashed line) and stays below $e^{1/(12n)}$ (red curve), so
+closely that the dots lie on the curve at this scale. Already at $n=1$ the ratio is $\figval{gamma}{rone}$.}
 \label{gamma:fig:stirling}
 \end{figure}
+
+Where does the formula come from? Comparing
+$\log n!=\sum_{k=1}^n\log k$ with $\int_1^n\log x\dd x=n\log n-n+1$
+suggests $n!\approx(\frac ne)^n$ up to a factor of lower order
+(\cref{gamma:exr:crude}); the proof finds this factor, $\sqrt{2\pi n}$, by
+studying the difference $d_n$ between $\log n!$ and
+$(n+\frac12)\log n-n$.
+
+\begin{proof}
+\emph{Step 1: the right normalisation.} Let $d_n=\log n!-(n+\frac12)\log n+n$.
+Since $e^{(n+\frac12)\log n-n}=\sqrt n\,n^ne^{-n}$,
+\[
+  n!=e^{d_n}\sqrt n\,\Bigl(\frac ne\Bigr)^n .
+\]
+We show that $(d_n)$ converges and identify $e^{\lim d_n}$.
+
+\emph{Step 2: consecutive differences.} Since
+$\log(n+1)!-\log n!=\log(n+1)$,
+\begin{align*}
+  d_n-d_{n+1}&=-\log(n+1)-\bigl(n+\tfrac12\bigr)\log n
+  +\bigl(n+\tfrac32\bigr)\log(n+1)-1\\
+  &=\bigl(n+\tfrac12\bigr)\bigl(\log(n+1)-\log n\bigr)-1
+  =\bigl(n+\tfrac12\bigr)\log\frac{n+1}n-1 .
+\end{align*}
+Put $u=\frac1{2n+1}\in(0,1)$. Then
+$\frac{1+u}{1-u}=\frac{2n+2}{2n}=\frac{n+1}n$ and
+$n+\frac12=\frac{2n+1}2=\frac1{2u}$, so
+\[
+  d_n-d_{n+1}=\frac1{2u}\log\frac{1+u}{1-u}-1 .
+\]
+By \cref{elementary:thm:log}(iv) with $x=u$ and $x=-u$,
+$\log(1+u)=u-\frac{u^2}2+\frac{u^3}3-\cdots$ and
+$\log(1-u)=-u-\frac{u^2}2-\frac{u^3}3-\cdots$; subtracting these two
+convergent series term by term,
+$\log\frac{1+u}{1-u}=\log(1+u)-\log(1-u)
+=2\bigl(u+\frac{u^3}3+\frac{u^5}5+\cdots\bigr)$ for
+$0<u<1$ (the even powers cancel, the odd ones double). Multiplying by
+$\frac1{2u}$ and subtracting $1$,
+\[
+  d_n-d_{n+1}=\frac{u^2}3+\frac{u^4}5+\frac{u^6}7+\cdots .
+\]
+\emph{Step 3: two-sided bounds.} The right-hand side is positive. It is
+strictly less than the geometric series
+$\frac{u^2}3(1+u^2+u^4+\cdots)$ (compare term by term:
+$\frac{u^{2j}}{2j+1}\le\frac{u^{2j}}3$ for $j\ge1$, strictly for $j\ge2$),
+whose sum is $\frac{u^2}{3(1-u^2)}$. With $u=\frac1{2n+1}$,
+$1-u^2=\frac{(2n+1)^2-1}{(2n+1)^2}=\frac{4n(n+1)}{(2n+1)^2}$, so
+\[
+  \frac{u^2}{3(1-u^2)}=\frac1{3\cdot4n(n+1)}=\frac1{12n(n+1)}
+  =\frac1{12n}-\frac1{12(n+1)} .
+\]
+Altogether
+\[
+  0<d_n-d_{n+1}<\frac1{12n}-\frac1{12(n+1)} .
+\]
+The left inequality says that $(d_n)$ is strictly decreasing. The right
+one, rewritten as $d_n-\frac1{12n}<d_{n+1}-\frac1{12(n+1)}$, says that
+$\bigl(d_n-\frac1{12n}\bigr)$ is strictly increasing.
+
+\emph{Step 4: a limit.} For every $n$,
+$d_1-\frac1{12}\le d_n-\frac1{12n}<d_n\le d_1$. So $(d_n)$ is decreasing
+and bounded below; it converges, to a limit $L$
+(\cref{sequences:thm:monotone}), and $d_n-\frac1{12n}\to L$ as well. A
+strictly decreasing sequence stays strictly above its limit, and a
+strictly increasing one strictly below; hence
+$L<d_n$ and $d_n-\frac1{12n}<L$, that is,
+\[
+  L<d_n<L+\frac1{12n}\quad\text{for all }n .
+\]
+Put $C=e^L>0$. Applying $\exp$ and Step~1,
+\[
+  C\sqrt n\Bigl(\frac ne\Bigr)^n<n!<C\sqrt n\Bigl(\frac ne\Bigr)^ne^{1/(12n)} ;
+\]
+in particular $n!\sim C\sqrt n\,(\frac ne)^n$, since $e^{1/(12n)}\to1$.
+
+\emph{Step 5: $C=\sqrt{2\pi}$.} Let $s_n=C\sqrt n\,(\frac ne)^n$, so
+$\frac{n!}{s_n}\to1$ and $\frac{(2n)!}{s_{2n}}\to1$ (a subsequence). In
+Wallis's product (\cref{gamma:thm:wallis}, second form) replace $n!$ by
+$s_n$ and $(2n)!$ by $s_{2n}$; this multiplies the expression by
+$\bigl(\frac{n!}{s_n}\bigr)^{-4}\bigl(\frac{(2n)!}{s_{2n}}\bigr)^{2}\to1$,
+so it does not change the limit. Now
+$s_n^4=C^4n^2\frac{n^{4n}}{e^{4n}}$ and
+$s_{2n}^2=C^2\cdot2n\cdot\frac{(2n)^{4n}}{e^{4n}}
+=C^2\cdot2n\cdot\frac{2^{4n}n^{4n}}{e^{4n}}$, so
+\[
+  \frac{2^{4n}s_n^4}{s_{2n}^2(2n+1)}
+  =\frac{2^{4n}C^4n^2\,n^{4n}e^{-4n}}{C^2\,2n\,2^{4n}n^{4n}e^{-4n}(2n+1)}
+  =\frac{C^2n}{2(2n+1)}\to\frac{C^2}4 .
+\]
+By Wallis, this limit is $\frac\pi2$. So $C^2=2\pi$ and, as $C>0$,
+$C=\sqrt{2\pi}$.
+\end{proof}
+
+\begin{pitfall}[What $\sim$ does and does not say here]
+Stirling's formula says that the \emph{ratio} of $n!$ to
+$\sqrt{2\pi n}\,(\frac ne)^n$ tends to $1$; the \emph{difference} tends to
+$\infty$ (for $n=10$ it is already about $30\,000$). In logarithmic form,
+$\log n!=n\log n-n+\frac12\log(2\pi n)+\theta_n$ with
+$0<\theta_n<\frac1{12n}$: here the difference does tend to $0$. And the
+factor $\sqrt{2\pi n}$ cannot be dropped: $n!$ is not equivalent to
+$(\frac ne)^n$, their ratio tends to $\infty$.
+\end{pitfall}
+
 
 \begin{corollary}[$\Gamma(\frac12)=\sqrt\pi$]
 \label{gamma:cor:half}
@@ -403,16 +711,33 @@ $\Gamma(\frac12)=\sqrt\pi$, and $\Gamma(n+\frac12)=\frac{(2n)!}{4^nn!}\sqrt\pi$.
 \end{corollary}
 
 \begin{proof}
-By Gauss's formula with $x=\frac12$, since
-$\frac12\cdot\frac32\cdots(n+\frac12)=\frac{(2n+1)!}{2^{2n+1}n!}$,
+\emph{Step 1: Gauss's formula at $\frac12$.} The denominator of
+$g_n(\frac12)$ is
+\[
+  \frac12\cdot\frac32\cdots\Bigl(n+\frac12\Bigr)
+  =\frac{1\cdot3\cdot5\cdots(2n+1)}{2^{n+1}}
+  =\frac{(2n+1)!}{2^nn!\cdot2^{n+1}}=\frac{(2n+1)!}{2^{2n+1}n!} ,
+\]
+because the product of the odd integers up to $2n+1$ is
+$\frac{(2n+1)!}{2\cdot4\cdots(2n)}=\frac{(2n+1)!}{2^nn!}$. So, by
+\cref{gamma:thm:bohr-mollerup},
 \[
   \Gamma(\tfrac12)=\lim_{n\to\infty}\frac{n!\sqrt n\,2^{2n+1}n!}{(2n+1)!} .
 \]
-By Stirling, $(n!)^2\sim2\pi n(\frac ne)^{2n}$ and
-$(2n+1)!=(2n+1)(2n)!\sim(2n+1)\sqrt{4\pi n}(\frac{2n}e)^{2n}$,
-so the quotient is asymptotic to
-$\frac{2\pi n\sqrt n\,2^{2n+1}}{(2n+1)\,2\sqrt{\pi
-n}\,2^{2n}}=\frac{2\sqrt\pi\,n}{2n+1}\to\sqrt\pi$.
+
+\emph{Step 2: Stirling.} By \cref{gamma:thm:stirling} and the rules for
+equivalents (\cref{elementary:prop:landau-rules}(v)),
+$(n!)^2\sim2\pi n(\frac ne)^{2n}$ and
+$(2n+1)!=(2n+1)(2n)!\sim(2n+1)\sqrt{4\pi n}\,(\frac{2n}e)^{2n}
+=(2n+1)\,2\sqrt{\pi n}\,2^{2n}(\frac ne)^{2n}$.
+So the quotient is equivalent to
+\[
+  \frac{2\pi n\sqrt n\,2^{2n+1}(\frac ne)^{2n}}
+  {(2n+1)\,2\sqrt{\pi n}\,2^{2n}(\frac ne)^{2n}}
+  =\frac{2\pi n\sqrt n}{(2n+1)\sqrt{\pi n}}
+  =\frac{2\sqrt\pi\,n}{2n+1}\to\sqrt\pi ,
+\]
+and equivalent sequences have the same limit.
 
 For the second claim, apply the functional equation
 (\cref{gamma:thm:functional}) $n$ times:
@@ -421,6 +746,12 @@ $\Gamma(n+\frac12)=(n-\frac12)(n-\frac32)\cdots\frac12\,\Gamma(\frac12)
 $1\cdot3\cdots(2n-1)=\frac{(2n)!}{2\cdot4\cdots(2n)}=\frac{(2n)!}{2^nn!}$,
 this is $\frac{(2n)!}{4^nn!}\sqrt\pi$.
 \end{proof}
+
+For instance $\Gamma(\frac32)=\frac12\sqrt\pi=0.8862\ldots$ and
+$\Gamma(\frac52)=\frac34\sqrt\pi=1.3293\ldots$, between the values
+$\Gamma(1)=\Gamma(2)=1$ and $\Gamma(3)=2$ at the neighbouring integers
+(\cref{gamma:fig:gamma}); in this sense ``$(\frac12)!=\Gamma(\frac32)
+=\frac{\sqrt\pi}2$''.
 
 \begin{mlthread}[Stirling, entropy and log-gamma]
 Stirling's formula turns counting into entropy: for $0<p<1$,
@@ -501,7 +832,11 @@ $v'=(1-t)^{y-1}$:
   =\Bigl[-\frac{t^x(1-t)^y}y\Bigr]_\eps^{1-\eps}
   +\frac xy\int_\eps^{1-\eps}t^{x-1}(1-t)^y\dd t .
 \]
-The bracket tends to $0$ as $\eps\to0^+$, because $x,y>0$, and both integrals
+The bracket is
+$-\frac{(1-\eps)^x\eps^y}y+\frac{\eps^x(1-\eps)^y}y$, which tends to $0$
+as $\eps\to0^+$ because $\eps^y\to0$ and $\eps^x\to0$ for $x,y>0$
+(\cref{elementary:prop:powers}(iii)) while the other factors stay in
+$[0,1]$; and both integrals
 tend to the values of convergent improper integrals
 (\cref{gamma:prop:beta-converges} for $(x+1,y)$ and $(x,y+1)$). So
 $B(x+1,y)=\frac xyB(x,y+1)$. Also
