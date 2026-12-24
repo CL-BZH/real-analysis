@@ -47,9 +47,8 @@ functions. This is the foundation of the series: the other books
 [*Advanced Calculus for Machine Learning*](https://github.com/CL-BZH/advanced-calculus-for-ml))
 build on it.
 
-**Status: in progress.** The status column below says, for each chapter,
-whether it is *planned*, *drafted* (written, not yet checked) or
-*reviewed* (checked by the author).
+**Status.** All chapters are complete (*drafted* in the table below). The
+text may still be revised.
 
 The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
