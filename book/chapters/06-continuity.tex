@@ -320,9 +320,9 @@ limit at a point.
 \caption{Left: $\lim_{x\to\infty}f(x)=L$ for $f(x)=1+\frac1x$ and $L=1$. For
 $\eps=\frac14$ the number $M=4$ works: to the right of $M$ (blue) the graph
 stays inside the band of half-width $\eps$ around $L$ (red). Right:
-$\lim_{x\to c}f(x)=\infty$ for $f(x)=\frac1{(x-2)^2}$ and $c=2$. For $M=4$ the
-number $\delta=\frac12$ works: at the points $x\ne c$ of the blue strip the
-graph lies above the red dashed level $M$.}
+$\lim_{x\to c}f(x)=\infty$ for $f(x)=\frac1{(x-2)^2}$ and $c=2$. For the level
+$M=4$ (red, dashed) the number $\delta=\frac12$ works: at the points $x\ne c$ of
+the blue strip the graph lies above this level.}
 \label{continuity:fig:infinite-limits}
 \end{figure}
 
@@ -769,10 +769,10 @@ $\eps$.}
 % =====================================================================
 
 Continuity is a condition at one point $c$ at a time, with a $\delta$ that
-depends on $c$. On a compact set (for instance $[a,b]$) it has consequences for
-the function as a whole: such a function is bounded, it has a largest and a
-smallest value, and one $\delta$ serves for all points $c$. All three rest on
-the convergent subsequences of \cref{topology:def:compact}.
+depends on $c$. On a non-empty compact set (for instance $[a,b]$) it has
+consequences for the function as a whole: such a function is bounded, it has a
+largest and a smallest value, and one $\delta$ serves for all points $c$. All
+three rest on the convergent subsequences of \cref{topology:def:compact}.
 
 \begin{theorem}[Continuous images of compact sets]
 \label{continuity:thm:compact-image}
@@ -1232,16 +1232,16 @@ Only the type ``closed and bounded'' is preserved.
         $(-1,1)$ onto $[0,1)$.
   \item The image of a bounded interval need not be bounded: $x\mapsto\frac1x$
         maps $(0,1)$ onto $(1,\infty)$.
-  \item The image of a closed unbounded interval need not be closed:
-        $x\mapsto\frac1x$ maps $[1,\infty)$ onto $(0,1]$.
+  \item For a closed unbounded interval: $x\mapsto\frac1x$ maps $[1,\infty)$
+        onto $(0,1]$, which is not closed.
 \end{itemize}
 \end{pitfall}
 
 \begin{example}[Roots and fixed points]
 \label{continuity:ex:roots}
-(i) \emph{Every polynomial of odd degree $n$ has a real root.} The idea: when
-$\abs x$ is large, the term with $x^n$ dominates, so the polynomial has
-opposite signs far to the left and far to the right.
+(i) \emph{Every polynomial of odd degree $n$ with real coefficients has a real
+root.} The idea: when $\abs x$ is large, the term with $x^n$ dominates, so the
+polynomial has opposite signs far to the left and far to the right.
 
 \emph{Step 1: take out $x^n$.} Dividing by the leading coefficient does not
 change the roots, so let $p(x)=x^n+a_{n-1}x^{n-1}+\dots+a_0$. For $x\ne0$,
@@ -1324,8 +1324,9 @@ It is \emph{monotone} if it is increasing or decreasing.
 
 A function in general may have no limit at a point, not even from one side:
 Dirichlet's function has none. The values of a monotone function move in one
-direction only, and its one-sided limits always exist. They are written $f(c^-)$ (from the left) and
-$f(c^+)$ (from the right).
+direction only. If the domain is an interval $I$, this is enough for the
+one-sided limits to exist at the points $c$ of $I$. They are written $f(c^-)$
+(from the left) and $f(c^+)$ (from the right).
 
 \begin{proposition}[One-sided limits of monotone functions]
 \label{continuity:prop:monotone-limits}

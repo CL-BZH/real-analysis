@@ -3,7 +3,7 @@
 
 % ---------------------------------------------------------------------
 \solution{continuity:exr:eps-delta}
-In each part let $\eps>0$ (or $M$ in (d)).
+In (a), (b) and (c) let $\eps>0$; in (d) let $M\in\R$.
 
 (a) \emph{Factor.} $\abs{3x^2-x-10}=\abs{3x+5}\abs{x-2}$. \emph{First
 restriction.} If $\abs{x-2}<1$, then $1<x<3$, so $8<3x+5<14$ and
@@ -153,14 +153,17 @@ $(f(x_n))$ is Cauchy by (a); hence it converges
 sequence $x_1,y_1,x_2,y_2,\dots$ tends to $a$, so its image converges; its two
 subsequences $(f(x_n))$ and $(f(y_n))$ then have the same limit. Call it $L_a$.
 
-\emph{Step 3: extend.} Put $f(a)=L_a$. By Step~2, $f(x_n)\to f(a)$ for every
-sequence $x_n\to a$ in $(a,b)$; therefore, by the sequential criterion
-(Theorem~\ref*{book-continuity:thm:sequential}), $\lim_{x\to a}f(x)=f(a)$, and
-the extension is continuous at $a$. Steps~1 and~2 with $b$ in place of $a$ give
-a number $L_b$; put $f(b)=L_b$, and the extension is continuous at $b$.
+\emph{Step 3: extend.} Put $f(a)=L_a$: this extends $f$ to $[a,b)$. By Step~2,
+$f(x_n)\to f(a)$ for every sequence $x_n\to a$ in $(a,b)$; therefore, by the
+sequential criterion (Theorem~\ref*{book-continuity:thm:sequential}),
+$\lim_{x\to a}f(x)=f(a)$, and the extension is continuous at $a$. Steps~1 and~2
+with $b$ in place of $a$ give a number $L_b$; put $f(b)=L_b$, and the extension
+is continuous at $b$.
 
-At a point $c\in(a,b)$ the extension is continuous too: near $c$, on
-$(a,b)$, nothing has changed.
+The extension to $[a,b]$ is continuous at $a$ and at every $c\in(a,b)$ too.
+Continuity at a point depends only on the values near this point, and close to
+$a$ the new value $f(b)$ plays no role; close to $c$ neither $f(a)$ nor $f(b)$
+does.
 
 % ---------------------------------------------------------------------
 \solution{continuity:exr:lipschitz}
