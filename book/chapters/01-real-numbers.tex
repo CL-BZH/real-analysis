@@ -44,9 +44,10 @@ You will learn:
 % =====================================================================
 
 The rational numbers $\Q=\{m/n: m\in\Z,\ n\in\N\}$ are enough to write
-down any measurement. They also leave no visible hole: between two rationals
-$p<q$ there is always a third, for instance $\frac{p+q}2$. One might think
-that they fill the line. They do not.
+down the result of any measurement, which has finitely many digits. They also
+leave no visible hole: between two rationals $p<q$ there is always a third,
+for instance $\frac{p+q}2$. One might think that they fill the line. They do
+not.
 
 \begin{theorem}[$\sqrt2$ is irrational]
 \label{real-numbers:thm:sqrt2}
@@ -689,8 +690,10 @@ and $nx^2\ge0$,
 
 For example, $1.1^{10}\ge1+10\cdot0.1=2$ without computing the power (its
 value is about $2.59$). The inequality is useful because $1+nx$ is easy to
-handle: for $x>0$ it can be made as large as we like by the choice of $n$,
-and $(1+x)^n$ is larger still.
+handle. In $\Q$ and in $\R$, for $x>0$, it can be made as large as we like by
+the choice of $n$ (this is the Archimedean property,
+\cref{construction:lem:Q-archimedean,real-numbers:thm:archimedes}), and
+$(1+x)^n$ is at least as large.
 
 \begin{lemma}[Binomial theorem]
 \label{real-numbers:lem:binomial}
@@ -1062,8 +1065,8 @@ we take $\R$ as given.
 Completeness does not give a set a maximum: $[0,1)$ has none. It gives the
 set of its upper bounds a minimum: the upper bounds of $[0,1)$ form
 $[1,\infty)$, whose least element $1$ is $\sup\,[0,1)$
-(\cref{real-numbers:fig:sup}). In general, for a non-empty set $A$ that is
-bounded above, the set $B$ of all upper bounds of $A$ is a half-line
+(\cref{real-numbers:fig:sup}). In general, for a non-empty set
+$A\subseteq\R$ that is bounded above, the set $B$ of all upper bounds of $A$ is a half-line
 $[s,\infty)$, and $s=\sup A=\min B$. In $\Q$ the half-line can miss its end
 point, as the next example shows.
 \end{keyidea}
