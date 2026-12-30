@@ -5,9 +5,9 @@
 
 \begin{chapterintro}
 This appendix fixes the language used throughout the book: statements and
-quantifiers, sets and their operations, functions, and the principle of
-induction in the form of the well-ordering of $\N$. It is a summary, not a
-course; Tao, Chapter~3, and Laczkovich \& S\'os, Chapter~2, give fuller
+quantifiers, sets and their operations, functions, and three companions of
+the principle of induction: strong induction, the well-ordering of $\N$ and
+definition by recursion. It is a summary, not a course; Tao, Chapter~3, and Laczkovich \& S\'os, Chapter~2, give fuller
 accounts.
 
 You will find:
@@ -16,9 +16,16 @@ You will find:
   \item sets, subsets, unions, intersections, complements and products;
   \item functions, images and preimages, injections, surjections and
         bijections, inverses and compositions;
-  \item the well-ordering principle and strong induction.
+  \item strong induction, the well-ordering principle and definition by
+        recursion, with a word on infinitely many choices.
 \end{itemize}
-\prerequisites{none.}
+\prerequisites{none for the first three sections (their examples use
+numbers informally). \Cref{sets:sec:induction} uses
+\cref{real-numbers:thm:induction} (induction),
+\cref{real-numbers:lem:naturals} (arithmetic of $\N$ and $\Z$) and, for
+subsets of $\Z$, \cref{real-numbers:thm:archimedes} (the Archimedean
+property); the proofs of these three use nothing from this appendix but its
+language.}
 \end{chapterintro}
 
 % =====================================================================
@@ -66,7 +73,10 @@ $n+1$). In general
 \[
   \exists y\ \forall x\ P(x,y)\implies\forall x\ \exists y\ P(x,y),
 \]
-and the converse fails. The difference between pointwise and uniform
+and the converse implication is false for some statements $P(x,y)$, as
+the example shows (with $n$ as $y$).
+
+The difference between pointwise and uniform
 convergence (\cref{function-series:def:uniform}) and between continuity and
 uniform continuity (\cref{continuity:def:uniform}) is of exactly this
 kind.
@@ -100,8 +110,11 @@ described by listing its elements, as in $\{1,2,3\}$ (order and repetition
 do not matter: $\{1,2,2\}=\{2,1\}$), or by a property, as in
 $\{x\in\R:x^2<2\}$. An element and the set containing only it are
 different objects: $1\in\{1\}$, but $1\ne\{1\}$. The empty set is
-$\emptyset$. For sets $A,B$ and a family
-$(A_i)_{i\in I}$:
+$\emptyset$.
+
+A \emph{family} $(A_i)_{i\in I}$ of sets is given by a set $I$, the set of
+\emph{indices}, and one set $A_i$ for each $i\in I$. For sets $A,B$ and a
+family $(A_i)_{i\in I}$ with $I\ne\emptyset$:
 \begin{gather*}
   A\cup B=\{x: x\in A\text{ or }x\in B\},\qquad
   A\cap B=\{x: x\in A\text{ and }x\in B\},\\
@@ -109,21 +122,37 @@ $(A_i)_{i\in I}$:
   \bigcup_{i\in I}A_i=\{x:\exists i\in I,\ x\in A_i\},\qquad
   \bigcap_{i\in I}A_i=\{x:\forall i\in I,\ x\in A_i\}.
 \end{gather*}
+For $I=\emptyset$ the union is empty: no $i$ exists. The condition ``for
+all $i\in\emptyset$, $x\in A_i$'' is true for every $x$, so the
+intersection of an empty family is defined only when all sets are subsets
+of a fixed set $X$; it is then $X$.
+
 When all sets are subsets of a fixed set $X$, the complement of $A$ is
 $A^c=X\setminus A$, and De~Morgan's laws hold:
-$\bigl(\bigcup_iA_i\bigr)^c=\bigcap_iA_i^c$ and
-$\bigl(\bigcap_iA_i\bigr)^c=\bigcup_iA_i^c$. (Proof: $x$ is not in the union
+\[
+  \Bigl(\bigcup_{i\in I}A_i\Bigr)^c=\bigcap_{i\in I}A_i^c,\qquad
+  \Bigl(\bigcap_{i\in I}A_i\Bigr)^c=\bigcup_{i\in I}A_i^c .
+\]
+(Proof: $x$ is not in the union
 iff it is in no $A_i$ iff it is in every $A_i^c$; the second law is the
 first applied to the sets $A_i^c$, followed by taking complements, since
 $(A^c)^c=A$.) These laws are the set form of the negation of quantifiers:
 ``not (there is $i$ with $x\in A_i$)'' is ``for all $i$, $x\notin A_i$''.
+
 For example, with $A_n=[\frac1n,1]$ for $n\in\N$:
 $\bigcup_nA_n=(0,1]$, because every $x\in(0,1]$ satisfies $x\ge\frac1n$
-for some $n$ while $0$ belongs to no $A_n$; and
-$\bigcap_nA_n=A_1=\{1\}$. An infinite union or intersection is defined
-directly by the formulas above, not as a limit of finite ones. The \emph{product} $A\times B$ is the set
-of ordered pairs $(a,b)$ with $a\in A$, $b\in B$, and the \emph{power set}
-$\Pow(X)$ is the set of all subsets of $X$.
+for some $n$ (\cref{real-numbers:thm:archimedes}) while $0$ belongs to no
+$A_n$; and $\bigcap_nA_n=A_1=\{1\}$, because $A_1\subseteq A_n$ for every
+$n$. An infinite union or intersection is defined
+directly by the formulas above, not as a limit of finite ones.
+
+The \emph{product} $A\times B$ is the set of ordered pairs $(a,b)$ with
+$a\in A$, $b\in B$. Two ordered pairs $(a,b)$ and $(a',b')$ are equal when
+$a=a'$ and $b=b'$; so $(1,2)\ne(2,1)$, whereas $\{1,2\}=\{2,1\}$. (For real
+numbers $a\le b$, the notation $(a,b)$ also stands for an interval; the
+context tells which one is meant.) The \emph{power set} $\Pow(X)$ is the
+set of all subsets of $X$: for example,
+$\Pow(\{1,2\})=\{\emptyset,\{1\},\{2\},\{1,2\}\}$.
 
 % =====================================================================
 \section{Functions}
@@ -152,9 +181,8 @@ $f\colon\R\to\R$, $f(x)=x^2$. Then
 The example also shows that $f^{-1}(f(E))$ can be larger than $E$
 ($f^{-1}(f([0,2]))=[-2,2]$) and $f(f^{-1}(F))$ smaller than $F$
 ($f(f^{-1}([-1,4]))=[0,4]$). In general
-$E\subseteq f^{-1}(f(E))$, with equality for all $E$ when $f$ is
-injective, and $f(f^{-1}(F))\subseteq F$, with equality for all $F$ when
-$f$ is surjective.
+$E\subseteq f^{-1}(f(E))$ and $f(f^{-1}(F))\subseteq F$; this is proved,
+with the cases of equality, in \cref{sets:prop:images} below.
 
 \begin{definition}[Injective, surjective, bijective]
 \label{sets:def:bijective}
@@ -241,28 +269,105 @@ associative, $g'=g'\circ\id_B=g'\circ(f\circ g)=(g'\circ f)\circ g
 =\id_A\circ g=g$.
 \end{proof}
 
-Both conditions are needed. For $f\colon[0,\infty)\to\R$, $f(x)=x^2$, and
-$g\colon\R\to[0,\infty)$, $g(y)=\sqrt{\abs y}$, we have $g(f(x))=x$ for
-all $x\ge0$, so $g\circ f$ is the identity; but $f(g(-1))=1\ne-1$, and $f$
-is not bijective. When $f$ is bijective, the preimage $f^{-1}(F)$ of
-\cref{sets:def:function} is the image of $F$ under the inverse map
-$f^{-1}$, so the two meanings of the notation agree; and
-$f^{-1}(\{b\})=\{f^{-1}(b)\}$. If $f\colon A\to B$ and $g\colon B\to C$ are
-bijective, so is $g\circ f$, with
-$(g\circ f)^{-1}=f^{-1}\circ g^{-1}$ (the order is reversed): indeed
-$(f^{-1}\circ g^{-1})\circ(g\circ f)=f^{-1}\circ\id_B\circ f=\id_A$, and
-likewise in the other order.
+Both conditions $g\circ f=\id_A$ and $f\circ g=\id_B$ are needed.
+\begin{itemize}
+  \item For $f\colon[0,\infty)\to\R$, $f(x)=x^2$, and
+        $g\colon\R\to[0,\infty)$, $g(y)=\sqrt{\abs y}$, we have $g(f(x))=x$
+        for all $x\ge0$, so $g\circ f$ is the identity; but
+        $f(g(-1))=1\ne-1$, and $f$ is not surjective.
+  \item For $f\colon\R\to[0,\infty)$, $f(x)=x^2$, and
+        $g\colon[0,\infty)\to\R$, $g(y)=\sqrt y$, we have $f(g(y))=y$ for
+        all $y\ge0$, so $f\circ g$ is the identity; but $g(f(-1))=1\ne-1$,
+        and $f$ is not injective.
+\end{itemize}
 
-Preimages behave well with all set operations:
-$f^{-1}\bigl(\bigcup_iF_i\bigr)=\bigcup_if^{-1}(F_i)$,
-$f^{-1}\bigl(\bigcap_iF_i\bigr)=\bigcap_if^{-1}(F_i)$,
-$f^{-1}(B\setminus F)=A\setminus f^{-1}(F)$. Each is checked element by
-element; for the first, $a\in f^{-1}\bigl(\bigcup_iF_i\bigr)$ iff
-$f(a)\in F_i$ for some $i$ iff $a\in\bigcup_if^{-1}(F_i)$. Images preserve
-unions ($b\in f\bigl(\bigcup_iE_i\bigr)$ iff $b=f(a)$ with $a\in E_i$ for
-some $i$ iff $b\in\bigcup_if(E_i)$) but in general
-not intersections: for $f(x)=x^2$ on $\R$,
-$f(\{-1\}\cap\{1\})=\emptyset$ while $f(\{-1\})\cap f(\{1\})=\{1\}$.
+When $f$ is bijective, the preimage $f^{-1}(F)$ of
+\cref{sets:def:function} is the image of $F$ under the inverse map
+$f^{-1}$: for $a\in A$, $f(a)\in F$ if and only if $a=f^{-1}(b)$ for some
+$b\in F$ (namely $b=f(a)$). So the two meanings of the notation agree; in
+particular $f^{-1}(\{b\})=\{f^{-1}(b)\}$.
+
+\begin{proposition}[Composition of bijections]
+\label{sets:prop:composition}
+Let $f\colon A\to B$ and $g\colon B\to C$. If $f$ and $g$ are injective, so
+is $g\circ f$; if $f$ and $g$ are surjective, so is $g\circ f$. If $f$ and
+$g$ are bijective, then $g\circ f$ is bijective and
+$(g\circ f)^{-1}=f^{-1}\circ g^{-1}$ (the order is reversed).
+\end{proposition}
+
+\begin{proof}
+\emph{Injective.} If $g(f(a))=g(f(a'))$, then $f(a)=f(a')$ because $g$ is
+injective, and $a=a'$ because $f$ is injective.
+
+\emph{Surjective.} Let $c\in C$. There is $b\in B$ with $g(b)=c$, and there
+is $a\in A$ with $f(a)=b$; then $g(f(a))=c$.
+
+\emph{Bijective.} The first two parts show that $g\circ f$ is bijective.
+Moreover
+\begin{gather*}
+  (f^{-1}\circ g^{-1})\circ(g\circ f)=f^{-1}\circ\id_B\circ f=\id_A,\\
+  (g\circ f)\circ(f^{-1}\circ g^{-1})=g\circ\id_B\circ g^{-1}=\id_C ;
+\end{gather*}
+therefore, by the uniqueness in \cref{sets:prop:inverse},
+$f^{-1}\circ g^{-1}$ is the inverse of $g\circ f$.
+\end{proof}
+
+Preimages behave well with unions, intersections and complements; images
+in general only with unions.
+
+\begin{proposition}[Images and preimages]
+\label{sets:prop:images}
+Let $f\colon A\to B$.
+\begin{enumerate}
+  \item For $E\subseteq A$, $E\subseteq f^{-1}(f(E))$, with equality if $f$
+        is injective. For $F\subseteq B$, $f(f^{-1}(F))\subseteq F$, with
+        equality if $f$ is surjective.
+  \item For $F\subseteq B$ and a family $(F_i)_{i\in I}$ of subsets of $B$
+        with $I\ne\emptyset$,
+        \[
+          f^{-1}\Bigl(\bigcup_iF_i\Bigr)=\bigcup_if^{-1}(F_i),\quad
+          f^{-1}\Bigl(\bigcap_iF_i\Bigr)=\bigcap_if^{-1}(F_i),\quad
+          f^{-1}(B\setminus F)=A\setminus f^{-1}(F).
+        \]
+  \item For a family $(E_i)_{i\in I}$ of subsets of $A$ with
+        $I\ne\emptyset$,
+        \[
+          f\Bigl(\bigcup_iE_i\Bigr)=\bigcup_if(E_i),\qquad
+          f\Bigl(\bigcap_iE_i\Bigr)\subseteq\bigcap_if(E_i),
+        \]
+        with equality in the second formula if $f$ is injective.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) If $a\in E$, then $f(a)\in f(E)$, that is, $a\in f^{-1}(f(E))$. Let $f$
+be injective and $a\in f^{-1}(f(E))$. Then $f(a)\in f(E)$, so $f(a)=f(e)$
+for some $e\in E$; hence $a=e\in E$.
+
+If $b\in f(f^{-1}(F))$, then $b=f(a)$ with $a\in f^{-1}(F)$, that is,
+$b=f(a)\in F$. Let $f$ be surjective and $b\in F$. Then $b=f(a)$ for some
+$a\in A$; since $f(a)\in F$, $a\in f^{-1}(F)$, and so
+$b\in f(f^{-1}(F))$.
+
+(ii) Let $a\in A$. Then $a\in f^{-1}\bigl(\bigcup_iF_i\bigr)$ iff
+$f(a)\in F_i$ for some $i$ iff $a\in\bigcup_if^{-1}(F_i)$. With ``for all
+$i$'' in place of ``for some $i$'' this gives the second formula. Finally
+$a\in f^{-1}(B\setminus F)$ iff $f(a)\notin F$ iff $a\notin f^{-1}(F)$.
+
+(iii) $b\in f\bigl(\bigcup_iE_i\bigr)$ iff $b=f(a)$ with $a\in E_i$ for
+some $i$ iff $b\in f(E_i)$ for some $i$.
+
+If $b\in f\bigl(\bigcap_iE_i\bigr)$, then $b=f(a)$ with $a$ in every $E_i$,
+so $b$ is in every $f(E_i)$. Let $f$ be injective and
+$b\in\bigcap_if(E_i)$. For every $i$ there is $a_i\in E_i$ with
+$f(a_i)=b$. Since $f$ is injective, all the $a_i$ are one and the same
+element $a$; so $a\in\bigcap_iE_i$ and
+$b=f(a)\in f\bigl(\bigcap_iE_i\bigr)$.
+\end{proof}
+
+Without injectivity, the inclusion for intersections can be strict: for
+$f(x)=x^2$ on $\R$, $f(\{-1\}\cap\{1\})=f(\emptyset)=\emptyset$, while
+$f(\{-1\})\cap f(\{1\})=\{1\}$.
 
 A \emph{sequence} in a set $A$ is a function $\N\to A$, $n\mapsto a_n$,
 written $(a_n)_{n\ge1}$ or $(a_n)$.
@@ -274,12 +379,12 @@ written $(a_n)_{n\ge1}$ or $(a_n)$.
 
 Induction (\cref{real-numbers:thm:induction}) is proved in
 \cref{ch:real-numbers} from the definition of $\N$ as the smallest inductive
-subset of $\R$. Two equivalent forms are used. In ordinary induction, the
-step from $n$ to $n+1$ may use the statement for $n$ only; in strong
-induction it may use the statement for \emph{all} smaller integers. This
-is convenient when the case $n$ reduces to some smaller case that is not
-necessarily $n-1$. In the statement below, $S$ is the set of the integers
-for which the property to be proved holds.
+subset of $\R$. In this ordinary induction, the step from $n$ to $n+1$ may
+use the statement for $n$ only; in \emph{strong induction} the proof of the
+case $n$ may use the statement for \emph{all} natural numbers smaller than
+$n$. This is convenient when the case $n$ reduces to some smaller case that
+is not necessarily $n-1$. In the statement below, $S$ is the set of the
+natural numbers for which the property to be proved holds.
 
 \begin{theorem}[Strong induction]
 \label{sets:thm:strong-induction}
@@ -297,57 +402,153 @@ $\{1,\dots,n+1\}=\{1,\dots,n\}\cup\{n+1\}$. By induction $T=\N$, and
 since $n\in T$ implies $n\in S$, $S=\N$.
 \end{proof}
 
-A \emph{prime number} is a natural number $p\ge2$ whose only positive
-divisors are $1$ and $p$; here a natural number $a$ is a \emph{divisor} of
-$n$ if $n=ab$ for some natural number $b$. So $2,3,5,7$ are prime, and
-$6=2\cdot3$ is not.
+A natural number $a$ is a \emph{divisor} of a natural number $n$ if $n=ab$
+for some natural number $b$. A \emph{prime number} is a natural number
+$p\ge2$ whose only divisors are $1$ and $p$. So $2,3,5,7$ are prime, and
+$6=2\cdot3$ is not. The next proof is an example of strong induction.
 
-For example: \emph{every integer $n\ge2$ is a product of prime numbers}
-(a single prime counts as a product with one factor). Let $n\ge2$ and
-suppose the claim holds for all integers $m$ with $2\le m<n$. If $n$ is
-prime, there is nothing to prove. Otherwise $n$ has a positive divisor $a$
-with $a\ne1$ and $a\ne n$: $n=ab$ with natural numbers $a,b$. Then
-$a\ge2$; and $b\ge2$, because $b=1$ would give $a=n$. Hence
-$n=ab\ge2b>b$ and $n=ab\ge2a>a$, that is, $2\le a,b<n$. By the
-hypothesis $a$ and $b$ are products of primes, and so is $n=ab$. Here the case
-$n$ uses the cases $a$ and $b$, which are in
-general not $n-1$. (To fit the theorem, let $S$ be the set of $n\in\N$
-such that $n=1$ or $n$ is a product of primes.) No separate base case is
-needed: for the smallest value the hypothesis ``for all smaller
-integers'' is vacuously true, and the step must cover that value too.
+\begin{proposition}[Products of primes]
+\label{sets:prop:primes}
+Every natural number $n\ge2$ is a product of prime numbers (a single prime
+counts as a product with one factor).
+\end{proposition}
+
+\begin{proof}
+Let $n\ge2$ and suppose that the claim holds for all natural numbers $m$
+with $2\le m<n$. If $n$ is prime, there is nothing to prove.
+
+Otherwise $n$ has a divisor $a$ with $a\ne1$ and $a\ne n$: $n=ab$ with
+natural numbers $a,b$. Then $a\ge2$; and $b\ge2$, because $b=1$ would give
+$a=n$. Hence $n=ab\ge2b>b$ and $n=ab\ge2a>a$, that is, $2\le a<n$ and
+$2\le b<n$. By the hypothesis $a$ and $b$ are products of primes, and so is
+$n=ab$.
+
+To fit \cref{sets:thm:strong-induction}, let $S$ be the set of $n\in\N$
+such that $n=1$ or $n$ is a product of primes. If
+$\{1,\dots,n-1\}\subseteq S$, then $n\in S$: by definition of $S$ if $n=1$,
+and by the argument above if $n\ge2$. Therefore, by
+\cref{sets:thm:strong-induction}, $S=\N$.
+\end{proof}
+
+Here the case $n$ uses the cases $a$ and $b$, which are in general not
+$n-1$. No separate base case is needed: for $n=2$ there is no $m$ with
+$2\le m<2$, so the hypothesis is vacuously true, and the step must cover
+the case $n=2$ too (it does: $2$ is prime).
 
 \begin{theorem}[Well-ordering]
 \label{sets:thm:well-ordering}
-Every non-empty subset of $\N$ has a least element. Consequently, every
-non-empty subset of $\Z$ that is bounded below has a least element.
+Every non-empty subset of $\N$ has a least element. Consequently, in $\R$,
+every non-empty subset of $\Z$ that is bounded below has a least element,
+and every non-empty subset of $\Z$ that is bounded above has a greatest
+element.
 \end{theorem}
 
 \begin{proof}
 \emph{Step 1: subsets of $\N$.} Let $E\subseteq\N$ have no least element; we
 show $E=\emptyset$. Let $S=\N\setminus E$. If $\{1,\dots,n-1\}\subseteq S$,
-then no element of $E$ is smaller than $n$ (a natural $m<n$ satisfies $m\le n-1$ by
-\cref{real-numbers:lem:naturals}(iv)), so $n\notin E$ (otherwise $n$
-would be the least element of $E$); that is, $n\in S$. By strong induction,
-$S=\N$, so $E=\emptyset$.
+then no element of $E$ is smaller than $n$ (a natural number $m<n$
+satisfies $m\le n-1$ by \cref{real-numbers:lem:naturals}(iv)), so
+$n\notin E$ (otherwise $n$ would be the least element of $E$); that is,
+$n\in S$. By strong induction, $S=\N$, so $E=\emptyset$.
 
-\emph{Step 2: subsets of $\Z$.} If $E\subseteq\Z$ is non-empty and bounded
-below by an integer $k$ (a real lower bound $l$ can be replaced by an
-integer $k\le l$, by the Archimedean property), then $E'=\{m-k+1: m\in E\}$ is
-a non-empty subset of $\N$: for $m\in E$, $m-k\in\Z$ and $m-k\ge0$, so $m-k$ is $0$ or in $\N$, and
-$m-k+1\in\N$ either way (\cref{real-numbers:lem:naturals}). Its least element $m_0-k+1$ gives the least
-element $m_0$ of $E$.
+\emph{Step 2: subsets of $\Z$ bounded below.} Let $E\subseteq\Z$ be
+non-empty, with a real lower bound $l$. By the Archimedean property there is
+$j\in\N$ with $j>-l$; so the integer $k=-j$ satisfies $k<l$ and is a lower
+bound of $E$.
+
+Let $E'=\{m-k+1: m\in E\}$. For $m\in E$, $m-k\in\Z$ and $m-k\ge0$, so
+$m-k$ is $0$ or in $\N$, and $m-k+1\in\N$ either way
+(\cref{real-numbers:lem:naturals}). So $E'$ is a non-empty subset of $\N$.
+By Step~1 it has a least element, which is $m_0-k+1$ for some $m_0\in E$.
+For every $m\in E$, $m_0-k+1\le m-k+1$, that is, $m_0\le m$; hence $m_0$ is
+the least element of $E$.
+
+\emph{Step 3: subsets of $\Z$ bounded above.} Let $E\subseteq\Z$ be
+non-empty and $m\le u$ for every $m\in E$. Then $\{-m:m\in E\}$ is a
+non-empty subset of $\Z$ bounded below by $-u$. By Step~2 it has a least
+element $-m_1$, with $m_1\in E$. For every $m\in E$, $-m_1\le-m$, that is,
+$m\le m_1$; hence $m_1$ is the greatest element of $E$.
 \end{proof}
 
-Well-ordering is special to $\N$ and to subsets of $\Z$ bounded below.
-The set $\Z$ itself has no least element; and the set
-$\{x\in\Q:x>0\}$ is bounded below by $0$ but has no least element (if $x$
-is in it, so is $\frac x2<x$). It is the tool behind ``take the smallest
-$n$ such that \dots'': for instance, the smallest natural number $n$ with
-$n>x$ exists for every real $x$, because the set of such $n$ is a
-non-empty subset of $\N$ (\cref{real-numbers:thm:archimedes}).
+Conversely, induction follows from well-ordering. Let $S\subseteq\N$ contain
+$1$, and contain $n+1$ whenever it contains $n$. If $S\ne\N$, the set
+$\N\setminus S$ has a least element $m$. As $1\in S$, $m\ne1$, so
+$m-1\in\N$ (\cref{real-numbers:lem:naturals}(iii)); and $m-1\in S$ because
+$m$ is the least element outside $S$. Then $m=(m-1)+1\in S$, a
+contradiction. In this sense induction, strong induction and well-ordering
+are three forms of one principle.
+
+The boundedness matters: the set $\Z$ itself has no least element. So does
+the restriction to integers: the set $\{x\in\Q:x>0\}$ is bounded below by
+$0$ but has no least element (if $x$ is in it, so is $\frac x2<x$).
+
+Well-ordering is the tool behind ``take the smallest $n$ such that
+\dots'': for instance, the smallest natural number $n$ with $n>x$ exists for
+every real $x$, because the set of such $n$ is a non-empty subset of $\N$
+(\cref{real-numbers:thm:archimedes}).
+
+A sequence is often described by its first term and a rule that gives each
+term from the previous one: $x_1=1$ and $x_{n+1}=2x_n+n$, say. The next
+theorem shows that such a description defines exactly one sequence. In it
+the rule is a function $G$: the term $x_{n+1}$ is $G(n,x_n)$ (in the
+example, $G(n,x)=2x+n$).
+
+\begin{theorem}[Definition by recursion]
+\label{sets:thm:recursion}
+Let $X$ be a set, $c\in X$ and $G\colon\N\times X\to X$. There is exactly
+one sequence $(x_n)_{n\ge1}$ in $X$ such that $x_1=c$ and
+$x_{n+1}=G(n,x_n)$ for every $n\in\N$.
+\end{theorem}
+
+\begin{proof}
+We first build the finite beginnings of the sequence, then put them
+together. For $n\in\N$, call a function $h\colon\{1,\dots,n\}\to X$ a
+\emph{beginning of length $n$} if $h(1)=c$ and $h(k+1)=G(k,h(k))$ for every
+$k\in\N$ with $k+1\le n$.
+
+\emph{Step 1: for every $n$ there is exactly one beginning of length $n$.}
+For $n=1$ it is the function $h$ on $\{1\}$ with $h(1)=c$. Suppose that
+$h_n$ is the only beginning of length $n$. Recall that
+$\{1,\dots,n+1\}=\{1,\dots,n\}\cup\{n+1\}$. Setting $h(k)=h_n(k)$ for
+$k\le n$ and $h(n+1)=G(n,h_n(n))$ gives a beginning of length $n+1$.
+Conversely, let $h$ be any beginning of length $n+1$. Its restriction to
+$\{1,\dots,n\}$ is a beginning of length $n$, hence equal to $h_n$; and then
+$h(n+1)=G(n,h(n))=G(n,h_n(n))$. So there is only one. Induction concludes.
+
+\emph{Step 2: the sequence.} Let $h_n$ be the beginning of length $n$, and
+put $x_n=h_n(n)$. Then $x_1=h_1(1)=c$. By Step~1 the restriction of
+$h_{n+1}$ to $\{1,\dots,n\}$ is $h_n$, so $h_{n+1}(n)=h_n(n)=x_n$, and
+\[
+  x_{n+1}=h_{n+1}(n+1)=G\bigl(n,h_{n+1}(n)\bigr)=G(n,x_n).
+\]
+
+\emph{Step 3: uniqueness.} Let $(y_n)$ satisfy the same two conditions.
+Then $y_1=c=x_1$; and if $y_n=x_n$, then
+$y_{n+1}=G(n,y_n)=G(n,x_n)=x_{n+1}$. By induction, $y_n=x_n$ for every $n$.
+\end{proof}
+
+For example, for a number $x$ the powers $x^1=x$, $x^{n+1}=x^n\cdot x$ are
+the sequence obtained with $c=x$ and $G(n,y)=yx$; the sums
+$s_1=a_1$, $s_{n+1}=s_n+a_{n+1}$ are obtained with $c=a_1$ and
+$G(n,s)=s+a_{n+1}$.
+
+\paragraph{Infinitely many choices.}\pagelabel{sets:par:choice}
+In \cref{sets:thm:recursion} the next term is given by a rule. Some proofs
+say instead: ``for every $n\in\N$, choose an element $a_n$ of the non-empty
+set $A_n$''. If a rule picks the element, such as ``the smallest one'' for
+$A_n\subseteq\N$, nothing new is used. If there is no rule, the existence
+of a sequence $(a_n)$ with $a_n\in A_n$ for every $n$ is a separate
+principle of set theory, the \emph{axiom of countable choice}.
+
+When the set $A_{n+1}$ depends on the elements $a_1,\dots,a_n$ already
+chosen, the principle needed is the \emph{axiom of dependent choice}, of
+which countable choice is a special case. This book accepts both and uses
+them freely, usually with the word ``choose''. For finitely many choices no axiom is needed, by induction.
 
 \begin{sources}
 \textbf{Sasane.} Section~1.9 (functions). \textbf{Abbott.} Section~1.2
-(sets, functions, induction). \textbf{Others.} Tao, Chapter~3; Laczkovich
-\& S\'os, Chapter~2; Zorich, Chapter~1.
+(sets, functions, induction). \textbf{Others.} Tao, Chapter~3 (sets and
+functions), Sections~2.1--2.2 (induction, recursion, strong induction),
+Section~8.4 (choice) and Appendix~A (logic); Laczkovich \& S\'os,
+Chapter~2; Zorich, Chapter~1.
 \end{sources}
