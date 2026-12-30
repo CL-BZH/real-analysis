@@ -6,14 +6,15 @@
 \begin{chapterintro}
 \Cref{ch:real-numbers} assumed that a complete ordered field exists. This
 chapter builds one from the rational numbers, following Dedekind (1872): a
-real number is identified with the set of rationals that lie below it. The
-order is inclusion of sets, the supremum of a non-empty family that is
+real number is identified with the set of rationals that lie below it.
+
+The order is inclusion of sets, the supremum of a non-empty family that is
 bounded above is its union, and completeness, the axiom that $\Q$ lacks,
-becomes almost a tautology. The field operations take more work. The chapter
-ends with uniqueness: every complete ordered field is a copy of the one we
-built, in exactly one way.
-So ``the'' real numbers are well defined, and the axioms of
-\cref{ch:real-numbers} describe them completely.
+becomes almost a tautology. The field operations take more work.
+
+The chapter ends with uniqueness: every complete ordered field is a copy of
+the one we built, in exactly one way. So ``the'' real numbers are well
+defined, and the axioms of \cref{ch:real-numbers} describe them completely.
 
 You will learn:
 \begin{itemize}
@@ -37,13 +38,17 @@ So \cref{real-numbers:ax:reals} and its consequences may not be used before
 subject. We assume only that $\Q$ is an ordered field and that every rational
 is of the form $\frac mn$ with $m\in\Z$, $n\in\N$.
 
-From \cref{ch:real-numbers} we use what is proved there for \emph{every}
-ordered field, and hence holds in $\Q$: the rules of algebra and of
-inequalities, the arithmetic of $\N$ and $\Z$, induction, Bernoulli's
-inequality; the well-ordering of $\N$, which rests on induction only; and
-\cref{real-numbers:thm:sqrt2,real-numbers:ex:no-sup-in-Q}, which speak of
-rationals only. The Archimedean property was proved in $\R$ from
-completeness; in $\Q$ it has a direct proof.
+From \cref{ch:real-numbers} we use:
+\begin{itemize}
+  \item what is proved there for \emph{every} ordered field, and hence holds
+        in $\Q$: the rules of algebra and of inequalities, the arithmetic of
+        $\N$ and $\Z$, induction, Bernoulli's inequality;
+  \item the well-ordering of $\N$, which rests on induction only;
+  \item \cref{real-numbers:thm:sqrt2,real-numbers:ex:no-sup-in-Q}, which
+        speak of rationals only.
+\end{itemize}
+The Archimedean property was proved in $\R$ from completeness; in $\Q$ it has
+a direct proof.
 
 \begin{lemma}[$\Q$ is Archimedean]
 \label{construction:lem:Q-archimedean}
@@ -51,9 +56,9 @@ For all rationals $w>0$ and $x$ there is $n\in\N$ with $nw>x$.
 \end{lemma}
 
 \begin{proof}
-Write $\frac xw=\frac mp$ with $m\in\Z$ and $p\in\N$. If $m\le0$, then
-$\frac xw\le0<1$, and $n=1$ satisfies $nw>x$. If $m\ge1$, then
-$\frac mp\le m$, because $p\ge1$; so $n=m+1\in\N$ satisfies
+Write $\frac xw=\frac mp$ with $m\in\Z$ and $p\in\N$; we look for $n\in\N$
+with $n>\frac xw$. If $m\le0$, then $\frac xw\le0<1$, and $n=1$ serves. If
+$m\ge1$, then $\frac mp\le m$, because $p\ge1$; so $n=m+1\in\N$ satisfies
 $n>\frac xw$, that is, $nw>x$.
 \end{proof}
 
@@ -83,34 +88,53 @@ Up to \cref{construction:thm:exists}, small letters $a,b,p,q,r,s,w,\dots$
 stand for rationals; so, for a cut $A$, $b\notin A$ means $b\in\Q\setminus A$.
 
 \begin{pitfall}[What each condition excludes]
-Without (C1), the sets $\emptyset$ and $\Q$ would be cuts, in the roles of
-$-\infty$ and $+\infty$, which are not real numbers. The set
-$\{r\in\Q:0<r<1\}$ satisfies (C1) and (C3) but not (C2) (it contains
-$\frac12$ and not $-1$): it is not ``everything below a point''. The set
-$\{r\in\Q:r\le1\}$ satisfies (C1) and (C2) but not (C3) (its largest
-element is $1$): if it were allowed, $\{r\in\Q:r<1\}$ and
-$\{r\in\Q:r\le1\}$ would both stand for the number~$1$. Condition (C3)
-keeps only the first, so that each number is represented by exactly one
-cut.
+\begin{itemize}
+  \item Without (C1), the sets $\emptyset$ and $\Q$ would be cuts, in the
+        roles of $-\infty$ and $+\infty$, which are not real numbers.
+  \item The set $\{r\in\Q:0<r<1\}$ satisfies (C1) and (C3) but not (C2) (it
+        contains $\frac12$ and not $-1$): it is not ``everything below a
+        point''.
+  \item The set $\{r\in\Q:r\le1\}$ satisfies (C1) and (C2) but not (C3) (its
+        largest element is $1$). If it were allowed, $\{r\in\Q:r<1\}$ and
+        $\{r\in\Q:r\le1\}$ would both stand for the number~$1$. Condition
+        (C3) keeps only the first, so that each number is represented by
+        exactly one cut.
+\end{itemize}
 \end{pitfall}
 
 \begin{example}[Rational and irrational cuts]
 \label{construction:ex:cuts}
-(i) For $q\in\Q$, the set $q^*=\{r\in\Q: r<q\}$ is a cut: it contains $q-1$,
-misses $q$, is closed downwards by transitivity of $<$, and has no largest
-element, because for $r<q$ the rational $\frac{r+q}2$ lies strictly between.
-Note that $q\notin q^*$: (C3) forces the cut of $q$ to stop just before $q$.
+(i) \emph{The cut of a rational number.} For $q\in\Q$, the set
+\[
+  q^*=\{r\in\Q: r<q\}
+\]
+is a cut. (C1): it contains $q-1$ and misses $q$. (C2) is the transitivity of
+$<$. (C3): for $r<q$ the rational $\frac{r+q}2$ lies strictly between $r$ and
+$q$, so $r$ is not the largest element. Note that $q\notin q^*$: (C3) forces
+the cut of $q$ to stop just before $q$.
 
-(ii) The set $S=\{r\in\Q: r\le0\}\cup\{r\in\Q: r>0,\ r^2<2\}$ is a cut. It
-contains $1$ and misses $2$; it is closed downwards (if $0<r<a$ and $a^2<2$,
-then $r^2<a^2<2$); and it has no largest element: $1\in S$ exceeds every
-$a<1$, and for $a\in S$ with $a\ge1$ the first case of
-\cref{real-numbers:ex:no-sup-in-Q} gives a larger element $a+h\in S$. It is not
-of the form $q^*$, because
-$\Q\setminus S=\{r>0: r^2\ge2\}=\{r>0: r^2>2\}$ (no rational has square
-$2$, \cref{real-numbers:thm:sqrt2}) has no smallest element (second case of the
-same example), while $\Q\setminus q^*=\{r\ge q\}$ has the smallest element $q$.
-The cut $S$ is drawn in \cref{construction:fig:cut}.
+(ii) \emph{A cut that is not the cut of a rational number.} Let
+\[
+  S=\{r\in\Q: r\le0\}\cup\{r\in\Q: r>0,\ r^2<2\}.
+\]
+The set $S$ is a cut.
+\begin{itemize}
+  \item (C1): it contains $1$ and misses $2$.
+  \item (C2): let $a\in S$ and $r<a$. If $r\le0$, then $r\in S$. If $r>0$,
+        then $0<r<a$, so $r^2<a^2<2$, and $r\in S$.
+  \item (C3): let $a\in S$. If $a<1$, then $1\in S$ is larger than $a$. If
+        $a\ge1$, the first case of \cref{real-numbers:ex:no-sup-in-Q} gives a
+        larger element $a+h\in S$.
+\end{itemize}
+The cut $S$ is not of the form $q^*$. The complement
+$\Q\setminus q^*=\{r\in\Q:r\ge q\}$ has the smallest element $q$. But
+\[
+  \Q\setminus S=\{r\in\Q:r>0,\ r^2\ge2\}=\{r\in\Q:r>0,\ r^2>2\}
+\]
+(no rational has square $2$, \cref{real-numbers:thm:sqrt2}) has no smallest
+element: for each $s$ in this set, the second case of
+\cref{real-numbers:ex:no-sup-in-Q} gives a smaller element $s-h$. The cut $S$
+is drawn in \cref{construction:fig:cut}.
 \end{example}
 
 \begin{figure}[ht]
@@ -205,6 +229,19 @@ For cuts $A,B$, write $A<B$ if $A\subsetneq B$ ($A\subseteq B$ and $A\ne B$),
 and $A\le B$ if $A\subseteq B$.
 \end{definition}
 
+A larger number has more rationals below it. For example,
+$1^*<S<\bigl(\frac32\bigr)^*$ for the cut $S$ of
+\cref{construction:ex:cuts}(ii).
+\begin{itemize}
+  \item $1^*\subseteq S$, because a rational $r<1$ satisfies $r\le0$ or
+        $r^2<1<2$; and $1$ is in $S$ but not in $1^*$.
+  \item $S\subseteq\bigl(\frac32\bigr)^*$, because a rational
+        $r\ge\frac32$ satisfies $r^2\ge\frac94>2$ and is not in $S$; and
+        $1.45$ is in $\bigl(\frac32\bigr)^*$ but not in $S$, as
+        $1.45^2=2.1025>2$.
+\end{itemize}
+This is the statement $1<\sqrt2<\frac32$, in terms of cuts.
+
 \begin{proposition}[Cuts are totally ordered]
 \label{construction:prop:total}
 For cuts $A,B$, exactly one of $A<B$, $A=B$, $B<A$ holds, and $<$ is
@@ -218,10 +255,12 @@ $A$.
 
 \emph{Trichotomy.} At most one of the three relations holds, by the
 definitions. If $A\subseteq B$, then $A<B$ or $A=B$. It remains to show that
-if $A\not\subseteq B$, then $B<A$. Take $a\in A\setminus B$. For any
-$b\in B$, \cref{construction:lem:cut}(i) applied to the cut $B$ (with $b\in B$
-and $a\notin B$) gives $b<a$; then $b\in A$ by (C2) for $A$. So $B\subseteq A$,
-and $B\ne A$ because $a\in A\setminus B$: that is, $B<A$.
+if $A\not\subseteq B$, then $B<A$.
+
+Take $a\in A\setminus B$. For any $b\in B$, \cref{construction:lem:cut}(i)
+applied to the cut $B$ (with $b\in B$ and $a\notin B$) gives $b<a$; then
+$b\in A$ by (C2) for $A$. So $B\subseteq A$, and $B\ne A$ because
+$a\in A\setminus B$: that is, $B<A$.
 \end{proof}
 
 \begin{theorem}[Completeness]
@@ -231,17 +270,24 @@ has a supremum, namely the union $U=\bigcup_{A\in\mathcal A}A$.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: $U$ is a cut.} $U$ is non-empty, since $\mathcal A$ is non-empty
-and its members are. $U\subseteq B$, because every $A\in\mathcal A$ satisfies
-$A\subseteq B$; so $U\ne\Q$. If $u\in U$ and $r<u$, then $u\in A$ for some
-$A\in\mathcal A$, so $r\in A\subseteq U$. If $u\in U$, say $u\in A$, then $A$
-contains some $u'>u$ (C3 for $A$), and $u'\in U$; so $U$ has no largest
-element.
+\emph{Step 1: $U$ is a cut.}
+\begin{itemize}
+  \item (C1): $U$ is non-empty, since $\mathcal A$ is non-empty and its
+        members are non-empty sets. $U\subseteq B$, because every
+        $A\in\mathcal A$ satisfies $A\subseteq B$; so $U\ne\Q$.
+  \item (C2): if $u\in U$ and $r<u$, then $u\in A$ for some $A\in\mathcal A$,
+        so $r\in A\subseteq U$ by (C2) for $A$.
+  \item (C3): if $u\in U$, then $u\in A$ for some $A\in\mathcal A$; by (C3)
+        for $A$ there is $u'\in A$ with $u'>u$, and $u'\in U$. So $u$ is not
+        the largest element of $U$.
+\end{itemize}
 
-\emph{Step 2: $U$ is an upper bound.} $A\subseteq U$ for every $A\in\mathcal A$.
+\emph{Step 2: $U$ is an upper bound.} $A\subseteq U$, that is, $A\le U$, for
+every $A\in\mathcal A$.
 
 \emph{Step 3: $U$ is the least upper bound.} If $C$ is an upper bound, then
-$A\subseteq C$ for every $A\in\mathcal A$, so $U\subseteq C$.
+$A\subseteq C$ for every $A\in\mathcal A$, so $U\subseteq C$, that is,
+$U\le C$.
 \end{proof}
 
 \begin{intuition}
@@ -264,13 +310,15 @@ $q^*\subseteq2^*$). Its supremum is the union
   \bigcup_{q>0,\ q^2<2}q^*
   =\{r\in\Q:\ r<q\text{ for some rational }q>0\text{ with }q^2<2\},
 \]
-and this union is the cut $S$ of \cref{construction:ex:cuts}(ii). First,
-the union is contained in $S$: if $r<q$ with $q>0$ and $q^2<2$, then either
-$r\le0$, or $0<r<q$ and $r^2<q^2<2$; in both cases $r\in S$. Second, $S$ is
-contained in the union: if $r\in S$, then, since $S$ has no largest
-element, there is $q\in S$ with $q>r$ and $q>1$ (take an element of $S$
-larger than $\max(r,1)\in S$); this $q$ is positive, so $q^2<2$, and
-$r\in q^*$. The gap of $\Q$ at $\sqrt2$ is filled by the cut $S$.
+and this union is the cut $S$ of \cref{construction:ex:cuts}(ii).
+\begin{itemize}
+  \item The union is contained in $S$: if $r<q$ with $q>0$ and $q^2<2$, then
+        either $r\le0$, or $0<r<q$ and $r^2<q^2<2$; in both cases $r\in S$.
+  \item $S$ is contained in the union: let $r\in S$. Since $S$ has no largest
+        element, there is $q\in S$ larger than $\max(r,1)\in S$. This $q$ is
+        positive, so $q^2<2$; and $r<q$, so $r\in q^*$.
+\end{itemize}
+The gap of $\Q$ at $\sqrt2$ is filled by the cut $S$.
 
 % =====================================================================
 \section{Addition}
@@ -287,6 +335,10 @@ For cuts $A,B$ let
   -A=\{r\in\Q:\ \text{there is a rational }s>0\text{ with }-r-s\notin A\}.
 \]
 \end{definition}
+
+For example, $1^*+2^*=3^*$. If $a<1$ and $b<2$, then $a+b<3$. Conversely, a
+rational $r<3$ is such a sum: with $\delta=3-r>0$,
+$r=(1-\frac\delta2)+(2-\frac\delta2)$. For $r=2.9$ this is $2.9=0.95+1.95$.
 
 The definition of $-A$ deserves a word. We want $-A$ to consist of the
 rationals $r$ with $-r$ ``above $A$''. The naive choice $\{r: -r\notin A\}$
@@ -332,25 +384,34 @@ If $A,B$ are cuts, so are $A+B$, $O$ and $-A$.
 \end{lemma}
 
 \begin{proof}
-\emph{$A+B$.} (C1): $A+B$ is non-empty, because $A$ and $B$ are. Choose
-$a'\notin A$ and $b'\notin B$; for
-$a\in A$, $b\in B$, $a<a'$ and $b<b'$ (\cref{construction:lem:cut}(i)), so
-$a+b<a'+b'$: every element of $A+B$ is smaller than $a'+b'$, and therefore
-$a'+b'\notin A+B$. (C2): if $r<a+b$ with $a\in A$, $b\in B$, then $r-b<a$,
-so $r-b\in A$
-and $r=(r-b)+b\in A+B$. (C3): if $a+b\in A+B$, choose $a'\in A$ with $a'>a$
-(C3 for $A$); then
-$a'+b\in A+B$ is larger than $a+b$.
+\emph{The set $A+B$.}
+\begin{itemize}
+  \item (C1): $A+B$ is non-empty, because $A$ and $B$ are. Choose
+        $a'\notin A$ and $b'\notin B$. For $a\in A$ and $b\in B$, $a<a'$ and
+        $b<b'$ (\cref{construction:lem:cut}(i)), so $a+b<a'+b'$. Every element
+        of $A+B$ is thus smaller than $a'+b'$; therefore $a'+b'\notin A+B$.
+  \item (C2): if $r<a+b$ with $a\in A$, $b\in B$, then $r-b<a$, so
+        $r-b\in A$ and $r=(r-b)+b\in A+B$.
+  \item (C3): let $a\in A$ and $b\in B$. By (C3) for $A$ there is $a'\in A$
+        with $a'>a$; then $a'+b\in A+B$ is larger than $a+b$.
+\end{itemize}
 
-\emph{$O$} is the cut $0^*$ of \cref{construction:ex:cuts}(i).
+\emph{The set $O$} is the cut $0^*$ of \cref{construction:ex:cuts}(i).
 
-\emph{$-A$.} Non-empty: take $b\notin A$ and $r=-b-1$; then $-r-1=b\notin A$, so
-$r\in-A$ (with $s=1$). Not $\Q$: for $a\in A$ and any $s>0$,
-$-(-a)-s=a-s<a$ lies in $A$, so $-a\notin-A$. Closed downwards: if $r\in-A$
-with margin $s$ and $r'<r$, then $-r'-s>-r-s$; since $-r-s\notin A$,
-$-r'-s\notin A$ by \cref{construction:lem:cut}(i), so $r'\in-A$. No largest
-element: if $r\in-A$ with margin $s$, then $r+\frac s2\in-A$ with margin
-$\frac s2$, because $-(r+\frac s2)-\frac s2=-r-s\notin A$.
+\emph{The set $-A$.} When $-r-s\notin A$ with $s>0$, we say that $r\in-A$
+\emph{with margin $s$}.
+\begin{itemize}
+  \item (C1), non-empty: take $b\notin A$ and $r=-b-1$. Then
+        $-r-1=b\notin A$, so $r\in-A$ with margin $1$.
+  \item (C1), not $\Q$: take $a\in A$. For any $s>0$, $-(-a)-s=a-s<a$ lies in
+        $A$; so $-a\notin-A$.
+  \item (C2): let $r\in-A$ with margin $s$, and $r'<r$. Then
+        $-r'-s>-r-s$. Since $-r-s\notin A$, (C2) for $A$ gives
+        $-r'-s\notin A$; so $r'\in-A$.
+  \item (C3): let $r\in-A$ with margin $s$. The larger number $r+\frac s2$ is
+        in $-A$ with margin $\frac s2$, because
+        $-(r+\frac s2)-\frac s2=-r-s\notin A$. \qedhere
+\end{itemize}
 \end{proof}
 
 \begin{theorem}[Additive axioms]
@@ -361,29 +422,40 @@ $A<B$ implies $A+C<B+C$.
 
 \begin{proof}
 \emph{Commutativity and associativity} hold element by element, since they
-hold in $\Q$: $\{a+b\}=\{b+a\}$ and $\{(a+b)+c\}=\{a+(b+c)\}$.
+hold in $\Q$: $a+b=b+a$, so $A+B$ and $B+A$ have the same elements; and
+$(a+b)+c=a+(b+c)$, so $(A+B)+C$ and $A+(B+C)$ have the same elements.
 
-\emph{Zero.} If $a\in A$ and $r<0$, then $a+r<a$, so $a+r\in A$: $A+O\subseteq
-A$.
-Conversely, for $a\in A$ choose $a'\in A$ with $a'>a$ (C3); then
-$a=a'+(a-a')$ with $a-a'\in O$. So $A\subseteq A+O$.
+\emph{Zero.} If $a\in A$ and $r<0$, then $a+r<a$, so $a+r\in A$; hence
+$A+O\subseteq A$. Conversely, for $a\in A$ choose $a'\in A$ with $a'>a$ (C3);
+then $a=a'+(a-a')$ with $a-a'\in O$. So $A\subseteq A+O$.
 
 \emph{Negatives, $A+(-A)\subseteq O$.} Let $a\in A$ and $r\in-A$ with margin
-$s$:
-$-r-s\notin A$, so $a<-r-s$ (\cref{construction:lem:cut}(i)), that is
-$a+r<-s<0$.
+$s$, that is, $-r-s\notin A$. Then $a<-r-s$ (\cref{construction:lem:cut}(i)),
+that is, $a+r<-s<0$.
 
-\emph{Negatives, $O\subseteq A+(-A)$.} Let $p<0$ and $w=-\frac p2>0$. By
-\cref{construction:lem:cut}(ii) there are $a\in A$, $b\notin A$ with
-$b=a+w$. Let $r=-b-w$. Then $-r-w=b\notin A$, so $r\in-A$ with margin $w$, and
-$a+r=a-b-w=-2w=p$.
+\emph{Negatives, $O\subseteq A+(-A)$.} Let $p<0$; we write $p$ as $a+r$ with
+$a\in A$ and $r\in-A$. Half of $\abs p$ will serve as margin: put
+$w=-\frac p2>0$. By \cref{construction:lem:cut}(ii) there are $a\in A$ and
+$b\notin A$ with $b=a+w$. Let $r=-b-w$. Then $-r-w=b\notin A$, so $r\in-A$
+with margin $w$, and
+\[
+  a+r=a-b-w=-w-w=-2w=p .
+\]
+For instance, for $A=1^*$ and $p=-0.2$ we have $w=0.1$, and one can take
+$a=0.95$, $b=1.05$ and $r=-1.15$.
 
 \emph{Order.} Let $A<B$, that is, $A\subseteq B$ and $A\ne B$. Every
-$a+c$ with $a\in A$, $c\in C$ is also of the form $b+c$ with $b=a\in B$;
-so $A+C\subseteq B+C$. If we had $A+C=B+C$, adding
-$-C$ to both sides and using the laws just proved would give
-$A=A+O=A+(C+(-C))=(A+C)+(-C)=(B+C)+(-C)=B+(C+(-C))=B+O=B$, against
-$A\ne B$. So $A+C\subseteq B+C$ and $A+C\ne B+C$: $A+C<B+C$.
+$a+c$ with $a\in A$, $c\in C$ is also an element of $B+C$, since $a\in B$;
+so $A+C\subseteq B+C$.
+
+If we had $A+C=B+C$, adding $-C$ to both sides and using the laws just proved
+would give
+\begin{align*}
+  A&=A+O=A+(C+(-C))=(A+C)+(-C)\\
+  &=(B+C)+(-C)=B+(C+(-C))=B+O=B,
+\end{align*}
+against $A\ne B$. So $A+C\subseteq B+C$ and $A+C\ne B+C$; that is,
+$A+C<B+C$.
 \end{proof}
 
 % =====================================================================
@@ -417,18 +489,21 @@ below such a product.
 \end{lemma}
 
 \begin{proof}
-(i) If $A$ contains a rational $p>0$, then every $r\le0$ satisfies $r<p$, so
-$r\in A$ (C2); hence
-$O\subseteq A$, and $O\ne A$ because $0\in A\setminus O$. Conversely, if
-$O\subsetneq A$, take $a\in A\setminus O$,
-so $a\ge0$; by (C3) some $a'>a\ge0$ lies in $A$.
+(i) If $A$ contains a rational $p>0$, then every rational $r\le0$ satisfies
+$r<p$, so $r\in A$ (C2). Hence $O\subseteq A$, and $O\ne A$ because
+$0\in A\setminus O$.
+
+Conversely, if $O\subsetneq A$, take $a\in A\setminus O$, so $a\ge0$; by (C3)
+some $a'>a\ge0$ lies in $A$.
 
 (ii) If $A<O$, adding $-A$ to both sides (the order statement of
 \cref{construction:thm:addition}) gives
 $O=A+(-A)<O+(-A)=-A$. If $A>O$, that is $O<A$, adding $-A$ to both sides
-gives $-A=O+(-A)<A+(-A)=O$. The cut $-(-A)$ and the cut $A$ are both additive inverses of $-A$,
-and an additive inverse is
-unique (if $X+B=O=Y+B$, add $-B$ to both sides), so they are equal.
+gives $-A=O+(-A)<A+(-A)=O$.
+
+The cuts $-(-A)$ and $A$ are both additive inverses of $-A$. An additive
+inverse is unique: if $X+B=O=Y+B$, adding $-B$ to both sides gives $X=Y$.
+Therefore $-(-A)=A$.
 \end{proof}
 
 \begin{definition}[Product of cuts]
@@ -454,6 +529,15 @@ positive cut by
 \cref{construction:thm:multiplication}(i) below, whose proof uses only the first
 formula.
 
+For example, let $A=2^*$ and $B=3^*$. For positive $a<2$ and $b<3$ we have
+$ab<6$, so every element of $2^*3^*$ is less than $6$. The number $5.9$ is an
+element, because $5.9<1.99\cdot2.99=5.9501$. The equality $2^*3^*=6^*$ is
+proved, for all rationals, in \cref{construction:thm:exists}.
+
+To find the inverse of $A$, we shall need an element $a$ of $A$ and a rational
+$b$ outside $A$ whose \emph{quotient} $\frac ba$ is close to $1$, as the
+\emph{difference} $b-a$ was small in \cref{construction:lem:cut}(ii).
+
 \begin{lemma}[A multiplicative ladder]
 \label{construction:lem:ratio}
 Let $A$ be a positive cut and $\rho>1$ rational. There are $a\in A$ with $a>0$
@@ -461,20 +545,39 @@ and $b\notin A$ with $b=\rho a$.
 \end{lemma}
 
 \begin{proof}
-This is the ladder of \cref{construction:lem:cut}(ii), with rungs in
-geometric instead of arithmetic progression.
+This is the ladder of \cref{construction:lem:cut}(ii), but one passes from a
+rung to the next by multiplying by $\rho$ instead of adding $w$.
 
-Choose $a_0\in A$ with $a_0>0$ (\cref{construction:lem:signs}(i)) and
-$b_0\notin A$, and consider the rationals $a_0\rho^k$, $k=0,1,2,\dots$ By
-Bernoulli's inequality (\cref{real-numbers:lem:bernoulli}, valid in $\Q$,
-with $x=\rho-1>0$), $\rho^k\ge1+k(\rho-1)$. By
-\cref{construction:lem:Q-archimedean} there is $k\in\N$ with $k(\rho-1)>\frac{b_0}{a_0}$; then
-$a_0\rho^k\ge a_0+a_0k(\rho-1)>b_0$, so $a_0\rho^k\notin A$ (otherwise
-$b_0<a_0\rho^k$ would give $b_0\in A$ by (C2)). Let $k_0$ be the least $k$
-with $a_0\rho^k\notin A$ (well-ordering); $k_0\ge1$ since $a_0\in A$. Take
+\emph{Step 1: the ladder.} Choose $a_0\in A$ with $a_0>0$
+(\cref{construction:lem:signs}(i)) and $b_0\notin A$, and consider the
+rationals $a_0\rho^k$, $k=0,1,2,\dots$
+
+\emph{Step 2: the ladder leaves $A$.} By Bernoulli's inequality
+(\cref{real-numbers:lem:bernoulli}, valid in $\Q$, with $x=\rho-1>0$),
+$\rho^k\ge1+k(\rho-1)$. By \cref{construction:lem:Q-archimedean} there is
+$k\in\N$ with $k(\rho-1)>\frac{b_0}{a_0}$. Then
+\[
+  a_0\rho^k\ge a_0+a_0k(\rho-1)>a_0+b_0>b_0 ,
+\]
+so $a_0\rho^k\notin A$: otherwise $b_0<a_0\rho^k$ would give $b_0\in A$ by
+(C2).
+
+\emph{Step 3: the last rung in $A$.} Let $k_0$ be the least $k$ with
+$a_0\rho^k\notin A$ (well-ordering); $k_0\ge1$ since $a_0\in A$. Take
 $a=a_0\rho^{k_0-1}$ and $b=a_0\rho^{k_0}$: then $a\in A$, $a>0$,
 $b\notin A$ and $b=\rho a$.
 \end{proof}
+
+For example, for the cut $S$ of \cref{construction:ex:cuts}(ii), $\rho=1.1$
+and $a_0=1$, the rungs are $1$, $1.1$, $1.21$, $1.331$, $1.4641$, \dots{} As
+$1.331^2\approx1.77<2$ and $1.4641^2\approx2.14>2$, we find $a=1.331$ and
+$b=1.4641$.
+
+What should the inverse of a positive cut $A$ be? For $A=2^*$ we expect
+$\bigl(\frac12\bigr)^*$: a rational $p>0$ belongs to it when $p<\frac12$, that
+is, when $\frac1p>2$. In general, $p>0$ should belong to $A^{-1}$ when
+$\frac1p$ lies above $A$ with some room to spare, that is, when $\frac1p$ is
+larger than some $b\notin A$.
 
 \begin{theorem}[Multiplicative axioms]
 \label{construction:thm:multiplication}
@@ -490,12 +593,23 @@ For positive cuts $A,B,C$:
 \end{theorem}
 
 \begin{proof}
-(i) \emph{$AB$ is a cut.} It contains all $p\le0$ and the positive number
-$\frac{ab}2$ for any positive $a\in A$, $b\in B$; so it is non-empty and
-positive. Choose $a'\notin A$, $b'\notin B$; every positive $a\in A$, $b\in B$
-satisfies $a<a'$, $b<b'$, so $ab<a'b'$, and $a'b'\notin AB$. It is closed
-downwards by definition. If $p\in AB$, $p<ab$, then $\frac{p+ab}2\in AB$ is
-larger. \emph{Commutativity.} $AB=BA$ because $ab=ba$ in $\Q$: the two sets are
+(i) \emph{$AB$ is a positive cut.} Recall that, by
+\cref{construction:lem:signs}(i), $A$ and $B$ contain positive rationals.
+\begin{itemize}
+  \item (C1): for positive $a\in A$, $b\in B$, the positive number
+        $\frac{ab}2<ab$ is in $AB$; so $AB$ is not empty. Choose $a'\notin A$
+        and $b'\notin B$. All positive $a\in A$, $b\in B$ satisfy $a<a'$ and
+        $b<b'$, so $ab<a'b'$. Every element of $AB$ is thus smaller than
+        $a'b'$, and $a'b'\notin AB$.
+  \item (C2): if $p\in AB$, say $p<ab$, and $r<p$, then $r<ab$, so
+        $r\in AB$.
+  \item (C3): if $p\in AB$, say $p<ab$, then $\frac{p+ab}2$ is larger than
+        $p$ and smaller than $ab$, so it is a larger element of $AB$.
+\end{itemize}
+So $AB$ is a cut, and it is positive because it contains a positive
+rational.
+
+\emph{Commutativity.} $AB=BA$ because $ab=ba$ in $\Q$: the two sets are
 defined by the same condition.
 
 \emph{Associativity.} Let $T$ be the set of rationals $p$ such that
@@ -519,55 +633,83 @@ order, it says that $(BC)A$ is the set of rationals $p$ such that $p<bca$ for
 some positive $b\in B$, $c\in C$, $a\in A$; and this set is $T$, since
 $bca=abc$. By commutativity $A(BC)=(BC)A=T$. Therefore $(AB)C=A(BC)$.
 
-\emph{Unit.} If $p<ab$ with $a\in A$ and $0<b<1$, then $p<a$, so
-$p\in A$: $AI\subseteq A$. If $a\in A$, $a>0$, choose $a'\in A$ with $a'>a$;
-then
-$a<a'\cdot b$ with $b=\frac{a+a'}{2a'}<1$ (as $a<a'$) and $a'b=\frac{a+a'}2>a$;
-so
-$a\in AI$. Every rational $\le0$ is in the positive cut $AI$ as well
-(\cref{construction:lem:signs}(i)); hence $A\subseteq AI$.
+\emph{Unit, $AI\subseteq A$.} Let $p\in AI$: $p<ab$ with positive $a\in A$ and
+$0<b<1$. Then $p<ab<a$, so $p\in A$ by (C2).
 
-(ii) \emph{$A^{-1}$ is a positive cut.} It contains $0$ and also a positive
-rational: for $b\notin A$ (so $b>0$, as $A$ contains every rational
-$\le0$), $p=\frac1{2b}$ satisfies $b<\frac1p=2b$. It misses
-$p=\frac1a$ for any positive $a\in A$: a rational $b$ with $b<\frac1p=a$
-lies in $A$ by (C2), so no $b\notin A$ has $b<\frac1p$. Closed downwards:
-if $0<p'<p$ and $b<\frac1p$, then $b<\frac1{p'}$, and all rationals $\le0$
-are in the set. No largest element: a $p\le0$ is not the largest, since the
-set has positive elements; and if $p>0$ and
-$b<\frac1p$, the rational $p'$ with $\frac1{p'}=\frac{b+\frac1p}2$ satisfies
-$p'>p$ and $b<\frac1{p'}$.
+\emph{Unit, $A\subseteq AI$.} Every rational $\le0$ is in the positive cut
+$AI$ (\cref{construction:lem:signs}(i)). Let $a\in A$ with $a>0$, and choose
+$a'\in A$ with $a'>a$ (C3). Put $b=\frac{a+a'}{2a'}$. Then $0<b<1$, because
+$a+a'<2a'$, and
+\[
+  a'b=\frac{a+a'}2>a .
+\]
+So $a<a'b$ with positive $a'\in A$, $b\in I$; that is, $a\in AI$.
 
-\emph{$AA^{-1}\subseteq I$.} Let $a\in A$, $p\in A^{-1}$ be positive, with
-$b\notin A$, $b<\frac1p$. Then $a<b<\frac1p$, so $ap<1$; every element of
-$AA^{-1}$ is below such a product, hence below $1$.
+(ii) \emph{$A^{-1}$ is a positive cut.} A rational $b\notin A$ is positive,
+because $A$ contains every rational $\le0$.
+\begin{itemize}
+  \item (C1), and positivity: for $b\notin A$, the number $p=\frac1{2b}>0$
+        satisfies $b<2b=\frac1p$, so $p\in A^{-1}$. For a positive $a\in A$,
+        the number $p=\frac1a$ is not in $A^{-1}$: a rational
+        $b<\frac1p=a$ lies in $A$ by (C2).
+  \item (C2): let $p\in A^{-1}$ and $p'<p$. If $p'\le0$, then
+        $p'\in A^{-1}$. If $0<p'<p$ and $b\notin A$ satisfies $b<\frac1p$,
+        then $b<\frac1p<\frac1{p'}$, so $p'\in A^{-1}$.
+  \item (C3): a $p\le0$ is not the largest element, since the set has
+        positive elements. Let $p\in A^{-1}$ be positive, with $b\notin A$ and
+        $b<\frac1p$. Let $m=\frac12\bigl(b+\frac1p\bigr)$, so that
+        $b<m<\frac1p$, and $p'=\frac1m$. Then $\frac1{p'}=m>b$, so
+        $p'\in A^{-1}$; and $\frac1{p'}<\frac1p$, so $p'>p$.
+\end{itemize}
 
-\emph{$I\subseteq AA^{-1}$.} Elements $q\le0$ are in every positive product.
-Let $0<q<1$. Choose a rational $\rho>1$ with $\rho^2<\frac1q$ (for instance
-$\rho=1+\frac t3$ if $t=\frac1q-1<3$, and $\rho=\frac32$ otherwise; in the first
-case $\rho^2=1+\frac{2t}3+\frac{t^2}9<1+t$). By \cref{construction:lem:ratio}
-take $a\in A$, $a>0$, and $b=\rho a\notin A$. Let $p=\frac1{\rho b}$; then
-$b<\rho b=\frac1p$, so $p\in A^{-1}$, and $ap=\frac
-a{\rho^2a}=\frac1{\rho^2}>q$.
+\emph{$AA^{-1}\subseteq I$.} Let $a\in A$ and $p\in A^{-1}$ be positive, with
+$b\notin A$, $b<\frac1p$. Then $a<b<\frac1p$
+(\cref{construction:lem:cut}(i)), so $ap<1$. Every element of $AA^{-1}$ is
+smaller than such a product, hence smaller than $1$.
+
+\emph{$I\subseteq AA^{-1}$.} Elements $q\le0$ are in the positive cut
+$AA^{-1}$. Let $0<q<1$. We need positive $a\in A$ and $p\in A^{-1}$ with
+$ap>q$.
+
+First, there is a rational $\rho>1$ with $\rho^2<\frac1q$. Let
+$t=\min\bigl(1,\frac1q-1\bigr)>0$ and $\rho=1+\frac t3$. As $t^2\le t$,
+\[
+  \rho^2=1+\frac{2t}3+\frac{t^2}9\le1+\frac{7t}9<1+t\le\frac1q .
+\]
+
+By \cref{construction:lem:ratio} there are $a\in A$, $a>0$, and $b\notin A$
+with $b=\rho a$. Let $p=\frac1{\rho b}$. Then $b<\rho b=\frac1p$, so
+$p\in A^{-1}$; and
+\[
+  ap=\frac a{\rho b}=\frac a{\rho^2a}=\frac1{\rho^2}>q .
+\]
 So $q\in AA^{-1}$.
 
-(iii) \emph{$A(B+C)\subseteq AB+AC$.} Let $p<a(b+c)$ with $a\in A$, $b+c\in B+C$
-positive. We may take $b,c>0$: $B$ and $C$ contain positive rationals, and
-replacing $b$ or $c$ by a larger element of $B$ or $C$ only increases
-$a(b+c)$. Put $\delta=ab+ac-p>0$; then
-$p=(ab-\frac\delta2)+(ac-\frac\delta2)$ with $ab-\frac\delta2\in AB$ and
-$ac-\frac\delta2\in AC$.
+(iii) \emph{$A(B+C)\subseteq AB+AC$.} Let $p\in A(B+C)$: $p<a(b+c)$ with
+$a\in A$, $b\in B$, $c\in C$, $a>0$ and $b+c>0$. We may take $b,c>0$: if, for
+instance, $b\le0$, we replace $b$ by a positive element of $B$, and
+$a(b+c)$ only increases.
 
-\emph{$AB+AC\subseteq A(B+C)$.} Let $x<a_1b$ and $y<a_2c$ with positive
-$a_1,a_2\in A$, $b\in B$, $c\in C$. With $a=\max(a_1,a_2)\in A$,
-$x+y<ab+ac=a(b+c)$, and $b+c\in B+C$ is positive; so $x+y\in A(B+C)$.
+Put $\delta=ab+ac-p>0$. Then
+\[
+  p=\Bigl(ab-\frac\delta2\Bigr)+\Bigl(ac-\frac\delta2\Bigr),
+\]
+with $ab-\frac\delta2\in AB$ and $ac-\frac\delta2\in AC$. So $p\in AB+AC$.
+
+\emph{$AB+AC\subseteq A(B+C)$.} Let $x\in AB$ and $y\in AC$: $x<a_1b$ and
+$y<a_2c$ with positive $a_1,a_2\in A$, $b\in B$, $c\in C$. Let
+$a=\max(a_1,a_2)\in A$. Then
+\[
+  x+y<a_1b+a_2c\le ab+ac=a(b+c),
+\]
+and $b+c\in B+C$ is positive; so $x+y\in A(B+C)$.
 \end{proof}
 
-As an example of the inverse, let $A=2^*=\{a\in\Q:a<2\}$. A rational $p>0$
+With $A=2^*$, the formula of (ii) gives what we expected. A rational $p>0$
 belongs to $A^{-1}$ when some $b\ge2$ satisfies $b<\frac1p$, that is, when
-$\frac1p>2$, that is, when $p<\frac12$. So $A^{-1}=(\frac12)^*$, as it should
-be. With $b\le\frac1p$ in place of $b<\frac1p$, the set would contain
-$p=\frac12$ as its largest element, against (C3).
+$\frac1p>2$, that is, when $p<\frac12$. So $A^{-1}=(\frac12)^*$. With
+$b\le\frac1p$ in place of $b<\frac1p$, the set would contain $p=\frac12$ as
+its largest element, against (C3).
 
 It remains to pass from positive cuts to all cuts.
 
@@ -578,30 +720,41 @@ $A\ne O$ has an inverse. If $A<B$ and $C>O$, then $AC<BC$.
 \end{proposition}
 
 \begin{proof}
+Each cut is a sign times a positive cut, its absolute value. All the laws
+except distributivity (Steps~5 and~6) then follow from the laws for positive
+cuts, because the signs multiply separately.
+
 \emph{Step 1: sign notation.} Write $\eps(A)=1,0,-1$ according as
-$A>O$, $A=O$, $A<O$, and for $\eps\in\{1,-1\}$ and a cut $X$ write $\eps X$
-for $X$ or $-X$. By \cref{construction:lem:signs}, for $A\ne O$,
-$A=\eps(A)\abs A$, $\abs{-A}=\abs A$ and
-$\eps(-A)=-\eps(A)$, and the definition of the product reads
+$A>O$, $A=O$, $A<O$. For a cut $X$, $1X$ stands for $X$ and $(-1)X$ for $-X$.
+By \cref{construction:lem:signs}, for $A\ne O$,
+\[
+  A=\eps(A)\abs A,\qquad \abs{-A}=\abs A,\qquad \eps(-A)=-\eps(A).
+\]
+The definition of the product reads
 \[
   AB=\eps(A)\eps(B)\,\bigl(\abs A\abs B\bigr)\qquad(A,B\ne O),
 \]
-with $AB=O$ if $A=O$ or $B=O$. In particular $\abs{AB}=\abs A\abs B$ and
-$\eps(AB)=\eps(A)\eps(B)$, because $\abs A\abs B>O$ by
-\cref{construction:thm:multiplication}(i).
+with $AB=O$ if $A=O$ or $B=O$. The cut $\abs A\abs B$ is positive by
+\cref{construction:thm:multiplication}(i); therefore $\abs{AB}=\abs A\abs B$
+and $\eps(AB)=\eps(A)\eps(B)$.
 
-\emph{Step 2: commutativity, unit, and a sign rule.}
-$AB=\eps(A)\eps(B)(\abs A\abs B)=\eps(B)\eps(A)(\abs B\abs A)=BA$.
-$AI=\eps(A)(\abs AI)=\eps(A)\abs A=A$, since $I>O$. And
-$(-A)B=\eps(-A)\eps(B)(\abs A\abs B)=-(AB)$; by commutativity also
-$A(-B)=-(AB)$. (When a factor is $O$, both sides are $O$ in all these
-equalities; note that $-O=O$, because $O+O=O$.)
+\emph{Step 2: commutativity, unit, and a sign rule.} Let $A,B\ne O$. By
+\cref{construction:thm:multiplication}(i), and since $I>O$,
+\begin{align*}
+  AB&=\eps(A)\eps(B)(\abs A\abs B)=\eps(B)\eps(A)(\abs B\abs A)=BA,\\
+  AI&=\eps(A)(\abs AI)=\eps(A)\abs A=A,\\
+  (-A)B&=\eps(-A)\eps(B)(\abs A\abs B)=-\eps(A)\eps(B)(\abs A\abs B)=-(AB).
+\end{align*}
+By commutativity also $A(-B)=-(AB)$. When a factor is $O$, both sides are $O$
+in all these equalities; note that $-O=O$, because $O+O=O$.
 
 \emph{Step 3: associativity.} If a factor is $O$, both sides are $O$.
 Otherwise, by Step~1,
-$(AB)C=\eps(A)\eps(B)\eps(C)\bigl((\abs A\abs B)\abs C\bigr)$ and
-$A(BC)=\eps(A)\eps(B)\eps(C)\bigl(\abs A(\abs B\abs C)\bigr)$, which agree by
-associativity for positive cuts.
+\begin{align*}
+  (AB)C&=\eps(A)\eps(B)\eps(C)\bigl((\abs A\abs B)\abs C\bigr),\\
+  A(BC)&=\eps(A)\eps(B)\eps(C)\bigl(\abs A(\abs B\abs C)\bigr),
+\end{align*}
+and the two right-hand sides are equal by associativity for positive cuts.
 
 \emph{Step 4: inverses.} For $A\ne O$ put $A^{-1}=\eps(A)\abs A^{-1}$, with
 $\abs A^{-1}$ given by \cref{construction:thm:multiplication}(ii).
@@ -612,27 +765,47 @@ $B,C$. If $C=O$, both sides are $AB$, and if $B=O$, both sides are $AC$; so
 let $B,C\ne O$.
 \begin{itemize}
   \item $B,C>O$: this is \cref{construction:thm:multiplication}(iii).
-  \item $B,C<O$: the cuts $B'=-B$, $C'=-C$ are positive and
-        $-(B'+C')=B+C$, because, by commutativity and associativity,
-        $(B'+C')+(B+C)=(B'+B)+(C'+C)=O+O=O$ and additive inverses are
-        unique. By Step~2 and the previous case,
-        $A(B+C)=-(A(B'+C'))=-(AB'+AC')=(-AB')+(-AC')=AB+AC$.
-  \item $B>O>C$ (the case $C>O>B$ is symmetric). Let $D=B+C$. If $D\ge O$,
-        then $B=D+(-C)$ with $D\ge O$ and $-C>O$, so by the cases already
-        treated $AB=AD+A(-C)=AD-AC$, and adding
-        $AC$ gives $AD=AB+AC$. If $D<O$, then $-C=(-D)+B$ with $-D,B>O$, so
-        $-AC=-AD+AB$, and adding $AD+AC$ gives $AD=AB+AC$.
+  \item $B,C<O$: we first note that $-(X+Y)=(-X)+(-Y)$ for all cuts $X,Y$,
+        because
+        \[
+          (X+Y)+\bigl((-X)+(-Y)\bigr)=\bigl(X+(-X)\bigr)+\bigl(Y+(-Y)\bigr)
+          =O+O=O
+        \]
+        and additive inverses are unique. Now $-B$ and $-C$ are positive. By
+        Step~2 and the previous case,
+        \begin{align*}
+          A(B+C)&=-\bigl(A(-(B+C))\bigr)=-\bigl(A((-B)+(-C))\bigr)\\
+          &=-\bigl(A(-B)+A(-C)\bigr)=-\bigl(-(AB)+(-(AC))\bigr)=AB+AC .
+        \end{align*}
+  \item $B>O>C$: let $D=B+C$; we show $AD=AB+AC$. The idea is to write one of
+        $B$, $-C$ as a sum of cuts $\ge O$.
+
+        If $D\ge O$, then $B=D+(-C)$ with $D\ge O$ and $-C>O$. By the cases
+        already treated (one term $O$, or both positive),
+        $AB=AD+A(-C)=AD+(-(AC))$. Adding $AC$ gives $AB+AC=AD$.
+
+        If $D<O$, then $-C=(-D)+B$ with $-D>O$ and $B>O$. By the first case,
+        $A(-C)=A(-D)+AB$, that is, $-(AC)=-(AD)+AB$. Adding $AD+AC$ gives
+        $AD=AB+AC$.
+  \item $C>O>B$: by commutativity of the addition and the preceding case, with
+        $B$ and $C$ exchanged, $A(B+C)=A(C+B)=AC+AB=AB+AC$.
 \end{itemize}
 
 \emph{Step 6: all $A$.} For $A=O$ both sides are $O$. For $A<O$, apply Step~5
 to $-A>O$ and use Step~2:
-$A(B+C)=-\bigl((-A)(B+C)\bigr)=-\bigl((-A)B+(-A)C\bigr)=-(-AB-AC)=AB+AC$.
+\begin{align*}
+  A(B+C)&=-\bigl((-A)(B+C)\bigr)=-\bigl((-A)B+(-A)C\bigr)\\
+  &=-\bigl(-(AB)+(-(AC))\bigr)=AB+AC .
+\end{align*}
 
-\emph{Step 7: order.} Let $A<B$ and $C>O$. Adding $-A$ gives
-$O<B-A$ (\cref{construction:thm:addition}), so $(B-A)C>O$ by
-\cref{construction:thm:multiplication}(i). By Steps~2 and~6,
-$(B-A)C=BC-AC$; adding $AC$ to $BC-AC>O$ gives $BC>AC$.
+\emph{Step 7: order.} Let $A<B$ and $C>O$, and write $B-A$ for $B+(-A)$.
+Adding $-A$ to $A<B$ gives $O<B-A$ (\cref{construction:thm:addition}), so
+$(B-A)C>O$ by \cref{construction:thm:multiplication}(i). By commutativity and
+Steps~2, 5 and~6, $(B-A)C=BC-AC$. Adding $AC$ to $BC-AC>O$ gives $BC>AC$.
 \end{proof}
+
+All the parts are now ready: the theorem that this chapter was written for
+puts them together.
 
 \begin{theorem}[The real numbers exist]
 \label{construction:thm:exists}
@@ -642,13 +815,14 @@ preserves sums, products and order.
 \end{theorem}
 
 \begin{proof}
-The field and order axioms are
-\cref{construction:thm:addition,%
-construction:thm:multiplication,%
-construction:prop:signs}
-with \cref{construction:prop:total}, and completeness is
-\cref{construction:thm:complete}; the cuts $O=0^*$ and $I=1^*$ are distinct,
-since $0\in I\setminus O$. It remains to study the map $q\mapsto q^*$.
+\emph{Complete ordered field.} The axioms (F1)--(F5) are
+\cref{construction:thm:addition,construction:prop:signs}; the cuts $O=0^*$ and
+$I=1^*$ are distinct, since $0\in I\setminus O$. The axioms (O1) and (O2) are
+\cref{construction:prop:total}, (O3) is in \cref{construction:thm:addition}
+and (O4) in \cref{construction:prop:signs}. Completeness is
+\cref{construction:thm:complete}.
+
+It remains to study the map $q\mapsto q^*$.
 
 \emph{Order.} If $p<q$, then $p^*\subseteq q^*$, and the rational $p$ is in
 $q^*$ but not in $p^*$; so $p^*<q^*$. Therefore the map preserves the order,
@@ -659,22 +833,30 @@ $<p+q$. Conversely, if $r<p+q$, then
 $r=(p-\frac\delta2)+(q-\frac\delta2)$ with $\delta=p+q-r>0$, so
 $r\in p^*+q^*$. Hence $(p+q)^*=p^*+q^*$.
 
-\emph{Negatives.} $r\in-(q^*)$ iff $-r-s\ge q$ for some rational $s>0$, iff
-$r<-q$ (given $r<-q$, take
-$s=-q-r$). So $-(q^*)=(-q)^*$.
+\emph{Negatives.} $r\in-(q^*)$ iff $-r-s\ge q$ for some rational $s>0$. This
+implies $r\le-q-s<-q$; conversely, if $r<-q$, then $s=-q-r>0$ satisfies
+$-r-s=q$. So $-(q^*)=(-q)^*$.
 
-\emph{Products.} Let $p,q>0$. An element of $p^*q^*$ is below some $ab$ with
-$0<a<p$, $0<b<q$, hence below
-$pq$. Conversely, let $x<pq$; if $x\le0$ then $x\in p^*q^*$. If $0<x<pq$, put
-$u=\frac x{pq}\in(0,1)$ and
-$\lambda=\frac{1+u}2$; then $\lambda<1$ and $\lambda^2-u=\frac{(1-u)^2}4>0$, so
-$a=\lambda p\in p^*$, $b=\lambda q\in q^*$ are
-positive and $x=upq<\lambda^2pq=ab$. So $(pq)^*=p^*q^*$. For other signs,
-$\abs{q^*}=\abs q^*$ by the
-negatives, and the rule of signs gives the general case; for instance, if
-$p<0<q$,
-$p^*q^*=-\bigl((-p)^*q^*\bigr)=-\bigl((-pq)^*\bigr)=(pq)^*$; and $0^*=O$ makes
-products with $0$ agree.
+\emph{Products of positive rationals.} Let $p,q>0$. An element of $p^*q^*$ is
+smaller than some $ab$ with $0<a<p$, $0<b<q$, hence smaller than $pq$. So
+$p^*q^*\subseteq(pq)^*$.
+
+Conversely, let $x<pq$. If $x\le0$, then $x\in p^*q^*$, which is a positive
+cut. If $0<x<pq$, we shrink both factors by the same $\lambda<1$. Put
+$u=\frac x{pq}\in(0,1)$ and $\lambda=\frac{1+u}2$. Then $\lambda<1$ and
+\[
+  \lambda^2-u=\frac{1+2u+u^2-4u}4=\frac{(1-u)^2}4>0 .
+\]
+So $a=\lambda p\in p^*$ and $b=\lambda q\in q^*$ are positive, and
+$x=upq<\lambda^2pq=ab$; that is, $x\in p^*q^*$. Therefore $(pq)^*=p^*q^*$.
+
+\emph{Products, other signs.} We use the sign rule of Step~2 of the proof of
+\cref{construction:prop:signs} and $-(q^*)=(-q)^*$. If $p<0<q$, then
+\[
+  p^*q^*=-\bigl((-p)^*q^*\bigr)=-\bigl((-pq)^*\bigr)=(pq)^*,
+\]
+and the case $q<0<p$ follows by commutativity. If $p,q<0$, then
+$p^*q^*=(-p)^*(-q)^*=(pq)^*$. If $p=0$ or $q=0$, both sides are $O=0^*$.
 \end{proof}
 
 From now on we identify $q$ with $q^*$, so that $\Q\subseteq\R$. This agrees
@@ -708,53 +890,100 @@ map $\Q\to F$ that preserves sums, products and order.
 \end{lemma}
 
 \begin{proof}
-\emph{Step 1: $\N$.} By induction on $n$: $(m+n)_F=m_F+n_F$ (as
-$(m+n+1)_F=(m+n)_F+1$) and
-$(mn)_F=m_Fn_F$ (as $(m(n+1))_F=(mn+m)_F=m_Fn_F+m_F$); and $n_F>0$ (as $1>0$ in
-$F$). If $m<n$ then
-$n-m\in\N$ (\cref{real-numbers:lem:naturals}), so $n_F=m_F+(n-m)_F>m_F$.
+We prove the claims first for natural numbers, then for integers, then for
+fractions.
 
-\emph{Step 2: $\Z$.} For $a,b\in\Z$, $(a+b)_F=a_F+b_F$ and $(ab)_F=a_Fb_F$. When
-$a,b\in\N$ this is
-Step~1; when one of them is $0$, both sides of the first formula are the
-image of the other one, and both sides of the second are $0$. For the other cases let
-$a,c\in\N$. Mixed signs: if $a>c$, Step~1 gives $(a-c)_F+c_F=a_F$, so
-$(a+(-c))_F=(a-c)_F=a_F-c_F=a_F+(-c)_F$; if $a=c$, both sides are $0$; if
-$a<c$, then $(a+(-c))_F=-(c-a)_F=-(c_F-a_F)=a_F+(-c)_F$. Two negatives:
-$((-a)+(-c))_F=-(a+c)_F=-a_F-c_F=(-a)_F+(-c)_F$. Products:
-$((-a)c)_F=-(ac)_F=(-a_F)c_F=(-a)_Fc_F$ and
-$((-a)(-c))_F=(ac)_F=a_Fc_F=(-a_F)(-c_F)$, by the sign rules of
-\cref{real-numbers:prop:algebra}.
-Also $a<b$ implies $a_F<b_F$, since $b-a\in\N$ and $b_F-a_F=(b-a)_F>0$.
+\emph{Step 1: $\N$.} Let $m\in\N$ be fixed. By induction on $n$,
+\begin{align*}
+  (m+(n+1))_F&=((m+n)+1)_F=(m+n)_F+1=m_F+n_F+1=m_F+(n+1)_F,\\
+  (m(n+1))_F&=(mn+m)_F=(mn)_F+m_F=m_Fn_F+m_F=m_F(n+1)_F ;
+\end{align*}
+for $n=1$ the two formulas are the definition of $(m+1)_F$ and
+$m_F=m_F\cdot1$. Moreover $n_F>0$ by induction, as $1>0$ in $F$. If $m<n$,
+then $n-m\in\N$ (\cref{real-numbers:lem:naturals}), so
+$n_F=m_F+(n-m)_F>m_F$.
 
-\emph{Step 3: $\Q$.} For $m,p\in\Z$, $n,q\in\N$ we have $\frac mn=\frac pq$ iff
-$mq=np$, iff $m_Fq_F=n_Fp_F$
-(Step~2, and injectivity on $\Z$, which follows from order), iff
-$\frac{m_F}{n_F}=\frac{p_F}{q_F}$; so the map is well
-defined.
+\emph{Step 2: sums in $\Z$.} We show $(a+b)_F=a_F+b_F$ for $a,b\in\Z$. For
+$a,b\in\N$ this is Step~1; if one of them is $0$, both sides are the image of
+the other one. Let $a,c\in\N$; the remaining cases are $a+(-c)$ and
+$(-a)+(-c)$.
+\begin{itemize}
+  \item If $a>c$, Step~1 gives $(a-c)_F+c_F=a_F$, so
+        $(a+(-c))_F=(a-c)_F=a_F-c_F=a_F+(-c)_F$.
+  \item If $a=c$, both $(a+(-c))_F$ and $a_F+(-c)_F$ are $0$.
+  \item If $a<c$, then
+        $(a+(-c))_F=-(c-a)_F=-(c_F-a_F)=a_F+(-c)_F$.
+  \item $((-a)+(-c))_F=-(a+c)_F=-a_F-c_F=(-a)_F+(-c)_F$.
+\end{itemize}
 
-Sums and products: $\frac mn+\frac pq=\frac{mq+np}{nq}$ is sent to
-$\frac{m_Fq_F+n_Fp_F}{n_Fq_F}
-=\frac{m_F}{n_F}+\frac{p_F}{q_F}$, and
-$\frac mn\cdot\frac pq=\frac{mp}{nq}$ is sent to
-$\frac{m_Fp_F}{n_Fq_F}=\frac{m_F}{n_F}\cdot\frac{p_F}{q_F}$.
+\emph{Step 3: products and order in $\Z$.} If $a=0$ or $b=0$, both sides of
+$(ab)_F=a_Fb_F$ are $0$; for $a,b\in\N$ this is Step~1. For $a,c\in\N$, by the
+sign rules of \cref{real-numbers:prop:algebra},
+\begin{align*}
+  ((-a)c)_F&=-(ac)_F=-(a_Fc_F)=(-a_F)c_F=(-a)_Fc_F,\\
+  ((-a)(-c))_F&=(ac)_F=a_Fc_F=(-a_F)(-c_F)=(-a)_F(-c)_F .
+\end{align*}
+If $a<b$ in $\Z$, then $b-a\in\N$, and $b_F-a_F=(b-a)_F>0$ by Steps~1 and~2;
+so $a_F<b_F$. In particular the map is injective on $\Z$.
 
-Order:
-$\frac mn<\frac pq$ iff $mq<np$ iff
-$m_Fq_F<n_Fp_F$ iff $\frac{m_F}{n_F}<\frac{p_F}{q_F}$, because $n_F,q_F>0$. A map
-that preserves the strict order is injective, because of two different
-rationals one is smaller.
+\emph{Step 4: $\Q$, the map is well defined.} For $m,p\in\Z$ and $n,q\in\N$,
+by Step~3,
+\[
+  \frac mn=\frac pq\iff mq=np\iff m_Fq_F=n_Fp_F
+  \iff\frac{m_F}{n_F}=\frac{p_F}{q_F} ;
+\]
+so the image does not depend on how the rational number is written.
+
+\emph{Step 5: $\Q$, sums, products and order.} The sum
+$\frac mn+\frac pq=\frac{mq+np}{nq}$ and the product
+$\frac mn\cdot\frac pq=\frac{mp}{nq}$ are sent to
+\[
+  \frac{m_Fq_F+n_Fp_F}{n_Fq_F}=\frac{m_F}{n_F}+\frac{p_F}{q_F}
+  \qquad\text{and}\qquad
+  \frac{m_Fp_F}{n_Fq_F}=\frac{m_F}{n_F}\cdot\frac{p_F}{q_F} .
+\]
+For the order, since $n_F,q_F>0$,
+\[
+  \frac mn<\frac pq\iff mq<np\iff m_Fq_F<n_Fp_F
+  \iff\frac{m_F}{n_F}<\frac{p_F}{q_F} .
+\]
+Of two different rationals one is smaller, and so its image is smaller; hence
+the map is injective.
 \end{proof}
 
-The proof of \cref{real-numbers:thm:archimedes} and the proof of
-\cref{real-numbers:thm:density} for rationals use only the axioms of a
-complete ordered field, so they hold in any complete ordered field $F$, for its natural numbers and rationals in the sense of
-\cref{real-numbers:def:natural}. These are the $n_F$ and the $q_F$: the set
-$\{n_F:n\in\N\}$ contains $1$ and is closed under $x\mapsto x+1$, so it is
-inductive, and by induction on $n$ each $n_F$ lies in every inductive subset
-of $F$; so it is the intersection of the inductive subsets. Hence the
-rationals $q_F$ are dense in $F$, and $F$ is Archimedean with respect to the
-$n_F$.
+For example, in the field $\R$ of cuts, $2_{\R}=I+I=2^*$, and in general
+$q_{\R}=q^*$. The next lemma transfers two results of \cref{ch:real-numbers}
+to $F$.
+
+\begin{lemma}[The rationals of a complete ordered field]
+\label{construction:lem:copy-dense}
+Let $F$ be an ordered field.
+\begin{enumerate}
+  \item The natural numbers of $F$ in the sense of
+        \cref{real-numbers:def:natural} are the $n_F$ with $n\in\N$, and its
+        rationals are the $q_F$ with $q\in\Q$.
+  \item If $F$ is complete, then for every $x\in F$ there is $n\in\N$ with
+        $n_F>x$, and for all $x<y$ in $F$ there is $q\in\Q$ with $x<q_F<y$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The set $\{n_F:n\in\N\}$ contains $1$ and is closed under $x\mapsto x+1$,
+because $n_F+1=(n+1)_F$; so it is inductive. By induction on $n$, each $n_F$
+lies in every inductive subset of $F$. Therefore $\{n_F:n\in\N\}$ is the
+intersection of all inductive subsets of $F$, that is, the set of the natural
+numbers of $F$. Its integers are then the $m_F$ with $m\in\Z$, and its
+rationals the quotients $\frac{m_F}{n_F}=q_F$ with $q=\frac mn$.
+
+(ii) The proof of \cref{real-numbers:thm:archimedes}, and the proof of
+\cref{real-numbers:thm:density} for rationals, use only the axioms of a
+complete ordered field. So the two results hold in $F$, for the natural
+numbers and the rationals of $F$; by (i), these are the $n_F$ and the $q_F$.
+\end{proof}
+
+Now let $x$ be an element of a complete ordered field $F$. The rationals $q$
+with $q_F<x$ form a cut, and this cut is the real number that corresponds to
+$x$.
 
 \needspace{21\baselineskip}
 \begin{theorem}[Uniqueness of $\R$]
@@ -788,51 +1017,72 @@ rationals $q$ whose copies $q_F$ (blue dots) lie below $x$.}
 \end{figure}
 
 \begin{proof}
-\emph{Step 1: $\psi(x)$ is a cut.} By the Archimedean property in $F$, some
-integers $m$ satisfy $m_F<x$ and some $n$ satisfy $n_F>x$; so $\psi(x)$ is
-neither empty nor all of $\Q$. It is closed downwards since $q\mapsto q_F$ is
-order-preserving. It has no largest element: if $q_F<x$, density gives a
-rational $q'$ with $q_F<q'_F<x$.
+Steps~1 to~3 show that $\psi$ is a bijection that preserves the order,
+Steps~4 and~5 that $\psi$ preserves sums and products, Step~6 that there is no
+other isomorphism. ``Density'' means \cref{construction:lem:copy-dense}(ii):
+between two elements of $F$ there is some $q_F$.
 
-\emph{Step 2: $\psi$ preserves order, hence is injective.} If $x<y$ in $F$,
-density gives $q$ with $x<q_F<y$, so $q\in\psi(y)\setminus\psi(x)$; and
-$\psi(x)\subseteq\psi(y)$, since $p_F<x$ implies $p_F<y$. So $\psi(x)<\psi(y)$. Conversely, if
-$\psi(x)<\psi(y)$, then $x=y$ and $y<x$ are excluded (they would give
-$\psi(x)=\psi(y)$ or $\psi(y)<\psi(x)$), so $x<y$ by trichotomy.
+\emph{Step 1: $\psi(x)$ is a cut.}
+\begin{itemize}
+  \item (C1): by \cref{construction:lem:copy-dense}(ii) there is $n\in\N$ with
+        $n_F>x$, so $n\notin\psi(x)$; and there is $k\in\N$ with $k_F>-x$, so
+        $(-k)_F<x$ and $-k\in\psi(x)$.
+  \item (C2): if $q_F<x$ and $r<q$, then $r_F<q_F<x$, because $q\mapsto q_F$
+        preserves the order.
+  \item (C3): if $q_F<x$, density gives a rational $q'$ with $q_F<q'_F<x$; so
+        $q'\in\psi(x)$ and $q'>q$.
+\end{itemize}
+
+\emph{Step 2: $\psi$ preserves order, hence is injective.} Let $x<y$ in $F$.
+Then $\psi(x)\subseteq\psi(y)$, since $p_F<x$ implies $p_F<y$. Density gives
+$q$ with $x<q_F<y$, so $q\in\psi(y)\setminus\psi(x)$. Hence
+$\psi(x)<\psi(y)$.
+
+Conversely, if $\psi(x)<\psi(y)$, then $x=y$ and $y<x$ are excluded (they
+would give $\psi(x)=\psi(y)$ or $\psi(y)<\psi(x)$), so $x<y$ by trichotomy.
 
 \emph{Step 3: $\psi$ is onto.} Let $A$ be a cut. The set $\{a_F: a\in A\}$ is
-non-empty and bounded above in $F$ by $b_F$ for any $b\notin A$; let $x$ be its
-supremum in $F$. If $q\in A$, choose $a\in A$ with $a>q$; then
-$q_F<a_F\le x$, so $q\in\psi(x)$. If $q\in\psi(x)$, then $q_F<x$, so $q_F$ is
-not
-an upper bound, and $q_F<a_F$ for some $a\in A$; hence $q<a$ and $q\in A$. So
-$\psi(x)=A$.
+non-empty and bounded above in $F$ by $b_F$ for any $b\notin A$. As $F$ is
+complete, this set has a supremum $x$ in $F$. We show $\psi(x)=A$.
+\begin{itemize}
+  \item If $q\in A$, choose $a\in A$ with $a>q$ (C3); then $q_F<a_F\le x$, so
+        $q\in\psi(x)$.
+  \item If $q\in\psi(x)$, then $q_F<x$, so $q_F$ is not an upper bound of
+        $\{a_F:a\in A\}$, and $q_F<a_F$ for some $a\in A$; hence $q<a$ and
+        $q\in A$.
+\end{itemize}
 
-\emph{Step 4: sums.} If $q_F<x$ and $r_F<y$, then $(q+r)_F<x+y$: so
-$\psi(x)+\psi(y)\subseteq\psi(x+y)$. Conversely, let $p_F<x+y$. Then
-$p_F-y<x$, and density gives $q$ with $p_F-y<q_F<x$. Put $r=p-q$; then
-$r_F=p_F-q_F<y$. So $p=q+r$ with $q\in\psi(x)$, $r\in\psi(y)$.
+\emph{Step 4: sums.} If $q\in\psi(x)$ and $r\in\psi(y)$, then $q_F<x$ and
+$r_F<y$, so $(q+r)_F=q_F+r_F<x+y$. Hence
+$\psi(x)+\psi(y)\subseteq\psi(x+y)$.
 
-\emph{Step 5: products.} First, $\psi(0)=\{q:q_F<0\}=\{q:q<0\}=O$, so by Step~2,
-$\psi(x)>O$ when
-$x>0$. Let $x,y>0$.
+Conversely, let $p\in\psi(x+y)$, that is, $p_F<x+y$. Then $p_F-y<x$, and
+density gives $q$ with $p_F-y<q_F<x$. Put $r=p-q$; then $r_F=p_F-q_F<y$. So
+$p=q+r$ with $q\in\psi(x)$ and $r\in\psi(y)$.
+
+\emph{Step 5: products.} First, $\psi(0)=\{q\in\Q:q_F<0\}=\{q\in\Q:q<0\}=O$;
+so, by Step~2, $\psi(x)>O$ when $x>0$.
+
+\emph{Positive factors.} Let $x,y>0$.
 \begin{itemize}
   \item $\psi(x)\psi(y)\subseteq\psi(xy)$: if $p<ab$ with positive
-  $a\in\psi(x)$, $b\in\psi(y)$, then
-        $p_F<a_Fb_F<xy$ (\cref{real-numbers:prop:order}(v)), so
-        $p\in\psi(xy)$.
-  \item $\psi(xy)\subseteq\psi(x)\psi(y)$: rationals $p\le0$ lie in the positive
-  cut $\psi(x)\psi(y)$. If
-        $p\in\psi(xy)$ and $p>0$, then $0<\frac{p_F}y<x$, and density gives $q$
-        with $\frac{p_F}y<q_F<x$; so $q>0$.
-        Put $r=\frac pq>0$; then $r_F=\frac{p_F}{q_F}<y$, so $r\in\psi(y)$.
-        Since $\psi(x)$ has no largest
-        element, some $q'\in\psi(x)$ has $q'>q$, and $p=qr<q'r$ with
-        $q'\in\psi(x)$, $r\in\psi(y)$ positive.
+        $a\in\psi(x)$, $b\in\psi(y)$, then $p_F<a_Fb_F<xy$
+        (\cref{real-numbers:prop:order}(v)), so $p\in\psi(xy)$.
+  \item $\psi(xy)\subseteq\psi(x)\psi(y)$: rationals $p\le0$ lie in the
+        positive cut $\psi(x)\psi(y)$. Let $p\in\psi(xy)$ with $p>0$. Then
+        $0<\frac{p_F}y<x$, and density gives $q$ with
+        $\frac{p_F}y<q_F<x$; so $q>0$ and $q\in\psi(x)$. Put $r=\frac pq>0$;
+        then $r_F=\frac{p_F}{q_F}<y$, so $r\in\psi(y)$.
+
+        We have $p=qr$, and the product of cuts asks for a strict
+        inequality. By (C3) for $\psi(x)$, some $q'\in\psi(x)$ has $q'>q$.
+        Then $p=qr<q'r$ with positive $q'\in\psi(x)$ and $r\in\psi(y)$; so
+        $p\in\psi(x)\psi(y)$.
 \end{itemize}
-Other signs: Step~4 gives $\psi(x)+\psi(-x)=\psi(0)=O$, so $\psi(-x)=-\psi(x)$,
-and products with $0$ are
-$O$ on both sides. We use the positive case and Step~2 of the proof of
+
+\emph{Other signs.} Step~4 gives $\psi(x)+\psi(-x)=\psi(0)=O$, so
+$\psi(-x)=-\psi(x)$. Products with $0$ are $O$ on both sides. We use the
+positive case and the sign rule of Step~2 of the proof of
 \cref{construction:prop:signs}. If $x<0<y$, then
 \[
   \psi(xy)=-\psi((-x)y)=-\bigl(\psi(-x)\psi(y)\bigr)
@@ -844,18 +1094,23 @@ and the case $y<0<x$ follows by commutativity. If $x,y<0$, then
   =(-\psi(x))(-\psi(y))=\psi(x)\psi(y).
 \]
 
-\emph{Step 6: uniqueness of $\psi$.} Let $\chi\colon F\to\R$ be any isomorphism.
-It maps $0$ to $O$, since $\chi(0)+\chi(0)=\chi(0)$; and it maps $1$ to the
-unit $I=1^*$, since $\chi(1)\chi(x)=\chi(x)$ for every $x\in F$ and $\chi$ is
-onto. As $\chi$ preserves sums and products, it maps $n_F$ to $n^*$, $(-n)_F$
-to $(-n)^*$ and $q_F$ to $q^*$.
+\emph{Step 6: uniqueness of $\psi$.} Let $\chi\colon F\to\R$ be any
+isomorphism.
 
-For a cut $A$ and $q\in\Q$, $q\in A$ if and only if $q^*<A$, where
-$q^*=\{p\in\Q:p<q\}$ is the cut of $q$: if $q\in A$, then $q^*\subseteq A$
-by (C2), and $q\in A\setminus q^*$; conversely, if $q^*\subsetneq A$, pick
-$a\in A\setminus q^*$, so $a\ge q$, and $q\in A$ by (C2) or because $q=a$.
-Apply this to the cut $\chi(x)$, for $x\in F$: since $\chi$ preserves the
-order,
+\emph{The images of the rationals.} $\chi(0)=O$, since
+$\chi(0)+\chi(0)=\chi(0)$. And $\chi(1)$ is the unit $I=1^*$, since
+$\chi(1)\chi(x)=\chi(x)$ for every $x\in F$ and $\chi$ is onto. As $\chi$
+preserves sums and products, $\chi(n_F)=n^*$ and $\chi((-n)_F)=(-n)^*$ for
+$n\in\N$, and $\chi(q_F)=q^*$ for $q\in\Q$.
+
+\emph{Elements of a cut.} For a cut $A$ and $q\in\Q$, $q\in A$ if and only if
+$q^*<A$, where $q^*=\{p\in\Q:p<q\}$ is the cut of $q$. If $q\in A$, then
+$q^*\subseteq A$ by (C2), and $q\in A\setminus q^*$. Conversely, if
+$q^*\subsetneq A$, pick $a\in A\setminus q^*$; then $a\ge q$, and $q\in A$ by
+(C2) or because $q=a$.
+
+\emph{Conclusion.} Apply this to the cut $\chi(x)$, for $x\in F$. Since $\chi$
+preserves the order,
 \[
   q\in\chi(x)\iff q^*<\chi(x)\iff\chi(q_F)<\chi(x)\iff q_F<x
   \iff q\in\psi(x).
@@ -863,6 +1118,15 @@ order,
 So the two cuts $\chi(x)$ and $\psi(x)$ have the same elements; hence
 $\chi(x)=\psi(x)$.
 \end{proof}
+
+For example, let $x>0$ be the element of $F$ with $x^2=2$ (there is one: the
+proof of \cref{real-numbers:thm:roots} uses only the axioms of a complete
+ordered field). Every $q\le0$ is in $\psi(x)$. For $q>0$, $q_F<x$ if and
+only if $(q_F)^2<x^2$
+(\cref{real-numbers:lem:power-differences}(iii)), that is, $(q^2)_F<2_F$, that
+is, $q^2<2$. So
+$\psi(x)$ is the cut $S$ of \cref{construction:ex:cuts}(ii): in every complete
+ordered field, the root of $2$ corresponds to the cut $S$.
 
 \begin{corollary}[Any two complete ordered fields are isomorphic]
 \label{construction:cor:unique}
@@ -872,11 +1136,16 @@ of ordered fields $F\to G$.
 
 \begin{proof}
 \emph{Step 1: inverses and compositions.} The inverse of an isomorphism
-$\psi\colon G\to\R$ is an isomorphism. Indeed, for $u,v\in\R$ put
-$x=\psi^{-1}(u)$ and $y=\psi^{-1}(v)$; then $\psi(x+y)=u+v$, that is,
-$\psi^{-1}(u+v)=x+y$, and in the same way $\psi^{-1}(uv)=xy$ and
-$u<v\iff x<y$. A composition of two isomorphisms preserves sums, products
-and order, because each of the two does.
+$\psi\colon G\to\R$ is an isomorphism. For $u,v\in\R$ put
+$x=\psi^{-1}(u)$ and $y=\psi^{-1}(v)$. Then $\psi(x+y)=u+v$ and
+$\psi(xy)=uv$, that is,
+\[
+  \psi^{-1}(u+v)=x+y=\psi^{-1}(u)+\psi^{-1}(v),\qquad
+  \psi^{-1}(uv)=xy=\psi^{-1}(u)\psi^{-1}(v);
+\]
+and $x<y\iff\psi(x)<\psi(y)\iff u<v$. A composition of two isomorphisms is
+bijective (\cref{sets:prop:composition}) and preserves sums, products and
+order, because each of the two does.
 
 \emph{Step 2: existence.} Let $\psi_F\colon F\to\R$ and
 $\psi_G\colon G\to\R$ be the isomorphisms of \cref{construction:thm:unique}.
@@ -952,6 +1221,8 @@ has a smallest element.
 \label{construction:exr:sqrt2}
 Let $S$ be the cut of \cref{construction:ex:cuts}(ii). Show directly from
 the definition of the product that $SS=2^*$.
+\hint{for $0<x<2$, look for $a\in S$ with $a^2>x$, using
+\cref{construction:lem:cut}(ii) with a small $w$.}
 \end{exercise}
 
 \begin{exercise}[Archimedes for cuts]
@@ -982,4 +1253,6 @@ $n\in\N$. (a) Show directly that $\{n_F: n\in\N\}$ is bounded above but has no
 supremum in $F$. (b) Show that $\{\frac1{n_F}: n\ge1\}$ is bounded below by a
 positive element but has no infimum in $F$. (c) Conclude that $F$ is not
 complete, so completeness implies the Archimedean property.
+\hint{if $s$ were the supremum in (a), look at $s-1$; if $s$ were the infimum
+in (b), look at $2s$.}
 \end{exercise}

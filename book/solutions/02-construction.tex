@@ -31,9 +31,15 @@ $b\notin S$ with $b=a+w$.
 so $b>1$. If $a\le0$, then $b=a+w\le1$: impossible. So $a>0$, hence $a^2<2$ and
 $a<2$; therefore $b=a+w<3$.
 
-\emph{Step 4: $x<a\cdot a$.} We have
-$a^2=(b-w)^2\ge b^2-2bw>2-6w\ge2-(2-x)=x$. So $x<aa$ with $a$ a positive
-element of $S$, and $x\in SS$. Hence $2^*\subseteq SS$, and $SS=2^*$.
+\emph{Step 4: $x<a\cdot a$.} By Step~3, $b^2\ge2$ and $2bw<6w\le2-x$. So
+\[
+  a^2=(b-w)^2=b^2-2bw+w^2>b^2-2bw>2-(2-x)=x .
+\]
+Thus $x<aa$ with $a$ a positive element of $S$, and $x\in SS$. Hence
+$2^*\subseteq SS$, and $SS=2^*$.
+
+For example, for $x=1.7$ we have $w=0.05$; starting the ladder at $1$ one
+finds $a=1.4$ and $b=1.45$, and $a^2=1.96>1.7$.
 
 % ---------------------------------------------------------------------
 \solution{construction:exr:archimedes}
@@ -45,18 +51,24 @@ Moreover $b\in n^*\setminus A$, so $A\ne n^*$. Hence $A<n^*$.
 
 % ---------------------------------------------------------------------
 \solution{construction:exr:sup-cut}
-\emph{Supremum.} For $a\in A$, $a^*\subseteq A$ by (C2), and $a\in A\setminus a^*$;
-so $a^*<A$, and $A$ is an upper bound of $\{a^*: a\in A\}$. By
-Theorem~\ref*{book-construction:thm:complete} the supremum is the union
-$\bigcup_{a\in A}a^*=\{r: r<a\text{ for some }a\in A\}$. This union is
-contained in $A$ by (C2) and contains $A$ by (C3) (each $r\in A$ is below
-some larger $a\in A$). So $\sup A=A=x$.
+\emph{Supremum.} For $a\in A$, $a^*\subseteq A$ by (C2); so $a^*\le A$, and
+the cut $A$ is an upper bound of the set $\{a^*: a\in A\}$. By
+Theorem~\ref*{book-construction:thm:complete} the supremum of this set is the
+union
+\[
+  \bigcup_{a\in A}a^*=\{r\in\Q: r<a\text{ for some }a\in A\} .
+\]
+This union is contained in $A$ by (C2), and contains $A$ by (C3), since each
+$r\in A$ is smaller than some $a\in A$. So the supremum is $A=x$.
 
-\emph{Infimum.} For $b\notin A$, every $a\in A$ satisfies $a<b$, so
-$A\subseteq b^*$: $x$ is a lower bound of $\{b^*: b\notin A\}$. Let $Y$ be a cut
-with $Y>A$; we show $Y$ is not a lower bound. Pick $q\in Y\setminus A$. Then
-$q^*$ belongs to the set, but $q\in Y\setminus q^*$, so $Y\not\le q^*$. Hence
-$x$ is the greatest lower bound: $\inf(\Q\setminus A)=x$.
+\emph{Infimum, lower bound.} For $b\notin A$, every $a\in A$ satisfies $a<b$
+(Lemma~\ref*{book-construction:lem:cut}(i)), so $A\subseteq b^*$. Hence $x$ is
+a lower bound of the set $\{b^*: b\in\Q\setminus A\}$.
+
+\emph{Infimum, greatest one.} Let $Y$ be a cut with $Y>A$; we show that $Y$ is
+not a lower bound of this set. Pick $q\in Y\setminus A$. Then $q^*$ belongs to
+the set, but $q\in Y\setminus q^*$, so $Y\le q^*$ is false. Hence $x$ is the
+greatest lower bound: $\inf(\Q\setminus A)=x$.
 
 % ---------------------------------------------------------------------
 \solution{construction:exr:automorphisms}
@@ -86,8 +98,10 @@ $s$. Then $s-1<s$ is not an upper bound, so $n_F>s-1$ for some $n$, and
 $(n+1)_F=n_F+1>s$: a contradiction.
 
 (b) Since $0<n_F<t$, we get $\frac1{n_F}>\frac1t>0$, so the set is bounded
-below by the positive element $\frac1t$. Suppose it has an infimum $s$; then
-$s\ge\frac1t>0$. For every $n\ge1$, $\frac1{(2n)_F}\ge s$, that is,
+below by the positive element $\frac1t$.
+
+Suppose it has an infimum $s$; then $s\ge\frac1t>0$. For every $n\ge1$,
+$\frac1{(2n)_F}\ge s$. As $(2n)_F=2n_F$, multiplying by $2$ gives
 $\frac1{n_F}\ge2s$. So $2s$ is a lower bound, and $2s>s$: a contradiction.
 
 (c) By (a), $F$ fails the least upper bound property. Hence a complete
