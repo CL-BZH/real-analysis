@@ -1412,9 +1412,13 @@ negative on $(-2,-1)$, positive on $(-3,-2)$, and so on alternately.
 \begin{tikzpicture}
 \begin{axis}[width=10cm,height=6cm,xmin=-4,xmax=4,ymin=-6,ymax=6,axis
 lines=middle,
-  xtick={-4,-3,-2,-1,1,2,3,4},ytick={-4,-2,2,4},restrict y to domain=-7:7,
-  xticklabel style={fill=white,fill opacity=0.85,text opacity=1,inner
-  sep=1pt,yshift=-2pt}]
+  xtick={-4,-3,-2,-1,1,2,3,4},xticklabels={,,,,$1$,$2$,$3$,$4$},
+  ytick={-4,-2,2,4},yticklabel style={anchor=west,xshift=5pt},
+  restrict y to domain=-7:7]
+  \node[above right,inner sep=2pt] at (axis cs:-1,0) {$-1$};
+  \node[above right,inner sep=2pt] at (axis cs:-2,0) {$-2$};
+  \node[above right,inner sep=2pt] at (axis cs:-3,0) {$-3$};
+  \node[above right,inner sep=2pt] at (axis cs:-4,0) {$-4$};
   \addplot[thick,blue!70!black,domain=0:1] {1};
   \addplot[thick,blue!70!black,domain=1:2] {x};
   \addplot[thick,blue!70!black,domain=2:3] {x*(x-1)};
