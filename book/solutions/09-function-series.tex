@@ -63,10 +63,17 @@ $\sup_{(0,1)}x^n=1$ for all $n$ (as $x\to1^-$, $x^n\to1$).
 
 (b) On $[0,1]$, $x^n$ decreases to a discontinuous limit; the convergence is not
 uniform (Example~\ref*{book-function-series:ex:powers}).
+
 (c) On $[0,1]$, for $n\ge2$ let $f_n$ be the tent of height $1$ on $[0,\frac2n]$ (with peak at
 $\frac1n$): $f_n(x)=nx$ on $[0,\frac1n]$, $2-nx$ on $[\frac1n,\frac2n]$, $0$ elsewhere. Then $f_n\to0$ pointwise, the
 limit is continuous, but $\norm{f_n}_\infty=1$. For $n\ge3$ the sequence is neither decreasing nor increasing:
 $f_n(\frac1n)=1>\frac{n-1}n=f_{n-1}(\frac1n)$, and $f_n(\frac1{n-1})=\frac{n-2}{n-1}<1=f_{n-1}(\frac1{n-1})$.
+
+(d) On $[0,1]$ let $f_n(x)=1$ for $0<x<\frac1n$ and $f_n(x)=0$ otherwise. Since
+$(0,\frac1{n+1})\subseteq(0,\frac1n)$, $f_{n+1}\le f_n$. The pointwise limit is
+the continuous function $0$: $f_n(0)=0$, and for $x>0$, $f_n(x)=0$ as soon as
+$n\ge\frac1x$. But $f_n(\frac1{2n})=1$, so $\norm{f_n}_\infty=1$ for all $n$. The
+functions $f_n$ are not continuous at $0$.
 
 % ---------------------------------------------------------------------
 \solution{function-series:exr:m-test}

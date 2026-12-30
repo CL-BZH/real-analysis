@@ -181,7 +181,7 @@ uniformly or not according to the set $A$: uniform convergence is always
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=9cm,height=6cm,xmin=0,xmax=1.08,ymin=0,ymax=1.1,
-  axis lines=left,xtick={0,1},ytick={0.5,1}]
+  axis lines=left,xtick={0,1},ytick={0.5,1},clip=false]
   \pgfplotsinvokeforeach{1,2,4,8,16,32}{
     \addplot[blue!70!black,domain=0:1,samples=80] {x^#1};}
   \addplot[very thick,red!70!black,domain=0:0.985] {0};
@@ -722,9 +722,9 @@ series to another.
   \draw[line width=4pt,red!30] (-4.2,0) -- (-3.2,0);
   \draw[line width=4pt,red!30] (3.2,0) -- (4.2,0);
   \foreach \x/\l in {-3.2/-R,3.2/R,-1.8/-r,1.8/r,0/0}
-    \draw (\x,0.15) -- (\x,-0.15) node[below] {$\l$};
+    \draw (\x,0.15) -- (\x,-0.15) node[below] {$\l$\strut};
   \node[green!40!black,above] at (0,0.2) {absolute convergence};
-  \node[blue!70!black,below] at (0,-0.45) {uniform on $[-r,r]$};
+  \node[blue!70!black,below] at (0,-0.62) {uniform on $[-r,r]$};
   \node[red!70!black,above] at (3.9,0.2) {divergence};
   \node[red!70!black,above] at (-3.9,0.2) {divergence};
 \end{tikzpicture}
@@ -1134,10 +1134,11 @@ $f(x)$ by continuity.
 \caption{The weights $p_{n,k}(x)$ (blue bars, drawn above the points
 $\frac kn$) for $n=\figval{function-series}{wn}$ and $x=0.3$. They are
 concentrated near $x$: the bars outside the red band
-$\abs{\frac kn-x}<\delta$, $\delta=0.15$, have total weight
-$\figval{function-series}{wfar}$. Step~3 of the proof of
+$\abs{\frac kn-x}<\delta$, $\delta=0.15$, have total weight about
+$\figval{function-series}{wfar}$ (the two bars on the dashed lines, at
+$x\pm\delta$, are counted among them). Step~3 of the proof of
 \cref{function-series:thm:weierstrass} bounds this total weight by
-$\frac{x(1-x)}{n\delta^2}=\figval{function-series}{wbound}$.}
+$\frac{x(1-x)}{n\delta^2}\approx\figval{function-series}{wbound}$.}
 \label{function-series:fig:weights}
 \end{figure}
 
@@ -1308,7 +1309,7 @@ The
 convergence is uniform but slow near the corner: there the error
 $B_nf(\frac12)-f(\frac12)$ is $\figval{function-series}{err10}$ for $n=10$ and
 $\figval{function-series}{err40}$ for $n=40$, so multiplying $n$ by $4$ only
-halves it.}
+about halves it.}
 \label{function-series:fig:bernstein}
 \end{figure}
 
@@ -1329,8 +1330,8 @@ the function $f$ may be nowhere differentiable
 
 \begin{mlthread}[Bernstein polynomials and universal approximation]
 $B_nf(x)$ is an expectation: if $S_n$ is the number of heads in $n$ tosses of a
-coin with bias $x$, then $B_nf(x)=\mathbb E\bigl[f(\frac{S_n}n)\bigr]$, and the
-proof above is
+coin with bias $x$, then $B_nf(x)=\mathbb E\bigl[f(\frac{S_n}n)\bigr]$, and Step~3
+of the proof above is
 Chebyshev's inequality for $\frac{S_n}n$, whose variance is $\frac{x(1-x)}n$.
 The theorem
 is the ancestor of the \emph{universal approximation theorems} for neural
@@ -1534,18 +1535,21 @@ $\frac12\cdot4^{n-m}$ is an even integer for every $n>m$ (Step~3); with the
 powers of $6$, for instance, $\frac12\cdot6=3$ is odd.
 
 \begin{sources}
-\textbf{Sasane.} Pointwise versus uniform convergence (2.7), uniform
+\textbf{Sasane.} Pointwise versus uniform convergence (2.7, where the theorems
+on integrals and derivatives are stated without proof), uniform
 convergence and continuity (3.5), power series (6.3).
 \textbf{Abbott.} Chapter~6: uniform convergence and continuity (6.2),
 differentiation (6.3), series of functions and the $M$-test (6.4), power
 series and Abel's theorem (6.5), Taylor series (6.6), Weierstrass
-approximation (6.7); the nowhere-differentiable function is Section~5.4.
+approximation (6.7); Section~5.4 builds a continuous nowhere-differentiable
+function from the same zigzag, with $\sum_{n\ge0}\frac1{2^n}\phi(2^nx)$; Theorem
+7.4.4 integrates uniform limits.
 \textbf{Others.} Tao, \emph{Analysis~II} (3rd edition, Hindustan Book
 Agency / Springer, 2016), Chapter~3 (uniform convergence,
 Weierstrass approximation) and Chapter~4 (power series); Ross,
-Sections~23--27 and~38 (continuous nowhere-differentiable functions); Abbott's
-Section~7.4 also
-integrates uniform limits.
+Sections~23--26 (power series, uniform convergence), 27 (Weierstrass
+approximation by Bernstein polynomials) and~38 (continuous
+nowhere-differentiable functions).
 \end{sources}
 
 \begin{chaptersummary}
@@ -1591,7 +1595,9 @@ $f_ng_n\to fg$ uniformly. Show that boundedness cannot be dropped.
 \begin{exercise}[Dini's hypotheses]
 \label{function-series:exr:dini}
 Show by examples that Dini's theorem fails if (a) $K$ is not compact,
-(b) the limit is not continuous, (c) the sequence is not monotone.
+(b) the limit is not continuous, (c) the sequence is not monotone,
+(d) the functions $f_n$ are not continuous. In each example the other
+hypotheses must hold.
 \end{exercise}
 
 \begin{exercise}[Continuous sums]
