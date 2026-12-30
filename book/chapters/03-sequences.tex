@@ -219,7 +219,8 @@ $n\ge N$.
 \emph{The negation.} Exchanging the quantifiers (\cref{sets:sec:logic}),
 ``$(x_n)$ does not converge to $x$'' means: there is $\eps>0$ such that for
 every $N\in\N$ there is $n\ge N$ with $\abs{x_n-x}\ge\eps$. In words:
-some band around $x$ is left again and again, however far one goes.
+there is a band around $x$ such that, however far one goes, some later term
+lies outside the band.
 
 For $x_n=(-1)^n$ and $x=1$, the value $\eps=1$ works: every odd $n$ has
 $\abs{x_n-1}=2\ge1$, and there are odd numbers beyond every $N$
@@ -742,8 +743,8 @@ is the idea behind the Fej\'er means of Fourier series
 % =====================================================================
 
 The results so far need a candidate for the limit. For a sequence that only
-goes up there is a natural candidate, the supremum of its terms, and the
-completeness axiom provides it.
+goes up and stays below some bound there is a natural candidate, the supremum
+of its terms, and the completeness axiom provides it.
 
 \begin{definition}[Monotone sequence]
 \label{sequences:def:monotone}
@@ -871,6 +872,7 @@ Since $L>0$, $L=\sqrt2$.
 because $x_n\ge\sqrt2$ by Step~1. So the new error is smaller than the square
 of the old one: if $x_n-\sqrt2<10^{-m}$, then $x_{n+1}-\sqrt2<10^{-2m}$. The
 number of correct digits roughly doubles at each step. Starting from $x_1=2$,
+and with $\sqrt2=1.4142135\ldots$,
 \begin{align*}
   x_2&=\tfrac32, & x_2-\sqrt2&\approx0.086;\\
   x_3&=\tfrac{17}{12}=1.41\overline{6}, & x_3-\sqrt2&\approx0.0025;\\
@@ -1215,7 +1217,8 @@ between $1$ and $2$.
 \begin{axis}[width=7.4cm,height=6.9cm,xmin=0,xmax=2.3,ymin=0,ymax=2.3,
   axis lines=left,xlabel={$x$},
   xtick={0.1,1,1.8,2},xticklabels={$x_1$,$1$,$x_1'$,$2$},ytick={1,2},
-  legend style={at={(1.08,0.5)},anchor=west,font=\small}]
+  legend style={at={(1.08,0.5)},anchor=west,font=\small},
+  legend cell align=left]
   \addplot[thick,domain=0:2.3,samples=60] {(x^2+2)/3};
   \addplot[gray,domain=0:2.3] {x};
   \addplot[blue!70!black,semithick] table {figures/sequences-cobweb-down.dat};
@@ -1820,8 +1823,7 @@ Exercises~2.4.4, 2.5.4 and 2.6.7); we do not prove the remaining
 converses.
 
 In $\Q$ all of them fail. For the first two, see
-\cref{real-numbers:ex:no-sup-in-Q} and the
-decimal intervals around $\sqrt2$ in \cref{real-numbers:sec:consequences}.
+\cref{real-numbers:ex:no-sup-in-Q,real-numbers:ex:nested-Q}.
 For the others, the Babylonian sequence (\cref{sequences:ex:babylonian}) is a
 decreasing Cauchy sequence of rationals,
 bounded, with no rational limit and no subsequence with a rational limit.
