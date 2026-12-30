@@ -5,7 +5,8 @@
 \solution{elementary:exr:limit}
 For $x=0$ both sides are $1$. Let $x\ne0$; for $n>\abs x$, $1+\frac xn>0$, and
 \[
-  \log\Bigl(1+\frac xn\Bigr)^n=n\log\Bigl(1+\frac xn\Bigr)=x\cdot\frac{\log(1+h_n)}{h_n},
+  \log\Bigl(1+\frac xn\Bigr)^n=n\log\Bigl(1+\frac
+  xn\Bigr)=x\cdot\frac{\log(1+h_n)}{h_n},
   \qquad h_n=\frac xn\to0 .
 \]
 The first equality is $\log(a^n)=n\log a$
@@ -13,24 +14,35 @@ The first equality is $\log(a^n)=n\log a$
 $n=\frac x{h_n}$. Since $\frac{\log(1+h)-\log1}h\to\log'(1)=1$ as $h\to0$,
 and $h_n\to0$ with $h_n\ne0$, the sequential criterion
 (Theorem~\ref*{book-continuity:thm:sequential}) gives
-$\frac{\log(1+h_n)}{h_n}\to1$; so the right side tends to $x$. By
-continuity of $\exp$,
-$(1+\frac xn)^n=\exp\bigl(n\log(1+\frac xn)\bigr)\to e^x$.
+$\frac{\log(1+h_n)}{h_n}\to1$. So the right side tends to $x$, that is,
+$n\log(1+\frac xn)\to x$. By continuity of $\exp$,
+\[
+  \Bigl(1+\frac xn\Bigr)^n=\exp\Bigl(n\log\Bigl(1+\frac xn\Bigr)\Bigr)\to e^x .
+\]
 For example, with $x=1$ and $n=1000$: $(1.001)^{1000}=2.7169\ldots$,
 close to $e=2.7182\ldots$
 
 % ---------------------------------------------------------------------
 \solution{elementary:exr:log-growth}
-\emph{At infinity.} Put $x=e^t$, so $t\to\infty$ as $x\to\infty$:
-$\frac{\log x}{x^a}=\frac t{e^{at}}=\frac1a\cdot\frac s{e^s}$ with $s=at\to\infty$, and $\frac s{e^s}\to0$ by
-Proposition~\ref*{book-elementary:prop:growth}.
+\emph{At infinity.} Put $t=\log x$, so that $x=e^t$ and $x^a=e^{at}$, and put
+$s=at$. Then
+\[
+  \frac{\log x}{x^a}=\frac t{e^{at}}=\frac1a\cdot\frac s{e^s}.
+\]
+As $x\to\infty$, $t=\log x\to\infty$
+(Proposition~\ref*{book-elementary:prop:log-limits}(i)), so $s\to\infty$, and
+$\frac s{e^s}\to0$ by Proposition~\ref*{book-elementary:prop:growth} with $k=1$.
 
-\emph{At $0^+$.} With $y=\frac1x\to\infty$, $x^a\log x=-\frac{\log y}{y^a}\to0$ by the first part.
+\emph{At $0^+$.} Put $y=\frac1x$. Then $\log x=-\log y$ and $x^a=\frac1{y^a}$;
+so $x^a\log x=-\frac{\log y}{y^a}$. As $x\to0^+$, $y\to\infty$, and the quotient
+tends to $0$ by the first part.
 
 % ---------------------------------------------------------------------
 \solution{elementary:exr:log-inequalities}
-\emph{Upper bound.} The function $\varphi(x)=x-\log(1+x)$ on $(-1,\infty)$
-has $\varphi'(x)=1-\frac1{1+x}=\frac x{1+x}$, which is $\le0$ on
+\emph{Upper bound.} This is also
+Proposition~\ref*{book-elementary:prop:log-limits}(iii), proved there from
+$e^y\ge1+y$; here is a direct proof. The function $\varphi(x)=x-\log(1+x)$ on
+$(-1,\infty)$ has $\varphi'(x)=1-\frac1{1+x}=\frac x{1+x}$, which is $\le0$ on
 $(-1,0]$ and $\ge0$ on $[0,\infty)$. So $\varphi$ is decreasing on $(-1,0]$
 and increasing on $[0,\infty)$
 (Corollary~\ref*{book-derivative:cor:mvt}): its smallest value is
@@ -38,20 +50,26 @@ $\varphi(0)=0$. Hence $\varphi\ge0$, that is, $\log(1+x)\le x$.
 
 \emph{Lower bound.} The function $\psi(x)=\log(1+x)-\frac x{1+x}$ has, by
 the quotient rule,
-$\psi'(x)=\frac1{1+x}-\frac{(1+x)-x}{(1+x)^2}
-=\frac1{1+x}-\frac1{(1+x)^2}=\frac x{(1+x)^2}$,
-with the same sign pattern; so $\psi\ge\psi(0)=0$, that is,
-$\frac x{1+x}\le\log(1+x)$.
+\[
+  \psi'(x)=\frac1{1+x}-\frac{(1+x)-x}{(1+x)^2}
+  =\frac1{1+x}-\frac1{(1+x)^2}=\frac x{(1+x)^2}.
+\]
+Again $\psi'\le0$ on $(-1,0]$ and $\psi'\ge0$ on $[0,\infty)$; so
+$\psi\ge\psi(0)=0$, that is, $\frac x{1+x}\le\log(1+x)$.
 
 \emph{Euler's constant.} Let $a_n=\sum_{k=1}^n\frac1k-\log n$. Then
 \[
   a_{n+1}-a_n=\frac1{n+1}-\log\Bigl(1+\frac1n\Bigr)\le\frac1{n+1}-\frac{1/n}{1+1/n}=0,
 \]
-by the lower bound with $x=\frac1n$; so $(a_n)$ decreases. Next,
-$\log(1+\frac1k)=\log\frac{k+1}k=\log(k+1)-\log k$, so the sum telescopes:
-$\sum_{k=1}^n\log(1+\frac1k)=\log(n+1)-\log1=\log(n+1)$. By the upper bound
-with $x=\frac1k$, $\log(n+1)\le\sum_{k=1}^n\frac1k$, so
-$a_n\ge\log(n+1)-\log n>0$. A decreasing sequence that is bounded below
+by the lower bound with $x=\frac1n$; so $(a_n)$ decreases.
+
+To find a lower bound of $a_n$, we use the upper bound with $x=\frac1k$. Since
+$\log(1+\frac1k)=\log\frac{k+1}k=\log(k+1)-\log k$, the sum telescopes:
+\[
+  \sum_{k=1}^n\frac1k\ge\sum_{k=1}^n\log\Bigl(1+\frac1k\Bigr)
+  =\log(n+1)-\log1=\log(n+1).
+\]
+So $a_n\ge\log(n+1)-\log n>0$. A decreasing sequence that is bounded below
 converges (Theorem~\ref*{book-sequences:thm:monotone}); so $(a_n)$
 converges. (Its limit is $\gamma=0.5772\ldots$; for instance
 $a_{10}=2.9290-2.3026=0.6264$ and $a_{100}=5.1874-4.6052=0.5822$.)
@@ -74,59 +92,96 @@ $c=g(1)=\log f(1)=\log a$.
 
 % ---------------------------------------------------------------------
 \solution{elementary:exr:discontinuous-derivative}
-We use $\sin(\frac\pi2+2\pi n)=1$, $\sin(\frac{3\pi}2+2\pi n)=-1$, $\cos(2\pi n)=1$ and
-$\cos((2n+1)\pi)=-1$ for integers $n$
+We use $\sin(\frac\pi2+2\pi n)=1$, $\sin(\frac{3\pi}2+2\pi n)=-1$, $\cos(2\pi
+n)=1$ and $\cos((2n+1)\pi)=-1$ for integers $n\ge1$
 (Theorem~\ref*{book-elementary:thm:pi} and
 Proposition~\ref*{book-elementary:prop:signs}(i)).
 
-Below, $n\ge1$.
 
-(a) $\abs{g(x)}\le\abs x$, so $g$ is continuous at $0$; elsewhere it is a product and
-composition of continuous functions. The quotient $\frac{g(x)-g(0)}x=\sin\frac1x$ equals $1$
-at $x_n=\frac1{\pi/2+2\pi n}$ and $-1$ at $y_n=\frac1{3\pi/2+2\pi n}$; both sequences tend to $0$,
-so there is no limit (Corollary~\ref*{book-continuity:cor:algebra}).
+(a) \emph{Continuity.} Since $\abs{\sin\frac1x}\le1$, $\abs{g(x)}\le\abs x$ for
+all $x$, so $g(x)\to0=g(0)$ as $x\to0$: $g$ is continuous at $0$. At every
+$x\ne0$, $g$ is continuous as a product and composition of continuous functions.
 
-(b) \emph{At $0$.} $\abs{\frac{f(x)-f(0)}x}=\abs{x\sin\frac1x}\le\abs x\to0$, so $f'(0)=0$.
-\emph{Elsewhere.} By the rules, $f'(x)=2x\sin\frac1x-\cos\frac1x$ for $x\ne0$.
-\emph{Discontinuity.} $2x\sin\frac1x\to0$, while $\cos\frac1x$ is $1$ at $x=\frac1{2\pi n}$ and $-1$ at
-$x=\frac1{(2n+1)\pi}$. So $f'$ has no limit at $0$.
+\emph{No derivative at $0$.} The difference quotient is
+$\frac{g(x)-g(0)}x=\sin\frac1x$. It equals $1$ at $x_n=\frac1{\pi/2+2\pi n}$ and
+$-1$ at $y_n=\frac1{3\pi/2+2\pi n}$. Both sequences tend to $0$; therefore, by
+the sequential criterion (Theorem~\ref*{book-continuity:thm:sequential}), the
+quotient has no limit at $0$.
+
+(b) \emph{At $0$.} We have
+$\abs{\frac{f(x)-f(0)}x}=\abs{x\sin\frac1x}\le\abs x\to0$ as $x\to0$, so
+$f'(0)=0$.
+
+\emph{Elsewhere.} By the product and chain rules, for $x\ne0$,
+\[
+  f'(x)=2x\sin\frac1x+x^2\cos\frac1x\cdot\Bigl(-\frac1{x^2}\Bigr)
+  =2x\sin\frac1x-\cos\frac1x .
+\]
+
+\emph{Discontinuity.} As $x\to0$, $2x\sin\frac1x\to0$. But $\cos\frac1x$ is $1$
+at $x=\frac1{2\pi n}$ and $-1$ at $x=\frac1{(2n+1)\pi}$. So $f'(\frac1{2\pi
+n})\to-1$ and $f'(\frac1{(2n+1)\pi})\to1$: $f'$ has no limit at $0$, and it is
+not continuous there.
 
 % ---------------------------------------------------------------------
 \solution{elementary:exr:pi}
-\emph{Step 1: bracketing.} For $0<x\le2$, the terms $\frac{x^{2n}}{(2n)!}$ with $n\ge1$ decrease
-(ratio $\frac{x^2}{(2n+1)(2n+2)}\le\frac4{12}$), so the alternating series estimate applied to
-$\cos x-1$ gives
+The first positive zero of $\cos$ is $\frac\pi2$; so we must show that $\cos$
+has a zero below $1.6$, and none in $[0,1.5]$.
+
+\emph{Step 1: bracketing.} For $0<x\le2$ the terms $\frac{x^{2n}}{(2n)!}$ with
+$n\ge1$ decrease, since the ratio of consecutive ones is
+$\frac{x^2}{(2n+1)(2n+2)}\le\frac4{12}$. So $S=1-\cos x$ is the sum of the
+alternating series $\frac{x^2}2-\frac{x^4}{24}+\frac{x^6}{720}-\cdots$. Let
+$s_1,s_2,s_3$ be its first partial sums. By
+Theorem~\ref*{book-series:thm:alternating}, $\abs{S-s_1}\le\frac{x^4}{24}$, so
+$S\ge s_1-\frac{x^4}{24}=s_2$, and $\abs{S-s_2}\le\frac{x^6}{720}$, so $S\le
+s_2+\frac{x^6}{720}=s_3$. With $\cos x=1-S$ this is
 \[
-  q(x)=1-\frac{x^2}2+\frac{x^4}{24}-\frac{x^6}{720}\le\cos x\le1-\frac{x^2}2+\frac{x^4}{24}.
+  q(x)=1-\frac{x^2}2+\frac{x^4}{24}-\frac{x^6}{720}\le\cos
+  x\le1-\frac{x^2}2+\frac{x^4}{24}.
 \]
 \emph{Step 2: $\cos1.6<0$.} The upper bound at $1.6$ is
 $1-1.28+0.2730\ldots=-0.0069\ldots<0$.
 
-\emph{Step 3: $\cos>0$ on $[0,1.5]$.} $q'(x)=-x\bigl(1-\frac{x^2}6+\frac{x^4}{120}\bigr)$, and
-$1-\frac u6+\frac{u^2}{120}>0$ for all $u$ (its discriminant $\frac1{36}-\frac1{30}$ is negative), so $q$
-decreases on $[0,\infty)$. And $q(1.5)=1-1.125+0.2109\ldots-0.0158\ldots=0.0701\ldots>0$. So
-$\cos x\ge q(x)>0$ on $[0,1.5]$.
+\emph{Step 3: $\cos>0$ on $[0,1.5]$.} We show that $q$ decreases, so that its
+value at $1.5$ is enough. We have
+\[
+  q'(x)=-x+\frac{x^3}6-\frac{x^5}{120}
+  =-x\Bigl(1-\frac{x^2}6+\frac{x^4}{120}\Bigr).
+\]
+The quadratic polynomial $1-\frac u6+\frac{u^2}{120}$ has the discriminant
+$\frac1{36}-\frac1{30}<0$, so it is positive for all $u$. Hence $q'\le0$ on
+$[0,\infty)$ and $q$ decreases there. And
+$q(1.5)=1-1.125+0.2109\ldots-0.0158\ldots=0.0701\ldots>0$. So
+$\cos x\ge q(x)\ge q(1.5)>0$ on $(0,1.5]$, and $\cos0=1>0$.
 
-\emph{Step 4.} The first positive zero $\frac\pi2$ of $\cos$ lies in $(1.5,1.6)$, so
+\emph{Step 4: conclusion.} By Steps~2 and~3 and the intermediate value theorem,
+the first positive zero $\frac\pi2$ of $\cos$ lies in $(1.5,1.6)$; so
 $3<\pi<3.2$.
 
 % ---------------------------------------------------------------------
 \solution{elementary:exr:log2}
-Replacing $x$ by $-x$ in Theorem~\ref*{book-elementary:thm:log}(iv), for $\abs x<1$,
-$\log(1-x)=-\sum_{n=1}^\infty\frac{x^n}n$. At $x=\frac12$:
+Replacing $x$ by $-x$ in Theorem~\ref*{book-elementary:thm:log}(iv), for $\abs
+x<1$, $\log(1-x)=-\sum_{n=1}^\infty\frac{x^n}n$. At $x=\frac12$:
 $\log2=-\log\frac12=\sum_{n=1}^\infty\frac1{n2^n}$.
 
-\emph{Speed.} The tail after $N$ terms is
-$\sum_{n=N+1}^\infty\frac1{n2^n}\le\frac1{N+1}\sum_{n=N+1}^\infty2^{-n}
-=\frac1{(N+1)2^N}$, below $10^{-6}$ for $N=16$ ($17\cdot2^{16}=1\,114\,112$).
+\emph{The new series.} The tail after $N$ terms is
+\[
+  \sum_{n=N+1}^\infty\frac1{n2^n}\le\frac1{N+1}\sum_{n=N+1}^\infty\frac1{2^n}
+  =\frac1{(N+1)2^N}.
+\]
+This is below $10^{-6}$ for $N=16$, since $17\cdot2^{16}=1\,114\,112$.
 
-For the alternating series let $r_N$ be the absolute value of the error after
-$N$ terms. Grouping the terms of the tail in pairs,
+\emph{The alternating series.} We need a lower bound of its error. Let $r_N$ be
+the absolute value of the error after $N$ terms. Grouping the terms of the tail
+in pairs,
 \[
   r_N=\sum_{j=0}^\infty\Bigl(\frac1{N+2j+1}-\frac1{N+2j+2}\Bigr)
   =\sum_{j=0}^\infty\frac1{(N+2j+1)(N+2j+2)},
 \]
-which decreases when $N$ increases. The errors after $N$ and $N+1$ terms have
+which decreases when $N$ increases.
+
+The errors after $N$ and $N+1$ terms have
 opposite signs and differ by the term of index $N+1$, so
 $r_N+r_{N+1}=\frac1{N+1}$; since $r_N\ge r_{N+1}$, $r_N\ge\frac1{2(N+1)}$. So
 $r_N<10^{-6}$ requires $N+1>500\,000$: about half a million terms instead of
@@ -154,25 +209,33 @@ $e^{-t}\to0$).
 
 \emph{For $x<0$.} $h=0$ on $(-\infty,0)$, so all derivatives vanish there.
 
-\emph{At $0$.} By induction, $h^{(n)}(0)=0$ for all $n$. This holds for
-$n=0$. If $h^{(n)}(0)=0$, the difference quotient
-$\frac{h^{(n)}(x)-h^{(n)}(0)}x$ is $0$ for $x<0$ and
-$\frac1xP_n(\frac1x)e^{-1/x}$ for $x>0$, which tends to $0$ as $x\to0^+$ by
-the limit above (with $Q(u)=uP_n(u)$). Both one-sided limits are $0$, so
-$h^{(n+1)}(0)=0$. Hence $h$ has derivatives of all orders on $\R$: it is
-$C^\infty$.
+\emph{At $0$.} We show by induction that $h^{(n)}(0)=0$ for all $n$. This holds for
+$n=0$. If $h^{(n)}(0)=0$, the difference quotient is
+\[
+  \frac{h^{(n)}(x)-h^{(n)}(0)}x=
+  \begin{cases}0&\text{for }x<0,\\
+  \frac1xP_n\bigl(\frac1x\bigr)e^{-1/x}&\text{for }x>0 .\end{cases}
+\]
+The second expression tends to $0$ as $x\to0^+$ by the limit above, with
+$Q(u)=uP_n(u)$. Both one-sided limits are $0$, so $h^{(n+1)}(0)=0$. Hence $h$ has
+derivatives of all orders on $\R$: it is $C^\infty$.
 
 (b) The functions $h(x)$ and $h(1-x)$ are $C^\infty$ (the second by the
 chain rule) and $\ge0$. Their sum is positive everywhere: if $x\le0$ then
 $1-x\ge1>0$, so $h(1-x)>0$; and if $x>0$ then $h(x)>0$. A quotient of
 $C^\infty$ functions whose denominator does not vanish is $C^\infty$ (by
-the quotient rule and induction on the order of the derivative). For
-$x\le0$, $h(x)=0$ and $s(x)=\frac0{h(1-x)}=0$; for $x\ge1$, $1-x\le0$, so
-$h(1-x)=0$ and $s(x)=\frac{h(x)}{h(x)}=1$. (For $0<x<1$, $0<s(x)<1$.)
+the quotient rule and induction on the order of the derivative). Hence $s$ is
+$C^\infty$.
+
+\emph{Values.} For $x\le0$, $h(x)=0$ and $s(x)=\frac0{h(1-x)}=0$. For $x\ge1$,
+$1-x\le0$, so $h(1-x)=0$ and $s(x)=\frac{h(x)}{h(x)}=1$. (For $0<x<1$,
+$0<s(x)<1$.)
 
 (c) Let $b(x)=s(x+2)\,s(2-x)$, a product of $C^\infty$ functions. For
 $\abs x\le1$, $x+2\ge1$ and $2-x\ge1$, so both factors are $1$ and
-$b(x)=1$. For $x\ge2$, $2-x\le0$, so $s(2-x)=0$; for $x\le-2$,
+$b(x)=1$.
+
+For $x\ge2$, $2-x\le0$, so $s(2-x)=0$; for $x\le-2$,
 $x+2\le0$, so $s(x+2)=0$. Hence $b=0$ outside $(-2,2)$.
 
 % ---------------------------------------------------------------------
@@ -186,14 +249,15 @@ $\sigma'=\sigma(1-\sigma)$.
 \emph{Symmetry.} Multiplying numerator and denominator by $e^{-x}$,
 $\sigma(-x)=\frac1{1+e^x}=\frac{e^{-x}}{e^{-x}+1}=1-\sigma(x)$.
 
-\emph{Bijection.} For every $x$, $1+e^{-x}>1$, so $0<\sigma(x)<1$, and
-$\sigma'=\sigma(1-\sigma)>0$: $\sigma$ is strictly increasing, hence
-injective. Let $p\in(0,1)$. The equation $p=\frac1{1+e^{-x}}$ is
-equivalent to $1+e^{-x}=\frac1p$, that is $e^{-x}=\frac{1-p}p$; as
-$\frac{1-p}p>0$, this is equivalent to $-x=\log\frac{1-p}p$, that is
-$x=\log\frac p{1-p}$. So every $p\in(0,1)$ is the value of $\sigma$ at
-exactly one point: $\sigma$ is a bijection of $\R$ onto $(0,1)$, with
-inverse $p\mapsto\log\frac p{1-p}$.
+\emph{Bijection.} For every $x$, $1+e^{-x}>1$, so $0<\sigma(x)<1$:
+$\sigma$ maps $\R$ into $(0,1)$. Let $p\in(0,1)$; we solve $\sigma(x)=p$. As
+$\frac{1-p}p>0$,
+\[
+  p=\frac1{1+e^{-x}}\iff1+e^{-x}=\frac1p\iff e^{-x}=\frac{1-p}p
+  \iff-x=\log\frac{1-p}p\iff x=\log\frac p{1-p}.
+\]
+So every $p\in(0,1)$ is the value of $\sigma$ at exactly one point: $\sigma$ is a
+bijection of $\R$ onto $(0,1)$, with inverse $p\mapsto\log\frac p{1-p}$.
 
 \emph{Log-sum-exp.} Both sides are symmetric in $x,y$, so we may assume
 $x\ge y$, that is $\max(x,y)=x$. Then $0<e^y\le e^x$, so
@@ -208,14 +272,21 @@ Proposition~\ref*{book-elementary:prop:hyperbolic}(i)--(ii),
 $\tanh'=\frac{\cosh^2-\sinh^2}{\cosh^2}=\frac1{\cosh^2}$, and
 $1-\tanh^2=\frac{\cosh^2-\sinh^2}{\cosh^2}=\frac1{\cosh^2}$ too.
 
-\emph{Bijection.} $\tanh'>0$, so $\tanh$ is strictly increasing. Writing
-$\tanh x=\frac{1-e^{-2x}}{1+e^{-2x}}$ shows $\tanh x\to1$ as $x\to\infty$, and
-$\tanh$ is odd, so $\tanh x\to-1$ as $x\to-\infty$. It is continuous, so by the
-intermediate value theorem its image is $(-1,1)$ (the values $\pm1$ are not
-attained, since $\abs{\sinh}<\cosh$ by $\cosh^2-\sinh^2=1$).
+\emph{Bijection.} Since $\tanh'=\frac1{\cosh^2}>0$, $\tanh$ is strictly
+increasing. Dividing numerator and denominator by $e^x$,
+\[
+  \tanh x=\frac{e^x-e^{-x}}{e^x+e^{-x}}=\frac{1-e^{-2x}}{1+e^{-2x}}\to1
+  \qquad(x\to\infty),
+\]
+and $\tanh$ is odd, so $\tanh x\to-1$ as $x\to-\infty$.
 
-\emph{Inverse.} If $y=\tanh x=\frac{e^{2x}-1}{e^{2x}+1}$, then
-$e^{2x}(1-y)=1+y$, so $e^{2x}=\frac{1+y}{1-y}$ and
+From $\cosh^2x-\sinh^2x=1$ we get $\abs{\sinh x}<\cosh x$, so $-1<\tanh x<1$ for
+all $x$. The function $\tanh$ is continuous with the limits $\pm1$; therefore,
+by the intermediate value theorem, its image is $(-1,1)$.
+
+\emph{Inverse.} Let $y=\tanh x$. Multiplying numerator and denominator by $e^x$,
+$y=\frac{e^{2x}-1}{e^{2x}+1}$. So $y\,e^{2x}+y=e^{2x}-1$, that is,
+$e^{2x}(1-y)=1+y$. Hence $e^{2x}=\frac{1+y}{1-y}$ and
 $x=\frac12\log\frac{1+y}{1-y}$.
 
 \emph{Sigmoid.}
@@ -232,33 +303,53 @@ between $0$ and $x$ with
   E(x)-\sum_{k=0}^n\frac{x^k}{k!}=\frac{E^{(n+1)}(c)}{(n+1)!}x^{n+1}
   =\frac{E(c)}{(n+1)!}x^{n+1}.
 \]
-As $E$ is positive and increasing (which follows from $E'=E$ and $E(0)=1$
-alone, Theorem~\ref*{book-elementary:thm:exp}) and $c\le\abs x$,
-$0<E(c)\le E(\abs x)=e^{\abs x}$; this gives the bound. For fixed $x$,
-$\frac{\abs x^{n+1}}{(n+1)!}\to0$ as $n\to\infty$
+The function $E$ is positive and increasing, which follows from $E'=E$ and $E(0)=1$
+alone (Theorem~\ref*{book-elementary:thm:exp}). As $c\le\abs x$,
+$0<E(c)\le E(\abs x)=e^{\abs x}$, and
+\[
+  \Bigl|E(x)-\sum_{k=0}^n\frac{x^k}{k!}\Bigr|
+  \le\frac{\abs x^{n+1}}{(n+1)!}\,e^{\abs x}.
+\]
+For $x=0$ both sides are $0$.
+
+For fixed $x$, $\frac{\abs x^{n+1}}{(n+1)!}\to0$ as $n\to\infty$
 (Exercise~\ref*{book-sequences:exr:ratio}), so the partial sums
 $\sum_{k=0}^n\frac{x^k}{k!}$ converge to $E(x)$: $E$ is the sum of its
 Taylor series, without using the definition of $E$ by the series.
 
 % ---------------------------------------------------------------------
 \solution{elementary:exr:sinc}
-\emph{Convergence.} Integrating by parts (Corollary~\ref*{book-integral:cor:parts}) with $u=\frac1x$ and $v=-\cos x$,
+\emph{Convergence.} Integrating by parts
+(Corollary~\ref*{book-integral:cor:parts}) with $u=\frac1x$ and $v=-\cos x$,
 \[
-  \int_1^c\frac{\sin x}x\dd x=\cos1-\frac{\cos c}c-\int_1^c\frac{\cos x}{x^2}\dd x .
+  \int_1^c\frac{\sin x}x\dd x=\cos1-\frac{\cos c}c-\int_1^c\frac{\cos x}{x^2}\dd
+  x .
 \]
-As $c\to\infty$, $\frac{\cos c}c\to0$, and
-$\int_1^c\frac{\cos x}{x^2}\dd x$ has a limit: write
-$\frac{\cos x}{x^2}=g^+-g^-$ with $0\le g^\pm\le\frac1{x^2}$; each
-$c\mapsto\int_1^cg^\pm$ increases and is bounded by $\int_1^\infty\frac{\dd x}{x^2}=1$, so it has a limit. So the left side has a
-limit.
+As $c\to\infty$, $\frac{\cos c}c\to0$, because $\abs{\cos c}\le1$. The last
+integral has a limit, too: $\bigl|\frac{\cos x}{x^2}\bigr|\le\frac1{x^2}$, and
+the improper integral of $\frac1{x^2}$ on $[1,\infty)$ converges; therefore, by
+Theorem~\ref*{book-elementary:thm:equivalent-tests}(ii), that of
+$\frac{\cos x}{x^2}$ converges. So the left side has a limit.
 
-\emph{Divergence of the absolute integral.} For $k\ge1$, on $[k\pi,(k+1)\pi]$ we have $\frac1x\ge\frac1{(k+1)\pi}$ and
-$\int_{k\pi}^{(k+1)\pi}\abs{\sin x}\dd x\ge\bigl|\int_{k\pi}^{(k+1)\pi}\sin x\dd x\bigr|=\abs{\cos k\pi-\cos(k+1)\pi}=2$, because
-$\cos k\pi=(-1)^k$ (Proposition~\ref*{book-elementary:prop:signs}(i)); so $\int_{k\pi}^{(k+1)\pi}\frac{\abs{\sin x}}x\dd x\ge\frac2{(k+1)\pi}$. Summing over $1\le k<N$,
-$\int_\pi^{N\pi}\frac{\abs{\sin x}}x\dd x\ge\frac2\pi\sum_{k=2}^N\frac1k$, which tends to $\infty$.
+\emph{Divergence of the absolute integral.} Let $k\ge1$. On $[k\pi,(k+1)\pi]$ we
+have $\frac1x\ge\frac1{(k+1)\pi}$. Moreover, because $\cos k\pi=(-1)^k$
+(Proposition~\ref*{book-elementary:prop:signs}(i)),
+\[
+  \int_{k\pi}^{(k+1)\pi}\abs{\sin x}\dd x
+  \ge\Bigl|\int_{k\pi}^{(k+1)\pi}\sin x\dd x\Bigr|
+  =\abs{\cos k\pi-\cos(k+1)\pi}=2 .
+\]
+Hence $\int_{k\pi}^{(k+1)\pi}\frac{\abs{\sin x}}x\dd x\ge\frac2{(k+1)\pi}$.
+Summing over $1\le k<N$,
+\[
+  \int_\pi^{N\pi}\frac{\abs{\sin x}}x\dd
+  x\ge\frac2\pi\sum_{k=1}^{N-1}\frac1{k+1} =\frac2\pi\sum_{k=2}^N\frac1k,
+\]
+which tends to $\infty$ as $N\to\infty$.
 
-So, like $1-\frac12+\frac13-\cdots$, this improper integral converges only because positive and negative
-parts cancel, and $\frac{\sin x}x$ is not Lebesgue integrable on $[1,\infty)$.
+\emph{Comparison.} So, like $1-\frac12+\frac13-\cdots$, this improper integral
+converges only because positive and negative parts cancel, and $\frac{\sin x}x$
+is not Lebesgue integrable on $[1,\infty)$.
 
 % ---------------------------------------------------------------------
 \solution{elementary:exr:expansions}
@@ -306,14 +397,25 @@ since numerator and denominator are equivalent to $\frac{x^4}3$ and $x^4$
 (Proposition~\ref*{book-elementary:prop:landau-rules}(v) and
 Lemma~\ref*{book-elementary:lem:quotient}).
 
-(c) For $a=0$ the limit is $1$. Let $a\ne0$ and $y_n=\frac an$, so $y_n\to0$
-and $y_n\ne0$. Since $\frac{\log(1+y)}y\to1$ as $y\to0$
-(Example~\ref*{book-elementary:ex:landau}), the sequential criterion
-(Theorem~\ref*{book-continuity:thm:sequential}) gives $\frac{\log(1+y_n)}{y_n}
-\to1$, that is $n\log\bigl(1+\frac an\bigr)=a\,\frac{\log(1+y_n)}{y_n}\to
-a$ (for
-$n>\abs a$, so that $1+\frac an>0$). By continuity of $\exp$,
-$\bigl(1+\frac an\bigr)^n=e^{n\log(1+a/n)}\to e^a$.
+(c) Let $n>\abs a$, so that $1+\frac an>0$, and put $h=\frac1n\to0$. From
+$\log(1+y)=y-\frac{y^2}2+o(y^2)$ with $y=ah$,
+\[
+  n\log\Bigl(1+\frac an\Bigr)=\frac1h\Bigl(ah-\frac{a^2h^2}2+o(h^2)\Bigr)=a+v,
+  \qquad v=-\frac{a^2h}2+o(h).
+\]
+Here $v\to0$ and $v=O(h)$. Since $e^v=1+v+o(v)$ and $o(v)=o(h)$,
+\[
+  \Bigl(1+\frac an\Bigr)^n=e^{a+v}=e^a\,e^v
+  =e^a\Bigl(1-\frac{a^2h}2+o(h)\Bigr).
+\]
+Hence
+\[
+  n\Bigl(e^a-\Bigl(1+\frac an\Bigr)^n\Bigr)
+  =\frac1h\cdot e^a\Bigl(\frac{a^2h}2+o(h)\Bigr)\to\frac{a^2e^a}2 .
+\]
+So $(1+\frac an)^n$ approaches $e^a$ with an error of about $\frac{a^2e^a}{2n}$.
+For $a=1$ this is $\frac e{2n}$, as in
+Example~\ref*{book-elementary:ex:expansions}(iii).
 
 % ---------------------------------------------------------------------
 \solution{elementary:exr:equivalent-series}
@@ -324,11 +426,11 @@ Theorem~\ref*{book-elementary:thm:equivalent-tests}(i) applies.
 (Proposition~\ref*{book-elementary:prop:compared}) and is non-zero for
 $n\ge2$. Since $\frac{e^y-1}y\to1$ as $y\to0$, the sequential criterion
 (Theorem~\ref*{book-continuity:thm:sequential}) gives
-$\frac{n^{1/n}-1}{y_n}\to1$,
-so $n^{1/n}-1\sim\frac{\log n}n$. For $n\ge3$, $\log n\ge1$, so
-$\frac{\log n}n\ge
-\frac1n$, and $\sum\frac{\log n}n$ diverges by comparison with the harmonic
-series. So $\sum(n^{1/n}-1)$ diverges.
+$\frac{n^{1/n}-1}{y_n}\to1$, so $n^{1/n}-1\sim\frac{\log n}n$.
+
+For $n\ge3$ we have $n>e$, so $\log n\ge1$ and $\frac{\log n}n\ge\frac1n$. Hence
+$\sum\frac{\log n}n$ diverges by comparison with the harmonic series, and
+$\sum(n^{1/n}-1)$ diverges.
 
 (b) With $h=\frac1n$, $h-\log(1+h)=\frac{h^2}2+o(h^2)$, so the terms are
 equivalent to $\frac1{2n^2}$, and the series converges
@@ -347,9 +449,11 @@ converge by (b).
 (a) \emph{Step 1: $0<\sin x<x$.} By
 Proposition~\ref*{book-elementary:prop:signs}(iii), on $[0,\frac\pi2]$ $\sin$ is
 strictly increasing and $\cos$ is strictly decreasing. So
-$\sin x>\sin0=0$ and $\cos x<\cos0=1$ for $0<x\le\frac\pi2$. The function $h(x)=x-\sin x$ has $h(0)=0$ and
-$h'(x)=1-\cos x>0$ on $(0,\frac\pi2]$; by the mean value theorem,
-$h(x)=h'(c)x>0$ for $0<x\le\frac\pi2$, with $0<c<x$.
+$\sin x>\sin0=0$ and $\cos x<\cos0=1$ for $0<x\le\frac\pi2$.
+
+The function $h(x)=x-\sin x$ has $h(0)=0$ and $h'(x)=1-\cos x>0$ on
+$(0,\frac\pi2]$. By the mean value theorem, for $0<x\le\frac\pi2$ there is
+$c\in(0,x)$ with $h(x)=h'(c)x>0$; that is, $\sin x<x$.
 
 \emph{Step 2: the limit.} By induction $0<x_{n+1}=\sin x_n<x_n\le\frac\pi2$. The
 sequence decreases and is bounded below by $0$, so it converges to some
@@ -365,11 +469,12 @@ the sequential criterion (Theorem~\ref*{book-continuity:thm:sequential})
 gives
 $\frac1{x_{n+1}^2}-\frac1{x_n^2}=\frac1{\sin^2x_n}-\frac1{x_n^2}\to\frac13$.
 
-(c) By Proposition~\ref*{book-sequences:prop:cesaro}(ii) applied to
-$u_n=\frac1{x_n^2}$, $\frac1{nx_n^2}\to\frac13$, so $\frac{nx_n^2}3\to1$. Since
-the
-square root is continuous (Example~\ref*{book-continuity:ex:continuous}(iii)),
-$x_n\sqrt{\frac n3}\to1$: $x_n\sim\sqrt{\frac3n}$.
+(c) Let $u_n=\frac1{x_n^2}$. By (b), $u_{n+1}-u_n\to\frac13$. Therefore, by
+Proposition~\ref*{book-sequences:prop:cesaro}(ii), $\frac{u_n}n\to\frac13$, that
+is, $\frac1{nx_n^2}\to\frac13$, and $\frac{nx_n^2}3\to1$. Since the square root
+is continuous (Example~\ref*{book-continuity:ex:continuous}(iii)),
+$x_n\sqrt{\frac n3}\to1$. This quotient is $\frac{x_n}{\sqrt{3/n}}$; hence
+$x_n\sim\sqrt{\frac3n}$.
 
 % ---------------------------------------------------------------------
 \solution{elementary:exr:integral-remainder}
@@ -378,11 +483,13 @@ $f''(x)=-\frac1{(1+x)^2}$,
 $f'''(x)=\frac2{(1+x)^3}$, $f^{(4)}(x)=-\frac6{(1+x)^4}$, all continuous, and
 $f(0)=0$,
 $f'(0)=1$, $f''(0)=-1$, $f'''(0)=2$. By
-Theorem~\ref*{book-elementary:thm:taylor-integral} at $x_0=0$, for $x\ge0$,
-\[
-  \log(1+x)=x-\frac{x^2}2+\int_0^x\frac{(x-t)^2}2\cdot\frac2{(1+t)^3}\dd t
-  =x-\frac{x^2}2+\frac{x^3}3-\int_0^x\frac{(x-t)^3}6\cdot\frac6{(1+t)^4}\dd t .
-\]
+Theorem~\ref*{book-elementary:thm:taylor-integral} at $x_0=0$, for $x\ge0$, with
+$n=2$ and with $n=3$,
+\begin{align*}
+  \log(1+x)&=x-\frac{x^2}2+\int_0^x\frac{(x-t)^2}2\cdot\frac2{(1+t)^3}\dd t,\\
+  \log(1+x)&=x-\frac{x^2}2+\frac{x^3}3
+  -\int_0^x\frac{(x-t)^3}6\cdot\frac6{(1+t)^4}\dd t .
+\end{align*}
 Both integrands are non-negative on $[0,x]$, so both integrals are
 non-negative (Theorem~\ref*{book-integral:thm:properties}). The first
 equality gives the lower bound, the second the upper bound.

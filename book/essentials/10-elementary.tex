@@ -99,6 +99,13 @@ hence $\sin(x+\pi)=-\sin x$, $\cos(x+\pi)=-\cos x$ and $\cos k\pi=(-1)^k$, and
 $\sin$, $\cos$ have period $2\pi$; $2\pi$ is the circumference of the unit
 circle (\bk{elementary:rem:circle}).
 \end{essthm}
+\begin{essthm}[2]{Jordan's inequality}{elementary:prop:jordan}
+For $0\le u\le\frac\pi2$, $\frac{2u}\pi\le\sin u\le u$; hence
+$\frac{2\abs u}\pi\le\abs{\sin u}\le\abs u$ for $\abs u\le\frac\pi2$, and
+$\abs{\sin u}\le\abs u$ for all $u\in\R$. On $[0,\frac\pi2]$ the graph of $\sin$
+lies between its chord and its tangent at $0$, because $\frac{\sin u}u$
+decreases.
+\end{essthm}
 
 \begin{essthm}[3]{The inverse tangent}{elementary:thm:arctan}
 $\tan=\frac\sin\cos$ is a strictly increasing bijection from
@@ -116,6 +123,7 @@ $\R$ with $f^{(n)}(0)=0$ for all $n$: its Taylor series at $0$ is $0$, while
 $f>0$ away from $0$. So $f$ is not analytic at $0$.
 \end{essthm}
 
+\needspace{12\baselineskip}
 \esssection{Comparison of functions}
 
 \begin{essdef}[3]{$o$, $O$ and $\sim$}{elementary:def:landau}
@@ -309,8 +317,9 @@ the first diverges and that of the second converges.
         \frac{x^2}8+o(x^2)$ (\stars{3}).
   \item \exr{elementary:exr:expansion-limits}:
         $\frac{e^x-1-x}{x^2}\to\frac12$,
-        $\frac1{\sin^2x}-\frac1{x^2}\to\frac13$ and $(1+\frac an)^n\to e^a$,
-        by expansions (\stars{3}).
+        $\frac1{\sin^2x}-\frac1{x^2}\to\frac13$ and
+        $n\bigl(e^a-(1+\frac an)^n\bigr)\to\frac{a^2e^a}2$, by expansions
+        (\stars{3}).
   \item \exr{elementary:exr:equivalent-series}: $\sum(n^{1/n}-1)$ and
         $\sum(e-(1+\frac1n)^n)$ diverge, $\sum(\frac1n-\log(1+\frac1n))$
         converges (\stars{3}).
