@@ -140,6 +140,9 @@ $\Usum(\ind_K,P)+\eta\ge b-a-s$. This holds for every $\eta>0$; hence
 $\Usum(\ind_K,P)\ge b-a-s$.
 \end{proof}
 
+The proof does not use that $K$ is closed; the sets $K$ to which we apply the lemma
+are closed.
+
 % =====================================================================
 \section{Exercises}
 % =====================================================================
@@ -538,9 +541,9 @@ If unbounded functions are allowed, there is a trivial example on $[0,1]$:
 $g(0)=0$,
 $g(x)=\frac1x$ for $x>0$, and $g_n=g$ for all $n$.
 
-(c) On $[0,1]$ let $D$ be Dirichlet's function and $h_n=\frac1nD$. If $h_n$ were
-integrable, so
-would be $D=nh_n$. As $0\le h_n\le\frac1n$, $h_n\to0$ uniformly, and the
+(c) On $[0,1]$ let $D$ be Dirichlet's function and $h_n=\frac1nD$. Every
+subinterval contains rational and irrational numbers, so $\Usum(h_n,P)=\frac1n$ and
+$\Lsum(h_n,P)=0$ for every partition $P$: $h_n$ is not integrable. As $0\le h_n\le\frac1n$, $h_n\to0$ uniformly, and the
 function $0$ is
 integrable.
 
@@ -726,14 +729,22 @@ on $[b,c]$ and
 $b\le a\le c$. Show that $\int_a^bf=\int_a^cf+\int_c^bf$.
 \end{abexercise}
 \solutionhead
-(a) An antiderivative of $g$ is $\frac{x^4}4$, so $\int_u^vg=\frac{v^4-u^4}4$,
-for $u>v$ too.
+(a) The function $g$ is continuous, $g>0$ on $(0,1]$ and $g<0$ on $[-2,0)$.
+Therefore, by Exercise~7.4.3(c) applied to $g$ and to $-g$ (its proof does not use
+the present exercise),
+\[
+  \int_0^1g>0,\qquad\int_{-1}^0g<0,\qquad\int_{-2}^0g<0 .
+\]
 \begin{itemize}
-  \item[(i)] $\frac{1-0}4+\frac{1-0}4=\frac12$: positive.
-  \item[(ii)] $\frac{0-1}4+\frac{1-0}4=0$: zero. (By definition
-  $\int_1^0g=-\int_0^1g$.)
-  \item[(iii)] $\frac{16-1}4+\frac{1-0}4=4$: positive.
+  \item[(i)] $\int_0^{-1}g+\int_0^1g=-\int_{-1}^0g+\int_0^1g$ is a sum of two
+  positive numbers: positive.
+  \item[(ii)] By definition $\int_1^0g=-\int_0^1g$, so the sum is zero.
+  \item[(iii)] By Theorem~7.4.1,
+  $\int_1^{-2}g=-\int_{-2}^1g=-\int_{-2}^0g-\int_0^1g$. So the sum is
+  $-\int_{-2}^0g$: positive.
 \end{itemize}
+(With the fundamental theorem of Section~7.5 and the antiderivative
+$\frac{x^4}4$, the three values are $\frac12$, $0$ and $4$.)
 
 (b) As $b\le a\le c$, Theorem~7.4.1 gives $\int_b^cf=\int_b^af+\int_a^cf$ (if
 $a=b$ or $a=c$, one of the
@@ -1468,7 +1479,8 @@ $K$: there is $\delta>0$ with $\abs{f(x)-f(y)}<\alpha$ for all $x,y\in K$ with
 $\abs{x-y}<\delta$.
 \end{abexercise}
 \solutionhead
-The set $K$ is closed and bounded, hence compact. It contains no point of
+If $K=\emptyset$ there is nothing to prove. The set $K$ is closed and bounded,
+hence compact. It contains no point of
 $D^\alpha$. So for each
 $x\in K$ there is $\delta_x>0$ with
 \[
