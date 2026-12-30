@@ -23,7 +23,7 @@ bounded and continuous except at $c$. Suppose $g$ is continuous on $[a,b]$
 and equal to $f$ except at finitely many points. Choose $r>0$ so small that
 none of these points lies in $(c-r,c)\cup(c,c+r)$, and that $c-r>a$,
 $c+r<b$. Then $g=0$ on $(c-r,c)$ and $g=1$ on $(c,c+r)$. Taking the limits
-of $g(c-\frac rn)=0$ and of $g(c+\frac rn)=1$ as $n\to\infty$, continuity
+of $g(c-\frac rn)=0$ and of $g(c+\frac rn)=1$ ($n\ge2$) as $n\to\infty$, continuity
 gives $g(c)=0$ and $g(c)=1$, a contradiction.
 
 % ---------------------------------------------------------------------
@@ -70,7 +70,7 @@ $G(x)=F(x^2)$, and the chain rule gives $G'(x)=F'(x^2)\cdot2x=2xf(x^2)$.
 \solution{integral:exr:power-sums}
 The sum $\frac1{n^{p+1}}\sum_{k=1}^nk^p=\sum_{k=1}^n\bigl(\frac kn\bigr)^p\frac1n$ is a Riemann sum of $x^p$ on
 $[0,1]$ for the uniform partition with right endpoints as tags. The mesh $\frac1n$
-tends to $0$, so by Theorem~\ref*{book-integral:thm:riemann-sums} the sums tend
+tends to $0$, so by Corollary~\ref*{book-integral:cor:riemann-sum-sequence} the sums tend
 to $\int_0^1x^p\dd x$, which is $\frac1{p+1}$ by the fundamental theorem with
 $F(x)=\frac{x^{p+1}}{p+1}$.
 

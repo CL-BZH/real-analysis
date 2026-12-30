@@ -732,7 +732,7 @@ $F(y)-F(x)=\int_a^yf-\int_a^xf=\int_x^yf$. By
   =M(y-x).
 \]
 So $F$ is Lipschitz with constant $M$, hence (uniformly) continuous
-(\cref{continuity:def:lipschitz}).
+(\cref{continuity:prop:lipschitz}).
 
 \emph{Derivative.} Let $f$ be continuous at $c$. Let $\eps>0$ and choose
 $\delta>0$ with $\abs{f(t)-f(c)}<\eps$ for all $t\in[a,b]$ with
@@ -1201,23 +1201,23 @@ graph of $f$, one unit interval at a time
 \begin{axis}[width=11cm,height=5.5cm,xmin=0.6,xmax=7.4,ymin=0,ymax=1.1,
   axis lines=left,xtick={1,...,7},ytick=\empty]
   \fill[red!15] (axis cs:1,0) rectangle (axis cs:2,1.0);
-  \draw[red!70!black] (axis cs:1,0) rectangle (axis cs:2,1.0);
-  \fill[blue!25] (axis cs:1,0) rectangle (axis cs:2,{2^(-1.2)});
   \fill[red!15] (axis cs:2,0) rectangle (axis cs:3,{2^(-1.2)});
-  \draw[red!70!black] (axis cs:2,0) rectangle (axis cs:3,{2^(-1.2)});
-  \fill[blue!25] (axis cs:2,0) rectangle (axis cs:3,{3^(-1.2)});
   \fill[red!15] (axis cs:3,0) rectangle (axis cs:4,{3^(-1.2)});
-  \draw[red!70!black] (axis cs:3,0) rectangle (axis cs:4,{3^(-1.2)});
-  \fill[blue!25] (axis cs:3,0) rectangle (axis cs:4,{4^(-1.2)});
   \fill[red!15] (axis cs:4,0) rectangle (axis cs:5,{4^(-1.2)});
-  \draw[red!70!black] (axis cs:4,0) rectangle (axis cs:5,{4^(-1.2)});
-  \fill[blue!25] (axis cs:4,0) rectangle (axis cs:5,{5^(-1.2)});
   \fill[red!15] (axis cs:5,0) rectangle (axis cs:6,{5^(-1.2)});
-  \draw[red!70!black] (axis cs:5,0) rectangle (axis cs:6,{5^(-1.2)});
-  \fill[blue!25] (axis cs:5,0) rectangle (axis cs:6,{6^(-1.2)});
   \fill[red!15] (axis cs:6,0) rectangle (axis cs:7,{6^(-1.2)});
-  \draw[red!70!black] (axis cs:6,0) rectangle (axis cs:7,{6^(-1.2)});
+  \fill[blue!25] (axis cs:1,0) rectangle (axis cs:2,{2^(-1.2)});
+  \fill[blue!25] (axis cs:2,0) rectangle (axis cs:3,{3^(-1.2)});
+  \fill[blue!25] (axis cs:3,0) rectangle (axis cs:4,{4^(-1.2)});
+  \fill[blue!25] (axis cs:4,0) rectangle (axis cs:5,{5^(-1.2)});
+  \fill[blue!25] (axis cs:5,0) rectangle (axis cs:6,{6^(-1.2)});
   \fill[blue!25] (axis cs:6,0) rectangle (axis cs:7,{7^(-1.2)});
+  \draw[red!70!black] (axis cs:1,0) rectangle (axis cs:2,1.0);
+  \draw[red!70!black] (axis cs:2,0) rectangle (axis cs:3,{2^(-1.2)});
+  \draw[red!70!black] (axis cs:3,0) rectangle (axis cs:4,{3^(-1.2)});
+  \draw[red!70!black] (axis cs:4,0) rectangle (axis cs:5,{4^(-1.2)});
+  \draw[red!70!black] (axis cs:5,0) rectangle (axis cs:6,{5^(-1.2)});
+  \draw[red!70!black] (axis cs:6,0) rectangle (axis cs:7,{6^(-1.2)});
   \addplot[very thick,domain=1:7.3,samples=80] {1/x^1.2};
 \end{axis}
 \end{tikzpicture}
@@ -1394,7 +1394,7 @@ We use the oscillation $\osc_f(x)$ of \cref{continuity:def:oscillation}
 with $A=[a,b]$. Then $f$ is continuous at $x$ if and only if $\osc_f(x)=0$,
 and, $[a,b]$ being closed, $D_\alpha=\{x\in[a,b]:\osc_f(x)\ge\alpha\}$ is
 closed (\cref{continuity:prop:oscillation}); it is bounded, hence
-compact. The set of discontinuities is $D=\bigcup_{n\ge1}D_{1/n}$.
+compact. The set of points of discontinuity is $\bigcup_{n\ge1}D_{1/n}$.
 
 \emph{($\Rightarrow$)} Let $f$ be integrable. By
 \cref{integral:prop:measure-zero} (countable unions) it suffices to show
@@ -1427,7 +1427,7 @@ total length $2\eta(n+1)=\frac\eps4$. The total length is
 $<\frac\eps2+\frac\eps4<\eps$. So $D_\alpha$ has measure zero.
 
 \Needspace{15\baselineskip}
-\emph{($\Leftarrow$)} Suppose $D$ has measure zero. Let $\abs f\le M$ with
+\emph{($\Leftarrow$)} Suppose the set of points of discontinuity has measure zero. Let $\abs f\le M$ with
 $M>0$ (enlarge $M$ if needed), $\eps>0$, and $\alpha=\frac\eps{4(b-a)}$. We
 construct a partition $P$ with $\Usum(f,P)-\Lsum(f,P)<\eps$
 (\cref{integral:fig:lebesgue}).
@@ -1463,12 +1463,13 @@ construct a partition $P$ with $\Usum(f,P)-\Lsum(f,P)<\eps$
 are covered by finitely many open intervals $J_i$ (red) of small total
 length; there $f$ may oscillate by as much as $2M$. The rest of $[a,b]$
 (blue) is cut into pieces of length $<\delta$ (blue ticks), on each of which
-$f$ oscillates by at most $\alpha$.}
+$f$ oscillates by at most $\alpha$. The points of the partition inside the $J_i$
+are not drawn.}
 \label{integral:fig:lebesgue}
 \end{figure}
 
-\emph{Step 1: cover the bad set.} The set $D_\alpha\subseteq D$ has measure
-zero, so it is covered by open intervals of total length $<\frac\eps{4M}$.
+\emph{Step 1: cover the bad set.} The function $f$ is discontinuous at every
+point of $D_\alpha$; so $D_\alpha$ has measure zero, and it is covered by open intervals of total length $<\frac\eps{4M}$.
 Since $D_\alpha$ is compact, finitely many of them, $J_1,\dots,J_p$, already
 cover $D_\alpha$ (\cref{topology:thm:heine-borel}); let
 $G=J_1\cup\dots\cup J_p$.
@@ -1621,10 +1622,10 @@ series.
   \draw[gray] (axis cs:0,0) -- (axis cs:8.3,0);
 \end{axis}
 \end{tikzpicture}
-\caption{The step function of $a_n=\frac{(-1)^n}{n+1}$ and its integral
-function: $F$ passes
-through the partial sums $1,\frac12,\frac56,\dots$ at the integers and tends to
-$\log2$. The improper
+\caption{The step function $f$ of $a_n=\frac{(-1)^n}{n+1}$ (blue) and its
+integral function $F$ (red). At the integers $1,2,3,\dots$ the values of $F$ are the
+partial sums $1,\frac12,\frac56,\dots$, and $F(c)$ tends to $\log2$ (dashed) as
+$c\to\infty$. The improper
 integral converges conditionally, like the series.}
 \label{integral:fig:series-integral}
 \end{figure}
@@ -1663,6 +1664,8 @@ does not tend to $0$ as $x\to\infty$.
 \end{example}
 
 The table puts series and improper integrals next to the order-free notions.
+There $\lambda$ is the Lebesgue measure on $\R$, which extends the length of
+intervals (\measurebook{} writes it $m$).
 
 \begin{center}
 \renewcommand{\arraystretch}{1.25}
@@ -1759,10 +1762,12 @@ and improper integrals (5.5).
 \textbf{Abbott.} Chapter~7: the definition (7.2), discontinuities (7.3),
 properties (7.4), the fundamental theorem (7.5) and Lebesgue's criterion
 (7.6); Section~8.1 goes on to the generalised (gauge) integral.
-\textbf{Others.} Tao, Chapter~11; Candelpergher, \emph{Calcul int\'egral},
-Section~3.8 (series as integrals); Laczkovich \& S\'os, Chapters~14, 15 and~19;
-Ross,
-Sections~32--34 and~36; Zorich, Chapter~6.
+\textbf{Others.} Tao, Chapter~11 (through piecewise constant functions; the
+integral test in 11.6); Candelpergher, \emph{Calcul int\'egral}, Section~3.8
+(series as integrals); Laczkovich \& S\'os, Chapters~14, 15 and~19 (improper
+integrals); Ross, Sections~32--34 and~36 (improper integrals); Zorich,
+Chapter~6 (through Riemann sums; Lebesgue's criterion stated in 6.1, improper
+integrals in 6.5).
 \end{sources}
 
 \begin{chaptersummary}
