@@ -85,6 +85,9 @@
   \tcolorboxenvironment{example*}{bookthm=bookexample}
 \fi
 
+% the parts of a statement are printed as they are cited: (i), (ii), (iii)
+\setlist[enumerate,1]{label=(\roman*)}
+
 % ---------- pedagogical boxes ---------------------------------------------
 \newtcolorbox{intuition}[1][In words]{bookbox=bookintuition, title={#1}}
 \newtcolorbox{keyidea}[1][Key idea]{bookbox=bookkey, title={#1}}
