@@ -46,7 +46,8 @@ one or two sentences}`, in one column. The boxes (defined in
 they restate: `\begin{essthm}[stars]{Title}{label}`. `essdef`, `essthm`,
 `essex`, `essproof` (the idea of a proof worth knowing, a few sentences)
 and `essmethod[stars]{what it does}` (numbered `steps`) are followed by
-one `essexercises` box per chapter; `esspitfall` boxes sit next to the
+one `essexercises` box per chapter (two if the list is long and would not
+fit on a page); `esspitfall` boxes sit next to the
 results they concern. Rules:
 
 - Every box is readable on its own, in full sentences: it states its

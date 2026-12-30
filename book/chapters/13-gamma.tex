@@ -307,11 +307,32 @@ linear function $x\mapsto cx$), $x\mapsto\frac1x$ on $(0,\infty)$
 (the logarithms add).
 
 To prove that $\Gamma$ is log-convex we must compare the integral of a product
-$f(t)g(t)$ with the integrals of powers of $f$ and of $g$.
+$f(t)g(t)$ with the integrals of powers of $f$ and of $g$. We begin with two
+numbers, that is, with one value of $t$. In this chapter $0^p=0$ for $p>0$.
+
+\begin{corollary}[Young's inequality]
+\label{gamma:cor:young}
+Let $p,q>1$ with $\frac1p+\frac1q=1$. For all $u,v\ge0$,
+\[
+  uv\le\frac{u^p}p+\frac{v^q}q .
+\]
+\end{corollary}
+
+\begin{proof}
+If $uv=0$, the left-hand side is $0$ and the right-hand side is $\ge0$.
+Otherwise $u,v>0$, and \cref{gamma:prop:weighted-means}(i), with
+$\lambda=\frac1p$, $1-\lambda=\frac1q$, $a=u^p$ and $b=v^q$, gives
+\[
+  uv=(u^p)^{1/p}(v^q)^{1/q}\le\frac{u^p}p+\frac{v^q}q .\qedhere
+\]
+\end{proof}
+
+For $p=q=2$ it says $uv\le\frac{u^2+v^2}2$, that is, $(u-v)^2\ge0$. For $p=3$,
+$q=\frac32$, $u=1$ and $v=4$: $4\le\frac13+\frac{8}{3/2}=\frac{17}3$.
 
 \begin{lemma}[H\"older's inequality]
 \label{gamma:lem:holder}
-Let $p,q>1$ with $\frac1p+\frac1q=1$ (and $0^p=0^q=0$). Let $f,g\ge0$ be
+Let $p,q>1$ with $\frac1p+\frac1q=1$. Let $f,g\ge0$ be
 integrable on $[a,b]$, with $f^p,g^q$ integrable. Then
 \[
   \int_a^bfg\le\Bigl(\int_a^bf^p\Bigr)^{1/p}\Bigl(\int_a^bg^q\Bigr)^{1/q}.
@@ -335,24 +356,12 @@ $q=\frac32$, $f(x)=x$ and $g=1$ on $[0,1]$ it says
 $\frac12\le\bigl(\frac14\bigr)^{1/3}\cdot1\approx0.63$.
 
 \begin{proof}
-We prove an inequality for two numbers and apply it at each point to $f(x)$ and
-$g(x)$, divided by suitable constants.
+The path: we apply Young's inequality at each point $x$ to the numbers $f(x)$ and
+$g(x)$, divided by suitable constants, and integrate.
 
-\emph{Step 1: Young's inequality.} For $u,v\ge0$,
-\[
-  uv\le\frac{u^p}p+\frac{v^q}q .
-\]
-If $uv=0$, the left-hand side is $0$ and the
-right-hand side is $\ge0$. Otherwise $u,v>0$, and
-\cref{gamma:prop:weighted-means}(i), with $\lambda=\frac1p$,
-$1-\lambda=\frac1q$ and the numbers $u^p$, $v^q$, gives
-\[
-  uv=(u^p)^{1/p}(v^q)^{1/q}\le\frac{u^p}p+\frac{v^q}q .
-\]
-
-\emph{Step 2: normalise.} Let $A=(\int f^p)^{1/p}$ and
+\emph{Step 1: normalise.} Let $A=(\int f^p)^{1/p}$ and
 $B=(\int g^q)^{1/q}$, integrals over $[a,b]$. Suppose first $A>0$ and
-$B>0$. Apply Step~1 at each point $x$ to the numbers $\frac{f(x)}A$ and
+$B>0$. Apply \cref{gamma:cor:young} at each point $x$ to the numbers $\frac{f(x)}A$ and
 $\frac{g(x)}B$, and integrate:
 \[
   \frac1{AB}\int fg\le\frac1{pA^p}\int f^p+\frac1{qB^q}\int g^q
@@ -361,7 +370,7 @@ $\frac{g(x)}B$, and integrate:
 because $\int f^p=A^p$ and $\int g^q=B^q$; the function $fg$ is integrable by
 \cref{integral:prop:products}. So $\int fg\le AB$.
 
-\emph{Step 3: the case $A=0$ or $B=0$.} If $A=0$, apply Step~1 to $\tau f(x)$
+\emph{Step 2: the case $A=0$ or $B=0$.} If $A=0$, apply Young's inequality to $\tau f(x)$
 and $\frac{g(x)}\tau$ for a number $\tau>0$. As $\int f^p=0$,
 \[
   \int fg=\int(\tau f)\,\frac g\tau\le\frac{\tau^p}p\int f^p+\frac1{q\tau^q}\int
@@ -372,7 +381,7 @@ This holds for every $\tau>0$, and the right-hand
 side tends to $0$ as $\tau\to\infty$; so $\int fg\le0=AB$. If $B=0$, exchange
 $f$ and $g$, and $p$ and $q$.
 
-\emph{Step 4: improper integrals.} Let $R$ be the right-hand side of the second
+\emph{Step 3: improper integrals.} Let $R$ be the right-hand side of the second
 inequality of the lemma. For $[c,d]\subset(\alpha,\beta)$, the first inequality
 on $[c,d]$ gives
 \[
