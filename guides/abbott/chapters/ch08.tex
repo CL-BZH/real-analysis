@@ -194,6 +194,8 @@ integrable
 with $\int_a^bf=A$.
 \end{abexercise}
 \solutionhead
+(This is also Exercise~7.2.6; here the tags come from Exercise~8.1.4.)
+
 Let $\eps>0$, take the $\delta$ of the hypothesis for $\frac\eps4$, and let $P$
 be a partition
 into equal subintervals shorter than $\delta$. By Exercise~8.1.4(b) there are
@@ -1439,9 +1441,9 @@ lines=middle,
 \begin{abexercise}{8.4.9}{Tests for improper integrals}
 Let $f$ be defined on $[a,\infty)$ and integrable on every $[a,b]$. (a) Show
 that the improper integral of
-$f$ converges if and only if for every $\eps>0$ there is $M>a$ with
+$f$ converges if and only if for every $\eps>0$ there is $t_0>a$ with
 $\bigl|\int_c^df\bigr|<\eps$ for all
-$d>c\ge M$. (b) Let $0\le f\le g$. Show that the improper integral of $f$
+$d>c\ge t_0$. (b) Let $0\le f\le g$. Show that the improper integral of $f$
 converges if that of $g$
 converges. (c) State and prove a test on absolute convergence.
 \end{abexercise}
@@ -1449,28 +1451,28 @@ converges. (c) State and prove a test on absolute convergence.
 Let $F(b)=\int_a^bf$, so that $\int_c^df=F(d)-F(c)$.
 
 (a) \emph{($\Rightarrow$)} Let $F(b)\to L$ as $b\to\infty$. For $\eps>0$ there
-is $M>a$ with
-$\abs{F(b)-L}<\frac\eps2$ for $b\ge M$. For $d>c\ge M$,
+is $t_0>a$ with
+$\abs{F(b)-L}<\frac\eps2$ for $b\ge t_0$. For $d>c\ge t_0$,
 $\abs{F(d)-F(c)}\le\abs{F(d)-L}+\abs{L-F(c)}<\eps$.
 
 \emph{($\Leftarrow$)} Let $a_n=F(a+n)$. By the hypothesis $(a_n)$ is a Cauchy
 sequence; so $a_n\to L$ for some
-$L$. Let $\eps>0$, and take $M$ as in the hypothesis for $\frac\eps2$. Choose
-$n$ with $a+n\ge M$ and
-$\abs{a_n-L}<\frac\eps2$. For every $b\ge M$,
+$L$. Let $\eps>0$, and take $t_0$ as in the hypothesis for $\frac\eps2$. Choose
+$n$ with $a+n\ge t_0$ and
+$\abs{a_n-L}<\frac\eps2$. For every $b\ge t_0$,
 \[
   \abs{F(b)-L}\le\abs{F(b)-F(a+n)}+\abs{a_n-L}<\eps .
 \]
 So $F(b)\to L$.
 
-(b) Let $\eps>0$. By (a) for $g$ there is $M$ with $\int_c^dg<\eps$ for $d>c\ge
-M$. Then
+(b) Let $\eps>0$. By (a) for $g$ there is $t_0$ with $\int_c^dg<\eps$ for
+$d>c\ge t_0$. Then
 $0\le\int_c^df\le\int_c^dg<\eps$, and the improper integral of $f$ converges by
 (a).
 
 (c) \emph{If the improper integral of $\abs f$ converges, then that of $f$
 converges.} Let $\eps>0$. By (a)
-for $\abs f$ there is $M$ with $\int_c^d\abs f<\eps$ for $d>c\ge M$. Then
+for $\abs f$ there is $t_0$ with $\int_c^d\abs f<\eps$ for $d>c\ge t_0$. Then
 $\bigl|\int_c^df\bigr|\le\int_c^d\abs f<\eps$, and the improper integral of $f$
 converges by (a).
 
@@ -1592,7 +1594,7 @@ $d\to\infty$. So the convergence is uniform on $[\frac12,\infty)$.
 
 (b) No. Fix $d$ and take $x=\frac1d$: the error is $de^{-1}$, which is greater
 than $1$ for $d>e$. So for
-$\eps=1$ no $M$ serves all $x>0$.
+$\eps=1$ no $t_0$ serves all $x>0$.
 
 \begin{abexercise}{8.4.16}{An $M$-test for integrals}
 For every $x\in A$ let $t\mapsto f(x,t)$ be integrable on every $[a,b]$, let
@@ -1606,15 +1608,16 @@ $a\le t<\infty$ converges uniformly on $A$.
 $\abs{f(x,t)}$ converges, and by
 8.4.9(c) so does that of $f(x,t)$. Let $F(x)$ be its value.
 
-\emph{Uniformity.} Let $\eps>0$. By Exercise~8.4.9(a) for $g$ there is $M$ with
-$\int_d^bg<\frac\eps2$ for all $b>d\ge M$. Then for all $x\in A$ and $b>d\ge M$
+\emph{Uniformity.} Let $\eps>0$. By Exercise~8.4.9(a) for $g$ there is $t_0$
+with $\int_d^bg<\frac\eps2$ for all $b>d\ge t_0$. Then for all $x\in A$ and
+$b>d\ge t_0$
 \[
   \Bigl|\int_a^bf(x,t)\dd t-\int_a^df(x,t)\dd t\Bigr|=\Bigl|\int_d^bf(x,t)\dd
   t\Bigr|
   \le\int_d^bg<\frac\eps2 .
 \]
 Let $b\to\infty$: $\bigl|F(x)-\int_a^df(x,t)\dd t\bigr|\le\frac\eps2<\eps$ for
-all $d\ge M$ and all $x\in A$.
+all $d\ge t_0$ and all $x\in A$.
 
 \begin{abexercise}{8.4.17}{Continuity of an improper integral}
 Prove Theorem~8.4.8: if $f$ is continuous for $a\le x\le b$, $t\ge c$, and the
@@ -1698,8 +1701,8 @@ for $x>0$,}
 \]
 For $n=0$ this is the definition of $x!$. As $\frac{\mathrm d}{\mathrm
 dx}t^x=t^x\log t$, the derivative of $f_n$
-with respect to $x$ is $f_{n+1}$ (at $t=0$ both are $0$). So the claim follows by induction from
-Theorem~8.4.9, if for every
+with respect to $x$ is $f_{n+1}$ (at $t=0$ both are $0$). So the claim follows
+by induction from Theorem~8.4.9, if for every
 $n\ge0$ and $0<a<b$: (1) $f_n$ is continuous for $a\le x\le b$, $t\ge0$; (2) its
 improper integral
 converges uniformly for $x\in[a,b]$.

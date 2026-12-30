@@ -40,9 +40,11 @@ prove the chain rule.
 
 \paragraph{L'Hospital's rule.} Abbott proves the form $\frac00$
 (Theorem~5.3.6) and also a form in which only the denominator is assumed to tend
-to $\pm\infty$ (Theorem~5.3.8). The book proves both
-(Theorem~\bookref{derivative:thm:lhopital},
-Proposition~\bookref{derivative:prop:lhopital-infinity}).
+to $\pm\infty$ (Theorem~5.3.8). The book proves both, in
+Theorem~\bookref{derivative:thm:lhopital} and
+Proposition~\bookref{derivative:prop:lhopital-infinity}, and deduces the two
+rules for $x\to\infty$
+(Corollary~\bookref{derivative:cor:lhopital-at-infinity}).
 
 \paragraph{The nowhere-differentiable function.} Abbott uses
 $g(x)=\sum_{n=0}^\infty2^{-n}h(2^nx)$, where $h(x)$ is the distance from $x$ to
@@ -632,8 +634,8 @@ Therefore, by Rolle's theorem, there is $c\in(a,b)$ with
 (b) The chord of the curve from $(g(a),f(a))$ to $(g(b),f(b))$ has the direction
 $(g(b)-g(a),f(b)-f(a))$. The velocity of the curve at the time $t=c$ is
 $(g'(c),f'(c))$. The theorem says that these two vectors are parallel. So, if
-the velocity at $c$ is not zero and the two ends of the curve are different points,
-the tangent to the curve at the point $t=c$ is
+the velocity at $c$ is not zero and the two ends of the curve are different
+points, the tangent to the curve at the point $t=c$ is
 parallel to
 the chord.
 
@@ -862,7 +864,7 @@ $\phi$.
 \begin{itemize}
   \item $0\le h\le1$; $h=0$ at the even integers and $h=1$ at the odd integers.
   \item $\abs{h(s)-h(t)}\le\abs{s-t}$ for all $s,t\in\R$.
-  \item On $[p,p+1]$, with $p\in\Z$, $h$ is linear, with slope $1$ if $p$ is
+  \item On $[p,p+1]$, with $p\in\Z$, $h$ is affine, with slope $1$ if $p$ is
   even and $-1$ if
         $p$ is odd.
 \end{itemize}
@@ -1500,7 +1502,7 @@ $2^m2^{-n}\bigl(h(2^ny_m)-h(2^nx_m)\bigr)$ to $D_m$.
         consecutive multiples of $2^{n-m}=\frac1{2^{m-n}}$. Every integer is a
         multiple of
         $\frac1{2^{m-n}}$, so there is no integer strictly between the ends.
-        Hence $h$ is linear
+        Hence $h$ is affine
         on this interval with slope $\pm1$, and the contribution is
         $2^m2^{-n}\cdot(\pm2^{n-m})=\pm1$.
   \item \emph{$n>m$.} Both $2^nx_m=2^{n-m}p_m$ and $2^ny_m=2^{n-m}(p_m+1)$ are
@@ -1544,7 +1546,7 @@ In fact \emph{$f$ is differentiable at every non-dyadic $x$}. For $y\ne x$,
   \frac{f(y)-f(x)}{y-x}=\sum_{n=0}^\infty\Bigl(\frac23\Bigr)^nq_n(y),\qquad
   q_n(y)=\frac{h(2^ny)-h(2^nx)}{2^ny-2^nx},
 \]
-and $\abs{q_n(y)}\le1$. As $2^nx$ is not an integer, $h$ is linear near $2^nx$,
+and $\abs{q_n(y)}\le1$. As $2^nx$ is not an integer, $h$ is affine near $2^nx$,
 with a slope
 $\sigma_n=\pm1$; so $q_n(y)=\sigma_n$ for all $y$ close enough to $x$. How close
 depends on $n$.
@@ -1610,7 +1612,7 @@ Let $\sigma=1$ if $p$ is even and $\sigma=-1$ if $p$ is odd.
 \begin{itemize}
   \item \emph{$n<k$.} Then $3^nx$ is not an integer, because $k$ is as small as
   possible, and $h$
-        is linear near $3^nx$. So once $m$ is large, these terms contribute
+        is affine near $3^nx$. So once $m$ is large, these terms contribute
         opposite amounts
         to $\Delta_+$ and $\Delta_-$, and nothing to $\Delta_++\Delta_-$.
   \item \emph{$k\le n<m$.} Then $3^nx=3^{n-k}p$ is an integer with the parity of

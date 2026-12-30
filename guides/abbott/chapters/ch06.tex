@@ -213,9 +213,9 @@ on $A$.
 \emph{Case 2: $c$ is the right end of $A$.} Choose $d\in A$ with $d<c$, let
 $r=\frac{c-d}2$, $B=\{y\in A:y\ge c-r\}$, and use the quotients
 $\frac{f(y-1/n)-f(y)}{-1/n}$ on $B$ for $n\ge\frac1r$. For
-$y\in B$ we have $y>y-\frac1n\ge c-2r=d$, so $y-\frac1n\in A$. These quotients are
-continuous on $B$, and for $\frac1n<\delta$ they differ from $f'(y)$ by less than
-$\eps$. Hence $f'$ is continuous on $B$, and at $c$, as in Case~1.
+$y\in B$ we have $y>y-\frac1n\ge c-2r=d$, so $y-\frac1n\in A$. These quotients
+are continuous on $B$, and for $\frac1n<\delta$ they differ from $f'(y)$ by less
+than $\eps$. Hence $f'$ is continuous on $B$, and at $c$, as in Case~1.
 
 (Compare the direct proof in Exercise~5.2.8(b).)
 
@@ -306,8 +306,8 @@ every $x$,
 \[
   0\le f_m(x)-f_n(x)\le\sum_{k=n+1}^m2^{-k}<2^{-n}.
 \]
-Therefore, by the Cauchy criterion (Theorem~6.2.5), $(f_n)$ converges uniformly to
-a function $f$.
+Therefore, by the Cauchy criterion (Theorem~6.2.5), $(f_n)$ converges uniformly
+to a function $f$.
 
 Fix $k$. The functions $f_n-2^{-k}\ind_{[1/k,\infty)}$ with $n\ge k$ are
 continuous at
@@ -1956,11 +1956,11 @@ The function $f$ is uniformly continuous on $[a,b]$. Take $\delta>0$ with
 $\abs{f(s)-f(t)}<\frac\eps2$ whenever $\abs{s-t}<\delta$, and a partition
 $a=x_0<x_1<\dots<x_n=b$ with $x_i-x_{i-1}<\delta$ for every $i$. Let $\varphi$
 be the function that is
-equal to $f$ at the points $x_i$ and linear on each $[x_{i-1},x_i]$. It is
+equal to $f$ at the points $x_i$ and affine on each $[x_{i-1},x_i]$. It is
 continuous, so it is
 polygonal.
 
-Let $x\in[x_{i-1},x_i]$. A linear function on an interval takes its values
+Let $x\in[x_{i-1},x_i]$. An affine function on an interval takes its values
 between its values
 at the two ends, so $\varphi(x)$ lies between $f(x_{i-1})$ and $f(x_i)$. Both of
 these numbers
@@ -2139,7 +2139,7 @@ The function $x\mapsto M\,q(\frac xM)$ is a polynomial.
 Why can $h_a$ be
 uniformly approximated by a polynomial on $[-1,1]$? (c) Let $\varphi$ be a
 polygonal function
-that is linear on each $[a_i,a_{i+1}]$, where $-1=a_0<a_1<\dots<a_n=1$. Show
+that is affine on each $[a_i,a_{i+1}]$, where $-1=a_0<a_1<\dots<a_n=1$. Show
 that there are
 constants $b_0,\dots,b_{n-1}$ with
 $\varphi(x)=\varphi(-1)+b_0h_{a_0}(x)+\dots+b_{n-1}h_{a_{n-1}}(x)$ on $[-1,1]$.
@@ -2175,7 +2175,7 @@ than $\frac\eps2$ on $[-1,1]$.
 (c) Let $m_i$ be the slope of $\varphi$ on $[a_i,a_{i+1}]$, $i=0,\dots,n-1$. On
 $[a_j,a_{j+1}]$ the
 function $h_{a_i}$ has slope $1$ if $i\le j$ and slope $0$ if $i>j$. So
-$\psi=\varphi(-1)+\sum_{i=0}^{n-1}b_ih_{a_i}$ is linear on $[a_j,a_{j+1}]$, with
+$\psi=\varphi(-1)+\sum_{i=0}^{n-1}b_ih_{a_i}$ is affine on $[a_j,a_{j+1}]$, with
 slope
 $b_0+b_1+\dots+b_j$. These slopes are those of $\varphi$ if we take
 \[
