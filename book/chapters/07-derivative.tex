@@ -1275,6 +1275,10 @@ In case (ii), $\abs{G(t)}\to\infty$ as $t\to0^+$; therefore, by
 \cref{derivative:prop:lhopital-infinity}(i), $\frac{F(t)}{G(t)}\to L$.
 \end{proof}
 
+For a limit as $x\to-\infty$, apply the corollary to $x\mapsto f(-x)$ and
+$x\mapsto g(-x)$; the quotient of their derivatives is
+$\frac{f'(-x)}{g'(-x)}$.
+
 \Needspace{10\baselineskip}
 \begin{example}[Denominators that tend to infinity]
 \label{derivative:ex:lhopital-infinity}
@@ -1301,9 +1305,9 @@ is $\frac{10\,100}{20\,001}\approx0.505$.
 \end{example}
 
 \begin{pitfall}
-Without one of the hypotheses $f(a)=g(a)=0$ and $\abs{g(x)}\to\infty$ the rule
-is false. For $f(x)=x+1$ and $g(x)=x+2$,
-$\lim_{x\to0}\frac{f(x)}{g(x)}=\frac12$, whereas
+The rule needs one of two hypotheses: $f(a)=g(a)=0$, or $\abs{g(x)}\to\infty$.
+When neither of them holds, the conclusion can be false. For $f(x)=x+1$ and
+$g(x)=x+2$, $\lim_{x\to0}\frac{f(x)}{g(x)}=\frac12$, whereas
 $\frac{f'(x)}{g'(x)}=\frac11=1$. Check that the quotient has the form
 $\frac00$, or that $\abs{g(x)}\to\infty$, before differentiating.
 
