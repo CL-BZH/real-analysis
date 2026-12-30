@@ -18,7 +18,8 @@ and $\frac{14}n<\eps$ as soon as $n>\frac{14}\eps$.
   \abs{\frac{3n^2+1}{n^2+5}-3}<\frac{14}n\le\frac{14}N<\eps .
 \]
 
-(b) Choose $N\in\N$ with $N>\frac1{\eps^2}$. For $n\ge N$, $n>\frac1{\eps^2}$, so
+(b) Choose $N\in\N$ with $N>\frac1{\eps^2}$. For $n\ge N$, $n>\frac1{\eps^2}$,
+so
 $\sqrt n>\frac1\eps$ (square roots preserve order) and $\frac1{\sqrt n}<\eps$.
 
 (c) Multiplying and dividing by $\sqrt{n+1}+\sqrt n$,
@@ -164,11 +165,13 @@ $x_n\to\infty$.
 
 % ---------------------------------------------------------------------
 \solution{sequences:exr:peaks}
-(a) \emph{Infinitely many peaks.} List them as $m_1<m_2<\cdots$. Since $m_k$ is a
+(a) \emph{Infinitely many peaks.} List them as $m_1<m_2<\cdots$. Since $m_k$ is
+a
 peak and $m_{k+1}>m_k$, $x_{m_k}\ge x_{m_{k+1}}$. So $(x_{m_k})$ is decreasing.
 
 \emph{Finitely many peaks.} Choose $n_1$ larger than every peak. Since $n_1$ is
-not a peak, there is $n_2>n_1$ with $x_{n_2}>x_{n_1}$. Since $n_2$ is also larger
+not a peak, there is $n_2>n_1$ with $x_{n_2}>x_{n_1}$. Since $n_2$ is also
+larger
 than every peak, it is not a peak, so there is $n_3>n_2$ with $x_{n_3}>x_{n_2}$.
 Continuing by induction gives a strictly increasing subsequence.
 
@@ -188,7 +191,8 @@ $\limsup(x_n+y_n)=\lim w_n\le\lim u_n+\lim v_n$.
 \emph{Strict inequality.} For $x_n=(-1)^n$ and $y_n=-(-1)^n$,
 $\limsup(x_n+y_n)=0<2=\limsup x_n+\limsup y_n$.
 
-\emph{Equality if $y_n\to y$.} In this case $\limsup y_n=y$ and $\limsup(-y_n)=-y$
+\emph{Equality if $y_n\to y$.} In this case $\limsup y_n=y$ and
+$\limsup(-y_n)=-y$
 (Proposition~\ref*{book-sequences:prop:limsup}(iii)). Applying the
 inequality to $x_n=(x_n+y_n)+(-y_n)$ gives
 $\limsup x_n\le\limsup(x_n+y_n)-y$, that is,
@@ -274,7 +278,8 @@ $s'\in S$ exceeds $a_k$, and $s'\le b_k$.
 
 \emph{Step 3: limits.} $(a_k)$ is increasing and bounded above by $b_1$, and
 $(b_k)$ is decreasing and bounded below by $a_1$, so both converge: $a_k\to a$
-and $b_k\to b$. Since $b_k-a_k\to0$ by (a) and Proposition~\ref*{book-sequences:prop:standard}(i),
+and $b_k\to b$. Since $b_k-a_k\to0$ by (a) and
+Proposition~\ref*{book-sequences:prop:standard}(i),
 $a=b$.
 
 \emph{Step 4: $a=\sup S$.} If $s'\in S$, then $s'\le b_k$ for all $k$, so

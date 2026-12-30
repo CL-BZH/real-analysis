@@ -458,9 +458,9 @@ If $\alpha=1$ the test is inconclusive.
 \begin{proof}
 (i) \emph{Step 1: a geometric bound.} Choose $q$ with $\alpha<q<1$. By
 \cref{sequences:prop:limsup-form}(i) there is $N$ with
-$\abs{a_n}^{1/n}<q$, that is $\abs{a_n}<q^n$, for all $n\ge N$ (taking
-$n$-th powers preserves the inequality, by Step~1 of the proof of
-\cref{real-numbers:thm:roots}).
+$\abs{a_n}^{1/n}<q$, that is $\abs{a_n}<q^n$, for all $n\ge N$
+(\cref{real-numbers:lem:power-differences}(iii): $n$-th powers preserve the
+order of numbers $\ge0$).
 
 \emph{Step 2: compare.} $\sum q^n$ converges, so $\sum\abs{a_n}$ converges by
 \cref{series:thm:comparison}.
@@ -608,8 +608,8 @@ the error $e-s_4\approx0.0099$ is below the bound
 $\frac1{4\cdot4!}=\frac1{96}\approx0.0104$. By comparison,
 $\bigl(1+\frac1n\bigr)^n$ is still $0.0135$ below $e$ for $n=100$.
 
-The error $e-s_n$ lies strictly between $0$ and $\frac1{n!}$, so it is not a
-multiple of $\frac1{n!}$. This is the reason why $e$ is irrational.
+The error $e-s_n$ lies strictly between $0$ and $\frac1{n!}$, so it is not an
+integer multiple of $\frac1{n!}$. This is the reason why $e$ is irrational.
 
 \begin{theorem}[$e$ is irrational]
 \label{series:thm:e-irrational}
@@ -633,8 +633,9 @@ and $1$: a contradiction.
 \label{series:sec:absolute}
 % =====================================================================
 
-The tests of the last two sections find one bound for all partial sums; they
-need terms $\ge0$. A series with terms of both signs is first replaced by the
+To prove convergence, the tests of the last two sections find one bound for all
+partial sums, and this works only for terms $\ge0$. A series with terms of both
+signs is first replaced by the
 series of the absolute values.
 
 \begin{definition}[Absolute convergence]
@@ -971,7 +972,8 @@ degree $i+j=n$ are put together:
   &\qquad=a_0b_0+(a_0b_1+a_1b_0)x+(a_0b_2+a_1b_1+a_2b_0)x^2+\cdots
 \end{align*}
 The coefficient of $x^n$ is $\sum_{i=0}^na_ib_{n-i}$. The next theorem shows
-that this grouping along the diagonals $i+j=n$ gives the right sum.
+that, for absolutely convergent series, this grouping along the diagonals
+$i+j=n$ gives the right sum.
 
 \begin{theorem}[Cauchy product]
 \label{series:thm:cauchy-product}
@@ -1044,7 +1046,9 @@ $C_N=A_NB_N+(C_N-A_NB_N)\to AB$.
 
 \begin{example}[The square of the geometric series]
 \label{series:ex:geometric-square}
-Let $\abs x<1$ and $a_n=b_n=x^n$, with $A=B=\frac1{1-x}$. Then
+Let $\abs x<1$ and $a_n=b_n=x^n$. The series $\sum_{n\ge0}x^n$ converges
+absolutely, since $\sum_{n\ge0}\abs x^n$ is a convergent geometric series, and
+$A=B=\frac1{1-x}$. Then
 $c_n=\sum_{i=0}^nx^ix^{n-i}=(n+1)x^n$, since each of the $n+1$ products is
 $x^n$. By \cref{series:thm:cauchy-product},
 \[
@@ -1227,8 +1231,9 @@ $n>\frac1{u_i}$ (all $u_i$ are real, since $S<\infty$). List the elements of
 $F_1$, then those of $F_2\setminus F_1$, then those of
 $F_3\setminus F_2$, and so on. Every $i$ with $u_i>0$ appears in this list
 exactly once; hence $\{i:u_i>0\}$ is countable. (An order
-the finite sets $F_1$, $F_2\setminus F_1$, \dots; for infinitely many of them
-at once, this uses the axiom of countable choice: \emph{Infinitely many
+has to be chosen on each of the finite sets $F_1$, $F_2\setminus F_1$, \dots;
+for infinitely many of them at once, this uses the axiom of countable choice:
+\emph{Infinitely many
 choices}, p.~\pageref{sets:par:choice}.)
 \end{proof}
 
@@ -1296,7 +1301,9 @@ is summable, and its sum is the usual one.
 For example, let $u_n=(-\frac12)^{\abs n}$ for $n\in\Z$. The family is summable,
 since $\sum_{n\in\Z}\abs{u_n}=\sum_{n\in\Z}2^{-\abs n}=3$. The positive terms
 have even index $n$: $1$ for $n=0$, then $\frac14,\frac1{16},\dots$, each for
-two indices $n$ and $-n$. The negative terms have odd index. Hence
+two indices $n$ and $-n$. The negative terms have odd index. We add the terms
+along the enumeration $0,1,-1,2,-2,\dots$ of $\Z$
+(\cref{series:thm:enumeration}(i)):
 \begin{align*}
   \sum_{n\in\Z}u_n^+&=1+2\Bigl(\frac14+\frac1{16}+\cdots\Bigr)
   =1+2\cdot\frac{1/4}{1-1/4}=\frac53,\\*
@@ -1620,8 +1627,9 @@ $\sum_{n=0}^\infty\sum_{m=0}^\infty a_{mn}$ for the same sum.
 $\sum_{(m,n)\in\N_0^2}\abs{a_{mn}}<\infty$: the family is summable.
 
 Now apply \cref{series:thm:blocks}(ii) three times: to the rows, to the
-columns, and to the diagonals $\{(m,n):m+n=k\}$. Each time the theorem says that the blocks are summable, that the family of the block sums is
-summable, and that its sum is $\sum_{(m,n)\in\N_0^2}a_{mn}$.
+columns, and to the diagonals $\{(m,n):m+n=k\}$. Each time the theorem says that
+the blocks are summable, that the family of the block sums is summable, and
+that its sum is $\sum_{(m,n)\in\N_0^2}a_{mn}$.
 \end{proof}
 
 \begin{example}[Rows, columns and diagonals]

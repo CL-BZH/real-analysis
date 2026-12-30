@@ -12,13 +12,14 @@ sums telescope:
 The sum is $1$.
 
 \emph{Second series.} Since $n^2-1=(n-1)(n+1)$,
-$\frac1{n^2-1}=\frac12\bigl(\frac1{n-1}-\frac1{n+1}\bigr)$. For $N\ge2$,
+$\frac1{n^2-1}=\frac12\bigl(\frac1{n-1}-\frac1{n+1}\bigr)$. For $N\ge3$,
 \[
   \sum_{n=2}^N\frac1{n^2-1}
   =\frac12\Bigl(\sum_{n=1}^{N-1}\frac1n-\sum_{n=3}^{N+1}\frac1n\Bigr)
   =\frac12\Bigl(1+\frac12-\frac1N-\frac1{N+1}\Bigr)\to\frac34 ,
 \]
-because the terms $\frac13,\dots,\frac1{N-1}$ occur in both sums. The sum is
+because the terms $\frac13,\dots,\frac1{N-1}$ (none if $N=3$) occur in both
+sums. The sum is
 $\frac34$.
 
 \emph{Bound.} For $n\ge2$, $\frac1{n^2}\le\frac1{n(n-1)}$, so by comparison
@@ -80,10 +81,12 @@ $\{C^{1/k}q:k\ge n\}$. Letting $n\to\infty$,
 
 \emph{Step 3.} As $q>r$ was arbitrary, $\limsup a_n^{1/n}\le r$.
 
-(b) \emph{Root test.} $a_n^{1/n}$ equals $\frac12$ for even $n$ and $\frac13$ for odd
+(b) \emph{Root test.} $a_n^{1/n}$ equals $\frac12$ for even $n$ and $\frac13$
+for odd
 $n$, so $\limsup a_n^{1/n}=\frac12<1$, and the series converges.
 
-\emph{Ratio test.} For even $n$, $\frac{a_{n+1}}{a_n}=\frac{2^n}{3^{n+1}}\to0$; for odd
+\emph{Ratio test.} For even $n$, $\frac{a_{n+1}}{a_n}=\frac{2^n}{3^{n+1}}\to0$;
+for odd
 $n$, $\frac{a_{n+1}}{a_n}=\frac{3^n}{2^{n+1}}\to\infty$. So
 $\limsup\frac{a_{n+1}}{a_n}=\infty$, and part (i) of
 Theorem~\ref*{book-series:thm:ratio} does not apply; neither does part (ii),
@@ -124,7 +127,8 @@ in the first one and $k=m$ only in the second one; so the difference is
 
 (b) Since $(a_k)$ decreases to $0$, $a_k\ge0$ and $a_k-a_{k+1}\ge0$. By (a),
 \begin{align*}
-  \Bigl|\sum_{k=m+1}^na_kb_k\Bigr|&\le Ma_n+Ma_{m+1}+M\sum_{k=m+1}^{n-1}(a_k-a_{k+1})\\
+  \Bigl|\sum_{k=m+1}^na_kb_k\Bigr|&\le
+  Ma_n+Ma_{m+1}+M\sum_{k=m+1}^{n-1}(a_k-a_{k+1})\\
   &=Ma_n+Ma_{m+1}+M(a_{m+1}-a_n)=2Ma_{m+1}.
 \end{align*}
 The sum in the first line telescopes to $a_{m+1}-a_n$. Given $\eps>0$, choose
@@ -132,7 +136,8 @@ $N$ with $2Ma_{N+1}<\eps$. For $n>m\ge N$, $a_{m+1}\le a_{N+1}$, so
 $\bigl|\sum_{k=m+1}^na_kb_k\bigr|<\eps$. Therefore, by the Cauchy criterion
 (Theorem~\ref*{book-series:thm:cauchy}), $\sum a_nb_n$ converges.
 
-(c) With $b_n=(-1)^{n+1}$, the partial sums $B_n$ are $1$ or $0$, so $M=1$ works,
+(c) With $b_n=(-1)^{n+1}$, the partial sums $B_n$ are $1$ or $0$, so $M=1$
+works,
 and (b) gives the convergence of $\sum(-1)^{n+1}a_n$.
 
 For the error bound, use $0\le B_k\le1$ in (a), together with $a_k\ge0$ and
@@ -172,7 +177,8 @@ to $\frac12S$.
 \emph{Step 2: add term by term.} Adding this series to $S$ term by term
 (Proposition~\ref*{book-series:prop:linear}): the terms of $S$ at odd
 positions are $\frac1{2j+1}$ and are unchanged; at position $4k+2$ the two
-terms are $-\frac1{4k+2}$ and $+\frac1{4k+2}$, which cancel; at position $4k+4$ both
+terms are $-\frac1{4k+2}$ and $+\frac1{4k+2}$, which cancel; at position $4k+4$
+both
 are $-\frac1{4k+4}$, which add up to $-\frac1{2k+2}$. The result
 \[
   1+0+\tfrac13-\tfrac12+\tfrac15+0+\tfrac17-\tfrac14+\tfrac19+0+\tfrac1{11}-\tfrac16+\cdots
@@ -189,7 +195,8 @@ $\frac32S\ne S$: the rearrangement changed the sum.
 
 % ---------------------------------------------------------------------
 \solution{series:exr:cauchy-product-fails}
-\emph{Convergence.} $\frac1{\sqrt{n+1}}$ decreases to $0$, so $\sum a_n$ converges by
+\emph{Convergence.} $\frac1{\sqrt{n+1}}$ decreases to $0$, so $\sum a_n$
+converges by
 the alternating series test.
 
 \emph{The product.} The terms are
@@ -203,7 +210,8 @@ $\sqrt{ab}\le\frac{a+b}2$. With $a=i+1$ and $b=n-i+1$,
   \sqrt{(i+1)(n-i+1)}\le\frac{(i+1)+(n-i+1)}2=\frac{n+2}2.
 \]
 Hence
-$\abs{c_n}\ge(n+1)\frac2{n+2}\ge1$, so $c_n\not\to0$ and $\sum c_n$ diverges by the
+$\abs{c_n}\ge(n+1)\frac2{n+2}\ge1$, so $c_n\not\to0$ and $\sum c_n$ diverges by
+the
 term test.
 
 % ---------------------------------------------------------------------
@@ -256,7 +264,8 @@ terms and using periodicity,
   10^\ell y=\sum_{k=1}^\ell d_{N+k}10^{\ell-k}+\sum_{j=1}^\infty
   d_{N+\ell+j}10^{-j}=D+y,
 \]
-where $D=\sum_{k=1}^\ell d_{N+k}10^{\ell-k}$ is an integer. Hence $y=\frac D{10^\ell-1}$ and
+where $D=\sum_{k=1}^\ell d_{N+k}10^{\ell-k}$ is an integer. Hence $y=\frac
+D{10^\ell-1}$ and
 $x=\frac{m_N+y}{10^N}$ are rational.
 
 % ---------------------------------------------------------------------
