@@ -169,8 +169,7 @@ $u(t)=t^x$ and $v(t)=-e^{-t}$, so that $u'(t)=xt^{x-1}$
 $0<\eps^xe^{-\eps}\le\eps^x\to0$ (\cref{elementary:prop:powers}(iii)). As
 $R\to\infty$, for $R\ge1$ and $k\in\N$ with $k\ge x$,
 $0<R^xe^{-R}\le R^ke^{-R}\to0$ (\cref{elementary:prop:growth}). The
-integral on the left is the integrand of $\Gamma(x+1)$, since
-$t^x=t^{(x+1)-1}$; so the left-hand side tends to $\Gamma(x+1)$ and the
+integrand on the left is that of $\Gamma(x+1)$, since $t^x=t^{(x+1)-1}$; so the left-hand side tends to $\Gamma(x+1)$ and the
 last integral to $\Gamma(x)$. Hence $\Gamma(x+1)=0-0+x\,\Gamma(x)$.
 
 \emph{Step 3: the integers.} For $x=1$ the integrand is $e^{-t}$, which is
@@ -201,17 +200,18 @@ $\Gamma(x)$ behaves like $\frac1x$ as $x\to0^+$
   \addplot[only marks,mark=*,mark size=2pt,red!70!black] coordinates
     {(1,1) (2,1) (3,2) (4,6)};
   \node[red!70!black,right] at (axis cs:4,6) {$3!$};
-  \node[red!70!black,above] at (axis cs:3,2) {$2!$};
+  \node[red!70!black,above left] at (axis cs:3,2) {$2!$};
   \draw[dotted] (axis cs:\figval{gamma}{xmin},0) -- (axis
   cs:\figval{gamma}{xmin},\figval{gamma}{gmin});
-  \node[below] at (axis cs:\figval{gamma}{xmin},0) {\small$x_{\min}$};
+  \node[right] at (axis cs:\figval{gamma}{xmin},0.4) {\small$x_{\min}$};
 \end{axis}
 \end{tikzpicture}
-\caption{$\Gamma$ on $(0,4.6)$ (blue). It passes through the points
+\caption{The graph of $\Gamma$ (blue), as far as the height $6.5$. It passes
+through the points
 $(n+1,n!)$ (red dots: $(1,1)$, $(2,1)$, $(3,2)$, $(4,6)$), tends to $\infty$
 at $0$ (like
-$\frac1x$, \cref{gamma:exr:continuity}), and has its minimum near
-$x=\figval{gamma}{xminshort}$.}
+$\frac1x$, \cref{gamma:exr:continuity}), and has its minimum at
+$x_{\min}\approx\figval{gamma}{xminshort}$.}
 \label{gamma:fig:gamma}
 \end{figure}
 
@@ -285,13 +285,13 @@ For $p=q=2$ this is the Cauchy--Schwarz inequality
 (\cref{integral:thm:cauchy-schwarz}) for non-negative functions.
 
 \begin{proof}
-\emph{Step 1: Young's inequality.} For $a,b\ge0$,
-$ab\le\frac{a^p}p+\frac{b^q}q$. If $ab=0$, the left-hand side is $0$ and the
-right-hand side is $\ge0$. Otherwise $a,b>0$, and
+\emph{Step 1: Young's inequality.} For $u,v\ge0$,
+$uv\le\frac{u^p}p+\frac{v^q}q$. If $uv=0$, the left-hand side is $0$ and the
+right-hand side is $\ge0$. Otherwise $u,v>0$, and
 \cref{gamma:prop:weighted-means}(i), with $\lambda=\frac1p$,
-$1-\lambda=\frac1q$ and the numbers $a^p$, $b^q$, gives
+$1-\lambda=\frac1q$ and the numbers $u^p$, $v^q$, gives
 \[
-  ab=(a^p)^{1/p}(b^q)^{1/q}\le\frac{a^p}p+\frac{b^q}q .
+  uv=(u^p)^{1/p}(v^q)^{1/q}\le\frac{u^p}p+\frac{v^q}q .
 \]
 
 \emph{Step 2: normalise.} Let $A=(\int f^p)^{1/p}$ and
@@ -345,8 +345,8 @@ $\lambda(x-1)+(1-\lambda)(y-1)=\lambda x+(1-\lambda)y-1$, and
 $e^{-\lambda t}e^{-(1-\lambda)t}=e^{-t}$. Put
 $f(t)=(t^{x-1}e^{-t})^\lambda$ and $g(t)=(t^{y-1}e^{-t})^{1-\lambda}$.
 These are positive continuous functions on $(0,\infty)$, with
-$f^p=t^{x-1}e^{-t}$ and $g^q=t^{y-1}e^{-t}$, whose improper integrals on
-$(0,\infty)$ converge to $\Gamma(x)$ and $\Gamma(y)$
+$f(t)^p=t^{x-1}e^{-t}$ and $g(t)^q=t^{y-1}e^{-t}$. The improper integrals of $f^p$
+and $g^q$ on $(0,\infty)$ converge to $\Gamma(x)$ and $\Gamma(y)$
 (\cref{gamma:prop:converges}). Therefore, by H\"older's inequality in its
 form for improper integrals (\cref{gamma:lem:holder} with
 $(\alpha,\beta)=(0,\infty)$), and since $\frac1p=\lambda$,
@@ -444,7 +444,7 @@ $\varphi(n+1)=\log n!$. Multiplying by $x>0$,
     \fill (\x,{0.4+1.2*(\x-1)*(\x-1)}) circle (1.6pt);
   \draw[<-,red!70!black] (1.5,1.06) -- (1.25,1.9)
     node[above] {slope $\log n$};
-  \draw[<-,green!45!black] (2.27,2.5) -- (1.75,3.1)
+  \draw[<-,green!45!black] (2.27,2.43) -- (1.75,3.1)
     node[left] {slope of the middle chord};
   \draw[<-,orange!85!black] (2.72,4.3) -- (2.3,4.7)
     node[left] {slope $\log(n+1)$};
@@ -568,11 +568,11 @@ The integrals $I_n$ are the areas under the curves of
 \end{axis}
 \end{tikzpicture}
 \caption{$\sin^nx$ on $[0,\frac\pi2]$ for $n=1,2,4,8,16,32$ (from top to
-bottom). The areas $I_n$
-decrease slowly
-(like $\sqrt{\pi/(2n)}$, \cref{gamma:prop:wallis-size}), and the ratio of two
-consecutive ones, $I_{n+1}$ and $I_n$, tends to $1$: this is the
-squeeze in Wallis's product.}
+bottom). The areas $I_n$ decrease slowly, like $\sqrt{\pi/(2n)}$
+(\cref{gamma:prop:wallis-size}): when $n$ doubles, as from one curve to the next,
+the area is divided by about $\sqrt2$ for large $n$. From $n$ to $n+1$ it changes
+much less, and $\frac{I_{n+1}}{I_n}\to1$: this is the squeeze in Wallis's
+product.}
 \label{gamma:fig:wallis}
 \end{figure}
 
@@ -581,8 +581,9 @@ $0\le\sin x\le1$, so
 $\sin^{2n+1}\le\sin^{2n}\le\sin^{2n-1}$ and $I_{2n+1}\le I_{2n}\le
 I_{2n-1}=\frac{2n+1}{2n}I_{2n+1}$. Since
 $I_{2n+1}>0$ by Step~2, $1\le\frac{I_{2n}}{I_{2n+1}}\le1+\frac1{2n}$, and the
-ratio tends to $1$ (in \cref{gamma:fig:wallis}, consecutive areas are nearly
-equal).
+ratio tends to $1$. For instance
+$\frac{I_4}{I_5}=\frac{3\pi}{16}\cdot\frac{15}8=1.104\ldots$, between $1$ and
+$1+\frac14$.
 
 \emph{Step 4: conclude.} By Step~2,
 \[
@@ -666,7 +667,7 @@ of Stirling's approximation is about $\frac1{12n}$ (\cref{gamma:fig:stirling}).
   legend style={font=\small,at={(0.98,0.98)},anchor=north east}]
   \addplot[only marks,mark=*,mark size=1.8pt,blue!70!black] table[x=n,y=r]
   {figures/gamma-stirling.dat};
-  \addplot[red!70!black,thick] table[x=n,y=bound] {figures/gamma-stirling.dat};
+  \addplot[red!70!black,thick,domain=1:15.5,samples=120] {exp(1/(12*x))};
   \addplot[dashed,domain=0:15.5] {1};
   \legend{$n!/\bigl(\sqrt{2\pi n}(n/e)^n\bigr)$,$e^{1/(12n)}$}
 \end{axis}
@@ -1020,8 +1021,8 @@ $\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$; Section~8.4
 proves the Bohr--Mollerup theorem and Gauss's product formula, and recovers
 Wallis's product from $\Gamma(\frac12)$ in its exercises.
 \textbf{Others.} Laczkovich \& S\'os, Chapter~15 (Wallis's formula and
-Stirling's
-formula); Rudin, \emph{Principles of Mathematical Analysis}, Chapter~8
+Stirling's formula) and Exercises~19.38--19.46 (the gamma function, Gauss's
+formula, duplication); Rudin, \emph{Principles of Mathematical Analysis}, Chapter~8
 (Bohr--Mollerup, beta function, Stirling); Zorich, volume~II, for Euler's
 integrals.
 \end{sources}
