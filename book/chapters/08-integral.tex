@@ -458,17 +458,17 @@ $\frac{b-a}n$ and height $f(b)-f(a)$.
 
 No continuity is assumed here: a monotone function may have infinitely many
 jumps (\cref{continuity:thm:monotone-countable,continuity:exr:jumps}), and it
-is still integrable. The next function is not monotone on any interval, and its
-discontinuities are dense.
+is still integrable. The next function is not monotone on any interval of
+positive length, and its discontinuities are dense.
 
 \begin{example}[Thomae's function]
 \label{integral:ex:thomae}
 Thomae's function $t$ (\cref{continuity:ex:thomae}) is $t(x)=\frac1q$ if
 $x=\frac pq$ in lowest terms with $q\ge1$, and $t(x)=0$ if $x$ is irrational. It
 is integrable on $[0,1]$ with integral $0$, although it is discontinuous at every
-rational. The idea: for each $\eps$ only finitely many values of $t$ are larger
-than $\frac\eps2$, and finitely many points fit into subintervals of small total
-length.
+rational. The idea: for each $\eps>0$ there are only finitely many points $x$ in
+$[0,1]$ with $t(x)\ge\frac\eps2$, and finitely many points fit into subintervals
+of small total length.
 
 \emph{Step 1: lower sums vanish.} Every $I_k$ contains irrationals, and
 $t\ge0$, so $m_k=0$ and $\Lsum(t,P)=0$ for all $P$.
@@ -671,6 +671,7 @@ $\int_0^1x\dd x\cdot\int_0^1x\dd x=\frac14$. What is true for products is
 (\cref{integral:thm:cauchy-schwarz}) below.
 \end{pitfall}
 
+\Needspace{9\baselineskip}
 In (iv) the point $c$ lies between $a$ and $b$. With the convention for
 $\int_b^af$, the formula holds whatever the order of the three points.
 
@@ -708,8 +709,9 @@ $x\in[\alpha,\beta]$.
 \]
 \end{proof}
 
-The functions whose integral is a finite sum of areas of rectangles are the
-following.
+The simplest functions after the constants are those that are constant on
+finitely many pieces. Their integral is a finite sum of areas of rectangles,
+counted with their signs.
 
 \begin{definition}[Step function]
 \label{integral:def:step}
@@ -1085,18 +1087,18 @@ antiderivatives (inverse differentiation).
 
 \begin{pitfall}[Substituting from right to left]
 \label{integral:pit:substitution}
-Often the integral to compute is $\int_{a'}^{b'}f(x)\dd x$, and one puts
+Often the integral to compute is $\int_{\alpha}^{\beta}f(x)\dd x$, and one puts
 $x=\varphi(t)$. This uses the formula from right to left:
 \[
-  \int_{a'}^{b'}f(x)\dd x=\int_a^bf(\varphi(t))\,\varphi'(t)\dd t .
+  \int_{\alpha}^{\beta}f(x)\dd x=\int_a^bf(\varphi(t))\,\varphi'(t)\dd t .
 \]
 \Cref{integral:cor:parts}(ii) needs three things:
 \begin{itemize}
-  \item points $a,b$ with $\varphi(a)=a'$ and $\varphi(b)=b'$;
+  \item points $a,b$ with $\varphi(a)=\alpha$ and $\varphi(b)=\beta$;
   \item $\varphi$ differentiable on $[a,b]$ (on $[b,a]$ if $a>b$) with
         $\varphi'$ continuous;
   \item $f$ continuous on an interval containing the whole image
-        $\varphi([a,b])$, which may be larger than $[a',b']$.
+        $\varphi([a,b])$, which may be larger than $[\alpha,\beta]$.
 \end{itemize}
 
 The map $\varphi$ need not be injective: the proof only compares $F\circ\varphi$
@@ -1118,7 +1120,7 @@ $\varphi(t)=2t^2-t$ on $[0,1]$. The endpoints are right, $\varphi(0)=0$ and
 $\varphi(1)=1$. But $\varphi(\frac14)=\frac18-\frac14=-\frac18$, so
 $\sqrt{\varphi(t)}$ is not even defined near $t=\frac14$: the corollary does not
 apply. A monotone $\varphi$ cannot do this, since its image is exactly the
-interval between $a'$ and $b'$.
+interval between $\alpha$ and $\beta$.
 
 \emph{Simplifying the new integrand.} For $\int_0^1\sqrt{1-x^2}\dd x$ take
 $x=\sin t$, so that $f(\varphi(t))\,\varphi'(t)=\sqrt{1-\sin^2t}\,\cos t
@@ -1130,9 +1132,9 @@ $\abs{\cos t}\cos t$. But $\cos t<0$ on a part of this interval, and writing
 $\cos^2t$ would give $\int_0^{5\pi/2}\cos^2t\dd t=\frac{5\pi}4$, which is wrong.
 
 \emph{Conclusion.} One usually takes $\varphi$ strictly monotone, hence a
-bijection onto the interval between $a'$ and $b'$. Then
-$a=\varphi^{-1}(a')$ and $b=\varphi^{-1}(b')$ (with $a>b$ if $\varphi$ is
-decreasing and $a'<b'$), and it is enough that $f$ is continuous on that
+bijection onto the interval between $\alpha$ and $\beta$. Then
+$a=\varphi^{-1}(\alpha)$ and $b=\varphi^{-1}(\beta)$ (with $a>b$ if $\varphi$ is
+decreasing and $\alpha<\beta$), and it is enough that $f$ is continuous on that
 interval. In the last example, a monotone branch of $\sin$ also keeps $\cos t$ of
 constant sign. Bijectivity is convenient, not required.
 \end{pitfall}
@@ -1404,9 +1406,10 @@ say that the whole area is $1$.
         this function has a limit in $\R$ as $c\to a^+$, written $\int_a^bf$;
         otherwise it diverges.
 
-        On $[a,b)$ one takes $c\mapsto\int_a^cf$ and $c\to b^-$, and on
-        $(-\infty,b]$ one takes $c\mapsto\int_c^bf$ and $c\to-\infty$; the
-        limit in the last case is written $\int_{-\infty}^bf$.
+        On $[a,b)$ one takes $c\mapsto\int_a^cf$ and $c\to b^-$; the limit is
+        again written $\int_a^bf$. On $(-\infty,b]$ one takes
+        $c\mapsto\int_c^bf$ and $c\to-\infty$; the limit is written
+        $\int_{-\infty}^bf$.
   \item Let $-\infty\le\alpha<\beta\le\infty$ and $f\colon(\alpha,\beta)\to\R$
         with $f\in\Riem[c,d]$ for every $c<d$ in $(\alpha,\beta)$. The improper
         integral of $f$ on $(\alpha,\beta)$ converges if, for some
@@ -1426,8 +1429,9 @@ integral when both are defined.
 \begin{enumerate}
   \item In \cref{integral:def:improper}(iii), neither the convergence nor the
         value depends on $m$.
-  \item If $f\in\Riem[a,b]$, then the improper integral of $f$ on $(a,b]$
-        converges, and its value is the ordinary integral $\int_a^bf$.
+  \item If $f\in\Riem[a,b]$, then the improper integrals of $f$ on $(a,b]$ and
+        on $[a,b)$ converge, and both have the ordinary integral $\int_a^bf$ as
+        value.
 \end{enumerate}
 \end{lemma}
 
@@ -1462,6 +1466,10 @@ $\int_\alpha^{m'}f+\int_{m'}^\beta f=\int_\alpha^mf+\int_m^\beta f$.
 \]
 which tends to $0$ as $c\to a^+$. Hence $\int_c^bf$ tends to the ordinary integral
 $\int_a^bf$.
+
+At the other end,
+$\bigl|\int_a^bf-\int_a^cf\bigr|=\bigl|\int_c^bf\bigr|\le M(b-c)$, which tends to
+$0$ as $c\to b^-$. Hence $\int_a^cf$ tends to $\int_a^bf$ too.
 \end{proof}
 
 As for series (\cref{series:def:series}), the object and the number are kept
@@ -1600,11 +1608,20 @@ $\frac1{\sqrt x}$ on $[1,\infty)$ and of $\frac1{x^2}$ on $(0,1]$ diverge.
 (For $p=1$ both diverge: see \cref{integral:ex:p-one} below.)
 \end{example}
 
-% the paragraph and its figure stay on one page
-\needspace{19\baselineskip}
 The next theorem compares a series $\sum f(n)$ with the area under the
-graph of $f$, one unit interval at a time
-(\cref{integral:fig:integral-test}).
+graph of $f$, one unit interval at a time.
+
+\begin{theorem}[Integral test]
+\label{integral:thm:integral-test}
+Let $f\colon[1,\infty)\to[0,\infty)$ be decreasing. Then $\sum_{n\ge1}f(n)$
+converges if and only if the improper integral of $f$ on $[1,\infty)$ converges,
+and for every $N\in\N$,
+$\int_1^{N+1}f\le\sum_{n=1}^Nf(n)\le f(1)+\int_1^Nf$.
+\end{theorem}
+
+% this line and the figure stay on one page
+\needspace{18\baselineskip}
+\Cref{integral:fig:integral-test} shows the comparison.
 
 \begin{figure}[H]
 \centering
@@ -1637,14 +1654,6 @@ $[k,k+1]$ lies between $f(k+1)$ (blue) and $f(k)$ (red outline).}
 \label{integral:fig:integral-test}
 \end{figure}
 
-\begin{theorem}[Integral test]
-\label{integral:thm:integral-test}
-Let $f\colon[1,\infty)\to[0,\infty)$ be decreasing. Then $\sum_{n\ge1}f(n)$
-converges if and only if the improper integral of $f$ on $[1,\infty)$ converges,
-and for every $N\in\N$,
-$\int_1^{N+1}f\le\sum_{n=1}^Nf(n)\le f(1)+\int_1^Nf$.
-\end{theorem}
-
 \begin{proof}
 The function $f$ is monotone, hence integrable on every bounded interval
 $[1,c]$ (\cref{integral:thm:monotone}).
@@ -1652,11 +1661,10 @@ $[1,c]$ (\cref{integral:thm:monotone}).
 \emph{Step 1: one unit interval.} Let $k\in\N$. For $k\le x\le k+1$,
 $f(k+1)\le f(x)\le f(k)$, because $f$ is decreasing. Integrating over
 $[k,k+1]$, an interval of length $1$
-(\cref{integral:thm:properties}(ii)),
+(\cref{integral:thm:properties}(ii); \cref{integral:fig:integral-test}),
 \[
-  f(k+1)\le\int_k^{k+1}f\le f(k)
+  f(k+1)\le\int_k^{k+1}f\le f(k) .
 \]
-(\cref{integral:fig:integral-test}).
 
 \emph{Step 2: sum.} Adding the right-hand inequalities for $k=1,\dots,N$ and
 using additivity,
