@@ -3,7 +3,7 @@
 
 % ---------------------------------------------------------------------
 \solution{integral:exr:definition}
-Let $P_n=\{0,\frac1n,\dots,1\}$. Since $x^2$ is increasing on $[0,1]$,
+Let $P_n=\{0,\frac1n,\dots,1\}$. Since $f(x)=x^2$ is increasing on $[0,1]$,
 $m_k=(\frac{k-1}n)^2$ and $M_k=(\frac kn)^2$. Hence
 \[
   \Usum(f,P_n)=\frac1{n^3}\sum_{k=1}^nk^2=\frac{(n+1)(2n+1)}{6n^2},\qquad
@@ -40,10 +40,13 @@ zero (Proposition~\ref*{book-integral:prop:measure-zero}), and $fg$ is bounded.
 
 % ---------------------------------------------------------------------
 \solution{integral:exr:positive}
-Suppose $f(c)>0$ for some $c$. By continuity there is an interval $J\subseteq[a,b]$ of
-positive length $\ell$ containing $c$ on which $f>\frac{f(c)}2$. By additivity and
-monotonicity, since $f\ge0$ elsewhere,
-$\int_a^bf\ge\int_Jf\ge\frac{f(c)}2\ell>0$: a contradiction. So $f=0$.
+Suppose $f(c)>0$ for some $c$. By continuity there is an interval $J=[u,v]\subseteq[a,b]$ of
+positive length $\ell=v-u$ containing $c$ on which $f>\frac{f(c)}2$. By additivity
+(Corollary~\ref*{book-integral:cor:chasles}) and monotonicity, since $f\ge0$,
+\[
+  \int_a^bf=\int_a^uf+\int_u^vf+\int_v^bf\ge0+\frac{f(c)}2\,\ell+0>0:
+\]
+a contradiction. So $f=0$.
 
 For integrable $f$ it fails: $f=0$ except $f(a)=1$ has $\int f=0$ by
 Proposition~\ref*{book-integral:prop:finite-change}.
@@ -84,10 +87,10 @@ $\abs{\int_a^bf-S_n}\le n\frac{Lh^2}2=\frac{L(b-a)^2}{2n}$.
 
 % ---------------------------------------------------------------------
 \solution{integral:exr:improper}
-In each case the integrand is positive, so $c\mapsto\int_0^c$ (or
-$c\mapsto\int_c^1$, $c\mapsto\int_1^c$) is monotone, and the improper
-integral converges if and only if it is bounded; its value lies in
-$[0,\infty]$ in any case.
+In each case the integrand is non-negative, so
+Proposition~\ref*{book-integral:prop:improper-positive} applies: the improper
+integral converges if and only if the integrals over the bounded intervals are
+bounded.
 
 (a) Converges: the integrand is $\le1$ on $[0,1]$ and $\le\frac1{x^2}$ on $[1,\infty)$, so
 $\int_0^c\le1+\int_1^\infty x^{-2}\dd x=2$ (the
@@ -97,18 +100,20 @@ converges, Example~\ref*{book-integral:ex:powers}).
 (b) Converges, and $\int_0^1\frac{\dd x}{\sqrt x}=2$, by
 Example~\ref*{book-integral:ex:powers} with $p=\frac12$.
 
-(c) Converges: $\frac1{x^{3/2}+x}\le x^{-3/2}$, and $p=\frac32>1$.
+(c) Converges, by comparison: $0\le\frac1{x^{3/2}+x}\le x^{-3/2}$ on $[1,\infty)$, and the
+improper integral of $x^{-3/2}$ on $[1,\infty)$ converges
+(Example~\ref*{book-integral:ex:powers} with $p=\frac32>1$).
 
 (d) Diverges. By substitution $u=1+x^2$,
-$\int_0^c\frac{x\dd x}{1+x^2}=\frac12\int_1^{1+c^2}\frac{\dd u}u$. By the integral test for the
-decreasing function $\frac1u$, $\int_1^{N+1}\frac{\dd u}u\ge\sum_{k=2}^{N+1}\frac1k$, which is
-unbounded (Example~\ref*{book-series:ex:harmonic}).
+$\int_0^c\frac{x\dd x}{1+x^2}=\frac12\int_1^{1+c^2}\frac{\dd u}u$. The upper limit $1+c^2$ tends to
+$\infty$ with $c$, and the improper integral of $\frac1u$ on $[1,\infty)$ diverges
+(Example~\ref*{book-integral:ex:p-one}); so these integrals are not bounded.
 
 % ---------------------------------------------------------------------
 \solution{integral:exr:interval-measure}
 \emph{Step 1.} Suppose $[a,b]\subseteq\bigcup_nJ_n$ with open intervals of total length
-$<b-a$. By Heine--Borel finitely many $J_1,\dots,J_m$ cover $[a,b]$, and so do
-their closures. By the covering lemma in the solution of
+$<b-a$. By Heine--Borel finitely many of them cover $[a,b]$; leave out the empty ones and call
+the others $J_1,\dots,J_m$. Their closures, which have the same lengths, also cover $[a,b]$. By the covering lemma in the solution of
 Exercise~\ref*{book-topology:exr:nowhere-dense}(c),
 $\sum_{i\le m}\abs{J_i}\ge b-a$: a contradiction.
 
@@ -120,8 +125,8 @@ which is not of measure zero; by Lebesgue's criterion it is not integrable.
 
 % ---------------------------------------------------------------------
 \solution{integral:exr:volterra}
-Not necessarily: Volterra's function is a counterexample, as stated. If $f'$ is
-bounded and has countably many discontinuities, its discontinuity set has
+If $f'$ is
+bounded and has at most countably many discontinuities, its discontinuity set has
 measure zero (Proposition~\ref*{book-integral:prop:measure-zero}), so $f'$ is
 integrable by Lebesgue's criterion, and then
 $\int_a^bf'=f(b)-f(a)$ by the fundamental theorem

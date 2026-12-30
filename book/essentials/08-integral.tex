@@ -7,7 +7,7 @@ measure zero. The integral is linear, monotone and additive; products of
 integrable functions are integrable, and Cauchy--Schwarz holds. The fundamental
 theorem of calculus links it to antiderivatives, which gives integration by
 parts and substitution; integrals are limits of Riemann sums. Improper integrals
-are limits of integrals, and behave like series.}
+are limits of integrals, and compare with series.}
 
 \esssection{Darboux sums and integrability}
 
@@ -18,7 +18,7 @@ $m_k=\inf_{I_k}f$ and $M_k=\sup_{I_k}f$; its mesh is $\max_k\Delta x_k$. The
 lower and upper sums are $\Lsum(f,P)=\sum_km_k\Delta x_k$ and
 $\Usum(f,P)=\sum_kM_k\Delta x_k$. Refining $P$ raises $\Lsum$ and lowers
 $\Usum$, and $\Lsum(f,P_1)\le\Usum(f,P_2)$ for any two partitions
-(\bk{integral:lem:refinement}). On every set $J\subseteq[a,b]$,
+(\bk{integral:lem:refinement}). On every non-empty set $J\subseteq[a,b]$,
 $\sup_Jf-\inf_Jf= \sup\{\abs{f(x)-f(y)}:x,y\in J\}$
 (\bk{integral:lem:oscillation}).
 \end{essdef}
@@ -37,7 +37,9 @@ Let $a<b$ and $f\colon[a,b]\to\R$ be bounded. Then $f$ is Riemann integrable
 on $[a,b]$ ($f\in\Riem[a,b]$) if and only if for every
 $\eps>0$ there is a partition $P$ of $[a,b]$ whose upper and lower sums
 (\bk{integral:def:darboux}) satisfy $\Usum(f,P)-\Lsum(f,P)<\eps$. Then
-$\Lsum(f,P)\le\int_a^bf\le\Usum(f,P)$ for every $P$.
+$\Lsum(f,P)\le\int_a^bf\le\Usum(f,P)$ for every $P$. If partitions $P_n$ have
+$\Usum(f,P_n)-\Lsum(f,P_n)\to0$, then $f\in\Riem[a,b]$, and $\Lsum(f,P_n)$ and
+$\Usum(f,P_n)$ tend to $\int_a^bf$ (\bk{integral:cor:criterion-sequence}).
 \end{essthm}
 
 \begin{essex}[3]{Dirichlet's function is not integrable}{integral:ex:dirichlet}
@@ -111,7 +113,7 @@ integrable by Step~1 and linearity.
 If $f,g$ are Riemann integrable on $[a,b]$, $a<b$, then
 $\bigl(\int_a^bfg\bigr)^2\le\int_a^bf^2\int_a^bg^2$. Likewise
 $\bigl(\sum_{k=1}^na_kb_k\bigr)^2\le\sum_{k=1}^na_k^2\sum_{k=1}^nb_k^2$ for real
-numbers.
+numbers (\bk{integral:prop:cauchy-schwarz-sums}).
 \end{essthm}
 
 \begin{essproof}[3]{A non-negative quadratic in $t$}{integral:thm:cauchy-schwarz}
@@ -124,6 +126,7 @@ $B^2\le AC$ again. For sums, take $A=\sum a_k^2$, $B=\sum a_kb_k$,
 $C=\sum b_k^2$.
 \end{essproof}
 
+\needspace{10\baselineskip}
 \esssection{The fundamental theorem of calculus}
 
 \begin{essthm}[3]{Fundamental theorem, part 1}{integral:thm:ftc1}
@@ -189,7 +192,9 @@ $t=\frac14$. A non-injective $\varphi$ is allowed: $\sin t$ on
 $[0,\frac{5\pi}2]$ computes $\int_0^1x\dd x$. The new integrand must also be
 simplified with care: for $\int_0^1\sqrt{1-x^2}\dd x$ with $x=\sin t$ on
 $[0,\frac{5\pi}2]$, $\sqrt{1-\sin^2t}=\abs{\cos t}$, not $\cos t$. A strictly
-monotone $\varphi$ avoids both problems (book, after \bk{integral:cor:parts}).
+monotone $\varphi$ avoids the first problem, and its derivative keeps one sign:
+choose a branch of $\sin$ where $\cos t\ge0$ (book, after
+\bk{integral:cor:parts}).
 \end{esspitfall}
 
 \needspace{13\baselineskip}
@@ -205,7 +210,11 @@ lower sums (\bk{integral:def:darboux}) satisfy $\Usum(f,P)-\Lsum(f,P)<\eps$
 for every $P$ of mesh $\max_k\Delta x_k<\delta$; then $\abs{S(f,P,t)-
 \int_a^bf}<\eps$ for every tagged partition of mesh $<\delta$. In particular,
 for equal subintervals,
-$\frac{b-a}n\sum_{k=1}^nf(a+k\frac{b-a}n)\to\int_a^bf$.
+$\frac{b-a}n\sum_{k=1}^nf(a+k\frac{b-a}n)\to\int_a^bf$
+(\bk{integral:cor:riemann-sum-sequence}). Conversely, if for a function $f$ on
+$[a,b]$ and a number $A$ all $S(f,P,t)$ are within any given $\eps$ of $A$ for
+all tagged partitions of small enough mesh, then $f$ is bounded and integrable,
+with integral $A$ (\bk{integral:prop:riemann-definition}).
 \end{essthm}
 
 \begin{essmethod}[2]{find the limit of a sum by an integral}
@@ -240,7 +249,9 @@ convergence.
 \begin{essthm}[3]{Absolute convergence and powers}{integral:lem:absolute}
 Let $f$ be Riemann integrable on $[a,c]$ for every $c>a$. If the improper
 integral of $\abs f$ on $[a,\infty)$ converges, so does that of $f$, and
-$\abs{\int_a^\infty f}\le\int_a^\infty \abs f$; likewise on $(a,b]$. For
+$\abs{\int_a^\infty f}\le\int_a^\infty \abs f$; likewise on $(a,b]$. If
+$0\le f\le g$ and the improper integral of $g$ converges, so does that of $f$
+(\bk{integral:prop:improper-positive}). For
 rational $p$ (and real $p$
 once real powers are defined, \bk{elementary:cor:real-p}), the improper integral
 of $x^{-p}$ on
@@ -254,7 +265,7 @@ give improper integrals of the same nature
 \begin{essthm}[3]{Integral test}{integral:thm:integral-test}
 Let $f\colon[1,\infty)\to[0,\infty)$ be decreasing. Then $\sum_{n\ge1}f(n)$
 converges if and only if the improper integral of $f$ on $[1,\infty)$
-converges, and $\int_1^{N+1}f\le\sum_{n=1}^Nf(n)\le f(1)+\int_1^Nf$.
+converges, and for every $N\in\N$, $\int_1^{N+1}f\le\sum_{n=1}^Nf(n)\le f(1)+\int_1^Nf$.
 \end{essthm}
 
 \begin{essthm}[2]{A series is an improper integral}{integral:prop:series-integral}
@@ -263,7 +274,9 @@ $[0,\infty)$, the improper integral of $f$ converges if and only if
 $\sum_{n\ge0} a_n$ converges, with the same value; likewise for $\abs f$ and
 $\sum\abs{a_n}$. So $\frac{(-1)^{\floor x}}{\floor x+1}$ has a conditionally
 convergent improper integral on $[0,\infty)$, equal to $\log2$
-(\bk{integral:ex:conditional}). The improper integral of $\frac{\sin x}x$ on
+(\bk{integral:ex:conditional}). The analogy has limits: an improper integral on
+$[1,\infty)$ can converge although $f(x)\not\to0$ as $x\to\infty$
+(\bk{integral:ex:spikes}). The improper integral of $\frac{\sin x}x$ on
 $[1,\infty)$ also converges conditionally (\exr{elementary:exr:sinc}).
 \end{essthm}
 
