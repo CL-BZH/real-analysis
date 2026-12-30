@@ -63,7 +63,7 @@ in general $a_n=\frac1{n!}$.
 \label{elementary:def:exp}
 The function $E\colon\R\to\R$ is defined by
 $E(x)=\sum_{n=0}^\infty\frac{x^n}{n!}$, a series that converges for every $x$
-(\cref{series:ex:tests}).
+(\cref{series:ex:tests}(ii)).
 \end{definition}
 
 \begin{proposition}[The equation $E'=E$]
@@ -784,6 +784,9 @@ bounded by $\sum_{k=0}^\infty\frac{\abs x^k}{k!}=E(\abs x)$. A series of
 non-negative terms with bounded partial sums converges; hence both series
 converge absolutely.
 
+This holds for every $x\in\R$; therefore, by \cref{function-series:lem:radius}
+with $S=\infty$, both radii are $\infty$.
+
 (ii) By \cref{function-series:thm:power-derivative}, both functions are
 differentiable on $\R$, term by term. Since
 $\frac{2n+1}{(2n+1)!}=\frac1{(2n)!}$,
@@ -1357,9 +1360,9 @@ Step~5, $\frac\pi4=1-\frac13+\frac15-\frac17+\cdots$
 \end{proof}
 
 \needspace{22\baselineskip}
-\Cref{elementary:fig:arctan} shows the two functions. The graph of $\arctan$ is that of
-$\tan$ on $(-\frac\pi2,\frac\pi2)$ reflected in the line $y=x$; the two panels have
-different scales.
+\Cref{elementary:fig:arctan} shows the two functions. The graph of $\arctan$ is
+that of $\tan$ on $(-\frac\pi2,\frac\pi2)$ reflected in the line $y=x$; the two
+panels have different scales.
 
 \begin{figure}[H]
 \centering
@@ -1531,7 +1534,6 @@ $a_n=\frac{f^{(n)}(0)}{n!}=0$ for all $n$
 $(-r,r)$. But $f(x)=e^{-1/x^2}>0$ for $x\ne0$.
 \end{proof}
 
-
 \begin{keyidea}
 The sum of a power series is rigid: its values near $0$ determine the
 coefficients (\cref{function-series:exr:uniqueness}), hence the sum on the whole
@@ -1664,10 +1666,10 @@ $\sqrt{n+1}+\sqrt n$:
   \sqrt{n+1}-\sqrt n=\frac{(n+1)-n}{\sqrt{n+1}+\sqrt n}
   =\frac1{\sqrt{n+1}+\sqrt n} .
 \]
-So the quotient of $\frac1{2\sqrt n}$ by $\sqrt{n+1}-\sqrt n$ is
+So the quotient of $\sqrt{n+1}-\sqrt n$ by $\frac1{2\sqrt n}$ is
 \[
-  \frac{\sqrt{n+1}+\sqrt n}{2\sqrt n}
-  =\tfrac12\Bigl(\sqrt{1+\tfrac1n}+1\Bigr)\to1 .
+  \frac{2\sqrt n}{\sqrt{n+1}+\sqrt n}
+  =\frac2{\sqrt{1+\tfrac1n}+1}\to\frac2{1+1}=1 .
 \]
 For $n=100$: $\sqrt{101}-\sqrt{100}=0.04987\ldots$ and $\frac1{2\cdot10}=0.05$.
 \end{example}
@@ -1768,6 +1770,8 @@ $f_1g_2-g_1f_2=(f_1-g_1)g_2-g_1(f_2-g_2)$,
   \le\frac{2\eps\abs{g_1}\abs{g_2}}{\frac12\abs{g_2}^2}
   =4\eps\Bigl|\frac{g_1}{g_2}\Bigr|=\eta\Bigl|\frac{g_1}{g_2}\Bigr| .
 \]
+So $\frac{f_1}{f_2}-\frac{g_1}{g_2}=o\bigl(\frac{g_1}{g_2}\bigr)$; that is,
+$\frac{f_1}{f_2}\sim\frac{g_1}{g_2}$.
 
 (vi) \emph{Signs.} Near $a$, $\abs{f-g}\le\frac12\abs g$. If $g(x)>0$, this
 gives $f(x)\ge g(x)-\frac12g(x)=\frac12g(x)>0$. If $g(x)<0$, it gives
@@ -2158,7 +2162,7 @@ Written out to the orders most often needed, as $x\to0$:
   \frac1{1-x}&=1+x+x^2+x^3+o(x^3), &
   \frac1{1+x}&=1-x+x^2-x^3+o(x^3),\\
   \arctan x&=x-\frac{x^3}3+o(x^4), &
-  (1+x)^\alpha&=1+\alpha x+\frac{\alpha(\alpha-1)}2x^2+o(x^2),
+  (1+x)^\alpha&=1+\alpha x+\frac{\alpha(\alpha-1)}2x^2+o(x^2).
 \end{align*}
 The expansion of $\frac1{1+x}$ is that of $\frac1{1-x}$ with $x$ replaced by
 $-x$.
@@ -2377,8 +2381,9 @@ terms only. So each term may be replaced by an equivalent one.
         improper integrals of $f$ and of $g$ on $[c,\infty)$ both converge or
         both diverge.
 \end{enumerate}
-The same holds for improper integrals on an interval $(\gamma,c]$, with
-$O$ and $\sim$ as $x\to\gamma^+$.
+The same holds for improper integrals on an interval $(\gamma,c]$, for
+$f,g\in\Riem[d,c]$ for every $d\in(\gamma,c)$ with $g\ge0$ on $(\gamma,c]$, and
+with $O$ and $\sim$ as $x\to\gamma^+$.
 \end{theorem}
 
 \begin{proof}
@@ -2412,9 +2417,9 @@ over $[c,M]$ change nothing in the convergence.
 $\abs f\le Cg$ on $(\gamma,M]$, where $M\le c$, then $d\mapsto\int_d^M\abs f$
 decreases on $(\gamma,M]$ and is bounded by $C$ times the limit of $\int_d^Mg$;
 so it has a limit as $d\to\gamma^+$ (\cref{continuity:prop:monotone-ends}).
-Therefore, by
-\cref{integral:lem:absolute} on $(\gamma,c]$, the improper integral of $f$
-converges. Step~2 does not change.
+Adding the number $\int_M^c\abs f$, we see that the improper integral of
+$\abs f$ on $(\gamma,c]$ converges; hence, by \cref{integral:lem:absolute}, so
+does that of $f$. Step~2 does not change.
 \end{proof}
 
 \begin{example}[Using equivalents]
@@ -2441,6 +2446,7 @@ $h=\frac1n\to0$ or $h=\frac1x\to0$.
 \end{enumerate}
 \end{example}
 
+\needspace{9\baselineskip}
 \begin{pitfall}[Equivalents decide convergence only for terms of constant sign]
 Let $a_n=\frac{(-1)^n}{\sqrt n}+\frac1n$ and $b_n=\frac{(-1)^n}{\sqrt n}$. Then
 $\frac{a_n}{b_n}=1+\frac{(-1)^n}{\sqrt n}\to1$, so $a_n\sim b_n$.

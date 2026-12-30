@@ -99,6 +99,7 @@ hence $\sin(x+\pi)=-\sin x$, $\cos(x+\pi)=-\cos x$ and $\cos k\pi=(-1)^k$, and
 $\sin$, $\cos$ have period $2\pi$; $2\pi$ is the circumference of the unit
 circle (\bk{elementary:rem:circle}).
 \end{essthm}
+
 \begin{essthm}[2]{Jordan's inequality}{elementary:prop:jordan}
 For $0\le u\le\frac\pi2$, $\frac{2u}\pi\le\sin u\le u$; hence
 $\frac{2\abs u}\pi\le\abs{\sin u}\le\abs u$ for $\abs u\le\frac\pi2$, and
@@ -264,8 +265,9 @@ if $a_n\sim b_n$, the two series converge or diverge together. Let $f,g$ be
 Riemann integrable on $[c,d]$ for every $d>c$, with $g\ge0$ on $[c,\infty)$:
 if $f=O(g)$ as $x\to \infty$ and the improper integral of $g$ on $[c,\infty)$
 converges, so do those of $\abs f$ and $f$; if $f\sim g$, the two improper
-integrals converge or diverge together. The same holds on $(\gamma,c]$ with
-$x\to\gamma^+$. For example $\sum(1-\cos \frac1n)$ converges,
+integrals converge or diverge together. The same holds on $(\gamma,c]$ as
+$x\to\gamma^+$, for $f,g$ integrable on $[d,c]$ for every $d\in(\gamma,c)$ and
+$g\ge0$. For example $\sum(1-\cos \frac1n)$ converges,
 $\sum\log(1+\frac1n)$ diverges, the improper integral of $e^{1/x}-1$ on
 $[1,\infty)$ diverges, and that of $\frac{\sin x}{x^{3/2}}$ on $(0,1]$
 converges (\bk{elementary:ex:equivalent-tests}).
