@@ -62,21 +62,21 @@ tolerances usually need larger $N$.
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=11cm,height=5.5cm,xmin=0,xmax=31,ymin=-0.5,ymax=1.75,
-  axis lines=left,xlabel={$n$},
-  ytick={0.85,1,1.15},yticklabels={$x-\eps$,$x$,$x+\eps$},
-  xtick={9},xticklabels={$N$}]
-  \fill[blue!10] (axis cs:0,0.85) rectangle (axis cs:31,1.15);
+\begin{axis}[width=11cm,height=6cm,xmin=0,xmax=31,ymin=-0.5,ymax=1.8,
+  axis lines=left,axis on top,xlabel={$n$},
+  ytick={0.75,1,1.25},yticklabels={$x-\eps$,$x$,$x+\eps$},
+  xtick={6},xticklabels={$N$}]
+  \fill[blue!10] (axis cs:0,0.75) rectangle (axis cs:31,1.25);
   \draw[dashed] (axis cs:0,1) -- (axis cs:31,1);
-  \draw[dotted] (axis cs:9,0.3) -- (axis cs:9,1.75);
+  \draw[dotted] (axis cs:6,-0.5) -- (axis cs:6,1.8);
   \addplot[only marks,mark=*,mark size=1.6pt,blue!70!black,samples
   at={1,...,30}]
-    {1+(-1)^x*1.3/x};
+    {1+(-1)^x*1.4/x};
 \end{axis}
 \end{tikzpicture}
 \caption{$x_n\to x$: for the band of half-width $\eps$ around $x$ there is an
 $N$ from which on every term lies in the band. Here
-$x_n=1+(-1)^n\frac{1.3}n$, $x=1$, $\eps=0.15$ and $N=9$.}
+$x_n=1+(-1)^n\frac{1.4}n$, $x=1$, $\eps=0.25$ and $N=6$.}
 \label{sequences:fig:limit}
 \end{figure}
 
@@ -189,7 +189,7 @@ $\abs{x_n-1}=2\ge1$, and there are odd numbers beyond every $N$
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=11cm,height=4.6cm,xmin=0,xmax=21,ymin=-1.6,ymax=2.4,
-  axis lines=left,xlabel={$n$},
+  axis lines=left,axis on top,xlabel={$n$},
   ytick={-1,0,1,2},yticklabels={$-1$,$x-\eps=0$,$x=1$,$x+\eps=2$},
   xtick={5,10,15,20}]
   \fill[blue!10] (axis cs:0,0) rectangle (axis cs:21,2);
@@ -413,7 +413,8 @@ $L-\eps<x_n\le y_n\le z_n<L+\eps$, so $\abs{y_n-L}<\eps$.
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=11cm,height=5.5cm,xmin=0,xmax=26,ymin=-1.1,ymax=1.1,
-  axis lines=middle,xlabel={$n$},ytick=\empty,xtick=\empty]
+  axis lines=middle,xlabel={$n$},ytick=\empty,xtick=\empty,
+  xlabel style={at={(current axis.right of origin)},anchor=west}]
   \addplot[only marks,mark=*,mark size=1.3pt,red!70!black,samples at={1,...,25}]
   {1/sqrt(x)};
   \addplot[only marks,mark=*,mark size=1.3pt,red!70!black,samples at={1,...,25}]
@@ -442,7 +443,7 @@ have the same limit, here $0$.}
 \end{proposition}
 
 \begin{proof}
-(i) If $q=0$ this is clear. Otherwise write $\frac1{\abs q}=1+h$ with $h>0$. By
+(i) If $q=0$, then $q^n=0$ for every $n$. Otherwise write $\frac1{\abs q}=1+h$ with $h>0$. By
 Bernoulli's inequality (\cref{real-numbers:lem:bernoulli}),
 $(1+h)^n\ge1+nh>nh$, so $0\le\abs{q^n}<\frac1{nh}$. Since $\frac1{nh}\to0$
 (\cref{sequences:ex:one-over-n} and \cref{sequences:thm:algebra}), the
@@ -474,7 +475,8 @@ Given $\eps>0$, the right-hand side is below $\eps$ once
 $\frac2{n-1}<\eps^2$, that is, once $n>1+\frac2{\eps^2}$.
 So $h_n\to0$, and $n^{1/n}=1+h_n\to1$.
 
-(iv) Write $\frac1{\abs q}=1+h$ with $h>0$ (the case $q=0$ is trivial). For
+(iv) Write $\frac1{\abs q}=1+h$ with $h>0$ (if $q=0$, then $n^kq^n=0$
+for every $n$). For
 $n\ge2k+2$, keeping the term of index $k+1$ in the binomial expansion
 (\cref{real-numbers:lem:binomial}; all terms are positive), and
 using $n-j\ge\frac n2$ for $j\le k$,
@@ -491,7 +493,8 @@ squeeze theorem applies.
 
 Part (iv) says that a geometric decay beats any power, but possibly late.
 For $q=0.9$ and $k=2$, the sequence $n^2\,0.9^n$ first grows: its value is
-$34.9$ at $n=10$ and $48.6$ at $n=20$. It then falls: $12.9$ at $n=50$,
+$34.9$ at $n=10$ and $48.8$ at $n=19$, the largest one. It then falls: $12.9$
+at $n=50$,
 $0.27$ at $n=100$, and $2.8\times10^{-5}$ at $n=200$.
 
 \begin{proposition}[Ces\`aro's lemma]
@@ -567,10 +570,10 @@ tends to $-\infty$.
 \begin{tikzpicture}
 \begin{axis}[width=11cm,height=5cm,xmin=0,xmax=26,ymin=0,ymax=2.3,
   axis lines=left,xlabel={$n$},
-  ytick={1.75,2},yticklabels={$s-\eps$,$s$},xtick={6},xticklabels={$N$}]
+  ytick={1.7,2},yticklabels={$s-\eps$,$s$},xtick={5},xticklabels={$N$}]
   \draw[dashed] (axis cs:0,2) -- (axis cs:26,2);
-  \draw[dotted] (axis cs:0,1.75) -- (axis cs:26,1.75);
-  \draw[dotted] (axis cs:6,0) -- (axis cs:6,2.3);
+  \draw[dotted] (axis cs:0,1.7) -- (axis cs:26,1.7);
+  \draw[dotted] (axis cs:5,0) -- (axis cs:5,2.3);
   \addplot[only marks,mark=*,mark size=1.5pt,blue!70!black,samples
   at={1,...,25}]
     {2-1.5*0.7^x};
@@ -641,7 +644,7 @@ $x_2=\frac32$, $x_3=\frac{17}{12}=1.41\overline{6}$,
 $x_4=\frac{577}{408}=1.4142156\ldots$, whereas $\sqrt2=1.4142135\ldots$.
 \end{example}
 
-\needspace{17\baselineskip}
+\needspace{20\baselineskip}
 The recursion has a geometric meaning (\cref{sequences:fig:newton}), stated
 here with the tangents of school calculus (\cref{ch:derivative}); no proof
 of this chapter uses it. The tangent to the graph of $t\mapsto t^2-2$ at the point of abscissa $x_n$ is the
@@ -651,25 +654,46 @@ line $y=(x_n^2-2)+2x_n(t-x_n)$. It meets the axis $y=0$ at
 \]
 
 \begin{figure}[H]
-\centering
-\begin{tikzpicture}
-\begin{axis}[width=10cm,height=6cm,xmin=1.2,xmax=2.15,ymin=-0.8,ymax=2.4,
-  axis lines=middle,xlabel={$t$},ylabel={},xtick=\empty,ytick=\empty]
+\noindent
+\begin{tikzpicture}[baseline=(current bounding box.south)]
+\begin{axis}[width=9.6cm,height=7cm,xmin=1.2,xmax=2.15,
+  ymin=-0.8,ymax=2.4,
+  axis lines=middle,xlabel={$t$},ylabel={},xtick={17/12,1.5,2},
+  xticklabels={},ytick=\empty]
   \addplot[thick,domain=1.2:2.15,samples=60] {x^2-2};
   \addplot[red!70!black,domain=1.4:2.15] {2+4*(x-2)};
   \addplot[red!70!black,domain=1.3:1.65] {0.25+3*(x-1.5)};
   \node[below] at (axis cs:2,0) {$x_1$};
-  \node[below right] at (axis cs:1.5,0) {$x_2$};
+  \node[below right,xshift=5pt,yshift=-3pt] at (axis cs:1.5,0) {$x_2$};
   \fill (axis cs:2,2) circle (1.5pt);
   \fill (axis cs:1.5,0.25) circle (1.5pt);
   \draw[dashed] (axis cs:2,0) -- (axis cs:2,2);
   \draw[dashed] (axis cs:1.5,0) -- (axis cs:1.5,0.25);
-  \node[below left] at (axis cs:{17/12},0) {$x_3$};
-  \node[left] at (axis cs:1.75,1.3) {$t^2-2$};
+  \node[above left,xshift=-5pt] at (axis cs:{17/12},0) {$x_3$};
+  \node[left] at (axis cs:1.75,1.3) {$y=t^2-2$};
+  \draw[gray] (axis cs:1.4,-0.06) rectangle (axis cs:1.52,0.32);
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[baseline=(current bounding box.south)]
+\begin{axis}[width=7cm,height=7cm,xmin=1.4,xmax=1.52,ymin=-0.06,ymax=0.32,
+  axis lines=box,axis line style={gray},xtick=\empty,ytick=\empty]
+  \draw (axis cs:1.4,0) -- (axis cs:1.52,0);
+  \addplot[thick,domain=1.4:1.52,samples=40] {x^2-2};
+  \addplot[red!70!black,semithick,domain=1.485:1.52] {2+4*(x-2)};
+  \addplot[red!70!black,semithick,domain=1.4:1.52] {0.25+3*(x-1.5)};
+  \draw[dashed] (axis cs:1.5,0) -- (axis cs:1.5,0.25);
+  \fill (axis cs:1.5,0.25) circle (1.5pt);
+  \fill (axis cs:{17/12},0) circle (1.2pt);
+  \fill (axis cs:1.5,0) circle (1.2pt);
+  \node[above left] at (axis cs:{17/12},0) {$x_3$};
+  \node[below right] at (axis cs:1.5,0) {$x_2$};
 \end{axis}
 \end{tikzpicture}
 \caption{\Cref{sequences:ex:babylonian} is Newton's method for $t^2-2=0$:
-$x_{n+1}$ is where the tangent to the parabola at $x_n$ meets the axis.}
+$x_{n+1}$ is where the tangent (red) to the parabola at the point of abscissa
+$x_n$ meets the axis. Right: the grey rectangle enlarged; the tangent at the
+abscissa $x_2=\frac32$, very close to the parabola here, meets the axis at
+$x_3=\frac{17}{12}$.}
 \label{sequences:fig:newton}
 \end{figure}
 
@@ -763,10 +787,10 @@ inequalities are the key to the irrationality of $e$
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=11cm,height=5.5cm,xmin=0.5,xmax=6.5,ymin=1.9,ymax=3.1,
+\begin{axis}[width=11cm,height=4.4cm,xmin=0.5,xmax=6.5,ymin=1.9,ymax=3.1,
   axis lines=left,xlabel={$n$},xtick={1,...,6},
   ytick={2,2.5,exp(1),3},yticklabels={$2$,$2.5$,$\ell=e$,$3$},
-  legend style={at={(0.97,0.97)},anchor=north east,font=\small}]
+  legend style={at={(0.97,0.08)},anchor=south east,font=\small}]
   \draw[dashed] (axis cs:0.5,{exp(1)}) -- (axis cs:6.5,{exp(1)});
   \addplot[only marks,mark=*,mark size=1.8pt,blue!70!black]
     table {figures/sequences-adjacent-a.dat};
@@ -864,8 +888,9 @@ $f(x)<x$ if $1<x<2$.
         (\cref{sequences:thm:monotone}).
   \item If $x_1=1$ or $x_1=2$, the sequence is constant.
 \end{itemize}
-The fixed point $1$ attracts the sequences that start near it; the fixed
-point $2$ repels them (\cref{sequences:fig:recursive}).
+The fixed point $1$ attracts the sequences that start near $1$; the fixed
+point $2$ repels those that start near $2$, but not at $2$
+(\cref{sequences:fig:recursive}).
 \end{example}
 
 \begin{figure}[H]
@@ -877,8 +902,8 @@ point $2$ repels them (\cref{sequences:fig:recursive}).
   legend style={at={(0.03,0.97)},anchor=north west,font=\small}]
   \addplot[thick,domain=0:2.3,samples=60] {(x^2+2)/3};
   \addplot[gray,domain=0:2.3] {x};
-  \addplot[blue!70!black] table {figures/sequences-cobweb-down.dat};
-  \addplot[red!70!black] table {figures/sequences-cobweb-up.dat};
+  \addplot[blue!70!black,semithick] table {figures/sequences-cobweb-down.dat};
+  \addplot[red!70!black,semithick] table {figures/sequences-cobweb-up.dat};
   \legend{$y=f(x)$,$y=x$,from $x_1'=1.8$,from $x_1=0.1$}
   \draw[blue!70!black,dashed] (axis cs:1.8,0) -- (axis cs:1.8,1.8);
   \draw[red!70!black,dashed] (axis cs:0.1,0) -- (axis cs:0.1,0.1);
@@ -889,8 +914,9 @@ point $2$ repels them (\cref{sequences:fig:recursive}).
 \caption{The staircases of \cref{sequences:ex:recursive}, for
 $f(x)=\frac{x^2+2}3$: from $x_n$ on the diagonal, go vertically to the graph
 to read $x_{n+1}=f(x_n)$, then horizontally back to the diagonal. Ten steps
-are drawn from $x_1=0.1$ and from $x_1'=1.8$: both staircases move towards
-the fixed point $1$, and away from the fixed point $2$. (Data:
+are drawn from $x_1=0.1$ (red) and from $x_1'=1.8$ (blue): both staircases
+move towards the fixed point $1$; the blue one, which starts near the fixed
+point $2$, moves away from $2$. (Data:
 \texttt{tools/sequences\_data.py}.)}
 \label{sequences:fig:recursive}
 \end{figure}
@@ -1020,7 +1046,7 @@ there is $x\in\bigcap_kI_k$ (\cref{sequences:fig:bisection}).
   \draw[dashed] (5.3,0.3) -- (5.3,-2.4) node[below] {$x$};
 \end{tikzpicture}
 \caption{Bolzano--Weierstrass by bisection: at each stage keep a half that
-contains infinitely many terms; the nested halves shrink to a point $x$, and
+contains infinitely many terms (red points); the nested halves shrink to a point $x$, and
 one term is picked from each.}
 \label{sequences:fig:bisection}
 \end{figure}
@@ -1035,7 +1061,7 @@ $\abs{x_{n_k}-x}<\eps$ for $k\ge K$, since the lengths decrease.
 Boundedness is needed: every subsequence of $x_n=n$ satisfies
 $x_{n_k}=n_k\ge k$, so it is unbounded and diverges
 (\cref{sequences:prop:bounded}). The convergent subsequence is not unique,
-and neither is its limit: $x_n=(-1)^n$ has subsequences converging to $1$
+and two convergent subsequences may have different limits: $x_n=(-1)^n$ has subsequences converging to $1$
 and to $-1$. And the theorem belongs to $\R$: the Babylonian sequence of
 \cref{sequences:ex:babylonian} is a bounded sequence of rationals, all of
 whose subsequences converge to $\sqrt2$
