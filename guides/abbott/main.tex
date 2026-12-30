@@ -19,8 +19,10 @@
 % An exercise of Abbott solved in full, restated in our words:
 %   \begin{abexercise}{1.2.7}{Title} ... \end{abexercise}
 %   \solutionhead ...
+% No page break between the box and its solution.
 \newtcolorbox{abexercise}[2]{bookbox=bookdef,
-  title={#1\ifstrempty{#2}{}{\ (#2)}}}
+  title={#1\ifstrempty{#2}{}{\ (#2)}},
+  after={\par\nobreak\vskip2pt\nobreak}}
 \newcommand{\solutionhead}{\par\smallskip\noindent\textbf{Solution.}\ }
 \newcommand{\I}{\mathbf I}   % Abbott's set of irrational numbers
 
