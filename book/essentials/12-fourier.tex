@@ -137,7 +137,7 @@ through real values,
   \int_a^bg(t)\cos(\lambda t)\dd t\to0 .
 \]
 
-\emph{Idea of the proof.} On an interval where $g$ is constant, equal to $m$,
+\emph{Idea.} On an interval where $g$ is constant, equal to $m$,
 the integral is at most $\frac{2\abs m}\lambda$ in absolute value. So the claim
 holds for step functions, and $g$ is approximated by a step function $s\le g$
 for which $\int_a^b(g-s)$ is as small as we please.
@@ -197,8 +197,8 @@ $g(t)=\frac{f(x+t)-f(x^+)}{2\sin(t/2)}$, a function that does not depend on $N$.
 
 \emph{Step 3: $g$ is bounded.} By Jordan's inequality
 (\bk{elementary:prop:jordan}), $\sin\frac t2\ge\frac t\pi$ on $[0,\pi]$; so
-$\abs{g(t)}\le\frac{\pi K}2$ for $0<t\le\delta$. For $\delta\le t\le\pi$,
-$\sin\frac t2\ge\sin\frac\delta2>0$.
+$\abs{g(t)}\le\frac{\pi K}2$ for $0<t\le\delta$. For $\delta\le t\le\pi$, the
+numerator is bounded, because $f$ is, and $\sin\frac t2\ge\sin\frac\delta2>0$.
 
 \emph{Step 4: $g$ is integrable.} It is bounded, and for $t>0$ continuous
 wherever $t\mapsto f(x+t)$ is; so Lebesgue's criterion applies.
@@ -392,9 +392,9 @@ $\sum_{k=0}^\infty\frac1{(2k+1)^4}=\frac{\pi^4}{96}$.
   \item \exr{fourier:exr:weierstrass}: the Weierstrass approximation theorem on
         $[0,\pi]$, from the uniform approximation by trigonometric polynomials
         (\stars{1}).
-  \item \exr{fourier:exr:integrable-uniqueness}: if $f$ is integrable and all
-        its Fourier coefficients are $0$, then $f(x)=0$ wherever $f$ is
-        continuous (\stars{1}).
+  \item \exr{fourier:exr:integrable-uniqueness}: if $f$ is $2\pi$-periodic,
+        Riemann integrable on $[-\pi,\pi]$, and all its Fourier coefficients are
+        $0$, then $f(x)=0$ wherever $f$ is continuous (\stars{1}).
   \item \exr{fourier:exr:convolution}: the convolution
         $(f*g)(x)=\frac1\pi\int_{-\pi}^\pi f(x-t)g(t)\dd t$ of continuous
         $2\pi$-periodic functions is continuous and $2\pi$-periodic; moreover

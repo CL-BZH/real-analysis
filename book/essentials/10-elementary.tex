@@ -166,7 +166,7 @@ For all $x,y\in\R$,
   \cos(x+y)=\cos x\cos y-\sin x\sin y .
 \end{gather*}
 
-\emph{Idea of the proof.} A twice differentiable function $f\colon\R\to\R$ with
+\emph{Idea.} A twice differentiable function $f\colon\R\to\R$ with
 $f''=-f$ and $f(0)=f'(0)=0$ is $0$ (\bk{elementary:lem:harmonic}). For fixed
 $y$, the difference of the two sides of an addition formula is such a function
 of $x$.
@@ -263,7 +263,9 @@ analytic at $0$.
 \begin{essdef}[3]{$o$, $O$ and $\sim$}{elementary:def:landau}
 Let $a\in\R$ or $a=\pm\infty$, and let $f,g$ be real functions on a set on which
 limits at $a$ make sense. A property holds \emph{near $a$} if it holds for all
-points $x\ne a$ of this set in some neighbourhood of $a$. As $x\to a$:
+points $x\ne a$ of this set in some neighbourhood of $a$: an interval
+$(a-\delta,a+\delta)$ with $\delta>0$ if $a\in\R$, an interval $(x_0,\infty)$
+if $a=\infty$, $(-\infty,x_0)$ if $a=-\infty$. As $x\to a$:
 \begin{itemize}
   \item $f=O(g)$ if there is $C\ge0$ with $\abs{f(x)}\le C\abs{g(x)}$ near $a$;
   \item $f=o(g)$ if for \emph{every} $\eps>0$, $\abs{f(x)}\le\eps\abs{g(x)}$
@@ -498,7 +500,10 @@ series both converge or both diverge.
 every $d>c$, with $g\ge0$ on $[c,\infty)$. If $f=O(g)$ as $x\to\infty$ and the
 improper integral of $g$ on $[c,\infty)$ converges, then that of $f$ converges
 absolutely. If $f\sim g$ as $x\to\infty$, then the two improper integrals both
-converge or both diverge. The same holds on $(\gamma,c]$, as $x\to\gamma^+$.
+converge or both diverge.
+
+The same holds on $(\gamma,c]$, as $x\to\gamma^+$, if $f$ and $g$ are Riemann
+integrable on $[d,c]$ for every $d\in(\gamma,c)$ and $g\ge0$ on $(\gamma,c]$.
 \end{essthm}
 
 \begin{essex}[2]{Using equivalents}{elementary:ex:equivalent-tests}
