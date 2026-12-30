@@ -1,259 +1,351 @@
 % Essentials of Chapter 5: The Topology of the Real Line
-\esschapter{ch:topology}{The Topology of the Real Line}{Open sets
-contain an interval around each of their points; closed sets contain their
-limit points, that is the limits of their convergent sequences, and are
-the complements of open sets. Compact sets, defined by convergent
-subsequences, are exactly the closed bounded sets, and exactly those whose
-open covers have finite subcovers (Heine--Borel). Connected sets are the
-intervals. The Cantor set is compact, uncountable and contains no
-interval of positive length; Baire's theorem says that $\R$ is not a countable
-union of
-nowhere dense sets.}
+\esschapter{ch:topology}{The Topology of the Real Line}{An open set contains
+an interval around each of its points. A closed set contains its limit points
+or, what is the same, the limits of its convergent sequences; the closed sets
+are the complements of the open sets. Compact sets, defined by convergent
+subsequences, are the closed and bounded sets, and also the sets whose open
+covers all have finite subcovers (Heine--Borel). The connected sets are the
+intervals. The Cantor set is compact and uncountable, and contains no interval
+of positive length. Baire's theorem: $\R$ is not a countable union of nowhere
+dense sets.}
 
 \esssection{Open and closed sets}
 
 \begin{essdef}[3]{Open set}{topology:def:open}
-A set $O\subseteq\R$ is open if for every $x\in O$ there is $\eps>0$ with
-$(x-\eps,x+\eps)\subseteq O$. Open intervals, $\R$ and $\emptyset$ are open;
-$[0,1)$ is not (\bk{topology:ex:open}). Any union and any finite
-intersection of open sets is open (\bk{topology:prop:open}).
+A set $O\subseteq\R$ is \emph{open} if for every $x\in O$ there is $\eps>0$
+with $(x-\eps,x+\eps)\subseteq O$.
+
+The open intervals $(a,b)$, $(a,\infty)$, $(-\infty,b)$ are open, and so are
+$\R$ and $\emptyset$. The interval $[0,1)$ is not open: no interval
+$(-\eps,\eps)$ around its point $0$ lies in $[0,1)$ (\bk{topology:ex:open}).
 \end{essdef}
 
 \begin{essdef}[3]{Limit point, closed set, closure}{topology:def:closed}
-Let $A\subseteq\R$. A point $x\in\R$ is a limit point of $A$ if every
-interval $(x-\eps,x+\eps)$, $\eps>0$, contains a point of $A$ other than $x$; a
-point of $A$
-that is not a limit point is isolated. $A$ is closed if it contains its
-limit points, and its closure is $\cl A=A\cup A'$, $A'$ being the set of
-limit points.
+Let $A\subseteq\R$.
+
+A point $x\in\R$ is a \emph{limit point} of $A$ if every interval
+$(x-\eps,x+\eps)$ with $\eps>0$ contains a point of $A$ other than $x$. A
+point of $A$ that is not a limit point of $A$ is an \emph{isolated} point of
+$A$.
+
+The set $A$ is \emph{closed} if it contains all its limit points. The
+\emph{closure} of $A$ is $\cl A=A\cup A'$, where $A'$ is the set of the limit
+points of $A$.
 \end{essdef}
 
-\begin{essthm}[3]{Limit points and sequences}{topology:prop:limit-point}
-Let $A\subseteq\R$ and $x\in\R$. Then $x$ is a limit point of $A$ if and only
-if $x=\lim a_n$ for some sequence of points $a_n\in A$ with $a_n\ne x$. So $A$
-is closed if and only if every convergent sequence of
-points of $A$ has its limit in $A$. Moreover $x\in\cl A$ if and only if
-every interval $(x-\eps,x+\eps)$, $\eps>0$, meets $A$, if and only if $x$ is the
-limit of a
-sequence in $A$; $\cl A$ is the smallest closed set containing $A$
-(\bk{topology:prop:closure}).
+\begin{essthm}[3]{Closed sets are the complements of open
+sets}{topology:thm:complement}
+A set $F\subseteq\R$ is closed if and only if $\R\setminus F$ is open.
+
+Every union and every finite intersection of open sets is open
+(\bk{topology:prop:open}). Hence every intersection and every finite union of
+closed sets is closed.
 \end{essthm}
 
-\begin{essthm}[3]{Closed sets are complements of open
-sets}{topology:thm:complement}
-A set $F\subseteq\R$ is closed if and only if $\R\setminus F$ is open. Hence
-arbitrary intersections and finite unions of closed sets are closed.
+\begin{essthm}[2]{Limit points and closed sets by
+sequences}{topology:prop:limit-point}
+Let $A\subseteq\R$ and $x\in\R$. The point $x$ is a limit point of $A$ if and
+only if $x=\lim a_n$ for some sequence of points $a_n\in A$ with $a_n\ne x$.
+
+Consequently, $A$ is closed if and only if every convergent sequence of points
+of $A$ has its limit in $A$.
+\end{essthm}
+
+\begin{essthm}[2]{The closure}{topology:prop:closure}
+Let $A\subseteq\R$, and let $\cl A$ be the union of $A$ and of the set of its
+limit points. Then $\cl A$ is the smallest closed set that contains $A$, and
+$A$ is closed if and only if $\cl A=A$ (\bk{topology:cor:closure}).
+
+For $x\in\R$ the following are equivalent:
+\begin{itemize}
+  \item $x\in\cl A$;
+  \item every interval $(x-\eps,x+\eps)$ with $\eps>0$ meets $A$;
+  \item $x$ is the limit of a sequence of points of $A$.
+\end{itemize}
 \end{essthm}
 
 \begin{essex}[2]{Closed and not closed}{topology:ex:closed}
-For real $a\le b$, $[a,b]$ is closed. The set $\{\frac1n:n\in\N\}$ is not: $0$
-is a limit point outside it; adding $0$ makes it closed, and each $\frac1n$ is
-isolated. $\Q$ is neither open nor closed, and $\cl\Q=\R$. $\R$ and
-$\emptyset$ are both open and closed, and they are the only such sets
-(\exr{topology:exr:clopen}).
+\begin{itemize}
+  \item $[a,b]$, $[a,\infty)$, $(-\infty,b]$ and every finite set are closed.
+  \item $\{\frac1n:n\in\N\}$ is not closed: its limit point $0$ is not in it.
+        All its points are isolated. Adding the point $0$ gives a closed set.
+  \item $\Q$ is neither open nor closed, and $\cl\Q=\R$.
+  \item $\R$ and $\emptyset$ are both open and closed, and no other subset of
+        $\R$ is (\exr{topology:exr:clopen}).
+\end{itemize}
 \end{essex}
 
 \begin{esspitfall}
-\begin{tight}
-  \item ``Closed'' is not the opposite of ``open'': $[0,1)$ and $\Q$ are
-        neither, $\R$ and $\emptyset$ are both.
-  \item Infinite intersections of open sets need not be open, nor infinite
-        unions of closed sets closed: $\bigcap_n(-\frac1n,1+\frac1n)=[0,1]$ and
-        $\bigcup_{n\ge3}[\frac1n,1-\frac1n]=(0,1)$
-        (\exr{topology:exr:infinite}).
-\end{tight}
+\emph{``Closed'' is not the opposite of ``open''.} $[0,1)$ and $\Q$ are
+neither; $\R$ and $\emptyset$ are both.
+
+\emph{An infinite intersection of open sets need not be open:}
+$\bigcap_{n\ge1}(-\frac1n,\frac1n)=\{0\}$.
+
+\emph{An infinite union of closed sets need not be closed:} each set
+$\{\frac1n\}$ is closed, and $\bigcup_{n\ge1}\{\frac1n\}$ is not.
 \end{esspitfall}
 
-\begin{essthm}[2]{Open subsets of $\R$}{topology:thm:open-structure}
-Every open set $O\subseteq\R$ is the union of countably many pairwise
-disjoint open intervals, possibly unbounded: the largest open interval
-$I_x\subseteq O$ containing $x$, for $x\in O$; distinct ones are disjoint,
-and each contains a rational.
+\begin{essthm}[1]{Open subsets of $\R$}{topology:thm:open-structure}
+Every open set $O\subseteq\R$ is the union of countably many pairwise disjoint
+open intervals, possibly unbounded.
+
+\emph{Idea.} For $x\in O$ take the largest open interval $I_x$ with
+$x\in I_x\subseteq O$. Two of these intervals are equal or disjoint, and each
+contains a rational number.
 \end{essthm}
 
 \esssection{Compact sets}
 
 \begin{essdef}[3]{Compact set}{topology:def:compact}
-A set $K\subseteq\R$ is compact if every sequence in $K$ has a subsequence
-converging to a point of $K$. An open cover of $A$ is a family of open sets
-whose union contains $A$ (\bk{topology:def:cover}).
+A set $K\subseteq\R$ is \emph{compact} if every sequence of points of $K$ has
+a subsequence that converges to a point of $K$.
 \end{essdef}
 
-\begin{essthm}[3]{Heine--Borel}{topology:thm:heine-borel}
-For $K\subseteq\R$ the following are equivalent: $K$ is compact; $K$ is
-closed and bounded; every open cover of $K$ has a finite subcover.
+\begin{essthm}[3]{Heine--Borel theorem}{topology:thm:heine-borel}
+For $K\subseteq\R$ the following are equivalent:
+\begin{itemize}
+  \item $K$ is compact;
+  \item $K$ is closed and bounded;
+  \item every open cover of $K$ has a finite subcover: whenever open sets
+        $O_\lambda$, $\lambda\in\Lambda$, satisfy
+        $K\subseteq\bigcup_\lambda O_\lambda$, finitely many of the
+        $O_\lambda$ already cover $K$.
+\end{itemize}
+In particular every interval $[a,b]$ is compact.
 \end{essthm}
 
-\begin{essproof}[3]{Bolzano--Weierstrass, then
-halving}{topology:thm:heine-borel}
-The setting is that of \bk{topology:thm:heine-borel}.
-\emph{Compact $\Rightarrow$ closed and bounded.} An unbounded $K$ contains
-$x_n$ with $\abs{x_n}>n$, which has no convergent subsequence; a limit of
-points of $K$ is also the limit of a subsequence, hence in $K$. \emph{Closed
-and bounded $\Rightarrow$ compact.} Bolzano--Weierstrass, and the limit stays
-in the closed set. \emph{Closed and bounded $\Rightarrow$ finite subcovers.}
-\emph{Step 1.} If no finite subfamily covers $K\subseteq[-M,M]$, halve
-repeatedly, keeping a closed half $I_n$ where $K\cap I_n$ has no finite
-subcover. \emph{Step 2.} Points $x_n\in K\cap I_n$ converge to the common
-point $x$ of the $I_n$, and $x\in K$ as $K$ is closed. \emph{Step 3.} One open
-set of the cover contains an interval $(x-\eps,x+\eps)$, hence the short
-interval $I_n$ for large $n$: a
-contradiction. \emph{Finite subcovers $\Rightarrow$ closed and bounded.} Use
-the covers by the $(-n,n)$, and by the complements of the
-$[x-\frac1n,x+\frac1n]$ for a limit point $x\notin K$.
+\Needspace{24\baselineskip}
+\begin{essproof}[2]{Compact, closed and bounded, finite
+subcovers}{topology:thm:heine-borel}
+Let $K\subseteq\R$.
+
+\emph{Compact implies closed and bounded.} If $K$ is unbounded, there are
+$x_n\in K$ with $\abs{x_n}>n$; no subsequence is bounded, so none converges.
+If $x_n\in K$ and $x_n\to x$, a subsequence tends to a point of $K$; this
+point is $x$, so $x\in K$.
+
+\emph{Closed and bounded implies compact.} A sequence in $K$ is bounded; by
+Bolzano--Weierstrass it has a convergent subsequence, and the limit is in $K$
+because $K$ is closed.
+
+\emph{Finite subcovers imply closed and bounded.} Finitely many of the
+intervals $(-n,n)$ cover $K$, so $K$ is bounded. For $x\notin K$, finitely
+many of the open sets $\R\setminus[x-\frac1n,x+\frac1n]$ cover $K$, so $x$ is
+not a limit point of $K$.
+
+\emph{Closed and bounded implies finite subcovers.} Suppose that no finite
+subfamily of a cover $(O_\lambda)$ covers $K\subseteq[-M,M]$.
+
+\emph{Step 1.} Halve $[-M,M]$ again and again, and keep each time a closed
+half $I_n$ such that no finite subfamily covers $K\cap I_n$.
+
+\emph{Step 2.} Points $x_n\in K\cap I_n$ tend to the common point $x$ of the
+$I_n$; as $K$ is closed, $x\in K$.
+
+\emph{Step 3.} Some $O_{\lambda_0}$ contains an interval $(x-\eps,x+\eps)$.
+This interval contains $I_n$ for large $n$; so the single set $O_{\lambda_0}$
+covers $K\cap I_n$: a contradiction.
 \end{essproof}
 
-\begin{essmethod}[3]{decide whether a subset of $\R$ is compact}
+\begin{essmethod}[2]{decide whether a set $K\subseteq\R$ is compact}
 \begin{steps}
-  \item For $K\subseteq\R$, check that $K$ is bounded and closed; by
-        Heine--Borel (\bk{topology:thm:heine-borel}) that is equivalent to
-        compactness.
-  \item To prove that $K$ is closed, show that the limit of every
-        convergent sequence of points of $K$ lies in $K$
-        (\bk{topology:prop:limit-point}), or that $\R\setminus K$ is open
-        (\bk{topology:thm:complement}).
-  \item To prove that $K$ is not compact, give an unbounded sequence in
-        $K$, a convergent sequence of $K$ whose limit is not in $K$, or an
-        open cover of $K$ with no finite subcover.
+  \item By Heine--Borel it is enough to decide whether $K$ is bounded and
+        closed.
+  \item To prove that $K$ is closed, show that the limit of every convergent
+        sequence of points of $K$ lies in $K$, or that $\R\setminus K$ is open.
+  \item To prove that $K$ is not compact, show that $K$ is unbounded, or give
+        a sequence of points of $K$ whose limit is not in $K$.
 \end{steps}
-The set $\{\frac1n:n\ge1\}\cup\{0\}$ is closed
-(\exr{topology:exr:classify}) and bounded, hence compact. The sets $(0,1)$,
-$\N$ and $\{\frac1n:n\ge1\}$ are not compact: they have open covers without
-finite subcovers, such as the intervals $(\frac1n,1)$, $n\ge2$, for $(0,1)$
-(\exr{topology:exr:covers}).
+
+\emph{Examples.} $\{\frac1n:n\in\N\}\cup\{0\}$ is closed and bounded, hence
+compact. $\N$ is not bounded. $(0,1]$ and $\{\frac1n:n\in\N\}$ are not closed,
+since $\frac1n\to0$.
 \end{essmethod}
 
 \begin{essthm}[2]{Nested compact sets}{topology:prop:nested}
-If $K_1\supseteq K_2\supseteq\cdots$ are non-empty compact sets, then
-$\bigcap_nK_n\ne\emptyset$.
+If $K_1\supseteq K_2\supseteq\cdots$ are non-empty compact subsets of $\R$,
+then $\bigcap_nK_n\ne\emptyset$.
+
+``Closed'' alone or ``bounded'' alone is not enough:
+$\bigcap_n[n,\infty)=\emptyset$ and $\bigcap_n(0,\frac1n)=\emptyset$.
 \end{essthm}
 
 \begin{esspitfall}
-Compactness needs both closed and bounded: $(0,1)$ is covered by the
-$(\frac1n,1)$, $\N$ by the $(n-\frac12,n+\frac12)$, without finite subcovers
-(\exr{topology:exr:covers}). The sum of two closed sets need not be
-closed: $\N+\{-n+\frac1n:n\ge2\}$ contains the $\frac1n$, but not $0$
-(\exr{topology:exr:compact-ops}).
+\emph{Finite subcovers: every word counts.} The sets $(\frac1n,2)$, $n\in\N$,
+form an open cover of $(0,1]$ without finite subcover: finitely many of them
+have the union $(\frac1N,2)$ for some $N$, which misses $\frac1N$. The set
+$(0,1)$ does have a finite open cover, itself; compactness is about
+\emph{every} open cover.
+
+\emph{The sum of two closed sets need not be closed.} For $F=\N$ and
+$G=\{-n+\frac1n:n\ge2\}$, the set $F+G$ contains $\frac1n$ for every $n\ge2$,
+but not $0$ (\exr{topology:exr:compact-ops}).
 \end{esspitfall}
 
-\Needspace{10\baselineskip}
+\Needspace{14\baselineskip}
 \esssection{The Cantor set and perfect sets}
 
 \begin{essdef}[2]{Cantor set}{topology:def:cantor}
-Let $C_0=[0,1]$ and $C_{n+1}=\frac13C_n\cup\bigl(\frac23+\frac13C_n\bigr)$.
-The Cantor set is $C=\bigcap_nC_n$. Each $C_n$ is the union of $2^n$ disjoint
-closed intervals of length $3^{-n}$, obtained by removing open middle thirds
-(\bk{topology:lem:cantor-stages}); their total length $(\frac23)^n$ tends to
-$0$.
+Let $C_0=[0,1]$ and $C_{n+1}=\frac13C_n\cup\bigl(\frac23+\frac13C_n\bigr)$ for
+$n\ge0$. The \emph{Cantor set} is
+\[
+  C=\bigcap_{n\ge0}C_n .
+\]
+
+For example $C_1=[0,\frac13]\cup[\frac23,1]$. In general $C_n$ is the union of
+$2^n$ disjoint closed intervals of length $3^{-n}$, and $C_{n+1}$ is obtained
+by removing the open middle third of each of them
+(\bk{topology:lem:cantor-stages}).
 \end{essdef}
 
 \begin{essthm}[2]{Properties of the Cantor set}{topology:thm:cantor}
-The Cantor set $C=\bigcap_nC_n$ (\bk{topology:def:cantor}) is compact and
-non-empty, and contains $0$, $1$ and all endpoints of the intervals
-of every $C_n$; it contains no interval of positive length (such an
-interval would lie in one interval of $C_n$, of length $3^{-n}$, for every
-$n$); it is uncountable (its points are addressed by the $0$--$1$
-sequences of left and right choices); it has no isolated points; and it
-has total length zero, as $C_n$ has total length $(\frac23)^n\to0$.
+Let $C=\bigcap_nC_n$ be the Cantor set, where $C_n$ consists of $2^n$ closed
+intervals of length $3^{-n}$.
+\begin{itemize}
+  \item $C$ is compact, and contains all the endpoints of the intervals of
+        every $C_n$, among them $0$ and $1$.
+  \item $C$ contains no interval of positive length: such an interval would
+        lie in one interval of $C_n$, of length $3^{-n}$, for every $n$.
+  \item $C$ is uncountable: each sequence of choices ``left third, right
+        third'' leads to a point of $C$, and different sequences lead to
+        different points.
+  \item $C$ has no isolated points.
+  \item $C$ has total length zero: $C\subseteq C_n$, and the intervals of
+        $C_n$ have the total length $(\frac23)^n\to0$.
+\end{itemize}
 \end{essthm}
 
 \begin{essthm}[2]{Perfect sets are uncountable}{topology:thm:perfect}
-A set is perfect if it is closed and has no isolated points
-(\bk{topology:def:perfect}). Every non-empty perfect set $P\subseteq\R$ is
-uncountable: given a list $x_1,x_2,\dots$ of its points, nested closed
-intervals meeting $P$ and avoiding $x_n$ at stage $n$ produce a point of $P$
-missing from the list.
+A set $P\subseteq\R$ is \emph{perfect} if it is closed and has no isolated
+points (\bk{topology:def:perfect}). Every non-empty perfect set is
+uncountable.
+
+\emph{Idea.} Given a list $x_1,x_2,\dots$ of points of $P$, construct closed
+intervals $I_1\supseteq I_2\supseteq\cdots$ that contain points of $P$ and
+such that $x_n\notin I_n$. The compact sets $I_n\cap P$ have a common point; it
+is in $P$ and not in the list.
+
+Both conditions are needed: $\Q$ has no isolated points and is countable;
+$\{\frac1n:n\in\N\}\cup\{0\}$ is closed and countable.
 \end{essthm}
 
 \esssection{Connected sets and Baire's theorem}
 
 \begin{essdef}[2]{Connected set}{topology:def:connected}
-Two sets $A,B\subseteq\R$ are separated if $\cl A\cap B=\emptyset=A\cap\cl B$.
-A set is disconnected if it is the union of two non-empty separated sets, and
-connected otherwise.
+Two sets $A,B\subseteq\R$ are \emph{separated} if $\cl A\cap B=\emptyset$ and
+$A\cap\cl B=\emptyset$, where the bar is the closure.
+
+A set $E\subseteq\R$ is \emph{disconnected} if $E=A\cup B$ with $A$, $B$
+non-empty and separated, and \emph{connected} otherwise. For example
+$\R\setminus\{0\}=(-\infty,0)\cup(0,\infty)$ is disconnected.
 \end{essdef}
 
-\begin{essthm}[3]{Connected sets are intervals}{topology:thm:connected}
-A set $E\subseteq\R$ is connected if and only if it is an interval. The
-intervals are exactly the order-convex sets: $a<c<b$ with
-$a,b\in E$ implies $c\in E$ (\bk{topology:lem:order-convex}).
+\begin{essthm}[2]{Connected sets are the intervals}{topology:thm:connected}
+A set $E\subseteq\R$ is connected if and only if it is an interval.
+
+The intervals are the sets $E\subseteq\R$ such that $u<v<w$ and $u,w\in E$
+imply $v\in E$; the empty set and the one-point sets are among them
+(\bk{topology:lem:order-convex}).
 \end{essthm}
 
-\begin{essproof}[2]{Cut at a missing point; the last point of
-$A$}{topology:thm:connected}
-The setting is that of \bk{topology:thm:connected}.
-If $c\notin E$ lies between points of $E$, then $E\cap(-\infty,c)$ and $E\cap
-(c,\infty)$ separate $E$. Conversely, let an interval $E$ be $A\cup B$ with
-$A,B$ separated, $a\in A$, $b\in B$, $a<b$. \emph{Step 1.}
-$s=\sup(A\cap[a,b])$ lies in $\cl A$. \emph{Step 2.} As $\cl A\cap
-B=\emptyset$, $s\in A$; so $s\ne b$, and $s\notin \cl B$. \emph{Step 3.} Some
-interval $(s-\delta,s+\delta)$ misses $B$, so the points of
-$(s,\min(s+\delta,b))$, which lie in $E$, lie in $A\cap[a,b]$ above $s$: a
-contradiction.
+\begin{essproof}[1]{Connected is the same as
+interval}{topology:thm:connected}
+\emph{Connected implies interval.} If $E$ is not an interval, there are
+$a<c<b$ with $a,b\in E$ and $c\notin E$. Then $E\cap(-\infty,c)$ and
+$E\cap(c,\infty)$ are non-empty and separated, and their union is $E$.
+
+\emph{Interval implies connected.} Let an interval $E$ be the union of two
+non-empty separated sets $A$ and $B$; take $a\in A$ and $b\in B$, say $a<b$.
+
+\emph{Step 1.} Let $s=\sup(A\cap[a,b])$. Then $s\in[a,b]\subseteq E$ and
+$s\in\cl A$.
+
+\emph{Step 2.} As $\cl A\cap B=\emptyset$, $s\in A$ and $s<b$.
+
+\emph{Step 3.} As $A\cap\cl B=\emptyset$, some interval
+$(s-\delta,s+\delta)$ contains no point of $B$. The points $t$ with
+$s<t<\min(s+\delta,b)$ are in $E$ and not in $B$, so in $A\cap[a,b]$, and
+$t>s$: a contradiction.
 \end{essproof}
 
 \begin{essdef}[2]{Dense, nowhere dense}{topology:def:dense}
-A set $A\subseteq\R$ is dense if $\cl A=\R$, and nowhere dense if $\cl A$
-contains no non-empty open interval.
+A set $A\subseteq\R$ is \emph{dense} if $\cl A=\R$ or, what is the same, if
+every non-empty open interval contains a point of $A$
+(\bk{topology:prop:dense}).
+
+It is \emph{nowhere dense} if its closure $\cl A$ contains no non-empty open
+interval.
+
+For example $\Q$ is dense, and the Cantor set is nowhere dense. The interval
+$[0,1]$ is neither dense nor nowhere dense.
 \end{essdef}
 
 \begin{essthm}[2]{Baire category theorem}{topology:thm:baire}
 If $O_1,O_2,\dots$ are dense open subsets of $\R$, then $\bigcap_nO_n$ is
-dense. Equivalently, no non-empty open interval, in particular not $\R$,
-is a countable union of nowhere dense sets. Consequently $\Q$ is not a
-countable intersection of open sets (\bk{topology:cor:Q-not-G-delta}).
+dense.
+
+Equivalently, no non-empty open interval, and in particular not $\R$, is a
+countable union of nowhere dense sets.
+
+Consequence: $\Q$ is not a countable intersection of open sets
+(\bk{topology:cor:Q-not-G-delta}).
 \end{essthm}
 
-\begin{essproof}[1]{Nested closed intervals inside the
-$O_n$}{topology:thm:baire}
-The setting is that of \bk{topology:thm:baire}. In a non-empty open interval
-$J$, choose a closed interval $I_1\subseteq J\cap O_1$ of positive length,
-then $I_2$ inside the interior of $I_1$ and inside $O_2$, and so on; a common
-point of the $I_n$ lies in $J$ and in every $O_n$.
+\begin{essproof}[1]{A countable intersection of dense open sets is
+dense}{topology:thm:baire}
+Let $O_1,O_2,\dots$ be dense open sets and $J$ a non-empty open interval. We
+look for a point of $J$ that is in every $O_n$.
+
+\emph{Step 1.} The set $J\cap O_1$ is open and non-empty; so it contains a
+closed interval $I_1$ of positive length.
+
+\emph{Step 2.} Given $I_n=[a_n,b_n]$ with $a_n<b_n$, the set
+$(a_n,b_n)\cap O_{n+1}$ is open and non-empty, because $O_{n+1}$ is dense; so it
+contains a closed interval $I_{n+1}$ of positive length.
+
+\emph{Step 3.} By the nested interval theorem there is a point $x$ in all the
+$I_n$. So $x\in J$, and $x\in O_n$ for every $n$.
 \end{essproof}
 
-\Needspace{10\baselineskip}
+\Needspace{33\baselineskip}
 \esssection{Exercises}
 
 \begin{essexercises}
-\begin{tight}
-  \item \exr{topology:exr:classify}: $[0,1)$ is neither open nor closed,
-        with closure $[0,1]$; $\Z$ is closed with no limit points;
-        $\{\frac1n\}\cup\{0\}$ is closed, with the single limit point $0$;
-        $\Q\cap[0,1]$ is neither, with closure $[0,1]$; $\bigcup_n(\frac1{n+1},
-        \frac1n)$ is open, not closed, with closure $[0,1]$ (\stars{3}).
-  \item \exr{topology:exr:infinite}: a countable intersection of open sets
-        can be closed and not open, $\bigcap_n(-\frac1n,1+\frac1n)=[0,1]$, and
-        a countable union of closed sets open and not closed,
-        $\bigcup_{n\ge3}[\frac1n,1-\frac1n]=(0,1)$
-        (\stars{2}).
-  \item \exr{topology:exr:interior}: the interior $\interior A$ (the points $x$
-  with
-        $(x-\eps,x+\eps)\subseteq A$ for some $\eps>0$) is the largest open
-        subset of $A$, and $\R\setminus\interior A=\cl{\R\setminus A}$;
-        $\cl{A\cup
-        B}=\cl A\cup \cl B$ and $\cl{A\cap B}\subseteq\cl A\cap\cl B$, strict
-        for $A=\Q$, $B=\R\setminus\Q$ (\stars{2}).
-  \item \exr{topology:exr:clopen}: only $\emptyset$ and $\R$ are both open
-        and closed (\stars{2}).
-  \item \exr{topology:exr:limit-points}: the set of limit points is closed
-        (\stars{1}).
-  \item \exr{topology:exr:compact-ops}: for compact $K,L$, the sets $K\cup L$,
-        $K\cap L$, $K+L$ are compact; $F+G$ need not be closed for closed $F,G$
-        (\stars{2}).
+\begin{itemize}
+  \item \exr{topology:exr:classify}: limit points and closures. $[0,1)$ and
+        $\Q\cap[0,1]$ are neither open nor closed, with closure $[0,1]$; $\Z$
+        is closed and has no limit points; $\bigcup_{n\ge1}(\frac1{n+1},
+        \frac1n)$ is open, with closure $[0,1]$ (\stars{3}).
+  \item \exr{topology:exr:infinite}:
+        $\bigcap_{n\ge1}(-\frac1n,1+\frac1n)=[0,1]$ and
+        $\bigcup_{n\ge3}[\frac1n,1-\frac1n]=(0,1)$ (\stars{2}).
+  \item \exr{topology:exr:interior}: the interior $\interior A$, the set of the
+        $x$ with $(x-\eps,x+\eps)\subseteq A$ for some $\eps>0$, is the
+        largest open subset of $A$; $\cl{A\cup B}=\cl A\cup\cl B$ and
+        $\cl{A\cap B}\subseteq\cl A\cap\cl B$, strict for $A=\Q$,
+        $B=\R\setminus\Q$ (\stars{2}).
+  \item \exr{topology:exr:clopen}: only $\emptyset$ and $\R$ are both open and
+        closed, because $\R$ is connected (\stars{2}).
+  \item \exr{topology:exr:limit-points}: the set of the limit points of any
+        $A\subseteq\R$ is closed (\stars{1}).
+  \item \exr{topology:exr:compact-ops}: if $K$ and $L$ are compact, so are
+        $K\cup L$, $K\cap L$ and $K+L$ (\stars{2}).
   \item \exr{topology:exr:covers}: open covers of $(0,1)$, $\N$ and
-        $\{\frac1n\}$ without finite subcovers (\stars{2}).
-  \item \exr{topology:exr:nearest}: a closed non-empty set has a nearest
-        point to every $x$; not $F=(0,1)$ for $x=0$ (\stars{2}).
+        $\{\frac1n:n\in\N\}$ without finite subcovers (\stars{2}).
+  \item \exr{topology:exr:nearest}: if $F$ is closed and non-empty, every
+        $x\in\R$ has a nearest point in $F$; this fails for $F=(0,1)$ and
+        $x=0$ (\stars{2}).
   \item \exr{topology:exr:ternary}: the Cantor set $C$ is the set of the sums
-        $\sum_{k=1}^\infty t_k3^{-k}$ with all $t_k\in\{0,2\}$; so $\frac14\in
-        C$,
-        although $\frac14$ is not an endpoint of an interval of any $C_n$
+        $\sum_{k=1}^\infty t_k3^{-k}$ with all $t_k\in\{0,2\}$; so
+        $\frac14\in C$, although $\frac14$ is not an endpoint of an interval
+        of any $C_n$ (\stars{1}).
+  \item \exr{topology:exr:cantor-sum}: $C+C=[0,2]$ for the Cantor set $C$
         (\stars{1}).
-  \item \exr{topology:exr:cantor-sum}: $C+C=[0,2]$ (\stars{1}).
-  \item \exr{topology:exr:nowhere-dense}: finite unions of nowhere dense
-        sets are nowhere dense, countable ones can be dense (\stars{1}).
+  \item \exr{topology:exr:nowhere-dense}: a finite union of nowhere dense sets
+        is nowhere dense, a countable one can be dense; a closed set of total
+        length zero is nowhere dense (\stars{1}).
   \item \exr{topology:exr:irrationals}: $\R\setminus\Q$ is not a countable
         union of closed sets (\stars{1}).
-\end{tight}
+\end{itemize}
 \end{essexercises}
