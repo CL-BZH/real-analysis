@@ -114,7 +114,6 @@ $\frac12+\frac14+\frac18+\dots=1$ (\cref{series:fig:geometric}).
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[scale=4]
-  \draw (0,0) rectangle (1,1);
   \fill[blue!25] (0,0) rectangle (0.5,1);
   \fill[blue!40] (0.5,0) rectangle (1,0.5);
   \fill[blue!55] (0.5,0.5) rectangle (0.75,1);
@@ -124,6 +123,7 @@ $\frac12+\frac14+\frac18+\dots=1$ (\cref{series:fig:geometric}).
   \draw (0.5,0) -- (0.5,1) (0.5,0.5) -- (1,0.5) (0.75,0.5) -- (0.75,1)
         (0.75,0.75) -- (1,0.75) (0.875,0.75) -- (0.875,1) (0.875,0.875) --
         (1,0.875);
+  \draw (0,0) rectangle (1,1);
   \node at (0.25,0.5) {$\frac12$};
   \node at (0.75,0.25) {$\frac14$};
   \node at (0.625,0.75) {$\frac18$};
@@ -590,7 +590,8 @@ $\abs{S-s_n}\le\abs{s_{n+1}-s_n}=a_{n+1}$.
 \end{tikzpicture}
 \caption{Partial sums of $1-\frac12+\frac13-\frac14+\cdots$: the odd ones
 decrease, the even ones increase, and the sum $S$ lies between any two
-consecutive ones. (We shall see in \cref{ch:elementary} that $S=\log2$.)}
+consecutive ones. (We shall see in \cref{elementary:thm:log}(iv) that $S$ is
+the natural logarithm $\log2$.)}
 \label{series:fig:alternating}
 \end{figure}
 
@@ -792,7 +793,7 @@ square $0\le i,j\le N$, and $C_N$ over the triangle $i+j\le N$
 \begin{tikzpicture}[scale=0.55]
   \foreach \i in {0,...,6} \foreach \j in {0,...,6}{
     \pgfmathtruncatemacro{\s}{\i+\j}
-    \ifnum\s>6 \fill[red!60] (\i,\j) circle (4pt);
+    \ifnum\s>6 \fill[red!80!black] (\i,\j) circle (4pt);
     \else \fill[blue!70!black] (\i,\j) circle (4pt); \fi}
   \draw[->] (-0.5,0) -- (7.3,0) node[right] {$i$};
   \draw[->] (0,-0.5) -- (0,7.3) node[above] {$j$};
@@ -1114,7 +1115,7 @@ $H_{2M}-H_M=H_{2M}-2\bigl(\frac12+\frac14+\dots+\frac1{2M}\bigr)
 the partial sum $s_{2M}$ of the alternating harmonic series. These increase
 from $s_2=\frac12$ (Step~1 of the proof of \cref{series:thm:alternating}), so
 they do not tend to $0$ (their limit is $\log2$,
-\cref{function-series:ex:log2}). On the other hand $(\frac1{1+n^2})_{n\in\Z}$
+\cref{elementary:thm:log}(iv)). On the other hand $(\frac1{1+n^2})_{n\in\Z}$
 is summable: its finite sums are at most $1+2\sum_{n=1}^\infty\frac1{n^2}$.
 The symmetric sums are those of Fourier series
 (\cref{ch:fourier}); they converge in cases where the family is not
@@ -1273,12 +1274,12 @@ its ``sum'' depends on the order, as for a conditionally convergent series.
     \fill[white] (\n,-\m) circle (0.3);
     \node[red!70!black] at (\n,-\m) {$-1$};}
   \foreach \m in {0,...,4}{\node at (6.3,-\m) {$\to0$};}
-  \node at (0,-5.2) {$\downarrow$}; \node at (0,-5.8) {$1$};
-  \foreach \n in {1,...,4}{\node at (\n,-5.2) {$\downarrow$}; \node at (\n,-5.8)
+  \node at (0,-5.5) {$\downarrow$}; \node at (0,-6.1) {$1$};
+  \foreach \n in {1,...,4}{\node at (\n,-5.5) {$\downarrow$}; \node at (\n,-6.1)
   {$0$};}
   \node[left] at (-0.6,0) {$m=0$};
   \node[above] at (0,0.5) {$n=0$};
-  \node at (5,-2) {$\cdots$}; \node at (2,-4.6) {$\vdots$};
+  \node at (5,-2) {$\cdots$}; \node at (2,-4.75) {$\vdots$};
 \end{tikzpicture}
 \caption{The array of the pitfall \emph{Iterated sums of a non-summable
 family} (p.~\pageref{series:box:iterated}): every row sums to $0$, the
