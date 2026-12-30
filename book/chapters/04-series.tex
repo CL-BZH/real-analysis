@@ -251,12 +251,28 @@ $\sum_{n=1}^\infty\frac1{3^n}=\frac1{1-\frac13}-1=\frac12$.
 \label{series:sec:nonnegative}
 % =====================================================================
 
-If $a_n\ge0$, the partial sums increase, so by \cref{sequences:thm:monotone}
-the series converges if and only if its partial sums are bounded; otherwise
-$\sum_{n=1}^\infty a_n=\infty$. All tests in this section rest on this
-remark: to prove convergence, it is enough to find \emph{one} upper bound for
-all partial sums. The first way to find one is to compare with a series that
-is already known.
+When the terms are non-negative, the partial sums can only increase. For
+such a sequence there are two cases only: it is bounded, or it tends to
+$\infty$.
+
+\begin{proposition}[Bounded partial sums]
+\label{series:prop:bounded-sums}
+Let $a_n\ge0$ for all $n$, and let $s_n=a_1+\dots+a_n$. The series $\sum a_n$
+converges if and only if the sequence $(s_n)$ is bounded. In all cases
+$\sum_{n=1}^\infty a_n=\sup_ns_n\in[0,\infty]$; in particular
+$s_N\le\sum_{n=1}^\infty a_n$ for every $N$.
+\end{proposition}
+
+\begin{proof}
+Since $s_{n+1}-s_n=a_{n+1}\ge0$, the sequence $(s_n)$ is increasing. By
+\cref{sequences:thm:monotone}, if $(s_n)$ is bounded, it converges to
+$\sup_ns_n$; if $(s_n)$ is not bounded, it tends to $\infty$, which is then the
+supremum in $[0,\infty]$, and the series diverges.
+\end{proof}
+
+All tests in this section rest on this proposition: to prove convergence, it
+is enough to find \emph{one} upper bound for all partial sums. The first way to
+find one is to compare with a series that is already known.
 
 \begin{theorem}[Comparison test]
 \label{series:thm:comparison}
@@ -276,9 +292,9 @@ sequence $(t_n)$ is below its limit,
 \[
   s_n\le t_n\le\sum_{k=1}^\infty b_k\qquad\text{for every }n.
 \]
-So the increasing sequence $(s_n)$ is bounded above; therefore, by
-\cref{sequences:thm:monotone}, $(s_n)$
-converges, and $\lim s_n\le\lim t_n$ by \cref{sequences:thm:order}.
+So the sequence $(s_n)$ is bounded; therefore, by
+\cref{series:prop:bounded-sums}, $\sum a_n$ converges, and its sum
+$\sup_ns_n$ is at most $\sum_{k=1}^\infty b_k$.
 
 (ii) This is the contrapositive of (i): if $\sum b_n$ converged, so would
 $\sum a_n$.
