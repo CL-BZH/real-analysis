@@ -390,9 +390,9 @@ $\delta$, and for all tags $t_k\in[x_{k-1},x_k]$. (``Only if'' is
 \bk{integral:thm:riemann-sums}.)
 
 Many textbooks take this property as the definition. It says ``for all tags'':
-for Dirichlet's function ($1$ on $\Q$, $0$ elsewhere) on $[0,1]$, the sums with
-the tags $\frac kn$ are all equal to $1$, those with irrational tags are all
-equal to $0$, and the function is not integrable.
+for Dirichlet's function ($1$ on $\Q$, $0$ elsewhere) on $[0,1]$ cut into $n$
+equal parts, the sums with the tags $\frac kn$ are all equal to $1$, those with
+irrational tags are all equal to $0$, and the function is not integrable.
 \end{essthm}
 
 \begin{essmethod}[2]{find the limit of a sum by an integral}
@@ -636,10 +636,11 @@ $[0,1]$.
   \item \exr{integral:exr:volterra}: if $f$ is differentiable on $[a,b]$ and
         $f'$ is bounded with at most countably many discontinuities, then $f'$
         is integrable and $\int_a^bf'=f(b)-f(a)$ (\stars{1}).
-  \item \exr{integral:exr:exhaustion}: for a conditionally convergent improper
-        integral, sets $E_1\subseteq E_2\subseteq\cdots$ made of intervals
-        $[n,n+1]$ and covering $[0,\infty)$ can give any prescribed limit of the
-        integrals over $E_k$; shown for $f(x)=\frac{(-1)^{\floor x}}{\floor
-        x+1}$ (\stars{1}).
+  \item \exr{integral:exr:exhaustion}: the improper integral of
+        $f(x)=\frac{(-1)^{\floor x}}{\floor x+1}$ on $[0,\infty)$ converges
+        conditionally. For every $T\in\R$ there are sets
+        $E_1\subseteq E_2\subseteq\cdots$, finite unions of intervals
+        $[n,n+1]$, that together cover $[0,\infty)$ and for which the
+        integrals of $f$ over $E_k$ tend to $T$ (\stars{1}).
 \end{itemize}
 \end{essexercises}

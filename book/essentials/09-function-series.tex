@@ -114,7 +114,7 @@ let $f_n\to f$ pointwise on $K$, and suppose that $f_1(x)\ge f_2(x)\ge\cdots$
 for every $x\in K$. Then $f_n\to f$ uniformly on $K$. The same holds if
 $f_1(x)\le f_2(x)\le\cdots$ for every $x\in K$.
 
-\emph{Idea of the proof.} For $\eps>0$ the sets
+\emph{Idea.} For $\eps>0$ the sets
 $\{x\in K:f_n(x)-f(x)\ge\eps\}$ are compact, decrease with $n$ and have no
 common point; so one of them is empty.
 
@@ -130,10 +130,17 @@ $0$, but $f_n(\frac1n)=\frac12$ for every $n$.
 convergence on $[0,1)$.} The functions $x^n$ show it: $\sup_{[0,1)}x^n=1$ for
 every $n$.
 
-\emph{Each hypothesis of Dini's theorem is needed}: the compact set, the
-continuity of $f$, the continuity of the $f_n$, and the monotonicity in $n$. For
-the first one, $x^n$ decreases to $0$ on $(0,1)$, not uniformly
-(\exr{function-series:exr:dini}).
+\emph{Each hypothesis of Dini's theorem is needed.} In each example the other
+hypotheses hold and the convergence is not uniform; others are in
+\exr{function-series:exr:dini}.
+\begin{itemize}
+  \item $K$ compact: $x^n$ decreases to $0$ on $(0,1)$.
+  \item $f$ continuous: on $[0,1]$, $x^n$ decreases to a limit that is
+        discontinuous at $1$.
+  \item $f_n$ continuous: on $[0,1]$ let $f_n(x)=1$ for $0<x<\frac1n$ and
+        $f_n(x)=0$ otherwise; $f_n$ decreases to $0$.
+  \item Monotone in $n$: the functions $\frac{nx}{1+n^2x^2}$ on $[0,1]$.
+\end{itemize}
 \end{esspitfall}
 
 \Needspace{12\baselineskip}
@@ -361,7 +368,7 @@ polynomials on $(0,1)$.
 For $f\colon[0,1]\to\R$ and $n\in\N$, let
 \[
   B_nf(x)=\sum_{k=0}^nf\Bigl(\frac kn\Bigr)p_{n,k}(x),\qquad
-  p_{n,k}(x)=\binom nkx^k(1-x)^{n-k} .
+  p_{n,k}(x)=\binom nkx^k(1-x)^{n-k}\qquad(\text{with }0^0=1) .
 \]
 
 For $x\in[0,1]$ the numbers $p_{n,k}(x)$ are weights: they are $\ge0$ and their
