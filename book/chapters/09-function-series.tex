@@ -370,7 +370,8 @@ $\norm{f_n-0}_\infty\ge\frac12$: the convergence is not uniform.
 
 \needspace{17\baselineskip}
 \Cref{function-series:fig:bump} shows what happens: the graph of $f_n$ has a
-bump of height $\frac12$ at $x=\frac1n$, which moves towards $0$ without getting
+bump, whose top is at $x=\frac1n$ and has the height $\frac12$, the maximum of
+$f_n$ (because $2nx\le1+n^2x^2$). The bump moves towards $0$ without getting
 lower.
 
 \begin{figure}[H]
@@ -761,7 +762,7 @@ pins the height.
 \label{function-series:sec:series}
 % =====================================================================
 
-Most limits of functions in this book are sums of infinitely many simple
+Many limits of functions in this book are sums of infinitely many simple
 functions: monomials, sines and cosines, zigzags. A series of functions is, like
 a series of numbers, the sequence of its partial sums. So nothing new has to be
 defined except the words.
@@ -790,7 +791,8 @@ is uniform if and only if the remainder tends to $0$ in the supremum norm:
 \]
 
 The theorems on continuity, integrals and derivatives of limits
-(\cref{function-series:thm:continuity,function-series:thm:integral,function-series:thm:derivative}),
+(\cref{function-series:thm:continuity,%
+function-series:thm:integral,function-series:thm:derivative}),
 applied to the partial sums, become statements about series.
 
 \begin{corollary}[Sums of uniformly convergent series]
@@ -874,8 +876,8 @@ The index $N$ does not depend on $x$; therefore, by
 Therefore, by comparison with $\sum M_n$ (\cref{series:thm:comparison}), the
 series $\sum\abs{f_n(x)}$ converges.
 
-\emph{The remainder.} Let $x\in A$ and $n>m\ge0$. Since all $M_k\ge0$, the
-display above gives
+\emph{The remainder.} Let $x\in A$ and $n>m\ge0$. The triangle inequality, as
+in the display above, and $M_k\ge\abs{f_k(x)}\ge0$ for $k>n$ give
 \[
   \Bigl|\sum_{k=m+1}^nf_k(x)\Bigr|\le\sum_{k=m+1}^nM_k
   \le\sum_{k=m+1}^\infty M_k .
@@ -1270,8 +1272,8 @@ both points: its terms do not tend to $0$.
 \end{pitfall}
 
 What happens at an endpoint where the series converges? The sum is then defined
-at the endpoint, too. Is it continuous there? Suppose that the endpoint is $1$.
-The theorem on the radius gives uniform convergence only on $[-r,r]$, $r<1$, and
+at the endpoint, too. Is it continuous there? Suppose that $R=1$ and that the
+endpoint is $1$. The theorem on the radius gives uniform convergence only on $[-r,r]$, $r<1$, and
 the $M$-test is of no help on $[0,1]$ when $\sum\abs{a_n}$ diverges, because the
 best bounds are $M_n=\abs{a_n}$. So we must use the cancellations in $\sum a_n$.
 The tool is a bound for sums $\sum a_kb_k$ in which the sums of the $a_k$ stay
@@ -1324,6 +1326,10 @@ $\sum a_nx^n$ converges uniformly on $[0,1]$. In particular
   \lim_{x\to1^-}\sum_{n=0}^\infty a_nx^n=\sum_{n=0}^\infty a_n .
 \]
 \end{theorem}
+
+A power series that converges at $1$ has a radius $R\ge1$. For $R>1$ the
+statement is contained in \cref{function-series:thm:radius}; what is new is the
+case $R=1$.
 
 \begin{proof}
 We apply Abel's lemma with $b_k=x^k$, which decreases with $k$ for every
