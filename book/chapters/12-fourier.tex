@@ -832,23 +832,12 @@ closed form of $D_N$, for $0<t\le\pi$,
 \]
 and we put $g(0)=0$. The function $g$ does not depend on $N$.
 
-\emph{Step 3: $g$ is bounded.} We use the inequality
+\emph{Step 3: $g$ is bounded.} By \cref{elementary:prop:jordan}(i),
+$\sin u\ge\frac{2u}\pi$ for $0\le u\le\frac\pi2$. With $u=\frac t2$,
 \[
-  \sin u\ge\frac{2u}\pi\qquad(0\le u\le\tfrac\pi2).
+  \sin\tfrac t2\ge\frac t\pi\qquad(0\le t\le\pi).
 \]
-At $u=0$ and $u=\frac\pi2$ both sides are equal. On the open interval
-$(0,\pi)$, $(-\sin)''=\sin>0$, so $-\sin$ is convex there
-(\cref{derivative:thm:convex}(iii)), that is, the graph of $\sin$ lies on or
-above its chords. Let $0<s<u<\frac\pi2$; the chord between $s$ and $\frac\pi2$
-gives
-\[
-  \sin u\ge\frac{(\frac\pi2-u)\sin s+(u-s)\sin\frac\pi2}{\frac\pi2-s} .
-\]
-Letting $s\to0^+$, the right-hand side tends to
-$\frac u{\pi/2}=\frac{2u}\pi$, which proves the inequality.
-
-With $u=\frac t2$: $\sin\frac t2\ge\frac t\pi$ for $0\le t\le\pi$. Now,
-for $0<t\le\delta$ (we may assume $\delta\le\pi$), the hypothesis gives
+We may assume $\delta\le\pi$. For $0<t\le\delta$ the hypothesis gives
 \[
   \abs{g(t)}\le\frac{Kt}{2\sin\frac t2}\le\frac{Kt}{2t/\pi}=\frac{\pi K}2 .
 \]
