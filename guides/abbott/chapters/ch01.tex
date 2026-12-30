@@ -827,7 +827,7 @@ $g(m)=a_{nk}$ for $\phi(m)=(n,k)$. Then $g$ maps $\N$ onto $U=\bigcup_nA_n$, but
 one-to-one if the sets $A_n$ overlap.
 
 \emph{Step 2: remove the repetitions.} For $x\in U$ let $\mu(x)$ be the smallest $m\in\N$
-with $g(m)=x$. If $\mu(x)=\mu(x')=m$, then $x=g(m)=x'$; so $\mu$ is one-to-one, and it is a
+with $g(m)=x$. If $\mu(x)=\mu(y)=m$, then $x=g(m)=y$; so $\mu$ is one-to-one, and it is a
 bijection of $U$ onto a subset $M$ of $\N$.
 
 \emph{Step 3: conclusion.} The set $U$ contains the infinite set $A_1$, so $M$ is
@@ -899,8 +899,8 @@ show that there is none.
 and $r_1,r_2,\dots$ an enumeration of $\Q$. Every $J\in\mathcal C$ contains a rational
 number. Let $\nu(J)$ be the smallest $n$ with $r_n\in J$.
 
-If $\nu(J)=\nu(J')=n$, then $r_n\in J\cap J'$; since different intervals of $\mathcal C$ are
-disjoint, $J=J'$. So $\nu$ is a one-to-one map of $\mathcal C$ into $\N$. Therefore
+If $\nu(J)=\nu(H)=n$, then $r_n\in J\cap H$; since different intervals of $\mathcal C$ are
+disjoint, $J=H$. So $\nu$ is a one-to-one map of $\mathcal C$ into $\N$. Therefore
 $\mathcal C$ is finite, or countable by Exercise~1.5.1.
 
 \begin{abexercise}{1.5.7}{The square and the interval}
@@ -922,8 +922,8 @@ not all digits are $9$, $F(x,y)<1$.
 
 \emph{One-to-one.} The sequence $a_1,b_1,a_2,b_2,\dots$ does not end in $9$s, for
 otherwise $(a_k)$ and $(b_k)$ would both end in $9$s. So $F(x,y)$ is written with its
-only expansion that does not end in $9$s. If $F(x,y)=F(x',y')$, the digits are the
-same, and therefore $x=x'$ and $y=y'$.
+only expansion that does not end in $9$s. If $F(x,y)=F(u,v)$, the digits are the
+same, and therefore $x=u$ and $y=v$.
 
 \emph{Not onto.} The number $z=.1909090\ldots$ is not a value. The digits of $z$ do not end
 in $9$s, so $z=F(x,y)$ would give $x=.1000\ldots$ and $y=.999\ldots$. But the digits of
@@ -1014,18 +1014,20 @@ finite.
 
 \begin{abexercise}{1.5.11}{The Schr\"oder--Bernstein theorem}
 Let $f\colon X\to Y$ and $g\colon Y\to X$ be one-to-one. The goal is a bijection $X\to Y$, by
-partitions $X=A\cup A'$ and $Y=B\cup B'$ into disjoint sets, such that $f$ maps $A$ onto $B$ and
-$g$ maps $B'$ onto $A'$. (a) Why is this sufficient? (b) Let $A_1=X\setminus g(Y)$ and
+partitions $X=A\cup C$ and $Y=B\cup D$ into disjoint sets, such that $f$ maps $A$ onto $B$ and
+$g$ maps $D$ onto $C$. (a) Why is this sufficient? (b) Let $A_1=X\setminus g(Y)$ and
 $A_{n+1}=g(f(A_n))$. What happens if $A_1=\emptyset$? Show that the sets $A_n$ are pairwise
 disjoint, and that so are the sets $f(A_n)$. (c) For $A=\bigcup_nA_n$ and $B=\bigcup_nf(A_n)$, show
-that $f$ maps $A$ onto $B$. (d) For $A'=X\setminus A$ and $B'=Y\setminus B$, show that $g$ maps
-$B'$ onto $A'$.
+that $f$ maps $A$ onto $B$. (d) For $C=X\setminus A$ and $D=Y\setminus B$, show that $g$ maps
+$D$ onto $C$.
 \end{abexercise}
 \solutionhead
+(Abbott writes $A'$ and $B'$ for the sets $C$ and $D$.)
+
 (a) The map $f$ restricted to $A$ is a bijection $A\to B$. The map $g$ restricted to
-$B'$ is a bijection $B'\to A'$; let $k\colon A'\to B'$ be its inverse. Define $h(x)=f(x)$
-for $x\in A$ and $h(x)=k(x)$ for $x\in A'$. Since $A,A'$ are disjoint with union $X$, and
-$B,B'$ are disjoint with union $Y$, the map $h\colon X\to Y$ is a bijection.
+$D$ is a bijection $D\to C$; let $k\colon C\to D$ be its inverse. Define $h(x)=f(x)$
+for $x\in A$ and $h(x)=k(x)$ for $x\in C$. Since $A,C$ are disjoint with union $X$, and
+$B,D$ are disjoint with union $Y$, the map $h\colon X\to Y$ is a bijection.
 
 (b) If $A_1=\emptyset$, then $g$ is onto, so $g$ is a bijection and $X\sim Y$ already. (All
 the sets $A_n$ are then empty, and the construction gives $h=g^{-1}$.)
@@ -1047,15 +1049,15 @@ $f(A_m)\cap f(A_n)=f(A_m\cap A_n)=\emptyset$ for $m\ne n$.
 
 (c) The image of a union is the union of the images: $f(A)=\bigcup_nf(A_n)=B$.
 
-(d) \emph{Every point of $A'$ is in $g(B')$.} Let $x\in A'$. Then $x\notin A_1$, so
+(d) \emph{Every point of $C$ is in $g(D)$.} Let $x\in C$. Then $x\notin A_1$, so
 $x\in g(Y)$, say $x=g(y)$. If $y$ belonged to $B$, then $y\in f(A_n)$ for some $n$, and
-$x=g(y)\in g(f(A_n))=A_{n+1}\subseteq A$, which is false. So $y\in B'$.
+$x=g(y)\in g(f(A_n))=A_{n+1}\subseteq A$, which is false. So $y\in D$.
 
-\emph{$g$ maps $B'$ into $A'$.} Let $y\in B'$, and suppose $g(y)\in A$. Since
+\emph{$g$ maps $D$ into $C$.} Let $y\in D$, and suppose $g(y)\in A$. Since
 $g(y)\in g(Y)$, $g(y)\notin A_1$. So $g(y)\in A_{n+1}=g(f(A_n))$ for some $n\ge1$. Since $g$ is
-one-to-one, $y\in f(A_n)\subseteq B$, which is false. So $g(y)\in A'$.
+one-to-one, $y\in f(A_n)\subseteq B$, which is false. So $g(y)\in C$.
 
-Together, $g(B')=A'$.
+Together, $g(D)=C$.
 
 \subsection*{Section 1.6}
 
@@ -1154,15 +1156,17 @@ $B=\{b\}$, which is not one of the values $\{a,b\}$, $\emptyset$, $\{a,b,c\}$.
 value.
 
 \begin{abexercise}{1.6.8}{Cantor's theorem}
-Suppose $f\colon A\to\Pow(A)$ is onto, let $B=\{a\in A:a\notin f(a)\}$, and let $a'\in A$ satisfy
-$f(a')=B$. Show that (a) $a'\in B$ and (b) $a'\notin B$ are both impossible.
+Suppose $f\colon A\to\Pow(A)$ is onto, let $B=\{a\in A:a\notin f(a)\}$, and let $c\in A$ satisfy
+$f(c)=B$. Show that (a) $c\in B$ and (b) $c\notin B$ are both impossible.
 \end{abexercise}
 \solutionhead
-(a) If $a'\in B$, then, by the definition of $B$, $a'\notin f(a')$. But $f(a')=B$, so
-$a'\notin B$: a contradiction.
+(Abbott writes $a'$ for the element $c$.)
 
-(b) If $a'\notin B$, then $a'\notin f(a')$, because $f(a')=B$. So $a'$ satisfies the condition
-that defines $B$, and $a'\in B$: a contradiction.
+(a) If $c\in B$, then, by the definition of $B$, $c\notin f(c)$. But $f(c)=B$, so
+$c\notin B$: a contradiction.
+
+(b) If $c\notin B$, then $c\notin f(c)$, because $f(c)=B$. So $c$ satisfies the condition
+that defines $B$, and $c\in B$: a contradiction.
 
 Hence no map of $A$ into $\Pow(A)$ is onto. (Book: Theorem~\bookref{real-numbers:thm:cantor}.)
 

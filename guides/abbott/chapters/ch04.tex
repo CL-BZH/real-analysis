@@ -215,8 +215,8 @@ $\lim_{x\to a}3(f(x)-2)^2=3(L-2)^2$. (d) If $\lim_{x\to a}f(x)=0$, then $\lim_{x
 function $g$ with the same domain.
 \end{abexercise}
 \solutionhead
-(a) True. The points $x$ with $0<\abs{x-c}<\delta^*$ for a smaller $\delta^*<\delta$ are among those with
-$0<\abs{x-c}<\delta$, for which the inequality holds.
+(a) True. The points $x$ with $0<\abs{x-a}<\delta^*$ for a smaller $\delta^*<\delta$ are among those with
+$0<\abs{x-a}<\delta$, for which the inequality holds.
 
 (b) False. Let $f(0)=1$ and $f(x)=0$ for $x\ne0$. Then $\lim_{x\to0}f(x)=0\ne f(0)$.
 
@@ -260,13 +260,13 @@ $\lim_{x\to\infty}\frac1x=0$. (c) Define $\lim_{x\to\infty}f(x)=\infty$, and giv
 \solutionhead
 (a) Let $M>0$ and $\delta=\frac1{\sqrt M}$. If $0<\abs x<\delta$, then $x^2<\frac1M$, so $\frac1{x^2}>M$.
 
-(b) $\lim_{x\to\infty}f(x)=L$ means: for every $\eps>0$ there is $M>0$ such that $x>M$ implies
+(b) $\lim_{x\to\infty}f(x)=L$ means: for every $\eps>0$ there is $x_0>0$ such that $x>x_0$ implies
 $\abs{f(x)-L}<\eps$ (for $x$ in the domain of $f$, which must not be bounded above).
 
-For $f(x)=\frac1x$ and $\eps>0$, let $M=\frac1\eps$. If $x>M$, then $0<\frac1x<\eps$.
+For $f(x)=\frac1x$ and $\eps>0$, let $x_0=\frac1\eps$. If $x>x_0$, then $0<\frac1x<\eps$.
 
-(c) $\lim_{x\to\infty}f(x)=\infty$ means: for every $M>0$ there is $K>0$ such that $x>K$ implies
-$f(x)>M$. An example is $f(x)=x^2$, with $K=\sqrt M$.
+(c) $\lim_{x\to\infty}f(x)=\infty$ means: for every $M>0$ there is $x_0>0$ such that $x>x_0$ implies
+$f(x)>M$. An example is $f(x)=x^2$, with $x_0=\sqrt M$.
 
 (Book: Definition~\bookref{continuity:def:one-sided}.)
 

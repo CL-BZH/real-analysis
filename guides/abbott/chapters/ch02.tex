@@ -831,8 +831,8 @@ and
 \emph{Step 2: a common point.} By the nested interval property there is $x$ with
 $a_n\le x\le b_n$ for all $n$. We show $x=\sup E$.
 
-\emph{Step 3: $x$ is an upper bound.} Suppose some $e'\in E$ had $e'>x$. Choose $n$ with
-$b_n-a_n<e'-x$. Then $b_n<a_n+(e'-x)\le x+(e'-x)=e'$. So $b_n$ is not an upper
+\emph{Step 3: $x$ is an upper bound.} Suppose some $y\in E$ had $y>x$. Choose $n$ with
+$b_n-a_n<y-x$. Then $b_n<a_n+(y-x)\le x+(y-x)=y$. So $b_n$ is not an upper
 bound: a contradiction.
 
 \emph{Step 4: $x$ is the least one.} Let $u<x$. Choose $n$ with $b_n-a_n<x-u$. Then
@@ -1127,7 +1127,7 @@ $\abs{s_n-s_m}\le a_{m+1}\le a_N<\eps$. Therefore $(s_n)$ is Cauchy and converge
   s_{2n+1}-s_{2n-1}&=-a_{2n}+a_{2n+1}\le0 .
 \end{align*}
 So $I_n$ is an interval of length $a_{2n}$, and $I_{n+1}\subseteq I_n$. By the nested interval
-property there is a point $S$ in all $I_n$. If $k\ge2n$, then $s_k$ is an end point of an
+property there is a point $S$ in all $I_n$. If $k\ge2n$, then $s_k$ is an endpoint of an
 interval $I_j$ with $j\ge n$, so $s_k\in I_n$ and $\abs{s_k-S}\le a_{2n}$. Since $a_{2n}\to0$,
 $s_k\to S$.
 
@@ -1282,19 +1282,21 @@ $n^2\abs{a_n}\le1$, that is, $\abs{a_n}\le\frac1{n^2}$, for $n\ge N$. By compari
 converges absolutely, so it does not converge conditionally.
 
 \begin{abexercise}{2.7.9}{Ratio test}
-Let $a_n\ne0$ and $\bigl|\frac{a_{n+1}}{a_n}\bigr|\to r<1$. (a) For $r<r'<1$, show that there is $N$ with
-$\abs{a_{n+1}}\le r'\abs{a_n}$ for $n\ge N$. (b) Why does $\sum\abs{a_N}(r')^n$ converge? (c) Show
+Let $a_n\ne0$ and $\bigl|\frac{a_{n+1}}{a_n}\bigr|\to r<1$. (a) For $r<q<1$, show that there is $N$ with
+$\abs{a_{n+1}}\le q\abs{a_n}$ for $n\ge N$. (b) Why does $\sum\abs{a_N}q^n$ converge? (c) Show
 that $\sum\abs{a_n}$ converges, and conclude that $\sum a_n$ converges.
 \end{abexercise}
 \solutionhead
-(a) Apply the definition of the limit with $\eps=r'-r>0$: there is $N$ such that, for $n\ge N$,
-$\bigl|\frac{a_{n+1}}{a_n}\bigr|<r+\eps=r'$. Multiply by $\abs{a_n}>0$.
+(Abbott writes $r'$ for the number $q$.)
 
-(b) This is a geometric series with ratio $r'$, and $0\le r<r'<1$.
+(a) Apply the definition of the limit with $\eps=q-r>0$: there is $N$ such that, for $n\ge N$,
+$\bigl|\frac{a_{n+1}}{a_n}\bigr|<r+\eps=q$. Multiply by $\abs{a_n}>0$.
 
-(c) We show $\abs{a_{N+k}}\le\abs{a_N}(r')^k$ for $k\ge0$, by induction. For $k=0$ there is equality. If
+(b) This is a geometric series with ratio $q$, and $0\le r<q<1$.
+
+(c) We show $\abs{a_{N+k}}\le\abs{a_N}q^k$ for $k\ge0$, by induction. For $k=0$ there is equality. If
 the inequality holds for $k$, then by (a)
-$\abs{a_{N+k+1}}\le r'\abs{a_{N+k}}\le\abs{a_N}(r')^{k+1}$.
+$\abs{a_{N+k+1}}\le q\abs{a_{N+k}}\le\abs{a_N}q^{k+1}$.
 
 By comparison with (b), the series $\sum_{k\ge0}\abs{a_{N+k}}$ converges. Adding the finitely many terms
 $\abs{a_1},\dots,\abs{a_{N-1}}$ does not change convergence, so $\sum\abs{a_n}$ converges. Hence
