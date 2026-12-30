@@ -7,8 +7,8 @@
 This appendix fixes the language used throughout the book: statements and
 quantifiers, sets and their operations, functions, and three companions of
 the principle of induction: strong induction, the well-ordering of $\N$ and
-definition by recursion. It is a summary, not a course; Tao, Chapter~3, and Laczkovich \& S\'os, Chapter~2, give fuller
-accounts.
+definition by recursion. It is a summary, not a course; Tao, Chapter~3, and
+Laczkovich \& S\'os, Chapter~2, give fuller accounts.
 
 You will find:
 \begin{itemize}
@@ -192,20 +192,13 @@ $f\colon A\to B$ is \emph{injective} if $f(a)=f(a')$ implies $a=a'$;
 $g\circ f\colon A\to C$, $(g\circ f)(a)=g(f(a))$.
 \end{definition}
 
+\needspace{18\baselineskip}
 In terms of the equation $f(a)=b$, for a given $b\in B$: $f$ is injective
 when the equation has at most one solution $a$ for every $b$, surjective
 when it has at least one, and bijective when it has exactly one
-(\cref{sets:fig:maps}). These properties depend on the domain and the
-codomain, not only on the formula. The rule $x\mapsto x^2$ defines a
-function $\R\to\R$ that is neither injective ($(-1)^2=1^2$) nor surjective
-($-1$ is not a square); as a function $[0,\infty)\to\R$ it is injective,
-not surjective; as a function $\R\to[0,\infty)$ it is surjective, not
-injective; and as a function $[0,\infty)\to[0,\infty)$ it is bijective,
-with inverse $y\mapsto\sqrt y$ (\cref{real-numbers:thm:roots}). In a
-composition the order matters: for $f(x)=x+1$ and $g(x)=x^2$ on $\R$,
-$(g\circ f)(x)=(x+1)^2$ and $(f\circ g)(x)=x^2+1$.
+(\cref{sets:fig:maps}).
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=1cm,y=0.75cm]
   \foreach \ox/\t in {0/{injective, not surjective},5.3/{surjective, not
@@ -244,6 +237,17 @@ arrows end at the same point). Right: bijective; reversing the arrows
 gives the inverse map $f^{-1}\colon B\to A$.}
 \label{sets:fig:maps}
 \end{figure}
+
+These properties depend on the domain and the
+codomain, not only on the formula. The rule $x\mapsto x^2$ defines a
+function $\R\to\R$ that is neither injective ($(-1)^2=1^2$) nor surjective
+($-1$ is not a square); as a function $[0,\infty)\to\R$ it is injective,
+not surjective; as a function $\R\to[0,\infty)$ it is surjective, not
+injective; and as a function $[0,\infty)\to[0,\infty)$ it is bijective,
+with inverse $y\mapsto\sqrt y$ (\cref{real-numbers:thm:roots}).
+
+In a composition the order matters: for $f(x)=x+1$ and $g(x)=x^2$ on $\R$,
+$(g\circ f)(x)=(x+1)^2$ and $(f\circ g)(x)=x^2+1$.
 
 \begin{proposition}[Inverse function]
 \label{sets:prop:inverse}
@@ -543,7 +547,8 @@ principle of set theory, the \emph{axiom of countable choice}.
 When the set $A_{n+1}$ depends on the elements $a_1,\dots,a_n$ already
 chosen, the principle needed is the \emph{axiom of dependent choice}, of
 which countable choice is a special case. This book accepts both and uses
-them freely, usually with the word ``choose''. For finitely many choices no axiom is needed, by induction.
+them freely, usually with the word ``choose''. For finitely many choices no
+axiom is needed, by induction.
 
 \begin{sources}
 \textbf{Sasane.} Section~1.9 (functions). \textbf{Abbott.} Section~1.2
