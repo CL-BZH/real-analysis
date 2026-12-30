@@ -26,7 +26,8 @@ $\frac ab+\frac cd=\frac{ad+bc}{bd}$ and $\frac ab\cdot\frac cd=\frac{ac}{bd}$
 (\bk{real-numbers:prop:algebra}). In an
 ordered field: if $x<y$ and $z<0$ then $xz>yz$; $x^2>0$ for $x\ne0$, so $1>0$;
 $0<x<y$ implies $0<\frac1y<\frac1x$; $x<y$ and $z<w$ give $x+z<y+w$; and
-$0\le x<y$, $0\le z<w$ give $xz<yw$.
+$0\le x<y$, $0\le z<w$ give $xz<yw$. The rules for sums and products also hold
+with $\le$ in place of $<$.
 \end{essthm}
 
 \begin{essdef}[1]{Natural numbers}{real-numbers:def:natural}
@@ -104,7 +105,9 @@ $s^2>2$, then $s-k$ with $k=\frac{s^2-2}{2s}$ is a smaller upper bound.
 \begin{essthm}[3]{Approximation property}{real-numbers:prop:approx}
 Let $A\subseteq\R$ be non-empty and $s$ an upper bound of $A$. Then
 $s=\sup A$ if and only if for every $\eps>0$ there is $a\in A$ with
-$a>s-\eps$.
+$a>s-\eps$. Likewise a lower bound $t$ of $A$ is $\inf A$ if and only if for
+every $\eps>0$ there is $a\in A$ with $a<t+\eps$
+(\bk{real-numbers:cor:approx-inf}).
 \end{essthm}
 
 \begin{essmethod}[3]{prove that $s=\sup A$}
@@ -131,7 +134,9 @@ above, $\inf A=-\infty$ if $A$ is not bounded below; $\sup\emptyset=
 \begin{essthm}[3]{Archimedean property}{real-numbers:thm:archimedes}
 $\N$ is not bounded above in $\R$. Hence for every $x\in\R$ there is
 $n\in\N$ with $n>x$, and for every $\eps>0$ there is $n\in\N$ with
-$\frac1n<\eps$.
+$\frac1n<\eps$. Also, for every $x\in\R$ there is exactly one integer
+$\floor x$, the integer part of $x$, with $\floor x\le x<\floor x+1$
+(\bk{real-numbers:prop:floor}).
 \end{essthm}
 
 \begin{essproof}[2]{If $\N$ were bounded, $s-1$ would not be an upper bound}{real-numbers:thm:archimedes}
@@ -149,8 +154,8 @@ an irrational one.
 \begin{essproof}[2]{A grid finer than $b-a$}{real-numbers:thm:density}
 The setting is that of \bk{real-numbers:thm:density}.
 \emph{Step 1.} Choose $n\in\N$ with $\frac1n<b-a$ (Archimedes).
-\emph{Step 2.} Let $m$ be the least integer with $m>na$ (well-ordering),
-so $m-1\le na<m$. \emph{Step 3.} Then $a<\frac mn\le a+\frac1n<b$.
+\emph{Step 2.} Let $m=\floor{na}+1$, the least integer with $m>na$, so
+$m-1\le na<m$. \emph{Step 3.} Then $a<\frac mn\le a+\frac1n<b$.
 \emph{Step 4.} For an irrational, apply this to $\frac a{\sqrt2}<\frac
 b{\sqrt2}$ to get a rational $q\ne0$ between them; then $q\sqrt2$ is
 irrational and lies in $(a,b)$.
@@ -214,8 +219,8 @@ points $x<y$ would force $b_n-a_n\ge y-x>0$ for all $n$.
   \item Strict inequalities do not pass to the supremum: if $a<M$ for
         every $a\in A$, then only $\sup A\le M$. For $A=(0,1)$, every
         $a\in A$ is $<1$ and $\sup A=1$.
-  \item The supremum of a product of sets is not the product of the
-        suprema without positivity: for $A=B=\{-1,-2\}$, $AB=\{1,2,4\}$
+  \item Without positivity, the supremum of a product of sets can differ
+        from the product of the suprema: for $A=B=\{-1,-2\}$, $AB=\{1,2,4\}$
         has supremum $4\ne(-1)(-1)$ (\exr{real-numbers:exr:sup-product}).
 \end{tight}
 \end{esspitfall}
@@ -254,7 +259,8 @@ every $x_n$, since $x\in I_n\not\ni x_n$.
 \begin{essthm}[2]{Cantor}{real-numbers:thm:cantor}
 For every set $X$ there is no surjection $X\to\Pow(X)$: for any $f$, the
 set $B=\{x\in X:x\notin f(x)\}$ is not of the form $f(b)$, since $b\in B$
-if and only if $b\notin f(b)$.
+if and only if $b\notin f(b)$. In particular $\Pow(\N)$ is uncountable
+(\bk{real-numbers:cor:power-N}).
 \end{essthm}
 
 \needspace{0.36\textheight}

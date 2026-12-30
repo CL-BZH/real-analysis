@@ -4,9 +4,10 @@
 \chaptersubtitle{A complete ordered field}
 
 \begin{chapterintro}
-Calculus takes for granted that the number line has no holes: a curve that
-starts below the axis and ends above it crosses it, an increasing bounded
-quantity settles down to a value, a length always has a measure. The
+Calculus takes for granted that the number line has no holes: an unbroken
+curve that starts below the axis and ends above it crosses the axis, an
+increasing bounded quantity settles down to a value, every length (that of
+the diagonal of a square, say) is measured by a number. The
 rational numbers do not have this property, as the irrationality of
 $\sqrt2$ shows. This chapter states the axioms that describe the real
 numbers: they form a field, the field is ordered, and the order is
@@ -39,10 +40,11 @@ You will learn:
 \label{real-numbers:sec:gaps}
 % =====================================================================
 
-The rational numbers $\Q=\{m/n: m\in\Z,\ n\in\N\}$ are enough for every
-measurement anyone has ever made, and they are \emph{dense} on the line:
-between two rationals $p<q$ lies a third, for instance $\frac{p+q}2$. One
-might think they fill the line. They do not.
+The rational numbers $\Q=\{m/n: m\in\Z,\ n\in\N\}$ are enough to write
+down the result of a measurement, which has finitely many digits. They also
+leave no visible hole: between two rationals $p<q$ there is always a third,
+for instance $\frac{p+q}2$. One might think that they fill the line. They
+do not.
 
 \begin{theorem}[$\sqrt2$ is irrational]
 \label{real-numbers:thm:sqrt2}
@@ -51,17 +53,17 @@ There is no rational number $q$ with $q^2=2$.
 
 \begin{proof}
 \emph{Step 1: setting up a contradiction.} Suppose $q^2=2$ with $q\in\Q$.
-Since $(-q)^2=q^2$, we may assume $q>0$, and write $q=\frac mn$ with
+Then $q\ne0$; since $(-q)^2=q^2$, we may assume $q>0$, and write $q=\frac mn$ with
 $m,n\in\N$. Among all such representations of $q$, choose one with $n$ as
 small as possible (a non-empty set of natural numbers has a least element,
 \cref{sets:thm:well-ordering}; its proof, and the arithmetic of $\N$ used
 below, rest on \cref{real-numbers:lem:naturals}, which does not use the
 present theorem).
 
-\emph{Step 2: $m$ is even.} From $\frac{m^2}{n^2}=2$ we get $m^2=2n^2$, so
-$m^2$ is even. A natural number is \emph{even} if it is of the form $2k$
-with $k\in\N$, and \emph{odd} if it is of the form $2k-1$ with $k\in\N$.
-Three facts are needed.
+\emph{Step 2: $m$ is even.} A natural number is \emph{even} if it is of the
+form $2k$ with $k\in\N$, and \emph{odd} if it is of the form $2k-1$ with
+$k\in\N$. From $\frac{m^2}{n^2}=2$ we get $m^2=2n^2$, so $m^2$ is even. To
+pass from $m^2$ to $m$, three facts are needed.
 \begin{itemize}
   \item \emph{Every natural number is even or odd.} Let $S$ be the set of
         natural numbers that are even or odd. Then $1=2\cdot1-1\in S$. If
@@ -69,7 +71,7 @@ Three facts are needed.
         and $n+1=2k+1=2(k+1)-1$ is odd; in both cases $n+1\in S$. By
         induction, $S=\N$.
   \item \emph{No natural number is both.} If $2k=2j-1$ with $j,k\in\N$,
-        then $2(j-k)=1$ with $t=j-k$ an integer. But $2t\le0$ if $t\le0$,
+        then $2t=1$ with the integer $t=j-k$. But $2t\le0$ if $t\le0$,
         and $2t\ge2$ if $t\ge1$; so $2t=1$ is impossible.
   \item \emph{The square of an odd number is odd.} If $m=2k-1$, then
         $m^2=4k^2-4k+1=2(2k^2-2k+1)-1$, and $2k^2-2k+1=2k(k-1)+1\in\N$
@@ -97,28 +99,47 @@ a \emph{gap} there (\cref{real-numbers:fig:gap}).
 
 \begin{figure}[ht]
 \centering
-\begin{tikzpicture}[scale=5]
-  \draw[->] (0.9,0) -- (1.9,0);
-  \foreach \x/\l in {1/1,1.5/{\tfrac32},1.8/{\tfrac95}}
-    \draw (\x,0.02) -- (\x,-0.02) node[below] {$\l$};
-  \foreach \x in {1.3,1.38,1.4,1.41,1.414}
-    \fill[blue!70!black] (\x,0) circle (0.25pt);
-  \foreach \x in {1.5,1.43,1.42,1.415}
-    \fill[red!70!black] (\x,0) circle (0.25pt);
-  \draw[thick] ({sqrt(2)},0) circle (0.5pt);
-  \node[above] at ({sqrt(2)},0.03) {$\sqrt2$?};
-  \node[blue!70!black,align=center] at (1.2,0.12) {$q^2<2$};
-  \node[red!70!black,align=center] at (1.65,0.12) {$q^2>2$};
+\begin{tikzpicture}
+  % upper line: the interval [1,1.8], 12 cm per unit
+  \begin{scope}[x=12cm,y=1cm]
+    \draw[->] (0.97,0) -- (1.86,0);
+    \foreach \x/\l in {1/1,1.2/{1.2},1.6/{1.6},1.8/{1.8}}
+      \draw (\x,0.1) -- (\x,-0.1) node[below] {$\l$};
+    \foreach \x in {1.1,1.2,1.3,1.4}
+      \fill[blue!70!black] (\x,0) circle (1.6pt);
+    \foreach \x in {1.7,1.6,1.5,1.43}
+      \fill[red!70!black] (\x,0) circle (1.6pt);
+    \draw[dashed] ({sqrt(2)},-0.35) -- ({sqrt(2)},0.4)
+      node[above] {$\sqrt2$?};
+    \node[blue!70!black] at (1.15,0.45) {$q^2<2$};
+    \node[red!70!black] at (1.65,0.45) {$q^2>2$};
+  \end{scope}
+  \draw[dashed,gray] (16.8,-0.12) -- (12.2,-1.85);
+  \draw[dashed,gray] (17.16,-0.12) -- (21.8,-1.85);
+  % lower line: the interval [1.4,1.43] enlarged, 32 mm per hundredth
+  \begin{scope}[shift={(12.2,-2)},x=3.2cm,y=1cm]
+    \draw (0,0) -- (3,0);
+    \foreach \x/\l in {0/{1.4},1/{1.41},2/{1.42},3/{1.43}}
+      \draw (\x,0.1) -- (\x,-0.1) node[below] {$\l$};
+    \foreach \x in {0,1,1.2,1.3}
+      \fill[blue!70!black] (\x,0) circle (1.6pt);
+    \foreach \x in {3,2,1.7,1.55}
+      \fill[red!70!black] (\x,0) circle (1.6pt);
+    \draw[dashed] ({100*sqrt(2)-140},-0.35) -- ({100*sqrt(2)-140},0.4);
+    \node[gray,anchor=west] at (3.1,0) {zoom};
+  \end{scope}
 \end{tikzpicture}
-\caption{The rationals with $q^2<2$ (blue) and those with $q^2>2$ (red)
-crowd towards the same point from both sides; no rational sits there.}
+\caption{Some positive rationals $q$ with $q^2<2$ (blue) and some with
+$q^2>2$ (red); the lower line is the piece $[1.4,1.43]$ enlarged. They crowd
+towards the same point (dashed line) from both sides, and no rational sits
+there.}
 \label{real-numbers:fig:gap}
 \end{figure}
 
 The set $A=\{q\in\Q: q>0,\ q^2<2\}$ makes the gap precise. It is bounded
 above (by $2$, say) but, as \cref{real-numbers:ex:no-sup-in-Q} will show, it
-has no \emph{least} upper bound in $\Q$. The real numbers are defined so
-that such a least upper bound always exists.
+has no \emph{least} upper bound in $\Q$. The axioms of the real numbers
+demand that such a least upper bound always exists.
 
 % =====================================================================
 \section{The axioms of the real numbers}
@@ -141,7 +162,9 @@ distinct elements $0$ and $1$ such that, for all $x,y,z\in F$:
         $x^{-1}\in F$ with $xx^{-1}=1$ (inverses);
   \item $x(y+z)=xy+xz$ (distributivity).
 \end{enumerate}
-We write $x-y=x+(-y)$ and $\frac xy=xy^{-1}$.
+We write $x-y=x+(-y)$ and, for $y\ne0$, $\frac xy=xy^{-1}$. (The elements
+$-x$ and $x^{-1}$ are unique, by \cref{real-numbers:prop:algebra}(i) below,
+so these notations are unambiguous.)
 \end{definition}
 
 \begin{definition}[Ordered field]
@@ -159,15 +182,17 @@ $x$ is \emph{positive} if $x>0$ and \emph{negative} if $x<0$.
 \end{definition}
 
 The rationals $\Q$, with their usual operations and order, form an ordered
-field; the real numbers of \cref{real-numbers:ax:reals} will be another. The
-rules of
-algebra that every reader uses follow from these axioms. We prove those that
-the book uses; others are exercises in the same style
+field (\cref{real-numbers:lem:naturals}(v) proves it for the copy of $\Q$
+inside any ordered field); the real numbers of \cref{real-numbers:ax:reals}
+will be another.
+
+The rules of algebra that every reader uses follow from these axioms. We
+prove the main ones; others are exercises in the same style
 (\cref{real-numbers:exr:field-rules}).
 
 \begin{proposition}[Rules of algebra]
 \label{real-numbers:prop:algebra}
-In a field, for all $x,y$:
+In a field, for all $x,y,a,b,c,d$:
 \begin{enumerate}
   \item $0$ and $1$ are unique, and so are $-x$ and (for $x\ne0$) $x^{-1}$;
   \item $0\cdot x=0$;
@@ -185,10 +210,13 @@ using (F3) for $0$, then for $0'$, and (F2)). If $x+y=0$ and $x+y'=0$, then
 \[
   y=y+0=y+(x+y')=(y+x)+y'=0+y'=y'.
 \]
-The same arguments, with $\cdot$ in place of $+$, give the uniqueness of $1$
-and of $x^{-1}$.
+For the multiplication: if $1'$ is another neutral element, then
+$1'=1'\cdot1=1$; and if $xy=1$ and $xy'=1$, then
+\[
+  y=y\cdot1=y(xy')=(yx)y'=1\cdot y'=y'.
+\]
 
-(ii) By (F3) and (F5), $0\cdot x=(0+0)\cdot x=0\cdot x+0\cdot x$. Adding
+(ii) By (F2), (F3) and (F5), $0\cdot x=(0+0)\cdot x=0\cdot x+0\cdot x$. Adding
 $-(0\cdot x)$ to both sides gives $0=0\cdot x$.
 
 (iii) By (F5) and (ii), $x+(-1)x=(1+(-1))x=0\cdot x=0$, so $(-1)x$ is an
@@ -215,7 +243,11 @@ In an ordered field, for all $x,y,z,w$:
   \item $x^2>0$ for $x\ne0$; in particular $1>0$;
   \item if $0<x<y$, then $0<\frac1y<\frac1x$;
   \item if $x<y$ and $z<w$, then $x+z<y+w$; if $0\le x<y$ and $0\le z<w$,
-        then $xz<yw$.
+        then $xz<yw$;
+  \item the same rules hold with $\le$: if $x\le y$, then $x+z\le y+z$,
+        $xz\le yz$ for $z\ge0$ and $xz\ge yz$ for $z\le0$; if $x\le y$ and
+        $z\le w$, then $x+z\le y+w$; if $0\le x\le y$ and $0\le z\le w$,
+        then $xz\le yw$.
 \end{enumerate}
 \end{proposition}
 
@@ -230,9 +262,10 @@ $xz+yz$ (O3) gives $yz<xz$.
 (iii) If $x>0$, then $x^2=x\cdot x>0\cdot x=0$ by (O4). If $x<0$, then by
 (ii) with $z=x$, $x\cdot x>0\cdot x=0$. Since $1\ne0$, $1=1^2>0$.
 
-(iv) $\frac1x\cdot x=1>0$; if $\frac1x<0$, then by (ii) $\frac1x\cdot
-x<0\cdot x=0$, a contradiction; and $\frac1x\ne0$, since
-$\frac1x\cdot x=1\ne0$; so $\frac1x>0$, and likewise $\frac1y>0$. By (O4),
+(iv) First, $\frac1x>0$ for every $x>0$: if $\frac1x<0$, then
+$1=\frac1x\cdot x<0\cdot x=0$ by (O4), a contradiction with $1>0$; and
+$\frac1x\ne0$, since $\frac1x\cdot x=1\ne0$. Now let $0<x<y$; then
+$\frac1x>0$ and $\frac1y>0$. By (O4),
 $\frac1{xy}=\frac1x\cdot\frac1y>0\cdot\frac1y=0$, and multiplying $x<y$ by
 $\frac1{xy}>0$ (O4) gives $\frac1y<\frac1x$.
 
@@ -241,6 +274,13 @@ $z<w$); by (O2), $x+z<y+w$. For the product, first $xz\le yz$: if $z=0$
 both sides are $0$, and if $z>0$ then $xz<yz$ by (O4). Next, $y>x\ge0$
 gives $y>0$, so multiplying $z<w$ by $y$ gives $yz<yw$ by (O4). Together,
 $xz\le yz<yw$.
+
+(vi) We note first that $x\le y$ and $y\le z$ give $x\le z$: by (O2) if both
+are strict, by substitution if one is an equality. Let $x\le y$. If $x=y$,
+the first three inequalities are equalities; if $z=0$, then $xz=0=yz$; in
+the other cases they are (O3), (O4) and (ii). For the last two rules use the
+first ones twice: $x+z\le y+z\le y+w$, and $xz\le yz\le yw$, since $z\ge0$
+and $y\ge0$.
 \end{proof}
 
 \subsection{The natural numbers and induction}
@@ -252,8 +292,10 @@ single them out without assuming anything about ``counting''.
 \label{real-numbers:def:natural}
 A subset $S$ of an ordered field is \emph{inductive} if $1\in S$ and
 $x+1\in S$ whenever $x\in S$. The set $\N$ of \emph{natural numbers} is the
-intersection of all inductive subsets. Then $\Z=\N\cup\{0\}\cup(-\N)$ and
-$\Q=\{\frac mn: m\in\Z,\ n\in\N\}$.
+intersection of all inductive subsets (there is at least one, the whole
+field). Then $\Z=\N\cup\{0\}\cup(-\N)$, where $-\N=\{-n:n\in\N\}$, and
+$\Q=\{\frac mn: m\in\Z,\ n\in\N\}$ (every $n\in\N$ is $\ge1$, hence $\ne0$,
+by \cref{real-numbers:lem:naturals}(i) below).
 \end{definition}
 
 The intersection of inductive sets is inductive (each contains $1$ and is
@@ -288,9 +330,10 @@ The familiar facts about $\N$ follow by induction.
   \item If $m,n\in\N$ and $m<n$, then $n-m\in\N$; hence $n\ge m+1$, and no
   natural number lies
         strictly between $m$ and $m+1$.
-  \item $\Z$ is closed under addition, subtraction and multiplication, and $\Q$
-  is a subfield:
-        it contains $0$ and $1$ and is closed under the four operations.
+  \item $\Z$ is closed under addition, subtraction and multiplication, and
+        $\Q$ is a \emph{subfield}: it contains $0$ and $1$ and is closed
+        under addition, subtraction, multiplication and division by a
+        non-zero element. So $\Q$ is itself an ordered field.
 \end{enumerate}
 \end{lemma}
 
@@ -328,7 +371,8 @@ cd=\frac{ac}{bd}$, and for $\frac cd\ne0$,
 $\frac ab\big/\frac cd=\frac{ad}{bc}$, where a negative denominator is made
 positive by changing both signs. All
 numerators are in $\Z$ and all denominators in $\N$, by (ii) and the first part
-of (v).
+of (v). The axioms (F1)--(F5) and (O1)--(O4) hold in $\Q$ because they hold in
+the larger field.
 \end{proof}
 
 For $n\in\N$ we write $\{1,\dots,n\}=\{k\in\N:k\le n\}$ (and
@@ -348,25 +392,107 @@ $n_{k+1}>n_k$ gives $n_{k+1}\ge n_k+1\ge k+1$, by
 \cref{real-numbers:lem:naturals}(iv). Induction concludes.
 \end{proof}
 
-Powers and finite sums are defined by recursion on $n$. That a recursion
-of this kind defines a value for every $n\in\N$ is the recursion theorem,
-proved by induction (Tao, \emph{Analysis I}, Proposition~2.1.16).
+Powers and finite sums are defined by recursion: the value for $n+1$ is
+given by a rule from the value for $n$. That such a recursion defines one
+value for every $n\in\N$, and only one, is
+\cref{sets:thm:recursion}, whose proof uses only induction and
+\cref{real-numbers:lem:naturals}.
 
 \begin{definition}[Powers, sums, factorials]
 \label{real-numbers:def:powers}
 In a field, for every $x$: $x^0=1$, $x^1=x$ and $x^{n+1}=x^n\cdot x$ for
-$n\in\N$; for $x\ne0$ and $n\in\N$, $x^{-n}=(x^{-1})^n$. For elements
-$a_1,a_2,\dots$: $\sum_{k=1}^1a_k=a_1$ and
-$\sum_{k=1}^{n+1}a_k=\sum_{k=1}^na_k+a_{n+1}$; sums $\sum_{k=m}^na_k$ over
-other ranges of integers are defined in the same way, and an empty sum is
-$0$. Finally $0!=1$, $(n+1)!=n!\,(n+1)$, and for integers $0\le k\le n$,
-$\binom nk=\frac{n!}{k!\,(n-k)!}$.
+$n\in\N$; for $x\ne0$ and $n\in\N$, $x^{-n}=(x^{-1})^n$.
+
+For elements $a_1,a_2,\dots$ of the field and $n\in\N$:
+\[
+  \sum_{k=1}^1a_k=a_1,\quad
+  \sum_{k=1}^{n+1}a_k=\Bigl(\sum_{k=1}^na_k\Bigr)+a_{n+1},\qquad
+  \prod_{k=1}^1a_k=a_1,\quad
+  \prod_{k=1}^{n+1}a_k=\Bigl(\prod_{k=1}^na_k\Bigr)\cdot a_{n+1}.
+\]
+For integers $m\le n$, $\sum_{k=m}^na_k=\sum_{j=1}^{n-m+1}a_{m+j-1}$ (the
+terms are numbered from $1$), and likewise for products; for $n<m$ the sum
+is empty and equal to $0$, the product is empty and equal to $1$.
+
+Finally $n!=\prod_{k=1}^nk$, that is, $0!=1$ and $(n+1)!=n!\,(n+1)$ for
+integers $n\ge0$; and in an ordered field, where $n!>0$, for integers
+$0\le k\le n$, $\binom nk=\frac{n!}{k!\,(n-k)!}$.
 \end{definition}
 
-The usual rules for finite sums (splitting a sum, multiplying it by a
-constant, adding two sums term by term, shifting the index) follow from the
-definition by induction on the number of terms (Tao, \emph{Analysis I},
-Lemma~7.1.4); we use them freely.
+For instance, $\sum_{k=3}^5a_k=a_3+a_4+a_5$ and
+$\binom42=\frac{24}{2\cdot2}=6$. The usual rules for finite sums follow by
+induction; they are used freely in the rest of the book.
+
+\begin{lemma}[Rules for finite sums]
+\label{real-numbers:lem:sums}
+Let $m,n\in\N$. In a field, for all elements $a_k,b_k,a_{i,j},c$:
+\begin{enumerate}
+  \item $\sum_{k=1}^n(a_k+b_k)=\sum_{k=1}^na_k+\sum_{k=1}^nb_k$ and
+        $\sum_{k=1}^nc\,a_k=c\sum_{k=1}^na_k$;
+  \item (splitting)
+        $\sum_{k=1}^{m+n}a_k=\sum_{k=1}^ma_k+\sum_{k=m+1}^{m+n}a_k$;
+  \item (telescoping) $\sum_{k=1}^n(a_{k+1}-a_k)=a_{n+1}-a_1$;
+  \item (order of the terms) $\sum_{k=1}^na_{\sigma(k)}=\sum_{k=1}^na_k$ for
+        every bijection $\sigma$ of $\{1,\dots,n\}$ onto itself, and
+        $\sum_{i=1}^m\sum_{j=1}^na_{i,j}=\sum_{j=1}^n\sum_{i=1}^ma_{i,j}$.
+\end{enumerate}
+In an ordered field, if $a_k\le b_k$ for $k=1,\dots,n$, then
+$\sum_{k=1}^na_k\le\sum_{k=1}^nb_k$; in particular, if $a_k\le M$ for
+$k=1,\dots,n$, then $\sum_{k=1}^na_k\le nM$.
+\end{lemma}
+
+\begin{proof}
+(i) For $n=1$ both formulas are equalities between single terms. If they
+hold for $n$, then
+\begin{align*}
+  \sum_{k=1}^{n+1}(a_k+b_k)
+  &=\sum_{k=1}^na_k+\sum_{k=1}^nb_k+a_{n+1}+b_{n+1}
+  =\sum_{k=1}^{n+1}a_k+\sum_{k=1}^{n+1}b_k ,\\
+  \sum_{k=1}^{n+1}c\,a_k
+  &=c\sum_{k=1}^na_k+c\,a_{n+1}=c\sum_{k=1}^{n+1}a_k .
+\end{align*}
+
+(ii) Fix $m$; induction on $n$. For $n=1$ this is the definition of
+$\sum_{k=1}^{m+1}a_k$. If the formula holds for $n$, adding $a_{m+n+1}$ to
+both sides gives it for $n+1$.
+
+(iii) For $n=1$ both sides are $a_2-a_1$. If the formula holds for $n$, then
+the sum up to $n+1$ is $(a_{n+1}-a_1)+(a_{n+2}-a_{n+1})=a_{n+2}-a_1$.
+
+(iv) \emph{Permuted terms.} For $n=1$, $\sigma(1)=1$. Let the formula hold
+for $n$ and let $\sigma$ be a bijection of $\{1,\dots,n+1\}$ onto itself. Let
+$p$ be the index with $\sigma(p)=n+1$. Splitting the sum before and after
+the index $p$ by (ii) (a part without terms is $0$), and taking the term $a_{\sigma(p)}=a_{n+1}$ out,
+\[
+  \sum_{k=1}^{n+1}a_{\sigma(k)}
+  =\sum_{k=1}^{n}a_{\tau(k)}+a_{n+1},\qquad
+  \tau(k)=\begin{cases}\sigma(k)&\text{if }k<p,\\
+  \sigma(k+1)&\text{if }p\le k\le n.\end{cases}
+\]
+The map $\tau$ takes each value of $\sigma$ other than $n+1$ exactly once,
+so it is a bijection of $\{1,\dots,n\}$ onto itself. By the formula for $n$,
+the right-hand side is $\sum_{k=1}^na_k+a_{n+1}=\sum_{k=1}^{n+1}a_k$.
+
+\emph{Double sums.} Fix $n$; induction on $m$. For $m=1$ both sides are
+$\sum_{j=1}^na_{1,j}$. If the formula holds for $m$, then by (i)
+\[
+  \sum_{i=1}^{m+1}\sum_{j=1}^na_{i,j}
+  =\sum_{j=1}^n\sum_{i=1}^ma_{i,j}+\sum_{j=1}^na_{m+1,j}
+  =\sum_{j=1}^n\Bigl(\sum_{i=1}^ma_{i,j}+a_{m+1,j}\Bigr)
+  =\sum_{j=1}^n\sum_{i=1}^{m+1}a_{i,j}.
+\]
+
+\emph{Inequalities.} For $n=1$ this is the hypothesis. If
+$\sum_{k=1}^na_k\le\sum_{k=1}^nb_k$, adding $a_{n+1}\le b_{n+1}$
+(\cref{real-numbers:prop:order}(vi)) gives the inequality for $n+1$. With
+$b_k=M$ for every $k$, the right-hand side is $nM$, by induction again:
+$1\cdot M=M$ and $nM+M=(n+1)M$.
+\end{proof}
+
+By (iv), the sum $\sum_{i\in I}u_i$ over a finite non-empty index
+set $I$ makes sense: list the elements of $I$ in any order, each once; the
+sum does not depend on the order. The same proofs, with products in place of
+sums, show that the factors of a finite product can be taken in any order.
 
 \begin{lemma}[Laws of exponents]
 \label{real-numbers:lem:exponents}
@@ -393,8 +519,10 @@ $x^{-k}=x^i=\bigl((x^i)^{-1}\bigr)^{-1}=(x^k)^{-1}$. Also
 $(ab)^{-1}=a^{-1}b^{-1}$ for $a,b\ne0$, since
 $ab\cdot a^{-1}b^{-1}=1$.
 
-\emph{Step 3: integer exponents.} Let $x,y\ne0$. Exponent $0$ is trivial in
-all three laws, so let $i,l\in\N$.
+\emph{Step 3: integer exponents.} Let $x,y\ne0$. If an exponent is $0$, the
+laws read $x^0x^k=1\cdot x^k=x^k$, $(x^0)^k=1^k=1=x^0$, $(x^j)^0=1=x^0$ and
+$(xy)^0=1=x^0y^0$, where $1^k=1$ also for $k<0$, since $1^{-1}=1$. Let now
+$i,l\in\N$.
 \begin{itemize}
   \item First law, mixed signs: $x^ix^{-l}=x^i(x^l)^{-1}$. If $i\ge l$,
         $x^i=x^{i-l}x^l$ by Step~1 (or $i=l$), so this is $x^{i-l}$; if
@@ -422,8 +550,7 @@ $(1+x)^{n+1}=(1+x)^n(1+x)\ge(1+nx)(1+x)=1+(n+1)x+nx^2\ge1+(n+1)x$.
 
 \begin{lemma}[Binomial theorem]
 \label{real-numbers:lem:binomial}
-In an ordered field (where $k!>0$, so that $\binom nk$ is defined), for all
-$a,b$ and $n\in\N$,
+In an ordered field, for all $a,b$ and $n\in\N$,
 $(a+b)^n=\sum_{k=0}^n\binom nka^kb^{n-k}$.
 \end{lemma}
 
@@ -449,6 +576,11 @@ the term $k=0$ (only in the second) is $b^{n+1}=\binom{n+1}0b^{n+1}$, and for
 $1\le k\le n$ the two terms add up to $\binom{n+1}ka^kb^{n+1-k}$ by Step~1.
 \end{proof}
 
+For instance, $(a+b)^3=b^3+3ab^2+3a^2b+a^3$. The coefficients $\binom nk$
+are natural numbers: $\binom n0=\binom nn=1$, and by Pascal's rule each
+$\binom{n+1}k$ with $1\le k\le n$ is the sum of two of the numbers
+$\binom nj$; induction on $n$ concludes.
+
 \begin{lemma}[Geometric sums and factorials]
 \label{real-numbers:lem:geometric}
 In a field, for $r\ne1$ and $n\ge0$,
@@ -467,7 +599,7 @@ as $k+1\ge2$.
 
 \begin{definition}[Absolute value]
 \label{real-numbers:def:abs}
-In an ordered field, $\abs x=x$ if $x\ge0$ and $\abs x=-x$ if $x<0$. The
+In an ordered field, the \emph{absolute value} of $x$ is $\abs x=x$ if $x\ge0$ and $\abs x=-x$ if $x<0$. The
 \emph{distance} between $x$ and $y$ is $\abs{x-y}$.
 \end{definition}
 
@@ -483,13 +615,25 @@ For all $x,y$ and every $r\ge0$:
 \end{proposition}
 
 \begin{proof}
-(i) If $x\ge0$, $\abs x=x\ge0$; if $x<0$, $\abs x=-x>0$ by
-\cref{real-numbers:prop:order}(i). The other two claims are checked in the
-same two cases. (ii) In each of the four cases of signs of $x$ and $y$,
-both sides equal $\pm xy$ with the same sign; for instance, if $x<0\le y$,
-then $xy\le0$ and $\abs{xy}=-xy=(-x)y=\abs x\abs y$. (iii) If $x\ge0$,
-$\abs x\le r$ means $x\le r$, and $-r\le0\le x$ holds anyway; if $x<0$,
-$\abs x\le r$ means $-x\le r$, that is $x\ge-r$, and $x<0\le r$ holds anyway.
+(i) Let $x\ge0$. Then $\abs x=x\ge0$, with equality only for $x=0$.
+Moreover $-x\le0$, so $\abs{-x}=-(-x)=x=\abs x$ (also for $x=0$); and
+$-\abs x=-x\le0\le x=\abs x$.
+
+Let $x<0$. Then $\abs x=-x>0$ by \cref{real-numbers:prop:order}(i).
+Moreover $-x>0$, so $\abs{-x}=-x=\abs x$; and $-\abs x=x<0<\abs x$.
+
+(ii) If $x,y\ge0$, then $xy\ge0$ and $\abs{xy}=xy=\abs x\abs y$. If
+$x<0\le y$, then $xy\le0$ and $\abs{xy}=-xy=(-x)y=\abs x\abs y$; the case
+$y<0\le x$ is the same with $x$ and $y$ exchanged. If $x,y<0$, then
+$xy=(-x)(-y)>0$ and $\abs{xy}=(-x)(-y)=\abs x\abs y$.
+
+(iii) If $x\ge0$, $\abs x\le r$ means $x\le r$, and $-r\le0\le x$ holds
+anyway; if $x<0$, $\abs x\le r$ means $-x\le r$, that is $x\ge-r$, and
+$x<0\le r$ holds anyway.
+
+With $<$: if $x\ge0$, $\abs x<r$ means $x<r$, and then $r>0$, so
+$-r<0\le x$; if $x<0$, $\abs x<r$ means $-x<r$, that is $x>-r$, and
+$x<0\le r$ holds anyway.
 \end{proof}
 
 \begin{theorem}[Triangle inequality]
@@ -501,8 +645,8 @@ y\bigr|\le\abs{x-y}$.
 \begin{proof}
 \emph{Step 1: the first inequality.} By
 \cref{real-numbers:prop:abs}(i), $-\abs x\le x\le\abs x$ and
-$-\abs y\le y\le\abs y$. Adding (if $a\le b$ and $c\le d$, then
-$a+c\le b+c\le b+d$, by (O3) or equality at each step, and (O2)),
+$-\abs y\le y\le\abs y$. Adding these inequalities
+(\cref{real-numbers:prop:order}(vi)),
 \[
   -(\abs x+\abs y)\le x+y\le\abs x+\abs y,
 \]
@@ -530,11 +674,11 @@ detour is visible (\cref{real-numbers:fig:triangle}).
   \foreach \x/\l in {0.5/x,4/z,5.5/y}
     \fill (\x,0) circle (1.5pt) node[below=3pt] {$\l$};
   \draw[<->,blue!70!black] (0.5,0.35) -- node[above] {$\abs{x-z}$} (4,0.35);
-  \draw[<->,red!70!black] (0.5,0.95) -- node[above] {$\abs{x-y}$} (5.5,0.95);
-  \draw[<->,red!70!black] (4,0.65) -- node[above] {$\abs{y-z}$} (5.5,0.65);
+  \draw[<->,red!70!black] (0.5,1.05) -- node[above] {$\abs{x-y}$} (5.5,1.05);
+  \draw[<->,red!70!black] (4,0.35) -- node[above] {$\abs{y-z}$} (5.5,0.35);
 \end{tikzpicture}
 \caption{The triangle inequality $\abs{x-z}\le\abs{x-y}+\abs{y-z}$ on the line:
-the detour through $y$ is at least as long as the direct path.}
+the detour through $y$ (red) is at least as long as the direct path (blue).}
 \label{real-numbers:fig:triangle}
 \end{figure}
 
@@ -574,9 +718,13 @@ In an ordered field, for $a\le b$: $(a,b)=\{x:a<x<b\}$,
 $[a,b]=\{x:a\le x\le b\}$, $[a,b)=\{x:a\le x<b\}$ and
 $(a,b]=\{x:a<x\le b\}$; and $(a,\infty)=\{x:x>a\}$,
 $[a,\infty)=\{x:x\ge a\}$, $(-\infty,b)=\{x:x<b\}$,
-$(-\infty,b]=\{x:x\le b\}$.
+$(-\infty,b]=\{x:x\le b\}$, and $(-\infty,\infty)$ is the whole field.
 \end{definition}
 
+The case $a=b$ is allowed: $[a,a]=\{a\}$ is one point, and $(a,a)$,
+$[a,a)$, $(a,a]$ are empty.
+
+\needspace{5\baselineskip}
 \begin{definition}[Open interval of centre $x$]
 \label{real-numbers:def:ball}
 For $x$ in an ordered field and $r>0$, the \emph{open interval of centre $x$
@@ -592,9 +740,10 @@ $(x-r,x+r)$.
 
 \begin{definition}[Bounds]
 \label{real-numbers:def:bounds}
-Let $A$ be a subset of an ordered field. An element $u$ is an \emph{upper
-bound} of $A$ if $a\le u$ for every $a\in A$; then $A$ is \emph{bounded
-above}. Lower bounds and \emph{bounded below} are defined with $\ge$. A set
+Let $A$ be a subset of an ordered field. An element $u$ of the field is an
+\emph{upper bound} of $A$ if $a\le u$ for every $a\in A$; if $A$ has an
+upper bound, $A$ is \emph{bounded above}. Lower bounds and \emph{bounded
+below} are defined with $\ge$. A set
 is \emph{bounded} if it is bounded above and below. A \emph{maximum} of $A$
 is an upper bound of $A$ that belongs to $A$; a \emph{minimum} is a lower
 bound in $A$.
@@ -602,9 +751,13 @@ bound in $A$.
 
 A set has at most one maximum: if $m$ and $m'$ are both maxima, then
 $m\le m'$ (as $m\in A$ and $m'$ is an upper bound) and $m'\le m$, so
-$m=m'$. The interval $(0,1)$ is bounded above but has no maximum: for every
+$m=m'$. With the inequalities reversed, a set has at most one minimum.
+
+The interval $(0,1)$ is bounded above but has no maximum: for every
 $a\in(0,1)$, the number $\frac{a+1}2$ is in $(0,1)$ and larger than $a$. It
-does have a smallest upper bound, namely $1$.
+does have a smallest upper bound, namely $1$: if $u<1$, then $u$ is not an
+upper bound of $(0,1)$, because $\frac12$ (if $u\le0$) or $\frac{u+1}2$ (if
+$u>0$) is a point of $(0,1)$ larger than $u$.
 
 \begin{lemma}[A least upper bound is unique]
 \label{real-numbers:lem:sup-unique}
@@ -622,8 +775,10 @@ $s'\le s$ for the same reason. By trichotomy, $s=s'$.
 A \emph{supremum} (least upper bound) of $A$ is an upper bound $s$ of $A$
 such that $s\le u$ for every upper bound $u$ of $A$. By
 \cref{real-numbers:lem:sup-unique} there is at most one; it is written
-$\sup A$. Likewise, an \emph{infimum} (greatest lower bound) of $A$, written
-$\inf A$, is a lower bound that is $\ge$ every lower bound.
+$\sup A$. An \emph{infimum} (greatest lower bound) of $A$, written
+$\inf A$, is a lower bound of $A$ that is $\ge$ every lower bound; by the
+proof of the same lemma, with all inequalities reversed, there is at most
+one.
 \end{definition}
 
 \begin{figure}[ht]
@@ -634,20 +789,24 @@ $\inf A$, is a lower bound that is $\ge$ every lower bound.
   \fill[blue!70!black] (0.5,0) circle (1.5pt);
   \draw[blue!70!black,fill=white] (4,0) circle (1.5pt);
   \node[blue!70!black,above] at (2.2,0.05) {$A$};
-  \draw[thick] (4,0.15) -- (4,-0.15) node[below] {$\sup A$};
+  \node[below] at (0.5,-0.08) {$a$};
+  \draw[thick] (4,0.15) -- (4,-0.15) node[below] {$b=\sup A$};
   \foreach \x in {5,6,7.2}
     \draw[red!70!black] (\x,0.1) -- (\x,-0.1);
   \node[red!70!black,above] at (6.1,0.1) {other upper bounds};
-  \draw[decorate,decoration={brace,amplitude=4pt,mirror}] (4,-0.55) --
-  (7.8,-0.55)
+  \draw[decorate,decoration={brace,amplitude=4pt,mirror}] (4,-0.7) --
+  (7.8,-0.7)
     node[midway,below=4pt] {all upper bounds};
 \end{tikzpicture}
-\caption{The upper bounds of $A=[a,b)$ fill the interval $[b,\infty)$; the
-supremum is its left end $b$. Here $\sup A\notin A$: $A$ has no maximum.}
+\caption{The upper bounds of $A=[a,b)$ (blue), with $a<b$, fill the
+interval $[b,\infty)$: the point $b$ and all points to its right, some of
+them marked in red. The supremum is the left end $b$ of this interval. Here
+$\sup A\notin A$: $A$ has no maximum.}
 \label{real-numbers:fig:sup}
 \end{figure}
 
-When $A$ has a maximum $m$, then $\sup A=m$: $m$ is an upper bound, and any
+An example is drawn in \cref{real-numbers:fig:sup}. When $A$ has a maximum
+$m$, then $\sup A=m$: $m$ is an upper bound, and any
 upper bound $u$ satisfies $u\ge m$ because $m\in A$. The supremum is the
 right generalisation of the maximum to sets that have none.
 
@@ -666,7 +825,7 @@ its elements the \emph{real numbers}.
 The axiom is not an extra assumption in the long run: that a complete
 ordered field exists is proved in \cref{ch:construction}, where it is also
 shown that there is essentially only one: any two complete ordered fields
-are isomorphic by a unique map preserving $+$, $\cdot$ and $<$. Until then
+are related by a unique bijection preserving $+$, $\cdot$ and $<$. Until then
 we take $\R$ as given.
 
 \begin{keyidea}
@@ -723,11 +882,12 @@ then $-l$ is an upper bound of $-A$ (Step~1), so $s\le-l$, that is
 $l\le-s$. Hence $-s$ is the greatest lower bound.
 \end{proof}
 
+% this paragraph, the proposition and its figure stay on one page
+\needspace{16\baselineskip}
 The definition of the supremum is hard to use directly. The following
-characterisation is the form in which it enters almost every proof.
+characterisation is the form in which the supremum enters almost every proof
+(\cref{real-numbers:fig:approx}).
 
-% the proposition and its figure stay on one page
-\needspace{13\baselineskip}
 \begin{proposition}[Approximation property]
 \label{real-numbers:prop:approx}
 Let $A\subseteq\R$ be non-empty and $s$ an upper bound of $A$. Then
@@ -766,13 +926,19 @@ $a\in A$ with $a>s-\eps=u$, contradicting that $u$ is an upper bound. So
 $s\le u$ for every upper bound $u$, and $s=\sup A$.
 \end{proof}
 
-\emph{The mirror statement for infima.} Let $A\subseteq\R$ be non-empty
-and $t$ a lower bound of $A$. Then $t=\inf A$ if and only if for every
-$\eps>0$ there is $a\in A$ with $a<t+\eps$. To see this, apply
-\cref{real-numbers:prop:approx} to the set $-A$ and its upper bound $-t$:
-by \cref{real-numbers:prop:inf}, $t=\inf A$ means $-t=\sup(-A)$, which
+\begin{corollary}[Approximation property for infima]
+\label{real-numbers:cor:approx-inf}
+Let $A\subseteq\R$ be non-empty and $t$ a lower bound of $A$. Then
+$t=\inf A$ if and only if for every $\eps>0$ there is $a\in A$ with
+$a<t+\eps$.
+\end{corollary}
+
+\begin{proof}
+Apply \cref{real-numbers:prop:approx} to the set $-A$ and its upper bound
+$-t$. By \cref{real-numbers:prop:inf}, $t=\inf A$ means $-t=\sup(-A)$, which
 holds if and only if for every $\eps>0$ some element $-a$ of $-A$ satisfies
 $-a>-t-\eps$, that is, $a<t+\eps$.
+\end{proof}
 
 \begin{example}[Computing a supremum]
 \label{real-numbers:ex:sup}
@@ -794,10 +960,11 @@ $\frac1n\le1$ gives $1-\frac1n\ge0$ for every $n\in\N$.
 \end{example}
 
 \begin{keyidea}
-To prove that $s=\sup A$: first check that $s$ is an upper bound, then, for
+To prove that $s=\sup A$, for a non-empty set $A$: first check that $s$ is an upper bound, then, for
 an arbitrary $\eps>0$, exhibit an element of $A$ larger than $s-\eps$.
 
-To prove only an inequality $\sup A\le M$, no $\eps$ is needed: it is
+To prove only an inequality $\sup A\le M$, no $\eps$ is needed: when
+$A\ne\emptyset$, it is
 enough that $a\le M$ for every $a\in A$. Then $M$ is an upper bound of
 $A$, and $\sup A$ is the least upper bound, so $\sup A\le M$. In the same
 way, $\inf A\ge m$ as soon as $a\ge m$ for every $a\in A$.
@@ -826,15 +993,18 @@ is defined with them at this stage.
 
 \begin{mlthread}[Floating-point numbers and suprema]
 The numbers a computer stores are a finite set of rationals (for 64-bit
-floats, about $1.8\times10^{19}$ of them). A finite set always has a
-maximum, and has gaps everywhere: between $1$ and the next float there is a
-gap of $2^{-52}\approx2.2\times10^{-16}$, the \emph{machine epsilon}.
+floats, about $1.8\times10^{19}$ of them). A non-empty finite set always
+has a maximum (\cref{real-numbers:lem:finite}(iv)), and has gaps everywhere:
+between $1$ and the next float there is a gap of
+$2^{-52}\approx2.2\times10^{-16}$, usually called the \emph{machine epsilon}.
+
 Optimisation theory, however, is written with suprema and infima over
-$\R$: the loss of a model may have an infimum that no parameter attains
-(the logistic loss on separable data tends to $0$ as the weights grow,
-without reaching it). The distinction between $\inf$ and $\min$ is then
-the difference between ``training converges'' and ``training finds a
-minimiser''.
+$\R$: the loss of a model may have an infimum that no parameter attains.
+For example, when a linear classifier separates the data, the logistic loss
+tends to $0$ if its weights are multiplied by larger and larger factors, but
+is never $0$. The distinction between $\inf$ and $\min$ is then the
+difference between ``the loss approaches its infimum during training'' and
+``training finds a minimiser''.
 \end{mlthread}
 
 % =====================================================================
@@ -868,6 +1038,33 @@ end exceed any given length. The axiom of completeness rules out
 ``infinitely small'' positive numbers: there is no $\eps>0$ with
 $\eps<\frac1n$ for every $n$.
 \end{intuition}
+
+\needspace{6\baselineskip}
+\begin{proposition}[Integer part]
+\label{real-numbers:prop:floor}
+For every $x\in\R$ there is exactly one integer $m$ with $m\le x<m+1$. It is
+called the \emph{integer part} of $x$ and written $\floor x$. There is also
+exactly one integer $p$ with $p-1<x\le p$, written $\ceil x$; and
+$\ceil x=-\floor{-x}$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: existence.} Let $E=\{m\in\Z:m\le x\}$. By
+\cref{real-numbers:thm:archimedes} there is $n\in\N$ with $n>-x$; then
+$-n<x$, so $-n\in E$ and $E$ is non-empty. It is bounded above by $x$.
+Therefore, by \cref{sets:thm:well-ordering}, $E$ has a greatest element $m$.
+Then $m\le x$, and $m+1\notin E$, that is, $m+1>x$.
+
+\emph{Step 2: uniqueness.} Let $m$ and $m'$ be integers with $m\le x<m+1$ and
+$m'\le x<m'+1$. Then $m<m'+1$ and $m'<m+1$, so $-1<m-m'<1$. The integer
+$m-m'$ is neither $\ge1$ nor $\le-1$; hence it is $0$, and $m=m'$.
+
+\emph{Step 3: rounding up.} The condition $p-1<x\le p$ is equivalent to
+$-p\le-x<-p+1$, that is, to $-p=\floor{-x}$ by Steps~1 and~2.
+\end{proof}
+
+For example, $\floor{2.7}=2$ and $\ceil{2.7}=3$; $\floor{-2.7}=-3$ and
+$\ceil{-2.7}=-2$; and $\floor3=\ceil3=3$.
 
 \begin{theorem}[Density of $\Q$]
 \label{real-numbers:thm:density}
@@ -907,14 +1104,11 @@ $b$.}
 \label{real-numbers:fig:density}
 \end{figure}
 
-\emph{Step 2: the first grid point after $a$.} We look for $m\in\Z$ with
-$m-1\le na<m$. Let $E=\{m\in\Z: m>na\}$. The set $E$ is non-empty: by
-\cref{real-numbers:thm:archimedes} there is a natural number larger than
-$na$. The set $E$ is bounded below by the real number $na$. A non-empty set
-of integers that is bounded below has a least element (the second statement
-of \cref{sets:thm:well-ordering}); let $m$ be the least element of $E$.
-Then $m>na$ because $m\in E$. Moreover $m-1$ is an integer smaller than
-the least element of $E$, so $m-1\notin E$, which means $m-1\le na$.
+\emph{Step 2: the first grid point after $a$.} Let $m=\floor{na}+1$. By
+\cref{real-numbers:prop:floor}, $m$ is an integer and
+\[
+  m-1\le na<m .
+\]
 
 \emph{Step 3: $\frac mn$ lies in $(a,b)$.} Dividing $m>na$ by $n>0$ gives
 $\frac mn>a$. Dividing $m\le na+1$ by $n>0$ gives
@@ -935,7 +1129,7 @@ $\sqrt2=\frac{q\sqrt2}q$, against \cref{real-numbers:thm:sqrt2}.
 \begin{theorem}[Existence of $n$-th roots]
 \label{real-numbers:thm:roots}
 For every $a>0$ and $n\in\N$ there is a unique $x>0$ with $x^n=a$; it is
-written $\sqrt[n]a$ or $a^{1/n}$.
+written $\sqrt[n]a$ or $a^{1/n}$ (and $\sqrt a$ for $n=2$).
 \end{theorem}
 
 \begin{proof}
@@ -977,7 +1171,8 @@ $A$ is bounded above by $1+a$: if $t\ge1+a$, then $t\ge1$, so $t^n\ge t$
 (for $n=1$ an equality; and if $t^n\ge t$, then $t^{n+1}=t^n\cdot t\ge
 t\cdot t\ge t$), and $t^n\ge t>a$ shows $t\notin A$. Let $x=\sup A$, which
 exists by completeness; then $x\ge\frac a{1+a}>0$, because
-$\frac a{1+a}\in A$.
+$\frac a{1+a}\in A$. Steps~4 and~5 exclude $x^n<a$ and $x^n>a$
+(\cref{real-numbers:fig:roots}).
 
 \begin{figure}[H]
 \centering
@@ -1035,11 +1230,15 @@ $x$. Contradiction.
 \end{proof}
 
 
+We also put $\sqrt[n]0=0$: since $x^n>0$ for $x>0$, the number $0$ is the
+only $x\ge0$ with $x^n=0$. So every $a\ge0$ has exactly one $n$-th root
+$\sqrt[n]a\ge0$.
+
 \begin{remark}
-The proof is \cref{real-numbers:ex:no-sup-in-Q} carried out in $\R$: there
-the supremum did not exist; here it exists, and Steps~4--5 show that it
-cannot have a square smaller or larger than $2$.
-Powers with real exponents are defined in \cref{ch:elementary}.
+For $a=2$ and $n=2$ the proof is \cref{real-numbers:ex:no-sup-in-Q} carried
+out in $\R$: there the supremum did not exist; here it exists, and Steps~4
+and~5 show that its square is neither smaller nor larger than $2$. Powers
+with real exponents are defined in \cref{ch:elementary}.
 \end{remark}
 
 \begin{lemma}[Rational powers are well defined]
@@ -1064,6 +1263,11 @@ For $a>0$ and $r=\frac mn$ with $m\in\Z$, $n\in\N$, $a^r=(a^{1/n})^m$; by
 written.
 \end{definition}
 
+With $n=1$, $a^{1/1}=a$, so for an integer exponent $a^r$ is the power of
+\cref{real-numbers:def:powers}; and with $m=1$ the two meanings of
+$a^{1/n}$ agree. For example, $8^{2/3}=(\sqrt[3]8)^2=2^2=4$, and also
+$8^{4/6}=(\sqrt[6]8)^4=(\sqrt2)^4=4$.
+
 \begin{proposition}[Laws of rational powers]
 \label{real-numbers:prop:rational-powers}
 Let $a>0$ and $r,s\in\Q$. Then $a^ra^s=a^{r+s}$ and $(a^r)^s=a^{rs}$. If
@@ -1073,21 +1277,28 @@ $a>1$ and $r<s$, then $a^r<a^s$. If $r>0$ and $0<x<y$, then $x^r<y^r$.
 \begin{proof}
 We use the laws of integer powers (\cref{real-numbers:lem:exponents}), the
 uniqueness of positive roots (\cref{real-numbers:thm:roots}) and
-\cref{real-numbers:lem:rational-powers}.
+\cref{real-numbers:lem:rational-powers}. Powers of positive numbers are
+positive.
+
 \emph{Sums.} Write $r=\frac mN$, $s=\frac pN$ with a common denominator and
 put $b=a^{1/N}$. Then $a^r=b^m$, $a^s=b^p$, so $a^ra^s=b^{m+p}=
 a^{(m+p)/N}=a^{r+s}$.
+
 \emph{Products.} Write $r=\frac mn$, $s=\frac pq$ and $c=a^{1/(nq)}$. Since
 $r=\frac{qm}{nq}$, $a^r=c^{qm}$. The positive number $c^m$ satisfies
 $(c^m)^q=c^{qm}=a^r$, so $(a^r)^{1/q}=c^m$, and $(a^r)^s=(c^m)^p=c^{mp}=
 a^{mp/(nq)}=a^{rs}$.
-\emph{Monotonicity in the exponent.} Let $t=s-r=\frac pq>0$. Then
-$a^{1/q}>1$: otherwise $a=(a^{1/q})^q\le1$. So $a^t=(a^{1/q})^p>1$, and
-$a^s=a^ra^t>a^r$ since $a^r>0$.
+
+For the two monotonicities, recall from Step~1 of the proof of
+\cref{real-numbers:thm:roots} that $0<u<v$ implies $u^n<v^n$ for $n\in\N$.
+
+\emph{Monotonicity in the exponent.} Let $t=s-r=\frac pq>0$ with $p,q\in\N$.
+Then $a^{1/q}>1$: otherwise $a=(a^{1/q})^q\le1$. So
+$a^t=(a^{1/q})^p>1^p=1$, and $a^s=a^ra^t>a^r$ since $a^r>0$.
+
 \emph{Monotonicity in the base.} Write $r=\frac mq$ with $m,q\in\N$. If
-$x^{1/q}\ge y^{1/q}$, then $x=(x^{1/q})^q\ge(y^{1/q})^q=y$
-(\cref{real-numbers:prop:order}(v), applied $q-1$ times); so
-$x^{1/q}<y^{1/q}$, and in the same way $x^r=(x^{1/q})^m<(y^{1/q})^m=y^r$.
+$x^{1/q}\ge y^{1/q}$, then $x=(x^{1/q})^q\ge(y^{1/q})^q=y$, against $x<y$;
+so $x^{1/q}<y^{1/q}$. Therefore $x^r=(x^{1/q})^m<(y^{1/q})^m=y^r$.
 \end{proof}
 
 \begin{theorem}[Nested intervals]
@@ -1099,9 +1310,11 @@ intersection is a single point.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: left ends are below right ends.} Nesting means
-$a_n\le a_{n+1}$ and $b_{n+1}\le b_n$. For any $m,n$, let $k=\max(m,n)$;
-then $a_m\le a_k\le b_k\le b_n$. So every $b_n$ is an upper bound of
+\emph{Step 1: left ends are below right ends.} The points $a_{n+1}$ and
+$b_{n+1}$ of $I_{n+1}$ belong to $I_n$, so $a_n\le a_{n+1}$ and
+$b_{n+1}\le b_n$. For any $m,n$, let $k=\max(m,n)$; then, by induction on
+the index, $a_m\le a_k$ and $b_k\le b_n$, and so
+$a_m\le a_k\le b_k\le b_n$. So every $b_n$ is an upper bound of
 $A=\{a_m:m\in\N\}$.
 
 \emph{Step 2: a common point.} Let $x=\sup A$, which exists since $A$ is
@@ -1110,8 +1323,13 @@ bound), and $x\le b_n$ for all $n$ (since each $b_n$ is an upper bound of
 $A$ by Step~1, and $x$ is the least one). So $x\in I_n$ for every $n$.
 
 \emph{Step 3: uniqueness.} If $x<y$ both lie in every $I_n$, then
-$b_n-a_n\ge y-x>0$ for all $n$, so $\inf_n(b_n-a_n)\ge y-x>0$.
+$b_n-a_n\ge y-x>0$ for all $n$, so $\inf_n(b_n-a_n)\ge y-x>0$. Therefore,
+if $\inf_n(b_n-a_n)=0$, the intersection contains one point only.
 \end{proof}
+
+\Cref{real-numbers:fig:nested} shows five nested closed intervals.
+\Cref{real-numbers:fig:nested-open} shows that for open intervals the
+intersection can be empty.
 
 \begin{figure}[ht]
 \centering
@@ -1152,22 +1370,31 @@ $x>0$ is left out as soon as $\frac1n\le x$. Compare the closed intervals of
 \end{figure}
 
 \begin{pitfall}
-Both hypotheses matter. The open intervals $(0,\frac1n)$ are nested and have
+Both hypotheses, \emph{closed} and \emph{bounded}, matter. The open
+intervals $(0,\frac1n)$ are nested and have
 empty intersection (\cref{real-numbers:fig:nested-open}):
-a point $x>0$ in all of them would satisfy $x<\frac1n$
+a point $x$ in all of them would satisfy $0<x<\frac1n$
 for every $n$, against the Archimedean property. The closed unbounded
-intervals $[n,\infty)$ are nested and also have empty intersection. And in
-$\Q$ the theorem fails. Let $a_n$ be the largest positive decimal with
-$n$ digits after the point and $a_n^2<2$ ($a_1=1.4$, $a_2=1.41$,
-$a_3=1.414$, \dots), and $b_n=a_n+10^{-n}$ ($b_1=1.5$, $b_2=1.42$,
-$b_3=1.415$, \dots). The number $b_n$ is the next decimal with $n$ digits,
+intervals $[n,\infty)$ are nested and also have empty intersection: a point
+$x$ in all of them would be an upper bound of $\N$.
+
+Completeness matters too: in $\Q$ the theorem fails. Let $a_n$ be the largest
+positive decimal with $n$ digits after the point (a number $\frac k{10^n}$
+with $k\in\N$) and $a_n^2<2$: $a_1=1.4$, $a_2=1.41$, $a_3=1.414$, \dots{} It
+exists, because the set of the $k\in\N$ with $k^2<2\cdot10^{2n}$ contains $1$
+and is bounded above by $2\cdot10^n$ (\cref{sets:thm:well-ordering}). Let
+$b_n=a_n+10^{-n}$: $b_1=1.5$, $b_2=1.42$, $b_3=1.415$, \dots
+
+\emph{The intervals $[a_n,b_n]$ are nested.} The number $b_n$ is the next decimal with $n$ digits,
 so $b_n^2\ge2$ by the choice of $a_n$, and $b_n^2\ne2$
 (\cref{real-numbers:thm:sqrt2}); so $b_n^2>2$. The numbers $a_n$ and $b_n$ are
 also decimals with $n+1$ digits. Hence $a_n\le a_{n+1}$ ($a_{n+1}$ is the
 largest such decimal with square $<2$), and $b_n>a_{n+1}$ (as
 $b_n^2>2>a_{n+1}^2$), so $b_n\ge a_{n+1}+10^{-(n+1)}=b_{n+1}$. Thus
 $a_n\le a_{n+1}<b_{n+1}\le b_n$: the
-intervals $[a_n,b_n]$ are nested. A rational $q$ in every
+intervals $[a_n,b_n]$ are nested.
+
+\emph{They have no common rational point.} A rational $q$ in every
 $[a_n,b_n]$ (positive, since $a_n>0$) would satisfy $a_n^2\le q^2\le b_n^2$, and also
 $a_n^2<2<b_n^2$; two numbers of $[a_n^2,b_n^2]$ differ by at most the
 length of that interval, so
@@ -1198,13 +1425,22 @@ countably infinite; and \emph{uncountable} otherwise.
 \end{definition}
 
 A countably infinite set is one whose elements can be listed as
-$a_1,a_2,a_3,\dots$ with each element appearing exactly once.
+$a_1,a_2,a_3,\dots$ with each element appearing exactly once. If $A$ and $B$
+have the same cardinality, and $B$ and $C$ too, then so do $A$ and $C$,
+because a composition of bijections is a bijection
+(\cref{sets:prop:composition}).
 
 \begin{lemma}[Finite sets]
 \label{real-numbers:lem:finite}
 \begin{enumerate}
   \item Every subset of a finite set is finite.
   \item $\N$ is not finite.
+  \item If there is an injection $\{1,\dots,m\}\to\{1,\dots,n\}$, then
+        $m\le n$. Hence a non-empty finite set has the same cardinality as
+        $\{1,\dots,n\}$ for one $n$ only; this $n$ is its \emph{number of
+        elements}.
+  \item Every non-empty finite subset of an ordered field has a maximum and
+        a minimum.
 \end{enumerate}
 \end{lemma}
 
@@ -1228,6 +1464,23 @@ by Step~1; composing bijections, $B$ is finite. (If $A=\emptyset$, so is $B$.)
 $s=\varphi(1)+\dots+\varphi(n)+1$. For each $k$, the other terms of $s$ are
 at least $1$, so $s>\varphi(k)$. Hence $s$ is not a value of $\varphi$, and no
 such map is onto.
+
+(iii) Induction on $n$. An injection $\{1,\dots,m\}\to\{1\}$ exists only for
+$m=1$. Suppose the claim holds for $n$, and let
+$\varphi\colon\{1,\dots,m\}\to\{1,\dots,n+1\}$ be injective. If $m=1$, then
+$m\le n+1$. If $m\ge2$, compose $\varphi$ with the bijection of
+$\{1,\dots,n+1\}$ that exchanges $\varphi(m)$ and $n+1$ and leaves the other
+elements in place: we may assume $\varphi(m)=n+1$. Then $\varphi$ maps
+$\{1,\dots,m-1\}$ injectively into $\{1,\dots,n\}$, so $m-1\le n$, that is
+$m\le n+1$.
+
+If a set is in bijection with $\{1,\dots,m\}$ and with $\{1,\dots,n\}$, these
+two sets are in bijection with each other; so $m\le n$ and $n\le m$.
+
+(iv) Induction on the number $n$ of elements. A set $\{a_1\}$ has maximum
+$a_1$. If $\{a_1,\dots,a_n\}$ has maximum $M$, then the larger of $M$ and
+$a_{n+1}$ is a maximum of $\{a_1,\dots,a_{n+1}\}$. With the smaller of two
+numbers in place of the larger one, this proves the claim for minima.
 \end{proof}
 
 \begin{lemma}[Subsets and images]
@@ -1238,8 +1491,8 @@ countable.
 \end{lemma}
 
 \begin{proof}
-\emph{Subsets.} Let $B\subseteq A$ with $A$ countable; we may assume $B$
-infinite, so $A$ is not finite (\cref{real-numbers:lem:finite}(i)): it is
+\emph{Subsets.} Let $B\subseteq A$ with $A$ countable. If $B$ is finite, it
+is countable. If $B$ is not finite, $A$ is not finite (\cref{real-numbers:lem:finite}(i)): it is
 countably infinite, listed as $a_1,a_2,\dots$ (each element
 once). Let $n_1$ be the least index with $a_{n_1}\in B$
 and $n_{k+1}$ the least index $>n_k$ with $a_{n_{k+1}}\in B$
@@ -1259,6 +1512,7 @@ bijection with the subset $g(f(A))$ of $\N$, which is countable by the first
 part.
 \end{proof}
 
+\needspace{20\baselineskip}
 \begin{theorem}[$\Q$ is countable]
 \label{real-numbers:thm:Q-countable}
 $\N\times\N$, $\Z$ and $\Q$ are countable.
@@ -1271,7 +1525,7 @@ $i+j=2,3,4,\dots$, and within a diagonal by increasing $i$
 \[
   (1,1),\ (1,2),(2,1),\ (1,3),(2,2),(3,1),\ \dots
 \]
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=0.9]
   \foreach \i in {1,...,5}
@@ -1279,7 +1533,7 @@ $i+j=2,3,4,\dots$, and within a diagonal by increasing $i$
       \fill (\i,\j) circle (1.5pt);
   \foreach \i in {1,...,5} \node[below] at (\i,0.6) {$\i$};
   \foreach \j in {1,...,5} \node[left] at (0.6,\j) {$\j$};
-  \node at (3,0) {$i$};
+  \node at (3,-0.4) {$i$};
   \node at (0,3) {$j$};
   \draw[->,blue!70!black,thick] (1,1) -- (1,2) -- (2,1) -- (1,3) -- (2,2)
     -- (3,1) -- (1,4) -- (2,3) -- (3,2) -- (4,1) -- (1,5) -- (2,4) -- (3,3)
@@ -1308,11 +1562,14 @@ bijectively onto the block
 $\{T_d+1,\dots,T_d+d-1\}=\{T_d+1,\dots,T_{d+1}\}$ of consecutive natural
 numbers, and these blocks, for $d=2,3,\dots$, partition $\N$: the first
 starts at $T_2+1=1$, and each starts right after the previous one ends,
-because $T_{d+1}=T_d+(d-1)$. Therefore $f$ is a bijection
+because $T_{d+1}=T_d+(d-1)$; and every natural number is reached, since
+$T_{d+1}\ge d-1$. Therefore $f$ is a bijection
 $\N\times\N\to\N$.
 
 \emph{Step 2: $\Z$.} The list $0,1,-1,2,-2,3,-3,\dots$ contains each integer
-once: $g(1)=0$, $g(2k)=k$, $g(2k+1)=-k$ is a bijection $\N\to\Z$.
+once: $g(1)=0$ and, for $k\in\N$, $g(2k)=k$, $g(2k+1)=-k$ define a bijection
+$g\colon\N\to\Z$ (every natural number is $1$, or $2k$, or $2k+1$ for exactly
+one $k\in\N$, by Step~2 of the proof of \cref{real-numbers:thm:sqrt2}).
 
 \emph{Step 3: $\Q$.} The map $\Z\times\N\to\Q$, $(m,n)\mapsto\frac mn$, is onto.
 Since $\Z\times\N$ is countable (Steps~1--2: $(k,n)\mapsto(g(k),n)$ is a
@@ -1322,6 +1579,7 @@ $\N\subseteq\Q$ and $\N$ is not finite (\cref{real-numbers:lem:finite}).
 \end{proof}
 
 
+\needspace{27\baselineskip}
 \begin{theorem}[$\R$ is uncountable]
 \label{real-numbers:thm:R-uncountable}
 No sequence $x_1,x_2,x_3,\dots$ of real numbers contains every point of
@@ -1332,12 +1590,15 @@ $[0,1]$. In particular $[0,1]$ and $\R$ are uncountable.
 \emph{Step 1: a nested sequence avoiding the $x_n$.} Divide $[0,1]$ into
 the three closed thirds $[0,\frac13]$, $[\frac13,\frac23]$, $[\frac23,1]$.
 At least one of them does not contain $x_1$ (a point lies in at most two
-of them); call it $I_1$. Divide $I_1$ into three closed thirds and choose
-one, $I_2$, that does not contain $x_2$. Continuing, we obtain closed
+of them); let $I_1$ be the leftmost one that does not. Divide $I_1$ into
+three closed thirds and let $I_2$ be the leftmost one that does not contain
+$x_2$. Continuing (this is a definition by recursion,
+\cref{sets:thm:recursion}: the rule ``the leftmost one'' gives $I_{n+1}$ from
+$I_n$), we obtain closed
 intervals $I_1\supseteq I_2\supseteq\cdots$ with $x_n\notin I_n$ and length
 $3^{-n}$ (\cref{real-numbers:fig:thirds}).
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.25]
   % level 0
@@ -1365,8 +1626,8 @@ $3^{-n}$ (\cref{real-numbers:fig:thirds}).
 $x_1=\frac13$ and $x_2=\frac{14}{15}$ (red). The point $x_1$ lies in two of
 the three closed thirds of $[0,1]$; the third one, $I_1=[\frac23,1]$
 (blue), avoids $x_1$. The lower line is $I_1$ enlarged: $x_2$ lies in its
-last third only, and $I_2=[\frac23,\frac79]$ (blue) is one of the two
-thirds of $I_1$ that avoid $x_2$.}
+last third only, and $I_2=[\frac23,\frac79]$ (blue) is the leftmost of the
+two thirds of $I_1$ that avoid $x_2$.}
 \label{real-numbers:fig:thirds}
 \end{figure}
 
@@ -1408,13 +1669,31 @@ $2\notin f(2)$ and $3\notin f(3)$, so $B=\{2,3\}$. The set $B$ differs from
 $f(1)$ at the point $1$ (which is in $f(1)$, not in $B$), from $f(2)$ at
 the point $2$ and from $f(3)$ at the point $3$ (which are in $B$, not in
 $f(2)$, $f(3)$): $B$ is none of the three values of $f$.
-
-In particular $\Pow(\N)$ is uncountable: it is infinite (it contains the
-sets $\{n\}$, $n\in\N$), and a bijection $\N\to\Pow(\N)$ would be a
-surjection. Applying the theorem again and again, there are infinitely
-many different infinite sizes:
-$\N,\Pow(\N),\Pow(\Pow(\N)),\dots$
 \end{intuition}
+
+\begin{corollary}[Infinitely many infinite sizes]
+\label{real-numbers:cor:power-N}
+The set $\Pow(\N)$ is uncountable. Moreover no two of the sets $X_0=\N$,
+$X_1=\Pow(X_0)$, $X_2=\Pow(X_1)$, \dots{} have the same cardinality.
+\end{corollary}
+
+\begin{proof}
+\emph{Step 1: $\Pow(\N)$.} The subset $\{\{n\}:n\in\N\}$ of $\Pow(\N)$ is in
+bijection with $\N$, hence not finite; so $\Pow(\N)$ is not finite
+(\cref{real-numbers:lem:finite}). A bijection $\N\to\Pow(\N)$ would be a
+surjection, which \cref{real-numbers:thm:cantor} excludes. So $\Pow(\N)$ is
+uncountable.
+
+\emph{Step 2: surjections downwards.} For a non-empty set $X$ there is a
+surjection $\Pow(X)\to X$: fix $x_0\in X$, send $\{x\}$ to $x$ for every
+$x\in X$, and every other subset of $X$ to $x_0$. By composition, there is a
+surjection $X_i\to X_j$ whenever $i\ge j$.
+
+\emph{Step 3: conclusion.} Let $j<k$ and suppose that there is a bijection
+$X_j\to X_k$. Composed with a surjection $X_{k-1}\to X_j$ (Step~2, as
+$k-1\ge j$), it gives a surjection $X_{k-1}\to X_k=\Pow(X_{k-1})$, against
+\cref{real-numbers:thm:cantor}.
+\end{proof}
 
 \begin{sources}
 \textbf{Sasane.} Chapter~1: the number line (1.1), field and order axioms
@@ -1439,14 +1718,15 @@ and~2.
 
 \begin{chaptersummary}
 \begin{itemize}
-  \item $\Q$ has gaps: $\sqrt2$ is irrational, and $\{q\in\Q:q^2<2\}$ has no
-        supremum in $\Q$.
+  \item $\Q$ has gaps: $\sqrt2$ is irrational, and
+        $\{q\in\Q:q>0,\ q^2<2\}$ has no supremum in $\Q$.
   \item $\R$ is a complete ordered field: every non-empty set bounded above
         has a least upper bound.
-  \item $s=\sup A$ iff $s$ is an upper bound and every $s-\eps$ is exceeded
-        by an element of $A$.
-  \item Consequences of completeness: the Archimedean property, density of
-        $\Q$ and of the irrationals, $n$-th roots, nested intervals.
+  \item For $A\ne\emptyset$, $s=\sup A$ iff $s$ is an upper bound of $A$ and
+        every $s-\eps$ with $\eps>0$ is exceeded by an element of $A$.
+  \item Consequences of completeness: the Archimedean property, the integer
+        part, density of $\Q$ and of the irrationals, $n$-th roots, nested
+        intervals.
   \item $\N\times\N$, $\Z$, $\Q$ are countable; $[0,1]$ and $\R$ are not;
         no set maps onto its power set.
 \end{itemize}
@@ -1476,7 +1756,8 @@ integer with $k<\sqrt n<k+1$; consider $\frac{n q-kp}{p-kq}$.}
 Find the supremum and infimum of each set, and say whether they are maxima
 or minima: (a) $\{\frac{n}{n+1}: n\in\N\}$; (b) $\{\frac{(-1)^n}n: n\in\N\}$;
 (c) $\{x\in\R: x^2<3\}$; (d) $\{\frac1m+\frac1n: m,n\in\N\}$. Prove each
-claim with \cref{real-numbers:prop:approx}.
+claim, with \cref{real-numbers:prop:approx} or
+\cref{real-numbers:cor:approx-inf} where the bound is not attained.
 \end{exercise}
 
 \begin{exercise}[Operations on suprema]
@@ -1512,7 +1793,7 @@ some $n$.
 \label{real-numbers:exr:archimedean-field}
 In the field $\R(t)$ of rational functions $p(t)/q(t)$ with real coefficients,
 declare $\frac pq>0$ when the leading coefficients of $p$ and $q$ have the
-same sign. Admitting that this makes $\R(t)$ an ordered field, show that
+same sign, and $f<g$ when $g-f>0$. Admitting that this makes $\R(t)$ an ordered field, show that
 the element $t$ is larger than every natural number. Deduce that $\R(t)$ is
 not complete.
 \end{exercise}
@@ -1520,7 +1801,8 @@ not complete.
 \begin{exercise}[Countable unions]
 \label{real-numbers:exr:countable-union}
 (a) Show that a countable union of countable sets is countable. (b) Show
-that the set of all finite sequences of natural numbers is countable.
+that the set of all finite sequences $(k_1,\dots,k_n)$ of natural numbers,
+of any length $n\ge1$, is countable.
 (c) A real number is \emph{algebraic} if it is a root of a non-zero polynomial
 with integer coefficients. Show that the algebraic numbers are countable,
 and deduce that there exist real numbers that are not algebraic.

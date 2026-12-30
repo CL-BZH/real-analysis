@@ -102,9 +102,10 @@ $a+b>\alpha+\beta-\eps$. Hence $\sup(A+B)=\alpha+\beta$.
 all $a$, and given $\eps>0$ there is $a>\alpha-\frac\eps c$, so
 $ca>c\alpha-\eps$; hence $\sup(cA)=c\alpha$. If $c<0$ (and $A$ bounded, with
 $\gamma=\inf A$): $a\ge\gamma$ gives $ca\le c\gamma$, so $c\gamma$ is an upper
-bound of $cA$. Given $\eps>0$, the approximation property for infima (apply
-Proposition~\ref*{book-real-numbers:prop:approx} to $-A$) gives $a<\gamma+\frac\eps{\abs c}$,
-so $ca>c\gamma-\eps$. Hence $\sup(cA)=c\inf A$.
+bound of $cA$. Given $\eps>0$, the approximation property for infima
+(Corollary~\ref*{book-real-numbers:cor:approx-inf}) gives $a\in A$ with
+$a<\gamma+\frac\eps{\abs c}$; multiplying by $c<0$,
+$ca>c\gamma+\frac{c\,\eps}{\abs c}=c\gamma-\eps$. Hence $\sup(cA)=c\inf A$.
 
 (c) $\sup B$ is an upper bound of $B\supseteq A$, hence of $A$; so
 $\sup A\le\sup B$.
@@ -161,13 +162,15 @@ an upper bound, so $n>s-1$ for some $n$, and $n+1>s$.)
 % ---------------------------------------------------------------------
 \solution{real-numbers:exr:countable-union}
 (a) Let $(A_k)_{k\in\N}$ be countable sets (a finite family is the case where
-$A_k=\emptyset$ for large $k$). Discard the empty ones. For each non-empty
+$A_k=\emptyset$ for large $k$). If all of them are empty, so is the union.
+Otherwise discard the empty ones. For each non-empty
 $A_k$ choose a surjection $f_k\colon\N\to A_k$ (a listing, with repetitions if
 $A_k$ is finite). Then $(k,j)\mapsto f_k(j)$ maps $\N\times\N$ (or the
 countable subset of pairs with $A_k\ne\emptyset$) onto $\bigcup_kA_k$. The
 image of a countable set is countable (Lemma~\ref*{book-real-numbers:lem:countable}),
 so the union is countable. (Choosing infinitely many $f_k$ at once uses the
-axiom of countable choice, which we accept.)
+axiom of countable choice, which the book accepts; see the end of
+Appendix~\ref*{book-ch:sets}.)
 
 (b) Let $S_n=\N^n$ be the set of sequences of length $n$. $S_1=\N$ is
 countable, and $S_{n+1}=S_n\times\N$ is countable if $S_n$ is: a bijection
@@ -176,10 +179,21 @@ countable (Theorem~\ref*{book-real-numbers:thm:Q-countable}). By induction every
 $S_n$ is countable, and by (a) so is $\bigcup_nS_n$.
 
 (c) A non-zero polynomial with integer coefficients of degree $d$ is given
-by its coefficient vector in $\Z^{d+1}$; as in (b), $\Z^{d+1}$ is countable,
-so by (a) the set of all such polynomials is countable. Each has at most $d$
-real roots (a polynomial of degree $d$ with a root $r$ factors as $(x-r)$
-times a polynomial of degree $d-1$; induct). So the algebraic numbers are a
+by the tuple of its coefficients in $\Z^{d+1}$; as in (b), $\Z^{d+1}$ is countable,
+so by (a) the set of all such polynomials is countable.
+
+A non-zero polynomial $p$ of degree $d$ has at most $d$ real roots, by
+induction on $d$. A non-zero constant has none. Let
+$p(x)=\sum_{k=0}^da_kx^k$ with $d\ge1$ have a root $r$. Then
+\[
+  p(x)=p(x)-p(r)=\sum_{k=1}^da_k(x^k-r^k)
+  =(x-r)\sum_{k=1}^da_k\sum_{i=0}^{k-1}x^ir^{k-1-i},
+\]
+where the last sum is a polynomial of degree $d-1$ (its coefficient of
+$x^{d-1}$ is $a_d$). A root of $p$ other than $r$ is a root of this
+polynomial, which has at most $d-1$ of them. So $p$ has at most $d$ roots.
+
+So the algebraic numbers are a
 countable union of finite sets, hence countable. Since $\R$ is uncountable
 (Theorem~\ref*{book-real-numbers:thm:R-uncountable}), some real number is not
 algebraic.
