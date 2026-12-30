@@ -6,17 +6,20 @@
 \begin{chapterintro}
 Calculus takes for granted that the number line has no holes: an unbroken
 curve that starts below the axis and ends above it crosses the axis, an
-increasing bounded quantity settles down to a value, every length (that of
-the diagonal of a square, say) is measured by a number. The
-rational numbers do not have this property, as the irrationality of
-$\sqrt2$ shows. This chapter states the axioms that describe the real
+increasing bounded quantity settles down to a value, every length, such as
+the diagonal of a square, is measured by a number. The rational numbers do
+have holes, as the irrationality of $\sqrt2$ shows.
+
+This chapter states the axioms that describe the real
 numbers: they form a field, the field is ordered, and the order is
 \emph{complete}, in the sense that every non-empty set that is bounded
 above has a least upper bound. Every theorem of the book rests on these
-axioms, and the completeness axiom is the one that does the work. The
-chapter derives its first consequences (the Archimedean property, the
-density of the rationals, the existence of roots) and ends by counting:
-the rationals can be listed in a sequence, the reals cannot.
+axioms, and the completeness axiom is the one that does the work.
+
+The chapter then derives the first consequences of completeness (the
+Archimedean property, the density of the rationals, the existence of roots)
+and ends by counting: the rationals can be listed in a sequence, the reals
+cannot.
 
 You will learn:
 \begin{itemize}
@@ -41,10 +44,9 @@ You will learn:
 % =====================================================================
 
 The rational numbers $\Q=\{m/n: m\in\Z,\ n\in\N\}$ are enough to write
-down the result of a measurement, which has finitely many digits. They also
-leave no visible hole: between two rationals $p<q$ there is always a third,
-for instance $\frac{p+q}2$. One might think that they fill the line. They
-do not.
+down any measurement. They also leave no visible hole: between two rationals
+$p<q$ there is always a third, for instance $\frac{p+q}2$. One might think
+that they fill the line. They do not.
 
 \begin{theorem}[$\sqrt2$ is irrational]
 \label{real-numbers:thm:sqrt2}
@@ -52,13 +54,19 @@ There is no rational number $q$ with $q^2=2$.
 \end{theorem}
 
 \begin{proof}
+The path: we write $q$ as a fraction $\frac mn$ with the smallest possible
+denominator, and show that $m$ and $n$ would both be even; then the fraction
+could be reduced.
+
 \emph{Step 1: setting up a contradiction.} Suppose $q^2=2$ with $q\in\Q$.
 Then $q\ne0$; since $(-q)^2=q^2$, we may assume $q>0$, and write $q=\frac mn$ with
 $m,n\in\N$. Among all such representations of $q$, choose one with $n$ as
-small as possible (a non-empty set of natural numbers has a least element,
+small as possible.
+
+(A non-empty set of natural numbers has a least element,
 \cref{sets:thm:well-ordering}; its proof, and the arithmetic of $\N$ used
 below, rest on \cref{real-numbers:lem:naturals}, which does not use the
-present theorem).
+present theorem.)
 
 \emph{Step 2: $m$ is even.} A natural number is \emph{even} if it is of the
 form $2k$ with $k\in\N$, and \emph{odd} if it is of the form $2k-1$ with
@@ -75,20 +83,22 @@ pass from $m^2$ to $m$, three facts are needed.
         and $2t\ge2$ if $t\ge1$; so $2t=1$ is impossible.
   \item \emph{The square of an odd number is odd.} If $m=2k-1$, then
         $m^2=4k^2-4k+1=2(2k^2-2k+1)-1$, and $2k^2-2k+1=2k(k-1)+1\in\N$
-        (it is $1$ if $k=1$, and a sum of natural numbers if $k\ge2$).
+        (it is $1$ if $k=1$, and a sum of natural numbers if $k\ge2$). For
+        example, $5^2=25=2\cdot13-1$.
 \end{itemize}
 Since $m^2$ is even, $m^2$ is not odd (second fact); therefore $m$ is not
 odd (third fact), and so $m$ is even (first fact): $m=2k$ with $k\in\N$.
 
-\emph{Step 3: $n$ is even.} Substituting, $4k^2=2n^2$, that is $n^2=2k^2$.
-By the argument of Step~2, $n$ is even: $n=2l$ with $l\in\N$.
+\emph{Step 3: $n$ is even.} Substituting $m=2k$ in $m^2=2n^2$ gives
+$4k^2=2n^2$, that is, $n^2=2k^2$. So $n^2$ is even, hence not odd; therefore
+$n$ is not odd, and $n$ is even: $n=2l$ with $l\in\N$.
 
 \emph{Step 4: the contradiction.} Then $q=\frac mn=\frac{2k}{2l}=\frac kl$,
 a representation of $q$ with denominator $l$, and $l<l+l=n$. This
-contradicts the choice of $n$ as the smallest possible denominator in
-Step~1. So no such $q$ exists.
+contradicts the choice of $n$ in Step~1. So no such $q$ exists.
 \end{proof}
 
+\needspace{17\baselineskip}
 \begin{intuition}
 The square of a rational number is never $2$; but rationals can have
 squares as close to $2$ as we like ($1.4^2=1.96$, $1.41^2=1.9881$,
@@ -97,7 +107,7 @@ is approached from both sides by rationals and is not one of them: $\Q$ has
 a \emph{gap} there (\cref{real-numbers:fig:gap}).
 \end{intuition}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
   % upper line: the interval [1,1.8], 12 cm per unit
@@ -167,6 +177,20 @@ $-x$ and $x^{-1}$ are unique, by \cref{real-numbers:prop:algebra}(i) below,
 so these notations are unambiguous.)
 \end{definition}
 
+For example, $\Q$ is a field with its usual operations. The integers $\Z$ are
+not: $2\ne0$ has no inverse in $\Z$, so (F4) fails.
+
+A field can be very small. Let $F=\{0,1\}$, with
+\[
+  0+0=0,\quad 0+1=1+0=1,\quad 1+1=0,\qquad
+  0\cdot0=0\cdot1=1\cdot0=0,\quad 1\cdot1=1 .
+\]
+Read $0$ as ``even'' and $1$ as ``odd'': these are the rules for the parity
+of sums and products of integers, so (F1), (F2), (F3) and (F5) hold because
+they hold for integers. For (F4), $-0=0$, $-1=1$ (as $1+1=0$) and
+$1^{-1}=1$. So the axioms of a field alone do not describe the numbers of
+calculus; the order comes next.
+
 \begin{definition}[Ordered field]
 \label{real-numbers:def:ordered-field}
 An \emph{ordered field} is a field $F$ with a relation $<$ such that, for all
@@ -220,18 +244,36 @@ $1'=1'\cdot1=1$; and if $xy=1$ and $xy'=1$, then
 $-(0\cdot x)$ to both sides gives $0=0\cdot x$.
 
 (iii) By (F5) and (ii), $x+(-1)x=(1+(-1))x=0\cdot x=0$, so $(-1)x$ is an
-additive inverse of $x$, and equals $-x$ by (i). Then
-$(-x)(-y)=(-1)(-1)xy$, and $(-1)(-1)=-(-1)=1$ (the inverse of $-1$ is $1$,
-since $(-1)+1=0$).
+additive inverse of $x$, and equals $-x$ by (i).
 
-(iv) If $x\ne0$, multiply $xy=0$ by $x^{-1}$: $y=x^{-1}xy=x^{-1}\cdot0=0$.
+This rule with $x=-1$ gives $(-1)(-1)=-(-1)$; and $-(-1)=1$, because
+$(-1)+1=0$ says that $1$ is the additive inverse of $-1$. Therefore
+\[
+  (-x)(-y)=(-1)x\,(-1)y=(-1)(-1)\,xy=xy .
+\]
 
-(v) $bd\ne0$ by (iv), and $(bd)(b^{-1}d^{-1})=(bb^{-1})(dd^{-1})=1$ by (F1)
-and (F2), so $(bd)^{-1}=b^{-1}d^{-1}$ by (i). Then, by (F1), (F2) and (F5),
-$ab^{-1}+cd^{-1}=(ad)(b^{-1}d^{-1})+(bc)(b^{-1}d^{-1})=(ad+bc)(bd)^{-1}$,
-and $(ab^{-1})(cd^{-1})=(ac)(bd)^{-1}$. If $c\ne0$, then
-$(cd^{-1})(dc^{-1})=1$, so $(cd^{-1})^{-1}=dc^{-1}$, and
-$(ab^{-1})(dc^{-1})=(ad)(b^{-1}c^{-1})=(ad)(bc)^{-1}$.
+(iv) If $x\ne0$, multiply $xy=0$ by $x^{-1}$:
+$y=x^{-1}xy=x^{-1}\cdot0=0$, by (ii).
+
+(v) \emph{Inverse of a product.} $bd\ne0$ by (iv), and
+$(bd)(b^{-1}d^{-1})=(bb^{-1})(dd^{-1})=1$ by (F1) and (F2); so
+$(bd)^{-1}=b^{-1}d^{-1}$ by (i).
+
+\emph{Sum and product.} By (F1), (F2) and (F5),
+\begin{align*}
+  \frac ab+\frac cd&=ab^{-1}+cd^{-1}
+  =(ad)(b^{-1}d^{-1})+(bc)(b^{-1}d^{-1})\\*
+  &=(ad+bc)(bd)^{-1}=\frac{ad+bc}{bd},\\
+  \frac ab\cdot\frac cd&=(ab^{-1})(cd^{-1})=(ac)(b^{-1}d^{-1})
+  =(ac)(bd)^{-1}=\frac{ac}{bd}.
+\end{align*}
+
+\emph{Quotient.} Let $c\ne0$. Then $(cd^{-1})(dc^{-1})=1$, so
+$(cd^{-1})^{-1}=dc^{-1}$, and
+\[
+  \frac ab\Big/\frac cd=(ab^{-1})(cd^{-1})^{-1}=(ab^{-1})(dc^{-1})
+  =(ad)(b^{-1}c^{-1})=(ad)(bc)^{-1}=\frac{ad}{bc}. \qedhere
+\]
 \end{proof}
 
 \begin{proposition}[Rules of inequalities]
@@ -264,24 +306,38 @@ $xz+yz$ (O3) gives $yz<xz$.
 
 (iv) First, $\frac1x>0$ for every $x>0$: if $\frac1x<0$, then
 $1=\frac1x\cdot x<0\cdot x=0$ by (O4), a contradiction with $1>0$; and
-$\frac1x\ne0$, since $\frac1x\cdot x=1\ne0$. Now let $0<x<y$; then
-$\frac1x>0$ and $\frac1y>0$. By (O4),
+$\frac1x\ne0$, since $\frac1x\cdot x=1\ne0$.
+
+Now let $0<x<y$; then $\frac1x>0$ and $\frac1y>0$. By (O4),
 $\frac1{xy}=\frac1x\cdot\frac1y>0\cdot\frac1y=0$, and multiplying $x<y$ by
 $\frac1{xy}>0$ (O4) gives $\frac1y<\frac1x$.
 
-(v) By (O3), $x+z<y+z$ (add $z$ to $x<y$) and $y+z<y+w$ (add $y$ to
-$z<w$); by (O2), $x+z<y+w$. For the product, first $xz\le yz$: if $z=0$
-both sides are $0$, and if $z>0$ then $xz<yz$ by (O4). Next, $y>x\ge0$
-gives $y>0$, so multiplying $z<w$ by $y$ gives $yz<yw$ by (O4). Together,
-$xz\le yz<yw$.
+(v) \emph{Sums.} By (O3), $x+z<y+z$ (add $z$ to $x<y$) and $y+z<y+w$ (add
+$y$ to $z<w$); by (O2), $x+z<y+w$.
+
+\emph{Products.} First, $xz\le yz$: if $z=0$ both sides are $0$, and if
+$z>0$ then $xz<yz$ by (O4). Next, $y>x\ge0$ gives $y>0$, so multiplying
+$z<w$ by $y$ gives $yz<yw$ by (O4). Together, $xz\le yz<yw$.
 
 (vi) We note first that $x\le y$ and $y\le z$ give $x\le z$: by (O2) if both
-are strict, by substitution if one is an equality. Let $x\le y$. If $x=y$,
-the first three inequalities are equalities; if $z=0$, then $xz=0=yz$; in
-the other cases they are (O3), (O4) and (ii). For the last two rules use the
-first ones twice: $x+z\le y+z\le y+w$, and $xz\le yz\le yw$, since $z\ge0$
-and $y\ge0$.
+are strict, by substitution if one is an equality.
+
+\emph{One inequality $x\le y$.} If $x=y$, the three claims are equalities;
+if $z=0$, then $xz=0=yz$. In the other cases $x+z\le y+z$ is (O3),
+$xz\le yz$ for $z>0$ is (O4), and $xz\ge yz$ for $z<0$ is (ii).
+
+\emph{Two inequalities $x\le y$ and $z\le w$.} We use the preceding rules
+twice: $x+z\le y+z\le y+w$; and, if $x\ge0$ and $z\ge0$, then also $y\ge0$,
+so $xz\le yz\le yw$.
 \end{proof}
+
+The conditions on the signs are needed. In (iv), $-1<2$ but
+$\frac1{-1}=-1<\frac12$. In (v), $-3<1$ and $-2<1$ but
+$(-3)(-2)=6>1\cdot1$.
+
+Not every field can be ordered. In the field $\{0,1\}$ above, (iii) would
+give $0<1$; adding $1$ to both sides (O3), $1<1+1=0$, and both $0<1$ and
+$1<0$ would hold, against (O1).
 
 \subsection{The natural numbers and induction}
 
@@ -298,9 +354,17 @@ $\Q=\{\frac mn: m\in\Z,\ n\in\N\}$ (every $n\in\N$ is $\ge1$, hence $\ne0$,
 by \cref{real-numbers:lem:naturals}(i) below).
 \end{definition}
 
-The intersection of inductive sets is inductive (each contains $1$ and is
-closed under $x\mapsto x+1$), so $\N$ is the \emph{smallest} inductive set.
-This is exactly the principle of induction.
+As usual, $2=1+1$, $3=2+1$, $4=3+1$, and so on. An inductive set contains
+all these elements, but it can contain others. For example, the set
+$\{x:x\ge1\}$ is inductive, and so is the smaller set
+$\{1\}\cup\{x:x\ge2\}$: it contains $1$ and $1+1=2$, and if $x\ge2$ then
+$x+1\ge2$. Taking the intersection of \emph{all} inductive sets removes
+everything that is not forced to be there by $1$ and by the step
+$x\mapsto x+1$.
+
+The intersection $\N$ is itself inductive: $1$ is in every inductive set;
+and if $x$ is in every inductive set, then so is $x+1$. So $\N$ is the
+\emph{smallest} inductive set. This is exactly the principle of induction.
 
 \begin{theorem}[Induction]
 \label{real-numbers:thm:induction}
@@ -338,41 +402,65 @@ The familiar facts about $\N$ follow by induction.
 \end{lemma}
 
 \begin{proof}
-Each set $S$ below contains $1$ and contains $n+1$ when it contains $n$, so
-$S=\N$ by
+In (i)--(iv) we define a set $S\subseteq\N$, and show that $1\in S$ and that
+$n\in S$ implies $n+1\in S$; then $S=\N$ by
 \cref{real-numbers:thm:induction}.
 
-(i) $S=\{n\in\N:n\ge1\}$: if $n\ge1$ then $n+1>n\ge1$.
+(i) Let $S=\{n\in\N:n\ge1\}$. Then $1\in S$; and if $n\ge1$, then
+$n+1>n\ge1$.
 
-(ii) Fix $m\in\N$. For $S=\{n\in\N:m+n\in\N\}$: $m+1\in\N$ since $\N$ is
-inductive, and if $m+n\in\N$
-then $m+(n+1)=(m+n)+1\in\N$. For $S=\{n\in\N:mn\in\N\}$: $m\cdot1=m\in\N$, and
-if $mn\in\N$ then
-$m(n+1)=mn+m\in\N$ by the first part.
+(ii) Fix $m\in\N$.
 
-(iii) $S=\{1\}\cup\{n\in\N:n-1\in\N\}$: $1\in S$, and for any $n\in S$,
-$(n+1)-1=n\in\N$, so $n+1\in S$.
+\emph{Sums.} Let $S=\{n\in\N:m+n\in\N\}$. Then $1\in S$, because
+$m+1\in\N$ ($\N$ is inductive). If $m+n\in\N$, then
+$m+(n+1)=(m+n)+1\in\N$.
 
-(iv) Let $S$ be the set of $m\in\N$ such that $n-m\in\N$ for every $n\in\N$ with
-$n>m$. If $n>1$, then $n\ne1$
-and $n-1\in\N$ by (iii); so $1\in S$. If $m\in S$ and $n>m+1$, then $n>m$, so
-$n-m\in\N$, and $n-m>1$, so
-$n-(m+1)=(n-m)-1\in\N$ by (iii); thus $m+1\in S$. Finally, $n-m\in\N$ gives
-$n-m\ge1$ by (i).
+\emph{Products.} Let $S=\{n\in\N:mn\in\N\}$. Then $1\in S$, because
+$m\cdot1=m\in\N$. If $mn\in\N$, then $m(n+1)=mn+m\in\N$, as a sum of two
+natural numbers.
 
-(v) Let $m,n\in\N$. By (iv), $m-n$ is in $\N$ if $m>n$, is $0$ if $m=n$, and is
-in $-\N$ if $m<n$; so $m-n\in\Z$.
-Every element of $\Z$ is $0$, $k$ or $-k$ with $k\in\N$, and sums, differences
-and products of such
-numbers reduce, by the field rules, to $0$, $\pm(m+n)$, $\pm(m-n)$ or $\pm mn$
-with $m,n\in\N$, which lie in $\Z$.
-For $\Q$: $\frac ab\pm\frac cd=\frac{ad\pm bc}{bd}$, $\frac ab\cdot\frac
-cd=\frac{ac}{bd}$, and for $\frac cd\ne0$,
-$\frac ab\big/\frac cd=\frac{ad}{bc}$, where a negative denominator is made
-positive by changing both signs. All
-numerators are in $\Z$ and all denominators in $\N$, by (ii) and the first part
-of (v). The axioms (F1)--(F5) and (O1)--(O4) hold in $\Q$ because they hold in
-the larger field.
+(iii) Let $S=\{1\}\cup\{n\in\N:n-1\in\N\}$. Then $1\in S$. If $n\in S$, then
+$n+1\in\N$ and $(n+1)-1=n\in\N$, so $n+1\in S$. Hence $S=\N$: every
+$n\in\N$ other than $1$ satisfies $n-1\in\N$.
+
+(iv) Let $S$ be the set of the $m\in\N$ such that $n-m\in\N$ for \emph{every}
+$n\in\N$ with $n>m$.
+\begin{itemize}
+  \item $1\in S$: if $n>1$, then $n\ne1$, and $n-1\in\N$ by (iii).
+  \item Let $m\in S$; we show $m+1\in S$. Let $n\in\N$ with $n>m+1$. Then
+        $n>m$, so $n-m\in\N$ because $m\in S$; and $n-m>1$. By (iii),
+        $n-(m+1)=(n-m)-1\in\N$.
+\end{itemize}
+So $S=\N$. Finally, if $m<n$, then $n-m\in\N$ gives $n-m\ge1$ by (i), that
+is, $n\ge m+1$.
+
+(v) \emph{Differences of natural numbers.} Let $m,n\in\N$. By (iv), $m-n$ is
+in $\N$ if $m>n$, is $0$ if $m=n$, and is in $-\N$ if $m<n$ (then
+$m-n=-(n-m)$); so $m-n\in\Z$.
+
+\emph{Sums and differences in $\Z$.} Every element of $\Z$ is $0$, $m$ or
+$-m$ with $m\in\N$. Adding $0$ changes nothing. For $m,n\in\N$,
+\[
+  m+n\in\N,\qquad m+(-n)=m-n\in\Z,\qquad (-m)+(-n)=-(m+n)\in-\N .
+\]
+So $\Z$ is closed under addition. The opposite of an element of $\Z$ is in
+$\Z$ ($-0=0$ and $-(-m)=m$); therefore $a-b=a+(-b)\in\Z$ for $a,b\in\Z$.
+
+\emph{Products in $\Z$.} A product with a factor $0$ is $0$. For
+$m,n\in\N$, $mn\in\N$ by (ii), $(-m)n=m(-n)=-(mn)\in-\N$ and
+$(-m)(-n)=mn\in\N$.
+
+\emph{The set $\Q$.} It contains $0=\frac01$ and $1=\frac11$. For
+$a,c\in\Z$ and $b,d\in\N$,
+\[
+  \frac ab\pm\frac cd=\frac{ad\pm bc}{bd},\qquad
+  \frac ab\cdot\frac cd=\frac{ac}{bd},\qquad
+  \frac ab\Big/\frac cd=\frac{ad}{bc}\quad(c\ne0).
+\]
+The numerators are in $\Z$ and the denominators $bd$ in $\N$. If $c<0$, we
+write the quotient as $\frac{-ad}{-bc}$, whose denominator $b(-c)$ is in
+$\N$. So the three results are in $\Q$. The axioms (F1)--(F5) and
+(O1)--(O4) hold in $\Q$ because they hold in the larger field.
 \end{proof}
 
 For $n\in\N$ we write $\{1,\dots,n\}=\{k\in\N:k\le n\}$ (and
@@ -391,6 +479,9 @@ $n_1\ge1$ by \cref{real-numbers:lem:naturals}(i). If $n_k\ge k$, then
 $n_{k+1}>n_k$ gives $n_{k+1}\ge n_k+1\ge k+1$, by
 \cref{real-numbers:lem:naturals}(iv). Induction concludes.
 \end{proof}
+
+For example, for $2<4<8<16<32<\cdots$ we have $n_5=32\ge5$. The lemma is
+used when some terms of a list are picked out in increasing order.
 
 Powers and finite sums are defined by recursion: the value for $n+1$ is
 given by a rule from the value for $n$. That such a recursion defines one
@@ -422,6 +513,15 @@ $0\le k\le n$, $\binom nk=\frac{n!}{k!\,(n-k)!}$.
 For instance, $\sum_{k=3}^5a_k=a_3+a_4+a_5$ and
 $\binom42=\frac{24}{2\cdot2}=6$. The usual rules for finite sums follow by
 induction; they are used freely in the rest of the book.
+
+The third rule below, for sums that \emph{telescope}, is the least familiar.
+For example, $\frac1{k(k+1)}=\frac1k-\frac1{k+1}$, so that in
+\[
+  \frac1{1\cdot2}+\frac1{2\cdot3}+\frac1{3\cdot4}
+  =\Bigl(1-\frac12\Bigr)+\Bigl(\frac12-\frac13\Bigr)
+  +\Bigl(\frac13-\frac14\Bigr)=1-\frac14=\frac34
+\]
+all terms but the first and the last cancel.
 
 \begin{lemma}[Rules for finite sums]
 \label{real-numbers:lem:sums}
@@ -459,19 +559,33 @@ both sides gives it for $n+1$.
 (iii) For $n=1$ both sides are $a_2-a_1$. If the formula holds for $n$, then
 the sum up to $n+1$ is $(a_{n+1}-a_1)+(a_{n+2}-a_{n+1})=a_{n+2}-a_1$.
 
-(iv) \emph{Permuted terms.} For $n=1$, $\sigma(1)=1$. Let the formula hold
-for $n$ and let $\sigma$ be a bijection of $\{1,\dots,n+1\}$ onto itself. Let
-$p$ be the index with $\sigma(p)=n+1$. Splitting the sum before and after
-the index $p$ by (ii) (a part without terms is $0$), and taking the term $a_{\sigma(p)}=a_{n+1}$ out,
+(iv) \emph{Permuted terms.} The idea is to move the term $a_{n+1}$ to the end
+and to apply the formula for $n$ to the other terms. For $n=1$,
+$\sigma(1)=1$.
+
+Let the formula hold for $n$ and let $\sigma$ be a bijection of
+$\{1,\dots,n+1\}$ onto itself. Let $p$ be the index with $\sigma(p)=n+1$.
+Splitting the sum before and after the index $p$ by (ii) (a part without
+terms is $0$),
 \[
   \sum_{k=1}^{n+1}a_{\sigma(k)}
-  =\sum_{k=1}^{n}a_{\tau(k)}+a_{n+1},\qquad
+  =\sum_{k=1}^{p-1}a_{\sigma(k)}+a_{n+1}+\sum_{k=p+1}^{n+1}a_{\sigma(k)}
+  =\sum_{k=1}^{n}a_{\tau(k)}+a_{n+1},
+\]
+where the terms other than $a_{n+1}$ have been numbered again from $1$ to
+$n$:
+\[
   \tau(k)=\begin{cases}\sigma(k)&\text{if }k<p,\\
   \sigma(k+1)&\text{if }p\le k\le n.\end{cases}
 \]
+For instance, if $n+1=3$ and $\sigma(1)=2$, $\sigma(2)=3$, $\sigma(3)=1$,
+then $p=2$, $\tau(1)=2$, $\tau(2)=1$, and
+$a_2+a_3+a_1=(a_2+a_1)+a_3$.
+
 The map $\tau$ takes each value of $\sigma$ other than $n+1$ exactly once,
 so it is a bijection of $\{1,\dots,n\}$ onto itself. By the formula for $n$,
-the right-hand side is $\sum_{k=1}^na_k+a_{n+1}=\sum_{k=1}^{n+1}a_k$.
+$\sum_{k=1}^{n}a_{\tau(k)}+a_{n+1}=\sum_{k=1}^na_k+a_{n+1}
+=\sum_{k=1}^{n+1}a_k$.
 
 \emph{Double sums.} Fix $n$; induction on $m$. For $m=1$ both sides are
 $\sum_{j=1}^na_{1,j}$. If the formula holds for $m$, then by (i)
@@ -503,40 +617,62 @@ $j,k\in\Z$.
 \end{lemma}
 
 \begin{proof}
+The laws are proved first for natural exponents, by induction; negative
+exponents are then reduced to natural ones by taking inverses.
+
 \emph{Step 1: natural exponents.} Fix $j$ and argue by induction on $k$.
 For $k=1$ the three laws are $x^jx=x^{j+1}$ (the definition), $x^j=x^j$ and
 $xy=xy$. If they hold for $k$, then
-$x^jx^{k+1}=(x^jx^k)x=x^{j+k}x=x^{j+k+1}$;
-$(x^j)^{k+1}=(x^j)^kx^j=x^{jk}x^j=x^{jk+j}$ by the first law; and
-$(xy)^{k+1}=(xy)^kxy=x^ky^kxy=x^{k+1}y^{k+1}$ by commutativity.
+\begin{align*}
+  x^jx^{k+1}&=(x^jx^k)x=x^{j+k}x=x^{j+k+1},\\
+  (x^j)^{k+1}&=(x^j)^kx^j=x^{jk}x^j=x^{jk+j}=x^{j(k+1)}
+  \quad\text{by the first law},\\
+  (xy)^{k+1}&=(xy)^kxy=x^ky^kxy=x^{k+1}y^{k+1}\quad\text{by (F2)}.
+\end{align*}
 
-\emph{Step 2: inverses.} Let $x,y\ne0$. By induction, $x^k\ne0$: if
-$x^k\ne0$, then $x^{k+1}=x^kx\ne0$ by \cref{real-numbers:prop:algebra}(iv).
-By Step~1, $x^k(x^{-1})^k=(xx^{-1})^k=1^k=1$ (and $1^k=1$ by induction), so
-$x^{-k}=(x^k)^{-1}$ by uniqueness of inverses. The same holds for $k=0$
-($1^{-1}=1$) and, for $k=-i$ with $i\in\N$, since
-$x^{-k}=x^i=\bigl((x^i)^{-1}\bigr)^{-1}=(x^k)^{-1}$. Also
-$(ab)^{-1}=a^{-1}b^{-1}$ for $a,b\ne0$, since
+\emph{Step 2: inverses.} Two facts first: $1^k=1$ for $k\in\N$, by induction;
+and $(ab)^{-1}=a^{-1}b^{-1}$ for $a,b\ne0$, because
 $ab\cdot a^{-1}b^{-1}=1$.
+
+Let $x\ne0$. First, $x^k\ne0$ for $k\in\N$, by induction: if $x^k\ne0$, then
+$x^{k+1}=x^kx\ne0$ by \cref{real-numbers:prop:algebra}(iv). By Step~1,
+\[
+  x^k(x^{-1})^k=(xx^{-1})^k=1^k=1 ;
+\]
+therefore, by the uniqueness of inverses, $x^{-k}=(x^{-1})^k=(x^k)^{-1}$.
+
+The formula $x^{-k}=(x^k)^{-1}$ holds also for $k=0$, since $1^{-1}=1$, and
+for a negative exponent $k=-i$ with $i\in\N$, since
+$x^{-k}=x^i=\bigl((x^i)^{-1}\bigr)^{-1}=(x^{-i})^{-1}=(x^k)^{-1}$.
 
 \emph{Step 3: integer exponents.} Let $x,y\ne0$. If an exponent is $0$, the
 laws read $x^0x^k=1\cdot x^k=x^k$, $(x^0)^k=1^k=1=x^0$, $(x^j)^0=1=x^0$ and
 $(xy)^0=1=x^0y^0$, where $1^k=1$ also for $k<0$, since $1^{-1}=1$. Let now
 $i,l\in\N$.
 \begin{itemize}
-  \item First law, mixed signs: $x^ix^{-l}=x^i(x^l)^{-1}$. If $i\ge l$,
-        $x^i=x^{i-l}x^l$ by Step~1 (or $i=l$), so this is $x^{i-l}$; if
-        $i<l$, $x^l=x^ix^{l-i}$, so this is $(x^{l-i})^{-1}=x^{i-l}$. Both
-        negative: $x^{-i}x^{-l}=(x^{-1})^i(x^{-1})^l=(x^{-1})^{i+l}
-        =x^{-i-l}$.
-  \item Second law: $(x^{-i})^l=\bigl((x^{-1})^i\bigr)^l=(x^{-1})^{il}
-        =x^{-il}$; and for any $j\in\Z$,
-        $(x^j)^{-l}=\bigl((x^j)^l\bigr)^{-1}=(x^{jl})^{-1}=x^{-jl}$, using
-        the case $l\in\N$ just proved and Step~2.
-  \item Third law: $(xy)^{-l}=\bigl((xy)^l\bigr)^{-1}=(x^ly^l)^{-1}
-        =x^{-l}y^{-l}$ by Step~2. \qedhere
+  \item \emph{First law, exponents $i$ and $-l$.} By Step~2,
+        $x^ix^{-l}=x^i(x^l)^{-1}$. If $i=l$, this is $1=x^0$. If $i>l$, then
+        $x^i=x^{i-l}x^l$ by Step~1, and
+        \[
+          x^ix^{-l}=x^{i-l}x^l(x^l)^{-1}=x^{i-l}.
+        \]
+        If $i<l$, then $x^l=x^ix^{l-i}$ by Step~1, and
+        \[
+          x^ix^{-l}=x^i(x^i)^{-1}(x^{l-i})^{-1}=(x^{l-i})^{-1}=x^{i-l}.
+        \]
+  \item \emph{First law, exponents $-i$ and $-l$.}
+        $x^{-i}x^{-l}=(x^{-1})^i(x^{-1})^l=(x^{-1})^{i+l}=x^{-i-l}$.
+  \item \emph{Second law.} First, $(x^{-i})^l=\bigl((x^{-1})^i\bigr)^l
+        =(x^{-1})^{il}=x^{-il}$; so $(x^j)^l=x^{jl}$ for all $j\in\Z$ and
+        $l\in\N$. Then, by Step~2,
+        $(x^j)^{-l}=\bigl((x^j)^l\bigr)^{-1}=(x^{jl})^{-1}=x^{-jl}$.
+  \item \emph{Third law.} $(xy)^{-l}=\bigl((xy)^l\bigr)^{-1}=(x^ly^l)^{-1}
+        =(x^l)^{-1}(y^l)^{-1}=x^{-l}y^{-l}$ by Step~2. \qedhere
 \end{itemize}
 \end{proof}
+
+For example, $2^3\cdot2^{-5}=2^{-2}=\frac14$, and indeed
+$\frac8{32}=\frac14$; and $(2^{-2})^3=2^{-6}=\frac1{64}=\bigl(\frac14\bigr)^3$.
 
 \begin{lemma}[Bernoulli's inequality]
 \label{real-numbers:lem:bernoulli}
@@ -544,9 +680,17 @@ In an ordered field, $(1+x)^n\ge1+nx$ for every $n\in\N$ and every $x\ge-1$.
 \end{lemma}
 
 \begin{proof}
-For $n=1$ both sides are $1+x$. If $(1+x)^n\ge1+nx$, then, since $1+x\ge0$,
-$(1+x)^{n+1}=(1+x)^n(1+x)\ge(1+nx)(1+x)=1+(n+1)x+nx^2\ge1+(n+1)x$.
+For $n=1$ both sides are $1+x$. If $(1+x)^n\ge1+nx$, then, since $1+x\ge0$
+and $nx^2\ge0$,
+\[
+  (1+x)^{n+1}=(1+x)^n(1+x)\ge(1+nx)(1+x)=1+(n+1)x+nx^2\ge1+(n+1)x . \qedhere
+\]
 \end{proof}
+
+For example, $1.1^{10}\ge1+10\cdot0.1=2$ without computing the power (its
+value is about $2.59$). The inequality is useful because $1+nx$ is easy to
+handle: for $x>0$ it can be made as large as we like by the choice of $n$,
+and $(1+x)^n$ is larger still.
 
 \begin{lemma}[Binomial theorem]
 \label{real-numbers:lem:binomial}
@@ -564,15 +708,20 @@ $(a+b)^n=\sum_{k=0}^n\binom nka^kb^{n-k}$.
 using $k!=(k-1)!\,k$ and $(n+1-k)!=(n-k)!\,(n+1-k)$.
 
 \emph{Step 2: induction on $n$.} For $n=1$ the right side is
-$\binom10b+\binom11a=a+b$. If the formula holds for $n$, then
+$\binom10b+\binom11a=a+b$. If the formula holds for $n$, we multiply it by
+$a+b$:
 \[
   (a+b)^{n+1}=\sum_{k=0}^n\binom nka^{k+1}b^{n-k}
-  +\sum_{k=0}^n\binom nka^kb^{n+1-k}
-  =\sum_{k=1}^{n+1}\binom n{k-1}a^kb^{n+1-k}
+  +\sum_{k=0}^n\binom nka^kb^{n+1-k}.
+\]
+In the first sum we call $k$ what was $k+1$, so that both sums contain the
+products $a^kb^{n+1-k}$:
+\[
+  (a+b)^{n+1}=\sum_{k=1}^{n+1}\binom n{k-1}a^kb^{n+1-k}
   +\sum_{k=0}^n\binom nka^kb^{n+1-k}.
 \]
 The term $k=n+1$ (only in the first sum) is $a^{n+1}=\binom{n+1}{n+1}a^{n+1}$,
-the term $k=0$ (only in the second) is $b^{n+1}=\binom{n+1}0b^{n+1}$, and for
+and the term $k=0$ (only in the second) is $b^{n+1}=\binom{n+1}0b^{n+1}$. For
 $1\le k\le n$ the two terms add up to $\binom{n+1}ka^kb^{n+1-k}$ by Step~1.
 \end{proof}
 
@@ -589,11 +738,71 @@ $k!\ge2^{k-1}$ for every $k\in\N$.
 \end{lemma}
 
 \begin{proof}
-Let $s_n=\sum_{k=0}^nr^k$. Then $rs_n=\sum_{k=1}^{n+1}r^k$, so
-$(1-r)s_n=s_n-rs_n=1-r^{n+1}$; divide by $1-r\ne0$. For the factorials,
-$1!=1=2^0$, and if $k!\ge2^{k-1}$, then $(k+1)!=k!\,(k+1)\ge2^{k-1}\cdot2=2^k$,
-as $k+1\ge2$.
+\emph{Geometric sums.} Let $s_n=\sum_{k=0}^nr^k$. Then
+$rs_n=\sum_{k=1}^{n+1}r^k$. In the difference $s_n-rs_n$ the terms
+$r,\dots,r^n$ cancel, and
+\[
+  (1-r)s_n=s_n-rs_n=1-r^{n+1} ;
+\]
+divide by $1-r\ne0$.
+
+\emph{Factorials.} $1!=1=2^0$; and if $k!\ge2^{k-1}$, then, as $k+1\ge2$,
+$(k+1)!=k!\,(k+1)\ge2^{k-1}\cdot2=2^k$.
 \end{proof}
+
+For example, with $r=\frac12$ and $n=3$,
+$1+\frac12+\frac14+\frac18=\frac{1-1/16}{1/2}=\frac{15}8$.
+
+The next lemma compares the $n$-th powers of two numbers. It says that a
+larger number has a larger power, and bounds the difference of the powers by
+the difference of the numbers.
+
+\begin{lemma}[Differences of powers]
+\label{real-numbers:lem:power-differences}
+Let $n\in\N$.
+\begin{enumerate}
+  \item In a field, for all $x,y$,
+        $y^n-x^n=(y-x)\sum_{k=0}^{n-1}y^kx^{n-1-k}$.
+  \item In an ordered field, if $0\le x<y$, then $x^n<y^n$ and
+        $y^n-x^n\le n\,y^{n-1}(y-x)$.
+  \item In an ordered field, for $x,y\ge0$: $x<y$ if and only if $x^n<y^n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) We multiply out the right-hand side, and call $j$ what is $k+1$ in the
+first sum:
+\[
+  (y-x)\sum_{k=0}^{n-1}y^kx^{n-1-k}
+  =\sum_{k=0}^{n-1}y^{k+1}x^{n-1-k}-\sum_{k=0}^{n-1}y^kx^{n-k}
+  =\sum_{j=1}^{n}y^{j}x^{n-j}-\sum_{k=0}^{n-1}y^kx^{n-k}.
+\]
+The terms with index $1,\dots,n-1$ appear in both sums and cancel. There
+remain the term $j=n$ of the first sum, $y^n$, and the term $k=0$ of the
+second, $x^n$; so the result is $y^n-x^n$.
+
+(ii) \emph{Powers increase.} For $n=1$, $x<y$ is the hypothesis. If
+$x^n<y^n$, then multiplying the inequalities $0\le x^n<y^n$ and $0\le x<y$
+(\cref{real-numbers:prop:order}(v)) gives $x^{n+1}<y^{n+1}$; induction
+concludes.
+
+\emph{The bound.} For $0\le k\le n-1$, $x^{n-1-k}\le y^{n-1-k}$ (an equality
+if $k=n-1$, where both sides are $1$), so
+\[
+  y^kx^{n-1-k}\le y^ky^{n-1-k}=y^{n-1}.
+\]
+The sum in (i) has $n$ terms, each at most $y^{n-1}$; so it is at most
+$n\,y^{n-1}$ (\cref{real-numbers:lem:sums}). Multiplying by $y-x>0$ and using
+(i) gives the bound.
+
+(iii) If $x<y$, then $x^n<y^n$ by (ii). If $x\ge y$, then $x^n\ge y^n$, by
+(ii) with $x$ and $y$ exchanged, or because $x=y$; so $x^n<y^n$ implies
+$x<y$.
+\end{proof}
+
+For example, with $x=2$, $y=3$ and $n=3$: $27-8=19=(3-2)(4+6+9)$, and the
+bound is $3\cdot3^2\cdot1=27\ge19$. Without the condition $x\ge0$, (ii) fails:
+$-3<1$ but $(-3)^2=9>1^2$.
 
 \subsection{The absolute value}
 
@@ -622,13 +831,16 @@ $-\abs x=-x\le0\le x=\abs x$.
 Let $x<0$. Then $\abs x=-x>0$ by \cref{real-numbers:prop:order}(i).
 Moreover $-x>0$, so $\abs{-x}=-x=\abs x$; and $-\abs x=x<0<\abs x$.
 
-(ii) If $x,y\ge0$, then $xy\ge0$ and $\abs{xy}=xy=\abs x\abs y$. If
-$x<0\le y$, then $xy\le0$ and $\abs{xy}=-xy=(-x)y=\abs x\abs y$; the case
-$y<0\le x$ is the same with $x$ and $y$ exchanged. If $x,y<0$, then
-$xy=(-x)(-y)>0$ and $\abs{xy}=(-x)(-y)=\abs x\abs y$.
+(ii) If $x,y\ge0$, then $xy\ge0$ and $\abs{xy}=xy=\abs x\abs y$.
+
+If $x<0\le y$, then $xy\le0$ and $\abs{xy}=-xy=(-x)y=\abs x\abs y$. If
+$y<0\le x$, then $\abs{xy}=-xy=x(-y)=\abs x\abs y$.
+
+If $x,y<0$, then $xy=(-x)(-y)>0$ and
+$\abs{xy}=(-x)(-y)=\abs x\abs y$.
 
 (iii) If $x\ge0$, $\abs x\le r$ means $x\le r$, and $-r\le0\le x$ holds
-anyway; if $x<0$, $\abs x\le r$ means $-x\le r$, that is $x\ge-r$, and
+anyway. If $x<0$, $\abs x\le r$ means $-x\le r$, that is $x\ge-r$, and
 $x<0\le r$ holds anyway.
 
 With $<$: if $x\ge0$, $\abs x<r$ means $x<r$, and then $r>0$, so
@@ -653,13 +865,22 @@ $-\abs y\le y\le\abs y$. Adding these inequalities
 and \cref{real-numbers:prop:abs}(iii) with $r=\abs x+\abs y$ gives
 $\abs{x+y}\le\abs x+\abs y$.
 
-\emph{Step 2: the second inequality.} Apply Step~1 to $x=(x-y)+y$:
-$\abs x\le\abs{x-y}+\abs y$, so $\abs x-\abs y\le\abs{x-y}$. Exchanging $x$
-and $y$, $\abs y-\abs x\le\abs{y-x}=\abs{x-y}$. The two together say
-$-\abs{x-y}\le\abs x-\abs y\le\abs{x-y}$, which is the claim by
-\cref{real-numbers:prop:abs}(iii).
+\emph{Step 2: the second inequality.} Step~1 applied to the sum $x=(x-y)+y$
+gives $\abs x\le\abs{x-y}+\abs y$, that is, $\abs x-\abs y\le\abs{x-y}$.
+Exchanging $x$ and $y$, $\abs y-\abs x\le\abs{y-x}=\abs{x-y}$. The two
+together say
+\[
+  -\abs{x-y}\le\abs x-\abs y\le\abs{x-y} ;
+\]
+therefore, by \cref{real-numbers:prop:abs}(iii) with $r=\abs{x-y}$,
+$\bigl|\abs x-\abs y\bigr|\le\abs{x-y}$.
 \end{proof}
 
+For example, for $x=3$ and $y=-5$: $\abs{x+y}=\abs{-2}=2\le3+5=8$, and
+$\bigl|\abs x-\abs y\bigr|=\abs{3-5}=2\le\abs{3-(-5)}=8$. For numbers of the
+same sign the first inequality is an equality: $\abs{3+5}=3+5$.
+
+\needspace{18\baselineskip}
 \begin{intuition}
 In terms of distances, $\abs{x-z}\le\abs{x-y}+\abs{y-z}$ (apply the first
 inequality to $x-z=(x-y)+(y-z)$): going from $x$ to
@@ -667,7 +888,7 @@ $z$ through $y$ is never shorter than going directly. On the line the
 detour is visible (\cref{real-numbers:fig:triangle}).
 \end{intuition}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.2]
   \draw[->] (-0.5,0) -- (6.5,0);
@@ -698,7 +919,8 @@ rest of the book mostly in the following three forms.
         $\abs x-\abs a$, turns this into $-r\le\abs x-\abs a\le r$. The
         right half bounds $\abs x$ from above; the left half, with
         $r=\frac{\abs a}2$ and $a\ne0$, keeps $x$ away from $0$:
-        $\abs x\ge\frac{\abs a}2>0$.
+        $\abs x\ge\frac{\abs a}2>0$. For example, if $x$ is at distance at
+        most $2$ from $a=-4$, then $2\le\abs x\le6$.
   \item \emph{Inserting an intermediate point.} To bound $\abs{x-z}$,
         choose a convenient $y$ and bound $\abs{x-y}$ and $\abs{y-z}$
         separately: $\abs{x-z}\le\abs{x-y}+\abs{y-z}$.
@@ -707,8 +929,12 @@ rest of the book mostly in the following three forms.
         is an equality. If the inequality holds for $n$ numbers, then, by
         the first inequality of \cref{real-numbers:thm:triangle} applied to
         $x_1+\dots+x_n$ and $x_{n+1}$,
-        $\abs{(x_1+\dots+x_n)+x_{n+1}}\le\abs{x_1+\dots+x_n}+\abs{x_{n+1}}
-        \le\abs{x_1}+\dots+\abs{x_n}+\abs{x_{n+1}}$; induction concludes.
+        \begin{align*}
+          \abs{(x_1+\dots+x_n)+x_{n+1}}
+          &\le\abs{x_1+\dots+x_n}+\abs{x_{n+1}}\\
+          &\le\abs{x_1}+\dots+\abs{x_n}+\abs{x_{n+1}} ;
+        \end{align*}
+        induction concludes.
 \end{itemize}
 \end{keyidea}
 
@@ -722,7 +948,8 @@ $(-\infty,b]=\{x:x\le b\}$, and $(-\infty,\infty)$ is the whole field.
 \end{definition}
 
 The case $a=b$ is allowed: $[a,a]=\{a\}$ is one point, and $(a,a)$,
-$[a,a)$, $(a,a]$ are empty.
+$[a,a)$, $(a,a]$ are empty. The symbols $\infty$ and $-\infty$ are not
+elements of the field; here they only say that there is no bound on that side.
 
 \needspace{5\baselineskip}
 \begin{definition}[Open interval of centre $x$]
@@ -781,7 +1008,10 @@ proof of the same lemma, with all inequalities reversed, there is at most
 one.
 \end{definition}
 
-\begin{figure}[ht]
+\needspace{14\baselineskip}
+\Cref{real-numbers:fig:sup} shows the supremum of an interval $[a,b)$.
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.2]
   \draw[->] (-0.5,0) -- (8,0);
@@ -805,9 +1035,9 @@ $\sup A\notin A$: $A$ has no maximum.}
 \label{real-numbers:fig:sup}
 \end{figure}
 
-An example is drawn in \cref{real-numbers:fig:sup}. When $A$ has a maximum
-$m$, then $\sup A=m$: $m$ is an upper bound, and any
-upper bound $u$ satisfies $u\ge m$ because $m\in A$. The supremum is the
+When $A$ has a maximum $m$, then $\sup A=m$: $m$ is an upper bound, and any
+upper bound $u$ satisfies $u\ge m$ because $m\in A$. So
+$\sup\,[0,1]=\max\,[0,1]=1$, whereas $\sup\,[0,1)=1$ is not a maximum. The supremum is the
 right generalisation of the maximum to sets that have none.
 
 \begin{definition}[Complete ordered field]
@@ -848,22 +1078,40 @@ $1\in A$ and $s$ is an upper bound of $A$), and by
 \begin{itemize}
   \item If $s^2<2$, take $h=\frac{2-s^2}{2s+1}$, a positive rational with
         $h<1$ (because $2-s^2\le1<2s+1$ since $s\ge1$). Then
-        $(s+h)^2=s^2+h(2s+h)<s^2+h(2s+1)=2$, so $s+h\in A$ and $s+h>s$: $s$
-        is not an upper bound.
+        \[
+          (s+h)^2=s^2+h(2s+h)<s^2+h(2s+1)=2 ,
+        \]
+        so $s+h\in A$ and $s+h>s$: $s$ is not an upper bound.
+
+        The number $h$ is chosen for this computation: as $h<1$, the square
+        increases by less than $h(2s+1)$, and $h$ makes this product equal to
+        the distance $2-s^2$.
   \item If $s^2>2$, take $h=\frac{s^2-2}{2s}$, a positive rational with
         $h<\frac{s^2}{2s}=\frac s2<s$, so that $s-h$ is a positive
-        rational. Then $(s-h)^2=s^2-2sh+h^2>s^2-2sh=s^2-(s^2-2)=2$. Every
-        $q\in A$ satisfies $q^2<2<(s-h)^2$, hence $q<s-h$: otherwise
-        $q\ge s-h>0$ would give $q^2\ge(s-h)^2$
-        (\cref{real-numbers:prop:order}(v), or equality). So $s-h$ is an
-        upper bound of $A$ smaller than $s$, and $s$ is not the least one.
+        rational. Then
+        \[
+          (s-h)^2=s^2-2sh+h^2>s^2-2sh=s^2-(s^2-2)=2 .
+        \]
+        Every $q\in A$ satisfies $q^2<2<(s-h)^2$; therefore, by
+        \cref{real-numbers:lem:power-differences}(iii), $q<s-h$. So $s-h$ is
+        an upper bound of $A$ smaller than $s$, and $s$ is not the least one.
 \end{itemize}
 Both cases are impossible, so $A$ has no supremum in $\Q$.
+
+With numbers: $s=1.4$ has $s^2=1.96<2$, and $h=\frac{0.04}{3.8}\approx0.0105$
+gives $1.4105\dots$, whose square is about $1.9896$, still less than $2$. And
+$s=1.5$ has $s^2=2.25>2$, and $h=\frac{0.25}3$ gives
+$s-h=\frac{17}{12}=1.4166\dots$, whose square is about $2.0069$, still larger
+than $2$.
 \end{example}
 
 In $\R$ the set $A$ has a supremum, by completeness. The same computations,
 applied to $\{t\in\R:t>0,\ t^2<2\}$, show that the supremum of that set has
 square $2$ (\cref{real-numbers:thm:roots}).
+
+The completeness axiom speaks of suprema only. No second axiom is needed for
+infima: the map $a\mapsto-a$ reverses the order, so it exchanges lower and
+upper bounds.
 
 \begin{proposition}[Infima from suprema]
 \label{real-numbers:prop:inf}
@@ -881,6 +1129,9 @@ $a\ge-s$: $-s$ is a lower bound of $A$. If $l$ is any lower bound of $A$,
 then $-l$ is an upper bound of $-A$ (Step~1), so $s\le-l$, that is
 $l\le-s$. Hence $-s$ is the greatest lower bound.
 \end{proof}
+
+For example, for $A=(1,3]$ we have $-A=[-3,-1)$, $\sup(-A)=-1$ and
+$\inf A=1$.
 
 % this paragraph, the proposition and its figure stay on one page
 \needspace{16\baselineskip}
@@ -988,8 +1239,14 @@ $\inf\emptyset=+\infty$.
 \end{definition}
 
 With these conventions every subset of $\R$ has a supremum and an infimum
-in $\Rext$. The symbols $\pm\infty$ are not real numbers, and no arithmetic
-is defined with them at this stage.
+in $\Rext$. For example, $\sup\,[1,\infty)=+\infty$ and
+$\inf\,[1,\infty)=1$. The values for $\emptyset$ follow the general rule:
+every element of $\Rext$ is both an upper bound and a lower bound of
+$\emptyset$; the least of these upper bounds is $-\infty$, and the greatest of
+these lower bounds is $+\infty$.
+
+The symbols $\pm\infty$ are not real numbers, and no arithmetic is defined
+with them at this stage.
 
 \begin{mlthread}[Floating-point numbers and suprema]
 The numbers a computer stores are a finite set of rationals (for 64-bit
@@ -1059,8 +1316,11 @@ Then $m\le x$, and $m+1\notin E$, that is, $m+1>x$.
 $m'\le x<m'+1$. Then $m<m'+1$ and $m'<m+1$, so $-1<m-m'<1$. The integer
 $m-m'$ is neither $\ge1$ nor $\le-1$; hence it is $0$, and $m=m'$.
 
-\emph{Step 3: rounding up.} The condition $p-1<x\le p$ is equivalent to
-$-p\le-x<-p+1$, that is, to $-p=\floor{-x}$ by Steps~1 and~2.
+\emph{Step 3: rounding up.} Let $p$ be an integer. Multiplying
+$p-1<x\le p$ by $-1$ gives the equivalent condition $-p\le-x<-p+1$. This says
+that the integer $-p$ is the integer part of $-x$. By Steps~1 and~2, applied
+to $-x$, exactly one integer satisfies the condition, namely
+$p=-\floor{-x}$.
 \end{proof}
 
 For example, $\floor{2.7}=2$ and $\ceil{2.7}=3$; $\floor{-2.7}=-3$ and
@@ -1114,17 +1374,33 @@ $b$.}
 $\frac mn>a$. Dividing $m\le na+1$ by $n>0$ gives
 $\frac mn\le a+\frac1n<a+(b-a)=b$, by the choice of $n$ in Step~1.
 
-\emph{Step 4: an irrational.} Apply Steps~1--3 to $\frac a{\sqrt2}<\frac
-b{\sqrt2}$ (the number $\sqrt2$ exists by \cref{real-numbers:thm:roots}
-below, whose proof does not use this theorem). This gives $q\in\Q$ with
-$\frac a{\sqrt2}<q<\frac b{\sqrt2}$, and we may take $q\ne0$ (if $q=0$,
-then $0<\frac b{\sqrt2}$, and Steps~1--3 applied to $0<\frac b{\sqrt2}$
-give a rational $q'$ with $0<q'<\frac b{\sqrt2}$, which also satisfies
-$\frac a{\sqrt2}<0<q'$; replace $q$ by $q'$). Multiplying by $\sqrt2>0$,
-$a<q\sqrt2<b$, and
-$q\sqrt2$ is irrational: if it were rational, so would be
-$\sqrt2=\frac{q\sqrt2}q$, against \cref{real-numbers:thm:sqrt2}.
+\emph{Step 4: an irrational.} The idea is to find $q\sqrt2$ between $a$ and
+$b$, with $q\ne0$ rational. (The number $\sqrt2$ exists by
+\cref{real-numbers:thm:roots} below, whose proof does not use this theorem.)
+Steps~1--3 applied to $\frac a{\sqrt2}<\frac b{\sqrt2}$ give $q\in\Q$ with
+\[
+  \frac a{\sqrt2}<q<\frac b{\sqrt2} .
+\]
+
+We may take $q\ne0$. For if $q=0$, then $\frac a{\sqrt2}<0<\frac b{\sqrt2}$;
+Steps~1--3 applied to $0<\frac b{\sqrt2}$ give a rational $q'$ with
+$0<q'<\frac b{\sqrt2}$; then also $\frac a{\sqrt2}<q'$, and we use $q'$
+instead of $q$.
+
+Multiplying by $\sqrt2>0$ gives $a<q\sqrt2<b$. The number $q\sqrt2$ is
+irrational: if it were rational, so would be $\sqrt2=\frac{q\sqrt2}q$,
+against \cref{real-numbers:thm:sqrt2}.
 \end{proof}
+
+With numbers: let $a=1.41$ and $b=1.42$. Then $b-a=0.01$, and $n=101$
+satisfies $\frac1n<b-a$. Here $na=142.41$, so $m=143$, and
+$\frac mn=\frac{143}{101}\approx1.4158$ lies between $a$ and $b$. For an
+irrational between $1$ and $1.1$: $\frac1{\sqrt2}\approx0.707$ and
+$\frac{1.1}{\sqrt2}\approx0.778$, so $q=\frac34$ serves, and
+$\frac34\sqrt2\approx1.061$.
+
+The next theorem fills the gap of \cref{real-numbers:sec:gaps}: the number
+$\sqrt2$, missing in $\Q$, exists in $\R$, and so do all $n$-th roots.
 
 \begin{theorem}[Existence of $n$-th roots]
 \label{real-numbers:thm:roots}
@@ -1133,45 +1409,41 @@ written $\sqrt[n]a$ or $a^{1/n}$ (and $\sqrt a$ for $n=2$).
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: two facts about powers.} \emph{First fact:} for $0<x<y$ we
-have $x^n<y^n$. This is the hypothesis for $n=1$; and if $0<x^n<y^n$, then
-multiplying the inequalities $0<x^n<y^n$ and $0<x<y$
-(\cref{real-numbers:prop:order}(v)) gives $x^{n+1}<y^{n+1}$; induction
-concludes. \emph{Second fact:} for $0<x<y$,
-\[
-  y^n-x^n=(y-x)\sum_{k=0}^{n-1}y^kx^{n-1-k}\le n\,y^{n-1}(y-x).
-\]
-For the equality, multiply out: the product $(y-x)\sum_{k=0}^{n-1}
-y^kx^{n-1-k}$ is
-\[
-  \sum_{k=0}^{n-1}y^{k+1}x^{n-1-k}-\sum_{k=0}^{n-1}y^kx^{n-k}
-  =\sum_{j=1}^{n}y^{j}x^{n-j}-\sum_{k=0}^{n-1}y^kx^{n-k}
-  =y^n-x^n ,
-\]
-because the terms with index $1,\dots,n-1$ appear in both sums and
-cancel, leaving the term $j=n$ of the first sum, $y^n$, and the term $k=0$
-of the second, $x^n$. For the inequality, each of the $n$ terms of the sum
-satisfies $y^kx^{n-1-k}\le y^ky^{n-1-k}=y^{n-1}$ (as $0<x<y$), and
-$y-x>0$. Hence, for
-$0<h\le1$ and $x>0$ (take $y=x+h$),
-\[
-  (x+h)^n-x^n\le n(x+h)^{n-1}h\le h\,c(x),\qquad c(x)=n(x+1)^{n-1}>0 ,
-\]
-using $(x+h)^{n-1}\le(x+1)^{n-1}$ (an equality if $n=1$, where both sides
-are $1$; otherwise the first fact applied to the power $n-1$).
+The candidate for the root is the supremum $x$ of the set $A$ of all $t>0$
+with $t^n<a$. If $x^n$ were smaller than $a$, a number slightly larger than
+$x$ would still be in $A$. If $x^n$ were larger than $a$, a number slightly
+smaller than $x$ would still be an upper bound of $A$. Both are impossible, so
+$x^n=a$. To say what ``slightly'' means, Step~1 bounds the increase of the
+power when $x$ increases by $h$.
 
-\emph{Step 2: uniqueness.} If $0<x<y$, then $x^n<y^n$ by Step~1, so at most
-one positive $x$ satisfies $x^n=a$.
+\emph{Step 1: a small increase of $x$ increases $x^n$ by little.} Let $x>0$
+and $0<h\le1$. By \cref{real-numbers:lem:power-differences}(ii) with $y=x+h$,
+\[
+  (x+h)^n-x^n\le n(x+h)^{n-1}h\le h\,c(x),\qquad c(x)=n(x+1)^{n-1}>0 .
+\]
+The second inequality uses $(x+h)^{n-1}\le(x+1)^{n-1}$: for $n=1$ both sides
+are $1$; for $n\ge2$ this is \cref{real-numbers:lem:power-differences}(ii)
+for the power $n-1$, as $x+h\le x+1$.
 
-\emph{Step 3: the candidate.} Let $A=\{t>0: t^n<a\}$. The set $A$ is
-non-empty: $t=\frac a{1+a}$ satisfies $0<t<1$ and $t<a$ (as $1+a>1$), and
-$0<t<1$ gives $t^n\le t$ (for $n=1$ an equality; and if $t^n\le t$, then
-$t^{n+1}=t^n\cdot t\le t\cdot t<t$); so $t^n\le t<a$ and $t\in A$. The set
-$A$ is bounded above by $1+a$: if $t\ge1+a$, then $t\ge1$, so $t^n\ge t$
-(for $n=1$ an equality; and if $t^n\ge t$, then $t^{n+1}=t^n\cdot t\ge
-t\cdot t\ge t$), and $t^n\ge t>a$ shows $t\notin A$. Let $x=\sup A$, which
-exists by completeness; then $x\ge\frac a{1+a}>0$, because
-$\frac a{1+a}\in A$. Steps~4 and~5 exclude $x^n<a$ and $x^n>a$
+\emph{Step 2: uniqueness.} If $0<x<y$, then $x^n<y^n$
+(\cref{real-numbers:lem:power-differences}(ii)), so at most one positive $x$
+satisfies $x^n=a$.
+
+\emph{Step 3: the candidate.} Let $A=\{t>0: t^n<a\}$.
+
+The set $A$ is non-empty. Let $t=\frac a{1+a}$. Then $0<t<1$, because
+$a<1+a$; and $t<a$, because $1+a>1$. By induction $t^n\le t$: for $n=1$ this
+is an equality, and if $t^n\le t$, then $t^{n+1}=t^n\cdot t\le t\cdot t<t$.
+So $t^n\le t<a$, and $t\in A$.
+
+The set $A$ is bounded above by $1+a$. Let $t\ge1+a$; we show $t\notin A$. We
+have $t\ge1$, and by induction $t^n\ge t$: for $n=1$ this is an equality, and
+if $t^n\ge t$, then $t^{n+1}=t^n\cdot t\ge t\cdot t\ge t$. So
+$t^n\ge t\ge1+a>a$, and $t\notin A$.
+
+\needspace{17\baselineskip}
+Therefore, by completeness, $x=\sup A$ exists; and $x\ge\frac a{1+a}>0$,
+because $\frac a{1+a}\in A$. Steps~4 and~5 exclude $x^n<a$ and $x^n>a$
 (\cref{real-numbers:fig:roots}).
 
 \begin{figure}[H]
@@ -1208,27 +1480,34 @@ of $A$, so $x$ is not the least upper bound.}
 \end{figure}
 
 \emph{Step 4: $x^n<a$ is impossible.} Suppose $x^n<a$. Choose
-$h=\min\bigl(1,\frac{a-x^n}{2c(x)}\bigr)>0$. By Step~1,
-$(x+h)^n\le x^n+hc(x)\le x^n+\frac{a-x^n}2<a$, so $x+h\in A$ with $x+h>x$:
-$x$ is not an upper bound of $A$. Contradiction.
+\[
+  h=\min\Bigl(1,\ \frac{a-x^n}{2c(x)}\Bigr)>0 .
+\]
+By Step~1,
+\[
+  (x+h)^n\le x^n+h\,c(x)\le x^n+\frac{a-x^n}2=\frac{x^n+a}2<a ,
+\]
+so $x+h\in A$. As $x+h>x$, $x$ is not an upper bound of $A$: a
+contradiction.
 
-\emph{Step 5: $x^n>a$ is impossible.} Suppose $x^n>a$. The function
-$c(t)=n(t+1)^{n-1}$ is non-decreasing on $(0,\infty)$ (constant if $n=1$;
-otherwise Step~1 applied to the power $n-1$). Choose
+\emph{Step 5: $x^n>a$ is impossible.} Suppose $x^n>a$. Choose
 \[
   h=\min\Bigl(\frac x2,\ 1,\ \frac{x^n-a}{2c(x)}\Bigr)>0,\qquad y=x-h .
 \]
-Then $y\ge\frac x2>0$ and $0<h\le1$, so Step~1 at the point $y$ gives
+Then $y\ge\frac x2>0$ and $0<h\le1$, so Step~1 applies at the point $y$, with
+$y+h=x$. Moreover $c(y)=n(y+1)^{n-1}\le n(x+1)^{n-1}=c(x)$, because $y<x$
+(the reason is the one given in Step~1). So
 \[
   x^n-y^n=(y+h)^n-y^n\le h\,c(y)\le h\,c(x)\le\frac{x^n-a}2,
 \]
-hence $y^n\ge\frac{x^n+a}2>a$. For $t\in A$, $t^n<a<y^n$, so $t<y$ (if $t\ge y$,
-Step~1 would give $t^n\ge y^n$). Thus $y$ is an upper bound of $A$ smaller than
-$x$. Contradiction.
+hence $y^n\ge x^n-\frac{x^n-a}2=\frac{x^n+a}2>a$.
+
+For $t\in A$ we have $t^n<a<y^n$; therefore, by
+\cref{real-numbers:lem:power-differences}(iii), $t<y$. Thus $y$ is an upper
+bound of $A$ smaller than $x$: a contradiction.
 
 \emph{Step 6: conclusion.} By trichotomy, $x^n=a$.
 \end{proof}
-
 
 We also put $\sqrt[n]0=0$: since $x^n>0$ for $x>0$, the number $0$ is the
 only $x\ge0$ with $x^n=0$. So every $a\ge0$ has exactly one $n$-th root
@@ -1241,6 +1520,12 @@ and~5 show that its square is neither smaller nor larger than $2$. Powers
 with real exponents are defined in \cref{ch:elementary}.
 \end{remark}
 
+What should $8^{2/3}$ mean? If the laws of exponents are to hold for fractions,
+then $8^{2/3}$ must be $(8^{1/3})^2=2^2=4$. But $\frac23=\frac46$, and the same
+rule for $\frac46$ gives $(8^{1/6})^4=(\sqrt2)^4=4$, as $(\sqrt2)^6=8$. The
+two results agree; the next lemma proves that they always do, so that the
+definition after it makes sense.
+
 \begin{lemma}[Rational powers are well defined]
 \label{real-numbers:lem:rational-powers}
 Let $a>0$, $m,p\in\Z$ and $n,q\in\N$ with $\frac mn=\frac pq$. Then
@@ -1248,12 +1533,15 @@ $(a^{1/n})^m=(a^{1/q})^p$.
 \end{lemma}
 
 \begin{proof}
-Integer powers obey $x^jx^k=x^{j+k}$ and $(x^j)^k=x^{jk}$ for $x\ne0$ and
-$j,k\in\Z$ (\cref{real-numbers:lem:exponents}). Let
-$x=(a^{1/n})^m$ and $y=(a^{1/q})^p$, both positive. Since $mq=np$,
-$x^{nq}=\bigl((a^{1/n})^n\bigr)^{mq}=a^{mq}$ and
-$y^{nq}=\bigl((a^{1/q})^q\bigr)^{pn}=a^{pn}=a^{mq}$. Positive $nq$-th roots are
-unique (\cref{real-numbers:thm:roots}), so $x=y$.
+Let $x=(a^{1/n})^m$ and $y=(a^{1/q})^p$, both positive. We show that $x$ and
+$y$ have the same power $nq$. By the law $(x^j)^k=x^{jk}$ for integer
+exponents (\cref{real-numbers:lem:exponents}),
+\[
+  x^{nq}=(a^{1/n})^{mnq}=\bigl((a^{1/n})^n\bigr)^{mq}=a^{mq},\qquad
+  y^{nq}=(a^{1/q})^{pnq}=\bigl((a^{1/q})^q\bigr)^{pn}=a^{pn}.
+\]
+From $\frac mn=\frac pq$ we get $mq=pn$, so $x^{nq}=y^{nq}$. Positive
+$nq$-th roots are unique (\cref{real-numbers:thm:roots}); therefore $x=y$.
 \end{proof}
 
 \begin{definition}[Rational powers]
@@ -1265,8 +1553,7 @@ written.
 
 With $n=1$, $a^{1/1}=a$, so for an integer exponent $a^r$ is the power of
 \cref{real-numbers:def:powers}; and with $m=1$ the two meanings of
-$a^{1/n}$ agree. For example, $8^{2/3}=(\sqrt[3]8)^2=2^2=4$, and also
-$8^{4/6}=(\sqrt[6]8)^4=(\sqrt2)^4=4$.
+$a^{1/n}$ agree.
 
 \begin{proposition}[Laws of rational powers]
 \label{real-numbers:prop:rational-powers}
@@ -1281,25 +1568,42 @@ uniqueness of positive roots (\cref{real-numbers:thm:roots}) and
 positive.
 
 \emph{Sums.} Write $r=\frac mN$, $s=\frac pN$ with a common denominator and
-put $b=a^{1/N}$. Then $a^r=b^m$, $a^s=b^p$, so $a^ra^s=b^{m+p}=
-a^{(m+p)/N}=a^{r+s}$.
+put $b=a^{1/N}$. Then $a^r=b^m$ and $a^s=b^p$, so
+\[
+  a^ra^s=b^mb^p=b^{m+p}=a^{(m+p)/N}=a^{r+s}.
+\]
 
-\emph{Products.} Write $r=\frac mn$, $s=\frac pq$ and $c=a^{1/(nq)}$. Since
-$r=\frac{qm}{nq}$, $a^r=c^{qm}$. The positive number $c^m$ satisfies
-$(c^m)^q=c^{qm}=a^r$, so $(a^r)^{1/q}=c^m$, and $(a^r)^s=(c^m)^p=c^{mp}=
-a^{mp/(nq)}=a^{rs}$.
+\emph{Products.} Write $r=\frac mn$, $s=\frac pq$ and $c=a^{1/(nq)}$; all the
+powers in question are integer powers of $c$. Since $r=\frac{qm}{nq}$,
+$a^r=c^{qm}$. The positive number $c^m$ satisfies $(c^m)^q=c^{qm}=a^r$; so it
+is the $q$-th root of $a^r$, that is, $(a^r)^{1/q}=c^m$. Hence
+\[
+  (a^r)^s=\bigl((a^r)^{1/q}\bigr)^p=(c^m)^p=c^{mp}=a^{mp/(nq)}=a^{rs}.
+\]
 
-For the two monotonicities, recall from Step~1 of the proof of
-\cref{real-numbers:thm:roots} that $0<u<v$ implies $u^n<v^n$ for $n\in\N$.
+For the two monotonicities, recall from
+\cref{real-numbers:lem:power-differences}(iii) that, for $u,v>0$ and
+$n\in\N$, $u<v$ if and only if $u^n<v^n$.
 
-\emph{Monotonicity in the exponent.} Let $t=s-r=\frac pq>0$ with $p,q\in\N$.
-Then $a^{1/q}>1$: otherwise $a=(a^{1/q})^q\le1$. So
-$a^t=(a^{1/q})^p>1^p=1$, and $a^s=a^ra^t>a^r$ since $a^r>0$.
+\emph{Monotonicity in the exponent.} Let $a>1$ and $t=s-r=\frac pq>0$ with
+$p,q\in\N$. The $q$-th powers of $1$ and $a^{1/q}$ are $1$ and $a$, and
+$1<a$; so $1<a^{1/q}$. Hence $a^t=(a^{1/q})^p>1^p=1$, and
+$a^s=a^ra^t>a^r$ since $a^r>0$.
 
-\emph{Monotonicity in the base.} Write $r=\frac mq$ with $m,q\in\N$. If
-$x^{1/q}\ge y^{1/q}$, then $x=(x^{1/q})^q\ge(y^{1/q})^q=y$, against $x<y$;
-so $x^{1/q}<y^{1/q}$. Therefore $x^r=(x^{1/q})^m<(y^{1/q})^m=y^r$.
+\emph{Monotonicity in the base.} Write $r=\frac mq$ with $m,q\in\N$. The
+$q$-th powers of $x^{1/q}$ and $y^{1/q}$ are $x$ and $y$, and $x<y$; so
+$x^{1/q}<y^{1/q}$. Therefore $x^r=(x^{1/q})^m<(y^{1/q})^m=y^r$.
 \end{proof}
+
+For example, $8^{2/3}\cdot8^{1/3}=4\cdot2=8=8^1$ and
+$(8^{2/3})^{1/2}=\sqrt4=2=8^{1/3}$. The condition $a>1$ is needed for
+$a^r<a^s$: for $a=\frac14$ the powers decrease,
+$\bigl(\frac14\bigr)^{1/2}=\frac12>\frac14=\bigl(\frac14\bigr)^1$.
+
+The last consequence of completeness in this section concerns intervals that
+lie one inside the other. We write $\inf_n u_n$ and $\sup_n u_n$ for the
+infimum and the supremum of the set $\{u_n:n\in\N\}$ of the terms of a
+sequence.
 
 \begin{theorem}[Nested intervals]
 \label{real-numbers:thm:nested}
@@ -1310,12 +1614,19 @@ intersection is a single point.
 \end{theorem}
 
 \begin{proof}
+The common point will be the supremum of the left ends $a_n$; Step~1 shows
+that the right ends are upper bounds of the left ends.
+
 \emph{Step 1: left ends are below right ends.} The points $a_{n+1}$ and
 $b_{n+1}$ of $I_{n+1}$ belong to $I_n$, so $a_n\le a_{n+1}$ and
-$b_{n+1}\le b_n$. For any $m,n$, let $k=\max(m,n)$; then, by induction on
-the index, $a_m\le a_k$ and $b_k\le b_n$, and so
-$a_m\le a_k\le b_k\le b_n$. So every $b_n$ is an upper bound of
-$A=\{a_m:m\in\N\}$.
+$b_{n+1}\le b_n$. By induction on the index, $a_m\le a_k$ and $b_k\le b_m$
+whenever $m\le k$.
+
+Let $m,n\in\N$ be arbitrary, and let $k=\max(m,n)$. Then
+\[
+  a_m\le a_k\le b_k\le b_n .
+\]
+So every $b_n$ is an upper bound of $A=\{a_m:m\in\N\}$.
 
 \emph{Step 2: a common point.} Let $x=\sup A$, which exists since $A$ is
 non-empty and bounded above by $b_1$. Then $a_n\le x$ for all $n$ (upper
@@ -1327,11 +1638,10 @@ $b_n-a_n\ge y-x>0$ for all $n$, so $\inf_n(b_n-a_n)\ge y-x>0$. Therefore,
 if $\inf_n(b_n-a_n)=0$, the intersection contains one point only.
 \end{proof}
 
+\needspace{14\baselineskip}
 \Cref{real-numbers:fig:nested} shows five nested closed intervals.
-\Cref{real-numbers:fig:nested-open} shows that for open intervals the
-intersection can be empty.
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.3]
   \foreach \a/\b/\y/\n in
@@ -1348,7 +1658,11 @@ decrease, and the supremum of the left ends lies in every interval.}
 \label{real-numbers:fig:nested}
 \end{figure}
 
-\begin{figure}[ht]
+\needspace{13\baselineskip}
+For open intervals the intersection can be empty, as
+\cref{real-numbers:fig:nested-open} shows.
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.3]
   \draw[->] (-0.4,-0.3) -- (7.5,-0.3);
@@ -1378,37 +1692,53 @@ for every $n$, against the Archimedean property. The closed unbounded
 intervals $[n,\infty)$ are nested and also have empty intersection: a point
 $x$ in all of them would be an upper bound of $\N$.
 
-Completeness matters too: in $\Q$ the theorem fails. Let $a_n$ be the largest
-positive decimal with $n$ digits after the point (a number $\frac k{10^n}$
-with $k\in\N$) and $a_n^2<2$: $a_1=1.4$, $a_2=1.41$, $a_3=1.414$, \dots{} It
-exists, because the set of the $k\in\N$ with $k^2<2\cdot10^{2n}$ contains $1$
-and is bounded above by $2\cdot10^n$ (\cref{sets:thm:well-ordering}). Let
-$b_n=a_n+10^{-n}$: $b_1=1.5$, $b_2=1.42$, $b_3=1.415$, \dots
-
-\emph{The intervals $[a_n,b_n]$ are nested.} The number $b_n$ is the next decimal with $n$ digits,
-so $b_n^2\ge2$ by the choice of $a_n$, and $b_n^2\ne2$
-(\cref{real-numbers:thm:sqrt2}); so $b_n^2>2$. The numbers $a_n$ and $b_n$ are
-also decimals with $n+1$ digits. Hence $a_n\le a_{n+1}$ ($a_{n+1}$ is the
-largest such decimal with square $<2$), and $b_n>a_{n+1}$ (as
-$b_n^2>2>a_{n+1}^2$), so $b_n\ge a_{n+1}+10^{-(n+1)}=b_{n+1}$. Thus
-$a_n\le a_{n+1}<b_{n+1}\le b_n$: the
-intervals $[a_n,b_n]$ are nested.
-
-\emph{They have no common rational point.} A rational $q$ in every
-$[a_n,b_n]$ (positive, since $a_n>0$) would satisfy $a_n^2\le q^2\le b_n^2$, and also
-$a_n^2<2<b_n^2$; two numbers of $[a_n^2,b_n^2]$ differ by at most the
-length of that interval, so
-\[
-  \abs{q^2-2}\le b_n^2-a_n^2=(b_n+a_n)(b_n-a_n)=(b_n+a_n)\,10^{-n}
-  \le3\cdot10^{-n}\qquad\text{for all }n,
-\]
-using $a_n<b_n\le b_1=1.5$. As $10^n\ge1+9n>n$
-(\cref{real-numbers:lem:bernoulli}), this gives $\abs{q^2-2}<\frac3n$ for
-every $n$, which forces $\abs{q^2-2}=0$ by the Archimedean property. So
-$q^2=2$, which no rational satisfies (\cref{real-numbers:thm:sqrt2}): the
-nested rational intervals $[a_n,b_n]\cap\Q$ have no common point in $\Q$.
+Completeness matters too: in $\Q$ the theorem fails, as the next example
+shows.
 \end{pitfall}
 
+\begin{example}[Nested intervals of $\Q$ without a common point]
+\label{real-numbers:ex:nested-Q}
+We enclose $\sqrt2$ between decimals. For $n\in\N$ let $a_n$ be the largest
+number of the form $\frac k{10^n}$ with $k\in\N$ and $a_n^2<2$, and let
+$b_n=a_n+10^{-n}$:
+\[
+  a_1=1.4,\quad a_2=1.41,\quad a_3=1.414,\ \dots,\qquad
+  b_1=1.5,\quad b_2=1.42,\quad b_3=1.415,\ \dots
+\]
+The number $a_n$ exists, because the set of the $k\in\N$ with
+$k^2<2\cdot10^{2n}$ contains $1$ and is bounded above by $2\cdot10^n$; so it
+has a greatest element (\cref{sets:thm:well-ordering}).
+
+\emph{Step 1: $b_n^2>2$.} The number $b_n$ is the next one of the form
+$\frac k{10^n}$ after $a_n$, so $b_n^2\ge2$ by the choice of $a_n$; and
+$b_n^2\ne2$ by \cref{real-numbers:thm:sqrt2}.
+
+\emph{Step 2: the intervals $[a_n,b_n]$ are nested.} The numbers $a_n$ and
+$b_n$ are also of the form $\frac k{10^{n+1}}$. As $a_{n+1}$ is the largest
+number of this form with square $<2$, $a_n\le a_{n+1}$.
+
+As $b_n^2>2>a_{n+1}^2$, $b_n>a_{n+1}$. Two different numbers of the form
+$\frac k{10^{n+1}}$ are at least $10^{-(n+1)}$ apart; so
+$b_n\ge a_{n+1}+10^{-(n+1)}=b_{n+1}$. Thus
+$a_n\le a_{n+1}<b_{n+1}\le b_n$.
+
+\emph{Step 3: they have no common rational point.} Suppose that a rational
+$q$ is in every $[a_n,b_n]$. Then $q\ge a_n>0$ and $a_n^2\le q^2\le b_n^2$;
+also $a_n^2<2<b_n^2$. Two numbers of $[a_n^2,b_n^2]$ differ by at most the
+length of that interval, so, for every $n$,
+\[
+  \abs{q^2-2}\le b_n^2-a_n^2=(b_n+a_n)(b_n-a_n)=(b_n+a_n)\,10^{-n}
+  \le3\cdot10^{-n},
+\]
+using $a_n<b_n\le b_1=1.5$. By \cref{real-numbers:lem:bernoulli},
+$10^n=(1+9)^n\ge1+9n>n$. Hence $\abs{q^2-2}<\frac3n$, that is,
+$n\,\abs{q^2-2}<3$, for every $n\in\N$; by the Archimedean property this is
+possible only if $\abs{q^2-2}=0$. So $q^2=2$, which no rational satisfies
+(\cref{real-numbers:thm:sqrt2}).
+
+The nested intervals $[a_n,b_n]\cap\Q$ of $\Q$ therefore have no common point
+in $\Q$. In $\R$ their common point is $\sqrt2$.
+\end{example}
 
 % =====================================================================
 \section{Countable and uncountable sets}
@@ -1430,6 +1760,12 @@ have the same cardinality, and $B$ and $C$ too, then so do $A$ and $C$,
 because a composition of bijections is a bijection
 (\cref{sets:prop:composition}).
 
+One expects a part to have fewer elements than the whole. For infinite sets
+this can fail: the map $n\mapsto2n$ is a bijection of $\N$ onto the
+set $\{2,4,6,\dots\}$ of the even numbers, so there are ``as many'' even
+numbers as natural numbers. The question of this section is whether all
+infinite sets have the same cardinality; for $\N$ and $\R$ the answer is no.
+
 \begin{lemma}[Finite sets]
 \label{real-numbers:lem:finite}
 \begin{enumerate}
@@ -1446,14 +1782,17 @@ because a composition of bijections is a bijection
 
 \begin{proof}
 (i) \emph{Step 1: subsets of $\{1,\dots,n\}$.} By induction on $n$. For
-$n=1$ the subsets are $\emptyset$ and $\{1\}$, both finite. Let every subset
-of $\{1,\dots,n\}$ be finite and $B\subseteq\{1,\dots,n+1\}$. If $n+1\notin B$,
-then $B\subseteq\{1,\dots,n\}$ (no natural number lies strictly between $n$
-and $n+1$, \cref{real-numbers:lem:naturals}(iv)), so $B$ is finite. Otherwise
-$B'=B\setminus\{n+1\}\subseteq\{1,\dots,n\}$ is finite. If $B'=\emptyset$, then
-$B=\{n+1\}$ is in bijection with $\{1\}$. If $\varphi\colon B'\to\{1,\dots,k\}$
-is a bijection, extending it by $n+1\mapsto k+1$ gives a bijection
-$B\to\{1,\dots,k+1\}$.
+$n=1$ the subsets are $\emptyset$ and $\{1\}$, both finite.
+
+Let every subset of $\{1,\dots,n\}$ be finite and
+$B\subseteq\{1,\dots,n+1\}$. If $n+1\notin B$, then
+$B\subseteq\{1,\dots,n\}$ (no natural number lies strictly between $n$
+and $n+1$, \cref{real-numbers:lem:naturals}(iv)), so $B$ is finite.
+
+If $n+1\in B$, the set $B'=B\setminus\{n+1\}\subseteq\{1,\dots,n\}$ is
+finite. If $B'=\emptyset$, then $B=\{n+1\}$ is in bijection with $\{1\}$. If
+$\varphi\colon B'\to\{1,\dots,k\}$ is a bijection, extending it by
+$n+1\mapsto k+1$ gives a bijection $B\to\{1,\dots,k+1\}$. So $B$ is finite.
 
 \emph{Step 2: general case.} If
 $\psi\colon A\to\{1,\dots,n\}$ is a bijection and
@@ -1468,11 +1807,14 @@ such map is onto.
 (iii) Induction on $n$. An injection $\{1,\dots,m\}\to\{1\}$ exists only for
 $m=1$. Suppose the claim holds for $n$, and let
 $\varphi\colon\{1,\dots,m\}\to\{1,\dots,n+1\}$ be injective. If $m=1$, then
-$m\le n+1$. If $m\ge2$, compose $\varphi$ with the bijection of
-$\{1,\dots,n+1\}$ that exchanges $\varphi(m)$ and $n+1$ and leaves the other
-elements in place: we may assume $\varphi(m)=n+1$. Then $\varphi$ maps
-$\{1,\dots,m-1\}$ injectively into $\{1,\dots,n\}$, so $m-1\le n$, that is
 $m\le n+1$.
+
+Let $m\ge2$. The idea is to remove one element on each side. Compose
+$\varphi$ with the bijection of $\{1,\dots,n+1\}$ that exchanges
+$\varphi(m)$ and $n+1$ and leaves the other elements in place: the result is
+again injective, so we may assume $\varphi(m)=n+1$. Then $\varphi$ maps
+$\{1,\dots,m-1\}$ injectively into $\{1,\dots,n\}$; therefore, by the claim
+for $n$, $m-1\le n$, that is, $m\le n+1$.
 
 If a set is in bijection with $\{1,\dots,m\}$ and with $\{1,\dots,n\}$, these
 two sets are in bijection with each other; so $m\le n$ and $n\le m$.
@@ -1483,6 +1825,9 @@ $a_{n+1}$ is a maximum of $\{a_1,\dots,a_{n+1}\}$. With the smaller of two
 numbers in place of the larger one, this proves the claim for minima.
 \end{proof}
 
+Part (iii), read backwards, says that $m$ objects cannot be put into $n<m$
+boxes without two of them being in the same box.
+
 \begin{lemma}[Subsets and images]
 \label{real-numbers:lem:countable}
 Every subset of a countable set is countable, and the image of a countable set
@@ -1492,25 +1837,40 @@ countable.
 
 \begin{proof}
 \emph{Subsets.} Let $B\subseteq A$ with $A$ countable. If $B$ is finite, it
-is countable. If $B$ is not finite, $A$ is not finite (\cref{real-numbers:lem:finite}(i)): it is
-countably infinite, listed as $a_1,a_2,\dots$ (each element
-once). Let $n_1$ be the least index with $a_{n_1}\in B$
-and $n_{k+1}$ the least index $>n_k$ with $a_{n_{k+1}}\in B$
-(well-ordering; it exists because otherwise $B$ would be contained
-in $\{a_1,\dots,a_{n_k}\}$, which is finite, and $B$ would be finite by
-\cref{real-numbers:lem:finite}(i)). Then $n_1<n_2<\cdots$, so $n_k\ge k$
-(\cref{real-numbers:lem:indices}), and $k\mapsto a_{n_k}$ is
-injective. It is onto $B$: if $a_n\in B$, let $k$ be least with $n_k\ge n$; then
-$n_{k-1}<n$ (or $k=1$), so $n_k$,
-the least index $>n_{k-1}$ with $a_{n_k}\in B$, is at most $n$; hence $n_k=n$.
+is countable. Suppose that $B$ is not finite. Then $A$ is not finite
+(\cref{real-numbers:lem:finite}(i)): it is countably infinite, listed as
+$a_1,a_2,\dots$ (each element once). We go through this list and keep the
+elements of $B$.
+
+\emph{Step 1: the indices that are kept.} Let $n_1$ be the least index with
+$a_{n_1}\in B$, and, once $n_k$ is known, let $n_{k+1}$ be the least index
+$>n_k$ with $a_{n_{k+1}}\in B$ (\cref{sets:thm:well-ordering}). There is such
+an index: otherwise $B$ would be contained in the finite set
+$\{a_1,\dots,a_{n_k}\}$, and would be finite by
+\cref{real-numbers:lem:finite}(i).
+
+\emph{Step 2: $k\mapsto a_{n_k}$ is injective.} Indeed $n_1<n_2<\cdots$, so
+different $k$ give different indices $n_k$, and different indices give
+different elements of the list.
+
+\emph{Step 3: $k\mapsto a_{n_k}$ is onto $B$.} Let $a_n\in B$. Some $k$
+satisfies $n_k\ge n$, for instance $k=n$ (\cref{real-numbers:lem:indices});
+let $k$ be the least one. If $k=1$, then $n_1\ge n$, and $n_1\le n$ because
+$n_1$ is the least index of an element of $B$; so $n_1=n$. If $k\ge2$, then
+$n_{k-1}<n$. So $n$ is an index $>n_{k-1}$ with $a_n\in B$, and $n_k$ is the
+least such index: $n_k\le n$, and hence $n_k=n$. In both cases
+$a_n=a_{n_k}$.
 
 \emph{Images.} Let $f\colon A\to C$ with $A$ countable, listed as
-$a_1,a_2,\dots$ (or $a_1,\dots,a_N$). For
-$c\in f(A)$ let $g(c)$ be the least $n$ with $f(a_n)=c$. Then $g\colon
-f(A)\to\N$ is injective, so $f(A)$ is in
-bijection with the subset $g(f(A))$ of $\N$, which is countable by the first
-part.
+$a_1,a_2,\dots$ (or $a_1,\dots,a_N$). For $c\in f(A)$ let $g(c)$ be the least
+$n$ with $f(a_n)=c$. The map $g\colon f(A)\to\N$ is injective, because
+$c=f(a_{g(c)})$ is determined by $g(c)$. So $f(A)$ is in bijection with the
+subset $g(f(A))$ of $\N$, which is countable by the first part.
 \end{proof}
+
+For example, let $A=\N$, $a_n=n$, and let $B=\{k^2:k\in\N\}$ be the set of
+the squares. Then $n_1=1$, $n_2=4$, $n_3=9$, and in general $n_k=k^2$: the
+squares are listed in increasing order.
 
 \needspace{20\baselineskip}
 \begin{theorem}[$\Q$ is countable]
@@ -1544,42 +1904,55 @@ reached after finitely many steps.}
 \label{real-numbers:fig:zigzag}
 \end{figure}
 
-The diagonal $i+j=d$ consists of the $d-1$ pairs $(1,d-1),(2,d-2),\dots,
-(d-1,1)$. The diagonals before it, $i+j=2,\dots,d-1$, contain
+We compute the position of a pair in this list, and check that every position
+is taken exactly once.
+
+\emph{The position.} The diagonal $i+j=d$ consists of the $d-1$ pairs
+$(1,d-1),(2,d-2),\dots,(d-1,1)$. The diagonals before it,
+$i+j=2,\dots,d-1$, contain
 \[
   T_d=1+2+\dots+(d-2)=\frac{(d-2)(d-1)}2
 \]
-pairs in total (the sum $1+2+\dots+m=\frac{m(m+1)}2$ is proved by induction
-on $m$: it holds for $m=1$, and $\frac{m(m+1)}2+(m+1)=\frac{(m+1)(m+2)}2$),
-and $(i,j)$ is the $i$-th pair of its own diagonal $d=i+j$. So the pair
-$(i,j)$ appears at position
+pairs in total. (The sum $1+2+\dots+m=\frac{m(m+1)}2$ is proved by induction
+on $m$: it holds for $m=1$, and $\frac{m(m+1)}2+(m+1)=\frac{(m+1)(m+2)}2$.
+For $d=2$ there is no diagonal before, and $T_2=0$.)
+
+The pair $(i,j)$ is the $i$-th pair of its own diagonal $d=i+j$. So it
+appears at position
 \[
   f(i,j)=T_{i+j}+i=\frac{(i+j-2)(i+j-1)}2+i .
 \]
 For instance $f(2,2)=\frac{2\cdot3}2+2=5$, and $(2,2)$ is indeed the fifth
-pair of the list. The map $f$ sends the pairs of the diagonal $i+j=d$
-bijectively onto the block
-$\{T_d+1,\dots,T_d+d-1\}=\{T_d+1,\dots,T_{d+1}\}$ of consecutive natural
-numbers, and these blocks, for $d=2,3,\dots$, partition $\N$: the first
-starts at $T_2+1=1$, and each starts right after the previous one ends,
-because $T_{d+1}=T_d+(d-1)$; and every natural number is reached, since
-$T_{d+1}\ge d-1$. Therefore $f$ is a bijection
-$\N\times\N\to\N$.
+pair of the list.
+
+\emph{Every position is taken once.} The $d-1$ pairs of the diagonal
+$i+j=d$ take the positions
+\[
+  T_d+1,\ T_d+2,\ \dots,\ T_d+(d-1)=T_{d+1},
+\]
+each once. For $d=2,3,4,\dots$ these blocks of positions are
+\[
+  \{1\},\quad\{2,3\},\quad\{4,5,6\},\quad\{7,8,9,10\},\ \dots
+\]
+The first one starts at $T_2+1=1$, and the block of $d+1$ starts at
+$T_{d+1}+1$, right after the end of the block of $d$. So the blocks do not
+overlap and leave no number out; and they reach every natural number, since
+$T_{d+1}\ge d-1$. Therefore $f$ is a bijection $\N\times\N\to\N$.
 
 \emph{Step 2: $\Z$.} The list $0,1,-1,2,-2,3,-3,\dots$ contains each integer
 once: $g(1)=0$ and, for $k\in\N$, $g(2k)=k$, $g(2k+1)=-k$ define a bijection
 $g\colon\N\to\Z$ (every natural number is $1$, or $2k$, or $2k+1$ for exactly
 one $k\in\N$, by Step~2 of the proof of \cref{real-numbers:thm:sqrt2}).
 
-\emph{Step 3: $\Q$.} The map $\Z\times\N\to\Q$, $(m,n)\mapsto\frac mn$, is onto.
-Since $\Z\times\N$ is countable (Steps~1--2: $(k,n)\mapsto(g(k),n)$ is a
-bijection $\N\times\N\to\Z\times\N$), $\Q$ is the image of a countable set,
-hence countable (\cref{real-numbers:lem:countable}); it is infinite since
-$\N\subseteq\Q$ and $\N$ is not finite (\cref{real-numbers:lem:finite}).
+\emph{Step 3: $\Q$.} The map $(k,n)\mapsto(g(k),n)$ is a bijection
+$\N\times\N\to\Z\times\N$; so $\Z\times\N$ is countable, by Step~1. The map
+$\Z\times\N\to\Q$, $(m,n)\mapsto\frac mn$, is onto. Therefore, by
+\cref{real-numbers:lem:countable}, $\Q$ is countable. (It is not finite,
+because $\N\subseteq\Q$ and $\N$ is not finite,
+\cref{real-numbers:lem:finite}.)
 \end{proof}
 
-
-\needspace{27\baselineskip}
+\needspace{6\baselineskip}
 \begin{theorem}[$\R$ is uncountable]
 \label{real-numbers:thm:R-uncountable}
 No sequence $x_1,x_2,x_3,\dots$ of real numbers contains every point of
@@ -1587,16 +1960,17 @@ $[0,1]$. In particular $[0,1]$ and $\R$ are uncountable.
 \end{theorem}
 
 \begin{proof}
+Given any sequence, we construct a point of $[0,1]$ that is not in it, as the
+common point of nested intervals; the $n$-th interval is chosen so as to
+avoid $x_n$.
+
+\needspace{17\baselineskip}
 \emph{Step 1: a nested sequence avoiding the $x_n$.} Divide $[0,1]$ into
 the three closed thirds $[0,\frac13]$, $[\frac13,\frac23]$, $[\frac23,1]$.
 At least one of them does not contain $x_1$ (a point lies in at most two
 of them); let $I_1$ be the leftmost one that does not. Divide $I_1$ into
 three closed thirds and let $I_2$ be the leftmost one that does not contain
-$x_2$. Continuing (this is a definition by recursion,
-\cref{sets:thm:recursion}: the rule ``the leftmost one'' gives $I_{n+1}$ from
-$I_n$), we obtain closed
-intervals $I_1\supseteq I_2\supseteq\cdots$ with $x_n\notin I_n$ and length
-$3^{-n}$ (\cref{real-numbers:fig:thirds}).
+$x_2$ (\cref{real-numbers:fig:thirds}).
 
 \begin{figure}[H]
 \centering
@@ -1631,6 +2005,11 @@ two thirds of $I_1$ that avoid $x_2$.}
 \label{real-numbers:fig:thirds}
 \end{figure}
 
+Continuing, we obtain closed intervals
+$I_1\supseteq I_2\supseteq\cdots$ with $x_n\notin I_n$ and length $3^{-n}$.
+(This is a definition by recursion, \cref{sets:thm:recursion}: the rule ``the
+leftmost one'' gives $I_{n+1}$ from $I_n$.)
+
 \emph{Step 2: a point that is missed.} By \cref{real-numbers:thm:nested}
 there is $x\in\bigcap_nI_n\subseteq[0,1]$. For every $n$, $x\in I_n$ and
 $x_n\notin I_n$, so $x\ne x_n$. Hence $x$ is not in the sequence.
@@ -1642,6 +2021,8 @@ uncountable, and so is $\R\supseteq[0,1]$ (a subset of a countable set is
 countable).
 \end{proof}
 
+So $\R$ is ``larger'' than $\N$. There is no largest size: every set is
+smaller than the set of its subsets.
 
 \begin{theorem}[Cantor]
 \label{real-numbers:thm:cantor}
@@ -1686,8 +2067,9 @@ uncountable.
 
 \emph{Step 2: surjections downwards.} For a non-empty set $X$ there is a
 surjection $\Pow(X)\to X$: fix $x_0\in X$, send $\{x\}$ to $x$ for every
-$x\in X$, and every other subset of $X$ to $x_0$. By composition, there is a
-surjection $X_i\to X_j$ whenever $i\ge j$.
+$x\in X$, and every other subset of $X$ to $x_0$. By composition
+($X_i\to X_{i-1}\to\dots\to X_j$), there is a surjection $X_i\to X_j$ whenever
+$i\ge j$.
 
 \emph{Step 3: conclusion.} Let $j<k$ and suppose that there is a bijection
 $X_j\to X_k$. Composed with a surjection $X_{k-1}\to X_j$ (Step~2, as
@@ -1722,8 +2104,9 @@ and~2.
         $\{q\in\Q:q>0,\ q^2<2\}$ has no supremum in $\Q$.
   \item $\R$ is a complete ordered field: every non-empty set bounded above
         has a least upper bound.
-  \item For $A\ne\emptyset$, $s=\sup A$ iff $s$ is an upper bound of $A$ and
-        every $s-\eps$ with $\eps>0$ is exceeded by an element of $A$.
+  \item For $A\ne\emptyset$, $s=\sup A$ if and only if $s$ is an upper bound
+        of $A$ and every $s-\eps$ with $\eps>0$ is exceeded by an element of
+        $A$.
   \item Consequences of completeness: the Archimedean property, the integer
         part, density of $\Q$ and of the irrationals, $n$-th roots, nested
         intervals.
@@ -1773,6 +2156,8 @@ bounded); (c) if $A\subseteq B$, then $\sup A\le\sup B$.
 Let $A,B$ be non-empty sets of positive numbers, bounded above, and
 $AB=\{ab: a\in A,b\in B\}$. Show that $\sup(AB)=\sup A\cdot\sup B$. Give an
 example showing that positivity is needed.
+\hint{for the lower bound of $ab$, take $a>\sup A-\delta$ and
+$b>\sup B-\delta$, multiply out, and choose $\delta$ at the end.}
 \end{exercise}
 
 \begin{exercise}[Rational powers]
@@ -1806,6 +2191,9 @@ of any length $n\ge1$, is countable.
 (c) A real number is \emph{algebraic} if it is a root of a non-zero polynomial
 with integer coefficients. Show that the algebraic numbers are countable,
 and deduce that there exist real numbers that are not algebraic.
+\hint{for (a), take surjections $f_k$ of $\N$ onto the $k$-th set and consider
+$(k,j)\mapsto f_k(j)$; for (c), a polynomial is given by its coefficients, and
+has finitely many roots.}
 \end{exercise}
 
 \begin{exercise}[Countability via injections and surjections]

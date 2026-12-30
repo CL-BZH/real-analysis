@@ -25,87 +25,120 @@ contradiction. So $x\le y$.
 
 % ---------------------------------------------------------------------
 \solution{real-numbers:exr:sqrt}
-(a) \emph{$\sqrt3$.} Suppose $\sqrt3=\frac mn$ with $m,n\in\N$ and $n$ minimal.
-Then $m^2=3n^2$. Every natural number is of one of the forms $3k$, $3k+1$,
-$3k-1$ with $k$ an integer (the set of such natural numbers contains
-$1=3\cdot0+1$, and with $3k-1$, $3k$, $3k+1$ it contains the next numbers
-$3k$, $3k+1$, $3(k+1)-1$; induction). If $m=3k\pm1$, then
-$m^2=9k^2\pm6k+1=3(3k^2\pm2k)+1$, which is not of the form $3j$: an
-equality $3j=3i+1$ between integers would give $3(j-i)=1$, impossible since
-$3t\le0$ for an integer $t\le0$ and $3t\ge3$ for $t\ge1$. But $m^2=3n^2$ is
-of the form $3j$; so $m=3k$, with $k\in\N$. Then $9k^2=3n^2$, that is
-$n^2=3k^2$, and the same argument applied to $n$ gives $n=3l$ with
-$l\in\N$. Then $\sqrt3=\frac{3k}{3l}=\frac kl$ with $l<3l=n$: this
-contradicts the minimality of $n$.
+(a) \emph{$\sqrt3$, Step 1: if $3$ divides $m^2$, then $3$ divides $m$.} Every
+natural number is of one of the forms $3k$, $3k+1$, $3k-1$ with $k$ an
+integer, by induction: $1=3\cdot0+1$, and the numbers that follow $3k-1$,
+$3k$, $3k+1$ are $3k$, $3k+1$, $3(k+1)-1$. If $m=3k\pm1$, then
+\[
+  m^2=9k^2\pm6k+1=3(3k^2\pm2k)+1 .
+\]
+This is not of the form $3j$: an equality $3j=3i+1$ between integers would
+give $3(j-i)=1$, impossible since $3t\le0$ for an integer $t\le0$ and
+$3t\ge3$ for $t\ge1$. So if $m^2$ is of the form $3j$, then $m=3k$ with
+$k\in\N$.
 
-\emph{$\sqrt6$.} If $\sqrt6=\frac mn$, $n$ minimal, then $m^2=6n^2$ is even, so
-$m=2k$ (squares of odd numbers are odd, Step~2 of the proof of
-Theorem~\ref*{book-real-numbers:thm:sqrt2}). Then $4k^2=6n^2$, that is
-$2k^2=3n^2$, so $3n^2$ is even. If $n$ were odd, $n=2j-1$, then
-$n^2$ would be odd, $n^2=2i-1$, and $3n^2=6i-3=2(3i-1)-1$ would be odd.
-So $n$ is even: $n=2l$. Then
+\emph{Step 2: the contradiction.} Suppose $\sqrt3=\frac mn$ with $m,n\in\N$
+and $n$ minimal. Then $m^2=3n^2$; by Step~1, $m=3k$ with $k\in\N$. Hence
+$9k^2=3n^2$, that is, $n^2=3k^2$; by Step~1 for $n$, $n=3l$ with $l\in\N$.
+Then $\sqrt3=\frac{3k}{3l}=\frac kl$ with $l<3l=n$: this contradicts the
+minimality of $n$.
+
+\emph{$\sqrt6$.} Suppose $\sqrt6=\frac mn$ with $m,n\in\N$ and $n$ minimal.
+Then $m^2=6n^2$ is even, so $m=2k$ (squares of odd numbers are odd, Step~2 of
+the proof of Theorem~\ref*{book-real-numbers:thm:sqrt2}). Then $4k^2=6n^2$,
+that is, $2k^2=3n^2$, so $3n^2$ is even.
+
+If $n$ were odd, then $n^2$ would be odd, $n^2=2i-1$ with $i\in\N$, and
+$3n^2=6i-3=2(3i-1)-1$ would be odd. So $n$ is even: $n=2l$. Then
 $\sqrt6=\frac{2k}{2l}=\frac kl$ with $l<2l=n$: this contradicts the
 minimality of $n$.
 
-(b) Suppose $\sqrt n=\frac pq$ with $p,q\in\N$ and $q$ minimal. The set
+(b) Suppose $\sqrt n=\frac pq$ with $p,q\in\N$ and $q$ minimal. We write
+$\sqrt n$ as another fraction, with a smaller denominator.
+
+\emph{Step 1: an integer $k$ with $k<\sqrt n<k+1$.} The set
 $\{j\in\N:j^2>n\}$ contains $n+1$, so it has a least element $j$
 (well-ordering); $j\ne1$ since $1\le n$. Put $k=j-1\in\N$: then $k^2\le n$
-by minimality of $j$, and $n<(k+1)^2$; and $k^2\ne n$ because $n$ is not a
-perfect square. So $k^2<n<(k+1)^2$, hence
-$k<\sqrt n<k+1$. Put
+by minimality of $j$, and $n<(k+1)^2$; and $k^2\ne n$ because $n$ is not the
+square of a natural number. So $k^2<n<(k+1)^2$, hence $k<\sqrt n<k+1$.
+
+\emph{Step 2: the new fraction.} Put
 \[
   q'=p-kq,\qquad p'=nq-kp .
 \]
 These are integers. Since $p=q\sqrt n$, $q'=q(\sqrt n-k)$, and
 $0<\sqrt n-k<1$ gives $0<q'<q$. Moreover
 \[
-  \frac{p'}{q'}=\frac{nq-kq\sqrt n}{q\sqrt n-kq}=\frac{\sqrt n(\sqrt n-k)}{\sqrt n-k}=\sqrt n,
+  \frac{p'}{q'}=\frac{nq-kq\sqrt n}{q\sqrt n-kq}
+  =\frac{q\sqrt n(\sqrt n-k)}{q(\sqrt n-k)}=\sqrt n,
 \]
-so $p'=q'\sqrt n>0$. Thus $\sqrt n=\frac{p'}{q'}$ with $q'\in\N$, $q'<q$:
-a contradiction with the minimality of $q$.
+so $p'=q'\sqrt n>0$. Thus $\sqrt n=\frac{p'}{q'}$ with $p',q'\in\N$ and
+$q'<q$: a contradiction with the minimality of $q$.
 
 % ---------------------------------------------------------------------
 \solution{real-numbers:exr:sups}
-(a) $A=\{\frac n{n+1}\}$. Since $\frac n{n+1}=1-\frac1{n+1}$ increases with $n$,
-the least element is $\frac12$ (for $n=1$): $\inf A=\min A=\frac12$. Every
-element is $<1$. Given $\eps>0$, choose $n>\frac1\eps$ (Archimedes); then
-$1-\frac1{n+1}>1-\frac1n>1-\eps$. So $\sup A=1$, which is not attained: no
-maximum.
+(a) $A=\{\frac n{n+1}:n\in\N\}$. Since $\frac n{n+1}=1-\frac1{n+1}$ increases
+with $n$, the least element is $\frac12$ (for $n=1$):
+$\inf A=\min A=\frac12$.
+
+Every element is $<1$. Given $\eps>0$, choose $n>\frac1\eps$ (Archimedes);
+then $1-\frac1{n+1}>1-\frac1n>1-\eps$. So $\sup A=1$, which is not attained:
+no maximum.
 
 (b) $B=\{-1,\frac12,-\frac13,\frac14,\dots\}$. For even $n\ge2$,
 $\frac1n\le\frac12$; for odd $n$, the element is negative. So $\frac12$ is an
-upper bound in $B$: $\sup B=\max B=\frac12$. For odd $n$, $-\frac1n\ge-1$; for
+upper bound in $B$: $\sup B=\max B=\frac12$.
+
+For odd $n$, $-\frac1n\ge-1$; for
 even $n$ the element is positive. So $-1$ is a lower bound in $B$:
 $\inf B=\min B=-1$.
 
-(c) $C=\{x:x^2<3\}=(-\sqrt3,\sqrt3)$, since for $x\ge0$, $x^2<3\iff x<\sqrt3$
-(squares are increasing on $[0,\infty)$), and $C$ is symmetric. Upper bound:
-$x\ge\sqrt3$ gives $x^2\ge3$, so every element of $C$ is $<\sqrt3$.
-Approximation: given $\eps>0$, the number $x=\max(\sqrt3-\frac\eps2,0)$ lies in
-$C$ and $x>\sqrt3-\eps$. So $\sup C=\sqrt3$, not a maximum; by symmetry
-$\inf C=-\sqrt3$, not a minimum.
+(c) $C=\{x\in\R:x^2<3\}=(-\sqrt3,\sqrt3)$: as $x^2=\abs x^2$ and
+$3=(\sqrt3)^2$, $x^2<3$ is equivalent to $\abs x<\sqrt3$
+(Lemma~\ref*{book-real-numbers:lem:power-differences}(iii)).
 
-(d) $D=\{\frac1m+\frac1n\}$. Every element is $\le1+1=2$, attained at
-$m=n=1$: $\sup D=\max D=2$. Every element is $>0$. Given $\eps>0$, choose
-$n>\frac2\eps$ and $m=n$: $\frac2n<\eps$. So $\inf D=0$, not attained.
+Every element of $C$ is $<\sqrt3$. Given $\eps>0$, the number
+$x=\max(\sqrt3-\frac\eps2,0)$ lies in $C$ and $x>\sqrt3-\eps$. So
+$\sup C=\sqrt3$, not a maximum.
+
+As $-C=C$, $\inf C=-\sup(-C)=-\sqrt3$
+(Proposition~\ref*{book-real-numbers:prop:inf}), not a minimum.
+
+(d) $D=\{\frac1m+\frac1n:m,n\in\N\}$. Every element is $\le1+1=2$, attained
+at $m=n=1$: $\sup D=\max D=2$.
+
+Every element is $>0$. Given $\eps>0$, choose $n>\frac2\eps$ and $m=n$: then
+$\frac1m+\frac1n=\frac2n<\eps$. So $\inf D=0$, not attained: no minimum.
 
 % ---------------------------------------------------------------------
 \solution{real-numbers:exr:sup-ops}
 Write $\alpha=\sup A$, $\beta=\sup B$.
 
+In (a) and (b) we use the approximation property
+(Proposition~\ref*{book-real-numbers:prop:approx}): an upper bound $s$ of a
+non-empty set is its supremum if and only if, for every $\eps>0$, the set has
+an element larger than $s-\eps$.
+
 (a) For $a\in A$, $b\in B$, $a+b\le\alpha+\beta$: $\alpha+\beta$ is an upper
-bound of $A+B$. Given $\eps>0$, the approximation property gives $a\in A$ with
+bound of $A+B$. Given $\eps>0$, there are $a\in A$ with
 $a>\alpha-\frac\eps2$ and $b\in B$ with $b>\beta-\frac\eps2$; then
 $a+b>\alpha+\beta-\eps$. Hence $\sup(A+B)=\alpha+\beta$.
 
-(b) If $c=0$, $cA=\{0\}$ and both sides are $0$. If $c>0$: $ca\le c\alpha$ for
-all $a$, and given $\eps>0$ there is $a>\alpha-\frac\eps c$, so
-$ca>c\alpha-\eps$; hence $\sup(cA)=c\alpha$. If $c<0$ (and $A$ bounded, with
-$\gamma=\inf A$): $a\ge\gamma$ gives $ca\le c\gamma$, so $c\gamma$ is an upper
-bound of $cA$. Given $\eps>0$, the approximation property for infima
+(b) \emph{Case $c=0$.} $cA=\{0\}$, and both sides are $0$.
+
+\emph{Case $c>0$.} We have $ca\le c\alpha$ for all $a\in A$. Given $\eps>0$,
+there is $a\in A$ with $a>\alpha-\frac\eps c$, so $ca>c\alpha-\eps$. Hence
+$\sup(cA)=c\alpha$.
+
+\emph{Case $c<0$,} with $A$ bounded; let $\gamma=\inf A$. For $a\in A$,
+$a\ge\gamma$ gives $ca\le c\gamma$, so $c\gamma$ is an upper bound of $cA$.
+Given $\eps>0$, the approximation property for infima
 (Corollary~\ref*{book-real-numbers:cor:approx-inf}) gives $a\in A$ with
 $a<\gamma+\frac\eps{\abs c}$; multiplying by $c<0$,
 $ca>c\gamma+\frac{c\,\eps}{\abs c}=c\gamma-\eps$. Hence $\sup(cA)=c\inf A$.
+
+For example, for $A=(1,3]$ and $c=-2$, $cA=[-6,-2)$, and
+$\sup(cA)=-2=-2\inf A$.
 
 (c) $\sup B$ is an upper bound of $B\supseteq A$, hence of $A$; so
 $\sup A\le\sup B$.
@@ -117,7 +150,9 @@ Let $\alpha=\sup A>0$ and $\beta=\sup B>0$.
 \emph{Upper bound.} For $a\in A$, $b\in B$: $0<a\le\alpha$, $0<b\le\beta$, so
 $ab\le\alpha b\le\alpha\beta$.
 
-\emph{Approximation.} Let $\eps>0$ and $\delta=\min\bigl(\alpha,\beta,\frac\eps{\alpha+\beta}\bigr)>0$.
+\emph{Approximation.} Let $\eps>0$; we look for elements $a\in A$ and $b\in B$
+with $ab>\alpha\beta-\eps$. Let
+$\delta=\min\bigl(\alpha,\beta,\frac\eps{\alpha+\beta}\bigr)>0$.
 Choose $a\in A$ with $a>\alpha-\delta\ge0$ and $b\in B$ with $b>\beta-\delta\ge0$.
 Then
 \[
@@ -131,14 +166,19 @@ supremum $4$, while $\sup A\sup B=(-1)(-1)=1$.
 
 % ---------------------------------------------------------------------
 \solution{real-numbers:exr:rational-powers}
-Write $r=\frac mn$ with $m\in\Z$, $n\in\N$. The positive number
-$a^{1/n}b^{1/n}$ satisfies $(a^{1/n}b^{1/n})^n=(a^{1/n})^n(b^{1/n})^n=ab$
-(Lemma~\ref*{book-real-numbers:lem:exponents}), so it is $(ab)^{1/n}$ by
-uniqueness of positive roots (Theorem~\ref*{book-real-numbers:thm:roots}).
-Hence $(ab)^r=(a^{1/n}b^{1/n})^m=(a^{1/n})^m(b^{1/n})^m=a^rb^r$. With
-$b=\frac1a$: $a^r(\frac1a)^r=1^r=1$, so $(\frac1a)^r=(a^r)^{-1}=a^{-r}$, by
-Proposition~\ref*{book-real-numbers:prop:rational-powers}
-($a^ra^{-r}=a^0=1$).
+\emph{Product.} Write $r=\frac mn$ with $m\in\Z$, $n\in\N$. The positive
+number $a^{1/n}b^{1/n}$ satisfies
+$(a^{1/n}b^{1/n})^n=(a^{1/n})^n(b^{1/n})^n=ab$
+(Lemma~\ref*{book-real-numbers:lem:exponents}); therefore, by the uniqueness
+of positive roots (Theorem~\ref*{book-real-numbers:thm:roots}),
+$(ab)^{1/n}=a^{1/n}b^{1/n}$. Hence
+\[
+  (ab)^r=(a^{1/n}b^{1/n})^m=(a^{1/n})^m(b^{1/n})^m=a^rb^r .
+\]
+
+\emph{Inverse.} With $b=\frac1a$ this gives $a^r(\frac1a)^r=1^r=1$. Also
+$a^ra^{-r}=a^0=1$ (Proposition~\ref*{book-real-numbers:prop:rational-powers}).
+By the uniqueness of inverses, $(\frac1a)^r=a^{-r}$.
 
 % ---------------------------------------------------------------------
 \solution{real-numbers:exr:bernoulli}
@@ -155,9 +195,11 @@ and the denominator $1$, so $t-n>0$, that is $t>n$. Hence $\N$ is bounded
 above in $\R(t)$. Step~1 of the proof of
 Theorem~\ref*{book-real-numbers:thm:archimedes} used only completeness and the
 fact that $\N$ is inductive; it shows that in a complete ordered field $\N$
-is not bounded above. So $\R(t)$ is not complete. (Concretely, $\N$ is
-bounded above by $t$ but has no supremum: if $s$ were one, $s-1$ would not be
-an upper bound, so $n>s-1$ for some $n$, and $n+1>s$.)
+is not bounded above. So $\R(t)$ is not complete.
+
+Concretely, $\N$ is bounded above by $t$ but has no supremum: if $s$ were one,
+$s-1$ would not be an upper bound, so $n>s-1$ for some $n\in\N$, and
+$n+1>s$: a contradiction.
 
 % ---------------------------------------------------------------------
 \solution{real-numbers:exr:countable-union}
@@ -172,36 +214,47 @@ so the union is countable. (Choosing infinitely many $f_k$ at once uses the
 axiom of countable choice, which the book accepts; see the end of
 Appendix~\ref*{book-ch:sets}.)
 
-(b) Let $S_n=\N^n$ be the set of sequences of length $n$. $S_1=\N$ is
-countable, and $S_{n+1}=S_n\times\N$ is countable if $S_n$ is. Indeed, let
-$g\colon S_n\to\N$ be an injection (a listing of $S_n$ gives one). Then
-$(\sigma,k)\mapsto(g(\sigma),k)$ is a bijection of $S_n\times\N$ onto a subset
-of $\N\times\N$. As $\N\times\N$ is countable
+(b) \emph{Step 1: if $S$ and $T$ are countable, so is $S\times T$.} Let
+$g\colon S\to\N$ and $h\colon T\to\N$ be injections (listings of $S$ and $T$
+give them). Then $(\sigma,\tau)\mapsto(g(\sigma),h(\tau))$ is a bijection of
+$S\times T$ onto a subset of $\N\times\N$. As $\N\times\N$ is countable
 (Theorem~\ref*{book-real-numbers:thm:Q-countable}), so is this subset
-(Lemma~\ref*{book-real-numbers:lem:countable}). By induction every
-$S_n$ is countable, and by (a) so is $\bigcup_nS_n$.
+(Lemma~\ref*{book-real-numbers:lem:countable}), and so is $S\times T$.
 
-(c) A non-zero polynomial with integer coefficients of degree $d$ is given
-by the tuple of its coefficients in $\Z^{d+1}$; as in (b), $\Z^{d+1}$ is countable,
-so by (a) the set of all such polynomials is countable.
+\emph{Step 2: finite sequences.} Let $S_n$ be the set of the sequences
+$(k_1,\dots,k_n)$ of $n$ natural numbers. $S_1=\N$ is countable. The map
+$(k_1,\dots,k_{n+1})\mapsto\bigl((k_1,\dots,k_n),k_{n+1}\bigr)$ is a bijection
+$S_{n+1}\to S_n\times\N$; so, by Step~1, $S_{n+1}$ is countable if $S_n$ is.
+By induction every $S_n$ is countable; therefore, by (a), $\bigcup_nS_n$ is
+countable.
 
-A non-zero polynomial $p$ of degree $d$ with real coefficients has at most
-$d$ real roots, by induction on $d$ (real coefficients, because the factor
-found below need not have integer coefficients). A non-zero constant has none.
-Let
-$p(x)=\sum_{k=0}^da_kx^k$ with $d\ge1$ have a root $r$. Then
+(c) \emph{Step 1: the polynomials are countable.} A polynomial of degree $d$
+with integer coefficients is given by the sequence $(a_0,\dots,a_d)$ of its
+$d+1$ coefficients. The set of all sequences of $d+1$ integers is countable:
+$\Z$ is countable (Theorem~\ref*{book-real-numbers:thm:Q-countable}), and the
+induction of (b), Step~2, holds with $\Z$ in place of $\N$. So, by
+Lemma~\ref*{book-real-numbers:lem:countable}, the set of the polynomials of
+degree $d$ with integer coefficients is countable for each $d\ge0$; by (a),
+the union of these sets over all $d$ is countable.
+
+\emph{Step 2: a polynomial of degree $d$ has at most $d$ roots.} We prove this
+for real coefficients (the factor found below need not have integer
+coefficients), by induction on $d$. A non-zero constant has no root. Let
+$p(x)=\sum_{k=0}^da_kx^k$ with $d\ge1$ and $a_d\ne0$ have a root $r$. As
+$p(r)=0$, Lemma~\ref*{book-real-numbers:lem:power-differences}(i) gives
 \[
   p(x)=p(x)-p(r)=\sum_{k=1}^da_k(x^k-r^k)
-  =(x-r)\sum_{k=1}^da_k\sum_{i=0}^{k-1}x^ir^{k-1-i},
+  =(x-r)\,q(x),\qquad q(x)=\sum_{k=1}^da_k\sum_{i=0}^{k-1}x^ir^{k-1-i}.
 \]
-where the last sum is a polynomial of degree $d-1$ (its coefficient of
-$x^{d-1}$ is $a_d$). A root of $p$ other than $r$ is a root of this
-polynomial, which has at most $d-1$ of them. So $p$ has at most $d$ roots.
+Here $q$ is a polynomial of degree $d-1$ (its coefficient of $x^{d-1}$ is
+$a_d$). A root of $p$ other than $r$ is a root of $q$, which has at most
+$d-1$ roots. So $p$ has at most $d$ roots.
 
-So the algebraic numbers are a
-countable union of finite sets, hence countable. Since $\R$ is uncountable
-(Theorem~\ref*{book-real-numbers:thm:R-uncountable}), some real number is not
-algebraic.
+\emph{Step 3: conclusion.} The set of the algebraic numbers is the union, over
+the countably many non-zero polynomials with integer coefficients, of their
+finite sets of real roots; therefore, by (a), it is countable. Since $\R$ is
+uncountable (Theorem~\ref*{book-real-numbers:thm:R-uncountable}), some real
+number is not algebraic.
 
 % ---------------------------------------------------------------------
 \solution{real-numbers:exr:subset-countable}
@@ -211,6 +264,7 @@ Conversely, an injection $g\colon A\to\N$ is a bijection of $A$ onto $g(A)\subse
 
 \emph{Surjections.} Let $A\ne\emptyset$. If $A$ is countably infinite, a listing is a bijection, hence a
 surjection, $\N\to A$; if $A=\{a_1,\dots,a_N\}$, send $n\mapsto a_n$ for $n\le N$ and $n\mapsto a_N$ for $n>N$.
+
 Conversely, if $f\colon\N\to A$ is onto, $A=f(\N)$ is the image of a countable set, hence countable
 (Lemma~\ref*{book-real-numbers:lem:countable}).
 
@@ -226,13 +280,20 @@ equation $h(x)=y$ is $yx^2+(2-y)x-1=0$; take
 \[
   x=\frac{y-2+\sqrt{y^2+4}}{2y}.
 \]
-It solves the quadratic, and it lies in $(0,1)$. For $y>0$: the numerator is
-positive since $y^2+4>(y-2)^2$ (as $4y>0$), and $x<1$ iff
-$\sqrt{y^2+4}<y+2$ iff $y^2+4<y^2+4y+4$, true. For $y<0$: the numerator is
-negative since $y^2+4<(2-y)^2$ (as $4y<0$), so $x>0$; and $x<1$ iff (dividing
-by $2y<0$ reverses the inequality) $y-2+\sqrt{y^2+4}>2y$, iff
-$\sqrt{y^2+4}>y+2$, which holds if $y+2\le0$, and otherwise because
-$y^2+4>y^2+4y+4$.
+It solves the quadratic (the discriminant is $(2-y)^2+4y=y^2+4$). We check
+that it lies in $(0,1)$, where the equation is equivalent to $h(x)=y$.
+
+For $y>0$: the numerator is positive, since $y^2+4>(y-2)^2$ (as $4y>0$), so
+$x>0$. And $x<1$ iff $y-2+\sqrt{y^2+4}<2y$ iff $\sqrt{y^2+4}<y+2$ iff
+$y^2+4<y^2+4y+4$, which is true.
+
+For $y<0$: the numerator is negative, since $y^2+4<(2-y)^2$ (as $4y<0$); the
+denominator is negative too, so $x>0$. And $x<1$ iff (multiplying by $2y<0$
+reverses the inequality) $y-2+\sqrt{y^2+4}>2y$, iff $\sqrt{y^2+4}>y+2$. This
+holds if $y+2\le0$, and otherwise because $y^2+4>y^2+4y+4$.
+
+For example, $y=\frac32$ gives $x=\frac{-\frac12+\frac52}3=\frac23$, and
+indeed $h(\frac23)=3-\frac32=\frac32$.
 
 (b) Define $f\colon[0,1)\to(0,1)$ by $f(0)=\frac12$, $f(\frac1n)=\frac1{n+1}$ for
 $n\ge2$, and $f(x)=x$ for all other $x$. On the set $\{0,\frac12,\frac13,\dots\}$
