@@ -529,11 +529,10 @@ $t(\sqrt2)=0$.
 \end{axis}
 \end{tikzpicture}
 \caption{Thomae's function on $[0,1]$ (rationals with denominator up to $25$).
-The values $0$ at the
-irrational points are not drawn. The closer to a given irrational point, the
-lower
-the dots; at a rational point $\frac pq$ the value is $\frac1q$, while $t=0$ at
-irrational points as close as one likes.}
+The values $0$ at the irrational points are not drawn. Around a given
+irrational point, all the dots of a sufficiently small interval lie below any
+prescribed height $\eps>0$; at a rational point $\frac pq$ the value is
+$\frac1q$, while $t=0$ at irrational points as close as one likes.}
 \label{continuity:fig:thomae}
 \end{figure}
 \end{keeptogether}
@@ -766,8 +765,8 @@ $(0,1)$ (\cref{continuity:ex:continuous}(i)).
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=10cm,height=6cm,xmin=0,xmax=1.05,ymin=0,ymax=10.5,
-  axis lines=left,xtick=\empty,ytick=\empty,xlabel={$x$}]
+\begin{axis}[width=10cm,height=5.2cm,xmin=0,xmax=1.05,ymin=0,ymax=10.5,
+  axis lines=left,xtick={0.2,0.4,0.8},ytick=\empty,xlabel={$x$}]
   \addplot[thick,blue!70!black,domain=0.1:1,samples=100] {1/x};
   % half-widths delta = eps c^2/(1+eps c) for eps = 1/4, c = 0.8, 0.4, 0.2
   \fill[red!25] (axis cs:\figval{continuity}{unifaleft},0) rectangle (axis
@@ -777,8 +776,8 @@ $(0,1)$ (\cref{continuity:ex:continuous}(i)).
   \fill[red!25] (axis cs:\figval{continuity}{unifcleft},0) rectangle (axis
   cs:\figval{continuity}{unifcright},10.5);
   \addplot[thick,blue!70!black,domain=0.1:1,samples=100] {1/x};
-  \node at (axis cs:0.8,9) {\small$\delta$ large};
-  \node[right] at (axis cs:0.21,9) {\small$\delta$ small};
+  \node at (axis cs:0.8,9) {\footnotesize$\delta$ large};
+  \node[right,inner sep=1pt] at (axis cs:0.217,9) {\footnotesize$\delta$ small};
 \end{axis}
 \end{tikzpicture}
 \caption{For $\frac1x$ and $\eps=\frac14$, the largest admissible $\delta$ at
@@ -786,8 +785,8 @@ the base points $c=0.8$, $0.4$, $0.2$ (the half-width of the red strips,
 centred at $c$) is $\frac{\eps c^2}{1+\eps
 c}\approx\figval{continuity}{unifadelta}$, $\figval{continuity}{unifbdelta}$,
 $\figval{continuity}{unifcdelta}$:
-it shrinks to $0$ as $c$ approaches $0$, so $\frac1x$ is continuous but not
-uniformly continuous on $(0,1)$.}
+it shrinks to $0$ as $c$ approaches $0$, so no $\delta>0$ serves for all
+$c\in(0,1)$, and $\frac1x$ is not uniformly continuous on $(0,1)$.}
 \label{continuity:fig:uniform}
 \end{figure}
 \end{keeptogether}
