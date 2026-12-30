@@ -731,9 +731,15 @@ Also $a<b$ implies $a_F<b_F$, since $b-a\in\N$ and $b_F-a_F=(b-a)_F>0$.
 $mq=np$, iff $m_Fq_F=n_Fp_F$
 (Step~2, and injectivity on $\Z$, which follows from order), iff
 $\frac{m_F}{n_F}=\frac{p_F}{q_F}$; so the map is well
-defined. Sums and products: $\frac mn+\frac pq=\frac{mq+np}{nq}$ is sent to
+defined.
+
+Sums and products: $\frac mn+\frac pq=\frac{mq+np}{nq}$ is sent to
 $\frac{m_Fq_F+n_Fp_F}{n_Fq_F}
-=\frac{m_F}{n_F}+\frac{p_F}{q_F}$, and similarly for $\frac{mp}{nq}$. Order:
+=\frac{m_F}{n_F}+\frac{p_F}{q_F}$, and
+$\frac mn\cdot\frac pq=\frac{mp}{nq}$ is sent to
+$\frac{m_Fp_F}{n_Fq_F}=\frac{m_F}{n_F}\cdot\frac{p_F}{q_F}$.
+
+Order:
 $\frac mn<\frac pq$ iff $mq<np$ iff
 $m_Fq_F<n_Fp_F$ iff $\frac{m_F}{n_F}<\frac{p_F}{q_F}$, because $n_F,q_F>0$. A map
 that preserves the strict order is injective, because of two different
@@ -826,10 +832,17 @@ $x>0$. Let $x,y>0$.
 \end{itemize}
 Other signs: Step~4 gives $\psi(x)+\psi(-x)=\psi(0)=O$, so $\psi(-x)=-\psi(x)$,
 and products with $0$ are
-$O$ on both sides. If, say, $x<0<y$, then by the positive case and
-Step~2 of \cref{construction:prop:signs},
-$\psi(xy)=-\psi((-x)y)=-\bigl(\psi(-x)\psi(y)\bigr)=-\bigl((-\psi(x))\psi(y)\bigr)=\psi(x)\psi(y)$; the case $x,y<0$ is
-the same with two sign changes.
+$O$ on both sides. We use the positive case and Step~2 of the proof of
+\cref{construction:prop:signs}. If $x<0<y$, then
+\[
+  \psi(xy)=-\psi((-x)y)=-\bigl(\psi(-x)\psi(y)\bigr)
+  =-\bigl((-\psi(x))\psi(y)\bigr)=\psi(x)\psi(y),
+\]
+and the case $y<0<x$ follows by commutativity. If $x,y<0$, then
+\[
+  \psi(xy)=\psi((-x)(-y))=\psi(-x)\psi(-y)
+  =(-\psi(x))(-\psi(y))=\psi(x)\psi(y).
+\]
 
 \emph{Step 6: uniqueness of $\psi$.} Let $\chi\colon F\to\R$ be any isomorphism.
 It maps $0$ to $O$, since $\chi(0)+\chi(0)=\chi(0)$; and it maps $1$ to the
