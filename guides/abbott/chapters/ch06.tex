@@ -212,9 +212,10 @@ on $A$.
 
 \emph{Case 2: $c$ is the right end of $A$.} Choose $d\in A$ with $d<c$, let
 $r=\frac{c-d}2$, $B=\{y\in A:y\ge c-r\}$, and use the quotients
-$\frac{f(y-1/n)-f(y)}{-1/n}$ on $B$ for $n\ge\frac1r$. The argument of Case~1
-applies word for
-word.
+$\frac{f(y-1/n)-f(y)}{-1/n}$ on $B$ for $n\ge\frac1r$. For
+$y\in B$ we have $y>y-\frac1n\ge c-2r=d$, so $y-\frac1n\in A$. These quotients are
+continuous on $B$, and for $\frac1n<\delta$ they differ from $f'(y)$ by less than
+$\eps$. Hence $f'$ is continuous on $B$, and at $c$, as in Case~1.
 
 (Compare the direct proof in Exercise~5.2.8(b).)
 
@@ -299,10 +300,13 @@ $\abs f\le C+1$.
 
 (c) False. On $\R$ let $f_n=\sum_{k=1}^n2^{-k}\ind_{[1/k,\infty)}$. Then $f_n$
 has $n$
-discontinuities, the points $\frac1k$ with $k\le n$. As
-$0\le2^{-k}\ind_{[1/k,\infty)}\le2^{-k}$, the $M$-test shows that $(f_n)$
-converges
-uniformly to a function $f$.
+discontinuities, the points $\frac1k$ with $k\le n$. For $m>n$ and
+every $x$,
+\[
+  0\le f_m(x)-f_n(x)\le\sum_{k=n+1}^m2^{-k}<2^{-n}.
+\]
+Therefore, by the Cauchy criterion (Theorem~6.2.5), $(f_n)$ converges uniformly to
+a function $f$.
 
 Fix $k$. The functions $f_n-2^{-k}\ind_{[1/k,\infty)}$ with $n\ge k$ are
 continuous at
@@ -379,8 +383,8 @@ Let $(f_n)$ and $(g_n)$ converge uniformly on $A$. (a) Show that $(f_n+g_n)$
 converges
 uniformly. (b) Show by an example that $(f_ng_n)$ need not converge uniformly.
 (c) Show that
-$(f_ng_n)$ converges uniformly if $\abs{f_n}\le M$ and $\abs{g_n}\le M$ for all
-$n$.
+$(f_ng_n)$ converges uniformly if there is $M>0$ with $\abs{f_n}\le M$ and
+$\abs{g_n}\le M$ for all $n$.
 \end{abexercise}
 \solutionhead
 Let $f$ and $g$ be the limits.
