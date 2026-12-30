@@ -173,17 +173,22 @@ axiom of countable choice, which the book accepts; see the end of
 Appendix~\ref*{book-ch:sets}.)
 
 (b) Let $S_n=\N^n$ be the set of sequences of length $n$. $S_1=\N$ is
-countable, and $S_{n+1}=S_n\times\N$ is countable if $S_n$ is: a bijection
-$S_n\to\N$ gives a bijection $S_n\times\N\to\N\times\N$, and $\N\times\N$ is
-countable (Theorem~\ref*{book-real-numbers:thm:Q-countable}). By induction every
+countable, and $S_{n+1}=S_n\times\N$ is countable if $S_n$ is. Indeed, let
+$g\colon S_n\to\N$ be an injection (a listing of $S_n$ gives one). Then
+$(\sigma,k)\mapsto(g(\sigma),k)$ is a bijection of $S_n\times\N$ onto a subset
+of $\N\times\N$. As $\N\times\N$ is countable
+(Theorem~\ref*{book-real-numbers:thm:Q-countable}), so is this subset
+(Lemma~\ref*{book-real-numbers:lem:countable}). By induction every
 $S_n$ is countable, and by (a) so is $\bigcup_nS_n$.
 
 (c) A non-zero polynomial with integer coefficients of degree $d$ is given
 by the tuple of its coefficients in $\Z^{d+1}$; as in (b), $\Z^{d+1}$ is countable,
 so by (a) the set of all such polynomials is countable.
 
-A non-zero polynomial $p$ of degree $d$ has at most $d$ real roots, by
-induction on $d$. A non-zero constant has none. Let
+A non-zero polynomial $p$ of degree $d$ with real coefficients has at most
+$d$ real roots, by induction on $d$ (real coefficients, because the factor
+found below need not have integer coefficients). A non-zero constant has none.
+Let
 $p(x)=\sum_{k=0}^da_kx^k$ with $d\ge1$ have a root $r$. Then
 \[
   p(x)=p(x)-p(r)=\sum_{k=1}^da_k(x^k-r^k)
