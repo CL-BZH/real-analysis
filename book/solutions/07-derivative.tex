@@ -3,17 +3,33 @@
 
 % ---------------------------------------------------------------------
 \solution{derivative:exr:definition}
-(a) For $x,c>0$, $\frac{\sqrt x-\sqrt c}{x-c}=\frac1{\sqrt x+\sqrt c}\to\frac1{2\sqrt c}$ as $x\to c$,
-by continuity of $\sqrt{\ }$ (Example~\ref*{book-continuity:ex:continuous}).
+(a) Let $c>0$. For $x>0$, $x\ne c$, we have
+$x-c=(\sqrt x-\sqrt c)(\sqrt x+\sqrt c)$, so
+\[
+  \frac{\sqrt x-\sqrt c}{x-c}=\frac1{\sqrt x+\sqrt c}
+  \longrightarrow\frac1{2\sqrt c}\qquad(x\to c),
+\]
+because the square root is continuous at $c$
+(Example~\ref*{book-continuity:ex:continuous}). So
+$(\sqrt x)'=\frac1{2\sqrt x}$ for $x>0$.
 
-(b) For $x,c\ne0$ and $x\ne c$, $\frac{1/x-1/c}{x-c}=\frac{c-x}{xc(x-c)}=-\frac1{xc}\to-\frac1{c^2}$
-as $x\to c$.
+(b) Let $c\ne0$. For $x\ne0$, $x\ne c$,
+\[
+  \frac{\frac1x-\frac1c}{x-c}=\frac{c-x}{xc\,(x-c)}=-\frac1{xc}
+  \longrightarrow-\frac1{c^2}\qquad(x\to c).
+\]
+So $(\frac1x)'=-\frac1{x^2}$ for $x\ne0$.
 
-(c) Near a point $c>0$, $f(x)=x^2$, so $f'(c)=2c$; near $c<0$, $f(x)=-x^2$ and
-$f'(c)=-2c$. At $0$, $\frac{f(x)-f(0)}x=\abs x\to0$, so $f'(0)=0$. Thus $f'(x)=2\abs x$
-for all $x$, which is not differentiable at $0$
-(Example~\ref*{book-derivative:ex:powers}(ii)). So $f$ is differentiable
-once, but not twice.
+(c) Near a point $c>0$, $f(x)=x^2$, so $f'(c)=2c$. Near a point $c<0$,
+$f(x)=-x^2$, so $f'(c)=-2c$. At $0$, for $x\ne0$,
+\[
+  \frac{f(x)-f(0)}{x-0}=\frac{x\abs x}x=\abs x\longrightarrow0\qquad(x\to0),
+\]
+so $f'(0)=0$. In all three cases $f'(x)=2\abs x$.
+
+The function $x\mapsto2\abs x$ is differentiable at every $x\ne0$ but not at $0$
+(Example~\ref*{book-derivative:ex:powers}(ii)). So $f'$ is not differentiable on
+$\R$: $f$ is differentiable once, but not twice.
 
 % ---------------------------------------------------------------------
 \solution{derivative:exr:rational-powers}
@@ -28,140 +44,266 @@ differentiable on $\R$ with derivative $2x$, and its values are $\ge1>0$. By the
 
 % ---------------------------------------------------------------------
 \solution{derivative:exr:one-point}
-\emph{At $0$.} $\abs{\frac{f(x)-f(0)}{x}}=\abs xD(x)\le\abs x\to0$, so $f'(0)=0$.
+\emph{At $0$.} We have $f(0)=0$, and for $x\ne0$
+\[
+  \Bigl|\frac{f(x)-f(0)}{x-0}\Bigr|=\Bigl|\frac{x^2D(x)}x\Bigr|
+  =\abs x\,D(x)\le\abs x\longrightarrow0\qquad(x\to0),
+\]
+so $f$ is differentiable at $0$ and $f'(0)=0$.
 
-\emph{At $c\ne0$.} $f$ is not continuous at $c$: along rationals $r_n\to c$,
-$f(r_n)=r_n^2\to c^2\ne0$, while along irrationals $s_n\to c$,
-$f(s_n)=0\to0$; the two limits cannot both be $f(c)$. By
-Corollary~\ref*{book-derivative:cor:continuous}, $f$ is not differentiable
-at $c$.
+\emph{At $c\ne0$.} We show that $f$ is not continuous at $c$. The rationals and
+the irrationals are dense, so there are rationals $r_n\to c$ and irrationals
+$s_n\to c$. Then
+\[
+  f(r_n)=r_n^2\to c^2\ne0\qquad\text{and}\qquad f(s_n)=0\to0 .
+\]
+If $f$ were continuous at $c$, both limits would be $f(c)$; but they differ.
+Hence, by Corollary~\ref*{book-derivative:cor:continuous} (differentiable
+implies continuous), $f$ is not differentiable at $c$.
 
 % ---------------------------------------------------------------------
 \solution{derivative:exr:lipschitz}
 \emph{($\Leftarrow$)} This is Corollary~\ref*{book-derivative:cor:mvt}(iii).
 
-\emph{($\Rightarrow$)} For $x\ne c$, $\abs{\frac{f(x)-f(c)}{x-c}}\le M$. Letting $x\to c$
-(order limit theorem with the sequential criterion), $\abs{f'(c)}\le M$.
+\emph{($\Rightarrow$)} Let $f$ be $M$-Lipschitz and $c\in I$. For $x\in I$,
+$x\ne c$, dividing $\abs{f(x)-f(c)}\le M\abs{x-c}$ by $\abs{x-c}$ gives
+\[
+  -M\le\frac{f(x)-f(c)}{x-c}\le M .
+\]
+Along a sequence $x_n\to c$ in $I\setminus\{c\}$ these quotients converge to
+$f'(c)$. Therefore, by the order limit theorem
+(Theorem~\ref*{book-sequences:thm:order}), $-M\le f'(c)\le M$, that is,
+$\abs{f'(c)}\le M$.
 
 % ---------------------------------------------------------------------
 \solution{derivative:exr:nonvanishing}
 \emph{Monotone.} If $f'(a)<0<f'(b)$ for some $a,b$ in the interval, Darboux's
-theorem (Theorem~\ref*{book-derivative:thm:darboux}) on the interval between
-them gives a zero of $f'$: impossible. So $f'>0$ everywhere or $f'<0$ everywhere,
-and $f$ is strictly monotone by Corollary~\ref*{book-derivative:cor:mvt}(ii).
+theorem (Theorem~\ref*{book-derivative:thm:darboux}) on the closed interval with
+ends $a$ and $b$ gives a zero of $f'$: impossible. As $f'$ has no zero, either
+$f'>0$ everywhere or $f'<0$ everywhere; therefore, by
+Corollary~\ref*{book-derivative:cor:mvt}(ii), $f$ is strictly monotone.
 
-\emph{No jumps.} Suppose $L=\lim_{x\to c^+}f'(x)$ exists in $\R$. For $x>c$, the mean value
-theorem gives $\frac{f(x)-f(c)}{x-c}=f'(\xi_x)$ with $c<\xi_x<x$, and $f'(\xi_x)\to L$ as $x\to c^+$.
-So the right-hand limit of the difference quotient at $c$ is $L$, and since $f'(c)$ exists,
-$f'(c)=L$. If $L'=\lim_{x\to c^-}f'(x)$ exists in $\R$, then for $x<c$ the mean value theorem
-on $[x,c]$ gives $\frac{f(x)-f(c)}{x-c}=f'(\xi_x)$ with $x<\xi_x<c$, and the same reasoning gives
-$f'(c)=L'$. So, when the one-sided limits of $f'$ that make sense at $c$ exist in $\R$, they are
-equal to $f'(c)$; hence $f'$ is continuous at $c$, and there is no jump.
+\emph{No jumps.} We show that each one-sided limit of $f'$ at $c$, when it
+exists in $\R$, is equal to $f'(c)$.
+
+\emph{From the right.} Suppose that $L=\lim_{x\to c^+}f'(x)$ exists in $\R$. For
+$x>c$ in the interval, the mean value theorem on $[c,x]$ gives
+\[
+  \frac{f(x)-f(c)}{x-c}=f'(\xi_x)\qquad\text{with }c<\xi_x<x .
+\]
+As $x\to c^+$, we have $\xi_x\to c$ with $\xi_x>c$, so $f'(\xi_x)\to L$: the
+right-hand limit of the difference quotient at $c$ is $L$. Since $f'(c)$ exists,
+this limit is $f'(c)$. So $f'(c)=L$.
+
+\emph{From the left.} Suppose that $L'=\lim_{x\to c^-}f'(x)$ exists in $\R$. For
+$x<c$ in the interval, the mean value theorem on $[x,c]$ gives
+$\frac{f(x)-f(c)}{x-c}=f'(\xi_x)$ with $x<\xi_x<c$. As $x\to c^-$, we have
+$\xi_x\to c$ with $\xi_x<c$, so the left-hand limit of the difference quotient
+at $c$ is $L'$; hence $f'(c)=L'$.
+
+\emph{Conclusion.} If the one-sided limits of $f'$ that make sense at $c$ exist
+in $\R$, they are all equal to $f'(c)$. If $c$ is an interior point, then
+$\lim_{x\to c}f'(x)=f'(c)$ (Lemma~\ref*{book-continuity:lem:two-sided}); if $c$
+is an endpoint, the one-sided limit is the limit. Hence $f'$ is continuous at
+$c$.
 
 % ---------------------------------------------------------------------
 \solution{derivative:exr:lhopital}
 Let $f(x)=\sqrt{1+x}-1-\frac x2$ and $g(x)=x^2$, on $(-1,\infty)$. Then $f(0)=g(0)=0$ and
 $g'(x)=2x\ne0$ for $x\ne0$.
 
-\emph{Step 1: first derivatives.} $f'(x)=\frac1{2\sqrt{1+x}}-\frac12$ and $g'(x)=2x$;
-again $f'(0)=g'(0)=0$, and $g''=2\ne0$.
+\emph{Step 1: first derivatives.} We have
+$f'(x)=\frac12(1+x)^{-1/2}-\frac12$ and $g'(x)=2x$. Again $f'(0)=g'(0)=0$, and
+$g''(x)=2\ne0$.
 
-\emph{Step 2: second derivatives.} $\frac{f''(x)}{g''(x)}=\frac{-\frac14(1+x)^{-3/2}}2\to-\frac18$
-as $x\to0$.
+\emph{Step 2: second derivatives.} As $x\to0$,
+\[
+  \frac{f''(x)}{g''(x)}=\frac{-\frac14(1+x)^{-3/2}}2=-\frac18(1+x)^{-3/2}
+  \longrightarrow-\frac18 .
+\]
 
-\emph{Step 3: apply the rule twice.} By
-Theorem~\ref*{book-derivative:thm:lhopital}(iii), with $J=(-1,\infty)$ and $p=0$,
-$\frac{f'}{g'}\to-\frac18$, and then $\frac fg\to-\frac18$.
+\emph{Step 3: apply the rule twice.} Theorem~\ref*{book-derivative:thm:lhopital}(iii),
+with $J=(-1,\infty)$ and $p=0$, applied to $f'$ and $g'$ gives
+$\lim_{x\to0}\frac{f'(x)}{g'(x)}=-\frac18$. The same theorem applied to $f$ and
+$g$ then gives $\lim_{x\to0}\frac{f(x)}{g(x)}=-\frac18$.
 
-\emph{Check.} By Taylor's theorem, $\frac{f(x)}{x^2}=\frac{f''(c_x)}2=-\frac18(1+c_x)^{-3/2}$
-with $c_x$ between $0$ and $x$, which tends to $-\frac18$; for $x>0$ it lies in
-$[-\frac18,0]$, as in Example~\ref*{book-derivative:ex:remainder}.
+\emph{Check.} The polynomial $1+\frac x2$ is the Taylor polynomial $P_1$ of
+$\sqrt{1+x}$ at $0$. So Example~\ref*{book-derivative:ex:remainder} says that,
+for $x>0$, there is $c_x\in(0,x)$ with
+\[
+  \frac{f(x)}{x^2}=-\frac1{8(1+c_x)^{3/2}} .
+\]
+As $x\to0^+$, $c_x\to0$, and the right-hand side tends to $-\frac18$. (For
+$-1<x<0$, Taylor's theorem gives the same formula with $x<c_x<0$.)
 
 % ---------------------------------------------------------------------
 \solution{derivative:exr:second-derivative}
-\emph{Step 1: sign of $f'$.} $f''(c)=\lim_{x\to c}\frac{f'(x)-f'(c)}{x-c}=\lim_{x\to c}\frac{f'(x)}{x-c}>0$,
-so there is $\delta>0$ with $\frac{f'(x)}{x-c}>0$ for $0<\abs{x-c}<\delta$: $f'>0$ on
-$(c,c+\delta)$ and $f'<0$ on $(c-\delta,c)$.
+\emph{Step 1: sign of $f'$.} Since $f'(c)=0$,
+\[
+  \lim_{x\to c}\frac{f'(x)}{x-c}=\lim_{x\to c}\frac{f'(x)-f'(c)}{x-c}
+  =f''(c)>0 .
+\]
+Taking $\eps=f''(c)$ in the definition of this limit, there is $\delta>0$ with
+$\frac{f'(x)}{x-c}>f''(c)-\eps=0$ for $0<\abs{x-c}<\delta$. So $f'(x)$ has the
+sign of $x-c$: $f'>0$ on $(c,c+\delta)$ and $f'<0$ on $(c-\delta,c)$.
 
 \emph{Step 2: compare values.} For $0<\abs{x-c}<\delta$, the mean value theorem gives
 $f(x)-f(c)=f'(\xi)(x-c)$ with $\xi$ strictly between $c$ and $x$. By Step~1,
-$f'(\xi)$ and $x-c$ have the same sign, so $f(x)>f(c)$.
+$f'(\xi)$ has the sign of $\xi-c$, which is the sign of $x-c$. So the product
+$f'(\xi)(x-c)$ is positive, and $f(x)>f(c)$ for $0<\abs{x-c}<\delta$: $f$ has a
+strict local minimum at $c$.
 
 % ---------------------------------------------------------------------
 \solution{derivative:exr:jensen}
-\emph{Induction on $n$.} For $n=1$ there is nothing to prove. Let $n\ge2$. If
-$t_n=1$, all other $t_i$ are $0$ and both sides are equal to $f(x_n)$. Otherwise put
-$T=1-t_n>0$ and $y=\sum_{i<n}\frac{t_i}Tx_i$; the weights $\frac{t_i}T$ are non-negative with
-sum $1$, so $\min_{i<n}x_i\le y\le\max_{i<n}x_i$, and $y$ lies in the interval $I$. Then
-\[
-  f\Bigl(\sum_{i=1}^nt_ix_i\Bigr)=f(Ty+t_nx_n)\le Tf(y)+t_nf(x_n)
-  \le T\sum_{i<n}\frac{t_i}Tf(x_i)+t_nf(x_n)=\sum_{i=1}^nt_if(x_i),
-\]
-by convexity and then the induction hypothesis.
+\emph{Induction on $n$.} For $n=1$ we have $t_1=1$, and both sides are $f(x_1)$.
+Let $n\ge2$, and suppose the inequality known for $n-1$ points. If $t_n=1$, all
+other $t_i$ are $0$ and both sides are equal to $f(x_n)$.
 
-\emph{Application.} $f(x)=x^2$ is convex on $\R$ ($f''=2\ge0$); take $t_i=\frac1n$.
+Otherwise put
+\[
+  T=1-t_n>0\qquad\text{and}\qquad y=\sum_{i=1}^{n-1}\frac{t_i}T\,x_i .
+\]
+The weights $\frac{t_i}T$ are non-negative, and their sum is
+$\frac{t_1+\dots+t_{n-1}}T=\frac{1-t_n}T=1$. So $y$ lies between the smallest
+and the largest of $x_1,\dots,x_{n-1}$, hence in the interval $I$, and the
+induction hypothesis gives
+\[
+  f(y)\le\sum_{i=1}^{n-1}\frac{t_i}T\,f(x_i) .
+\]
+Now $\sum_{i=1}^nt_ix_i=Ty+t_nx_n$, with $T+t_n=1$. By convexity, and then by
+this inequality multiplied by $T$,
+\[
+  f\Bigl(\sum_{i=1}^nt_ix_i\Bigr)\le Tf(y)+t_nf(x_n)
+  \le\sum_{i=1}^{n-1}t_if(x_i)+t_nf(x_n)=\sum_{i=1}^nt_if(x_i).
+\]
+
+\emph{Application.} The function $f(x)=x^2$ is convex on $\R$, since
+$f''=2\ge0$. With $t_i=\frac1n$ for every $i$, the inequality reads
+\[
+  \Bigl(\frac{x_1+\dots+x_n}n\Bigr)^2\le\frac{x_1^2+\dots+x_n^2}n .
+\]
 
 % ---------------------------------------------------------------------
 \solution{derivative:exr:convex-continuous}
-Fix $x\in I$ and $a<x<b$ in $I$; write $s(u,v)$ for chord slopes.
+Fix $x\in I$. As $I$ is open, there are $a,b\in I$ with $a<x<b$. We write
+$s(u,v)=\frac{f(v)-f(u)}{v-u}$ for the slope of a chord. For $h>0$ the difference
+quotients of $f$ at $x$ are $s(x,x+h)$ on the right and $s(x-h,x)$ on the left.
+We show that each is a monotone and bounded function of $h$; so it has a limit as
+$h\to0^+$.
 
-\emph{Step 1: right derivative.} For $x<y<z$, $s(x,y)\le s(x,z)$
-(Lemma~\ref*{book-derivative:lem:three-chords}), so $h\mapsto s(x,x+h)$ decreases as
-$h\downarrow0$. For $a<x<y$, $s(a,x)\le s(x,y)$, so it is bounded below by $s(a,x)$.
-Let $m=\inf\{s(x,x+h):0<h<b-x\}$, which exists and satisfies $m\ge s(a,x)$.
-Given $\eps>0$, choose $h_0\in(0,b-x)$ with $s(x,x+h_0)<m+\eps$; for
-$0<h<h_0$, $m\le s(x,x+h)\le s(x,x+h_0)<m+\eps$. Hence
-$f'_+(x)=\lim_{h\to0^+}s(x,x+h)=m$ exists.
+\emph{Step 1: right derivative.} Let $0<h'<h<b-x$. The three-chords lemma
+(Lemma~\ref*{book-derivative:lem:three-chords}) for $x<x+h'<x+h$ and for
+$a<x<x+h$ gives
+\[
+  s(x,x+h')\le s(x,x+h)\qquad\text{and}\qquad s(a,x)\le s(x,x+h).
+\]
+So $h\mapsto s(x,x+h)$ is increasing on $(0,b-x)$ and bounded below by $s(a,x)$.
+Let $m=\inf\{s(x,x+h):0<h<b-x\}$.
 
-\emph{Step 2: left derivative.} For $0<h'<h$, the lemma for $x-h<x-h'<x$ gives
-$s(x-h,x)\le s(x-h',x)$, so $s(x-h,x)$ increases as $h\downarrow0$. For $x-h<x<b$ it gives
-$s(x-h,x)\le s(x,b)$. So $M=\sup\{s(x-h,x):0<h<x-a\}$ exists. Given $\eps>0$, choose
-$h_0\in(0,x-a)$ with $s(x-h_0,x)>M-\eps$; for $0<h<h_0$,
-$M-\eps<s(x-h_0,x)\le s(x-h,x)\le M$. Hence $f'_-(x)=\lim_{h\to0^+}s(x-h,x)=M$ exists.
+Given $\eps>0$, choose $h_0\in(0,b-x)$ with $s(x,x+h_0)<m+\eps$. Then, for
+$0<h<h_0$,
+\[
+  m\le s(x,x+h)\le s(x,x+h_0)<m+\eps .
+\]
+Hence $f'_+(x)=\lim_{h\to0^+}s(x,x+h)=m$ exists.
 
-\emph{Comparison.} For small $h,h'>0$, the lemma for $x-h<x<x+h'$ gives
-$s(x-h,x)\le s(x,x+h')$. Letting $h\to0^+$ and then $h'\to0^+$, $f'_-(x)\le f'_+(x)$.
+\emph{Step 2: left derivative.} Let $0<h'<h<x-a$. The lemma for $x-h<x-h'<x$ and
+for $x-h<x<b$ gives
+\[
+  s(x-h,x)\le s(x-h',x)\qquad\text{and}\qquad s(x-h,x)\le s(x,b).
+\]
+So $h\mapsto s(x-h,x)$ is decreasing on $(0,x-a)$ and bounded above by $s(x,b)$.
+Let $M=\sup\{s(x-h,x):0<h<x-a\}$.
 
-\emph{Step 3: continuity.} As $h\to0^+$,
-$f(x+h)-f(x)=h\,s(x,x+h)\to0\cdot f'_+(x)=0$ and
-$f(x-h)-f(x)=-h\,s(x-h,x)\to0\cdot f'_-(x)=0$. So both one-sided limits of $f$ at $x$ are
-$f(x)$, and $f$ is continuous at $x$.
+Given $\eps>0$, choose $h_0\in(0,x-a)$ with $s(x-h_0,x)>M-\eps$. Then, for
+$0<h<h_0$,
+\[
+  M-\eps<s(x-h_0,x)\le s(x-h,x)\le M .
+\]
+Hence $f'_-(x)=\lim_{h\to0^+}s(x-h,x)=M$ exists.
 
-\emph{Example.} Let $f=0$ on $[0,1)$ and $f(1)=1$. This $f$ is discontinuous at $1$. It is
-convex: let $x\le y$ in $[0,1]$ (otherwise exchange $x$ and $y$, and replace $t$ by $1-t$),
-$t\in[0,1]$ and $p=(1-t)x+ty$. If $p<1$, the left side $f(p)$ of the convexity inequality is
-$0$, and the right side is $\ge0$. If $p=1$, then either $x=y=1$, or $x<1$, $t=1$ and $y=1$;
-in both cases both sides are $1$.
+\emph{Step 3: comparison.} For $0<h<x-a$ and $0<h'<b-x$, the lemma for
+$x-h<x<x+h'$ gives $s(x-h,x)\le s(x,x+h')$. Letting $h\to0^+$ with $h'$ fixed,
+$f'_-(x)\le s(x,x+h')$; letting then $h'\to0^+$, $f'_-(x)\le f'_+(x)$.
+
+\emph{Step 4: continuity.} As $h\to0^+$,
+\begin{align*}
+  f(x+h)-f(x)&=h\,s(x,x+h)\to0\cdot f'_+(x)=0,\\
+  f(x-h)-f(x)&=-h\,s(x-h,x)\to0\cdot f'_-(x)=0.
+\end{align*}
+So both one-sided limits of $f$ at $x$ are $f(x)$, and $f$ is continuous at $x$.
+
+\emph{Example.} Let $f=0$ on $[0,1)$ and $f(1)=1$. This function is discontinuous
+at $1$. To see that $f$ is convex, let $x\le y$ in $[0,1]$ (otherwise exchange
+$x$ and $y$, and replace $t$ by $1-t$), let $t\in[0,1]$ and $p=(1-t)x+ty$. We
+compare $f(p)$ with $(1-t)f(x)+tf(y)$.
+
+If $p<1$, then $f(p)=0$, and the other side is $\ge0$. If $p=1$, then either
+$x=y=1$, or $x<1$, $t=1$ and $y=1$; in both cases both sides are $1$.
 
 % ---------------------------------------------------------------------
 \solution{derivative:exr:descent}
-(a) Let $h=y-x$ and $\varphi(t)=f(x+th)-f(x)-thf'(x)-\frac L2t^2h^2$ on $[0,1]$. Then
-$\varphi(0)=0$ and
+(a) Fix $x,y\in\R$, let $h=y-x$ and
 \[
-  \varphi'(t)=h\bigl(f'(x+th)-f'(x)\bigr)-Lth^2\le\abs h\cdot L\abs{th}-Lth^2=0
+  \varphi(t)=f(x+th)-f(x)-thf'(x)-\tfrac L2t^2h^2\qquad(t\in[0,1]).
 \]
-for $t\in[0,1]$. So $\varphi$ is decreasing (Corollary~\ref*{book-derivative:cor:mvt}),
-and $\varphi(1)\le0$, which is the claim.
-
-(b) Take $y=x^+$, so $h=-\frac1Lf'(x)$:
-$f(x^+)\le f(x)-\frac1Lf'(x)^2+\frac L2\cdot\frac1{L^2}f'(x)^2=f(x)-\frac1{2L}f'(x)^2$.
-
-(c) Summing (b) along the iteration,
+By the chain rule, the derivative of $t\mapsto f(x+th)$ is $hf'(x+th)$, so
 \[
-  f(x_n)\le f(x_0)-\frac1{2L}\sum_{k<n}f'(x_k)^2 .
+  \varphi'(t)=hf'(x+th)-hf'(x)-Lth^2=h\bigl(f'(x+th)-f'(x)\bigr)-Lth^2 .
 \]
-If $f\ge m$, then
-$\sum_{k<n}f'(x_k)^2\le2L(f(x_0)-m)$ for all $n$. The partial sums are bounded, so
-the series converges, and its terms tend to $0$.
+By hypothesis $\abs{f'(x+th)-f'(x)}\le L\abs{th}=Lt\abs h$. Hence
+\[
+  \varphi'(t)\le\abs h\cdot Lt\abs h-Lth^2=0\qquad\text{for }t\in[0,1].
+\]
+So $\varphi$ is decreasing (Corollary~\ref*{book-derivative:cor:mvt}(ii)), and
+$\varphi(1)\le\varphi(0)=0$. Since $x+h=y$, the inequality $\varphi(1)\le0$ is
+\[
+  f(y)-f(x)-f'(x)(y-x)-\tfrac L2(y-x)^2\le0,
+\]
+which is the claim.
+
+(b) Take $y=x^+$ in (a). Then $y-x=-\frac1Lf'(x)$, and
+\begin{align*}
+  f(x^+)&\le f(x)+f'(x)\Bigl(-\frac1Lf'(x)\Bigr)
+  +\frac L2\cdot\frac1{L^2}f'(x)^2\\
+  &=f(x)-\frac1Lf'(x)^2+\frac1{2L}f'(x)^2=f(x)-\frac1{2L}f'(x)^2 .
+\end{align*}
+
+(c) By (b), $\frac1{2L}f'(x_k)^2\le f(x_k)-f(x_{k+1})$ for every $k\ge0$. Adding
+these inequalities for $k=0,\dots,n-1$, the right-hand sides telescope:
+\[
+  \frac1{2L}\sum_{k=0}^{n-1}f'(x_k)^2\le f(x_0)-f(x_n).
+\]
+Let $m$ be a lower bound of $f$. Then $f(x_n)\ge m$, so
+$\sum_{k=0}^{n-1}f'(x_k)^2\le2L\bigl(f(x_0)-m\bigr)$ for all $n$. The partial
+sums of this series of non-negative terms are bounded, so the series converges,
+that is, $\sum_{k=0}^\infty f'(x_k)^2<\infty$. Hence its terms $f'(x_k)^2$ tend to
+$0$, and so do $\abs{f'(x_k)}$ and $f'(x_k)$.
 
 % ---------------------------------------------------------------------
 \solution{derivative:exr:ode}
-\emph{Step 1: near a zero.} Suppose $f(a)=0$. On $J=[a-\frac14,a+\frac14]$,
-$M=\max_J\abs f$ exists (Theorem~\ref*{book-continuity:thm:evt}). For $x\in
-J$, the mean value theorem gives $\xi\in J$ with
-$f(x)=f'(\xi)(x-a)=2f(\xi)(x-a)$, so $\abs{f(x)}\le2M\cdot\frac14=\frac M2$.
-Hence $M\le\frac M2$, $M=0$: $f=0$ on $J$.
+As for $f'=f$, we show that $f$ vanishes near each of its zeros, and then go from
+$0$ to all of $\R$ in steps of a fixed length.
 
-\emph{Step 2: spread.} By Step~1 with $a=0$, $f=0$ on $[-\frac14,\frac14]$;
-if $f=0$ on $[-\frac k4,\frac k4]$, Step~1 at $\pm\frac k4$ gives $f=0$ on
-$[-\frac{k+1}4,\frac{k+1}4]$. By induction $f=0$ on $\R$.
+\emph{Step 1: near a zero.} Suppose $f(a)=0$, and let
+$J=[a-\frac14,a+\frac14]$. The function $\abs f$ is continuous, so
+$M=\max_J\abs f$ exists (Theorem~\ref*{book-continuity:thm:evt}).
+
+For $x\in J$, $x\ne a$, the mean value theorem gives $\xi$ strictly between $a$
+and $x$, hence in $J$, with
+\[
+  f(x)=f(x)-f(a)=f'(\xi)(x-a)=2f(\xi)(x-a).
+\]
+So $\abs{f(x)}\le2M\cdot\frac14=\frac M2$, and this holds for $x=a$ too. Hence the
+maximum satisfies $M\le\frac M2$, and as $M\ge0$, $M=0$: $f=0$ on $J$.
+
+\emph{Step 2: from $0$ to $\R$.} We show by induction on $k\in\N$ that $f=0$ on
+$[-\frac k4,\frac k4]$. For $k=1$ this is Step~1 with $a=0$.
+
+If $f=0$ on $[-\frac k4,\frac k4]$, then $f(\frac k4)=f(-\frac k4)=0$. Step~1
+with $a=\frac k4$ and with $a=-\frac k4$ gives $f=0$ on
+$[\frac{k-1}4,\frac{k+1}4]$ and on $[-\frac{k+1}4,-\frac{k-1}4]$. Together with
+$[-\frac k4,\frac k4]$ these intervals cover $[-\frac{k+1}4,\frac{k+1}4]$, which
+proves the statement for $k+1$.
+
+Every $x\in\R$ lies in $[-\frac k4,\frac k4]$ for some $k\in\N$; hence $f=0$.

@@ -5,13 +5,17 @@
 \chaptersubtitle{Rates of change, the mean value theorem and Taylor's formula}
 
 \begin{chapterintro}
-The derivative $f'(c)$ is the slope of the best affine approximation of $f$
-near $c$. Its definition is a limit, and the rules of calculus (product,
-quotient, chain, inverse) follow from the limit laws. The central theorem of
-the chapter is the mean value theorem: it converts information about $f'$
-(sign, size) into information about $f$ (monotonicity, Lipschitz bounds).
-Cauchy's version of it gives l'H\^opital's rule, and Taylor's formula with
-remainder extends it to higher derivatives. The chapter ends with convex
+Near a point $c$, the graph of a differentiable function looks like a line; the
+derivative $f'(c)$ is the slope of this line. The definition of $f'(c)$ is a
+limit, and the rules of calculus (product, quotient, chain, inverse) follow from
+the limit laws.
+
+The central theorem of the chapter is the mean value theorem: it converts
+information about $f'$ (sign, size) into information about $f$ (monotonicity,
+Lipschitz bounds). Cauchy's version of it gives l'H\^opital's rule, and Taylor's
+formula with remainder extends it to higher derivatives.
+
+The chapter ends with convex
 functions, for which every zero of the derivative is a minimum: this is what
 makes them important in optimisation.
 
@@ -25,8 +29,11 @@ You will learn:
   \item l'H\^opital's rule and Taylor's theorem with Lagrange remainder;
   \item convex functions and their characterisation by derivatives.
 \end{itemize}
-\prerequisites{\cref{ch:continuity}: functional limits, continuity, the
-extreme value and intermediate value theorems.}
+\prerequisites{\cref{ch:continuity} (functional limits, continuity, the
+extreme value and intermediate value theorems), \cref{ch:sequences} (limits
+preserve weak inequalities) and \cref{ch:real-numbers} (rational powers, finite
+geometric sums); \cref{ch:series} for the descent lemma,
+\cref{derivative:exr:descent}, and for the figure of the Taylor polynomials.}
 \end{chapterintro}
 
 % =====================================================================
@@ -37,26 +44,33 @@ extreme value and intermediate value theorems.}
 Throughout, $I$ is an interval containing more than one point, and
 $f\colon I\to\R$.
 
+How fast does $f(x)$ change when $x$ passes through $c$? Between $c$ and another
+point $x$, the average rate of change is the change of the value divided by the
+change of the variable, $\frac{f(x)-f(c)}{x-c}$. For $f(x)=x^2$ and $c=1$,
+\[
+  \frac{1.1^2-1}{1.1-1}=\frac{0.21}{0.1}=2.1,\qquad
+  \frac{1.01^2-1}{1.01-1}=\frac{0.0201}{0.01}=2.01 .
+\]
+These numbers approach $2$ as $x$ approaches $1$. The derivative is this limit.
+
 \begin{definition}[Derivative]
 \label{derivative:def:derivative}
-$f$ is \emph{differentiable at} $c\in I$ if the limit
+The function $f$ is \emph{differentiable at} $c\in I$ if the limit
 \[
   f'(c)=\lim_{x\to c}\frac{f(x)-f(c)}{x-c}
 \]
-exists (as a real number). At an endpoint of $I$ this is a one-sided limit. $f$
-is \emph{differentiable on} $I$ if it is differentiable at every point, and
-then $f'\colon I\to\R$ is its \emph{derivative}.
+exists (as a real number). At an endpoint of $I$ this is a one-sided limit.
+
+The function $f$ is \emph{differentiable on} $I$ if it is differentiable at
+every point of $I$, and then $f'\colon I\to\R$ is its \emph{derivative}.
 \end{definition}
 
-% this paragraph and the figure it describes stay on one page
-\needspace{31\baselineskip}
-The quotient $\frac{f(x)-f(c)}{x-c}$ is a function of $x\in I\setminus\{c\}$,
-and $c$ is a limit point of $I\setminus\{c\}$ because $I$ is an interval with
-more than one point; so the limit makes sense
-(\cref{continuity:def:limit}). The quotient is the slope of the secant
-through $(c,f(c))$ and $(x,f(x))$; the derivative is the limiting slope, that
-of the tangent (\cref{derivative:fig:tangent}). Writing $x=c+h$, the same
-limit reads
+The quotient $\frac{f(x)-f(c)}{x-c}$, called the \emph{difference quotient} of
+$f$ at $c$, is a function of $x\in I\setminus\{c\}$. The point $c$ is a limit
+point of $I\setminus\{c\}$, because $I$ is an interval with more than one point;
+so the limit makes sense (\cref{continuity:def:limit}).
+
+Writing $x=c+h$, the same limit reads
 \[
   f'(c)=\lim_{h\to0}\frac{f(c+h)-f(c)}h,
 \]
@@ -67,6 +81,13 @@ used.
 The limit only involves the values of $f$ near $c$: if $\tilde f=f$ on
 $I\cap(c-r,c+r)$ for some $r>0$, then $\tilde f$ is differentiable at $c$ if
 and only if $f$ is, with the same derivative.
+
+% this paragraph and the figure it describes stay on one page
+\needspace{19\baselineskip}
+The difference quotient is the slope of the secant, the line through $(c,f(c))$
+and $(x,f(x))$. The derivative is the limit of these slopes. The \emph{tangent}
+to the graph at $(c,f(c))$ is the line through this point with slope $f'(c)$
+(\cref{derivative:fig:tangent}).
 
 \begin{figure}[H]
 \centering
@@ -98,30 +119,49 @@ $x\to c$; their slopes tend to $f'(c)$.}
 
 \begin{example}[Powers and the absolute value]
 \label{derivative:ex:powers}
-(i) Let $n\in\N$ and $f(x)=x^n$. Multiplying out (the sum telescopes),
+(i) \emph{Powers.} Let $n\in\N$ and $f(x)=x^n$. By
+\cref{real-numbers:lem:power-differences}(i),
 \[
-  (x-c)\bigl(x^{n-1}+x^{n-2}c+\dots+xc^{n-2}+c^{n-1}\bigr)=x^n-c^n .
+  x^n-c^n=(x-c)\bigl(x^{n-1}+x^{n-2}c+\dots+xc^{n-2}+c^{n-1}\bigr);
 \]
-So for $x\ne c$ the difference quotient is
-$\frac{x^n-c^n}{x-c}=x^{n-1}+x^{n-2}c+\dots+c^{n-1}$, a polynomial in $x$. It
-is continuous (\cref{continuity:ex:continuous}), so as $x\to c$ each of its
-$n$ terms $x^{n-1-k}c^k$ tends to $c^{n-1-k}c^k=c^{n-1}$, and the quotient
-tends to $nc^{n-1}$. Hence $f'(c)=nc^{n-1}$ for every $c\in\R$. We write this
-$(x^n)'=nx^{n-1}$: here and below, $(\dots)'$ around an expression in $x$ is
-the derivative of the function of $x$ that the expression defines.
+for $n=3$ this is $x^3-c^3=(x-c)(x^2+xc+c^2)$. So for $x\ne c$ the difference
+quotient is
+\[
+  \frac{x^n-c^n}{x-c}=x^{n-1}+x^{n-2}c+\dots+xc^{n-2}+c^{n-1}.
+\]
+The right-hand side is a polynomial in $x$, hence continuous
+(\cref{continuity:ex:continuous}). It has $n$ terms $x^{n-1-k}c^k$,
+$k=0,\dots,n-1$, and as $x\to c$ each of them tends to
+$c^{n-1-k}c^k=c^{n-1}$. Hence $f'(c)=nc^{n-1}$ for every $c\in\R$.
 
-(ii) The function $x\mapsto\abs x$ is not differentiable at $0$: the quotient
+We write this $(x^n)'=nx^{n-1}$: here and below, $(\dots)'$ around an expression
+in $x$ is the derivative of the function of $x$ that the expression defines.
+
+(ii) \emph{The absolute value.} The function $x\mapsto\abs x$ is not
+differentiable at $0$: the quotient
 $\frac{\abs x-\abs0}{x-0}=\frac{\abs x}x$ is $1$ for $x>0$ and $-1$ for
 $x<0$. Its right-hand limit at $0$ is $1$ and its left-hand limit is $-1$, so
 it has no limit at $0$ (\cref{continuity:lem:two-sided}; see also
-\cref{continuity:ex:sign}). At a point $c>0$ the function is differentiable,
-with derivative $1$, because $\abs x=x$ for $x$ near $c$; at $c<0$ its
-derivative is $-1$.
+\cref{continuity:ex:sign}).
 
-(iii) For an affine function $f(x)=kx+m$, the quotient
-$\frac{(kx+m)-(kc+m)}{x-c}=k$ does not depend on $x$, so $f'(c)=k$. In
-particular a constant function has derivative $0$.
+At a point $c>0$ the function is differentiable, with derivative $1$, because
+$\abs x=x$ for $x$ near $c$; at $c<0$ its derivative is $-1$, because
+$\abs x=-x$ for $x$ near $c$.
+
+(iii) \emph{Affine functions.} A function of the form $f(x)=kx+m$, with
+$k,m\in\R$, is called \emph{affine}; its graph is a line of slope $k$. The
+quotient
+\[
+  \frac{(kx+m)-(kc+m)}{x-c}=\frac{k(x-c)}{x-c}=k
+\]
+does not depend on $x$, so $f'(c)=k$. In particular a constant function has
+derivative $0$.
 \end{example}
+
+A quotient whose denominator tends to $0$ is awkward in proofs, since $x=c$ must
+always be excluded. The next lemma says the same thing as the definition with a
+product instead of a quotient. The proofs of the chain rule and of the rule for
+inverse functions rest on it.
 
 \begin{lemma}[Carath\'eodory's characterisation]
 \label{derivative:lem:caratheodory}
@@ -133,6 +173,9 @@ continuous at $c$, with
 \]
 In that case $f'(c)=\varphi(c)$.
 \end{lemma}
+
+For $f(x)=x^2$ and $c=1$, $x^2-1=(x+1)(x-1)$: here $\varphi(x)=x+1$, and
+$f'(1)=\varphi(1)=2$.
 
 \begin{proof}
 \emph{($\Rightarrow$)} Suppose $f'(c)$ exists. Define
@@ -154,9 +197,12 @@ limit at $c$: $f$ is differentiable at $c$ and $f'(c)=\varphi(c)$.
 \begin{intuition}
 For $x\ne c$, $\varphi(x)$ is the slope of the secant through $(c,f(c))$ and
 $(x,f(x))$, and $\varphi(c)$ is the slope of the tangent: differentiability
-says that the secant slopes join continuously onto the tangent slope. The
-gain is an equation without a quotient, valid at $x=c$ too. With
-$r(x)=\varphi(x)-\varphi(c)$ the equation reads
+says that the secant slopes join continuously onto the tangent slope. For
+$x\mapsto\abs x$ and $c=0$ the secant slopes are $1$ on the right and $-1$ on
+the left, and no value $\varphi(0)$ joins them continuously.
+
+Put $r(x)=\varphi(x)-\varphi(c)$. Then $\varphi(x)=f'(c)+r(x)$, and the equation
+of the lemma reads
 \[
   f(x)=f(c)+f'(c)(x-c)+r(x)(x-c),\qquad r(x)\to0\text{ as }x\to c:
 \]
@@ -185,7 +231,8 @@ differentiability, not sufficient.
 \end{pitfall}
 
 Among all affine functions, the tangent is the one that approximates $f$ best
-near $c$, in the following precise sense.
+near $c$. The precise sense is this: any other affine function is beaten at all
+points close enough to $c$; how close depends on the other function.
 
 \begin{proposition}[The tangent is the best affine approximation]
 \label{derivative:prop:best-affine}
@@ -200,11 +247,13 @@ such that
 
 \begin{proof}
 \emph{Case 1: $A(c)\ne f(c)$.} The functions $f$, $T$ and $A$ are continuous
-at $c$. So, as $x\to c$, $\abs{f(x)-T(x)}\to0$, whereas
-$\abs{f(x)-A(x)}\to\abs{f(c)-A(c)}>0$. Hence the difference
-$\abs{f(x)-A(x)}-\abs{f(x)-T(x)}$, which is continuous at $c$ and positive at
-$c$, is positive for all $x\in I$ close enough to $c$
-(\eqref{continuity:eq:local-sign} with $L=0$).
+at $c$, hence so is
+\[
+  d(x)=\abs{f(x)-A(x)}-\abs{f(x)-T(x)} .
+\]
+Since $T(c)=f(c)$, $d(c)=\abs{f(c)-A(c)}-0>0$. Therefore, by
+\cref{continuity:prop:local-sign} with $L=0$, there is $\delta>0$ with $d(x)>0$
+for all $x\in I$ with $\abs{x-c}<\delta$, which is the claim.
 
 \emph{Case 2: $A(c)=f(c)$.} Then $A(x)=f(c)+k(x-c)$ for some $k\in\R$, and
 $k\ne f'(c)$ because $A\ne T$. For $x\ne c$ in $I$, as $x\to c$,
@@ -213,17 +262,24 @@ $k\ne f'(c)$ because $A\ne T$. For $x\ne c$ in $I$, as $x\to c$,
   &=\Bigl|\frac{f(x)-f(c)}{x-c}-f'(c)\Bigr|\to0,\\
   \frac{\abs{f(x)-A(x)}}{\abs{x-c}}
   &=\Bigl|\frac{f(x)-f(c)}{x-c}-k\Bigr|\to\abs{f'(c)-k}.
-\end{align*} Let $\eta=\frac12\abs{f'(c)-k}>0$. By the definition of a limit
-there is $\delta>0$ such that, for all $x\in I$ with $0<\abs{x-c}<\delta$, the
-first quotient is $<\eta$ and the second is $>2\eta-\eta=\eta$. Multiplying by
-$\abs{x-c}>0$ gives
-$\abs{f(x)-T(x)}<\eta\abs{x-c}<\abs{f(x)-A(x)}$.
+\end{align*}
+Let $\eta=\frac12\abs{f'(c)-k}>0$; the second limit is $2\eta$. By the
+definition of a limit, used for both quotients (take the smaller of the two
+$\delta$), there is $\delta>0$ such that, for all $x\in I$ with
+$0<\abs{x-c}<\delta$, the first quotient is $<\eta$ and the second is
+$>2\eta-\eta=\eta$. Multiplying by $\abs{x-c}>0$ gives
+\[
+  \abs{f(x)-T(x)}<\eta\abs{x-c}<\abs{f(x)-A(x)}.\qedhere
+\]
 \end{proof}
 
 For example, let $f(x)=x^2$, $c=1$ and $T(x)=1+2(x-1)=2x-1$. The error of the
 tangent is $\abs{x^2-(2x-1)}=(x-1)^2$. For the affine function $A(x)=x$, of
 slope $1$ through the same point, the error is $\abs{x^2-x}=\abs x\abs{x-1}$.
 At $x=1.1$ the two errors are $0.01$ and $0.11$.
+
+In practice derivatives are seldom computed from the definition: the next rules
+reduce them to those of simpler functions.
 
 \begin{theorem}[Differentiation rules]
 \label{derivative:thm:rules}
@@ -256,7 +312,7 @@ Dividing by $x-c$,
   \frac{f(x)g(x)-f(c)g(c)}{x-c}=f(x)\,\frac{g(x)-g(c)}{x-c}
   +g(c)\,\frac{f(x)-f(c)}{x-c}.
 \]
-As $x\to c$, $f(x)\to f(c)$ because $f$ is continuous at $c$
+As $x\to c$, we have $f(x)\to f(c)$ because $f$ is continuous at $c$
 (\cref{derivative:cor:continuous}), and the two quotients tend to $g'(c)$ and
 $f'(c)$. So the limit is $f(c)g'(c)+g(c)f'(c)$
 (\cref{continuity:cor:algebra}).
@@ -271,18 +327,31 @@ the interval $I\cap(c-\delta,c+\delta)$, which contains more than one point.
 \[
   \frac{\frac1{g(x)}-\frac1{g(c)}}{x-c}
   =\frac{g(c)-g(x)}{g(x)g(c)(x-c)}
-  =-\frac{g(x)-g(c)}{x-c}\cdot\frac1{g(x)g(c)}
-  \longrightarrow-\frac{g'(c)}{g(c)^2}\qquad(x\to c),
+  =-\frac{g(x)-g(c)}{x-c}\cdot\frac1{g(x)g(c)} .
 \]
-because $g(x)\to g(c)\ne0$. So $\bigl(\frac1g\bigr)'(c)=-\frac{g'(c)}{g(c)^2}$.
+As $x\to c$, the first factor tends to $g'(c)$, and
+$\frac1{g(x)g(c)}\to\frac1{g(c)^2}$ because $g(x)\to g(c)\ne0$. So
+$\bigl(\frac1g\bigr)'(c)=-\frac{g'(c)}{g(c)^2}$.
 
-\emph{Step 3: the quotient.} Since $\frac fg=f\cdot\frac1g$, the product rule
-(ii) gives
+\emph{Step 3: the quotient.} On this interval $\frac fg=f\cdot\frac1g$, so the
+product rule (ii) gives
 \[
   \Bigl(\frac fg\Bigr)'(c)=f'(c)\,\frac1{g(c)}+f(c)\Bigl(-\frac{g'(c)}{g(c)^2}\Bigr)
   =\frac{f'(c)g(c)-f(c)g'(c)}{g(c)^2}.\qedhere
 \]
 \end{proof}
+
+For example, $(x^3-2x+4)'=3x^2-2$ for every $x\in\R$ by (i), and by (iii), with
+$f(x)=x$ and $g(x)=x^2+1$, which has no zero,
+\[
+  \Bigl(\frac x{x^2+1}\Bigr)'=\frac{1\cdot(x^2+1)-x\cdot2x}{(x^2+1)^2}
+  =\frac{1-x^2}{(x^2+1)^2}.
+\]
+
+For the composition of two functions, the rates of change multiply. If near $c$
+the value $f(x)$ changes twice as fast as $x$, and near $f(c)$ the value $g(y)$
+changes three times as fast as $y$, then $g(f(x))$ changes six times as fast as
+$x$.
 
 \begin{theorem}[Chain rule]
 \label{derivative:thm:chain}
@@ -293,28 +362,41 @@ $(g\circ f)'(c)=g'(f(c))\,f'(c)$.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: factor both.} By \cref{derivative:lem:caratheodory},
-$f(x)-f(c)=\varphi(x)(x-c)$ with $\varphi$ continuous at $c$,
-$\varphi(c)=f'(c)$, and
-$g(y)-g(f(c))=\psi(y)(y-f(c))$ with $\psi$ continuous at $f(c)$,
-$\psi(f(c))=g'(f(c))$.
+We factor $g(f(x))-g(f(c))$ as in Carath\'eodory's lemma.
 
-\emph{Step 2: substitute $y=f(x)$.}
-$g(f(x))-g(f(c))=\psi(f(x))\,\varphi(x)\,(x-c)$.
+\emph{Step 1: factor both.} By \cref{derivative:lem:caratheodory}, for all
+$x\in I$ and all $y\in J$,
+\begin{align*}
+  f(x)-f(c)&=\varphi(x)(x-c),
+  &&\varphi\text{ continuous at }c,\ \varphi(c)=f'(c);\\
+  g(y)-g(f(c))&=\psi(y)\bigl(y-f(c)\bigr),
+  &&\psi\text{ continuous at }f(c),\ \psi(f(c))=g'(f(c)).
+\end{align*}
 
-\emph{Step 3: continuity of the factor.} $\psi\circ f$ is continuous at $c$
-(\cref{continuity:prop:operations}, since $f$ is continuous at $c$), so
-$(\psi\circ f)\cdot\varphi$ is continuous at $c$, with value $g'(f(c))f'(c)$. By
-\cref{derivative:lem:caratheodory}, this is $(g\circ f)'(c)$.
+\emph{Step 2: substitute $y=f(x)$.} For every $x\in I$, $f(x)\in J$, so
+\[
+  g(f(x))-g(f(c))=\psi(f(x))\bigl(f(x)-f(c)\bigr)
+  =\psi(f(x))\,\varphi(x)\,(x-c).
+\]
+
+\emph{Step 3: continuity of the factor.} The function $f$ is continuous at $c$
+(\cref{derivative:cor:continuous}) and $\psi$ is continuous at $f(c)$, so
+$\psi\circ f$ is continuous at $c$ (\cref{continuity:prop:operations}). Hence
+$x\mapsto\psi(f(x))\,\varphi(x)$ is continuous at $c$, with value
+$\psi(f(c))\,\varphi(c)=g'(f(c))\,f'(c)$. Therefore, by
+\cref{derivative:lem:caratheodory}, $g\circ f$ is differentiable at $c$ and
+$(g\circ f)'(c)=g'(f(c))\,f'(c)$.
 \end{proof}
 
 \begin{pitfall}
 The tempting proof multiplies and divides by $f(x)-f(c)$:
-$\frac{g(f(x))-g(f(c))}{x-c}=\frac{g(f(x))-g(f(c))}{f(x)-f(c)}\cdot\frac{f(x)-f(c)}{x-c}$. It
-fails when $f(x)=f(c)$ for $x$ arbitrarily close to $c$: the first quotient
-is then not defined at those $x$. This happens, for example, when $f$ is
-constant near $c$. Carath\'eodory's factorisation never divides, which is why
-it works.
+\[
+  \frac{g(f(x))-g(f(c))}{x-c}
+  =\frac{g(f(x))-g(f(c))}{f(x)-f(c)}\cdot\frac{f(x)-f(c)}{x-c}.
+\]
+This fails when $f(x)=f(c)$ for $x$ arbitrarily close to $c$, for example when
+$f$ is constant near $c$: the first quotient on the right is then not defined at
+those $x$. Carath\'eodory's factorisation never divides, which is why it works.
 \end{pitfall}
 
 For example, $h(x)=(x^2+1)^5$ is $g\circ f$ with $f(x)=x^2+1$ and $g(y)=y^5$.
@@ -360,6 +442,9 @@ $f'(c)=2.4$ and $(f^{-1})'(d)=\frac1{2.4}=\frac5{12}$.}
 \end{figure}
 
 \begin{proof}
+We factor $f$ as in Carath\'eodory's lemma, and solve the equation for the other
+difference.
+
 \emph{Step 1: factor $f$.} Write $f(x)-f(c)=\varphi(x)(x-c)$ as in
 \cref{derivative:lem:caratheodory}, with $\varphi$ continuous at $c$ and
 $\varphi(c)=f'(c)\ne0$. For $x\ne c$, $f(x)\ne f(c)$ (strict monotonicity),
@@ -386,6 +471,13 @@ $\frac1{\varphi(c)}=\frac1{f'(c)}$. Therefore, by
 differentiable at $d$ and $g'(d)=\frac1{f'(c)}$.
 \end{proof}
 
+Since $c=f^{-1}(d)$, the formula can be written with $d$ only:
+\[
+  (f^{-1})'(d)=\frac1{f'\bigl(f^{-1}(d)\bigr)} .
+\]
+For $f(x)=x^2$ on $[0,\infty)$ and $d>0$, $f^{-1}(d)=\sqrt d$ and $f'(x)=2x$, so
+the square root has the derivative $\frac1{2\sqrt d}$ at $d$.
+
 \begin{pitfall}
 The hypothesis $f'(c)\ne0$ cannot be dropped. The function $f(x)=x^3$ is
 continuous and strictly increasing on $\R$, with $f'(0)=0$. Its inverse is
@@ -395,7 +487,9 @@ not differentiable at $0$: for $y>0$,
   \frac{g(y)-g(0)}{y-0}=\frac{y^{1/3}}y=y^{-2/3},
 \]
 which is larger than any given $M>0$ as soon as $0<y<M^{-3/2}$; so the
-quotient has no finite limit at $0$. In the picture, the tangent to the graph
+quotient has no finite limit at $0$.
+
+In the picture, the tangent to the graph
 of $f$ at $0$ is horizontal, and its mirror image is vertical.
 \end{pitfall}
 
@@ -407,9 +501,13 @@ with $(x^r)'=rx^{r-1}$.
 
 \begin{proof}
 \emph{Step 1: integers.} For $n\in\N$, $(x^n)'=nx^{n-1}$
-(\cref{derivative:ex:powers}(i)); the quotient rule gives
-$(x^{-n})'=\frac{-nx^{n-1}}{x^{2n}}=-nx^{-n-1}$; and for $r=0$ the function is
-constant, with derivative $0$. So $(x^p)'=px^{p-1}$ for all $p\in\Z$.
+(\cref{derivative:ex:powers}(i)), and the quotient rule gives
+\[
+  (x^{-n})'=\Bigl(\frac1{x^n}\Bigr)'=\frac{0\cdot x^n-1\cdot nx^{n-1}}{x^{2n}}
+  =-nx^{(n-1)-2n}=-nx^{-n-1}.
+\]
+For $r=0$ the function is constant, with derivative $0$. So $(x^p)'=px^{p-1}$
+for all $p\in\Z$.
 
 \emph{Step 2: $q$-th roots.} For $q\in\N$, $t\mapsto t^q$ is continuous and
 strictly increasing on $(0,\infty)$, with derivative $qt^{q-1}\ne0$; its
@@ -421,18 +519,30 @@ $c=x^{1/q}$ and $d=x$, and the laws of rational powers
   =\frac1q\,x^{\frac1q-1}.
 \]
 
-\emph{Step 3: $x^{p/q}=(x^{1/q})^p$.} By the chain rule
-(\cref{derivative:thm:chain}) and \cref{real-numbers:prop:rational-powers},
+\emph{Step 3: $r=\frac pq$ with $p\in\Z$, $q\in\N$.} Since
+$x^{p/q}=(x^{1/q})^p$, the chain rule (\cref{derivative:thm:chain}), Steps~1
+and~2 and \cref{real-numbers:prop:rational-powers} give
 \[
   (x^{p/q})'=p\,(x^{1/q})^{p-1}\cdot\frac1qx^{\frac1q-1}
   =\frac pq\,x^{\frac{p-1}q+\frac1q-1}=\frac pq\,x^{\frac pq-1}.\qedhere
 \]
 \end{proof}
 
+For instance, on $(0,\infty)$,
+\[
+  (\sqrt x)'=\tfrac12x^{-1/2}=\frac1{2\sqrt x},\qquad
+  \bigl(x^{5/3}\bigr)'=\tfrac53x^{2/3},\qquad
+  \Bigl(\frac1{\sqrt x}\Bigr)'=-\tfrac12x^{-3/2}=-\frac1{2x\sqrt x}.
+\]
+
 % =====================================================================
 \section{The mean value theorem}
 \label{derivative:sec:mvt}
 % =====================================================================
+
+What does the derivative say about the function itself? The first answer
+concerns the largest and the smallest value of $f$: where they are attained, the
+tangent is horizontal, except in a few cases that we shall list.
 
 \begin{theorem}[Interior extremum theorem (Fermat)]
 \label{derivative:thm:fermat}
@@ -442,10 +552,11 @@ is differentiable at $c$, then $f'(c)=0$.
 
 \begin{proof}
 Say $f(c)$ is a maximum: $f(x)\le f(c)$ for all $x\in I$ (for a minimum,
-apply this case to $-f$). As $c$ is an interior point, $I$ contains points on
-both sides of $c$; so both one-sided limits of the difference quotient at
-$c$ make sense, and both are equal to $f'(c)$
-(\cref{continuity:lem:two-sided}).
+apply this case to $-f$, whose derivative at $c$ is $-f'(c)$). As $c$ is an
+interior point, $I$ contains points as close to $c$ as we please on both sides
+of $c$; so both one-sided limits of the difference quotient at $c$ make sense,
+and both are equal to $f'(c)$ (\cref{continuity:lem:two-sided}). The limit from
+the right cannot be positive, and the limit from the left cannot be negative.
 
 \emph{From the right.} For $x>c$ in $I$, the numerator $f(x)-f(c)$ is $\le0$
 and the denominator $x-c$ is $>0$, so
@@ -487,29 +598,22 @@ of this interval. The derivative at $c$ of the restriction of $f$ to this
 interval is $f'(c)$; therefore, by \cref{derivative:thm:fermat}, $f'(c)=0$.
 \end{proof}
 
-\begin{theorem}[Rolle's theorem]
-\label{derivative:thm:rolle}
-Let $a<b$, and let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$,
-with $f(a)=f(b)$. Then $f'(c)=0$ for some $c\in(a,b)$.
-\end{theorem}
+A continuous function $f$ on $[a,b]$ has a maximum and a minimum
+(\cref{continuity:thm:evt}). By \cref{derivative:thm:fermat} it can only attain
+them at a zero of $f'$ in $(a,b)$, at an endpoint, or at a point where $f'$ does
+not exist: these are the points whose values must be compared.
 
-\begin{proof}
-By the extreme value theorem (\cref{continuity:thm:evt}), $f$ attains a
-maximum $f(x^*)$ and a minimum $f(x_*)$ on $[a,b]$.
-
-\emph{Case 1: both $x^*$ and $x_*$ are endpoints.} Since $f(a)=f(b)$, the
-maximum and the minimum are both equal to $f(a)$. Then
-$f(a)\le f(x)\le f(a)$ for all $x$: the function $f$ is constant, and
-$f'(c)=0$ for every $c\in(a,b)$ (\cref{derivative:ex:powers}(iii)).
-
-\emph{Case 2: one of $x^*$, $x_*$ lies in $(a,b)$.} Call it $c$. Then $f$
-has a maximum or a minimum on $[a,b]$ at the interior point $c$, and $f$ is
-differentiable at $c$; therefore, by \cref{derivative:thm:fermat},
-$f'(c)=0$.
-\end{proof}
+For example, let $f(x)=x^3-3x$ on $[0,2]$. The derivative $f'(x)=3x^2-3$ exists
+everywhere, and its only zero in $(0,2)$ is $1$. The values to compare are
+$f(0)=0$, $f(1)=-2$ and $f(2)=8-6=2$. So the minimum is $-2$, at $1$, and the
+maximum is $2$, at the endpoint $2$, where $f'(2)=9\ne0$.
 
 % the figure and the start of the warnings that cite it stay on one page
-\needspace{19\baselineskip}
+\needspace{23\baselineskip}
+Each hypothesis is needed, and the converse is false.
+\Cref{derivative:fig:fermat} shows two of the situations explained in the box
+after it.
+
 \begin{figure}[H]
 \noindent
 \begin{tikzpicture}[scale=2.6]
@@ -554,26 +658,57 @@ Three warnings about the interior extremum theorem,
   \item \emph{Differentiable.} An extremum can occur where $f$ is not
         differentiable: $x\mapsto\abs x$ has its minimum at $0$.
 \end{itemize}
-So a continuous function $f$ on $[a,b]$, which has a maximum and a minimum
-(\cref{continuity:thm:evt}), can only attain them at a zero of $f'$ in $(a,b)$,
-at an endpoint, or at a point where $f'$ does not exist: these are the points
-whose values must be compared.
 \end{pitfall}
+
+The next theorem concerns a function with the same value at both ends. A function
+that comes back to its starting value must turn around somewhere, or be
+constant; in both cases there is a horizontal tangent.
+
+\begin{theorem}[Rolle's theorem]
+\label{derivative:thm:rolle}
+Let $a<b$, and let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$,
+with $f(a)=f(b)$. Then $f'(c)=0$ for some $c\in(a,b)$.
+\end{theorem}
+
+\begin{proof}
+By the extreme value theorem (\cref{continuity:thm:evt}), $f$ attains a
+maximum $f(x^*)$ and a minimum $f(x_*)$ on $[a,b]$.
+
+\emph{Case 1: both $x^*$ and $x_*$ are endpoints.} Since $f(a)=f(b)$, the
+maximum and the minimum are both equal to $f(a)$. Then
+$f(a)\le f(x)\le f(a)$ for all $x$: the function $f$ is constant, and
+$f'(c)=0$ for every $c\in(a,b)$ (\cref{derivative:ex:powers}(iii)).
+
+\emph{Case 2: one of $x^*$, $x_*$ lies in $(a,b)$.} Call it $c$. Then $f$
+has a maximum or a minimum on $[a,b]$ at the interior point $c$, and $f$ is
+differentiable at $c$; therefore, by \cref{derivative:thm:fermat},
+$f'(c)=0$.
+\end{proof}
 
 \begin{pitfall}
 Each hypothesis of Rolle's theorem, \cref{derivative:thm:rolle}, is used.
-\emph{Differentiable on all of $(a,b)$:}
-$f(x)=\abs x$ on $[-1,1]$ is continuous with $f(-1)=f(1)$, but $f'(x)=\pm1$
-for $x\ne0$; the minimum is at $0$, the one point where $f$ is not
-differentiable. \emph{Continuous on $[a,b]$:} let $f(x)=x$ for $0\le x<1$
-and $f(1)=0$; then $f(0)=f(1)$ and $f'=1$ on $(0,1)$, with no zero. Here
-$f$ is not continuous at the endpoint $1$, and it has no maximum.
-\emph{Equal values at the ends:} $f(x)=x$ on $[0,1]$ has $f'=1$ everywhere.
-Differentiability at the endpoints, however, is not required: the function
+\begin{itemize}
+  \item \emph{Differentiable on all of $(a,b)$.} The function $f(x)=\abs x$ on
+        $[-1,1]$ is continuous with $f(-1)=f(1)$, but $f'(x)=\pm1$ for $x\ne0$.
+        The minimum is at $0$, the one point where $f$ is not differentiable.
+  \item \emph{Continuous on $[a,b]$.} Let $f(x)=x$ for $0\le x<1$ and $f(1)=0$.
+        Then $f(0)=f(1)$ and $f'=1$ on $(0,1)$, with no zero. Here $f$ is not
+        continuous at the endpoint $1$, and it has no maximum.
+  \item \emph{Equal values at the ends.} The function $f(x)=x$ on $[0,1]$ has
+        $f'=1$ everywhere.
+\end{itemize}
+Differentiability at the endpoints, however, is not required. The function
 $x\mapsto\sqrt{1-x^2}$ on $[-1,1]$ satisfies the hypotheses, and it is not
-differentiable at $1$, since
-$\frac{\sqrt{1-x^2}-0}{x-1}=-\sqrt{\frac{1+x}{1-x}}\to-\infty$ as $x\to1^-$.
+differentiable at $1$: for $0<x<1$, with $1-x^2=(1-x)(1+x)$,
+\[
+  \frac{\sqrt{1-x^2}-0}{x-1}=-\frac{\sqrt{1-x}\,\sqrt{1+x}}{1-x}
+  =-\sqrt{\frac{1+x}{1-x}}\longrightarrow-\infty\qquad(x\to1^-).
+\]
 \end{pitfall}
+
+When $f(a)$ and $f(b)$ are not equal, the chord from $(a,f(a))$ to $(b,f(b))$ is
+no longer horizontal, and Rolle's theorem becomes: somewhere the tangent is
+parallel to the chord.
 
 \begin{theorem}[Mean value theorem]
 \label{derivative:thm:mvt}
@@ -631,6 +766,10 @@ with $h'(x)=f'(x)-m$ (\cref{derivative:thm:rules,derivative:ex:powers}). By
 $f'(c)=m=\frac{f(b)-f(a)}{b-a}$.
 \end{proof}
 
+In terms of speed: a car that covers $150$ kilometres in $2$ hours has the average
+speed $75$ kilometres per hour, and at some moment its speed is exactly $75$
+(if its position is a differentiable function of time).
+
 The theorem is mostly used in the form
 \[
   f(b)-f(a)=f'(c)\,(b-a)\qquad\text{for some $c$ strictly between $a$ and
@@ -638,9 +777,12 @@ The theorem is mostly used in the form
 \]
 which also holds when $b<a$, for $f$ continuous on $[b,a]$ and differentiable
 on $(b,a)$ (exchange $a$ and $b$; both sides change sign).
+
 The theorem says that $c$ exists, not where it is. For $f(x)=x^2$ one can
 compute it: $\frac{b^2-a^2}{b-a}=a+b$ and $f'(c)=2c$, so $c=\frac{a+b}2$, the
 midpoint.
+
+Information about $f'$ now gives information about $f$.
 
 \begin{corollary}[Consequences of the mean value theorem]
 \label{derivative:cor:mvt}
@@ -674,6 +816,15 @@ $f'<0$ the inequalities are reversed.
 $\abs{f(y)-f(x)}=\abs{f'(\xi)}\abs{y-x}\le M\abs{y-x}$; for $x=y$ the
 inequality is $0\le0$.
 \end{proof}
+
+For example, let $f(x)=\sqrt{1+x}$ on $[0,\infty)$. By the chain rule and
+\cref{derivative:prop:rational-powers}, $f'(x)=\frac1{2\sqrt{1+x}}$, so
+$0<f'(x)\le\frac12$ for $x\ge0$. Hence $f$ is strictly increasing, and
+\[
+  \abs{\sqrt{1+x}-\sqrt{1+y}}\le\tfrac12\abs{x-y}\qquad\text{for all }x,y\ge0.
+\]
+For $x=0.2$ and $y=0$ this says $\sqrt{1.2}-1\le0.1$; in fact
+$\sqrt{1.2}=1.0954\dots$
 
 For the inequalities $\ge$ and $\le$, part (ii) has a converse.
 
@@ -711,6 +862,11 @@ is not constant. In the proof, the point $\xi$ between $x$ and $y$ must
 belong to the domain.
 \end{pitfall}
 
+The mean value theorem also shows that an equation between a function and its
+derivative can determine the function. The equation $f'=f$ is the one of the
+exponential function; the next proposition is what makes that function unique in
+\cref{ch:elementary}.
+
 \begin{proposition}[Uniqueness for $f'=f$]
 \label{derivative:prop:ode}
 Let $f\colon\R\to\R$ be differentiable with $f'=f$ and $f(0)=0$. Then
@@ -719,28 +875,49 @@ $f'=f$, $g'=g$ and $f(0)=g(0)$ are equal.
 \end{proposition}
 
 \begin{proof}
+The plan: Step 1 shows that $f$ vanishes on an interval of length $1$ around each
+of its zeros, and Step 2 goes from $0$ to all of $\R$ in steps of length
+$\frac12$.
+
 \emph{Step 1: near a zero.} Suppose $f(a)=0$ for some $a\in\R$; we show that
 $f=0$ on $J=[a-\frac12,a+\frac12]$. The function $\abs f$ is continuous on
 $J$ (\cref{derivative:cor:continuous}), so $M=\max_J\abs f$ exists
-(\cref{continuity:thm:evt}). Let $x\in J$, $x\ne a$. By the mean value
-theorem there is $\xi$ strictly between $a$ and $x$, hence in $J$, with
+(\cref{continuity:thm:evt}).
+
+Let $x\in J$, $x\ne a$. By the mean value theorem there is $\xi$ strictly
+between $a$ and $x$, hence in $J$, with
 \[
   f(x)=f(x)-f(a)=f'(\xi)(x-a)=f(\xi)(x-a).
 \]
 So $\abs{f(x)}=\abs{f(\xi)}\abs{x-a}\le M\cdot\frac12$. This also holds for
-$x=a$, where $f(a)=0$. Taking the maximum over $x\in J$ gives
-$M\le\frac M2$, that is, $\frac M2\le0$; as $M\ge0$, $M=0$. So $f=0$ on $J$.
+$x=a$, where $f(a)=0$.
 
-\emph{Step 2: spread.} By Step~1 with $a=0$, $f=0$ on $[-\frac12,\frac12]$. If
-$f=0$ on $[-\frac k2,\frac k2]$ for some $k\in\N$, then
+Thus $\abs f\le\frac M2$ on $J$. The maximum of $\abs f$ on $J$ is $M$, so
+$M\le\frac M2$, that is, $\frac M2\le0$. As $M\ge0$, $M=0$: $f=0$ on $J$.
+
+\emph{Step 2: from $0$ to $\R$.} We show by induction on $k\in\N$ that $f=0$ on
+$[-\frac k2,\frac k2]$. For $k=1$ this is Step~1 with $a=0$.
+
+Suppose that $f=0$ on $[-\frac k2,\frac k2]$. Then
 $f(\frac k2)=f(-\frac k2)=0$, and Step~1 with $a=\frac k2$ and with
-$a=-\frac k2$ gives $f=0$ on $[\frac{k-1}2,\frac{k+1}2]$ and on
-$[-\frac{k+1}2,-\frac{k-1}2]$, hence on $[-\frac{k+1}2,\frac{k+1}2]$. By
-induction $f=0$ on $[-\frac k2,\frac k2]$ for every $k$, that is, on $\R$.
+$a=-\frac k2$ gives
+\[
+  f=0\text{ on }\bigl[\tfrac{k-1}2,\tfrac{k+1}2\bigr]
+  \qquad\text{and on}\qquad
+  \bigl[-\tfrac{k+1}2,-\tfrac{k-1}2\bigr].
+\]
+Together with $[-\frac k2,\frac k2]$ these intervals cover
+$[-\frac{k+1}2,\frac{k+1}2]$, which proves the statement for $k+1$.
+
+Every $x\in\R$ lies in $[-\frac k2,\frac k2]$ for some $k\in\N$; hence $f=0$ on
+$\R$.
 
 \emph{Uniqueness.} The function $h=f-g$ satisfies $h'=f'-g'=f-g=h$ and
 $h(0)=0$, so $h=0$ by the first part: $f=g$.
 \end{proof}
+
+For l'H\^opital's rule we shall need a mean value theorem for two functions at
+once.
 
 \begin{theorem}[Cauchy's mean value theorem]
 \label{derivative:thm:cauchy-mvt}
@@ -752,7 +929,12 @@ $c\in(a,b)$,
 \end{theorem}
 
 \begin{proof}
-Let $h(x)=\bigl(f(b)-f(a)\bigr)g(x)-\bigl(g(b)-g(a)\bigr)f(x)$. Then
+We look for a function $h$ whose derivative is the difference of the two sides,
+and apply Rolle's theorem to $h$. Let
+\[
+  h(x)=\bigl(f(b)-f(a)\bigr)g(x)-\bigl(g(b)-g(a)\bigr)f(x).
+\]
+Then
 \begin{align*}
   h(a)&=f(b)g(a)-f(a)g(a)-g(b)f(a)+g(a)f(a)=f(b)g(a)-g(b)f(a),\\
   h(b)&=f(b)g(b)-f(a)g(b)-g(b)f(b)+g(a)f(b)=f(b)g(a)-g(b)f(a),
@@ -765,13 +947,24 @@ with
 \]
 \end{proof}
 
-For $g(x)=x$ this is the mean value theorem. Applying the mean value theorem
-to $f$ and to $g$ separately would give
+For $g(x)=x$ this is the mean value theorem. When $g(b)\ne g(a)$ and
+$g'(c)\ne0$ the equation reads
+\[
+  \frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(c)}{g'(c)},
+\]
+the form used for l'H\^opital's rule.
+
+Applying the mean value theorem to $f$ and to $g$ separately would give
 $f(b)-f(a)=f'(c_1)(b-a)$ and $g(b)-g(a)=g'(c_2)(b-a)$ with two points $c_1$,
-$c_2$ that may differ; the content of Cauchy's theorem is that \emph{one}
-point $c$ serves for both functions. When $g(b)\ne g(a)$ and $g'(c)\ne0$ it
-reads $\frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(c)}{g'(c)}$, the form used for
-l'H\^opital's rule.
+$c_2$ that may differ. The content of Cauchy's theorem is that \emph{one}
+point $c$ serves for both functions. For $f(x)=x^2$ and $g(x)=x^3$ on $[0,1]$,
+$2c_1=1$ and $3c_2^2=1$ give $c_1=\frac12$ and $c_2=\frac1{\sqrt3}\approx0.577$,
+while Cauchy's equation $1\cdot3c^2=1\cdot2c$ gives $c=\frac23$.
+
+The last theorem of this section concerns the values of a derivative. If $f'$ is
+continuous, the intermediate value theorem (\cref{continuity:thm:ivt}) says that
+$f'$ skips no value between two of its values. Darboux's theorem says that the
+same holds for every derivative, continuous or not.
 
 \begin{theorem}[Darboux's theorem]
 \label{derivative:thm:darboux}
@@ -782,19 +975,27 @@ between $f'(a)$ and $f'(b)$, then $f'(c)=\alpha$ for some $c\in(a,b)$.
 \begin{proof}
 Assume $f'(a)<\alpha<f'(b)$ (otherwise apply this case to $-f$ and
 $-\alpha$), and let $g(x)=f(x)-\alpha x$. Then $g$ is differentiable on
-$[a,b]$ with $g'(x)=f'(x)-\alpha$, so $g'(a)<0<g'(b)$.
+$[a,b]$ with $g'(x)=f'(x)-\alpha$, so $g'(a)<0<g'(b)$, and we look for a zero of
+$g'$. We find it at a point where $g$ is minimal: Steps~1 and~2 show that this
+point is not an endpoint, and Fermat's theorem does the rest.
 
 \emph{Step 1: the minimum of $g$ is not at $a$.} We have
 $\lim_{x\to a^+}\frac{g(x)-g(a)}{x-a}=g'(a)<0$. Taking $\eps=-g'(a)>0$ in the
-definition of this limit, there is $\delta>0$ such that
-$\frac{g(x)-g(a)}{x-a}<g'(a)+\eps=0$ for $a<x<a+\delta$. As $x-a>0$, this
-gives $g(x)<g(a)$ for these $x$: the value $g(a)$ is not the minimum of $g$.
+definition of this limit, there is $\delta>0$ (with $a+\delta\le b$) such that
+\[
+  \frac{g(x)-g(a)}{x-a}<g'(a)+\eps=0\qquad\text{for }a<x<a+\delta.
+\]
+As $x-a>0$, this gives $g(x)<g(a)$ for these $x$: the value $g(a)$ is not the
+minimum of $g$.
 
 \emph{Step 2: nor at $b$.} We have
 $\lim_{x\to b^-}\frac{g(x)-g(b)}{x-b}=g'(b)>0$. Taking $\eps=g'(b)$ in the
-definition of this limit, there is $\delta>0$ with
-$\frac{g(x)-g(b)}{x-b}>g'(b)-\eps=0$ for $b-\delta<x<b$. As $x-b<0$, this gives
-$g(x)<g(b)$ for these $x$.
+definition of this limit, there is $\delta>0$ (with $a\le b-\delta$) such that
+\[
+  \frac{g(x)-g(b)}{x-b}>g'(b)-\eps=0\qquad\text{for }b-\delta<x<b.
+\]
+As $x-b<0$, this gives $g(x)<g(b)$ for these $x$: the value $g(b)$ is not the
+minimum of $g$.
 
 \emph{Step 3: conclude.} The function $g$ is continuous on $[a,b]$
 (\cref{derivative:cor:continuous}), so it attains its minimum at some
@@ -803,15 +1004,12 @@ $c\ne b$; so $c$ is an interior point, and by \cref{derivative:thm:fermat},
 $g'(c)=0$, that is, $f'(c)=\alpha$.
 \end{proof}
 
-So a derivative, even a discontinuous one, does not skip values: between two
-of its values it takes every value in between. For instance, no function on
-$\R$ has the sign function as derivative: $\sgn$ takes the values $-1$ at $-1$
-and $1$ at $1$, but never the intermediate value $\frac12$. More generally, a
-derivative has no jump (\cref{derivative:exr:nonvanishing}).
+For instance, no function on $\R$ has the sign function as derivative: $\sgn$
+takes the values $-1$ at $-1$ and $1$ at $1$, but never the intermediate value
+$\frac12$. More generally, a derivative has no jump
+(\cref{derivative:exr:nonvanishing}).
 
-Note that the theorem does not assume that $f'$ is continuous; if it were,
-the intermediate value theorem (\cref{continuity:thm:ivt}) applied to $f'$
-would suffice. Derivatives can indeed be discontinuous: the function
+Derivatives can indeed be discontinuous: the function
 $x\mapsto x^2\sin\frac1x$ (extended by $0$ at $0$) is differentiable on $\R$,
 with a derivative discontinuous at $0$. This example uses the sine function,
 which is constructed in \cref{ch:elementary}
@@ -822,6 +1020,14 @@ depends on it.
 \section{L'H\^opital's rule}
 \label{derivative:sec:lhopital}
 % =====================================================================
+
+If $f(x)\to0$ and $g(x)\to0$ as $x\to p$, the limit laws say nothing about
+$\frac{f(x)}{g(x)}$: a quotient of the form $\frac00$ may have any limit, or
+none. But suppose that $f$ and $g$ are differentiable at $p$, with
+$f(p)=g(p)=0$ and $g'(p)\ne0$. Near $p$ the graphs are close to the tangents, of
+equations $y=f'(p)(x-p)$ and $y=g'(p)(x-p)$, so one expects $\frac{f(x)}{g(x)}$
+to be close to $\frac{f'(p)}{g'(p)}$. The following rule uses the quotient
+$\frac{f'}{g'}$ near $p$ only, not at $p$ itself.
 
 \begin{theorem}[L'H\^opital's rule, $\frac00$ form]
 \label{derivative:thm:lhopital}
@@ -860,9 +1066,12 @@ $g(x)g'(c_x)\ne0$ (Step~1 and the hypothesis),
 \]
 
 \emph{Step 3: the limit.} Given $\eps>0$, choose $\delta\in(0,b-a)$ with
-$\abs{\frac{f'(t)}{g'(t)}-L}<\eps$ for $a<t<a+\delta$. If $a<x<a+\delta$, then
-$a<c_x<x<a+\delta$, so
-$\abs{\frac{f(x)}{g(x)}-L}<\eps$.
+\[
+  \Bigl|\frac{f'(t)}{g'(t)}-L\Bigr|<\eps\qquad\text{for }a<t<a+\delta.
+\]
+If $a<x<a+\delta$, then $a<c_x<x<a+\delta$, so this holds for $t=c_x$; by
+Step~2, $\abs{\frac{f(x)}{g(x)}-L}<\eps$. Hence
+$\lim_{x\to a^+}\frac{f(x)}{g(x)}=L$.
 
 \emph{Step 4: other sides.} For (ii), let $\tilde f(x)=f(-x)$ and
 $\tilde g(x)=g(-x)$ on $[-b,-a)$. By the chain rule $\tilde f'(x)=-f'(-x)$
@@ -875,8 +1084,9 @@ Moreover $\tilde f(-b)=f(b)=0$ and $\tilde g(-b)=g(b)=0$; therefore, by (i),
 $\frac{f(-x)}{g(-x)}\to L$ as $x\to(-b)^+$, that is, $\frac{f(x)}{g(x)}\to L$
 as $x\to b^-$.
 
-For (iii), choose $a<p<b$ in $J$. By (ii) on $(a,p]$ and (i) on $[p,b)$, both
-one-sided limits of $\frac fg$ at $p$ are $L$; hence, by \cref{continuity:lem:two-sided}, $\lim_{x\to p}\frac{f(x)}{g(x)}=L$.
+For (iii), choose $a,b\in J$ with $a<p<b$. By (ii) on $(a,p]$ and (i) on
+$[p,b)$, both one-sided limits of $\frac fg$ at $p$ are $L$; hence, by
+\cref{continuity:lem:two-sided}, $\lim_{x\to p}\frac{f(x)}{g(x)}=L$.
 \end{proof}
 
 \begin{example}[Using the rule]
@@ -896,10 +1106,12 @@ the derivative of $x\mapsto\sqrt{1+x}$ at $0$.)
 
 (ii) $\lim_{x\to1}\frac{x^3-1}{x^2-1}=\frac32$. Here $f(x)=x^3-1$ and
 $g(x)=x^2-1$ on $(0,2)$: $f(1)=g(1)=0$ and $g'(x)=2x\ne0$. As
-$\frac{f'(x)}{g'(x)}=\frac{3x^2}{2x}=\frac{3x}2\to\frac32$, the rule gives the
-limit $\frac32$. Check, without the rule: for $x\ne1$,
-$\frac{x^3-1}{x^2-1}=\frac{(x-1)(x^2+x+1)}{(x-1)(x+1)}=\frac{x^2+x+1}{x+1}
-\to\frac32$.
+$\frac{f'(x)}{g'(x)}=\frac{3x^2}{2x}=\frac{3x}2\to\frac32$ when $x\to1$, the rule
+gives the limit $\frac32$. Check, without the rule: for $x\ne1$ in $(0,2)$,
+\[
+  \frac{x^3-1}{x^2-1}=\frac{(x-1)(x^2+x+1)}{(x-1)(x+1)}
+  =\frac{x^2+x+1}{x+1}\longrightarrow\frac32\qquad(x\to1).
+\]
 
 The rule can be applied repeatedly, as long as the hypotheses hold at each
 stage (\cref{derivative:exr:lhopital}).
@@ -909,15 +1121,20 @@ stage (\cref{derivative:exr:lhopital}).
 The hypothesis $f(a)=g(a)=0$ is essential. For $f(x)=x+1$ and $g(x)=x+2$,
 $\lim_{x\to0}\frac{f(x)}{g(x)}=\frac12$, whereas
 $\frac{f'(x)}{g'(x)}=\frac11=1$. Check that the quotient has the form
-$\frac00$ before differentiating. And the rule differentiates $f$ and $g$ separately: $\frac{f'}{g'}$ is not the
+$\frac00$ before differentiating.
+
+The rule differentiates $f$ and $g$ separately: $\frac{f'}{g'}$ is not the
 derivative of $\frac fg$.
 
 The rule works in one direction only: if $\frac{f'}{g'}$ has no limit,
-$\frac fg$ may still have one. For $f(x)=x^2\sin\frac1x$, $f(0)=0$, and
-$g(x)=x$ (with the sine of \cref{ch:elementary}),
-$\abs{\frac{f(x)}{g(x)}}=\abs{x\sin\frac1x}\le\abs x\to0$, whereas
-$\frac{f'(x)}{g'(x)}=2x\sin\frac1x-\cos\frac1x$ has no limit at $0$: it tends
-to $-1$ along $x_n=\frac1{2n\pi}$ and to $1$ along $y_n=\frac1{(2n+1)\pi}$.
+$\frac fg$ may still have one. Let $f(x)=x^2\sin\frac1x$, $f(0)=0$, and
+$g(x)=x$ (with the sine of \cref{ch:elementary}). Then
+$\abs{\frac{f(x)}{g(x)}}=\abs{x\sin\frac1x}\le\abs x\to0$ as $x\to0$, whereas
+\[
+  \frac{f'(x)}{g'(x)}=2x\sin\frac1x-\cos\frac1x
+\]
+has no limit at $0$: this quotient tends to $-1$ along $x_n=\frac1{2n\pi}$ and
+to $1$ along $y_n=\frac1{(2n+1)\pi}$.
 \end{pitfall}
 
 % =====================================================================
@@ -925,18 +1142,24 @@ to $-1$ along $x_n=\frac1{2n\pi}$ and to $1$ along $y_n=\frac1{(2n+1)\pi}$.
 \label{derivative:sec:taylor}
 % =====================================================================
 
-Put $f^{(0)}=f$ and $f^{(1)}=f'$. If $f'$ is differentiable, its derivative is
-$f''=f^{(2)}$, and so on: the \emph{$n$-th derivative} $f^{(n)}$ is the
-derivative of $f^{(n-1)}$. For $n\ge0$, $f$ is of \emph{class $C^n$} on $I$ if
-$f^{(n)}$ exists and is continuous on $I$, and of class $C^\infty$ if this holds
-for every $n$.
+The tangent at $x_0$ is the graph of a polynomial of degree at most $1$ with the
+same value and the same derivative at $x_0$ as $f$. A polynomial of higher degree
+can also share the second derivative, the third, and so on. Does it approximate
+$f$ better, and how large is the error?
 
-Let $x_0\in I$ and $n\ge1$. We say that $f$ is \emph{$n$ times differentiable at
-$x_0$} if $f',\dots,f^{(n-1)}$ exist on $I\cap(x_0-r,x_0+r)$ for some $r>0$ and
-$f^{(n-1)}$ is differentiable at $x_0$; for $n=1$ this means that $f$ is
-differentiable at $x_0$. The function $f$ is \emph{$n$ times differentiable on
-$I$} if $f',\dots,f^{(n)}$ exist on $I$. For $n=0$ neither condition requires
-anything.
+\paragraph{Higher derivatives.} Put $f^{(0)}=f$ and $f^{(1)}=f'$. If $f'$ is
+differentiable, its derivative is $f''=f^{(2)}$, and so on: the \emph{$n$-th
+derivative} $f^{(n)}$ is the derivative of $f^{(n-1)}$.
+
+For $n\ge0$, $f$ is of \emph{class $C^n$} on $I$ if $f^{(n)}$ exists and is
+continuous on $I$, and of class $C^\infty$ if this holds for every $n$.
+
+The function $f$ is \emph{$n$ times differentiable on $I$} if
+$f',\dots,f^{(n)}$ exist on $I$. Let $x_0\in I$ and $n\ge1$. We say that $f$ is
+\emph{$n$ times differentiable at $x_0$} if $f',\dots,f^{(n-1)}$ exist on
+$I\cap(x_0-r,x_0+r)$ for some $r>0$ and $f^{(n-1)}$ is differentiable at $x_0$;
+for $n=1$ this means that $f$ is differentiable at $x_0$. For $n=0$ neither
+condition requires anything.
 
 \begin{definition}[Taylor polynomial]
 \label{derivative:def:taylor}
@@ -951,6 +1174,14 @@ The term $k=0$ is the constant $f(x_0)$. In spite of its name, the Taylor
 polynomial of degree $n$ has a smaller degree when $f^{(n)}(x_0)=0$: for
 $f(x)=x^2$, $x_0=0$ and $n=1$, $P_1=0$.
 
+For example, let $f(x)=x^3$, $x_0=1$ and $n=2$. From $f'(x)=3x^2$ and
+$f''(x)=6x$ we get $f(1)=1$, $f'(1)=3$ and $f''(1)=6$, so
+\[
+  P_2(x)=1+3(x-1)+\tfrac62(x-1)^2=1+3(x-1)+3(x-1)^2 .
+\]
+Since $x^3=\bigl(1+(x-1)\bigr)^3=1+3(x-1)+3(x-1)^2+(x-1)^3$, the error is
+$f(x)-P_2(x)=(x-1)^3$: at $x=1.1$ it is only $0.001$.
+
 \begin{lemma}[Matching derivatives]
 \label{derivative:lem:taylor}
 Let $f$ be $n$ times differentiable at $x_0$, with Taylor polynomial $P_n$ at
@@ -959,12 +1190,19 @@ $P_n^{(n+1)}=0$.
 \end{lemma}
 
 \begin{proof}
-By induction on $j$, the $j$-th derivative of $x\mapsto(x-x_0)^k$ is
-$x\mapsto k(k-1)\cdots(k-j+1)(x-x_0)^{k-j}$ for $j\le k$, and it is $0$ for
-$j>k$. At $x_0$ its value is $k!$ if $j=k$ and $0$ if $j\ne k$. So in $P_n^{(j)}(x_0)$ only the
-term $k=j$ survives, and it equals
-$\frac{f^{(j)}(x_0)}{j!}\,j!=f^{(j)}(x_0)$. Every term has degree $\le n$, so
-its derivative of order $n+1$ is $0$.
+Let $k\ge0$. By induction on $j$, the $j$-th derivative of
+$x\mapsto(x-x_0)^k$ is
+\[
+  x\mapsto k(k-1)\cdots(k-j+1)(x-x_0)^{k-j}\quad\text{for }j\le k,
+  \qquad 0\quad\text{for }j>k .
+\]
+For $j=k$ this is the constant $k!$. For $j<k$ it contains a factor $x-x_0$, so
+its value at $x_0$ is $0$. Thus the value at $x_0$ is $k!$ if $j=k$ and $0$ if
+$j\ne k$.
+
+Let $j\le n$. In $P_n^{(j)}(x_0)$ only the term $k=j$ is left, and it equals
+$\frac{f^{(j)}(x_0)}{j!}\,j!=f^{(j)}(x_0)$. For $j=n+1$, every term has $k\le n<j$,
+so its derivative of order $n+1$ is $0$.
 \end{proof}
 
 \begin{theorem}[Taylor's theorem with Lagrange remainder]
@@ -980,7 +1218,9 @@ $x\ne x_0$, with
 
 \begin{proof}
 For $x=x_0$ the formula holds with $c=x_0$, since $P_n(x_0)=f(x_0)$; fix
-$x\ne x_0$.
+$x\ne x_0$. We write the error $f(x)-P_n(x)$ as a constant times
+$(x-x_0)^{n+1}$ and find the constant by applying Rolle's theorem $n+1$ times to
+one function $g$.
 
 \emph{Step 1: the unknown constant.} Let
 $M=\frac{f(x)-P_n(x)}{(x-x_0)^{n+1}}$, so that
@@ -989,27 +1229,34 @@ $M=\frac{f^{(n+1)}(c)}{(n+1)!}$ for some $c$ between $x_0$ and $x$. Let
 \[
   g(t)=f(t)-P_n(t)-M(t-x_0)^{n+1}\qquad(t\in I).
 \]
-\emph{Step 2: many zeros.} $g^{(k)}(x_0)=0$ for $k=0,\dots,n$, because $P_n$
-matches the
-derivatives of $f$ at $x_0$ (\cref{derivative:lem:taylor}) and all derivatives
-of $(t-x_0)^{n+1}$ of order $\le n$
-vanish at $x_0$. Also $g(x)=0$ by the choice of $M$.
+\emph{Step 2: the zeros of $g$ and of its derivatives.} For $k=0,\dots,n$ we
+have $g^{(k)}(x_0)=0$: $P_n$ has the same derivatives of order $\le n$ at $x_0$
+as $f$ (\cref{derivative:lem:taylor}), and all derivatives of
+$t\mapsto(t-x_0)^{n+1}$ of order $\le n$ vanish at $x_0$. Also $g(x)=0$, by the
+choice of $M$.
 
 \emph{Step 3: Rolle, $n+1$ times.} The function $g$ is $n+1$ times
 differentiable on $I$, so each of $g,g',\dots,g^{(n)}$ is differentiable,
-hence continuous, on $I$, and Rolle's theorem (\cref{derivative:thm:rolle})
-applies to each of them on any closed subinterval with the same value at both
-ends. Since $g(x_0)=g(x)=0$, there is $x_1$ strictly between $x_0$ and $x$ with
-$g'(x_1)=0$. If $n\ge1$, then $g'(x_0)=g'(x_1)=0$, so there is $x_2$ strictly
-between $x_0$ and $x_1$ with $g''(x_2)=0$. We continue in this way: for
-$1\le k\le n$, $g^{(k)}(x_0)=g^{(k)}(x_k)=0$ gives $x_{k+1}$ strictly between
-$x_0$ and $x_k$ with $g^{(k+1)}(x_{k+1})=0$. The last point $c=x_{n+1}$ lies
-strictly between $x_0$ and $x$, and $g^{(n+1)}(c)=0$.
+hence continuous, on $I$. Rolle's theorem (\cref{derivative:thm:rolle}) applies
+to each of them on every closed subinterval at whose ends it has the same value.
 
-\emph{Step 4: read off $M$.} $P_n^{(n+1)}=0$ (\cref{derivative:lem:taylor}) and
-the $(n+1)$-st derivative of
-$(t-x_0)^{n+1}$ is $(n+1)!$, so $0=g^{(n+1)}(c)=f^{(n+1)}(c)-(n+1)!\,M$, that
-is, $M=\frac{f^{(n+1)}(c)}{(n+1)!}$.
+Since $g(x_0)=g(x)=0$, there is $x_1$ strictly between $x_0$ and $x$ with
+$g'(x_1)=0$. If $n\ge1$, then $g'(x_0)=0$ too, by Step~2; so there is $x_2$
+strictly between $x_0$ and $x_1$ with $g''(x_2)=0$.
+
+We continue in this way. For $1\le k\le n$, when $x_k$ is found with
+$g^{(k)}(x_k)=0$, Step~2 gives $g^{(k)}(x_0)=0$, and Rolle's theorem for
+$g^{(k)}$ gives $x_{k+1}$ strictly between $x_0$ and $x_k$ with
+$g^{(k+1)}(x_{k+1})=0$. The last point $c=x_{n+1}$ lies strictly between $x_0$
+and $x$, and $g^{(n+1)}(c)=0$.
+
+\emph{Step 4: read off $M$.} We have $P_n^{(n+1)}=0$
+(\cref{derivative:lem:taylor}), and the derivative of order $n+1$ of
+$t\mapsto(t-x_0)^{n+1}$ is $(n+1)!$. So
+\[
+  0=g^{(n+1)}(c)=f^{(n+1)}(c)-(n+1)!\,M,\qquad\text{that is,}\qquad
+  M=\frac{f^{(n+1)}(c)}{(n+1)!}.\qedhere
+\]
 \end{proof}
 
 For $n=0$ the theorem reads $f(x)=f(x_0)+f'(c)(x-x_0)$: this is the mean
@@ -1018,7 +1265,10 @@ value theorem. For $n=1$,
   f(x)=f(x_0)+f'(x_0)(x-x_0)+\frac{f''(c)}2(x-x_0)^2:
 \]
 the error of the tangent-line approximation is controlled by the second
-derivative. In general, if $\abs{f^{(n+1)}}\le K$ between $x_0$ and $x$, then
+derivative. For $f(x)=x^3$, $x_0=1$ and $n=2$ the remainder is
+$\frac{f'''(c)}{3!}(x-1)^3=\frac66(x-1)^3$, as found above.
+
+In general, if $\abs{f^{(n+1)}}\le K$ between $x_0$ and $x$, then
 \[
   \abs{f(x)-P_n(x)}\le\frac K{(n+1)!}\abs{x-x_0}^{n+1},
 \]
@@ -1063,16 +1313,23 @@ $Q(x)=\frac{1-(-x^2)^{m+1}}{1+x^2}$, so
 \]
 \emph{Step 2: the derivatives of $R$ at $0$.} If $k\ge1$ and $u$ is of class
 $C^\infty$, the product rule gives
-$\bigl(x^ku(x)\bigr)'=x^{k-1}\bigl(ku(x)+xu'(x)\bigr)$, that is, $x^{k-1}$ times
-a function of class $C^\infty$. We use this for $R$, where
-$u(x)=\frac{(-1)^{m+1}}{1+x^2}$ is of class $C^\infty$ by repeated use of the
-quotient rule. Starting from $k=2m+2$ and repeating the computation $j$ times, we see that, for $j\le2m+1$, $R^{(j)}(x)$ is $x^{2m+2-j}$ times a
-function of class $C^\infty$; so $R^{(j)}(0)=0$.
+\[
+  \bigl(x^ku(x)\bigr)'=kx^{k-1}u(x)+x^ku'(x)=x^{k-1}\bigl(ku(x)+xu'(x)\bigr),
+\]
+that is, $x^{k-1}$ times a function of class $C^\infty$: each derivative takes
+away one factor $x$ only.
+
+Now $R(x)=x^{2m+2}u(x)$ with $u(x)=\frac{(-1)^{m+1}}{1+x^2}$, which is of class
+$C^\infty$ by repeated use of the quotient rule. After $j\le2m+1$ derivatives at
+least one factor $x$ is left: $R^{(j)}(x)$ is $x^{2m+2-j}$ times a function of
+class $C^\infty$. So $R^{(j)}(0)=0$ for $j\le2m+1$.
 
 \emph{Step 3: the Taylor polynomials.} By Steps~1 and~2,
 $f^{(j)}(0)=Q^{(j)}(0)$ for $j\le2m+1$. By the computation in the proof of
-\cref{derivative:lem:taylor}, the coefficient of $x^j$ in the polynomial $Q$ is
-$\frac{Q^{(j)}(0)}{j!}=\frac{f^{(j)}(0)}{j!}$; therefore $P_{2m}=P_{2m+1}=Q$.
+\cref{derivative:lem:taylor} (the $j$-th derivative of $x^k$ at $0$ is $j!$ if
+$k=j$ and $0$ otherwise), the coefficient of $x^j$ in the polynomial $Q$ is
+$\frac{Q^{(j)}(0)}{j!}=\frac{f^{(j)}(0)}{j!}$. This is also the coefficient of
+$x^j$ in the Taylor polynomial of $f$; therefore $P_{2m}=P_{2m+1}=Q$.
 
 \emph{Step 4: the error.} By Step~1,
 \[
@@ -1117,26 +1374,38 @@ $C^\infty$ on $\R$: the remainder in Taylor's theorem need not tend to $0$.}
 \label{derivative:sec:convex}
 % =====================================================================
 
+A zero of $f'$ need not be a minimum of $f$, not even a local one. For which
+functions is every zero of $f'$ a minimum on the whole interval? The functions
+whose graph bends upwards, like that of $x^2$, have this property. The
+definition of ``bending upwards'' does not use derivatives: it says that the
+graph stays below its chords.
+
 \begin{definition}[Convex function]
 \label{derivative:def:convex}
-$f\colon I\to\R$ is \emph{convex} if
-$f\bigl((1-t)x+ty\bigr)\le(1-t)f(x)+tf(y)$ for all $x,y\in I$ and $t\in[0,1]$:
-every
-chord lies on or above the graph. It is \emph{concave} if $-f$ is convex.
+A function $f\colon I\to\R$ is \emph{convex} if
+\[
+  f\bigl((1-t)x+ty\bigr)\le(1-t)f(x)+tf(y)
+  \qquad\text{for all }x,y\in I\text{ and }t\in[0,1].
+\]
+It is \emph{concave} if $-f$ is convex.
 \end{definition}
 
 \begin{intuition}
-For $x<y$ and $t\in[0,1]$, the point $(1-t)x+ty$ runs through $[x,y]$ (it is
-$x$ for $t=0$ and $y$ for $t=1$), and $(1-t)f(x)+tf(y)$ is the height of the
-chord from $(x,f(x))$ to $(y,f(y))$ above this point. So the inequality
-compares, above the same point, the graph (left-hand side) with the chord
-(right-hand side).
+Every chord lies on or above the graph. Indeed, for $x<y$, when $t$ goes from
+$0$ to $1$ the point $(1-t)x+ty$ runs through $[x,y]$ from $x$ to $y$, and
+$(1-t)f(x)+tf(y)$ is the height above this point of the chord from $(x,f(x))$ to
+$(y,f(y))$. So the inequality compares, above the same point, the graph
+(left-hand side) with the chord (right-hand side).
+
+For $f(x)=x^2$, $x=1$, $y=3$ and $t=\frac12$, the point is $2$, the graph has
+the height $4$ and the chord the height $\frac{1+9}2=5$.
 \end{intuition}
 
 Two examples can be checked from the definition. The function $x\mapsto\abs x$
 is convex on $\R$, by the triangle inequality:
-$\abs{(1-t)x+ty}\le\abs{(1-t)x}+\abs{ty}=(1-t)\abs x+t\abs y$. The function
-$x\mapsto x^2$ is convex on $\R$, because
+$\abs{(1-t)x+ty}\le\abs{(1-t)x}+\abs{ty}=(1-t)\abs x+t\abs y$.
+
+The function $x\mapsto x^2$ is convex on $\R$, because
 \begin{align*}
   (1-t)x^2+ty^2-\bigl((1-t)x+ty\bigr)^2
   &=(1-t)\bigl(1-(1-t)\bigr)x^2+t(1-t)y^2-2t(1-t)xy\\
@@ -1146,12 +1415,17 @@ An affine function $x\mapsto kx+m$ is both convex and concave (the inequality is
 an equality).
 
 The next lemma expresses convexity by the slopes of chords: it is the link with
-derivatives, which are limits of such slopes.
+derivatives, which are limits of such slopes. For $u\ne v$ in $I$ we write
+\[
+  s(u,v)=\frac{f(v)-f(u)}{v-u}
+\]
+for the slope of the chord from $(u,f(u))$ to $(v,f(v))$; note that
+$s(u,v)=s(v,u)$.
 
 \begin{lemma}[Three chords]
 \label{derivative:lem:three-chords}
-Let $f\colon I\to\R$ and $x<y<z$ in $I$, and write
-$s(u,v)=\frac{f(v)-f(u)}{v-u}$, $u\ne v$, for the slope of a chord. Then the following are equivalent, and they hold if $f$ is convex:
+Let $f\colon I\to\R$ and $x<y<z$ in $I$. Then the following three statements are
+equivalent, and they hold if $f$ is convex:
 \[
   f(y)\le\tfrac{z-y}{z-x}f(x)+\tfrac{y-x}{z-x}f(z),\qquad
   s(x,y)\le s(x,z)\le s(y,z),\qquad s(x,y)\le s(y,z).
@@ -1160,7 +1434,9 @@ Conversely, if they hold for all $x<y<z$ in $I$, then $f$ is convex.
 \end{lemma}
 
 \needspace{20\baselineskip}
-\Cref{derivative:fig:convex} shows the three chords and their slopes.
+\Cref{derivative:fig:convex} shows the three chords and their slopes. For
+$f(x)=x^2$ and the points $0<1<3$, the slopes are $s(0,1)=1$, $s(0,3)=\frac93=3$
+and $s(1,3)=\frac{9-1}2=4$, and indeed $1\le3\le4$.
 
 \begin{figure}[H]
 \centering
@@ -1188,6 +1464,10 @@ s(y,z)$.}
 \end{figure}
 
 \begin{proof}
+We first recognise the convexity inequality in the first statement. Then we show
+that each of the inequalities is equivalent to one inequality without
+denominators, \eqref{derivative:eq:three-chords}. The converse comes last.
+
 \emph{The first inequality is the convexity inequality.} With
 $t=\frac{y-x}{z-x}\in(0,1)$ we have $1-t=\frac{z-y}{z-x}$ and
 $(1-t)x+tz=\frac{(z-y)x+(y-x)z}{z-x}=\frac{y(z-x)}{z-x}=y$. So the first
@@ -1214,8 +1494,10 @@ dividing by $(z-x)(y-x)>0$, this is $s(x,y)\le s(x,z)$.
 
 (b) Subtract $(z-x)f(z)$ from both sides. On the right,
 $(y-x)-(z-x)=-(z-y)$, so
-$(z-x)\bigl(f(y)-f(z)\bigr)\le(z-y)\bigl(f(x)-f(z)\bigr)$; multiplying by
-$-1$,
+\[
+  (z-x)\bigl(f(y)-f(z)\bigr)\le(z-y)\bigl(f(x)-f(z)\bigr).
+\]
+Multiplying by $-1$ reverses the inequality:
 \[
   (z-y)\bigl(f(z)-f(x)\bigr)\le(z-x)\bigl(f(z)-f(y)\bigr);
 \]
@@ -1235,13 +1517,21 @@ $s(x,y)\le s(y,z)$ are all equivalent to
 double inequality in the middle of the statement is equivalent to each of
 the other two.
 
-Conversely, assume the first inequality for all $x<y<z$ in $I$, and let
-$u,v\in I$, $t\in[0,1]$. If $t\in\{0,1\}$ or $u=v$, the convexity inequality
-is an equality. If $u<v$ and $0<t<1$, it is the first inequality for $x=u$,
-$y=(1-t)u+tv$, $z=v$, since then $\frac{z-y}{z-x}=1-t$ and
-$\frac{y-x}{z-x}=t$. If $u>v$, it is the case just treated with $u,v$
-exchanged and $t$ replaced by $1-t$.
+\emph{The converse.} Assume the first inequality for all $x<y<z$ in $I$, and let
+$u,v\in I$, $t\in[0,1]$. We must show the convexity inequality
+$f\bigl((1-t)u+tv\bigr)\le(1-t)f(u)+tf(v)$.
+\begin{itemize}
+  \item If $t\in\{0,1\}$ or $u=v$, it is an equality.
+  \item If $u<v$ and $0<t<1$, it is the first inequality for $x=u$,
+        $y=(1-t)u+tv$ and $z=v$: here $y-x=t(v-u)$ and $z-y=(1-t)(v-u)$, so
+        $\frac{y-x}{z-x}=t$ and $\frac{z-y}{z-x}=1-t$.
+  \item If $u>v$ and $0<t<1$, it is the case just treated with $u$, $v$
+        exchanged and $t$ replaced by $1-t$.\qedhere
+\end{itemize}
 \end{proof}
+
+For $y$ close to $x$, $s(x,y)$ is close to $f'(x)$. So for a differentiable
+function, increasing slopes of chords should mean an increasing derivative.
 
 \begin{theorem}[Convexity and derivatives]
 \label{derivative:thm:convex}
@@ -1249,8 +1539,7 @@ Let $f$ be differentiable on an open interval $I$.
 \begin{enumerate}
   \item $f$ is convex if and only if $f'$ is increasing.
   \item If $f$ is convex, $f(y)\ge f(x)+f'(x)(y-x)$ for all $x,y\in I$: the
-  graph lies
-        on or above each tangent line.
+        graph lies on or above each tangent line.
   \item If $f$ is twice differentiable, $f$ is convex if and only if $f''\ge0$.
 \end{enumerate}
 \end{theorem}
@@ -1288,11 +1577,13 @@ $f'(x)\le f'(z)$. For every $y$ with $x<y<z$,
 \[
   s(x,y)\le s(x,z)\qquad\text{and}\qquad s(x,z)\le s(y,z).
 \]
-In the first inequality let $y\to x^+$: then
+In the first inequality let $y\to x^+$, with $x$ and $z$ fixed: then
 $s(x,y)=\frac{f(y)-f(x)}{y-x}\to f'(x)$, and a limit of numbers
-$\le s(x,z)$ is $\le s(x,z)$; so $f'(x)\le s(x,z)$. In the second let
-$y\to z^-$: then $s(y,z)=\frac{f(y)-f(z)}{y-z}\to f'(z)$, so
-$s(x,z)\le f'(z)$. Together, $f'(x)\le s(x,z)\le f'(z)$.
+$\le s(x,z)$ is $\le s(x,z)$; so $f'(x)\le s(x,z)$.
+
+In the second inequality let $y\to z^-$: then
+$s(y,z)=\frac{f(y)-f(z)}{y-z}\to f'(z)$, so $s(x,z)\le f'(z)$. Together,
+$f'(x)\le s(x,z)\le f'(z)$.
 
 \emph{($\Leftarrow$)} Let $f'$ be increasing and $x<y<z$ in $I$. By the mean
 value theorem on $[x,y]$ and on $[y,z]$, $s(x,y)=f'(\xi_1)$ and
@@ -1303,11 +1594,14 @@ is convex.
 
 (ii) Let $x,y\in I$. If $y=x$ both sides are equal. Otherwise, by the mean
 value theorem, $f(y)-f(x)=f'(\xi)(y-x)$ with $\xi$ strictly between $x$ and
-$y$. If $y>x$, then $\xi>x$, so $f'(\xi)\ge f'(x)$ by (i), and multiplying by
-$y-x>0$ gives $f'(\xi)(y-x)\ge f'(x)(y-x)$. If $y<x$, then $\xi<x$, so
-$f'(\xi)\le f'(x)$, and multiplying by $y-x<0$ reverses the inequality:
-again $f'(\xi)(y-x)\ge f'(x)(y-x)$. In both cases
-$f(y)-f(x)\ge f'(x)(y-x)$.
+$y$, and we compare $f'(\xi)$ with $f'(x)$ by (i).
+\begin{itemize}
+  \item If $y>x$, then $\xi>x$, so $f'(\xi)\ge f'(x)$. Multiplying by $y-x>0$
+        gives $f'(\xi)(y-x)\ge f'(x)(y-x)$.
+  \item If $y<x$, then $\xi<x$, so $f'(\xi)\le f'(x)$. Multiplying by $y-x<0$
+        reverses the inequality: again $f'(\xi)(y-x)\ge f'(x)(y-x)$.
+\end{itemize}
+In both cases $f(y)-f(x)\ge f'(x)(y-x)$.
 
 (iii) By \cref{derivative:prop:increasing} applied to the differentiable
 function $f'$, $f'$ is increasing on $I$ if and only if $(f')'=f''\ge0$ on $I$.
@@ -1318,8 +1612,10 @@ convex if and only if $f''\ge0$ on $I$.
 For example, $x\mapsto x^2$ (second derivative $2$), $x\mapsto x^4$ (second
 derivative $12x^2$) and, on $(0,\infty)$, $x\mapsto\frac1x$ (second derivative
 $\frac2{x^3}$) are convex, and $x\mapsto\sqrt x$ is concave on $(0,\infty)$
-(second derivative $-\frac14x^{-3/2}<0$). For $f(x)=x^2$ the tangent
-inequality (ii) reads $y^2\ge x^2+2x(y-x)$, that is, $(y-x)^2\ge0$.
+(second derivative $-\frac14x^{-3/2}<0$).
+
+For $f(x)=x^2$ the tangent inequality (ii) reads $y^2\ge x^2+2x(y-x)$, that is,
+$(y-x)^2\ge0$.
 
 \begin{keyidea}
 For a convex differentiable function on an open interval, $f'(x)=0$ implies
@@ -1336,12 +1632,17 @@ $L$-Lipschitz with $L>0$, Taylor-like reasoning (\cref{derivative:exr:descent})
 gives the \emph{descent lemma}
 $f(y)\le f(x)+f'(x)(y-x)+\frac L2(y-x)^2$. With $\eta=\frac1L$ this yields
 $f(x^+)\le f(x)-\frac1{2L}f'(x)^2$: each step decreases $f$ by at least an
-amount proportional to the squared derivative.
+amount proportional to the squared derivative. The learning rate
+$\eta=\frac1L$ is the classical ``safe'' choice.
+
+For $f(x)=x^2$ the derivative $f'(x)=2x$ is $2$-Lipschitz, so $L=2$ and
+$\eta=\frac12$: the step leads from $x$ to $x^+=x-\frac12\cdot2x=0$, the minimum.
+Here $f(x)-f(x^+)=x^2=\frac14(2x)^2$, exactly the decrease $\frac1{2L}f'(x)^2$
+of the estimate.
 
 If such an $f$ is also bounded below, convex or not, summing over the steps
 $x_0,x_1,x_2,\dots$ shows that $f'(x_k)\to0$. This does not say that the $x_k$
-approach a minimum. The learning rate $\eta=\frac1L$ is the classical ``safe''
-choice.
+approach a minimum.
 \end{mlthread}
 
 \begin{sources}
@@ -1365,8 +1666,8 @@ Sections~5.1--5.4.
         $f(x)-f(c)=\varphi(x)(x-c)$ with $\varphi$ continuous at $c$. This gives
         the product, quotient, chain and inverse rules.
   \item At an interior extremum where $f$ is differentiable, $f'=0$; hence
-        Rolle's theorem, the mean value theorem and Cauchy's version. Sign and size of $f'$ control monotonicity and
-        Lipschitz bounds.
+        Rolle's theorem, the mean value theorem and Cauchy's version. Sign and
+        size of $f'$ control monotonicity and Lipschitz bounds.
   \item Derivatives have the intermediate value property (Darboux), even when
         discontinuous.
   \item L'H\^opital's rule follows from Cauchy's mean value theorem, Taylor's
@@ -1395,8 +1696,9 @@ its derivative.
 
 \begin{exercise}[Differentiable at one point only]
 \label{derivative:exr:one-point}
-Let $D$ be Dirichlet's function. Show that $f(x)=x^2D(x)$ is differentiable at
-$0$ and at no other point.
+Let $D$ be Dirichlet's function ($D(x)=1$ for $x\in\Q$ and $D(x)=0$ for
+$x\notin\Q$). Show that $f(x)=x^2D(x)$ is differentiable at $0$ and at no other
+point. \hint{for $c\ne0$, is $f$ continuous at $c$?}
 \end{exercise}
 
 \begin{exercise}[Derivative bounds and Lipschitz constants]
@@ -1408,7 +1710,9 @@ and only if $\abs{f'}\le M$ on $I$.
 \begin{exercise}[Non-vanishing derivatives]
 \label{derivative:exr:nonvanishing}
 Let $f$ be differentiable on an interval with $f'(x)\ne0$ for all $x$. Show that
-$f$ is strictly monotone. \hint{Darboux.} Show also that a derivative on an
+$f$ is strictly monotone. \hint{Darboux.}
+
+Show also that a derivative on an
 interval has no jump: if, at a point $c$ of the interval, every one-sided limit
 of $f'$ that makes sense exists in $\R$, then $f'$ is continuous at $c$.
 \end{exercise}
@@ -1416,8 +1720,7 @@ of $f'$ that makes sense exists in $\R$, then $f'$ is continuous at $c$.
 \begin{exercise}[L'H\^opital twice]
 \label{derivative:exr:lhopital}
 Show that $\lim_{x\to0}\frac{\sqrt{1+x}-1-\frac x2}{x^2}=-\frac18$, and check
-the result
-against \cref{derivative:ex:remainder}.
+the result against \cref{derivative:ex:remainder}.
 \end{exercise}
 
 \begin{exercise}[Second derivative test]
@@ -1430,9 +1733,14 @@ $f'(c)=0$ and $f''(c)>0$. Show that $f$ has a strict local minimum at $c$.
 \begin{exercise}[Jensen's inequality]
 \label{derivative:exr:jensen}
 Let $f$ be convex on $I$, $x_1,\dots,x_n\in I$ and $t_1,\dots,t_n\ge0$ with
-$\sum t_i=1$. Show
-that $f(\sum t_ix_i)\le\sum t_if(x_i)$. Deduce that
-$\bigl(\frac{x_1+\dots+x_n}n\bigr)^2\le\frac{x_1^2+\dots+x_n^2}n$.
+$\sum_{i=1}^nt_i=1$. Show that
+\[
+  f\Bigl(\sum_{i=1}^nt_ix_i\Bigr)\le\sum_{i=1}^nt_if(x_i).
+\]
+Deduce that $\bigl(\frac{x_1+\dots+x_n}n\bigr)^2\le\frac{x_1^2+\dots+x_n^2}n$.
+\hint{induction on $n$: for $t_n<1$, the sum is
+$(1-t_n)y+t_nx_n$, where $y$ is a combination of $x_1,\dots,x_{n-1}$ whose
+weights add up to $1$.}
 \end{exercise}
 
 \begin{exercise}[Convex functions are continuous]
@@ -1441,19 +1749,23 @@ Let $f$ be convex on an open interval $I$. Using
 \cref{derivative:lem:three-chords}, show that $f$ has a left derivative
 $f'_-(x)$ and a right derivative $f'_+(x)$ at every $x\in I$ (the left-hand and
 right-hand limits at $x$ of the difference quotient), with
-$f'_-(x)\le f'_+(x)$, and deduce that $f$ is continuous. Give an example of a convex function on $[0,1]$ that is not
-continuous.
+$f'_-(x)\le f'_+(x)$, and deduce that $f$ is continuous. \hint{for fixed $x$,
+how does the slope $s(x,x+h)$ change when $h>0$ decreases?}
+
+Give an example of a convex function on $[0,1]$ that is not continuous.
 \end{exercise}
 
 \begin{exercise}[The descent lemma]
 \label{derivative:exr:descent}
 Let $f$ be differentiable on $\R$ with $\abs{f'(x)-f'(y)}\le L\abs{x-y}$
 for some $L>0$.
-(a) Show that $f(y)\le f(x)+f'(x)(y-x)+\frac L2(y-x)^2$. \hint{with $h=y-x$,
-show that
+(a) Show that $f(y)\le f(x)+f'(x)(y-x)+\frac L2(y-x)^2$ for all $x,y\in\R$.
+\hint{with $h=y-x$, show that
 $\varphi(t)=f(x+th)-f(x)-thf'(x)-\frac L2t^2h^2$ is decreasing on $[0,1]$.}
+
 (b) Deduce that $x^+=x-\frac1Lf'(x)$ satisfies $f(x^+)\le
 f(x)-\frac1{2L}f'(x)^2$.
+
 (c) If $f$ is bounded below, $x_0\in\R$ and $x_{k+1}=x_k-\frac1Lf'(x_k)$ for
 $k\ge0$, show that $\sum_{k=0}^\infty f'(x_k)^2<\infty$, so $f'(x_k)\to0$.
 \end{exercise}
