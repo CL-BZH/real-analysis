@@ -87,7 +87,7 @@ number $x$:
 The negation of $P\Rightarrow Q$ is ``$P$ and $\neg Q$'' (second line of the
 table). To disprove an implication, one therefore exhibits a case where the
 hypothesis holds and the conclusion fails, that is, a \emph{counterexample},
-such as $x=-3$ above.
+such as $x=-3$ for the converse above.
 
 The negation of ``$P$ and $Q$'' is ``$\neg P$ or $\neg Q$''; the negation of
 ``$P$ or $Q$'' is ``$\neg P$ and $\neg Q$''.
@@ -661,8 +661,10 @@ $1$, and contain $n+1$ whenever it contains $n$. If $S\ne\N$, the set
 $\N\setminus S$ has a least element $m$. As $1\in S$, $m\ne1$, so
 $m-1\in\N$ (\cref{real-numbers:lem:naturals}(iii)); and $m-1\in S$ because
 $m$ is the least element outside $S$. Then $m=(m-1)+1\in S$, a
-contradiction. In this sense induction, strong induction and well-ordering
-are three forms of one principle.
+contradiction. Besides well-ordering, this argument uses only that every
+natural number other than $1$ has a predecessor in $\N$. In this sense
+induction, strong induction and well-ordering are three forms of one
+principle.
 
 Both restrictions of the theorem matter.
 \begin{itemize}
