@@ -330,7 +330,8 @@ are to be their own Fourier series.
 
 \begin{definition}[Trigonometric polynomial]
 \label{fourier:def:trig-polynomial}
-A \emph{trigonometric polynomial of degree $\le N$} is a function
+For an integer $N\ge0$, a \emph{trigonometric polynomial of degree $\le N$} is a
+function
 \[
   T(x)=\frac{c_0}2+\sum_{n=1}^N(c_n\cos nx+d_n\sin nx)
 \]
@@ -762,9 +763,9 @@ concentrates near $0$. Both have $\frac1\pi\int_{-\pi}^\pi=1$.}
 \end{figure}
 
 Let $f(x^+)=\lim_{t\to0^+}f(x+t)$ and $f(x^-)=\lim_{t\to0^+}f(x-t)$ be the
-one-sided limits of $f$ at $x$, if they exist. The theorem asks that $f$ approaches
-each of them at most linearly: at the distance $t$ from $x$, the error is at most
-$Kt$.
+one-sided limits of $f$ at $x$, if they exist. The theorem asks for a linear bound:
+at the distance $t$ from $x$, the value of $f$ differs from the one-sided limit by at
+most $Kt$.
 
 \Needspace{9\baselineskip}
 \begin{theorem}[Dirichlet's theorem]
@@ -790,7 +791,11 @@ The hypothesis holds in the following cases.
   \item $f$ is differentiable at $x$. Again $f(x^+)=f(x^-)=f(x)$, and
         $\frac{f(x+t)-f(x)}t\to f'(x)$ as $t\to0$. So there is $\delta>0$ with
         $\abs{f(x\pm t)-f(x)}\le(\abs{f'(x)}+1)\,t$ for $0<t\le\delta$.
-  \item $f$ jumps at $x$ between two smooth pieces, as the sawtooth does at $\pi$.
+  \item $f$ jumps at $x$, but for some $\delta>0$ it is of class $C^1$ on
+        $[x-\delta,x]$ when $x$ is given the value $f(x^-)$, and on
+        $[x,x+\delta]$ when $x$ is given the value $f(x^+)$, as for the sawtooth at
+        $\pi$. Then $K$ can be a bound of $\abs{f'}$ on these intervals
+        (\cref{derivative:cor:mvt}(iii)).
 \end{itemize}
 
 (The name is the usual one in textbooks. Dirichlet's own theorem of 1829 is for
@@ -1564,7 +1569,7 @@ Fourier analysis is linear algebra in infinite dimensions.
         $\frac1{\sqrt{2\pi}},\frac{\cos nx}{\sqrt\pi},\frac{\sin nx}{\sqrt\pi}$,
         $n\ge1$, form an orthonormal family for the inner product $\int uv$.
   \item $S_Nf$ is the orthogonal projection of $f$ onto the subspace spanned by the
-        first $2N+1$ of them.
+        $2N+1$ of them with $n\le N$ (the constant included).
   \item Bessel's inequality says that a projection is no longer than the vector.
   \item Parseval's identity says that nothing is lost in the limit; one says that
         the family is \emph{complete}.
