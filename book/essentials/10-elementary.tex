@@ -1,342 +1,583 @@
 % Essentials of Chapter 10: The Elementary Functions
-\esschapter{ch:elementary}{The Elementary Functions}{The exponential is the
-power series $\sum\frac{x^n}{n!}$, the unique solution of $f'=f$, $f(0)=1$;
-everything else follows: $e^{x+y}=e^xe^y$, the logarithm as its inverse and as
-$\int_1^x\frac{\dd t}t$, real powers $a^x=e^{x\log a}$, the hyperbolic functions
-$\cosh$ and $\sinh$. Sine and cosine are power series too, $\frac\pi2$ is the
-first positive zero of $\cos$, and $\arctan'=\frac1{1+x^2}$. $e^{-1/x^2}$ is
-smooth but not analytic. Near a point, functions are compared with $o$, $O$ and
-$\sim$; Taylor--Young gives the standard expansions at $0$, which
-compute limits, equivalents, and the nature of series and integrals.}
+\esschapter{ch:elementary}{The Elementary Functions}{The exponential function is
+the sum of $\sum\frac{x^n}{n!}$, and the only solution of $f'=f$, $f(0)=1$. The
+logarithm is its inverse, and $a^x=e^{x\log a}$. Sine and cosine are sums of
+power series; $\frac\pi2$ is the first positive zero of the cosine. Near a
+point, functions are compared with $o$, $O$ and $\sim$. The Taylor--Young
+formula and the standard expansions at $0$ compute limits and equivalents, and
+decide the convergence of series and improper integrals.}
 
 \esssection{Exponential and logarithm}
 
-\begin{essdef}[3]{Exponential function}{elementary:def:exp}
-The exponential function is $E(x)=e^x=\sum_{n=0}^\infty\frac{x^n}{n!}$ for
-$x\in\R$.
+\begin{essdef}[2]{Exponential function}{elementary:def:exp}
+For $x\in\R$,
+\[
+  \exp x=e^x=\sum_{n=0}^\infty\frac{x^n}{n!} ,
+\]
+a power series with radius of convergence $\infty$.
+
+The function $\exp$ is differentiable on $\R$, $\exp'=\exp$ and $\exp(0)=1$. It
+is the only differentiable function $f\colon\R\to\R$ with $f'=f$ and $f(0)=1$
+(\bk{elementary:prop:exp-ode}).
 \end{essdef}
 
 \begin{essthm}[3]{Properties of the exponential}{elementary:thm:exp}
-The series $\sum_{n\ge0}\frac{x^n}{n!}$ that defines the exponential $E$ has
-radius $\infty$, and $E'=E$, $E(0)=1$, which determines $E$
-(\bk{derivative:prop:ode}). Moreover, for all $x,y\in\R$, $E(x+y)=E(x)E(y)$;
-$E>0$, $E(-x)= \frac1{E(x)}$, $E$ is strictly increasing and convex;
-$E(x)\to\infty$ as $x\to\infty$ and $E(x)\to0$ as $x\to-\infty$, so
-$E(\R)=(0,\infty)$; $E(1)=e$ and $E(q)=e^q$ for rational $q$;
-$e^x\ge1+x$, with equality only at $x=0$
-(\bk{elementary:prop:exp-inequality}). Finally
-$\frac{x^k}{e^x}\to0$ as $x\to\infty$ for every $k\in\N$
-(\bk{elementary:prop:growth}).
+For all $x,y\in\R$:
+\begin{itemize}
+  \item $e^{x+y}=e^xe^y$, $e^0=1$, $e^{-x}=\frac1{e^x}$ and $e^x>0$;
+  \item $\exp$ is strictly increasing and convex;
+  \item $e^x\to\infty$ as $x\to\infty$, $e^x\to0$ as $x\to-\infty$, and the
+        image of $\exp$ is $(0,\infty)$.
+\end{itemize}
+
+For rational $q$, $e^q$ is the rational power of the number
+$e=\sum_{n=0}^\infty\frac1{n!}=2.718\ldots$
+
+\emph{Growth} (\bk{elementary:prop:growth}). For every $k\in\N$,
+$\frac{x^k}{e^x}\to0$ as $x\to\infty$.
 \end{essthm}
 
-\begin{essproof}[2]{The addition formula from uniqueness}{elementary:thm:exp}
-The setting is that of \bk{elementary:thm:exp}. For fixed $y$,
-$g(x)=E(x+y)-E(x)E(y)$ satisfies $g'=g$, $g(0)=0$, so $g=0$
+\begin{essproof}[2]{The rule $e^{x+y}=e^xe^y$ from
+uniqueness}{elementary:thm:exp}
+We use only $\exp'=\exp$, $\exp(0)=1$, and the fact that a differentiable
+function $g\colon\R\to\R$ with $g'=g$ and $g(0)=0$ is $0$
 (\bk{derivative:prop:ode}).
-Then $E(x)E(-x)=1$, $E(x)=E(\frac x2)^2>0$, and $E'=E''=E>0$.
+
+\emph{Step 1.} Fix $y\in\R$ and let $g(x)=e^{x+y}-e^xe^y$. Then $g'=g$ and
+$g(0)=e^y-e^y=0$; so $g=0$.
+
+\emph{Step 2: the sign.} By Step~1, $e^xe^{-x}=e^0=1$, so $e^x\ne0$; and
+$e^x=(e^{x/2})^2\ge0$. Hence $e^x>0$.
+
+\emph{Step 3.} Since $\exp'=\exp>0$ and $\exp''=\exp>0$, the function is
+strictly increasing and convex.
 \end{essproof}
 
+\begin{essthm}[2]{The inequality $e^x\ge1+x$}{elementary:prop:exp-inequality}
+For every $x\in\R$, $e^x\ge1+x$, with equality only at $x=0$: the graph of
+$\exp$ lies above its tangent at $0$.
+
+Consequently $1-x\le e^{-x}$ for all $x\in\R$, and $e^x\le\frac1{1-x}$ for
+$x<1$. For $x=0.1$: $1.1\le e^{0.1}\le1.112$.
+\end{essthm}
+
 \begin{essthm}[3]{Logarithm}{elementary:thm:log}
-$\log\colon(0,\infty)\to\R$ is the inverse of $\exp$
-(\bk{elementary:def:log}). It is continuous, strictly increasing, concave,
-with $(\log x)'=\frac1x$; for $x,y>0$, $\log(xy)=\log x+\log y$,
-$\log\frac1x=-\log x$, $\log1=0$, $\log e=1$; $\log x=\int_1^x\frac{\dd t}t$;
-$\log x\to\infty$ as $x\to\infty$, $\log x\to-\infty$ as $x\to0^+$, and
-$\log(1+x)\le x$ for $x>-1$ (\bk{elementary:prop:log-limits});
-and for $-1<x\le1$, $\log(1+x)=\sum_{n=1}^\infty \frac{(-1)^{n+1}}nx^n$, so
-$1-\frac12+\frac13-\cdots=\log2$.
+The \emph{logarithm} $\log\colon(0,\infty)\to\R$ is the inverse function of
+$\exp$ (\bk{elementary:def:log}): $y=\log x$ if and only if $e^y=x$.
+\begin{itemize}
+  \item For $x,y>0$: $\log(xy)=\log x+\log y$ and $\log\frac1x=-\log x$;
+        moreover $\log1=0$ and $\log e=1$.
+  \item $\log$ is strictly increasing and concave, with $(\log x)'=\frac1x$, and
+        $\log x=\int_1^x\frac{\dd t}t$ for $x>0$.
+  \item $\log x\to\infty$ as $x\to\infty$, and $\log x\to-\infty$ as $x\to0^+$
+        (\bk{elementary:prop:log-limits}).
+  \item $\log(1+x)\le x$ for $x>-1$, with equality only at $x=0$
+        (\bk{elementary:prop:log-limits}).
+\end{itemize}
 \end{essthm}
 
-\begin{essdef}[3]{Real powers}{elementary:def:powers}
-For $a>0$ and $x\in\R$, $a^x=e^{x\log a}$; this agrees with rational powers
-(\bk{elementary:lem:powers}). For $a,b>0$ and real $x,y,p$: $a^{x+y}=a^xa^y$,
-$(a^x)^y=a^{xy}$, $(ab)^x=a^xb^x$, $(a^x)'=a^x\log a$ and $(x^p)'=px^{p-1}$ on
-$(0,\infty)$; for $p>0$, $x^p$ increases strictly from $0$ to $\infty$ on
-$(0,\infty)$, and for $p<0$ it decreases from $\infty$ to $0$
-(\bk{elementary:prop:powers}). For real $p$, $\sum\frac1{n^p}$ and the
-improper integral of $x^{-p}$ on $[1,\infty)$ converge if and only if
-$p>1$, and that on $(0,1]$ if and only if $p<1$
-(\bk{elementary:cor:real-p}).
+\begin{essthm}[2]{The series of $\log(1+x)$}{elementary:thm:log}
+For $-1<x\le1$,
+\[
+  \log(1+x)=\sum_{n=1}^\infty\frac{(-1)^{n+1}}nx^n
+  =x-\frac{x^2}2+\frac{x^3}3-\cdots ,
+  \qquad\text{and}\qquad1-\frac12+\frac13-\cdots=\log2 .
+\]
+
+For $\abs x<1$ both sides have the derivative $\frac1{1+x}$ and the value $0$ at
+$0$. The point $x=1$ is reached with Abel's theorem.
+\end{essthm}
+
+\begin{essdef}[2]{Real powers}{elementary:def:powers}
+For $a>0$ and $x\in\R$, $a^x=e^{x\log a}$. For rational $x$ this is the rational
+power (\bk{elementary:lem:powers}).
+
+\emph{Rules} (\bk{elementary:prop:powers}). For $a,b>0$ and $x,y\in\R$:
+$a^{x+y}=a^xa^y$, $(a^x)^y=a^{xy}$, $(ab)^x=a^xb^x$ and $\log(a^x)=x\log a$.
+
+\emph{Derivatives.} $(a^x)'=a^x\log a$ on $\R$, and $(x^p)'=px^{p-1}$ on
+$(0,\infty)$ for every $p\in\R$.
+
+\emph{Limits.} If $p>0$, then $x^p\to\infty$ as $x\to\infty$ and $x^p\to0$ as
+$x\to0^+$; for $p<0$ the two limits are exchanged.
 \end{essdef}
 
-\begin{essdef}[3]{Hyperbolic functions}{elementary:def:hyperbolic}
-For $x\in\R$, $\cosh x=\frac{e^x+e^{-x}}2$ and $\sinh x=\frac{e^x-e^{-x}}2$.
-\end{essdef}
-
-\Needspace{9\baselineskip}
-\begin{essthm}[3]{Properties of the hyperbolic functions}{elementary:prop:hyperbolic}
-$\cosh$ is even and $\sinh$ is odd; $\cosh^2x-\sinh^2x=1$ and $\cosh x\ge1$;
-$\sinh'=\cosh$ and $\cosh'=\sinh$; $\cosh
-x=\sum_{n=0}^\infty\frac{x^{2n}}{(2n)!}$ and $\sinh
-x=\sum_{n=0}^\infty\frac{x^{2n+1}}{(2n+1)!}$ for all $x\in\R$. $\sinh$ is a
-strictly increasing bijection of $\R$ onto $\R$, with inverse
-$\sinh^{-1}y=\log\bigl(y+\sqrt{y^2+1}\bigr)$ (solve $(e^x)^2-2ye^x-1=0$ for
-$e^x>0$) and $(\sinh^{-1})'(y)=\frac1{\sqrt{1+y^2}}$.
-\end{essthm}
-
-\esssection{Trigonometric functions}
-
-\begin{essdef}[3]{Sine and cosine}{elementary:def:trig}
-For $x\in\R$, $\sin x=\sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{(2n+1)!}$ and $\cos
-x=\sum_{n=0}^\infty \frac{(-1)^nx^{2n}}{(2n)!}$; and $\tan=\frac\sin\cos$ where
-$\cos\ne0$.
-\end{essdef}
-
-\begin{essthm}[3]{Trigonometric identities}{elementary:thm:trig}
-On $\R$, $\sin$ is odd, $\cos$ even, $\sin0=0$, $\cos0=1$, $\sin'=\cos$ and
-$\cos'=-\sin$ (term by term). A twice differentiable $f\colon\R\to\R$ with
-$f''=-f$ and $f(0)=f'(0)=0$ vanishes (\bk{elementary:lem:harmonic}). Hence,
-for all $x,y\in\R$, $\sin^2x+\cos^2x=1$, so $\abs{\sin x},\abs{\cos x}\le1$;
-and $\sin(x+y)=\sin x\cos y+\cos x\sin y$, $\cos(x+y)= \cos x\cos y-\sin x\sin
-y$, since the difference of the two sides satisfies $f''=-f$ with zero initial
-values.
-\end{essthm}
-
-\begin{essthm}[3]{The number $\pi$}{elementary:thm:pi}
-The function $\cos$ has a smallest positive zero, in $(0,2)$; it is
-$\frac\pi2$. Then, for all $x\in\R$, $\sin\frac\pi2=1$, $\cos>0$ on
-$[0,\frac\pi2)$, $\sin(x+\frac\pi2)=\cos x$, $\cos(x+\frac\pi2)=-\sin x$,
-hence $\sin(x+\pi)=-\sin x$, $\cos(x+\pi)=-\cos x$ and $\cos k\pi=(-1)^k$, and
-$\sin$, $\cos$ have period $2\pi$; $2\pi$ is the circumference of the unit
-circle (\bk{elementary:rem:circle}).
-\end{essthm}
-
-\begin{essthm}[2]{Jordan's inequality}{elementary:prop:jordan}
-For $0\le u\le\frac\pi2$, $\frac{2u}\pi\le\sin u\le u$; hence
-$\frac{2\abs u}\pi\le\abs{\sin u}\le\abs u$ for $\abs u\le\frac\pi2$, and
-$\abs{\sin u}\le\abs u$ for all $u\in\R$. On $[0,\frac\pi2]$ the graph of $\sin$
-lies between its chord and its tangent at $0$, because $\frac{\sin u}u$
-decreases.
-\end{essthm}
-
-\begin{essthm}[3]{The inverse tangent}{elementary:thm:arctan}
-$\tan=\frac\sin\cos$ is a strictly increasing bijection from
-$(-\frac\pi2,\frac\pi2)$ onto $\R$, with $\tan'=1+\tan^2$; its inverse has
-$\arctan'x=\frac1{1+x^2}$ and tends to $\pm\frac\pi2$ as $x\to\pm\infty$;
-and $\arctan x=
-\sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{2n+1}$ for $\abs x\le1$, so
-$\frac\pi4=1-\frac13+\frac15-\cdots$.
-\end{essthm}
-
-\begin{essthm}[2]{A smooth, non-analytic function}{elementary:thm:smooth}
-A function is analytic at $x_0$ if it equals the sum of a power series in
-$x-x_0$ near $x_0$. $f(x)=e^{-1/x^2}$ ($x\ne0$), $f(0)=0$, is $C^\infty$ on
-$\R$ with $f^{(n)}(0)=0$ for all $n$: its Taylor series at $0$ is $0$, while
-$f>0$ away from $0$. So $f$ is not analytic at $0$.
-\end{essthm}
-
-\Needspace{12\baselineskip}
-\esssection{Comparison of functions}
-
-\begin{essdef}[3]{$o$, $O$ and $\sim$}{elementary:def:landau}
-Let $a\in\R\cup\{\pm\infty\}$ and $f,g$ defined on a set where limits at $a$
-make sense; a property holds near $a$ if it holds for $x\ne a$ in a
-neighbourhood of $a$. As $x\to a$: $f=O(g)$ if $\abs f\le C\abs g$ near $a$
-for some $C\ge0$; $f=o(g)$ if for every $\eps>0$, $\abs f\le\eps\abs g$ near
-$a$; $f\sim g$ if $f-g=o(g)$. We write $f=g+o(h)$ for $f-g=o(h)$.
-\end{essdef}
-
-\Needspace{9\baselineskip}
-\begin{essthm}[3]{Comparison through quotients}{elementary:lem:quotient}
-Let $a\in\R\cup\{\pm\infty\}$ and $f,g$ be defined near $a$
-(\bk{elementary:def:landau}). If $g(x)\ne0$ near $a$, then, as $x\to a$,
-$f=O(g)$, $f=o(g)$, $f\sim g$ mean respectively that $\frac fg$ is bounded
-near $a$, that $\frac{f(x)}{g(x)}\to0$, and that $\frac{f(x)}{g(x)}\to1$. In
-particular $f=o(1)$ means $f(x)\to0$, and $f=O(1)$ that $f$ is bounded near
-$a$. The notation $o(g)$ stands for some function negligible against $g$, not
-a fixed one: $x^2=o(x)$ and $x^3=o(x)$ as $x\to0$, but $x^2\ne x^3$.
-\end{essthm}
-
-\begin{essthm}[3]{Rules for $o$, $O$ and $\sim$}{elementary:prop:landau-rules}
-Let $a\in\R\cup\{\pm\infty\}$ and all functions be defined near $a$
-(\bk{elementary:def:landau}). As $x\to a$: if $f_1=o(g)$ and $f_2=o(g)$, then
-$f_1+f_2=o(g)$; if $f=o(g)$ and $g=O(h)$, then $f=o(h)$; if $f_1=o(g_1)$ and
-$f_2=O(g_2)$, then $f_1f_2=o(g_1g_2)$. The relation $\sim$ is an equivalence
-relation, and $f\sim g$ gives $\frac12\abs g\le \abs f\le\frac32\abs g$ near
-$a$. If $f_1\sim g_1$ and $f_2\sim g_2$, then $f_1f_2\sim g_1g_2$, and
-$\frac{f_1}{f_2}\sim\frac{g_1}{g_2}$ if $g_2\ne0$ near $a$. If $f\sim g$, then
-$f$ and $g$ have the same sign near $a$, and if $g(x)\to\ell\in\Rext$, then
-$f(x)\to\ell$.
+\begin{essthm}[2]{Real exponents in series and
+integrals}{elementary:cor:real-p}
+Let $p\in\R$.
+\begin{itemize}
+  \item The series $\sum\frac1{n^p}$ converges if and only if $p>1$.
+  \item The improper integral of $x^{-p}$ on $[1,\infty)$ converges if and only
+        if $p>1$; then $\int_1^\infty x^{-p}\dd x=\frac1{p-1}$.
+  \item The improper integral of $x^{-p}$ on $(0,1]$ converges if and only if
+        $p<1$; then $\int_0^1x^{-p}\dd x=\frac1{1-p}$.
+\end{itemize}
 \end{essthm}
 
 \begin{esspitfall}
-Equivalents cannot be added or composed: $x+1\sim x$ and $-x\sim-x$ as $x\to
-\infty$, but $1$ is not equivalent to $0$ (only a function that vanishes near
-$a$ is equivalent to $0$); and $e^{x+1}=e\,e^x$ is not equivalent to $e^x$.
-Write $f=g+o(g)$ and carry the $o$-term along instead.
+\emph{Fixed base or fixed exponent.} $(2^x)'=2^x\log2$, not $x2^{x-1}$. When
+base and exponent both vary, write the power with $\exp$: for $x>0$,
+$x^x=e^{x\log x}$ and $(x^x)'=x^x(\log x+1)$.
+
+\emph{``$1^\infty$'' is not $1$.} $\bigl(1+\frac xn\bigr)^n
+=\exp\bigl(n\log(1+\frac xn)\bigr)\to e^x$ (\exr{elementary:exr:limit}).
+
+\emph{The series of $\log(1+x)$ is valid on $(-1,1]$ only.} For $x>1$ the number
+$\log(1+x)$ exists, but the series diverges. One finds $\log3$ from
+$\log3=-\log(1-\frac23)$.
 \end{esspitfall}
 
+\begin{essdef}[1]{Hyperbolic functions}{elementary:def:hyperbolic}
+For $x\in\R$,
+\[
+  \cosh x=\frac{e^x+e^{-x}}2=\sum_{n=0}^\infty\frac{x^{2n}}{(2n)!},\qquad
+  \sinh x=\frac{e^x-e^{-x}}2=\sum_{n=0}^\infty\frac{x^{2n+1}}{(2n+1)!} .
+\]
+
+\emph{Properties} (\bk{elementary:prop:hyperbolic}). $\cosh$ is even and $\sinh$
+is odd; $\cosh^2x-\sinh^2x=1$ and $\cosh x\ge1$; $\sinh'=\cosh$ and
+$\cosh'=\sinh$.
+
+$\sinh$ is a strictly increasing bijection of $\R$ onto $\R$. Its inverse is
+$\sinh^{-1}y=\log\bigl(y+\sqrt{y^2+1}\bigr)$, with
+$(\sinh^{-1})'(y)=\frac1{\sqrt{1+y^2}}$.
+\end{essdef}
+
+\esssection{Trigonometric functions}
+
+\begin{essdef}[2]{Sine and cosine}{elementary:def:trig}
+For $x\in\R$,
+\[
+  \sin x=\sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{(2n+1)!},\qquad
+  \cos x=\sum_{n=0}^\infty\frac{(-1)^nx^{2n}}{(2n)!} ,
+\]
+power series with radius of convergence $\infty$.
+
+\emph{First properties} (\bk{elementary:prop:trig-derivatives}). $\sin'=\cos$
+and $\cos'=-\sin$; $\sin0=0$ and $\cos0=1$; $\sin$ is odd and $\cos$ is even.
+\end{essdef}
+
+\begin{essthm}[3]{Trigonometric identities}{elementary:thm:trig}
+For all $x,y\in\R$,
+\begin{gather*}
+  \sin^2x+\cos^2x=1,\qquad\text{so }\abs{\sin x}\le1\text{ and }
+  \abs{\cos x}\le1 ;\\
+  \sin(x+y)=\sin x\cos y+\cos x\sin y,\qquad
+  \cos(x+y)=\cos x\cos y-\sin x\sin y .
+\end{gather*}
+
+\emph{Idea of the proof.} A twice differentiable function $f\colon\R\to\R$ with
+$f''=-f$ and $f(0)=f'(0)=0$ is $0$ (\bk{elementary:lem:harmonic}). For fixed
+$y$, the difference of the two sides of an addition formula is such a function
+of $x$.
+\end{essthm}
+
+\begin{essthm}[2]{Double angles and products}{elementary:cor:trig-formulas}
+For all $x,y\in\R$,
+\begin{gather*}
+  \sin2x=2\sin x\cos x,\qquad\cos2x=2\cos^2x-1=1-2\sin^2x ,\\
+  \cos x\cos y=\tfrac12\bigl(\cos(x-y)+\cos(x+y)\bigr),\qquad
+  \sin x\sin y=\tfrac12\bigl(\cos(x-y)-\cos(x+y)\bigr),\\
+  \sin x\cos y=\tfrac12\bigl(\sin(x+y)+\sin(x-y)\bigr) .
+\end{gather*}
+
+The last three formulas turn products into sums; they give the integrals of the
+chapter on Fourier series.
+\end{essthm}
+
+\Needspace{12\baselineskip}
+\begin{essthm}[2]{The number $\pi$}{elementary:thm:pi}
+The function $\cos$ has a smallest positive zero; $\frac\pi2$ is defined as this
+number. It lies in $(0,2)$, $\cos>0$ on $[0,\frac\pi2)$, and $\sin\frac\pi2=1$.
+
+For all $x\in\R$,
+\begin{gather*}
+  \sin(x+\tfrac\pi2)=\cos x,\qquad\cos(x+\tfrac\pi2)=-\sin x,\\
+  \sin(x+\pi)=-\sin x,\qquad\cos(x+\pi)=-\cos x .
+\end{gather*}
+So $\sin$ and $\cos$ have the period $2\pi$. The number $2\pi$ is the
+circumference of the unit circle (\bk{elementary:rem:circle}).
+\end{essthm}
+
+\begin{essthm}[2]{Values, zeros and variations of $\sin$ and
+$\cos$}{elementary:prop:signs}
+\begin{itemize}
+  \item For $k\in\Z$, $\cos k\pi=(-1)^k$ and $\sin k\pi=0$. Moreover
+        $\cos\frac\pi4=\sin\frac\pi4=\frac1{\sqrt2}$.
+  \item $\sin x=0$ if and only if $x\in\pi\Z$; $\cos x=0$ if and only if
+        $x\in\frac\pi2+\pi\Z$; $\cos x=1$ if and only if $x\in2\pi\Z$.
+  \item $\sin$ increases strictly on $[0,\frac\pi2]$ from $0$ to $1$, and
+        decreases strictly on $[\frac\pi2,\pi]$ from $1$ to $0$. $\cos$
+        decreases strictly on $[0,\pi]$ from $1$ to $-1$.
+  \item For all real $a,b$ with $a^2+b^2=1$ there is exactly one $t\in[0,2\pi)$
+        with $(a,b)=(\cos t,\sin t)$.
+\end{itemize}
+\end{essthm}
+
+\begin{essthm}[1]{Jordan's inequality}{elementary:prop:jordan}
+For $0\le u\le\frac\pi2$,
+\[
+  \frac{2u}\pi\le\sin u\le u :
+\]
+the graph of $\sin$ lies between its chord on $[0,\frac\pi2]$ and its tangent at
+$0$. The reason for the first inequality is that $u\mapsto\frac{\sin u}u$
+decreases on $(0,\frac\pi2]$.
+
+Hence $\abs{\sin u}\ge\frac{2\abs u}\pi$ for $\abs u\le\frac\pi2$. The
+inequality $\abs{\sin u}\le\abs u$ holds for every $u\in\R$.
+\end{essthm}
+
+\begin{essthm}[2]{The inverse tangent}{elementary:thm:arctan}
+The function $\tan=\frac{\sin}{\cos}$ is a strictly increasing bijection from
+$(-\frac\pi2,\frac\pi2)$ onto $\R$, with $\tan'=1+\tan^2=\frac1{\cos^2}$. Its
+inverse is $\arctan\colon\R\to(-\frac\pi2,\frac\pi2)$:
+\[
+  \arctan'x=\frac1{1+x^2},\qquad\arctan x\to\frac\pi2\ (x\to\infty),\qquad
+  \arctan x\to-\frac\pi2\ (x\to-\infty) .
+\]
+
+For $\abs x\le1$, $\arctan x=\sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{2n+1}$; at
+$x=1$, $\frac\pi4=1-\frac13+\frac15-\frac17+\cdots$
+
+\emph{Caution.} $\tan(\arctan x)=x$ for every $x\in\R$, but $\arctan(\tan y)=y$
+only for $\abs y<\frac\pi2$: $\arctan(\tan\pi)=0$.
+\end{essthm}
+
+\Needspace{11\baselineskip}
+\begin{essthm}[2]{A smooth function that is not
+analytic}{elementary:thm:smooth}
+A function $f$, defined on an open interval containing $x_0$, is \emph{analytic}
+at $x_0$ if for some $r>0$ it is the sum of a power series
+$\sum_{n\ge0}a_n(x-x_0)^n$ for $\abs{x-x_0}<r$ (\bk{elementary:def:analytic}).
+The series is then the Taylor series of $f$ at $x_0$.
+
+Let $f(x)=e^{-1/x^2}$ for $x\ne0$ and $f(0)=0$. This function is of class
+$C^\infty$ on $\R$, and $f^{(n)}(0)=0$ for every $n\ge0$. So its Taylor series
+at $0$ has the sum $0$ everywhere, although $f(x)>0$ for $x\ne0$: $f$ is not
+analytic at $0$.
+\end{essthm}
+
+\Needspace{21\baselineskip}
+\esssection{Comparison of functions}
+
+\begin{essdef}[3]{$o$, $O$ and $\sim$}{elementary:def:landau}
+Let $a\in\R$ or $a=\pm\infty$, and let $f,g$ be real functions on a set on which
+limits at $a$ make sense. A property holds \emph{near $a$} if it holds for all
+points $x\ne a$ of this set in some neighbourhood of $a$. As $x\to a$:
+\begin{itemize}
+  \item $f=O(g)$ if there is $C\ge0$ with $\abs{f(x)}\le C\abs{g(x)}$ near $a$;
+  \item $f=o(g)$ if for \emph{every} $\eps>0$, $\abs{f(x)}\le\eps\abs{g(x)}$
+        near $a$;
+  \item $f\sim g$ ($f$ is \emph{equivalent} to $g$) if $f-g=o(g)$.
+\end{itemize}
+
+One writes $f=g+o(h)$ for $f-g=o(h)$. In particular $f=o(1)$ means that
+$f(x)\to0$, and $f=O(1)$ that $f$ is bounded near $a$.
+
+The sign $o(g)$ stands for some function that is negligible compared with $g$,
+not for a fixed one: as $x\to0$, $x^2=o(x)$ and $x^3=o(x)$. Sequences are the
+case $n\to\infty$.
+\end{essdef}
+
+\begin{essthm}[2]{Comparison through quotients}{elementary:lem:quotient}
+Let $f$ and $g$ be defined near $a$, a real number or $\pm\infty$, with
+$g(x)\ne0$ near $a$. As $x\to a$:
+\begin{itemize}
+  \item $f=o(g)$ if and only if $\frac{f(x)}{g(x)}\to0$;
+  \item $f=O(g)$ if and only if $\frac fg$ is bounded near $a$;
+  \item $f\sim g$ if and only if $\frac{f(x)}{g(x)}\to1$.
+\end{itemize}
+\end{essthm}
+
 \begin{essex}[3]{Standard equivalents}{elementary:ex:landau}
-As $x\to0$: $\sin x\sim x$, $e^x-1\sim x$ and $\log(1+x)\sim x$, since the
-quotients are difference quotients tending to the derivative at $0$, which is
-$1$. As $x\to\infty$: $3x^2+x\sim3x^2$; $x\sin x=O(x)$ but is not equivalent
-to $x$. As $n\to\infty$: $\sqrt{n+1}-\sqrt n\sim\frac1{2\sqrt n}$.
+As $x\to0$: $\sin x\sim x$, $e^x-1\sim x$ and $\log(1+x)\sim x$. In general, if
+$f$ is differentiable at $0$ with $f(0)=0$ and $f'(0)\ne0$, then $f(x)\sim
+f'(0)\,x$.
+
+As $x\to\infty$: a non-zero polynomial is equivalent to its term of highest
+degree; for instance $3x^2+x\sim3x^2$.
+
+As $n\to\infty$: $\sqrt{n+1}-\sqrt n=\frac1{\sqrt{n+1}+\sqrt n}
+\sim\frac1{2\sqrt n}$.
 \end{essex}
 
-\begin{essthm}[3]{Compared growth}{elementary:prop:compared}
-For $\alpha,\beta>0$: $(\log x)^\beta=o(x^\alpha)$ and $x^\alpha=o(e^{\beta
-x})$ as $x\to\infty$; $x^\alpha\abs{\log x}^\beta\to0$ as $x\to0^+$; and for
-$q>1$, $n^\alpha=o(q^n)$ and $q^n=o(n!)$.
+\begin{essthm}[2]{Rules for $o$, $O$ and $\sim$}{elementary:prop:landau-rules}
+Let all the functions be defined near $a$, a real number or $\pm\infty$. As
+$x\to a$:
+\begin{itemize}
+  \item \emph{Sums.} If $f_1=o(g)$ and $f_2=o(g)$, then $f_1+f_2=o(g)$; the same
+        holds with $O$ throughout.
+  \item \emph{Chains.} If $f=o(g)$ and $g=O(h)$, or $f=O(g)$ and $g=o(h)$, then
+        $f=o(h)$.
+  \item \emph{Products.} If $f_1=o(g_1)$ and $f_2=O(g_2)$, then
+        $f_1f_2=o(g_1g_2)$.
+  \item \emph{Equivalents.} The relation $\sim$ is reflexive, symmetric and
+        transitive. If $f_1\sim g_1$ and $f_2\sim g_2$, then
+        $f_1f_2\sim g_1g_2$, and $\frac{f_1}{f_2}\sim\frac{g_1}{g_2}$ if
+        $g_2(x)\ne0$ near $a$.
+  \item \emph{Sign and limit.} If $f\sim g$, then $f(x)$ and $g(x)$ have the
+        same sign near $a$; and if $g(x)$ has a limit in $[-\infty,\infty]$,
+        then $f(x)$ has the same limit.
+\end{itemize}
+\end{essthm}
+
+\begin{esspitfall}
+\emph{Equivalents cannot be added.} As $x\to\infty$, $x+1\sim x$ and $-x\sim-x$,
+but the sums $1$ and $0$ are not equivalent: only a function that vanishes near
+$a$ is equivalent to $0$.
+
+\emph{Equivalents cannot be composed.} As $x\to\infty$, $x+1\sim x$, but
+$e^{x+1}=e\cdot e^x$ is not equivalent to $e^x$.
+
+To add or to compose, write $f=g+o(g)$ and carry the $o$-term along.
+\end{esspitfall}
+
+\begin{essthm}[2]{Compared growth}{elementary:prop:compared}
+Let $\alpha,\beta>0$ and $q>1$.
+\begin{itemize}
+  \item As $x\to\infty$, $(\log x)^\beta=o(x^\alpha)$ and
+        $x^\alpha=o(e^{\beta x})$.
+  \item As $x\to0^+$, $x^\alpha\abs{\log x}^\beta\to0$.
+  \item As $n\to\infty$, $n^\alpha=o(q^n)$ and $q^n=o(n!)$.
+\end{itemize}
+
+From small to large: logarithms, powers, exponentials, factorials.
 \end{essthm}
 
 \esssection{Taylor's formula and expansions}
 
-\begin{essdef}[3]{Expansion of order $n$}{elementary:def:expansion}
-Let $f$ be defined on an open interval containing $x_0$, and $n\ge0$. $f$ has
-an expansion of order $n$ at $x_0$ (a \emph{d\'eveloppement limit\'e}) if
-$f(x)=\sum_{k=0}^na_k(x-x_0)^k+o((x-x_0)^n)$ as $x\to x_0$ and $f(x_0)=a_0$; the
-polynomial $\sum_ka_k(x-x_0)^k$ is its principal part. The coefficients are
-unique; an even (odd) function has only even (odd) powers at $0$
-(\bk{elementary:prop:expansion-unique}).
+\begin{essdef}[2]{Expansion of order $n$}{elementary:def:expansion}
+Let $f$ be defined on an open interval containing $x_0$, and let $n\ge0$. The
+function $f$ has an \emph{expansion of order $n$} at $x_0$ (in French,
+\emph{d\'eveloppement limit\'e}) if there are real numbers $a_0,\dots,a_n$ with
+$f(x_0)=a_0$ and
+\[
+  f(x)=\sum_{k=0}^na_k(x-x_0)^k+o\bigl((x-x_0)^n\bigr)\qquad(x\to x_0) .
+\]
+The polynomial $\sum_{k=0}^na_k(x-x_0)^k$ is its \emph{principal part}.
+
+The coefficients are unique. At $x_0=0$, an even function has only even powers,
+and an odd function only odd ones (\bk{elementary:prop:expansion-unique}).
 \end{essdef}
 
+\Needspace{9\baselineskip}
 \begin{essthm}[3]{Taylor--Young formula}{elementary:thm:taylor-young}
-If $f$ is defined on an open interval containing $x_0$ and is $n$ times
-differentiable at $x_0$ ($n\ge1$), then $f(x)=\sum_{k=0}^n
-\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+o((x-x_0)^n)$ as $x\to x_0$.
+Let $n\ge1$, and let $f$ be defined on an open interval containing $x_0$ and $n$
+times differentiable at $x_0$: $f',\dots,f^{(n-1)}$ exist near $x_0$, and
+$f^{(n-1)}$ is differentiable at $x_0$. Then, as $x\to x_0$,
+\[
+  f(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+o\bigl((x-x_0)^n\bigr) .
+\]
 \end{essthm}
 
-\Needspace{8\baselineskip}
-\begin{essproof}[2]{Induction with the mean value theorem}{elementary:thm:taylor-young}
-The setting is that of \bk{elementary:thm:taylor-young}.
-\emph{Step 1.} With $P_n$ the Taylor polynomial of $f$ at $x_0$, $R=f-P_n$ has
-$R^{(k)}(x_0)=0$ for $k\le n$; we prove by induction on $n$ that every such
-$R$ is $o((x-x_0)^n)$. \emph{Step 2.} For $n=1$, $\frac{R(x)}{x-x_0}\to
-R'(x_0)=0$. \emph{Step 3.} For $n\ge2$, $R'(t)=o((t-x_0)^{n-1})$ by induction,
-and $R(x)=R'(c) (x-x_0)$ with $c$ between $x_0$ and $x$, so
+\begin{essproof}[1]{Induction with the mean value
+theorem}{elementary:thm:taylor-young}
+Let $n\ge1$, let $f$ be $n$ times differentiable at $x_0$, and let $P_n$ be its
+Taylor polynomial of degree $n$ at $x_0$.
+
+\emph{Step 1: what to prove.} The error $R=f-P_n$ satisfies $R^{(k)}(x_0)=0$ for
+$k=0,\dots,n$. We show by induction on $n$ that every such function is
+$o((x-x_0)^n)$.
+
+\emph{Step 2: $n=1$.}
+$\frac{R(x)}{x-x_0}=\frac{R(x)-R(x_0)}{x-x_0}\to R'(x_0)=0$.
+
+\emph{Step 3: from $n-1$ to $n$, $n\ge2$.} The induction hypothesis applies to
+$R'$: given $\eps>0$, $\abs{R'(t)}\le\eps\abs{t-x_0}^{n-1}$ for $t$ near $x_0$.
+By the mean value theorem $R(x)=R'(c)(x-x_0)$ with $c$ between $x_0$ and $x$; so
 $\abs{R(x)}\le\eps\abs{x-x_0}^n$ near $x_0$.
 \end{essproof}
 
-\begin{essthm}[2]{Taylor's formula with integral remainder}{elementary:thm:taylor-integral}
-If $n\ge0$ and $f^{(n+1)}$ exists and is continuous on an open interval
-containing $x_0$ and $x$, then
-$f(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+\int_{x_0}^x\frac{(x-t)^n}
-{n!}f^{(n+1)}(t)\dd t$ (induction, integrating by parts). Taylor--Young
-describes the error only as $x\to x_0$; the Lagrange form
-(\bk{derivative:thm:taylor}) bounds it at every $x$, and the integral form
-expresses it exactly, so that its sign can be read off
-(\exr{elementary:exr:integral-remainder}).
+\begin{essthm}[2]{Taylor's formula with integral
+remainder}{elementary:thm:taylor-integral}
+Let $n\ge0$, let $f$ be $n+1$ times differentiable on an open interval $I$ with
+$f^{(n+1)}$ continuous, and let $x_0,x\in I$. Then
+\[
+  f(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k
+  +\int_{x_0}^x\frac{(x-t)^n}{n!}\,f^{(n+1)}(t)\dd t .
+\]
+The proof is by induction on $n$, integrating by parts.
+
+\emph{Three forms of Taylor's formula.} The Taylor--Young formula describes the
+error only as $x\to x_0$. The Lagrange form (\bk{derivative:thm:taylor}) bounds
+the error at a given $x$. The integral form is an exact expression of the error.
 \end{essthm}
 
-\begin{essthm}[3]{Standard expansions at $0$}{elementary:thm:standard-expansions}
-As $x\to0$, for every $n\ge0$ and every real $\alpha$:
-$e^x=\sum_{k=0}^n\frac{x^k}{k!}+o(x^n)$; $\frac1{1-x}=\sum_{k=0}^nx^k+o(x^n)$;
-$\log(1+x)=\sum_{k=1}^n\frac{(-1)^{k+1}x^k}k+o(x^n)$; $\sin
-x=\sum_{k=0}^n\frac{(-1)^kx^{2k+1}}{(2k+1)!}+o(x^{2n+2})$; $\cos
-x=\sum_{k=0}^n\frac{(-1)^kx^{2k}}{(2k)!}+o(x^{2n+1})$; $\arctan
-x=\sum_{k=0}^n\frac{(-1)^kx^{2k+1}}{2k+1}+o(x^{2n+2})$;
-$(1+x)^\alpha=\sum_{k=0}^n\binom\alpha kx^k+o(x^n)$ with $\binom\alpha
-k=\frac{\alpha(\alpha-1)
-\cdots(\alpha-k+1)}{k!}$. A power series gives an expansion of every order,
-with error $O(x^{n+1})$, if its radius is positive
-(\bk{elementary:prop:series-expansion}).
+\begin{essthm}[2]{Operations on expansions}{elementary:prop:expansion-ops}
+Let $f$ and $g$ have expansions of order $n$ at $0$, with principal parts $P$
+and $Q$. For a polynomial $S$, let $T_n(S)$ be $S$ without its terms of degree
+$>n$. Expansions of order $n$ at $0$ exist for:
+\begin{itemize}
+  \item $f+g$, with principal part $P+Q$;
+  \item $fg$, with principal part $T_n(PQ)$;
+  \item $f\circ g$ if $g(0)=0$, with principal part $T_n(P\circ Q)$;
+  \item $\frac fg$ if $g(0)\ne0$: put $u=1-\frac g{g(0)}$, so that $u(0)=0$ and
+        $\frac fg=\frac1{g(0)}\,f\cdot\frac1{1-u}$.
+\end{itemize}
+
+\emph{Integration.} If $f$ is continuous on an open interval containing $0$,
+then $x\mapsto\int_0^xf$ has an expansion of order $n+1$ at $0$, with principal
+part $\int_0^xP$.
 \end{essthm}
 
-\begin{essthm}[3]{Operations on expansions}{elementary:prop:expansion-ops}
-If $f$, $g$ have expansions of order $n$ at $0$
-(\bk{elementary:def:expansion}) with principal parts $P$, $Q$: $f+g$ has
-principal part $P+Q$ and $fg$ the truncation $T_n(PQ)$ to degree $n$; if
-$g(0)=0$, $f\circ g$ has principal part $T_n(P\circ Q)$; and if $f$ is
-continuous on an open interval containing $0$, $\int_0^xf$ has an expansion of
-order $n+1$ with principal part $\int_0^xP$. A quotient with $g(0)\ne0$ uses
-$\frac1{1-u}=1+u+u^2+\cdots$.
+\begin{essthm}[3]{Standard expansions at
+$0$}{elementary:thm:standard-expansions}
+As $x\to0$, for every $n\ge0$ and every $\alpha\in\R$:
+\begin{align*}
+  e^x&=\sum_{k=0}^n\frac{x^k}{k!}+o(x^n)
+     =1+x+\frac{x^2}2+\frac{x^3}6+o(x^3),\\
+  \frac1{1-x}&=\sum_{k=0}^nx^k+o(x^n)
+     =1+x+x^2+x^3+o(x^3),\\
+  \log(1+x)&=\sum_{k=1}^n\frac{(-1)^{k+1}x^k}k+o(x^n)
+     =x-\frac{x^2}2+\frac{x^3}3+o(x^3),\\
+  \sin x&=\sum_{k=0}^n\frac{(-1)^kx^{2k+1}}{(2k+1)!}+o(x^{2n+2})
+     =x-\frac{x^3}6+o(x^4),\\
+  \cos x&=\sum_{k=0}^n\frac{(-1)^kx^{2k}}{(2k)!}+o(x^{2n+1})
+     =1-\frac{x^2}2+\frac{x^4}{24}+o(x^5),\\
+  \arctan x&=\sum_{k=0}^n\frac{(-1)^kx^{2k+1}}{2k+1}+o(x^{2n+2})
+     =x-\frac{x^3}3+o(x^4),\\
+  (1+x)^\alpha&=\sum_{k=0}^n\binom\alpha kx^k+o(x^n)
+     =1+\alpha x+\frac{\alpha(\alpha-1)}2x^2+o(x^2),
+\end{align*}
+where $\binom\alpha0=1$ and
+$\binom\alpha k=\frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}$ for $k\ge1$.
+
+For example $\sqrt{1+x}=1+\frac x2-\frac{x^2}8+o(x^2)$, and
+$1-\cos x\sim\frac{x^2}2$.
 \end{essthm}
 
-\begin{essmethod}[3]{compute a limit or an equivalent with expansions}
+\begin{essmethod}[2]{compute a limit or an equivalent with expansions}
 \begin{steps}
-  \item Bring the point to $0$ ($x=x_0+h$, or $x=\frac1h$ at infinity).
-  \item Expand each piece to the first order that survives the
-        cancellations, and no further: $x-\sin x=\frac{x^3}6+o(x^3)$, so
-        $\frac{x-\sin x}{x^3}\to\frac16$.
-  \item Combine with the operations: products truncated, compositions
-        with an inner function tending to $0$, quotients through
-        $\frac1{1-u}$; for example $\tan x=x+\frac{x^3}3+o(x^3)$.
-  \item Read off the first non-zero term: it is an equivalent, and gives the
-        limit and the sign.
+  \item Bring the point to $0$: put $x=x_0+h$, or $x=\frac1h$ if $x\to\infty$.
+  \item Expand each piece to the first order at which something does not cancel,
+        and no further.
+  \item Combine the pieces: truncate the products; compose only with an inner
+        function that tends to $0$; use $\frac1{1-u}$ for the quotients.
+  \item The first non-zero term is an equivalent; it gives the limit and the
+        sign.
 \end{steps}
+
+\emph{Example.} $x-\sin x=\frac{x^3}6+o(x^3)$, so
+$\frac{x-\sin x}{x^3}\to\frac16$ as $x\to0$. To order $1$ one finds only
+$x-\sin x=o(x)$, which is not enough.
 \end{essmethod}
 
-\begin{essex}[3]{Computing with expansions}{elementary:ex:expansions}
-As $x\to0$, $\tan x=x+\frac{x^3}3+o(x^3)$ and $\frac{x-\sin
-x}{x^3}\to\frac16$; and as $n\to\infty$, with
-$n\log(1+\frac1n)=1-\frac1{2n}+o(\frac1n)$,
-$(1+\frac1n)^n=e(1-\frac1{2n}+o(\frac1n))$, so $e-(1+\frac1n)^n\sim\frac
-e{2n}$.
+\begin{essex}[2]{Two computations with expansions}{elementary:ex:expansions}
+\emph{The tangent.} As $x\to0$, $\frac1{\cos x}=1+\frac{x^2}2+o(x^3)$, so
+\[
+  \tan x=\Bigl(x-\frac{x^3}6+o(x^3)\Bigr)\Bigl(1+\frac{x^2}2+o(x^3)\Bigr)
+  =x+\frac{x^3}3+o(x^3) .
+\]
+
+\emph{The speed of $(1+\frac1n)^n$.} As $n\to\infty$,
+$n\log(1+\frac1n)=1-\frac1{2n}+o(\frac1n)$. Taking the exponential,
+\[
+  \Bigl(1+\frac1n\Bigr)^n=e\Bigl(1-\frac1{2n}+o\Bigl(\frac1n\Bigr)\Bigr),
+  \qquad\text{so}\qquad e-\Bigl(1+\frac1n\Bigr)^n\sim\frac e{2n} .
+\]
 \end{essex}
 
-\Needspace{11\baselineskip}
-\begin{essthm}[3]{Comparison by equivalents}{elementary:thm:equivalent-tests}
-Let $(a_n)$, $(b_n)$ be real sequences with $b_n\ge0$ for large $n$. If
-$a_n=O(b_n)$ and $\sum b_n$ converges, then $\sum a_n$ converges absolutely;
-if $a_n\sim b_n$, the two series converge or diverge together. Let $f,g$ be
-Riemann integrable on $[c,d]$ for every $d>c$, with $g\ge0$ on $[c,\infty)$:
-if $f=O(g)$ as $x\to \infty$ and the improper integral of $g$ on $[c,\infty)$
-converges, so do those of $\abs f$ and $f$; if $f\sim g$, the two improper
-integrals converge or diverge together. The same holds on $(\gamma,c]$ as
-$x\to\gamma^+$, for $f,g$ integrable on $[d,c]$ for every $d\in(\gamma,c)$ and
-$g\ge0$. For example $\sum(1-\cos \frac1n)$ converges,
-$\sum\log(1+\frac1n)$ diverges, the improper integral of $e^{1/x}-1$ on
-$[1,\infty)$ diverges, and that of $\frac{\sin x}{x^{3/2}}$ on $(0,1]$
-converges (\bk{elementary:ex:equivalent-tests}).
+\Needspace{8\baselineskip}
+\begin{esspitfall}
+\emph{An expansion is local.} $e^x=1+x+\frac{x^2}2+o(x^2)$ says nothing at a
+given $x$: at $x=3$ the principal part is $8.5$, and $e^3=20.08\ldots$
+
+\emph{An expansion does not determine the function.} The function
+$x\mapsto e^{-1/x^2}$, with the value $0$ at $0$, has at $0$ the same expansion
+$0+o(x^n)$ as the zero function, for every $n$.
+\end{esspitfall}
+
+\esssection{Equivalents in series and integrals}
+
+\begin{essthm}[2]{Comparison by equivalents}{elementary:thm:equivalent-tests}
+\emph{Series.} Let $b_n\ge0$ for all large $n$. If $a_n=O(b_n)$ and $\sum b_n$
+converges, then $\sum a_n$ converges absolutely. If $a_n\sim b_n$, then the two
+series both converge or both diverge.
+
+\emph{Improper integrals.} Let $f$ and $g$ be Riemann integrable on $[c,d]$ for
+every $d>c$, with $g\ge0$ on $[c,\infty)$. If $f=O(g)$ as $x\to\infty$ and the
+improper integral of $g$ on $[c,\infty)$ converges, then that of $f$ converges
+absolutely. If $f\sim g$ as $x\to\infty$, then the two improper integrals both
+converge or both diverge. The same holds on $(\gamma,c]$, as $x\to\gamma^+$.
 \end{essthm}
 
+\begin{essex}[2]{Using equivalents}{elementary:ex:equivalent-tests}
+\begin{itemize}
+  \item $\sum(1-\cos\frac1n)$ converges, because
+        $1-\cos\frac1n\sim\frac1{2n^2}$.
+  \item $\sum\log(1+\frac1n)$ diverges, because $\log(1+\frac1n)\sim\frac1n$.
+  \item The improper integral of $e^{1/x}-1$ on $[1,\infty)$ diverges, because
+        $e^{1/x}-1\sim\frac1x$ as $x\to\infty$.
+  \item The improper integral of $\frac{\sin x}{x^{3/2}}$ on $(0,1]$ converges,
+        because $\frac{\sin x}{x^{3/2}}\sim x^{-1/2}$ as $x\to0^+$.
+\end{itemize}
+\end{essex}
+
 \begin{esspitfall}
-Equivalents decide convergence only for terms of constant sign:
-$\frac{(-1)^n}{\sqrt n}+\frac1n\sim\frac{(-1)^n}{\sqrt n}$, yet the series of
-the first diverges and that of the second converges.
+\emph{Equivalents decide convergence only for terms of constant sign.} Let
+$b_n=\frac{(-1)^n}{\sqrt n}$ and $a_n=\frac{(-1)^n}{\sqrt n}+\frac1n$. Then
+$a_n\sim b_n$; but $\sum b_n$ converges (alternating series), whereas $\sum a_n$
+diverges (it is the sum of a convergent series and the harmonic series).
 \end{esspitfall}
 
 \esssection{Exercises}
 
 \begin{essexercises}
-\begin{tight}
-  \item \exr{elementary:exr:limit}: $(1+\frac xn)^n\to e^x$ for every
+\begin{itemize}
+  \item \exr{elementary:exr:limit}: $\bigl(1+\frac xn\bigr)^n\to e^x$ for every
         $x\in\R$ (\stars{3}).
   \item \exr{elementary:exr:log-growth}: $x^{1/x}\to1$ and
-        $\frac{\log(\log x)}{\log x}\to0$ as $x\to\infty$, $x^x\to1$ as
-        $x\to0^+$ (\stars{2}).
+        $\frac{\log(\log x)}{\log x}\to0$ as $x\to\infty$; $x^x\to1$ as
+        $x\to0^+$; but $(\log x)^{\log x}>x^2$ for $x>e^{(e^2)}$ (\stars{1}).
   \item \exr{elementary:exr:log-inequalities}: $\frac x{1+x}\le\log(1+x)\le x$
-        for $x>-1$; $\sum_{k\le n}\frac1k-\log n$ converges to Euler's
-        constant (\stars{3}).
-  \item \exr{elementary:exr:functional}: continuous solutions $f\colon\R\to\R$
-        of $f(x+y)=f(x)f(y)$, not zero, are $a^x$ with $a=f(1)>0$ (\stars{2}).
-  \item \exr{elementary:exr:discontinuous-derivative}: $x^2\sin\frac1x$,
-        extended by $0$ at $0$, is differentiable on $\R$ with a derivative
-        discontinuous at $0$ (\stars{2}).
-  \item \exr{elementary:exr:pi}: $3<\pi<3.2$ from the cosine series
+        for $x>-1$; hence $\sum_{k=1}^n\frac1k-\log n$ converges, to Euler's
+        constant $\gamma$ (\stars{3}).
+  \item \exr{elementary:exr:functional}: the continuous functions
+        $f\colon\R\to\R$ with $f(x+y)=f(x)f(y)$, other than $0$, are the
+        functions $x\mapsto a^x$ with $a=f(1)>0$ (\stars{1}).
+  \item \exr{elementary:exr:discontinuous-derivative}: $x\mapsto
+        x^2\sin\frac1x$, with the value $0$ at $0$, is differentiable on $\R$,
+        and its derivative is not continuous at $0$ (\stars{2}).
+  \item \exr{elementary:exr:pi}: $3<\pi<3.2$, from the series of the cosine
         (\stars{1}).
   \item \exr{elementary:exr:log2}: $\log2=\sum_{n=1}^\infty\frac1{n2^n}$, which
         converges much faster than $1-\frac12+\frac13-\cdots$ (\stars{1}).
-  \item \exr{elementary:exr:bump}: smooth functions equal to $0$ on one
-        interval and $1$ on another (\stars{1}).
+\end{itemize}
+\end{essexercises}
+
+\begin{essexercises}
+\begin{itemize}
+  \item \exr{elementary:exr:bump}: a function of class $C^\infty$ that is $1$ on
+        $[-1,1]$ and $0$ outside $(-2,2)$, built from $e^{-1/x}$ (\stars{1}).
   \item \exr{elementary:exr:sigmoid}: the sigmoid $\sigma(x)=\frac1{1+e^{-x}}$
-        has $\sigma'=\sigma(1-\sigma)$ and inverse $\log\frac p{1-p}$; and
-        $\max(x,y)\le \log(e^x+e^y)\le\max(x,y)+\log2$ (\stars{2}).
-  \item \exr{elementary:exr:tanh}: $\tanh=\frac{\sinh}{\cosh}$ has
-        $\tanh'=1-\tanh^2$, is a bijection of $\R$ onto $(-1,1)$ with inverse
-        $\frac12\log\frac{1+y}{1-y}$, and $\tanh x=2\sigma(2x)-1$ for the
-        sigmoid $\sigma$ (\stars{2}).
-  \item \exr{elementary:exr:taylor-exp}: $\abs{e^x-\sum_{k\le
-        n}\frac{x^k}{k!}}\le \frac{\abs x^{n+1}}{(n+1)!}e^{\abs x}$ from $E'=E$
-        and $E(0)=1$ alone (\stars{2}).
-  \item \exr{elementary:exr:sinc}: the improper integral of $\frac{\sin x}x$ on
-        $[1,\infty)$ converges, that of $\frac{\abs{\sin x}}x$ diverges
-        (\stars{3}).
-  \item \exr{elementary:exr:expansions}: $e^x\sin x=x+x^2+\frac{x^3}3+o(x^3)$,
-        $\log\cos x=-\frac{x^2}2-\frac{x^4}{12}+o(x^4)$, $\sqrt[3]{1+x}=1+\frac
-        x3-
-        \frac{x^2}9+o(x^2)$ (\stars{3}).
-  \item \exr{elementary:exr:expansion-limits}:
-        $\frac{e^x-1-x}{x^2}\to\frac12$,
-        $\frac1{\sin^2x}-\frac1{x^2}\to\frac13$ and
-        $n\bigl(e^a-(1+\frac an)^n\bigr)\to\frac{a^2e^a}2$, by expansions
+        satisfies $\sigma'=\sigma(1-\sigma)$ and has the inverse
+        $p\mapsto\log\frac p{1-p}$ on $(0,1)$; moreover
+        $\max(x,y)\le\log(e^x+e^y)\le\max(x,y)+\log2$ (\stars{2}).
+  \item \exr{elementary:exr:tanh}: $\tanh=\frac{\sinh}{\cosh}$ satisfies
+        $\tanh'=1-\tanh^2$ and has the inverse
+        $y\mapsto\frac12\log\frac{1+y}{1-y}$ on $(-1,1)$ (\stars{1}).
+  \item \exr{elementary:exr:taylor-exp}:
+        $\bigl|e^x-\sum_{k=0}^n\frac{x^k}{k!}\bigr|
+        \le\frac{\abs x^{n+1}}{(n+1)!}e^{\abs x}$, by Taylor's theorem
+        (\stars{2}).
+  \item \exr{elementary:exr:sinc}: on $[1,\infty)$ the improper integral of
+        $\frac{\sin x}x$ converges, and that of $\frac{\abs{\sin x}}x$ diverges
+        (\stars{2}).
+  \item \exr{elementary:exr:expansions}: as $x\to0$,
+        $e^x\sin x=x+x^2+\frac{x^3}3+o(x^3)$,
+        $\log(\cos x)=-\frac{x^2}2-\frac{x^4}{12}+o(x^4)$ and
+        $\sqrt[3]{1+x}=1+\frac x3-\frac{x^2}9+o(x^2)$ (\stars{3}).
+  \item \exr{elementary:exr:expansion-limits}: $\frac{e^x-1-x}{x^2}\to\frac12$
+        and $\frac1{\sin^2x}-\frac1{x^2}\to\frac13$ as $x\to0$;
+        $n\bigl(e^a-(1+\frac an)^n\bigr)\to\frac{a^2e^a}2$ as $n\to\infty$
         (\stars{3}).
   \item \exr{elementary:exr:equivalent-series}: $\sum(n^{1/n}-1)$ and
-        $\sum(e-(1+\frac1n)^n)$ diverge, $\sum(\frac1n-\log(1+\frac1n))$
-        converges (\stars{3}).
-  \item \exr{elementary:exr:sine-iteration}: for $0<x_1\le\frac\pi2$,
-        $x_{n+1}=\sin x_n$ gives $x_n\sim \sqrt{\frac3n}$ (\stars{2}).
-  \item \exr{elementary:exr:integral-remainder}: $x-\frac{x^2}2\le\log(1+x)\le
-        x-\frac{x^2}2+\frac{x^3}3$ for $x\ge0$ (\stars{2}).
-\end{tight}
+        $\sum\bigl(e-(1+\frac1n)^n\bigr)$ diverge,
+        $\sum\bigl(\frac1n-\log(1+\frac1n)\bigr)$ converges (\stars{2}).
+  \item \exr{elementary:exr:sine-iteration}: if $0<x_1\le\frac\pi2$ and
+        $x_{n+1}=\sin x_n$, then $x_n\sim\sqrt{\frac3n}$ (\stars{1}).
+  \item \exr{elementary:exr:integral-remainder}:
+        $x-\frac{x^2}2\le\log(1+x)\le x-\frac{x^2}2+\frac{x^3}3$ for $x\ge0$, by
+        the integral form of the remainder (\stars{2}).
+\end{itemize}
 \end{essexercises}

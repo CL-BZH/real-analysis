@@ -1,233 +1,464 @@
 % Essentials of Chapter 9: Sequences and Series of Functions
-\esschapter{ch:function-series}{Sequences and Series of Functions}{Pointwise
-convergence preserves almost nothing; uniform convergence preserves
-continuity and integrals, and the derivative passes to the limit when the
-derivatives converge uniformly. The Weierstrass $M$-test gives uniform
-convergence of series. A power series converges absolutely inside its
-radius $R=1/\limsup\abs{a_n}^{1/n}$, uniformly on each $[-r,r]$ with $r<R$, and
-can be differentiated term by term; Abel's theorem handles the endpoint.
-Bernstein polynomials prove that continuous functions are uniform limits
-of polynomials.}
+\esschapter{ch:function-series}{Sequences and Series of Functions}{Uniform
+convergence preserves continuity and integrals; pointwise convergence does not.
+The derivative passes to the limit when the derivatives converge uniformly. For
+series, the $M$-test gives uniform convergence. A power series converges
+uniformly on every $[-r,r]$ inside its interval of convergence, where it is
+differentiated and integrated like a polynomial; Abel's theorem treats the
+endpoints. Every continuous function on $[a,b]$ is a uniform limit of
+polynomials.}
 
 \esssection{Uniform convergence}
 
-\begin{essdef}[3]{Pointwise and uniform convergence}{function-series:def:uniform}
-Let $A\subseteq\R$ and $f_n,f\colon A\to\R$. $f_n\to f$ pointwise on $A$ if
-$f_n(x)\to f(x)$ for every $x\in A$; uniformly on $A$ if for every $\eps>0$
-there is $N$ with $\abs{f_n(x)-f(x)}<\eps$ for all $n\ge N$ and all $x\in A$,
-that is $\sup_A\abs{f_n-f}\to0$: one $N$ for all $x$. A series $\sum f_n$
-converges uniformly if its partial sums do.
+\begin{essdef}[3]{Pointwise and uniform
+convergence}{function-series:def:uniform}
+Let $A\subseteq\R$ be non-empty, and let $f$ and $f_1,f_2,\dots$ be functions
+from $A$ to $\R$.
+
+The sequence $(f_n)$ converges \emph{pointwise} to $f$ on $A$ if $f_n(x)\to
+f(x)$ for every $x\in A$.
+
+It converges \emph{uniformly} to $f$ on $A$ if for every $\eps>0$ there is $N$
+such that
+\[
+  \abs{f_n(x)-f(x)}<\eps\qquad\text{for all }n\ge N\text{ and all }x\in A .
+\]
+
+For pointwise convergence $N$ may depend on $x$; for uniform convergence one $N$
+serves for all $x\in A$. For example, $\frac xn\to0$ uniformly on $[0,1]$, but
+only pointwise on $\R$.
 \end{essdef}
 
-\begin{essex}[3]{$x^n$ on $[0,1]$}{function-series:ex:powers}
-On $[0,1]$, $f_n(x)=x^n$ converges pointwise to $f$ with $f(x)=0$ for
-$0\le x<1$ and $f(1)=1$: the pointwise limit is discontinuous, so
-the convergence is not uniform on $[0,1]$; it is uniform on every $[0,r]$,
-$r<1$, since $\sup_{[0,r]}x^n=r^n\to0$.
+\begin{essthm}[2]{Uniform convergence and the supremum
+norm}{function-series:prop:sup-norm}
+Let $A\subseteq\R$ be non-empty. The \emph{supremum norm} of $h\colon A\to\R$ is
+$\norm h_\infty=\sup_{x\in A}\abs{h(x)}\in[0,\infty]$.
+
+Let $f_n,f\colon A\to\R$. Then $f_n\to f$ uniformly on $A$ if and only if
+$\norm{f_n-f}_\infty\to0$.
+
+The convergence to $f$ is \emph{not} uniform on $A$ if and only if there are
+$\eps_0>0$ and points $x_n\in A$ with $\abs{f_n(x_n)-f(x_n)}\ge\eps_0$ for
+infinitely many $n$.
+\end{essthm}
+
+\begin{essex}[2]{$x^n$ on $[0,1]$}{function-series:ex:powers}
+Let $f_n(x)=x^n$ on $[0,1]$. The pointwise limit $f$ is $0$ on $[0,1)$ and
+$f(1)=1$.
+
+The convergence is not uniform on $[0,1]$, nor on $[0,1)$: at the points
+$x_n=1-\frac1{2n}$, Bernoulli's inequality gives $x_n^n\ge\frac12$, while
+$f(x_n)=0$.
+
+On $[0,r]$ with $0<r<1$ the convergence is uniform, because
+$\sup_{[0,r]}x^n=r^n\to0$.
 \end{essex}
 
-\begin{essthm}[2]{Cauchy criterion for uniform convergence}{function-series:thm:cauchy}
-A sequence of functions $f_n\colon A\to\R$, $A\subseteq\R$, converges
-uniformly on $A$ if and only if for every $\eps>0$ there is $N$ with
-$\abs{f_n(x)-f_m(x)}<\eps$ for all $m,n\ge N$ and all $x\in A$.
+\begin{essthm}[1]{Cauchy criterion for uniform
+convergence}{function-series:thm:cauchy}
+Let $A\subseteq\R$ be non-empty and $f_n\colon A\to\R$ for $n\ge1$. The sequence
+$(f_n)$ converges uniformly on $A$, to some function, if and only if for every
+$\eps>0$ there is $N$ with
+\[
+  \abs{f_n(x)-f_m(x)}<\eps\qquad\text{for all }m,n\ge N\text{ and all }x\in A .
+\]
 \end{essthm}
-
-\begin{essthm}[3]{Uniform limits of continuous functions}{function-series:thm:continuity}
-Let $A\subseteq\R$ and $f_n,f\colon A\to\R$. If $f_n\to f$ uniformly on $A$
-and each $f_n$ is continuous at $c\in A$, then $f$ is continuous at $c$.
-\end{essthm}
-
-\begin{essproof}[3]{The $\frac\eps3$ argument}{function-series:thm:continuity}
-The setting is that of \bk{function-series:thm:continuity}. Choose $N$ with
-$\abs{f_N-f}<\frac\eps3$ on $A$, then $\delta$ with $\abs{f_N(x)-
-f_N(c)}<\frac\eps3$ for $\abs{x-c}<\delta$, and write
-$\abs{f(x)-f(c)}\le\abs{f(x)-
-f_N(x)}+\abs{f_N(x)-f_N(c)}+\abs{f_N(c)-f(c)}<\eps$.
-\end{essproof}
-
-\begin{essmethod}[3]{decide whether $f_n\to f$ uniformly}
-\begin{steps}
-  \item Find the pointwise limit $f$.
-  \item Compute or bound $\sup_A\abs{f_n-f}$, often by studying the
-        derivative of $f_n-f$; uniform if and only if it tends to $0$.
-  \item To disprove it: exhibit $x_n\in A$ with $\abs{f_n(x_n)-f(x_n)}$ at
-        least some $c>0$ for all $n$ (for $\frac{nx}{1+n^2x^2}$ on $[0,1]$,
-        $f_n(\frac1n)=\frac12$); or note that $f$ is discontinuous while the
-        $f_n$ are continuous.
-\end{steps}
-\end{essmethod}
 
 \Needspace{8\baselineskip}
+\begin{essthm}[3]{Uniform limits of continuous
+functions}{function-series:thm:continuity}
+Let $A\subseteq\R$ and $f_n,f\colon A\to\R$. If $f_n\to f$ uniformly on $A$ and
+every $f_n$ is continuous at $c\in A$, then $f$ is continuous at $c$.
+
+As a test: if the $f_n$ are continuous on $A$ and their pointwise limit is not,
+then the convergence is not uniform on $A$.
+\end{essthm}
+
+\begin{essproof}[2]{Three terms smaller than
+$\frac\eps3$}{function-series:thm:continuity}
+Let $f_n\to f$ uniformly on $A$, with every $f_n$ continuous at $c\in A$, and
+let $\eps>0$.
+
+\emph{Step 1.} By uniform convergence, choose $N$ with
+$\abs{f_N(x)-f(x)}<\frac\eps3$ for \emph{all} $x\in A$.
+
+\emph{Step 2.} As $f_N$ is continuous at $c$, choose $\delta>0$ with
+$\abs{f_N(x)-f_N(c)}<\frac\eps3$ for all $x\in A$ with $\abs{x-c}<\delta$.
+
+\emph{Step 3.} For these $x$,
+\[
+  \abs{f(x)-f(c)}\le\abs{f(x)-f_N(x)}+\abs{f_N(x)-f_N(c)}+\abs{f_N(c)-f(c)}
+  <\eps .
+\]
+\end{essproof}
+
+\begin{essmethod}[2]{decide whether $(f_n)$ converges uniformly on $A$}
+\begin{steps}
+  \item Find the pointwise limit $f$: fix $x\in A$, and let $n\to\infty$.
+  \item If the $f_n$ are continuous and $f$ is not, the convergence is not
+        uniform.
+  \item Otherwise compute or bound $\sup_{x\in A}\abs{f_n(x)-f(x)}$, for
+        instance by studying the derivative of $f_n-f$. The convergence is
+        uniform if and only if this number tends to $0$.
+  \item To disprove uniform convergence, it is enough to find $x_n\in A$ for
+        which $\abs{f_n(x_n)-f(x_n)}$ does not tend to $0$.
+\end{steps}
+
+\emph{Example.} On $[0,1]$, $f_n(x)=\frac{nx}{1+n^2x^2}\to0$ pointwise, but
+$f_n(\frac1n)=\frac12$ for every $n$: the convergence is not uniform.
+\end{essmethod}
+
 \begin{essthm}[2]{Dini's theorem}{function-series:thm:dini}
-Let $K\subseteq\R$ be compact, $f_n,f$ continuous on $K$, $f_n\to f$ pointwise
-on $K$, and $f_1\ge f_2\ge\cdots$ pointwise. Then $f_n\to f$ uniformly on $K$:
-the compact sets $\{f_n-f\ge\eps\}$ decrease to $\emptyset$, so one of them is
-empty. Each hypothesis is needed (\exr{function-series:exr:dini}). The same
-holds for increasing sequences $f_1\le f_2\le\cdots$.
-\end{essthm}
+Let $K\subseteq\R$ be compact, let $f$ and all the $f_n$ be continuous on $K$,
+let $f_n\to f$ pointwise on $K$, and suppose that $f_1(x)\ge f_2(x)\ge\cdots$
+for every $x\in K$. Then $f_n\to f$ uniformly on $K$. The same holds if
+$f_1(x)\le f_2(x)\le\cdots$ for every $x\in K$.
 
-\begin{essthm}[3]{Integrating a uniform limit}{function-series:thm:integral}
-Let $a<b$. If each $f_n$ is Riemann integrable on $[a,b]$
-($f_n\in\Riem[a,b]$) and $f_n\to f$ uniformly on $[a,b]$, then
-$f\in\Riem[a,b]$ and $\int_a^bf_n\to\int_a^bf$.
-\end{essthm}
+\emph{Idea of the proof.} For $\eps>0$ the sets
+$\{x\in K:f_n(x)-f(x)\ge\eps\}$ are compact, decrease with $n$ and have no
+common point; so one of them is empty.
 
-\begin{essex}[3]{Pointwise convergence is not enough}{function-series:ex:spikes}
-For $n\ge2$ let $f_n(x)=n^2x$ on $[0,\frac1n]$, $f_n(x)=n^2(\frac2n-x)$ on
-$[\frac1n,\frac2n]$ and $f_n=0$ elsewhere on $[0,1]$: tents of height $n$.
-Then $f_n\to0$ pointwise on $[0,1]$, but $\int_0^1f_n=1$ for all $n$.
-\end{essex}
-
-\begin{essthm}[3]{Differentiating a limit}{function-series:thm:derivative}
-Let $a<b$, $f_n$ be differentiable on $[a,b]$, $f_n'\to g$ uniformly on
-$[a,b]$, and $(f_n(x_0))$ convergent for some $x_0\in[a,b]$. Then $(f_n)$
-converges uniformly on $[a,b]$ to a function $f$, which is
-differentiable with $f'=g$.
+For example, $\sqrt{x^2+\frac1n}\to\abs x$ uniformly on $[-1,1]$.
 \end{essthm}
 
 \begin{esspitfall}
-Uniform convergence of $f_n$ says nothing about derivatives:
-$f_n(x)=\frac{x^n}n\to0$ uniformly on $[0,1]$, but $f_n'(1)=1$ for all $n$.
-The derivatives must converge uniformly.
+\emph{A continuous limit does not make the convergence uniform.} The functions
+$f_n(x)=\frac{nx}{1+n^2x^2}$ are continuous on $[0,1]$ and tend pointwise to
+$0$, but $f_n(\frac1n)=\frac12$ for every $n$.
+
+\emph{Uniform convergence on every $[0,r]$, $r<1$, does not give uniform
+convergence on $[0,1)$.} The functions $x^n$ show it: $\sup_{[0,1)}x^n=1$ for
+every $n$.
+
+\emph{Each hypothesis of Dini's theorem is needed}: the compact set, the
+continuity of $f$, the continuity of the $f_n$, and the monotonicity in $n$. For
+the first one, $x^n$ decreases to $0$ on $(0,1)$, not uniformly
+(\exr{function-series:exr:dini}).
 \end{esspitfall}
 
-\esssection{Series of functions and power series}
+\Needspace{12\baselineskip}
+\esssection{Integrals and derivatives of limits}
+
+\begin{essthm}[3]{Integrating a uniform limit}{function-series:thm:integral}
+Let $a<b$. If every $f_n$ is Riemann integrable on $[a,b]$ and $f_n\to f$
+uniformly on $[a,b]$, then $f$ is Riemann integrable on $[a,b]$ and
+\[
+  \int_a^bf_n\longrightarrow\int_a^bf .
+\]
+
+The reason is the bound
+$\bigl|\int_a^bf_n-\int_a^bf\bigr|\le(b-a)\,\sup_{x\in[a,b]}\abs{f_n(x)-f(x)}$.
+\end{essthm}
+
+\begin{essex}[2]{Tents of area $1$: pointwise convergence is not
+enough}{function-series:ex:spikes}
+For $n\ge2$ let $f_n$ be the tent of height $n$ on $[0,\frac2n]$: $f_n(x)=n^2x$
+on $[0,\frac1n]$, $f_n(x)=n^2(\frac2n-x)$ on $[\frac1n,\frac2n]$, and $f_n(x)=0$
+elsewhere on $[0,1]$.
+
+Then $f_n\to0$ pointwise on $[0,1]$, but
+$\int_0^1f_n=\frac12\cdot\frac2n\cdot n=1$ for every $n$, and $\int_0^10=0$.
+\end{essex}
+
+\begin{essthm}[2]{Differentiating a limit}{function-series:thm:derivative}
+Let $a<b$, and let the functions $f_n$ be differentiable on $[a,b]$. Suppose
+that
+\begin{itemize}
+  \item the derivatives $f_n'$ converge uniformly on $[a,b]$ to a function $g$;
+  \item the numbers $f_n(x_0)$ converge for one point $x_0\in[a,b]$.
+\end{itemize}
+Then $(f_n)$ converges uniformly on $[a,b]$ to a function $f$, which is
+differentiable on $[a,b]$, with $f'=g$.
+\end{essthm}
+
+\begin{esspitfall}
+\emph{Uniform convergence of $(f_n)$ says nothing about the derivatives.} On
+$[0,1]$, $f_n(x)=\frac{x^n}n\to0$ uniformly, but $f_n'(1)=1$ for every $n$. The
+limit need not even be differentiable: $\sqrt{x^2+\frac1n}\to\abs x$ uniformly
+on $[-1,1]$.
+
+\emph{Convergence at one point is needed.} The constant functions $f_n=n$ have
+$f_n'=0$, and they converge nowhere.
+
+\emph{For integrals the interval must be bounded.} On $[0,\infty)$ let
+$f_n=\frac1n$ on $[0,n]$ and $f_n=0$ on $(n,\infty)$. Then $f_n\to0$ uniformly,
+but $\int_0^nf_n=1$ for every $n$.
+\end{esspitfall}
+
+\Needspace{18\baselineskip}
+\esssection{Series of functions}
+
+\begin{essthm}[2]{Sums of uniformly convergent
+series}{function-series:cor:series}
+A series of functions $\sum f_n$ converges \emph{uniformly} on $A\subseteq\R$ if
+its partial sums $f_1+\dots+f_N$ do (\bk{function-series:def:series}); its sum
+is then written $s=\sum_{n=1}^\infty f_n$.
+\begin{itemize}
+  \item \emph{Continuity.} If every $f_n$ is continuous on $A$ and $\sum f_n$
+        converges uniformly on $A$, then $s$ is continuous on $A$.
+  \item \emph{Integration.} If every $f_n$ is Riemann integrable on $[a,b]$ and
+        $\sum f_n$ converges uniformly on $[a,b]$, then $s$ is Riemann
+        integrable and $\int_a^bs=\sum_{n=1}^\infty\int_a^bf_n$.
+  \item \emph{Differentiation.} If every $f_n$ is differentiable on $[a,b]$, the
+        series of derivatives $\sum f_n'$ converges uniformly on $[a,b]$, and
+        $\sum f_n(x_0)$ converges for one $x_0\in[a,b]$, then $\sum f_n$
+        converges uniformly on $[a,b]$, $s$ is differentiable and
+        $s'=\sum_{n=1}^\infty f_n'$.
+\end{itemize}
+\end{essthm}
 
 \begin{essthm}[3]{Weierstrass $M$-test}{function-series:thm:m-test}
-Let $A\subseteq\R$, $f_n\colon A\to\R$ and $M_n\in\R$. If $\abs{f_n(x)}\le
-M_n$ for all $x\in A$ and all $n$, and $\sum M_n$ converges, then $\sum f_n$
-converges uniformly and absolutely on $A$, and
-$\bigl|\sum_{k=m+1}^\infty f_k(x)\bigr|\le\sum_{k=m+1}^\infty M_k$ for all
-$x\in A$ and $m\ge0$. Applied to the partial sums, the
-theorems above show that a uniformly convergent series of continuous functions
-has a continuous sum and can be integrated term by term
-(\bk{function-series:cor:series}).
+Let $A\subseteq\R$, let $f_n\colon A\to\R$ for $n\ge1$, and let $M_1,M_2,\dots$
+be real numbers with
+\[
+  \abs{f_n(x)}\le M_n\qquad\text{for all }x\in A\text{ and all }n .
+\]
+If the series of numbers $\sum M_n$ converges, then $\sum f_n$ converges
+uniformly on $A$, and absolutely at every point of $A$.
+
+The tail of $\sum M_n$ bounds the error: for all $x\in A$ and $m\ge0$,
+$\bigl|\sum_{k=m+1}^\infty f_k(x)\bigr|\le\sum_{k=m+1}^\infty M_k$.
 \end{essthm}
+
+\begin{esspitfall}
+\emph{In the $M$-test the bound $M_n$ must not depend on $x$.} For
+$\sum_{n\ge0}x^n$ on $(-1,1)$ the best bound is $M_n=1$, and $\sum1$ diverges;
+indeed this series does not converge uniformly on $(-1,1)$. On $[-r,r]$ with
+$0\le r<1$ one takes $M_n=r^n$.
+
+\emph{The $M$-test is sufficient, not necessary.} The constant functions
+$f_n=\frac{(-1)^{n+1}}n$ form a uniformly convergent series, although
+$\sum\frac1n$ diverges.
+\end{esspitfall}
+
+\esssection{Power series}
 
 \begin{essthm}[3]{Radius of convergence}{function-series:thm:radius}
-For a power series $\sum_{n\ge0}a_nx^n$, let $R=1/\limsup\abs{a_n}^{1/n}\in[0,
-\infty]$ (with $\frac10=\infty$, $\frac1\infty=0$). The series converges
-absolutely for $\abs x<R$ and diverges for $\abs x>R$; it converges uniformly
-on $[-r,r]$ for every $r<R$, and its sum is continuous on $(-R,R)$. At $\pm R$
-anything can happen.
+Let $\sum_{n\ge0}a_nx^n$ be a power series with real coefficients, and let
+\[
+  R=\frac1{\limsup_{n\to\infty}\abs{a_n}^{1/n}}\in[0,\infty]\qquad
+  \bigl(\tfrac10=\infty,\ \tfrac1\infty=0\bigr) .
+\]
+\begin{itemize}
+  \item The series converges absolutely for $\abs x<R$ and diverges for
+        $\abs x>R$.
+  \item It converges uniformly on $[-r,r]$ for every $r$ with $0\le r<R$.
+  \item Its sum is continuous on $(-R,R)$.
+\end{itemize}
+The number $R$ is the \emph{radius of convergence}. The theorem says nothing
+about the points $R$ and $-R$.
 \end{essthm}
 
-\begin{essthm}[3]{Term-by-term differentiation}{function-series:thm:power-derivative}
-If the power series $\sum_{n\ge0}a_nx^n$ has radius of convergence $R>0$ and
-$f$ is its sum on $(-R,R)$, the derived series $\sum na_nx^{n-1}$ has radius
-$R$, $f$ is differentiable on $(-R,R)$, and $f'(x)=\sum_{n=1}^\infty
-na_nx^{n-1}$. Hence $f$ is $C^\infty$ on $(-R,R)$ and
-$a_n=\frac{f^{(n)}(0)}{n!}$: the series is the Taylor series of its sum, and its
-coefficients are unique (\exr{function-series:exr:uniqueness}). It can also be
-integrated term by term: $\int_0^xf=\sum_{n=0}^\infty\frac{a_n}{n+1}x^{n+1}$ for
-$\abs x<R$ (\bk{function-series:cor:power-integral}).
+\begin{essthm}[2]{Ratio formula for the radius}{function-series:prop:ratio}
+Let $\sum_{n\ge0}a_nx^n$ be a power series with $a_n\ne0$ for all $n$. If
+$\bigl|\frac{a_{n+1}}{a_n}\bigr|\to\ell\in[0,\infty]$, its radius of convergence
+is $R=\frac1\ell$ (with $\frac10=\infty$ and $\frac1\infty=0$).
+
+For $\sum\frac{x^n}{n!}$ the ratios are $\frac1{n+1}\to0$, so $R=\infty$.
+\end{essthm}
+
+\begin{essthm}[3]{Term-by-term differentiation and
+integration}{function-series:thm:power-derivative}
+Let $\sum_{n\ge0}a_nx^n$ have radius of convergence $R>0$, and let
+$f(x)=\sum_{n=0}^\infty a_nx^n$ for $\abs x<R$.
+
+\emph{Differentiation.} The series $\sum_{n\ge1}na_nx^{n-1}$ has the same radius
+$R$, and
+\[
+  f'(x)=\sum_{n=1}^\infty na_nx^{n-1}\qquad(\abs x<R) .
+\]
+So $f$ is of class $C^\infty$ on $(-R,R)$, and $a_n=\frac{f^{(n)}(0)}{n!}$ for
+every $n\ge0$: the coefficients are determined by the sum.
+
+\emph{Integration} (\bk{function-series:cor:power-integral}). The series
+$\sum_{n\ge0}\frac{a_n}{n+1}x^{n+1}$ has the same radius $R$, and
+\[
+  \int_0^xf(t)\dd t=\sum_{n=0}^\infty\frac{a_n}{n+1}x^{n+1}\qquad(\abs x<R) .
+\]
 \end{essthm}
 
 \begin{essthm}[2]{Abel's theorem}{function-series:thm:abel}
-If the series $\sum_{n\ge0}a_n$ of real numbers converges, then the power
-series $\sum a_nx^n$ converges uniformly on $[0,1]$; in particular
-$\lim_{x\to1^-}\sum_{n=0}^\infty a_nx^n=\sum_{n=0}^\infty a_n$. The proof uses
-summation by parts (Abel's lemma, \bk{function-series:lem:abel}). Rescaling, a
-power series of radius $R\in(0,\infty)$ that converges at $R$ (or $-R$) has a
-sum continuous on $(-R,R]$ (or $[-R,R)$) (\bk{function-series:cor:abel}).
+If the series of real numbers $\sum_{n\ge0}a_n$ converges, then the power series
+$\sum a_nx^n$ converges uniformly on $[0,1]$, and
+\[
+  \lim_{x\to1^-}\sum_{n=0}^\infty a_nx^n=\sum_{n=0}^\infty a_n .
+\]
+
+\emph{At the endpoints of any interval} (\bk{function-series:cor:abel}). Let
+$\sum a_nx^n$ have radius $R\in(0,\infty)$. If it converges at $R$, its sum is
+continuous on $(-R,R]$; if it converges at $-R$, its sum is continuous on
+$[-R,R)$.
 \end{essthm}
 
-\begin{essex}[3]{$\log2$ and $\frac\pi4$}{function-series:ex:log2}
-The power series $\sum_{n\ge1}\frac{(-1)^{n+1}}nx^n$ has radius $1$, and its
-sum $L(x)$, $\abs x<1$, has $L'(x)=\frac1{1+x}$; by Abel's theorem
-$1-\frac12+\frac13-\cdots=\lim_{x\to1^-}L(x)$, which is $\log2$ since
-$L(x)=\log(1+x)$ (\bk{elementary:thm:log}). In the same way
+\begin{essex}[2]{$\log2$ and $\frac\pi4$ as sums of
+series}{function-series:ex:log2}
+Let $L(x)=\sum_{n=1}^\infty\frac{(-1)^{n+1}}nx^n$ for $\abs x<1$; the radius is
+$1$. Differentiating term by term,
+\[
+  L'(x)=\sum_{n=1}^\infty(-1)^{n+1}x^{n-1}=\frac1{1+x} ,\qquad L(0)=0,
+\]
+so $L(x)=\log(1+x)$ (\bk{elementary:thm:log}).
+
+The series converges at $1$. Therefore, by Abel's theorem,
+$1-\frac12+\frac13-\cdots=\lim_{x\to1^-}\log(1+x)=\log2$.
+
+In the same way, $\sum_{n\ge0}\frac{(-1)^nx^{2n+1}}{2n+1}$ has the derivative
+$\frac1{1+x^2}$ and the sum $\arctan x$ on $(-1,1)$, and
 $1-\frac13+\frac15-\cdots=\frac\pi4$ (\exr{function-series:exr:arctan},
 \bk{elementary:thm:arctan}).
 \end{essex}
 
+\Needspace{11\baselineskip}
 \begin{essmethod}[2]{find the sum of a power series}
 \begin{steps}
-  \item Find the radius with $R=1/\limsup\abs{a_n}^{1/n}$ (or the ratio
-        formula, \bk{function-series:prop:ratio}).
-  \item Differentiate or integrate term by term inside the radius to
-        reach a known sum (geometric series, $e^x$), then integrate or
-        differentiate back, fixing the constant at $x=0$
-        (\exr{function-series:exr:term-integration}).
-  \item At an endpoint where the series converges, pass to the limit
-        with Abel's theorem.
+  \item Find the radius $R$, with $\limsup\abs{a_n}^{1/n}$ or the limit of
+        $\bigl|\frac{a_{n+1}}{a_n}\bigr|$.
+  \item On $(-R,R)$, differentiate or integrate term by term to reach a known
+        series (geometric, exponential). Then go back; the constant is found at
+        $x=0$.
+  \item At an endpoint where the series converges, pass to the limit with Abel's
+        theorem.
 \end{steps}
+
+\emph{Example.} Differentiating $\sum_{n=0}^\infty x^n=\frac1{1-x}$ gives
+$\sum_{n=1}^\infty nx^{n-1}=\frac1{(1-x)^2}$ for $\abs x<1$; at $x=\frac12$,
+$1+\frac22+\frac34+\frac48+\dots=4$.
 \end{essmethod}
 
+\begin{esspitfall}
+\emph{At $\pm R$ anything can happen.} The series $\sum x^n$, $\sum\frac{x^n}n$
+and $\sum\frac{x^n}{n^2}$ have radius $1$. The first diverges at $1$ and at
+$-1$; the second diverges at $1$ and converges at $-1$; the third converges at
+both points.
+
+\emph{Differentiation can lose an endpoint.} $\sum\frac{x^n}{n^2}$ converges at
+$1$, its derived series $\sum\frac{x^{n-1}}n$ does not.
+
+\emph{The converse of Abel's theorem is false.} For $0\le x<1$,
+$\sum_{n=0}^\infty(-1)^nx^n=\frac1{1+x}\to\frac12$ as $x\to1^-$, but
+$\sum(-1)^n$ diverges.
+\end{esspitfall}
+
+\Needspace{14\baselineskip}
 \esssection{Approximation by polynomials}
 
-\begin{essdef}[2]{Bernstein polynomials}{function-series:def:bernstein}
-For $f\colon[0,1]\to\R$ and $n\in\N$, the Bernstein polynomial is
-$B_nf(x)=\sum_{k=0}^nf(\frac kn)p_{n,k}(x)$, with $p_{n,k}(x)=\binom
-nkx^k(1-x)^{n-k}$. They satisfy $\sum_kp_{n,k}=1$, $\sum_kk p_{n,k}=nx$ and
-$\sum_k(k-nx)^2p_{n,k}=nx(1-x)$ (\bk{function-series:lem:bernstein}).
+\begin{essthm}[2]{Weierstrass approximation
+theorem}{function-series:thm:weierstrass}
+Let $a<b$. For every continuous function $f\colon[a,b]\to\R$ there are
+polynomials $p_n$ with
+\[
+  \sup_{x\in[a,b]}\abs{p_n(x)-f(x)}\longrightarrow0 .
+\]
+
+On $[0,1]$ the Bernstein polynomials
+$\sum_{k=0}^nf\bigl(\frac kn\bigr)\binom nkx^k(1-x)^{n-k}$ serve.
+
+The interval must be closed and bounded: $\frac1x$ is not a uniform limit of
+polynomials on $(0,1)$.
+\end{essthm}
+
+\begin{essdef}[1]{Bernstein polynomials}{function-series:def:bernstein}
+For $f\colon[0,1]\to\R$ and $n\in\N$, let
+\[
+  B_nf(x)=\sum_{k=0}^nf\Bigl(\frac kn\Bigr)p_{n,k}(x),\qquad
+  p_{n,k}(x)=\binom nkx^k(1-x)^{n-k} .
+\]
+
+For $x\in[0,1]$ the numbers $p_{n,k}(x)$ are weights: they are $\ge0$ and their
+sum is $1$. Moreover (\bk{function-series:lem:bernstein})
+\[
+  \sum_{k=0}^nk\,p_{n,k}(x)=nx\qquad\text{and}\qquad
+  \sum_{k=0}^n(k-nx)^2p_{n,k}(x)=nx(1-x) .
+\]
+
+For $f(x)=x^2$, $B_nf(x)=x^2+\frac{x(1-x)}n$, at distance at most $\frac1{4n}$
+from $f$.
 \end{essdef}
 
-\begin{essthm}[3]{Weierstrass approximation theorem}{function-series:thm:weierstrass}
-For $a<b$, every continuous $f\colon[a,b]\to\R$ is the uniform limit of a
-sequence of polynomials; on $[0,1]$, the Bernstein polynomials
-(\bk{function-series:def:bernstein}) satisfy $B_nf\to f$ uniformly.
-\end{essthm}
+\Needspace{16\baselineskip}
+\begin{essproof}[1]{Points near $x$, and points far from $x$ with little
+weight}{function-series:thm:weierstrass}
+Let $f$ be continuous on $[0,1]$, $\abs f\le M$ and $\eps>0$. (On $[a,b]$, put
+$t=\frac{x-a}{b-a}$.) Let $B_nf(x)=\sum_kf(\frac kn)p_{n,k}(x)$ with
+$p_{n,k}(x)=\binom nkx^k(1-x)^{n-k}$, weights of sum $1$.
 
-\begin{essproof}[2]{Near terms by uniform continuity, far terms by the variance}{function-series:thm:weierstrass}
-The setting is that of \bk{function-series:thm:weierstrass}.
-It suffices to treat $[0,1]$, by the affine change $t=\frac{x-a}{b-a}$. Let
-$\abs f\le M$. \emph{Step 1.} $\abs{B_nf(x)-f(x)}\le\sum_k\abs{f(\frac
-kn)-f(x)}p_{n,k}(x)$. \emph{Step 2.} Choose $\delta$ with
-$\abs{f(s)-f(t)}<\frac\eps2$ for $\abs{s-t}<\delta$; the terms with
-$\abs{\frac kn-x}<\delta$ contribute less than $\frac\eps2$. \emph{Step 3.}
-The others have total weight at most $\frac{x(1-x)}{n\delta^2}\le
-\frac1{4n\delta^2}$ (third identity), and contribute at most $\frac
-M{2n\delta^2}$. \emph{Step 4.} This is $<\frac\eps2$ for $n>\frac
-M{\eps\delta^2}$, independently of $x$.
+\emph{Step 1: the error is an average.} For $x\in[0,1]$,
+$\abs{B_nf(x)-f(x)}\le\sum_k\abs{f(\frac kn)-f(x)}\,p_{n,k}(x)$.
+
+\emph{Step 2: near terms.} By uniform continuity there is $\delta>0$ with
+$\abs{f(s)-f(t)}<\frac\eps2$ for $\abs{s-t}<\delta$. The terms with
+$\abs{\frac kn-x}<\delta$ contribute at most $\frac\eps2$.
+
+\emph{Step 3: far terms.} From $\sum_k(k-nx)^2p_{n,k}(x)=nx(1-x)$, the total
+weight of the $k$ with $\abs{\frac kn-x}\ge\delta$ is at most
+$\frac{x(1-x)}{n\delta^2}\le\frac1{4n\delta^2}$. These terms contribute at most
+$2M\cdot\frac1{4n\delta^2}=\frac M{2n\delta^2}$.
+
+\emph{Step 4.} For $n>\frac M{\eps\delta^2}$ this is $<\frac\eps2$, so
+$\abs{B_nf(x)-f(x)}<\eps$ for all $x\in[0,1]$ at once.
 \end{essproof}
 
-\begin{essthm}[1]{A continuous, nowhere differentiable function}{function-series:thm:nowhere}
-Let $\phi(x)$ be the distance from $x$ to the nearest even integer ($\abs x$ on
-$[-1,1]$, of period $2$). Then $g(x)=\sum_{n=0}^\infty(\frac34)^n\phi(4^nx)$ is
-continuous on $\R$ ($M$-test) and differentiable at no point.
+\begin{essthm}[1]{A continuous, nowhere differentiable
+function}{function-series:thm:nowhere}
+Let $\phi(x)$ be the distance from $x$ to the nearest even integer: a zigzag of
+period $2$, with $\phi(x)=\abs x$ on $[-1,1]$. The function
+\[
+  g(x)=\sum_{n=0}^\infty\Bigl(\frac34\Bigr)^n\phi(4^nx)
+\]
+is continuous on $\R$ and differentiable at no point.
+
+\emph{Reason.} The $M$-test with $M_n=(\frac34)^n$ gives the continuity. The
+term number $n$ has slopes $\pm3^n$; for well-chosen increments
+$\pm\frac12\cdot4^{-m}$, the difference quotients of $g$ at $x$ are at least
+$3^m-(1+3+\dots+3^{m-1})=\frac{3^m+1}2$ in absolute value.
 \end{essthm}
 
-\Needspace{27\baselineskip}
 \esssection{Exercises}
 
 \begin{essexercises}
-\begin{tight}
+\begin{itemize}
   \item \exr{function-series:exr:which}: pointwise or uniform? $\frac x{1+nx}$
-        on $[0,\infty)$ and $x^n(1-x)$ on $[0,1]$ converge uniformly to $0$,
+        on $[0,\infty)$ and $x^n(1-x)$ on $[0,1]$ converge uniformly to $0$;
         $\frac{n^2x}{1+n^3x^2}$ on $[0,1]$ and $\frac{x^n}{1+x^n}$ on $[0,2]$
-        (discontinuous limit) do not (\stars{3}).
+        converge pointwise only (\stars{3}).
   \item \exr{function-series:exr:products}: if $f_n\to f$ and $g_n\to g$
-        uniformly on a set $A$ with $f,g$ bounded, then $f_ng_n\to fg$
-        uniformly; this fails for $f_n=g_n=x+\frac1n$ on $\R$ (\stars{2}).
-  \item \exr{function-series:exr:dini}: each hypothesis of Dini's theorem
-        is needed (\stars{2}).
+        uniformly on $A$, and $f$ and $g$ are bounded, then $f_ng_n\to fg$
+        uniformly; false without boundedness, for $f_n(x)=g_n(x)=x+\frac1n$ on
+        $\R$ (\stars{2}).
+  \item \exr{function-series:exr:dini}: each hypothesis of Dini's theorem is
+        needed; for instance $\frac x{x+n}$ decreases to $0$ on $[0,\infty)$,
+        not uniformly (\stars{1}).
   \item \exr{function-series:exr:m-test}: the sum of
-        $\sum_{n\ge1}\frac{x^n}{n^2}$ is continuous on $[-1,1]$, and the sum of
-        $\sum_{n\ge1}\frac1{n^2+x^2}$ is continuous and differentiable on $\R$
-        (\stars{3}).
-  \item \exr{function-series:exr:radii}: radii $1$, $e$, $0$, $\frac12$ for
-        $\sum nx^n$, $\sum\frac{n!}{n^n}x^n$, $\sum n!x^n$,
-        $\sum\frac{(-2)^n}{\sqrt n}x^n$, and $1$ for $\sum x^{n^2}$; the first,
-        the second and the last diverge at both ends $\pm R$, and
-        $\sum\frac{(-2)^n}{\sqrt n}x^n$ converges at $\frac12$, diverges at
-        $-\frac12$ (\stars{3}).
-  \item \exr{function-series:exr:arctan}: the series
-        $\sum_{n\ge0}\frac{(-1)^nx^{2n+1}}{2n+1}$ has radius $1$ and converges
-        at $1$, and its sum $T$ has $T'(x)=\frac1{1+x^2}$ on $(-1,1)$ and
-        $T(1)=\lim_{x\to1^-}T(x)$; with
-        \bk{elementary:thm:arctan}, $\frac\pi4=1-\frac13+\frac15-\cdots$
+        $\sum_{n\ge1}\frac{x^n}{n^2}$ is continuous on $[-1,1]$; that of
+        $\sum_{n\ge1}\frac1{n^2+x^2}$ is differentiable on $\R$ (\stars{2}).
+  \item \exr{function-series:exr:radii}: $\sum nx^n$, $\sum\frac{n!}{n^n}x^n$,
+        $\sum n!\,x^n$, $\sum\frac{(-2)^n}{\sqrt n}x^n$ and $\sum x^{n^2}$ have
+        the radii $1$, $e$, $0$, $\frac12$ and $1$. The fourth converges at
+        $\frac12$ and diverges at $-\frac12$; the first, second and fifth
+        diverge at both ends (\stars{3}).
+\end{itemize}
+\end{essexercises}
+
+\Needspace{18\baselineskip}
+\begin{essexercises}
+\begin{itemize}
+  \item \exr{function-series:exr:arctan}: for
+        $T(x)=\sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{2n+1}$,
+        $T'(x)=\frac1{1+x^2}$ on $(-1,1)$, and
+        $T(1)=\lim_{x\to1^-}T(x)=1-\frac13+\frac15-\cdots$, by Abel's theorem
         (\stars{2}).
-  \item \exr{function-series:exr:uniqueness}: two power series with the same
-        sum near $0$ have the same coefficients (\stars{2}).
-  \item \exr{function-series:exr:polynomials-R}: a uniform limit of
-        polynomials on all of $\R$ is a polynomial (\stars{1}).
-  \item \exr{function-series:exr:moments}: a continuous $f$ on $[0,1]$ with all
-        moments $\int_0^1f(x)x^n\dd x$, $n\ge0$, zero vanishes (\stars{2}).
-  \item \exr{function-series:exr:arzela}: uniformly bounded, equi-Lipschitz
-        sequences on $[a,b]$ have uniformly convergent subsequences (\stars{1}).
-  \item \exr{function-series:exr:term-integration}: $\int_0^x\frac{\dd t}{1-t}=
-        \sum_{n=1}^\infty\frac{x^n}n$ for $\abs x<1$, by integrating term by
-        term (\stars{2}).
-\end{tight}
+  \item \exr{function-series:exr:uniqueness}: two power series with the same sum
+        on some interval $(-r,r)$, $r>0$, have the same coefficients
+        (\stars{2}).
+  \item \exr{function-series:exr:polynomials-R}: a uniform limit of polynomials
+        on the whole of $\R$ is a polynomial (\stars{1}).
+  \item \exr{function-series:exr:moments}: if $f$ is continuous on $[0,1]$ and
+        $\int_0^1f(x)x^n\dd x=0$ for every $n\ge0$, then $f=0$ (\stars{2}).
+  \item \exr{function-series:exr:arzela}: if $\abs{f_n}\le C$ and every $f_n$ is
+        $L$-Lipschitz on $[a,b]$, with the same $C$ and $L$ for all $n$, then a
+        subsequence converges uniformly (\stars{1}).
+  \item \exr{function-series:exr:term-integration}: for $\abs x<1$,
+        $\int_0^x\frac{\dd t}{1-t}=\sum_{n=1}^\infty\frac{x^n}n$, by integrating
+        the geometric series term by term (\stars{2}).
+\end{itemize}
 \end{essexercises}
