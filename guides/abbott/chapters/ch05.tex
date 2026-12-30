@@ -11,12 +11,16 @@
 \toprule
 Section & Topic & The book \\
 \midrule
-5.1 & discussion: are derivatives continuous? & Theorem~\bookref{derivative:thm:darboux} \\
-5.2 & derivatives, rules, Darboux's theorem & Section~\bookref{derivative:sec:derivative},
+5.1 & discussion: are derivatives continuous? &
+  Exercise~\bookref{elementary:exr:discontinuous-derivative},
   Theorem~\bookref{derivative:thm:darboux} \\
-5.3 & mean value theorems, L'Hospital's rule & Sections~\bookref{derivative:sec:mvt},
-  \bookref{derivative:sec:lhopital} \\
-5.4 & a continuous nowhere-differentiable function & Section~\bookref{function-series:sec:nowhere} \\
+5.2 & derivatives, rules, Darboux's theorem &
+  Section~\bookref{derivative:sec:derivative},
+  Theorems~\bookref{derivative:thm:fermat}, \bookref{derivative:thm:darboux} \\
+5.3 & mean value theorems, L'Hospital's rule &
+  Sections~\bookref{derivative:sec:mvt}, \bookref{derivative:sec:lhopital} \\
+5.4 & a continuous nowhere-differentiable function &
+  Section~\bookref{function-series:sec:nowhere} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -25,23 +29,29 @@ Section & Topic & The book \\
 \section{What Abbott does differently}
 % =====================================================================
 
-\paragraph{Order of topics.} Abbott places Darboux's theorem in Section~5.2, before the
-mean value theorem, and proves it from the extreme value theorem (Exercise~5.2.11).
-The book proves it in the mean value section (Theorem~\bookref{derivative:thm:darboux}).
+\paragraph{Order of topics.} Abbott places Darboux's theorem in Section~5.2,
+before the mean value theorem, and proves it from the extreme value theorem
+(Exercise~5.2.11). The book gives the same proof, in its section on the mean
+value theorem (Theorem~\bookref{derivative:thm:darboux}).
 
-\paragraph{Carathéodory's criterion as an exercise.} Abbott's Exercise~5.2.4 is the
-book's Lemma~\bookref{derivative:lem:caratheodory}, which the book uses to prove the
-chain rule.
+\paragraph{Carathéodory's criterion as an exercise.} Abbott's Exercise~5.2.4 is
+the book's Lemma~\bookref{derivative:lem:caratheodory}, which the book uses to
+prove the chain rule.
 
-\paragraph{The nowhere-differentiable function.} Abbott
-uses $g(x)=\sum_{n=0}^\infty2^{-n}h(2^nx)$, where $h$ is
-the distance to the nearest even integer; his proof is by parity of difference
-quotients. The book uses
-$\sum_{n=0}^\infty(\frac34)^n\phi(4^nx)$ and a direct estimate
-(Theorem~\bookref{function-series:thm:nowhere}), after uniform convergence. Abbott
-postpones the continuity of $g$ to Chapter~6.
+\paragraph{L'Hospital's rule.} Abbott proves the form $\frac00$
+(Theorem~5.3.6) and also a form in which only the denominator is assumed to tend
+to $\pm\infty$ (Theorem~5.3.8). The book proves the form $\frac00$ only
+(Theorem~\bookref{derivative:thm:lhopital}).
 
-\paragraph{Taylor and convexity.} Abbott does not treat Taylor's theorem until Chapter~6
+\paragraph{The nowhere-differentiable function.} Abbott uses
+$g(x)=\sum_{n=0}^\infty2^{-n}h(2^nx)$, where $h(x)$ is the distance from $x$ to
+the nearest even integer; his proof compares the parities of the difference
+quotients. The book uses $\sum_{n=0}^\infty(\frac34)^n\phi(4^nx)$, with $\phi=h$,
+and a direct estimate (Theorem~\bookref{function-series:thm:nowhere}). The book
+has uniform convergence at its disposal at that point; Abbott postpones the
+continuity of $g$ to Chapter~6.
+
+\paragraph{Taylor and convexity.} Abbott treats Taylor's theorem in Chapter~6
 (Section~6.6) and does not treat convex functions. The book has both in
 \bookch{ch:derivative}.
 
@@ -49,14 +59,21 @@ postpones the continuity of $g$ to Chapter~6.
 \section{Points to watch}
 % =====================================================================
 
+\begin{pitfall}[Functions defined later]
+Abbott uses the sine, the exponential function and powers with real exponents,
+with their derivatives, as known from calculus. The book defines them in
+\bookch{ch:elementary}. The solutions below use them in examples, as Abbott does.
+\end{pitfall}
+
 \begin{pitfall}[Non-integer powers]
-In Exercise~5.2.7, $x^a$ for non-integer $a$ and $x<0$ is undefined. Read it as $\abs x^a$, or
-work on $[0,\infty)$; the questions concern behaviour at $0$.
+In Exercise~5.2.7, $x^a$ is undefined when $a$ is not an integer and $x<0$. The
+solution below reads $\abs x^a$ in that case.
 \end{pitfall}
 
 \begin{pitfall}[Positive derivative at a point]
-$f'(c)>0$ says nothing about monotonicity near $c$ (Exercise~5.2.10); positivity on an
-interval does.
+$f'(c)>0$ at one point $c$ does not make $f$ increasing on an interval around $c$
+(Exercise~5.2.10); $f'>0$ on a whole interval makes $f$ strictly increasing on
+that interval.
 \end{pitfall}
 
 % =====================================================================
@@ -65,274 +82,638 @@ interval does.
 
 \subsection*{Section 5.2}
 
-\begin{abexercise}{5.2.1}{}
-Prove $(f+g)'=f'+g'$ and $(kf)'=kf'$.
+\begin{abexercise}{5.2.1}{Sums and constant multiples}
+Let $f$ and $g$ be differentiable at $c$, and $k\in\R$. Prove that
+$(f+g)'(c)=f'(c)+g'(c)$ and $(kf)'(c)=kf'(c)$ (Theorem~5.2.4(i), (ii)).
 \end{abexercise}
 \solutionhead
-The difference quotients satisfy
-\[
-\frac{(f+g)(x)-(f+g)(c)}{x-c}=\frac{f(x)-f(c)}{x-c}+\frac{g(x)-g(c)}{x-c},\qquad
-\frac{kf(x)-kf(c)}{x-c}=k\,\frac{f(x)-f(c)}{x-c};
-\]
-apply the algebraic limit theorem for functional
-limits.
+For $x\ne c$ in the domain, the difference quotients satisfy
+\begin{align*}
+  \frac{(f+g)(x)-(f+g)(c)}{x-c}&=\frac{f(x)-f(c)}{x-c}+\frac{g(x)-g(c)}{x-c},\\
+  \frac{(kf)(x)-(kf)(c)}{x-c}&=k\,\frac{f(x)-f(c)}{x-c}.
+\end{align*}
+As $x\to c$, the quotients of $f$ and $g$ tend to $f'(c)$ and $g'(c)$.
+Therefore, by the algebraic limit theorem for functional limits
+(Corollary~4.2.4), the right sides tend to $f'(c)+g'(c)$ and to $kf'(c)$.
 
 \begin{abexercise}{5.2.2}{One impossible request}
-(a) $f,g$ not differentiable at $0$, $fg$ differentiable. (b) $f$ not differentiable, $g$
-differentiable, $fg$ differentiable. (c) The same with $f+g$. (d) $f$ differentiable at $0$
-only.
+Give examples of functions defined on $\R$, or show that there is none. (a) $f$
+and $g$ not differentiable at $0$, $fg$ differentiable at $0$. (b) $f$ not
+differentiable at $0$, $g$ differentiable at $0$, $fg$ differentiable at $0$.
+(c) $f$ not differentiable at $0$, $g$ differentiable at $0$, $f+g$ differentiable
+at $0$. (d) $f$ differentiable at $0$ and at no other point.
 \end{abexercise}
 \solutionhead
-(a) $f=g=\abs x$: $fg=x^2$. (b) $f=\abs x$, $g=x$: $fg=x\abs x$, with derivative $0$ at $0$ (the
-quotient is $\abs x$). (c) Impossible: $f=(f+g)-g$. (d) $f(x)=x^2D(x)$ with $D$ Dirichlet's
-function: $\abs{f(x)/x}\le\abs x\to0$, and $f$ is discontinuous at $x\ne0$
-(Exercise~\bookref{derivative:exr:one-point}).
+(a) Take $f(x)=g(x)=\abs x$. The quotient $\frac{\abs x-0}{x-0}$ is $1$ for $x>0$ and
+$-1$ for $x<0$, so $f$ and $g$ are not differentiable at $0$. The product is
+$(fg)(x)=x^2$, which is differentiable.
+
+(b) Take $f(x)=\abs x$ and $g(x)=x$. The product is $(fg)(x)=x\abs x$; its
+difference quotient at $0$ is $\frac{x\abs x}x=\abs x$, which tends to $0$. So
+$(fg)'(0)=0$.
+
+(c) This is the impossible request. If $f+g$ and $g$ are differentiable at $0$,
+then $f=(f+g)-g$ is differentiable at $0$ by Exercise~5.2.1.
+
+(d) Take $f(x)=x^2D(x)$, where $D$ is Dirichlet's function: $D(x)=1$ for
+$x\in\Q$ and $D(x)=0$ for $x\notin\Q$. At $0$,
+\[
+  \Bigl|\frac{f(x)-f(0)}{x-0}\Bigr|=\abs{x\,D(x)}\le\abs x\to0,
+\]
+so $f'(0)=0$. Let $c\ne0$. Along rational numbers $x\to c$, $f(x)=x^2\to c^2$;
+along irrational numbers $x\to c$, $f(x)=0\to0$. As $c^2\ne0$, $f$ has no limit at
+$c$; so $f$ is not continuous at $c$, and therefore not differentiable at $c$
+(Theorem~5.2.3).
+
+(Book: Exercise~\bookref{derivative:exr:one-point}.)
 
 \begin{abexercise}{5.2.3}{Quotient rule}
-(a) $(\frac1x)'=-\frac1{x^2}$. (b) Deduce the quotient rule from the chain rule. (c) Prove it
-directly.
+(a) Find the derivative of $h(x)=\frac1x$ from the definition. (b) Deduce the
+quotient rule from (a) and the chain rule. (c) Prove the quotient rule directly
+from the difference quotient.
 \end{abexercise}
 \solutionhead
-(a) $\frac{1/x-1/c}{x-c}=\frac{-1}{xc}\to-\frac1{c^2}$. (b) $\frac1g$ is $x\mapsto\frac1x$ composed with $g$, so
-$(\frac1g)'=-\frac{g'}{g^2}$, and by the product rule $(f\cdot\frac1g)'=\frac{f'}g-\frac{fg'}{g^2}=\frac{f'g-fg'}{g^2}$. (c)
+(a) Let $c\ne0$. For $x\ne0$, $x\ne c$,
 \[
-\frac{\frac{f(x)}{g(x)}-\frac{f(c)}{g(c)}}{x-c}
-=\frac{1}{g(x)g(c)}\Bigl[\frac{f(x)-f(c)}{x-c}\,g(c)-f(c)\,\frac{g(x)-g(c)}{x-c}\Bigr]
-\to\frac{f'(c)g(c)-f(c)g'(c)}{g(c)^2},
+  \frac{\frac1x-\frac1c}{x-c}=\frac{c-x}{xc\,(x-c)}=-\frac1{xc}\to-\frac1{c^2}
+  \qquad(x\to c).
 \]
-using $g(x)\to g(c)\ne0$ (differentiable functions are continuous).
+So $h'(c)=-\frac1{c^2}$.
+
+(b) Let $f$ and $g$ be differentiable at $c$ with $g(c)\ne0$. Since $g$ is
+continuous at $c$, $g(x)\ne0$ for $x$ near $c$, so $\frac1g=h\circ g$ is defined
+near $c$. By the chain rule,
+\[
+  \Bigl(\frac1g\Bigr)'(c)=h'(g(c))\,g'(c)=-\frac{g'(c)}{g(c)^2}.
+\]
+By the product rule,
+\[
+  \Bigl(\frac fg\Bigr)'(c)=\Bigl(f\cdot\frac1g\Bigr)'(c)
+  =\frac{f'(c)}{g(c)}-\frac{f(c)g'(c)}{g(c)^2}
+  =\frac{f'(c)g(c)-f(c)g'(c)}{g(c)^2}.
+\]
+
+(c) First reduce to a common denominator, then subtract and add $f(c)g(c)$ in the
+numerator:
+\begin{align*}
+  \frac1{x-c}\Bigl[\frac{f(x)}{g(x)}-\frac{f(c)}{g(c)}\Bigr]
+  &=\frac{f(x)g(c)-f(c)g(x)}{g(x)g(c)(x-c)}\\
+  &=\frac1{g(x)g(c)}\Bigl[\frac{f(x)-f(c)}{x-c}\,g(c)-f(c)\,\frac{g(x)-g(c)}{x-c}\Bigr].
+\end{align*}
+As $x\to c$, $g(x)\to g(c)\ne0$, because a differentiable function is continuous.
+Therefore, by the algebraic limit theorem, the right side tends to
+$\frac{f'(c)g(c)-f(c)g'(c)}{g(c)^2}$.
 
 \begin{abexercise}{5.2.4}{Carathéodory's criterion}
-(a) $h$ is differentiable at $a$ iff $h(x)-h(a)=l(x)(x-a)$ with $l$ continuous at $a$. (b) Prove the
-chain rule with it.
+(a) Show that $h\colon A\to\R$ is differentiable at $a\in A$ if and only if there
+is a function $l\colon A\to\R$, continuous at $a$, with $h(x)-h(a)=l(x)(x-a)$ for
+all $x\in A$. (b) Prove the chain rule with this criterion.
 \end{abexercise}
 \solutionhead
-(a) If $h'(a)$ exists, put $l(x)=\frac{h(x)-h(a)}{x-a}$ for $x\ne a$ and $l(a)=h'(a)$. Conversely the
-quotient is $l(x)\to l(a)$, so $h'(a)=l(a)$. (b) Write $f(x)-f(a)=l(x)(x-a)$ and
-$g(y)-g(f(a))=m(y)(y-f(a))$. Then
+(a) Suppose $h'(a)$ exists. Put
 \[
-g(f(x))-g(f(a))=m(f(x))\,l(x)\,(x-a),
+  l(x)=\frac{h(x)-h(a)}{x-a}\quad(x\ne a),\qquad l(a)=h'(a).
 \]
-and $m\circ f\cdot l$ is continuous at $a$ ($f$ is continuous at $a$). By (a), $(g\circ f)'(a)=m(f(a))l(a)=g'(f(a))f'(a)$.
+The equation $h(x)-h(a)=l(x)(x-a)$ holds for $x\ne a$ by the definition of $l$,
+and for $x=a$ because both sides are $0$. The function $l$ is continuous at $a$,
+because $\lim_{x\to a}l(x)=h'(a)=l(a)$.
+
+Conversely, suppose that such an $l$ exists. For $x\ne a$ the difference quotient
+of $h$ at $a$ is $l(x)$, and $l(x)\to l(a)$ as $x\to a$. Hence $h$ is
+differentiable at $a$, with $h'(a)=l(a)$.
+
+(b) Let $f$ be differentiable at $a$ and $g$ at $f(a)$. By (a) there are functions
+$l$, continuous at $a$ with $l(a)=f'(a)$, and $m$, continuous at $f(a)$ with
+$m(f(a))=g'(f(a))$, such that
+\[
+  f(x)-f(a)=l(x)(x-a),\qquad g(y)-g(f(a))=m(y)\bigl(y-f(a)\bigr).
+\]
+With $y=f(x)$,
+\[
+  g(f(x))-g(f(a))=m(f(x))\bigl(f(x)-f(a)\bigr)=m(f(x))\,l(x)\,(x-a).
+\]
+Since $f$ is differentiable at $a$, $f$ is continuous at $a$; so
+$x\mapsto m(f(x))\,l(x)$ is continuous at $a$, as a composition and a product of
+continuous functions. Therefore, by (a), $g\circ f$ is differentiable at $a$, and
+$(g\circ f)'(a)=m(f(a))\,l(a)=g'(f(a))f'(a)$.
+
 (Book: Lemma~\bookref{derivative:lem:caratheodory},
 Theorem~\bookref{derivative:thm:chain}.)
 
-\begin{abexercise}{5.2.5}{}
-For $f_a(x)=x^a$ ($x>0$), $0$ ($x\le0$): (a) continuity at $0$; (b) differentiability at $0$, and
-continuity of $f_a'$; (c) twice differentiability.
+\begin{abexercise}{5.2.5}{Powers extended by $0$}
+Let $f_a(x)=x^a$ for $x>0$ and $f_a(x)=0$ for $x\le0$. (a) For which $a$ is $f_a$
+continuous at $0$? (b) For which $a$ is $f_a$ differentiable at $0$, and is $f_a'$
+then continuous? (c) For which $a$ is $f_a$ twice differentiable?
 \end{abexercise}
 \solutionhead
-(a) Continuous at $0$ iff $a>0$ ($x^a\to0$ as $x\to0^+$ iff $a>0$). (b) The right quotient is $x^{a-1}$, the
-left one is $0$; differentiable iff $a>1$. Then $f_a'=af_{a-1}$, which is continuous at $0$ since
-$a-1>0$. (c) $f_a'=af_{a-1}$ is differentiable everywhere iff $a-1>1$: twice
-differentiable iff $a>2$.
+All three parts rest on one limit. As $x\to0^+$, $x^b\to0$ if $b>0$; $x^b=1$ if
+$b=0$; and $x^b\to\infty$ if $b<0$.
 
-\begin{abexercise}{5.2.6}{}
-(a) $g'(c)=\lim_{h\to0}\frac{g(c+h)-g(c)}h$. (b) For open $A$, $g'(c)=\lim_{h\to0}\frac{g(c+h)-g(c-h)}{2h}$.
-\end{abexercise}
-\solutionhead
-(a) Substitute $x=c+h$. (b) The quotient is the average of $\frac{g(c+h)-g(c)}h$ and
-$\frac{g(c-h)-g(c)}{-h}$, both tending to $g'(c)$.
+(a) The left-hand limit of $f_a$ at $0$ is $0=f_a(0)$. So $f_a$ is continuous at
+$0$ if and only if $x^a\to0$ as $x\to0^+$, that is, if and only if $a>0$.
 
-\begin{abexercise}{5.2.7}{}
-For $g_a(x)=x^a\sin\frac1x$ ($x\ne0$), $g_a(0)=0$, find $a$ so that: (a) $g_a$ is differentiable, $g_a'$
-unbounded on $[0,1]$; (b) $g_a'$ is continuous but not differentiable at $0$; (c) $g_a'$ is
-differentiable, $g_a''$ not continuous at $0$.
+(b) For $x<0$ the difference quotient at $0$ is $\frac{0-0}x=0$; for $x>0$ it is
+$\frac{x^a}x=x^{a-1}$. The two one-sided limits exist and are equal if and only if
+$x^{a-1}\to0$, that is, if and only if $a>1$; then $f_a'(0)=0$.
+
+Let $a>1$. For $x>0$, $f_a'(x)=ax^{a-1}$, and for $x\le0$, $f_a'(x)=0$. In short,
+$f_a'=af_{a-1}$. As $a-1>0$, this function is continuous at $0$ by (a), and it is
+continuous at every other point. So the derivative is always continuous.
+
+(c) The second derivative can exist only if $a>1$. Then $f_a'=af_{a-1}$, and this
+function is differentiable at every $x\ne0$. By (b) applied to $a-1$, it is
+differentiable at $0$ if and only if $a-1>1$. So $f_a$ is twice differentiable if
+and only if $a>2$.
+
+\begin{abexercise}{5.2.6}{Two other limits for the derivative}
+Let $g$ be defined on an interval $A$ and $c\in A$. (a) Explain why
+$g'(c)=\lim_{h\to0}\frac{g(c+h)-g(c)}h$. (b) If $A$ is open and $g'(c)$ exists, show
+that $g'(c)=\lim_{h\to0}\frac{g(c+h)-g(c-h)}{2h}$.
 \end{abexercise}
 \solutionhead
-For $x\ne0$, $g_a'(x)=ax^{a-1}\sin\frac1x-x^{a-2}\cos\frac1x$, and $g_a'(0)=\lim x^{a-1}\sin\frac1x$ exists (and is $0$) iff
-$a>1$.
-(a) $a=\frac32$: $g_a'(0)=0$, but $g_a'(\frac1{2k\pi})=-(2k\pi)^{1/2}$ is unbounded.
-(b) $a=3$: $g_3'(x)=3x^2\sin\frac1x-x\cos\frac1x\to0=g_3'(0)$, but
-$\frac{g_3'(x)}x=3x\sin\frac1x-\cos\frac1x$ has no limit.
-(c) $a=4$: $g_4'(x)=4x^3\sin\frac1x-x^2\cos\frac1x$, $g_4''(0)=\lim(4x^2\sin\frac1x-x\cos\frac1x)=0$, and
-$g_4''(x)=12x^2\sin\frac1x-6x\cos\frac1x-\sin\frac1x$ has no limit at $0$.
+(a) Put $x=c+h$, that is, $h=x-c$. The condition $0<\abs{x-c}<\delta$ on $x$ is the
+condition $0<\abs h<\delta$ on $h$, and
+$\frac{g(x)-g(c)}{x-c}=\frac{g(c+h)-g(c)}h$. So the two limits are defined by the same
+inequalities.
+
+(b) As $A$ is open, $c+h$ and $c-h$ belong to $A$ for $h$ small enough. Subtract and
+add $g(c)$ in the numerator:
+\[
+  \frac{g(c+h)-g(c-h)}{2h}
+  =\frac12\Bigl[\frac{g(c+h)-g(c)}h+\frac{g(c-h)-g(c)}{-h}\Bigr].
+\]
+By (a), the first quotient tends to $g'(c)$ as $h\to0$; so does the second, which is
+the first one with $-h$ in place of $h$. Hence the average tends to
+$\frac12\bigl(g'(c)+g'(c)\bigr)=g'(c)$.
+
+(The converse fails: for $g(x)=\abs x$ and $c=0$ the quotient in (b) is $0$ for every
+$h\ne0$, but $g'(0)$ does not exist.)
+
+\begin{abexercise}{5.2.7}{Oscillations and powers}
+Let $g_a(x)=x^a\sin\frac1x$ for $x\ne0$ and $g_a(0)=0$. Find an $a$ such that: (a) $g_a$
+is differentiable on $\R$ and $g_a'$ is unbounded on $[0,1]$; (b) $g_a$ is
+differentiable on $\R$, $g_a'$ is continuous but not differentiable at $0$; (c)
+$g_a$ and $g_a'$ are differentiable on $\R$, and $g_a''$ is not continuous at $0$.
+\end{abexercise}
+\solutionhead
+At $0$ the difference quotient is $\frac{g_a(x)}x=x^{a-1}\sin\frac1x$. For $a>1$ its
+absolute value is at most $\abs x^{a-1}\to0$, so $g_a'(0)=0$. For $x>0$, and for every
+$x\ne0$ if $a$ is an integer,
+\[
+  g_a'(x)=ax^{a-1}\sin\frac1x-x^{a-2}\cos\frac1x.
+\]
+We use the points $x_k=\frac1{2k\pi}$ and $y_k=\frac1{(2k+1)\pi}$, $k\in\N$. They tend to
+$0$; the sine of $\frac1{x_k}$ and of $\frac1{y_k}$ is $0$, $\cos\frac1{x_k}=1$ and
+$\cos\frac1{y_k}=-1$.
+
+(a) Take $a=\frac32$, with $\abs x^{3/2}$ in place of $x^{3/2}$, so that the function is
+defined on $\R$. It is differentiable at $0$, as shown above, and at every $x\ne0$ by
+the product and chain rules. At $x_k\in[0,1]$,
+\[
+  g_a'(x_k)=-x_k^{-1/2}=-\sqrt{2k\pi},
+\]
+which is unbounded.
+
+(b) Take $a=3$. For $x\ne0$, $g_3'(x)=3x^2\sin\frac1x-x\cos\frac1x$. This tends to
+$0=g_3'(0)$ as $x\to0$, so $g_3'$ is continuous at $0$. Its difference quotient at $0$ is
+\[
+  \frac{g_3'(x)-g_3'(0)}x=3x\sin\frac1x-\cos\frac1x .
+\]
+It is $-1$ at every $x_k$ and $1$ at every $y_k$, so it has no limit at $0$: $g_3'$ is
+not differentiable at $0$.
+
+(c) Take $a=4$. For $x\ne0$, $g_4'(x)=4x^3\sin\frac1x-x^2\cos\frac1x$, and $g_4'(0)=0$. So
+\[
+  g_4''(0)=\lim_{x\to0}\frac{g_4'(x)}x
+  =\lim_{x\to0}\Bigl(4x^2\sin\frac1x-x\cos\frac1x\Bigr)=0 .
+\]
+For $x\ne0$ the product and chain rules give
+\[
+  g_4''(x)=12x^2\sin\frac1x-6x\cos\frac1x-\sin\frac1x .
+\]
+As $x\to0$ the first two terms tend to $0$, but $\sin\frac1x$ has no limit (it is $1$
+at $\frac1{2k\pi+\pi/2}$ and $-1$ at $\frac1{2k\pi-\pi/2}$). Hence $g_4''$ has no limit at $0$, and
+it is not continuous there.
 
 \begin{abexercise}{5.2.8}{Uniformly differentiable functions}
-$f$ is uniformly differentiable if $\abs{\frac{f(x)-f(y)}{x-y}-f'(y)}<\eps$ whenever $0<\abs{x-y}<\delta$. (a) $x^2$? $x^3$? (b)
-Then $f'$ is continuous. (c) Are differentiable functions on $[a,b]$ uniformly
-differentiable?
+A differentiable $f\colon A\to\R$ is \emph{uniformly differentiable} on $A$ if for
+every $\eps>0$ there is $\delta>0$ such that
+$\bigl|\frac{f(x)-f(y)}{x-y}-f'(y)\bigr|<\eps$ whenever $0<\abs{x-y}<\delta$. (a) Is $x^2$
+uniformly differentiable on $\R$? Is $x^3$? (b) Show that $f'$ is continuous if $f$ is
+uniformly differentiable on an interval. (c) Is every differentiable function on
+$[a,b]$ uniformly differentiable?
 \end{abexercise}
 \solutionhead
-(a) For $x^2$ the expression is $\abs{x-y}$: yes, $\delta=\eps$. For $x^3$ it is $\abs{x-y}\abs{x+2y}$: no, since $y$ is
-unbounded (take $x=y+\frac1y$, $y\to\infty$: the value is about $3$).
-(b) Let $Q=\frac{f(x)-f(y)}{x-y}$, which is symmetric in $x,y$. For $0<\abs{x-y}<\delta$, $\abs{Q-f'(y)}<\eps$ and
-$\abs{Q-f'(x)}<\eps$, so $\abs{f'(x)-f'(y)}<2\eps$: $f'$ is even uniformly continuous.
-(c) No: $x^2\sin\frac1x$ on $[-1,1]$ is differentiable with discontinuous derivative, so by (b)
-it is not uniformly differentiable. The right analogue: if $f'$ is continuous on $[a,b]$,
-then $Q=f'(\xi)$ with $\xi$ between $x,y$ (mean value theorem), and uniform continuity of $f'$
-gives uniform differentiability.
+(a) \emph{$f(x)=x^2$: yes.} Here $\frac{x^2-y^2}{x-y}-2y=x+y-2y=x-y$, so $\delta=\eps$ does.
+
+\emph{$f(x)=x^3$: no.} Here
+\[
+  \frac{x^3-y^3}{x-y}-3y^2=x^2+xy+y^2-3y^2=x^2+xy-2y^2=(x-y)(x+2y).
+\]
+For $y>0$ and $x=y+\frac1y$, this is $\frac1y\bigl(3y+\frac1y\bigr)=3+\frac1{y^2}>3$. Whatever
+$\delta>0$ is, a choice of $y>\frac1\delta$ gives $0<\abs{x-y}<\delta$. So no $\delta$ works for
+$\eps=3$.
+
+(b) Let $\eps>0$, and take the $\delta$ of the definition. Let $0<\abs{x-y}<\delta$. The
+quotient $Q=\frac{f(x)-f(y)}{x-y}$ does not change when $x$ and $y$ are exchanged. So the
+definition, applied to $(x,y)$ and to $(y,x)$, gives
+\[
+  \abs{Q-f'(y)}<\eps\quad\text{and}\quad\abs{Q-f'(x)}<\eps;
+  \qquad\text{hence}\quad\abs{f'(x)-f'(y)}<2\eps .
+\]
+As $\delta$ depends on $\eps$ only, $f'$ is even uniformly continuous on $A$.
+
+(c) No. The function $f(x)=x^2\sin\frac1x$, $f(0)=0$, is differentiable on $[-1,1]$, but
+$f'(x)=2x\sin\frac1x-\cos\frac1x$ has no limit at $0$. So $f'$ is not continuous, and by
+(b) $f$ is not uniformly differentiable. There is no analogue of Theorem~4.4.7
+with ``differentiable'' in place of ``continuous''.
+
+There is one when $f'$ is \emph{continuous} on $[a,b]$. Then $f'$ is uniformly
+continuous (Theorem~4.4.7): for $\eps>0$ there is $\delta>0$ with
+$\abs{f'(s)-f'(t)}<\eps$ whenever $\abs{s-t}<\delta$. For $0<\abs{x-y}<\delta$ the mean value theorem
+gives a point $\xi$ between $x$ and $y$ with $Q=f'(\xi)$. As $\abs{\xi-y}<\delta$, we get
+$\abs{Q-f'(y)}<\eps$.
 
 \begin{abexercise}{5.2.9}{True or false}
-(a) A non-constant derivative on an interval takes an irrational value. (b) $f'(c)>0$
-forces $f'>0$ near $c$. (c) If $\lim_{x\to0}f'(x)=L$, then $f'(0)=L$.
+(a) If $f'$ exists on an interval and is not constant, then $f'$ takes some irrational
+value. (b) If $f'$ exists on an open interval and $f'(c)>0$, then $f'>0$ on a
+neighbourhood of $c$. (c) If $f$ is differentiable on an interval containing $0$ and
+$\lim_{x\to0}f'(x)=L$, then $f'(0)=L$.
 \end{abexercise}
 \solutionhead
-(a) True: by Darboux's theorem it takes every value between two of its values. (b)
-False: the function of Exercise~5.2.10. (c) True. Suppose $f'(0)=M>L$. Near $0$ (on one side)
-$f'<\frac{L+M}2$; by Darboux's theorem on $[0,x]$, $f'$ would take the value $\frac{L+3M}4$ arbitrarily
-close to $0$: a contradiction. Likewise if $M<L$. (See also Exercise~5.3.8.)
+(a) True. If $f'$ takes two different values $u<v$, then by Darboux's theorem $f'$
+takes every value between $u$ and $v$, and some of these are irrational.
 
-\begin{abexercise}{5.2.10}{}
-$g(x)=\frac x2+x^2\sin\frac1x$, $g(0)=0$, has $g'(0)>0$ but is increasing on no interval around $0$.
+(b) False: the function $g$ of Exercise~5.2.10 has $g'(0)=\frac12$, and
+$g'\bigl(\frac1{2k\pi}\bigr)=-\frac12$ for every $k\in\N$.
+
+(c) True. Suppose that $f'(0)=M$ with $M\ne L$, and let $\eps=\frac12\abs{M-L}>0$. There is
+$\delta>0$ such that $\abs{f'(x)-L}<\eps$ for all $x$ of the interval with $0<\abs x<\delta$.
+
+Fix such an $x$. The value $f'(x)$ is at distance less than $\eps$ from $L$, and $f'(0)=M$
+is at distance $2\eps$ from $L$. So the number $\alpha$ between $L$ and $M$ at distance
+$\frac32\eps$ from $L$ lies strictly between $f'(x)$ and $f'(0)$. By Darboux's theorem there
+is $c$ strictly between $0$ and $x$ with $f'(c)=\alpha$. But $0<\abs c<\delta$, so
+$\abs{f'(c)-L}<\eps$, whereas $\abs{\alpha-L}=\frac32\eps$: a contradiction.
+
+(Exercise~5.3.8 gives a second proof, which does not assume that $f'(0)$ exists.)
+
+\begin{abexercise}{5.2.10}{Positive derivative at one point}
+Let $g(x)=\frac x2+x^2\sin\frac1x$ for $x\ne0$ and $g(0)=0$. Show that $g$ is differentiable
+on $\R$ with $g'(0)>0$, and that $g$ is increasing on no open interval containing $0$.
 \end{abexercise}
 \solutionhead
-$g'(0)=\lim(\frac12+x\sin\frac1x)=\frac12$. For $x\ne0$, $g'(x)=\frac12+2x\sin\frac1x-\cos\frac1x$, so at $x_k=\frac1{2k\pi}$,
-$g'(x_k)=-\frac12$. Since the quotient $\frac{g(x)-g(x_k)}{x-x_k}\to-\frac12$, there are $x<x_k<y$ arbitrarily close to $x_k$
-with $g(x)>g(x_k)>g(y)$. Every interval around $0$ contains some $x_k$, hence such points.
+At $0$,
+\[
+  g'(0)=\lim_{x\to0}\frac{g(x)}x=\lim_{x\to0}\Bigl(\frac12+x\sin\frac1x\Bigr)=\frac12>0 .
+\]
+For $x\ne0$ the product and chain rules give
+\[
+  g'(x)=\frac12+2x\sin\frac1x-\cos\frac1x .
+\]
+At $x_k=\frac1{2k\pi}$, $k\in\N$, the sine is $0$ and the cosine is $1$, so
+$g'(x_k)=\frac12-1=-\frac12$.
+
+Suppose that $g$ is increasing on an open interval $J$ containing $0$. Then for all
+$x\ne c$ in $J$ the numerator and the denominator of $\frac{g(x)-g(c)}{x-c}$ do not have
+opposite signs, so this quotient is $\ge0$, and its limit satisfies $g'(c)\ge0$. But
+$x_k\to0$, so some $x_k$ belongs to $J$, and $g'(x_k)=-\frac12<0$: a contradiction.
+
+(Book: Proposition~\bookref{derivative:prop:increasing}.)
 
 \begin{abexercise}{5.2.11}{Darboux's theorem}
-If $g'(a)<0<g'(b)$: (a) $g$ takes values below $g(a)$ and below $g(b)$ inside $(a,b)$; (b) $g'(c)=0$
-for some $c\in(a,b)$.
+Let $g$ be differentiable on $[a,b]$ with $g'(a)<0<g'(b)$. (a) Show that there are
+$x,y\in(a,b)$ with $g(x)<g(a)$ and $g(y)<g(b)$. (b) Complete the proof of Darboux's
+theorem.
 \end{abexercise}
 \solutionhead
-(a) $\frac{g(x)-g(a)}{x-a}\to g'(a)<0$, so $g(x)<g(a)$ for $x>a$ close to $a$. Likewise
-$\frac{g(y)-g(b)}{y-b}\to g'(b)>0$ gives $g(y)<g(b)$ for $y<b$ close to $b$. (b) $g$ attains its minimum on
-$[a,b]$; by (a), not at $a$ or $b$. At an interior minimum $g'=0$ (Fermat). For a value $\alpha$
-strictly between $g'(a)$ and $g'(b)$, apply this to $g(x)-\alpha x$. (Book:
-Theorem~\bookref{derivative:thm:darboux}.)
+(a) The quotient $\frac{g(x)-g(a)}{x-a}$ tends to $g'(a)<0$ as $x\to a^+$, so it is negative
+for all $x>a$ close enough to $a$. For such an $x$ the denominator is positive;
+therefore $g(x)-g(a)<0$.
+
+At $b$, the quotient $\frac{g(y)-g(b)}{y-b}$ tends to $g'(b)>0$ as $y\to b^-$, so it is
+positive for all $y<b$ close enough to $b$. For such a $y$ the denominator is
+negative; therefore $g(y)-g(b)<0$.
+
+(b) \emph{A zero of $g'$.} The function $g$ is continuous on $[a,b]$, so it attains a
+minimum at some $c\in[a,b]$ (extreme value theorem). By (a), $g(a)$ and $g(b)$ are not
+the minimum; so $c\in(a,b)$. By the interior extremum theorem (Theorem~5.2.6),
+$g'(c)=0$.
+
+\emph{The general case.} Let $f$ be differentiable on $[a,b]$ and
+$f'(a)<\alpha<f'(b)$. The function $g(x)=f(x)-\alpha x$ has $g'(x)=f'(x)-\alpha$, so
+$g'(a)<0<g'(b)$, and there is $c\in(a,b)$ with $g'(c)=0$, that is, $f'(c)=\alpha$. If
+$f'(a)>\alpha>f'(b)$, apply this to $-f$ and $-\alpha$.
+
+(Book: Theorem~\bookref{derivative:thm:darboux}.)
 
 \begin{abexercise}{5.2.12}{Inverse functions}
-If $f$ is injective and differentiable on $[a,b]$ with $f'\ne0$, then
-$(f^{-1})'(y)=\frac1{f'(x)}$, $y=f(x)$.
+Let $f$ be injective and differentiable on $[a,b]$ with $f'(x)\ne0$ for all $x$. Show
+that $f^{-1}$ is differentiable on the range of $f$, with
+$(f^{-1})'(y)=\frac1{f'(x)}$ where $y=f(x)$.
 \end{abexercise}
 \solutionhead
-$f^{-1}$ is continuous (Exercise~4.5.8). For $y\ne y_0=f(x_0)$ in the range, put $x=f^{-1}(y)\ne x_0$:
+Since $f$ is differentiable, $f$ is continuous; so $f^{-1}$ is continuous on the range
+of $f$ (Exercise~4.5.8). Fix $y_0=f(x_0)$. For $y\ne y_0$ in the range put $x=f^{-1}(y)$.
+Then $x\ne x_0$ and $f(x)\ne f(x_0)$, so
 \[
-\frac{f^{-1}(y)-f^{-1}(y_0)}{y-y_0}=\frac{x-x_0}{f(x)-f(x_0)}=\Bigl(\frac{f(x)-f(x_0)}{x-x_0}\Bigr)^{-1}.
+  \frac{f^{-1}(y)-f^{-1}(y_0)}{y-y_0}=\frac{x-x_0}{f(x)-f(x_0)}
+  =\Bigl(\frac{f(x)-f(x_0)}{x-x_0}\Bigr)^{-1}.
 \]
-As $y\to y_0$, $x\to x_0$, so this tends to $\frac1{f'(x_0)}$. (Book:
-Theorem~\bookref{derivative:thm:inverse}.)
+Let $y\to y_0$. As $f^{-1}$ is continuous at $y_0$, $x=f^{-1}(y)\to x_0$. So the quotient in
+the last bracket tends to $f'(x_0)$. As $f'(x_0)\ne0$, the inverse tends to
+$\frac1{f'(x_0)}$. Hence $(f^{-1})'(y_0)=\frac1{f'(x_0)}$.
+
+(Book: Theorem~\bookref{derivative:thm:inverse}.)
 
 \subsection*{Section 5.3}
 
-\begin{abexercise}{5.3.1}{}
-(a) If $f'$ is continuous on $[a,b]$, $f$ is Lipschitz. (b) If moreover $\abs{f'}<1$, is $f$ contractive?
+\begin{abexercise}{5.3.1}{Lipschitz and contractive functions}
+Let $f$ be differentiable on $[a,b]$ with $f'$ continuous. (a) Show that $f$ is
+Lipschitz. (b) If moreover $\abs{f'(x)}<1$ on $[a,b]$, is $f$ contractive?
 \end{abexercise}
 \solutionhead
-(a) $\abs{f'}\le M$ on $[a,b]$ (extreme value theorem), and $\abs{f(x)-f(y)}=\abs{f'(c)}\abs{x-y}\le M\abs{x-y}$. (b) Yes:
-$c=\max\abs{f'}<1$ is attained, and $\abs{f(x)-f(y)}\le c\abs{x-y}$. (On a non-compact domain $\abs{f'}<1$ is
-not enough: $f(x)=\sqrt{x^2+1}$ on $\R$ has no fixed point.)
+(a) The function $\abs{f'}$ is continuous on the compact set $[a,b]$, so it attains a
+maximum $s$ (extreme value theorem). Let $x\ne y$ in $[a,b]$. By the mean value theorem
+there is $c$ between $x$ and $y$ with $f(x)-f(y)=f'(c)(x-y)$, so
+\[
+  \Bigl|\frac{f(x)-f(y)}{x-y}\Bigr|=\abs{f'(c)}\le s .
+\]
+Hence $f$ is Lipschitz, with constant $M=s$ (or any $M>0$ if $s=0$).
 
-\begin{abexercise}{5.3.2}{}
-If $f'\ne0$ on an interval, $f$ is injective; the converse fails.
-\end{abexercise}
-\solutionhead
-If $f(x)=f(y)$ with $x<y$, Rolle's theorem gives $f'(c)=0$. Converse: $x^3$ is injective with
-$f'(0)=0$.
+(b) Yes. The maximum $s$ of $\abs{f'}$ is attained at a point of $[a,b]$, so $s<1$. By (a),
+$\abs{f(x)-f(y)}\le s\abs{x-y}$ for all $x,y\in[a,b]$. So $f$ is contractive with the
+constant $s$ (or any constant in $(0,1)$ if $s=0$).
 
-\begin{abexercise}{5.3.3}{}
-With $h(0)=1$, $h(1)=2$, $h(3)=2$: (a) $h(d)=d$ somewhere; (b) $h'(c)=\frac13$ somewhere; (c) $h'=\frac14$
-somewhere.
-\end{abexercise}
-\solutionhead
-(a) $h(x)-x$ is $1$ at $0$ and $-1$ at $3$. (b) Mean value theorem on $[0,3]$: slope $\frac{2-1}3$. (c)
-On $[0,1]$, $h'=1$ somewhere; on $[1,3]$, $h'=0$ somewhere (Rolle); Darboux's theorem gives $\frac14$
-between them.
+The compactness of $[a,b]$ matters. On $\R$ let $f(x)=\sqrt{x^2+1}$. Then
+$\abs{f'(x)}=\frac{\abs x}{\sqrt{x^2+1}}<1$ for all $x$. But $f(x)>\sqrt{x^2}=\abs x\ge x$, so $f$ has
+no fixed point; as a contractive function on $\R$ has one (Exercise~4.3.11), $f$ is not
+contractive.
 
-\begin{abexercise}{5.3.4}{}
-If $x_n\to0$, $x_n\ne0$, $f(x_n)=0$: (a) $f(0)=f'(0)=0$; (b) if $f''(0)$ exists, it is $0$.
+\begin{abexercise}{5.3.2}{Non-zero derivative and injectivity}
+Let $f$ be differentiable on an interval $A$ with $f'(x)\ne0$ on $A$. Show that $f$ is
+injective. Show by an example that the converse fails.
 \end{abexercise}
 \solutionhead
-(a) $f(0)=\lim f(x_n)=0$ by continuity, and $f'(0)=\lim\frac{f(x_n)-f(0)}{x_n}=0$. (b) Pass to a
-subsequence of one sign, strictly monotone; Rolle's theorem between consecutive
-terms gives $y_n\ne0$ with $f'(y_n)=0$ and $y_n\to0$. Apply (a) to $f'$.
+Suppose $f(x)=f(y)$ with $x<y$ in $A$. As $A$ is an interval, $[x,y]\subseteq A$, and
+Rolle's theorem gives $c\in(x,y)$ with $f'(c)=0$: a contradiction. So $f$ is injective.
+
+The converse fails: $f(x)=x^3$ is injective on $\R$, but $f'(0)=0$.
+
+\begin{abexercise}{5.3.3}{Three values and what they imply}
+Let $h$ be differentiable on $[0,3]$ with $h(0)=1$, $h(1)=2$, $h(3)=2$. Show that (a)
+$h(d)=d$ for some $d\in[0,3]$; (b) $h'(c)=\frac13$ for some $c$; (c) $h'(x)=\frac14$ for some
+$x$ in the domain.
+\end{abexercise}
+\solutionhead
+(a) The function $k(x)=h(x)-x$ is continuous, $k(0)=1-0=1>0$ and $k(3)=2-3=-1<0$. By the
+intermediate value theorem $k(d)=0$ for some $d\in(0,3)$, that is, $h(d)=d$.
+
+(b) By the mean value theorem on $[0,3]$ there is $c\in(0,3)$ with
+$h'(c)=\frac{h(3)-h(0)}{3-0}=\frac{2-1}3=\frac13$.
+
+(c) By the mean value theorem on $[0,1]$ there is $x_1\in(0,1)$ with
+$h'(x_1)=\frac{2-1}1=1$. By Rolle's theorem on $[1,3]$ there is $x_2\in(1,3)$ with
+$h'(x_2)=0$. As $0<\frac14<1$, Darboux's theorem on $[x_1,x_2]$ gives an $x$ with
+$h'(x)=\frac14$.
+
+\begin{abexercise}{5.3.4}{Zeros that accumulate at $0$}
+Let $f$ be differentiable on an interval $A$ containing $0$, and let $(x_n)$ be a sequence
+in $A$ with $x_n\to0$ and $x_n\ne0$. (a) If $f(x_n)=0$ for all $n$, show that $f(0)=0$ and
+$f'(0)=0$. (b) If moreover $f$ is twice differentiable at $0$, show that $f''(0)=0$.
+\end{abexercise}
+\solutionhead
+(a) As $f$ is continuous at $0$, $f(0)=\lim f(x_n)=0$. The difference quotient at $0$ has the
+limit $f'(0)$, so it has this limit along the sequence $(x_n)$:
+\[
+  f'(0)=\lim_{n\to\infty}\frac{f(x_n)-f(0)}{x_n-0}=\lim_{n\to\infty}\frac0{x_n}=0 .
+\]
+
+(b) The idea is to find a sequence of zeros of $f'$, and to apply (a) to $f'$.
+
+Infinitely many $x_n$ have the same sign, say $x_n>0$ (for $x_n<0$, replace $f(x)$ by
+$f(-x)$, which has the same second derivative at $0$). As $x_n\to0$, we can choose indices
+$n_1<n_2<\cdots$ one after the other such that
+\[
+  x_{n_1}>x_{n_2}>x_{n_3}>\cdots>0 .
+\]
+For each $k$ we have $f(x_{n_{k+1}})=f(x_{n_k})=0$. So Rolle's theorem gives a point
+$y_k$ with $x_{n_{k+1}}<y_k<x_{n_k}$ and $f'(y_k)=0$. Then $y_k\ne0$, and $y_k\to0$ by the
+squeeze theorem. The function $f'$ is differentiable at $0$ and $f'(y_k)=0$ for all $k$.
+The proof of (a) uses only that the function is differentiable at $0$; hence
+$f''(0)=0$.
 
 \begin{abexercise}{5.3.5}{Generalised mean value theorem}
-(a) Prove it. (b) Interpret it geometrically.
+(a) Prove Theorem~5.3.5: if $f,g$ are continuous on $[a,b]$ and differentiable on
+$(a,b)$, there is $c\in(a,b)$ with $[f(b)-f(a)]g'(c)=[g(b)-g(a)]f'(c)$. (b) Interpret the
+theorem for the curve $t\mapsto(g(t),f(t))$.
 \end{abexercise}
 \solutionhead
-(a) Let $h(x)=[f(b)-f(a)]g(x)-[g(b)-g(a)]f(x)$. Expanding, $h(a)=f(b)g(a)-g(b)f(a)=h(b)$, so
-Rolle's theorem gives $c$ with $h'(c)=0$, that is $[f(b)-f(a)]g'(c)=[g(b)-g(a)]f'(c)$. (b) For the curve
-$t\mapsto(g(t),f(t))$, some tangent vector $(g'(c),f'(c))$ is parallel to the chord from $(g(a),f(a))$
-to $(g(b),f(b))$. Below, $g(t)=t^2$, $f(t)=t^3$ on $[0.2,1]$, with $c\approx0.689$.
+(a) Let $h(x)=[f(b)-f(a)]\,g(x)-[g(b)-g(a)]\,f(x)$. This function is continuous on
+$[a,b]$ and differentiable on $(a,b)$. Its values at the two ends are equal:
+\begin{align*}
+  h(a)&=f(b)g(a)-f(a)g(a)-g(b)f(a)+g(a)f(a)=f(b)g(a)-g(b)f(a),\\
+  h(b)&=f(b)g(b)-f(a)g(b)-g(b)f(b)+g(a)f(b)=f(b)g(a)-g(b)f(a).
+\end{align*}
+Therefore, by Rolle's theorem, there is $c\in(a,b)$ with
+\[
+  0=h'(c)=[f(b)-f(a)]\,g'(c)-[g(b)-g(a)]\,f'(c).
+\]
+
+(b) The chord of the curve from $(g(a),f(a))$ to $(g(b),f(b))$ has the direction
+$(g(b)-g(a),f(b)-f(a))$. The velocity of the curve at the time $t=c$ is
+$(g'(c),f'(c))$. The theorem says that these two vectors are parallel. So, if the
+velocity at $c$ is not zero, the tangent to the curve at the point $t=c$ is parallel to
+the chord.
+
+\Needspace{13\baselineskip}
+The picture shows $g(t)=t^2$, $f(t)=t^3$ on $[0.2,1]$. The slope of the chord (solid red) is
+$\frac{1-0.008}{1-0.04}=\frac{0.992}{0.96}\approx1.033$, and the slope of the tangent at the time
+$t$ is $\frac{3t^2}{2t}=\frac{3t}2$. The two are equal for $t=c\approx0.689$ (tangent dashed).
 \begin{center}
 \begin{tikzpicture}
-\begin{axis}[width=7.5cm,height=6.5cm,xmin=-0.05,xmax=1.15,ymin=-0.1,ymax=1.15,axis lines=middle,
+\begin{axis}[width=7.5cm,height=5.7cm,clip=false,xmin=-0.05,xmax=1.15,ymin=-0.1,ymax=1.15,axis lines=middle,
   xtick=\empty,ytick=\empty,xlabel={$g$},ylabel={$f$}]
   \addplot[thick,blue!70!black,domain=0.2:1,samples=100] ({x^2},{x^3});
   \draw[red!70!black] (axis cs:0.04,0.008) -- (axis cs:1,1);
   \draw[red!70!black,dashed] (axis cs:0.1746,0.0169) -- (axis cs:0.7746,0.6369);
   \addplot[only marks,mark=*,mark size=1.6pt] coordinates {(0.04,0.008) (1,1) (0.4746,0.3269)};
-  \node[left] at (axis cs:0.04,0.06) {\small$t=a$};
+  \node[left] at (axis cs:-0.01,0.05) {\small$t=a$};
   \node[above left] at (axis cs:1,1) {\small$t=b$};
   \node[below right] at (axis cs:0.4746,0.3269) {\small$t=c$};
 \end{axis}
 \end{tikzpicture}
 \end{center}
 
-\begin{abexercise}{5.3.6}{}
-(a) $g(0)=0$, $\abs{g'}\le M$ give $\abs{g(x)}\le Mx$. (b) $h(0)=h'(0)=0$, $\abs{h''}\le M$ give $\abs{h(x)}\le\frac{Mx^2}2$. (c)
-The third-order version.
-\end{abexercise}
-\solutionhead
-(a) $g(x)=g'(c)x$ for some $c$. (b) By (a) applied to $h'$, $\abs{h'(x)}\le Mx$. Then
-$\varphi(x)=\frac{Mx^2}2-h(x)$ has $\varphi(0)=0$ and $\varphi'=Mx-h'\ge0$, so $\varphi\ge0$; the same with $\frac{Mx^2}2+h$. (c) If
-$f(0)=f'(0)=f''(0)=0$ and $\abs{f'''}\le M$, then $\abs{f(x)}\le\frac{Mx^3}6$: apply (b) to $f'$ to get $\abs{f'(x)}\le\frac{Mx^2}2$,
-then compare $f$ with $\pm\frac{Mx^3}6$ as in (b).
+(Book: Theorem~\bookref{derivative:thm:cauchy-mvt}.)
 
-\begin{abexercise}{5.3.7}{}
-If $f'\ne1$ on an interval, $f$ has at most one fixed point.
+\begin{abexercise}{5.3.6}{From a bound on a derivative to a bound on the function}
+(a) If $g$ is differentiable on $[0,a]$, $g(0)=0$ and $\abs{g'(x)}\le M$, show
+$\abs{g(x)}\le Mx$ on $[0,a]$. (b) If $h$ is twice differentiable on $[0,a]$, $h(0)=h'(0)=0$
+and $\abs{h''(x)}\le M$, show $\abs{h(x)}\le\frac{Mx^2}2$. (c) State and prove the analogue for three
+derivatives.
 \end{abexercise}
 \solutionhead
-Two fixed points $x<y$ give $\frac{f(y)-f(x)}{y-x}=1=f'(c)$ for some $c$.
+(a) For $x=0$ both sides are $0$. For $x\in(0,a]$ the mean value theorem on $[0,x]$ gives
+$c\in(0,x)$ with $g(x)=g(x)-g(0)=g'(c)\,x$. So $\abs{g(x)}\le Mx$.
 
-\begin{abexercise}{5.3.8}{}
-If $f$ is continuous at $0$, differentiable elsewhere, and $f'(x)\to L$, then $f'(0)=L$.
-\end{abexercise}
-\solutionhead
-For $x\ne0$, $\frac{f(x)-f(0)}x=f'(c_x)$ with $c_x$ between $0$ and $x$; as $x\to0$, $c_x\to0$ and $f'(c_x)\to L$.
-
-\begin{abexercise}{5.3.9}{}
-Prove L'Hospital's rule (case $0/0$) when $f'$, $g'$ are continuous at $a$ and $g'(a)\ne0$.
-\end{abexercise}
-\solutionhead
-With $f(a)=g(a)=0$,
-$\frac{f(x)}{g(x)}=\frac{(f(x)-f(a))/(x-a)}{(g(x)-g(a))/(x-a)}\to\frac{f'(a)}{g'(a)}$, and $\frac{f'(x)}{g'(x)}\to\frac{f'(a)}{g'(a)}$ by continuity. Both
-limits equal $\frac{f'(a)}{g'(a)}$.
-
-\begin{abexercise}{5.3.10}{}
-For $f(x)=x\sin(x^{-4})e^{-1/x^2}$ and $g(x)=e^{-1/x^2}$, compute the limits at $0$ of $f$, $g$, $\frac fg$ and
-$\frac{f'}{g'}$.
-\end{abexercise}
-\solutionhead
-$f\to0$, $g\to0$, $\frac fg=x\sin(x^{-4})\to0$. With $g'(x)=\frac2{x^3}e^{-1/x^2}$,
+(b) By (a) applied to $h'$, $\abs{h'(x)}\le Mx$ on $[0,a]$. Consider the two functions
 \[
-\frac{f'(x)}{g'(x)}=\frac{x^3}2\sin(x^{-4})+x\sin(x^{-4})-\frac2x\cos(x^{-4}),
+  \varphi(x)=\frac{Mx^2}2-h(x),\qquad\psi(x)=\frac{Mx^2}2+h(x).
 \]
-which is unbounded near $0$ and has no limit. L'Hospital's rule says that if $\lim\frac{f'}{g'}$
-exists then $\lim\frac fg$ equals it; it does not claim the converse.
+Both are $0$ at $0$, and $\varphi'(x)=Mx-h'(x)\ge0$, $\psi'(x)=Mx+h'(x)\ge0$. A function with a
+non-negative derivative on an interval is increasing (by the mean value theorem), so
+$\varphi\ge0$ and $\psi\ge0$ on $[0,a]$. These two inequalities say that
+$-\frac{Mx^2}2\le h(x)\le\frac{Mx^2}2$.
 
-\begin{abexercise}{5.3.11}{}
-(a) Prove L'Hospital's rule ($0/0$) with the generalised mean value theorem. (b) If
-$\frac{f'}{g'}\to\infty$, does $\frac fg\to\infty$?
+(c) \emph{If $f$ is three times differentiable on $[0,a]$, $f(0)=f'(0)=f''(0)=0$ and
+$\abs{f'''(x)}\le M$ on $[0,a]$, then $\abs{f(x)}\le\frac{Mx^3}6$ on $[0,a]$.}
+
+By (b) applied to $f'$, $\abs{f'(x)}\le\frac{Mx^2}2$. The functions $\frac{Mx^3}6-f(x)$ and
+$\frac{Mx^3}6+f(x)$ are $0$ at $0$, and their derivatives $\frac{Mx^2}2-f'(x)$ and
+$\frac{Mx^2}2+f'(x)$ are $\ge0$. So both functions are increasing, hence $\ge0$ on $[0,a]$, which
+is the claim.
+
+\begin{abexercise}{5.3.7}{At most one fixed point}
+Let $f$ be differentiable on an interval with $f'(x)\ne1$. Show that $f$ has at most one
+fixed point.
 \end{abexercise}
 \solutionhead
-(a) For $x\ne a$, $g(x)=g(x)-g(a)\ne0$ (Rolle, since $g'\ne0$), and the generalised theorem on the
-interval between $a$ and $x$ gives $\frac{f(x)}{g(x)}=\frac{f'(c_x)}{g'(c_x)}$ with $c_x$ between $a$ and $x$. As $x\to a$,
-$c_x\to a$, so the quotient tends to $L$. (b) Yes, by the same identity: if $\frac{f'}{g'}>M$ on
-$0<\abs{x-a}<\delta$, then $\frac{f(x)}{g(x)}>M$ there. (Book: Theorem~\bookref{derivative:thm:lhopital}.)
+Suppose $f(x)=x$ and $f(y)=y$ with $x<y$. The mean value theorem on $[x,y]$ gives $c$ with
+\[
+  f'(c)=\frac{f(y)-f(x)}{y-x}=\frac{y-x}{y-x}=1 ,
+\]
+a contradiction.
 
-\begin{abexercise}{5.3.12}{}
-If $f''$ exists near $a$, then $\lim_{h\to0}\frac{f(a+h)-2f(a)+f(a-h)}{h^2}=f''(a)$.
+\begin{abexercise}{5.3.8}{Derivative at a point from a limit}
+Let $f$ be continuous on an interval containing $0$ and differentiable at every $x\ne0$ of
+the interval. If $\lim_{x\to0}f'(x)=L$, show that $f'(0)$ exists and is $L$.
 \end{abexercise}
 \solutionhead
-Numerator $N(h)$ and denominator $h^2$ vanish at $h=0$, and
-$\frac{N'(h)}{2h}=\frac{f'(a+h)-f'(a-h)}{2h}\to f''(a)$ by Exercise~5.2.6(b) applied to $f'$. L'Hospital's rule gives the
-claim. (Continuity of $f''$ at $a$ is not needed.)
+Let $\eps>0$. There is $\delta>0$ with $\abs{f'(t)-L}<\eps$ for all $t$ of the interval with
+$0<\abs t<\delta$.
+
+Let $x$ be a point of the interval with $0<\abs x<\delta$. The function $f$ is continuous on the
+closed interval with ends $0$ and $x$, and differentiable inside. So the mean value
+theorem gives $c$ strictly between $0$ and $x$ with $\frac{f(x)-f(0)}{x-0}=f'(c)$. As
+$0<\abs c<\abs x<\delta$,
+\[
+  \Bigl|\frac{f(x)-f(0)}{x-0}-L\Bigr|=\abs{f'(c)-L}<\eps .
+\]
+Hence $f'(0)=L$.
+
+\begin{abexercise}{5.3.9}{A short proof of L'Hospital's rule}
+Let $f$ and $g$ be as in Theorem~5.3.6: continuous on an interval containing $a$,
+differentiable for $x\ne a$, $f(a)=g(a)=0$, $g'(x)\ne0$ for $x\ne a$. Suppose moreover that
+$f$ and $g$ are differentiable at $a$, that $f'$ and $g'$ are continuous at $a$, and
+$g'(a)\ne0$. Give a short proof of the rule.
+\end{abexercise}
+\solutionhead
+First, $g(x)\ne0$ for $x\ne a$: if $g(x)=0=g(a)$, Rolle's theorem would give a zero of $g'$
+between $a$ and $x$. So $\frac{f(x)}{g(x)}$ is defined for $x\ne a$, and because
+$f(a)=g(a)=0$,
+\[
+  \frac{f(x)}{g(x)}
+  =\frac{\;\dfrac{f(x)-f(a)}{x-a}\;}{\;\dfrac{g(x)-g(a)}{x-a}\;}
+  \to\frac{f'(a)}{g'(a)}\qquad(x\to a).
+\]
+On the other side, $\frac{f'(x)}{g'(x)}\to\frac{f'(a)}{g'(a)}$, because $f'$ and $g'$ are
+continuous at $a$ and $g'(a)\ne0$. So both limits exist and are equal: if
+$\frac{f'(x)}{g'(x)}\to L$, then $L=\frac{f'(a)}{g'(a)}$ and $\frac{f(x)}{g(x)}\to L$.
+
+\begin{abexercise}{5.3.10}{The rule has no converse}
+Let $f(x)=x\sin(x^{-4})e^{-1/x^2}$ and $g(x)=e^{-1/x^2}$ for $x\ne0$. Find the limits at $0$ of
+$f$, $g$, $\frac fg$ and $\frac{f'}{g'}$, and explain why they do not contradict
+Theorem~5.3.6.
+\end{abexercise}
+\solutionhead
+As $x\to0$, $\frac1{x^2}\to\infty$, so $g(x)=e^{-1/x^2}\to0$. As $\abs{f(x)}\le\abs x\,g(x)$, also
+$f(x)\to0$. The quotient is $\frac{f(x)}{g(x)}=x\sin(x^{-4})$, of absolute value at most $\abs x$;
+so $\frac{f(x)}{g(x)}\to0$.
+
+The derivatives are $g'(x)=\frac2{x^3}e^{-1/x^2}$ and
+\[
+  f'(x)=e^{-1/x^2}\Bigl[\sin(x^{-4})-\frac4{x^4}\cos(x^{-4})
+        +\frac2{x^2}\sin(x^{-4})\Bigr].
+\]
+Dividing by $g'(x)$, that is, multiplying the bracket by $\frac{x^3}2$,
+\[
+  \frac{f'(x)}{g'(x)}=\frac{x^3}2\sin(x^{-4})-\frac2x\cos(x^{-4})+x\sin(x^{-4}).
+\]
+The first and the last term tend to $0$. At $x_k=(2k\pi)^{-1/4}$ the middle term is
+$-\frac2{x_k}\to-\infty$, and at $y_k=((2k+1)\pi)^{-1/4}$ it is $\frac2{y_k}\to\infty$. So
+$\frac{f'}{g'}$ has no limit at $0$, neither finite nor infinite.
+
+It is surprising that $\frac fg$ has a limit although $\frac{f'}{g'}$ has none, but this does not
+contradict the theorem. The theorem says: \emph{if} $\frac{f'}{g'}$ has a limit $L$, then
+$\frac fg$ has the limit $L$. It says nothing when $\frac{f'}{g'}$ has no limit.
+
+\begin{abexercise}{5.3.11}{L'Hospital's rule}
+(a) Prove the case $\frac00$ (Theorem~5.3.6) with the generalised mean value theorem.
+(b) With the same first hypotheses, does $\lim_{x\to a}\frac{f'(x)}{g'(x)}=\infty$ imply
+$\lim_{x\to a}\frac{f(x)}{g(x)}=\infty$?
+\end{abexercise}
+\solutionhead
+\emph{One identity for both parts.} Let $x\ne a$ be a point of the interval. As in
+Exercise~5.3.9, $g(x)\ne0$ by Rolle's theorem. The generalised mean value theorem on the
+closed interval with ends $a$ and $x$ gives $c_x$ strictly between $a$ and $x$ with
+\[
+  [f(x)-f(a)]\,g'(c_x)=[g(x)-g(a)]\,f'(c_x),\quad\text{that is,}\quad
+  f(x)g'(c_x)=g(x)f'(c_x).
+\]
+Dividing by $g(x)g'(c_x)\ne0$,
+\[
+  \frac{f(x)}{g(x)}=\frac{f'(c_x)}{g'(c_x)},\qquad 0<\abs{c_x-a}<\abs{x-a}.
+\]
+
+(a) Let $\frac{f'(x)}{g'(x)}\to L$ and $\eps>0$. There is $\delta>0$ with
+$\bigl|\frac{f'(t)}{g'(t)}-L\bigr|<\eps$ for $0<\abs{t-a}<\delta$. If $0<\abs{x-a}<\delta$, then
+$0<\abs{c_x-a}<\delta$, so $\bigl|\frac{f(x)}{g(x)}-L\bigr|<\eps$ by the identity.
+
+(b) Yes. Let $M>0$. There is $\delta>0$ with $\frac{f'(t)}{g'(t)}\ge M$ for $0<\abs{t-a}<\delta$. If
+$0<\abs{x-a}<\delta$, then $0<\abs{c_x-a}<\delta$, so $\frac{f(x)}{g(x)}\ge M$ by the identity.
+
+(Book: Theorem~\bookref{derivative:thm:lhopital}.)
+
+\begin{abexercise}{5.3.12}{A limit for the second derivative}
+Let $f$ be twice differentiable on an open interval containing $a$, with $f''$ continuous
+at $a$. Show that $\lim_{h\to0}\frac{f(a+h)-2f(a)+f(a-h)}{h^2}=f''(a)$.
+\end{abexercise}
+\solutionhead
+Fix $a$ and let $N(h)=f(a+h)-2f(a)+f(a-h)$ and $G(h)=h^2$, for $h$ in an open interval around
+$0$. Both functions are differentiable, $N(0)=G(0)=0$, and $G'(h)=2h\ne0$ for $h\ne0$. By the
+chain rule $N'(h)=f'(a+h)-f'(a-h)$, so
+\[
+  \frac{N'(h)}{G'(h)}=\frac{f'(a+h)-f'(a-h)}{2h}\to f''(a)\qquad(h\to0),
+\]
+by Exercise~5.2.6(b) applied to $f'$. Therefore, by L'Hospital's rule,
+$\frac{N(h)}{h^2}\to f''(a)$.
+
+(The proof does not use the continuity of $f''$ at $a$.)
 
 \subsection*{Section 5.4}
 
-Here $h$ is the distance to the nearest even integer: $h(x)=\abs x$ on $[-1,1]$, of period $2$, and
-$g(x)=\sum_{n=0}^\infty2^{-n}h(2^nx)$.
+Here $h(x)=\abs x$ on $[-1,1]$, and $h$ is extended to $\R$ with period $2$; so $h(x)$ is the
+distance from $x$ to the nearest even integer, and $g(x)=\sum_{n=0}^\infty2^{-n}h(2^nx)$. The
+solutions use the following properties of $h$, which are proved in
+Section~\bookref{function-series:sec:nowhere} of the book, where $h$ is called $\phi$.
+\begin{itemize}
+  \item $0\le h\le1$; $h=0$ at the even integers and $h=1$ at the odd integers.
+  \item $\abs{h(s)-h(t)}\le\abs{s-t}$ for all $s,t\in\R$.
+  \item On $[p,p+1]$, with $p\in\Z$, $h$ is linear, with slope $1$ if $p$ is even and $-1$ if
+        $p$ is odd.
+\end{itemize}
 
-\begin{abexercise}{5.4.1}{}
-Sketch $\frac12h(2x)$ on $[-2,3]$; describe $h_n(x)=2^{-n}h(2^nx)$.
+\Needspace{25\baselineskip}
+\begin{abexercise}{5.4.1}{Smaller and faster teeth}
+Sketch $\frac12h(2x)$ on $[-2,3]$. Describe $h_n(x)=\frac1{2^n}h(2^nx)$ as $n$ grows.
 \end{abexercise}
 \solutionhead
-$h_n$ is a sawtooth of height $2^{-n}$ and period $2^{1-n}$: as $n$ grows the teeth get smaller and
-more frequent, with corners at the multiples of $2^{-n}$. The second picture shows the
-partial sum $\sum_{n\le8}h_n$ on $[-1,2]$.
+The function $h_n$ is a sawtooth of height $2^{-n}$ and period $2\cdot2^{-n}=2^{1-n}$, with slopes
+$\pm1$ and corners at the multiples of $2^{-n}$. As $n$ grows the teeth get smaller and more
+numerous, but their slopes do not change. The first picture shows $h=h_0$, $h_1$ and
+$h_2$; the second one shows the partial sum $h_0+h_1+\dots+h_8$ on $[-1,2]$, which is very
+close to $g$.
 \begin{center}
 \begin{tikzpicture}
 \begin{axis}[width=11cm,height=4.2cm,xmin=-2.1,xmax=3.1,ymin=0,ymax=1.1,axis lines=middle,
@@ -347,7 +728,7 @@ partial sum $\sum_{n\le8}h_n$ on $[-1,2]$.
 \end{axis}
 \end{tikzpicture}
 
-\medskip
+
 \begin{tikzpicture}
 \begin{axis}[width=11cm,height=5cm,xmin=-1.05,xmax=2.05,ymin=0,ymax=1.45,axis lines=middle,
   xtick={-1,0,1,2},ytick={1,1.3333},yticklabels={$1$,$\frac43$}]
@@ -356,130 +737,257 @@ partial sum $\sum_{n\le8}h_n$ on $[-1,2]$.
 \end{tikzpicture}
 \end{center}
 
-\begin{abexercise}{5.4.2}{}
-The series defining $g(x)$ converges.
+\begin{abexercise}{5.4.2}{The function $g$ is well defined}
+Let $x\in\R$. Show that $\sum_{n\ge0}\frac1{2^n}h(2^nx)$ converges.
 \end{abexercise}
 \solutionhead
-$0\le2^{-n}h(2^nx)\le2^{-n}$: comparison with a geometric series.
+As $0\le h\le1$, we have $0\le\frac1{2^n}h(2^nx)\le\frac1{2^n}$. The geometric series $\sum\frac1{2^n}$
+converges; therefore, by the comparison test, the series converges.
 
-\begin{abexercise}{5.4.3}{}
-The partial sums $g_m$ are continuous.
+\begin{abexercise}{5.4.3}{Partial sums are continuous}
+Taking the continuity of $h$ as known, show that
+$g_m(x)=\sum_{n=0}^m\frac1{2^n}h(2^nx)$ is continuous on $\R$.
 \end{abexercise}
 \solutionhead
-$x\mapsto2^nx$ and $h$ are continuous, so $h(2^nx)$ is (composition,
-Proposition~\bookref{continuity:prop:operations}); finite sums and constant multiples of
-continuous functions are continuous.
+For each $n$, $x\mapsto2^nx$ is continuous, and so is $h$; hence the composition
+$x\mapsto h(2^nx)$ is continuous (Theorem~4.3.9). Constant multiples and finite sums of
+continuous functions are continuous (Theorem~4.3.4); therefore $g_m$ is continuous.
+
+(Book: Proposition~\bookref{continuity:prop:operations}.)
 
 \begin{abexercise}{5.4.4}{The maximum of $g$}
-(a) Why does $g$ attain a maximum $M$ on $[0,2]$, and what is it? (b) Find a point of
-$D=\{x\in[0,2]:g(x)=M\}$. (c) Is $D$ finite, countable or uncountable?
+Assume that $g$ is continuous. (a) Why does $g$ attain a maximum $M$ on $[0,2]$, and what is
+$M$? (b) Find a point of $D=\{x\in[0,2]:g(x)=M\}$. (c) Is $D$ finite, countable or
+uncountable?
 \end{abexercise}
 \solutionhead
-(a) $g$ is continuous on the compact $[0,2]$ (extreme value theorem). For every $y$,
-$h(y)+\frac12h(2y)\le1$: by symmetry and periodicity take $y\in[0,1]$, where this is $2y$ for $y\le\frac12$
-and $y+(1-y)=1$ for $y\ge\frac12$. Grouping the terms of $g$ in pairs,
-\[
-g(x)=\sum_{k=0}^\infty4^{-k}\bigl[h(4^kx)+\tfrac12h(2\cdot4^kx)\bigr]\le\sum_{k=0}^\infty4^{-k}=\tfrac43.
-\]
-(b) At $x=\frac23$: $2^n\cdot\frac23$ is $\frac23$ or $\frac43$ modulo $2$, so every $h(2^nx)=\frac23$ and
-$g(\frac23)=\frac23\cdot2=\frac43$. So $M=\frac43$, and $\frac23\in D$.
-(c) Uncountable. Equality needs every bracket to be $1$, which holds when each $4^kx$
-modulo $2$ lies in $[\frac12,\frac32]$. Writing $\frac x2$ in base $4$, this holds whenever every digit is
-$1$ or $2$: then the fractional part of $4^k\frac x2$ lies in $[\frac13,\frac23]$. There are uncountably
-many such digit sequences.
+(a) The function $g$ is continuous on the compact set $[0,2]$, so it attains a maximum
+(extreme value theorem). We show first that $g\le\frac43$; part (b) then gives a point where
+$g=\frac43$, so that $M=\frac43$.
 
-\begin{abexercise}{5.4.5}{}
-For $x_m=2^{-m}$, $\frac{g(x_m)-g(0)}{x_m}=m+1$; so $g'(0)$ does not exist.
+\emph{Two consecutive terms.} For every $y\in\R$,
+\[
+  h(y)+\tfrac12h(2y)\le1 ,\qquad\text{with equality if }\ \tfrac12\le y\le\tfrac32 .
+\]
+Because $h$ is even and has period $2$, it is enough to check the inequality for
+$0\le y\le1$. If $0\le y\le\frac12$, the left side is $y+\frac12\cdot2y=2y\le1$. If
+$\frac12\le y\le1$, then $1\le2y\le2$, so $h(2y)=2-2y$ and the left side is $y+(1-y)=1$. For
+$1\le y\le\frac32$, the value at $y$ is the value at $2-y\in[\frac12,1]$, that is, $1$.
+
+\emph{Grouping in pairs.} The terms of indices $2k$ and $2k+1$ of $g(x)$ are
+\[
+  \frac1{4^k}h(4^kx)+\frac1{2\cdot4^k}h(2\cdot4^kx)
+  =\frac1{4^k}\Bigl[h(4^kx)+\tfrac12h(2\cdot4^kx)\Bigr]\le\frac1{4^k}.
+\]
+Therefore $g(x)\le\sum_{k=0}^\infty\frac1{4^k}=\frac1{1-1/4}=\frac43$.
+
+(b) Take $x=\frac23$. Twice $\frac23$ is $\frac43$, and twice $\frac43$ is $\frac83=\frac23+2$. So, up to a
+multiple of $2$, every $2^n\cdot\frac23$ is $\frac23$ or $\frac43$, and $h(\frac23)=h(\frac43)=\frac23$. Hence
+\[
+  g\bigl(\tfrac23\bigr)=\sum_{n=0}^\infty\frac1{2^n}\cdot\frac23=2\cdot\frac23=\frac43 .
+\]
+So $M=\frac43$ and $\frac23\in D$.
+
+(c) $D$ is uncountable. By (a), $g(x)=\frac43$ as soon as every bracket in the grouping is
+$1$, and this holds if every $4^kx$ lies in $[\frac12,\frac32]$ up to a multiple of $2$.
+
+\emph{Points of $D$.} Let $(d_j)_{j\ge1}$ be a sequence of digits $1$ and $2$, and let
+\[
+  x=2\sum_{j=1}^\infty\frac{d_j}{4^j}.
+\]
+Multiplying by $4^k$, the terms with $j\le k$ give $2$ times an integer, so up to a multiple
+of $2$
+\[
+  4^kx=2\sum_{i=1}^\infty\frac{d_{k+i}}{4^i}.
+\]
+Since $1\le d_{k+i}\le2$ and $\sum_{i=1}^\infty4^{-i}=\frac13$, this number lies in
+$[\frac23,\frac43]\subseteq[\frac12,\frac32]$. For $k=0$ this shows in particular $x\in[0,2]$. So
+$x\in D$.
+
+\emph{Different sequences give different points.} Let $N$ be the first index where two
+sequences differ. The terms of index $N$ in the two sums $\sum_jd_j4^{-j}$ differ by
+$4^{-N}$, and the remaining terms change the difference by at most
+$\sum_{j=N+1}^\infty4^{-j}=\frac13\cdot4^{-N}<4^{-N}$. So the two points are different.
+
+The set of all sequences of digits $1$ and $2$ is uncountable, by Cantor's diagonal
+argument (Exercise~1.6.4). Hence $D$ contains an uncountable set, and $D$ is uncountable.
+
+\begin{abexercise}{5.4.5}{No derivative at $0$}
+For $x_m=\frac1{2^m}$, $m=0,1,2,\dots$, show that $\frac{g(x_m)-g(0)}{x_m-0}=m+1$. Deduce that
+$g'(0)$ does not exist.
 \end{abexercise}
 \solutionhead
-For $n\le m$, $2^nx_m=2^{n-m}\in(0,1]$ and $h=2^{n-m}$; for $n>m$, $2^nx_m$ is an even integer and $h=0$. So
-$g(x_m)=\sum_{n=0}^m2^{-n}2^{n-m}=(m+1)2^{-m}$, and the quotient is $m+1\to\infty$. A derivative would
-make these quotients converge.
+Each $h(2^n\cdot0)=0$, so $g(0)=0$. Now look at the terms of $g(x_m)$, where
+$2^nx_m=2^{n-m}$.
+\begin{itemize}
+  \item If $n\le m$, then $0<2^{n-m}\le1$, so $h(2^nx_m)=2^{n-m}$, and the term is
+        $2^{-n}\cdot2^{n-m}=2^{-m}$.
+  \item If $n>m$, then $2^{n-m}$ is an even integer, and the term is $0$.
+\end{itemize}
+There are $m+1$ indices $n$ with $0\le n\le m$. So $g(x_m)=(m+1)2^{-m}$, and
+$\frac{g(x_m)}{x_m}=m+1$.
+
+If $g'(0)$ existed, these quotients would converge to $g'(0)$, because $x_m\to0$. But they
+tend to $\infty$. So $g'(0)$ does not exist.
 
 \begin{abexercise}{5.4.6}{Dyadic points}
-(a) $g'(1)$ and $g'(\frac12)$ do not exist. (b) $g'$ does not exist at $\frac p{2^k}$.
+(a) Show that $g'(1)$ and $g'(\frac12)$ do not exist. (b) Show that $g'(x)$ does not exist for
+$x=\frac p{2^k}$, $p\in\Z$, $k\in\N\cup\{0\}$.
 \end{abexercise}
 \solutionhead
-We do (b), which contains (a). Let $x=\frac p{2^k}$ and $x_m=x+2^{-m}$ with $m>k$; compare the terms of
-$g(x_m)$ and $g(x)$.
+Part (b) contains part (a), with $p=1$ and $k=0$ or $k=1$; so we prove (b). Let
+$x=\frac p{2^k}$, and for $m>k$ let $x_m=x+2^{-m}$. We compare the $n$-th terms of $g(x_m)$ and
+of $g(x)$; note that $2^nx_m=2^nx+2^{n-m}$.
 \begin{itemize}
-  \item $n\le k$: $h$ is $1$-Lipschitz, so the $n$-th terms differ by at most $2^{-n}2^{n-m}=2^{-m}$; at
-        most $(k+1)2^{-m}$ in total.
-  \item $k<n\le m$: $2^nx$ is an even integer, so $h(2^nx)=0$ and $h(2^nx+2^{n-m})=2^{n-m}$; each term
-        adds exactly $2^{-m}$, in total $(m-k)2^{-m}$.
-  \item $n>m$: both arguments are even integers; the terms vanish.
+  \item \emph{$n\le k$.} As $\abs{h(s)-h(t)}\le\abs{s-t}$, the two terms differ by at most
+        $2^{-n}\cdot2^{n-m}=2^{-m}$. There are $k+1$ such terms.
+  \item \emph{$k<n\le m$.} Here $2^nx=2^{n-k}p$ is an even integer, so $h(2^nx)=0$ and
+        $h(2^nx+2^{n-m})=2^{n-m}$. The $n$-th term of $g(x_m)$ exceeds that of $g(x)$ by
+        exactly $2^{-n}\cdot2^{n-m}=2^{-m}$. There are $m-k$ such terms.
+  \item \emph{$n>m$.} Both $2^nx$ and $2^{n-m}$ are even integers, so both terms are $0$.
 \end{itemize}
-So $\frac{g(x_m)-g(x)}{2^{-m}}\ge(m-k)-(k+1)\to\infty$. (For $x=1$ the quotient is exactly $m-1$, and for
-$x=\frac12$ also $m-1$.)
+Adding up,
+\[
+  g(x_m)-g(x)\ge(m-k)2^{-m}-(k+1)2^{-m},\qquad\text{so}\qquad
+  \frac{g(x_m)-g(x)}{x_m-x}\ge m-2k-1 .
+\]
+As $m\to\infty$ the right side tends to $\infty$, although $x_m\to x$. Hence $g'(x)$ does not
+exist.
+
+(For $x=1$ and for $x=\frac12$ the quotient is exactly $m-1$. For $x=1$, the term $n=0$
+contributes $-1$ and the terms $n=1,\dots,m$ contribute $1$ each. For $x=\frac12$, the terms
+$n=0$ and $n=1$ contribute $1$ and $-1$, and the $m-1$ terms $n=2,\dots,m$ contribute $1$
+each.)
 
 \begin{abexercise}{5.4.7}{Non-dyadic points}
-(a) If $f'(a)$ exists and $a_n<a<b_n$ with $a_n,b_n\to a$, then $\frac{f(b_n)-f(a_n)}{b_n-a_n}\to f'(a)$. (b) $g$ is not
-differentiable at non-dyadic $x$.
+(a) Let $f$ be defined on an open interval $J$ and differentiable at $a\in J$. If
+$a_n<a<b_n$ and $\lim a_n=\lim b_n=a$, show that
+$f'(a)=\lim_{n\to\infty}\frac{f(b_n)-f(a_n)}{b_n-a_n}$. (b) Deduce that $g'(x)$ does not exist if $x$ is
+not a dyadic number.
 \end{abexercise}
 \solutionhead
-(a) With $t_n=\frac{b_n-a}{b_n-a_n}\in(0,1)$,
+(a) Let $t_n=\frac{b_n-a}{b_n-a_n}$. As $a_n<a<b_n$, $0<t_n<1$, and
+$1-t_n=\frac{a-a_n}{b_n-a_n}$. Write $f(b_n)-f(a_n)=[f(b_n)-f(a)]+[f(a)-f(a_n)]$ and divide by
+$b_n-a_n$:
 \[
-\frac{f(b_n)-f(a_n)}{b_n-a_n}=t_n\frac{f(b_n)-f(a)}{b_n-a}+(1-t_n)\frac{f(a)-f(a_n)}{a-a_n},
+  \frac{f(b_n)-f(a_n)}{b_n-a_n}
+  =t_n\,\frac{f(b_n)-f(a)}{b_n-a}+(1-t_n)\,\frac{f(a)-f(a_n)}{a-a_n}.
 \]
-a convex combination of two quotients tending to $f'(a)$; its distance to $f'(a)$ is at most
-the larger of theirs.
-(b) Let $x_m=\frac{p_m}{2^m}<x<y_m=\frac{p_m+1}{2^m}$ and $D_m=\frac{g(y_m)-g(x_m)}{2^{-m}}$.
-\begin{itemize}
-  \item $n<m$: the interval $[2^nx_m,2^ny_m]$ has length $2^{n-m}\le\frac12$, and its ends are multiples of
-        $2^{n-m}$, so it contains no integer in its interior; $h$ is linear there with slope $\pm1$.
-        The term contributes $2^m2^{-n}(\pm2^{n-m})=\pm1$.
-  \item $n=m$: $p_m$ and $p_m+1$ are consecutive integers, so $h$ takes the values $0$ and $1$ there; the
-        contribution is $\pm1$.
-  \item $n>m$: both points are even integers; the contribution is $0$.
-\end{itemize}
-So $D_m$ is a sum of $m+1$ terms $\pm1$: an integer with the parity of $m+1$. Consecutive
-$D_m$ have different parities, so $(D_m)$ is not eventually constant and, being a sequence
-of integers, does not converge. By (a), $g'(x)$ does not exist.
+Call $u_n$ and $v_n$ the two quotients on the right. Both are difference quotients of $f$ at
+$a$, so $u_n\to f'(a)$ and $v_n\to f'(a)$. Subtracting $f'(a)=t_nf'(a)+(1-t_n)f'(a)$,
+\begin{align*}
+  \Bigl|\frac{f(b_n)-f(a_n)}{b_n-a_n}-f'(a)\Bigr|
+  &\le t_n\abs{u_n-f'(a)}+(1-t_n)\abs{v_n-f'(a)}\\*
+  &\le\max\{\abs{u_n-f'(a)},\abs{v_n-f'(a)}\}\to0 .
+\end{align*}
 
-\begin{abexercise}{5.4.8}{}
-Does the argument work for $\sum2^{-n}h(3^nx)$? For $\sum3^{-n}h(2^nx)$?
+(b) Let $x$ be non-dyadic. For each $m\ge0$ let $p_m$ be the integer with
+\[
+  x_m=\frac{p_m}{2^m}<x<y_m=\frac{p_m+1}{2^m},\qquad\text{and}\qquad
+  D_m=\frac{g(y_m)-g(x_m)}{y_m-x_m}=2^m\bigl(g(y_m)-g(x_m)\bigr).
+\]
+The $n$-th term of the series contributes $2^m2^{-n}\bigl(h(2^ny_m)-h(2^nx_m)\bigr)$ to $D_m$.
+\begin{itemize}
+  \item \emph{$n\le m$.} The interval $[2^nx_m,2^ny_m]$ has length $2^{n-m}\le1$. Its ends are two
+        consecutive multiples of $2^{n-m}=\frac1{2^{m-n}}$. Every integer is a multiple of
+        $\frac1{2^{m-n}}$, so there is no integer strictly between the ends. Hence $h$ is linear
+        on this interval with slope $\pm1$, and the contribution is
+        $2^m2^{-n}\cdot(\pm2^{n-m})=\pm1$.
+  \item \emph{$n>m$.} Both $2^nx_m=2^{n-m}p_m$ and $2^ny_m=2^{n-m}(p_m+1)$ are even integers. The
+        contribution is $0$.
+\end{itemize}
+So $D_m$ is a sum of $m+1$ numbers, each equal to $1$ or $-1$. Such a sum is an integer that is
+even if $m+1$ is even, and odd if $m+1$ is odd. Hence $D_m$ and $D_{m+1}$ are integers of
+different parities, and $\abs{D_{m+1}-D_m}\ge1$ for every $m$. So $(D_m)$ is not a Cauchy
+sequence, and it does not converge.
+
+As $y_m-x_m=2^{-m}\to0$, we have $x_m\to x$ and $y_m\to x$. If $g'(x)$ existed, $(D_m)$ would
+converge to $g'(x)$ by (a). Hence $g'(x)$ does not exist.
+
+\begin{abexercise}{5.4.8}{Two other series}
+Does the argument still work for $\sum_{n=0}^\infty\frac1{2^n}h(3^nx)$? Does it work for
+$\sum_{n=0}^\infty\frac1{3^n}h(2^nx)$?
 \end{abexercise}
 \solutionhead
-\emph{$f(x)=\sum_{n=0}^\infty3^{-n}h(2^nx)$: no, and
-the conclusion fails.} The same computation gives
-$D_m=\sum_{n\le m}(\frac23)^n(\pm1)$, which converges. In fact $f$ is differentiable at every non-dyadic $x$:
-for $y$ near $x$,
-\[
-\frac{f(y)-f(x)}{y-x}=\sum_{n=0}^\infty\bigl(\tfrac23\bigr)^n\frac{h(2^ny)-h(2^nx)}{2^n(y-x)},
-\]
-each fraction has absolute value $\le1$, and for fixed $n$ it equals the slope $\pm1$ of $h$ at $2^nx$
-once $y$ is close enough (as $2^nx$ is not an integer). Given $\eps$, choose $N$ with
-$\sum_{n=N+1}^\infty2(\frac23)^n<\eps$; for $y$ close to
-$x$ the first $N+1$ terms are exact, and the quotient is
-within $\eps$ of $\sum_{n=0}^\infty(\frac23)^n(\pm1)$.
+In short: for the second function the argument fails, and so does its conclusion. For the
+first function the argument works after a change, because the quotients are no longer
+integers.
 
-\emph{$g_3(x)=\sum_{n=0}^\infty2^{-n}h(3^nx)$: the
-argument works with triadic points}, although the
-quotients are no longer integers.
+\textbf{The function $f(x)=\sum_{n=0}^\infty\frac1{3^n}h(2^nx)$.} With the points $x_m,y_m$ of
+Exercise~5.4.7, the $n$-th term contributes $2^m3^{-n}(\pm2^{n-m})=\pm(\frac23)^n$ to the quotient
+if $n\le m$, and $0$ if $n>m$. These quotients converge, because $\sum(\frac23)^n$ converges
+absolutely. So there is no contradiction.
+
+In fact \emph{$f$ is differentiable at every non-dyadic $x$}. For $y\ne x$,
+\[
+  \frac{f(y)-f(x)}{y-x}=\sum_{n=0}^\infty\Bigl(\frac23\Bigr)^nq_n(y),\qquad
+  q_n(y)=\frac{h(2^ny)-h(2^nx)}{2^ny-2^nx},
+\]
+and $\abs{q_n(y)}\le1$. As $2^nx$ is not an integer, $h$ is linear near $2^nx$, with a slope
+$\sigma_n=\pm1$; so $q_n(y)=\sigma_n$ for all $y$ close enough to $x$. How close depends on $n$.
+
+Let $\eps>0$. Choose $N$ with $\sum_{n=N+1}^\infty2(\frac23)^n<\eps$, and then $\delta>0$ such that
+$q_n(y)=\sigma_n$ for $n=0,\dots,N$ and $0<\abs{y-x}<\delta$. For such $y$ the terms of index
+$\le N$ cancel in the next difference, and
+\[
+  \Bigl|\frac{f(y)-f(x)}{y-x}-\sum_{n=0}^\infty\Bigl(\frac23\Bigr)^n\sigma_n\Bigr|
+  \le\sum_{n=N+1}^\infty\Bigl(\frac23\Bigr)^n\abs{q_n(y)-\sigma_n}
+  \le\sum_{n=N+1}^\infty2\Bigl(\frac23\Bigr)^n<\eps .
+\]
+Hence $f'(x)=\sum_{n=0}^\infty(\frac23)^n\sigma_n$.
+
+\textbf{The function $g_3(x)=\sum_{n=0}^\infty\frac1{2^n}h(3^nx)$} is differentiable at no
+point. The points $\frac p{3^k}$ take the place of the dyadic points.
+
+\emph{Case 1: $x$ is not of the form $\frac p{3^k}$.} For $m\ge0$ let $p_m\in\Z$ with
+$x_m=\frac{p_m}{3^m}<x<y_m=\frac{p_m+1}{3^m}$, let $D_m=3^m\bigl(g_3(y_m)-g_3(x_m)\bigr)$, and let
+$\sigma_n=\pm1$ be the slope of $h$ at the point $3^nx$, which is not an integer.
 \begin{itemize}
-  \item \emph{Non-triadic $x$.} Let $x_m=\frac{p_m}{3^m}<x<y_m=\frac{p_m+1}{3^m}$ and $D_m=\frac{g_3(y_m)-g_3(x_m)}{3^{-m}}$. For $n<m$, the
-        interval $[3^nx_m,3^ny_m]$ has length $3^{n-m}\le\frac13$ and ends at multiples of $3^{n-m}$, so it contains
-        no integer in its interior; $h$ has slope $\eps_n=\pm1$ there (the slope of $h$ at $3^nx$), and the term
-        contributes $3^m2^{-n}\eps_n3^{n-m}=\eps_n(\frac32)^n$. For $n\ge m$, $3^nx_m=3^{n-m}p_m$ and $3^ny_m=3^{n-m}(p_m+1)$
-        are integers with the parities of $p_m$ and $p_m+1$ ($3^{n-m}$ is odd), so $h$ changes by $\eps_m$, the slope
-        of $h$ on $[p_m,p_m+1]$; these terms contribute
-        $3^m\sum_{n=m}^\infty2^{-n}\eps_m=2\eps_m(\frac32)^m$. Hence
+  \item \emph{$n<m$.} The interval $[3^nx_m,3^ny_m]$ has length $3^{n-m}$, and there is no integer
+        strictly between its ends, which are consecutive multiples of $\frac1{3^{m-n}}$. So $h$
+        has slope $\sigma_n$ on it. The $n$-th term contributes
+        $3^m2^{-n}\cdot\sigma_n3^{n-m}=\sigma_n(\frac32)^n$ to $D_m$.
+  \item \emph{$n\ge m$.} The numbers $3^nx_m=3^{n-m}p_m$ and $3^ny_m=3^{n-m}(p_m+1)$ are integers.
+        As $3^{n-m}$ is odd, they have the parities of $p_m$ and of $p_m+1$. So
+        $h(3^ny_m)-h(3^nx_m)=h(p_m+1)-h(p_m)=\sigma_m$. All these terms together contribute
         \[
-          D_m=\sum_{n<m}\eps_n\bigl(\tfrac32\bigr)^n+2\eps_m\bigl(\tfrac32\bigr)^m,\qquad
-          D_m-D_{m-1}=\bigl(\tfrac32\bigr)^{m-1}(3\eps_m-\eps_{m-1}),
+          3^m\sum_{n=m}^\infty\frac1{2^n}\,\sigma_m=3^m\cdot\frac2{2^m}\,\sigma_m
+          =2\sigma_m\Bigl(\frac32\Bigr)^m .
         \]
-        and $\abs{D_m-D_{m-1}}\ge2(\frac32)^{m-1}\to\infty$. So $(D_m)$ does not converge, and by Exercise~5.4.7(a) $g_3'(x)$
-        does not exist.
-  \item \emph{Triadic $x=\frac p{3^k}$} ($3\nmid p$). Let $t=3^{-m}$, $m>k$, and $\Delta_\pm=g_3(x\pm t)-g_3(x)$. For $n<k$, $3^nx$ is not an
-        integer and $h$ is linear near it, so these terms contribute opposite amounts to $\Delta_+$ and $\Delta_-$ once
-        $m$ is large. For $n\ge k$, $3^nx=3^{n-k}p$ is an integer whose parity is that of $p$; if it is even, $h$
-        increases on both sides of it (and decreases on both sides if odd), by $3^{n-m}$ for $n<m$ and by $1$
-        for $n\ge m$ (an odd shift). With $\sigma=\pm1$ according to the parity of $p$,
-        \[
-          \frac{\Delta_++\Delta_-}t=2\sigma\Bigl(\sum_{k\le
-          n<m}\bigl(\tfrac32\bigr)^n+3^m\sum_{n=m}^\infty2^{-n}\Bigr),
-        \]
-        of absolute value at least $2(\frac32)^{m-1}$. If $g_3'(x)=L$ existed, $\frac{\Delta_+}t\to L$ and $\frac{\Delta_-}t\to-L$, so this
-        would tend to $0$.
 \end{itemize}
-So $g_3$ is nowhere differentiable.
+Hence $D_m=\sum_{n=0}^{m-1}\sigma_n(\frac32)^n+2\sigma_m(\frac32)^m$. For $m\ge1$, subtract the same formula for
+$D_{m-1}$; the terms with $n\le m-2$ cancel, and
+\[
+  D_m-D_{m-1}=\Bigl(\frac32\Bigr)^{m-1}
+  \bigl(\sigma_{m-1}+3\sigma_m-2\sigma_{m-1}\bigr)
+  =\Bigl(\frac32\Bigr)^{m-1}(3\sigma_m-\sigma_{m-1}).
+\]
+As $\abs{3\sigma_m-\sigma_{m-1}}\ge2$, we get $\abs{D_m-D_{m-1}}\ge2(\frac32)^{m-1}\to\infty$. So $(D_m)$ does not
+converge, and by Exercise~5.4.7(a) $g_3'(x)$ does not exist.
+
+\emph{Case 2: $x=\frac p{3^k}$, with $k\ge0$ as small as possible.} Let $t=3^{-m}$ with $m>k$.
+We compare the two sides of $x$:
+\[
+  \Delta_+=g_3(x+t)-g_3(x),\qquad\Delta_-=g_3(x-t)-g_3(x).
+\]
+Let $\sigma=1$ if $p$ is even and $\sigma=-1$ if $p$ is odd.
+\begin{itemize}
+  \item \emph{$n<k$.} Then $3^nx$ is not an integer, because $k$ is as small as possible, and $h$
+        is linear near $3^nx$. So once $m$ is large, these terms contribute opposite amounts
+        to $\Delta_+$ and $\Delta_-$, and nothing to $\Delta_++\Delta_-$.
+  \item \emph{$k\le n<m$.} Then $3^nx=3^{n-k}p$ is an integer with the parity of $p$, and
+        $3^nt=3^{n-m}<1$. If $p$ is even, $h(3^nx)=0$ and $h(3^nx\pm3^nt)=3^{n-m}$. If $p$ is odd,
+        $h(3^nx)=1$ and $h(3^nx\pm3^nt)=1-3^{n-m}$. In both cases each side contributes
+        $2^{-n}\sigma3^{n-m}$.
+  \item \emph{$n\ge m$.} Now $3^nt=3^{n-m}$ is an odd integer, so $3^nx\pm3^nt$ has the other
+        parity, and each side contributes $2^{-n}\sigma$.
+\end{itemize}
+Adding the two sides and dividing by $t=3^{-m}$,
+\[
+  \frac{\Delta_++\Delta_-}t
+  =2\sigma\Bigl[\sum_{n=k}^{m-1}\Bigl(\frac32\Bigr)^n+3^m\sum_{n=m}^\infty\frac1{2^n}\Bigr],
+\]
+whose absolute value is at least $2\cdot3^m\cdot\frac2{2^m}=4(\frac32)^m\to\infty$.
+
+If $g_3'(x)=L$ existed, then $\frac{\Delta_+}t\to L$ and $\frac{\Delta_-}t\to-L$ as $m\to\infty$, so the sum would
+tend to $0$: a contradiction. Hence $g_3'(x)$ does not exist.
