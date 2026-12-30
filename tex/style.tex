@@ -61,13 +61,15 @@
   bookthm/.style={enhanced, breakable, boxrule=0pt, frame hidden,
     sharp corners, borderline west={2.5pt}{0pt}{#1}, colback=#1!5!white,
     left=8pt, right=6pt, top=4pt, bottom=4pt, before skip=10pt,
-    after skip=10pt},
+    after skip=10pt,
+    before upper app={\setlength{\parskip}{4pt plus 1pt}}},
   bookbox/.style={enhanced, breakable, sharp corners, boxrule=0.6pt,
     colframe=#1, colback=#1!4!white, coltitle=white, colbacktitle=#1,
     fonttitle=\bfseries\small, left=8pt, right=8pt, top=5pt, bottom=5pt,
     before skip=12pt, after skip=10pt,
     attach boxed title to top left={xshift=8pt, yshift=-2mm},
-    boxed title style={sharp corners, boxrule=0pt}},
+    boxed title style={sharp corners, boxrule=0pt},
+    before upper app={\setlength{\parskip}{4pt plus 1pt}}},
 }
 \tcolorboxenvironment{theorem}{bookthm=bookaccent}
 \tcolorboxenvironment{proposition}{bookthm=bookaccent}
@@ -104,8 +106,8 @@
   borderline north={1pt}{0pt}{bookaccent},
   borderline south={1pt}{0pt}{bookaccent},
   left=8pt, right=8pt, top=6pt, bottom=6pt,
-  before upper={\noindent{\color{bookaccent}%
-    \textbf{In this chapter}}\par\smallskip}}
+  before upper={\setlength{\parskip}{4pt plus 1pt}%
+    \noindent{\color{bookaccent}\textbf{In this chapter}}\par}}
 \newtcolorbox{chaptersummary}{bookbox=booksummary, title={Summary}}
 \newtcolorbox{chapterplan}{enhanced, breakable, sharp corners,
   boxrule=0.6pt, colframe=black!35, colback=black!3!white, left=8pt,
@@ -120,6 +122,13 @@
 % given a title and \pagelabel{slug:box:name}; it is then cited as
 % "<title> (p.~\pageref{slug:box:name})", never by its position.
 \newcommand{\pagelabel}[1]{\phantomsection\label{#1}}
+% Inside a box or a list item, where \needspace has no effect: a figure and
+% the text that uses it go into a keeptogether environment, which is never
+% split between two pages.
+\newenvironment{keeptogether}
+  {\par\noindent\begin{minipage}[t]{\linewidth}%
+   \setlength{\parskip}{4pt plus 2pt}\setlength{\parindent}{0pt}}
+  {\end{minipage}\par\smallskip}
 
 % ---------- lists right after a run-in theorem head start on a new line ----
 \makeatletter
@@ -179,7 +188,8 @@
 \numberwithin{figure}{chapter}
 \allowdisplaybreaks
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{4pt plus 2pt}
+% space between the paragraphs of the text; the boxes set their own
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
 \raggedbottom
 \pagestyle{fancy}
 \fancyhf{}
