@@ -170,9 +170,8 @@ $[-\pi,\pi]$. By Theorem~\ref*{book-function-series:thm:integral},
   \frac1\pi\int_{-\pi}^\pi g(x)\cos mx\dd x
   =\lim_{N\to\infty}\frac1\pi\int_{-\pi}^\pi S_Nf(x)\cos mx\dd x .
 \]
-For $N\ge m$ the integral on the right is $a_m$: a trigonometric
-polynomial is its own Fourier series (the computation after
-Definition~\ref*{book-fourier:def:series} in the book, with $T=S_Nf$, whose
+For $N\ge m$ the integral on the right is $a_m$: a trigonometric polynomial is its own Fourier series
+(Proposition~\ref*{book-fourier:prop:trig-coefficients}, with $T=S_Nf$, whose
 coefficients are the $a_n,b_n$). So the cosine coefficients of $g$ are the
 $a_m$; in the same way, with $\sin mx$, its sine coefficients are the
 $b_m$.
@@ -333,8 +332,7 @@ $\int_{-\pi}^\pi\abs{D_N}=2\int_0^\pi\abs{D_N}$
 \]
 
 \emph{Step 5: the logarithm.} By the inequality $\log(1+y)\le y$ for
-$y>-1$ (\emph{Limits of the logarithm} in Chapter~\ref*{book-ch:elementary}
-of the book), with $y=\frac1j$:
+$y>-1$ (Proposition~\ref*{book-elementary:prop:log-limits}(iii)), with $y=\frac1j$:
 $\frac1j\ge\log\bigl(1+\frac1j\bigr)=\log(j+1)-\log j$. Summing over
 $j=1,\dots,N$, the right-hand side telescopes:
 \[
@@ -477,7 +475,7 @@ $k(s)=f(s)\cos n(x-s)$, a continuous $2\pi$-periodic function of $s$. Then
 $f(x-t)\cos nt=k(x-t)$. By Lemma~\ref*{book-fourier:lem:translation}(ii)
 (reflection $t\mapsto-t$ on $[-\pi,\pi]$), then (i) (translation by $x$),
 then the invariance of the integral of a periodic function over a period
-(\emph{Integrals over a period} in the book),
+(Proposition~\ref*{book-fourier:prop:period}),
 \[
   \int_{-\pi}^\pi k(x-t)\dd t=\int_{-\pi}^\pi k(x+u)\dd u
   =\int_{x-\pi}^{x+\pi}k(s)\dd s=\int_{-\pi}^\pi k(s)\dd s .

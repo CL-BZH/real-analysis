@@ -20,7 +20,7 @@ mx\sin nx\dd x=0$, and $\int_{-\pi}^\pi\cos^2 nx\dd
 x=\int_{-\pi}^\pi\sin^2nx\dd x=\pi$ for $n\ge1$. By translation invariance
 (\bk{fourier:lem:translation}) and periodicity, the integral of a
 $2\pi$-periodic integrable function over any interval of length $2\pi$ is the
-same; and $\int_{-c}^ch=0$ for odd $h$, $2\int_0^ch$ for even $h$, by
+same (\bk{fourier:prop:period}); and $\int_{-c}^ch=0$ for odd $h$, $2\int_0^ch$ for even $h$, by
 reflection $t\mapsto-t$ (\bk{fourier:cor:parity}).
 \end{essthm}
 
@@ -34,7 +34,7 @@ even $f$ has $b_n=0$, an odd one $a_n=0$ (\bk{fourier:cor:parity}); we
 write $f\sim\frac{a_0}2+\sum_{n\ge1}(a_n\cos nx+b_n\sin nx)$, with no claim of
 convergence. The
 formulas are forced: for a trigonometric polynomial $T=\frac{c_0}2+\sum_{n=1}^N(c_n\cos nx+d_n\sin nx)$, orthogonality gives back $c_n$ and $d_n$ as its
-coefficients.
+coefficients (\bk{fourier:prop:trig-coefficients}).
 \end{essdef}
 
 \begin{essex}[3]{The sawtooth}{fourier:ex:sawtooth}
@@ -44,7 +44,7 @@ coefficients (\bk{fourier:def:series}) are $a_n=0$ and $b_n=
 x-\frac{\sin2x}2+\frac{\sin3x}3-\cdots)$. The partial sums tend to $x$ inside
 $(-\pi,\pi)$ and to $0$ at $\pm\pi$; near the jump they overshoot $\pi$
 by an amount that does not die out as $N$ grows ($8.6\%$ of the jump
-$2\pi$ for $N=160$): the Gibbs phenomenon.
+$2\pi$ for $N=160$, and $8.9\%$ in the limit): the Gibbs phenomenon.
 \end{essex}
 
 \begin{essthm}[3]{Best approximation and Bessel's inequality}{fourier:thm:best}
