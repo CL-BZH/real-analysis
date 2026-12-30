@@ -34,27 +34,63 @@ language.}
 % =====================================================================
 
 A \emph{statement} is either true or false. From statements $P$ and $Q$ we
-form ``not $P$'' ($\neg P$), ``$P$ and $Q$'', ``$P$ or $Q$'' (true when at
-least one holds), and the implication ``if $P$ then $Q$'' ($P\Rightarrow Q$),
-which is false only when $P$ is true and $Q$ false. $P\Leftrightarrow Q$
-means that both implications hold. The implication $P\Rightarrow Q$ is
-equivalent to its \emph{contrapositive} $\neg Q\Rightarrow\neg P$, not to its
-converse $Q\Rightarrow P$.
+form new ones:
+\begin{itemize}
+  \item ``not $P$'' ($\neg P$), true when $P$ is false;
+  \item ``$P$ and $Q$'', true when both hold;
+  \item ``$P$ or $Q$'', true when at least one of them holds (possibly
+        both);
+  \item the implication ``if $P$ then $Q$'' ($P\Rightarrow Q$), false only
+        when $P$ is true and $Q$ is false;
+  \item the equivalence ``$P$ if and only if $Q$'' ($P\Leftrightarrow Q$),
+        shortened to ``$P$ iff $Q$'', which means that both implications
+        $P\Rightarrow Q$ and $Q\Rightarrow P$ hold.
+\end{itemize}
 
-Two points deserve attention. First, an implication with a false
-hypothesis is true, whatever its conclusion: ``if $x\in\emptyset$, then
-$x>0$'' is true, because there is no $x$ for which it could fail. This is
-why $\emptyset\subseteq A$ for every set $A$, and why a statement of the
+The \emph{converse} of $P\Rightarrow Q$ is $Q\Rightarrow P$; its
+\emph{contrapositive} is $\neg Q\Rightarrow\neg P$. An implication is
+equivalent to its contrapositive, but not to its converse. The four possible
+cases show it (T for true, F for false):
+\begin{center}
+\begin{tabular}{cc|cc|ccc}
+  $P$ & $Q$ & $\neg P$ & $\neg Q$ & $P\Rightarrow Q$
+  & $\neg Q\Rightarrow\neg P$ & $Q\Rightarrow P$\\
+  \hline
+  T & T & F & F & T & T & T\\
+  T & F & F & T & F & F & T\\
+  F & T & T & F & T & T & F\\
+  F & F & T & T & T & T & T
+\end{tabular}
+\end{center}
+The columns of $P\Rightarrow Q$ and of $\neg Q\Rightarrow\neg P$ are the
+same; the column of $Q\Rightarrow P$ is different.
+
+Two points deserve attention.
+
+First, an implication with a false hypothesis is true, whatever its
+conclusion (last two lines of the table). For instance ``if $x\in\emptyset$,
+then $x>0$'' is true, because there is no $x$ for which it could fail. This
+is why $\emptyset\subseteq A$ for every set $A$, and why a statement of the
 form ``for all $x\in\emptyset$, $P(x)$'' is true (one says
-\emph{vacuously} true). Second, an implication and its converse are
-different statements. For a real number $x$: ``if $x>2$ then $x^2>4$'' is
-true; its converse ``if $x^2>4$ then $x>2$'' is false ($x=-3$); its
-contrapositive ``if $x^2\le4$ then $x\le2$'' is true, and says the same
-thing as the original. The negation of $P\Rightarrow Q$ is ``$P$ and
-$\neg Q$'': to disprove an implication one exhibits a case where the
-hypothesis holds and the conclusion fails (a \emph{counterexample}). The
-negations of ``$P$ and $Q$'' and of ``$P$ or $Q$'' are
-``$\neg P$ or $\neg Q$'' and ``$\neg P$ and $\neg Q$''.
+\emph{vacuously} true).
+
+Second, an implication and its converse are different statements. For a real
+number $x$:
+\begin{itemize}
+  \item ``if $x>2$ then $x^2>4$'' is true;
+  \item its converse ``if $x^2>4$ then $x>2$'' is false: $x=-3$ satisfies
+        $x^2=9>4$ but not $x>2$;
+  \item its contrapositive ``if $x^2\le4$ then $x\le2$'' is true, and says
+        the same thing as the first statement.
+\end{itemize}
+
+The negation of $P\Rightarrow Q$ is ``$P$ and $\neg Q$'' (second line of the
+table). To disprove an implication, one therefore exhibits a case where the
+hypothesis holds and the conclusion fails, that is, a \emph{counterexample},
+such as $x=-3$ above.
+
+The negation of ``$P$ and $Q$'' is ``$\neg P$ or $\neg Q$''; the negation of
+``$P$ or $Q$'' is ``$\neg P$ and $\neg Q$''.
 
 The quantifiers are ``for all'' ($\forall$) and ``there exists'' ($\exists$).
 Negation exchanges them:
@@ -62,55 +98,83 @@ Negation exchanges them:
   \neg\bigl(\forall x\ P(x)\bigr)\iff\exists x\ \neg P(x),\qquad
   \neg\bigl(\exists x\ P(x)\bigr)\iff\forall x\ \neg P(x).
 \]
+Usually the variable is restricted to a set. ``For all $x\in A$, $P(x)$'' is
+short for ``for all $x$, if $x\in A$ then $P(x)$'', and ``there is $x\in A$
+with $P(x)$'' is short for ``there is $x$ such that $x\in A$ and $P(x)$''.
+The restriction $x\in A$ stays unchanged in a negation:
+\[
+  \neg\bigl(\forall x\in A,\ P(x)\bigr)\iff\exists x\in A,\ \neg P(x),
+\]
+because the negation of ``if $x\in A$ then $P(x)$'' is ``$x\in A$ and
+$\neg P(x)$''. For instance, ``every element of $\{2,4,5\}$ is even'' is
+false because the set has an element, $5$, that is not even.
+
 The order of quantifiers matters. ``For every $\eps>0$ there is $N$ such
 that \dots'' allows $N$ to depend on $\eps$; ``there is $N$ such that for
-every $\eps>0$ \dots'' does not. A simple example: ``for every real $x$
-there is a natural number $n$ with $n>x$'' is true (the Archimedean
-property, \cref{real-numbers:thm:archimedes}: $n$ is chosen after $x$);
-``there is a natural number $n$ such that $n>x$ for every real $x$'' is
-false (one $n$ would have to exceed all real numbers, in particular
-$n+1$). In general
+every $\eps>0$ \dots'' does not. A simple example:
+\begin{itemize}
+  \item ``for every real $x$ there is a natural number $n$ with $n>x$'' is
+        true (the Archimedean property,
+        \cref{real-numbers:thm:archimedes}): $n$ is chosen after $x$;
+  \item ``there is a natural number $n$ such that $n>x$ for every real
+        $x$'' is false: one and the same $n$ would have to exceed all real
+        numbers, in particular $x=n+1$.
+\end{itemize}
+In general
 \[
   \exists y\ \forall x\ P(x,y)\implies\forall x\ \exists y\ P(x,y),
 \]
-and the converse implication is false for some statements $P(x,y)$, as
-the example shows (with $n$ as $y$).
+because the $y$ that serves for all $x$ serves for each $x$. The converse
+implication is false for some statements $P(x,y)$, as the example shows
+(with $n$ as $y$).
 
 The difference between pointwise and uniform
 convergence (\cref{function-series:def:uniform}) and between continuity and
 uniform continuity (\cref{continuity:def:uniform}) is of exactly this
 kind.
 
-To negate a statement with several quantifiers, exchange each $\forall$
-with $\exists$, from left to right, and negate the final property; a
-restriction such as ``$\eps>0$'' or ``$n\ge N$'' stays unchanged. For
-example, the negation of ``for every
-$\eps>0$ there is $N$ such that for all $n\ge N$, $\abs{a_n-a}<\eps$'' is
-``there is $\eps>0$ such that for every $N$ there is $n\ge N$ with
-$\abs{a_n-a}\ge\eps$''.
+To negate a statement with several quantifiers, go from left to right,
+exchange each $\forall$ with $\exists$, keep the restrictions such as
+``$\eps>0$'' or ``$n\ge N$'', and negate the final property. For example,
+\begin{align*}
+  &\text{for every $\eps>0$ there is $N$ such that for all $n\ge N$:
+    $\abs{a_n-a}<\eps$}\\
+  \intertext{has the negation}
+  &\text{there is $\eps>0$ such that for every $N$ there is $n\ge N$ with
+    $\abs{a_n-a}\ge\eps$.}
+\end{align*}
 
-A \emph{proof by contradiction} of $P$ assumes $\neg P$ and derives a false
-statement. A \emph{proof by contraposition} of $P\Rightarrow Q$ proves
-$\neg Q\Rightarrow\neg P$. To prove an equivalence $P\Leftrightarrow Q$ one
-proves the two implications separately. To prove ``for all $x\in A$,
-$P(x)$'' one takes an arbitrary element $x$ of $A$, about which nothing
-is assumed except $x\in A$, and proves $P(x)$; to prove ``there is
-$x\in A$ with $P(x)$'' it suffices to exhibit one such $x$.
+The usual ways of proving a statement follow from what precedes.
+\begin{itemize}
+  \item A \emph{proof by contradiction} of $P$ assumes $\neg P$ and derives
+        a false statement.
+  \item A \emph{proof by contraposition} of $P\Rightarrow Q$ proves
+        $\neg Q\Rightarrow\neg P$.
+  \item To prove an equivalence $P\Leftrightarrow Q$, one proves the two
+        implications separately.
+  \item To prove ``for all $x\in A$, $P(x)$'', one takes an arbitrary
+        element $x$ of $A$, about which nothing is assumed except $x\in A$,
+        and proves $P(x)$.
+  \item To prove ``there is $x\in A$ with $P(x)$'', it suffices to exhibit
+        one such $x$.
+\end{itemize}
 
 % =====================================================================
 \section{Sets}
 \label{sets:sec:sets}
 % =====================================================================
 
-We write $x\in A$ when $x$ is an element of $A$. $A\subseteq B$ means that
-every element of $A$ is in $B$, and $A=B$ means $A\subseteq B$ and
-$B\subseteq A$: two sets are equal when they have the same elements, and
-the standard way to prove $A=B$ is to prove the two inclusions. A set is
-described by listing its elements, as in $\{1,2,3\}$ (order and repetition
-do not matter: $\{1,2,2\}=\{2,1\}$), or by a property, as in
-$\{x\in\R:x^2<2\}$. An element and the set containing only it are
-different objects: $1\in\{1\}$, but $1\ne\{1\}$. The empty set is
-$\emptyset$.
+We write $x\in A$ when $x$ is an element of $A$, and $x\notin A$ when it is
+not. $A\subseteq B$ means that every element of $A$ is in $B$. Two sets are
+equal when they have the same elements: $A=B$ means $A\subseteq B$ and
+$B\subseteq A$. The standard way to prove $A=B$ is therefore to prove the two
+inclusions. We write $A\subsetneq B$ when $A\subseteq B$ and $A\ne B$.
+
+A set is described by listing its elements, as in $\{1,2,3\}$ (order and
+repetition do not matter: $\{1,2,2\}=\{2,1\}$), or by a property, as in
+$\{x\in\R:x^2<2\}$, the set of the real numbers $x$ with $x^2<2$. An element
+and the set containing only it are different objects: $1\in\{1\}$, but
+$1\ne\{1\}$. The empty set, which has no element, is $\emptyset$.
 
 A \emph{family} $(A_i)_{i\in I}$ of sets is given by a set $I$, the set of
 \emph{indices}, and one set $A_i$ for each $i\in I$. For sets $A,B$ and a
@@ -122,36 +186,73 @@ family $(A_i)_{i\in I}$ with $I\ne\emptyset$:
   \bigcup_{i\in I}A_i=\{x:\exists i\in I,\ x\in A_i\},\qquad
   \bigcap_{i\in I}A_i=\{x:\forall i\in I,\ x\in A_i\}.
 \end{gather*}
-For $I=\emptyset$ the union is empty: no $i$ exists. The condition ``for
-all $i\in\emptyset$, $x\in A_i$'' is true for every $x$, so the
-intersection of an empty family is defined only when all sets are subsets
-of a fixed set $X$; it is then $X$.
+For example, let $A=\{1,2,3\}$ and $B=\{3,4\}$. Then
+\[
+  A\cup B=\{1,2,3,4\},\qquad A\cap B=\{3\},\qquad
+  A\setminus B=\{1,2\},\qquad B\setminus A=\{4\}.
+\]
 
-When all sets are subsets of a fixed set $X$, the complement of $A$ is
-$A^c=X\setminus A$, and De~Morgan's laws hold:
+Now an example with infinitely many sets: $A_n=[\frac1n,1]$ for $n\in\N$.
+\begin{itemize}
+  \item $\bigcup_nA_n=(0,1]$. Every $x\in(0,1]$ satisfies $x\ge\frac1n$ for
+        some $n$ (\cref{real-numbers:thm:archimedes}), so $x\in A_n$ for
+        this $n$; and every $A_n$ is contained in $(0,1]$. In particular $0$
+        is not in the union, because it belongs to no $A_n$.
+  \item $\bigcap_nA_n=A_1=\{1\}$, because $A_1\subseteq A_n$ for every $n$.
+\end{itemize}
+An infinite union or intersection is defined directly by the formulas above,
+not as a limit of finite ones.
+
+For $I=\emptyset$ the union is empty, because no $i$ exists. The condition
+``for all $i\in\emptyset$, $x\in A_i$'' is true for every $x$; so the
+intersection of an empty family is defined only when all sets are subsets
+of a fixed set $X$, and it is then $X$.
+
+When all sets are subsets of a fixed set $X$, the \emph{complement} of $A$ is
+$A^c=X\setminus A$. A point $x\in X$ is in exactly one of the two sets $A$
+and $A^c$; hence $(A^c)^c=A$.
+
+\begin{proposition}[De~Morgan's laws]
+\label{sets:prop:de-morgan}
+Let $(A_i)_{i\in I}$ be a family of subsets of a set $X$. Then
 \[
   \Bigl(\bigcup_{i\in I}A_i\Bigr)^c=\bigcap_{i\in I}A_i^c,\qquad
   \Bigl(\bigcap_{i\in I}A_i\Bigr)^c=\bigcup_{i\in I}A_i^c .
 \]
-(Proof: $x$ is not in the union
-iff it is in no $A_i$ iff it is in every $A_i^c$; the second law is the
-first applied to the sets $A_i^c$, followed by taking complements, since
-$(A^c)^c=A$.) These laws are the set form of the negation of quantifiers:
-``not (there is $i$ with $x\in A_i$)'' is ``for all $i$, $x\notin A_i$''.
+\end{proposition}
 
-For example, with $A_n=[\frac1n,1]$ for $n\in\N$:
-$\bigcup_nA_n=(0,1]$, because every $x\in(0,1]$ satisfies $x\ge\frac1n$
-for some $n$ (\cref{real-numbers:thm:archimedes}) while $0$ belongs to no
-$A_n$; and $\bigcap_nA_n=A_1=\{1\}$, because $A_1\subseteq A_n$ for every
-$n$. An infinite union or intersection is defined
-directly by the formulas above, not as a limit of finite ones.
+\begin{proof}
+\emph{First law.} Let $x\in X$. Then $x$ is not in the union iff there is no
+$i$ with $x\in A_i$, iff $x\notin A_i$ for every $i$, iff $x\in A_i^c$ for
+every $i$.
+
+\emph{Second law.} The first law, applied to the sets $A_i^c$, gives
+\[
+  \Bigl(\bigcup_{i\in I}A_i^c\Bigr)^c=\bigcap_{i\in I}(A_i^c)^c
+  =\bigcap_{i\in I}A_i .
+\]
+Taking the complements of both sides gives the second law.
+\end{proof}
+
+These laws are the set form of the negation of quantifiers: ``not (there is
+$i$ with $x\in A_i$)'' is ``for all $i$, $x\notin A_i$''. For example, in
+$X=\{1,2,3,4,5\}$ let $A_1=\{1,2\}$ and $A_2=\{2,3\}$. Then
+\begin{gather*}
+  (A_1\cup A_2)^c=\{1,2,3\}^c=\{4,5\}
+  =\{3,4,5\}\cap\{1,4,5\}=A_1^c\cap A_2^c,\\
+  (A_1\cap A_2)^c=\{2\}^c=\{1,3,4,5\}
+  =\{3,4,5\}\cup\{1,4,5\}=A_1^c\cup A_2^c .
+\end{gather*}
 
 The \emph{product} $A\times B$ is the set of ordered pairs $(a,b)$ with
-$a\in A$, $b\in B$. Two ordered pairs $(a,b)$ and $(a',b')$ are equal when
-$a=a'$ and $b=b'$; so $(1,2)\ne(2,1)$, whereas $\{1,2\}=\{2,1\}$. (For real
-numbers $a\le b$, the notation $(a,b)$ also stands for an interval; the
-context tells which one is meant.) The \emph{power set} $\Pow(X)$ is the
-set of all subsets of $X$: for example,
+$a\in A$, $b\in B$: for example,
+$\{1,2\}\times\{0,1\}=\{(1,0),(1,1),(2,0),(2,1)\}$. Two ordered pairs
+$(a,b)$ and $(a',b')$ are equal when $a=a'$ and $b=b'$; so
+$(1,2)\ne(2,1)$, whereas $\{1,2\}=\{2,1\}$. (For real numbers $a\le b$, the
+notation $(a,b)$ also stands for an interval; the context tells which one is
+meant.)
+
+The \emph{power set} $\Pow(X)$ is the set of all subsets of $X$: for example,
 $\Pow(\{1,2\})=\{\emptyset,\{1\},\{2\},\{1,2\}\}$.
 
 % =====================================================================
@@ -168,21 +269,37 @@ $E$ is $f(E)=\{f(a): a\in E\}$ and the \emph{preimage} of $F$ is
 $f^{-1}(F)=\{a\in A: f(a)\in F\}$.
 \end{definition}
 
+A function is often given by its rule, written with the arrow $\mapsto$: the
+function $x\mapsto x^2$ sends $x$ to $x^2$. The letter $f$ is the name of the
+function, $f(a)$ is its value at $a$, an element of $B$.
+
 The domain and the codomain are part of the function: two functions are
 equal when they have the same domain, the same codomain and the same
-value at every point of the domain. The preimage $f^{-1}(F)$ is defined
-for \emph{every} function $f$ and every set $F\subseteq B$; the notation
-does not suppose that $f$ has an inverse. For example, let
-$f\colon\R\to\R$, $f(x)=x^2$. Then
+value at every point of the domain. For $E\subseteq A$, the
+\emph{restriction} of $f\colon A\to B$ to $E$ is the function $E\to B$,
+$a\mapsto f(a)$: the rule is the same, the domain is smaller.
+
+The preimage $f^{-1}(F)$ is defined for \emph{every} function $f$ and every
+set $F\subseteq B$; the notation does not suppose that $f$ has an inverse.
+For example, let $f\colon\R\to\R$, $f(x)=x^2$. Then
 \begin{gather*}
   f([0,2])=[0,4],\qquad f([-1,2])=[0,4],\\
   f^{-1}([1,4])=[-2,-1]\cup[1,2],\qquad f^{-1}([-3,-1])=\emptyset .
 \end{gather*}
-The example also shows that $f^{-1}(f(E))$ can be larger than $E$
-($f^{-1}(f([0,2]))=[-2,2]$) and $f(f^{-1}(F))$ smaller than $F$
-($f(f^{-1}([-1,4]))=[0,4]$). In general
-$E\subseteq f^{-1}(f(E))$ and $f(f^{-1}(F))\subseteq F$; this is proved,
-with the cases of equality, in \cref{sets:prop:images} below.
+Indeed the squares of the numbers of $[-1,2]$ go from $0^2=0$ to $2^2=4$;
+the condition $1\le x^2\le4$ means $1\le x\le2$ or $-2\le x\le-1$; and no
+square is negative.
+
+The example also shows that going forth and back need not lead to the set
+one started from:
+\begin{gather*}
+  f^{-1}\bigl(f([0,2])\bigr)=f^{-1}([0,4])=[-2,2]
+  \quad\text{is larger than }[0,2],\\
+  f\bigl(f^{-1}([-1,4])\bigr)=f([-2,2])=[0,4]
+  \quad\text{is smaller than }[-1,4].
+\end{gather*}
+In general $E\subseteq f^{-1}(f(E))$ and $f(f^{-1}(F))\subseteq F$; this is
+proved, with cases of equality, in \cref{sets:prop:images} below.
 
 \begin{definition}[Injective, surjective, bijective]
 \label{sets:def:bijective}
@@ -239,15 +356,23 @@ gives the inverse map $f^{-1}\colon B\to A$.}
 \end{figure}
 
 These properties depend on the domain and the
-codomain, not only on the formula. The rule $x\mapsto x^2$ defines a
-function $\R\to\R$ that is neither injective ($(-1)^2=1^2$) nor surjective
-($-1$ is not a square); as a function $[0,\infty)\to\R$ it is injective,
-not surjective; as a function $\R\to[0,\infty)$ it is surjective, not
-injective; and as a function $[0,\infty)\to[0,\infty)$ it is bijective,
-with inverse $y\mapsto\sqrt y$ (\cref{real-numbers:thm:roots}).
+codomain, not only on the formula. The rule $x\mapsto x^2$ defines
+\begin{itemize}
+  \item a function $\R\to\R$ that is neither injective ($(-1)^2=1^2$) nor
+        surjective ($-1$ is not a square);
+  \item a function $[0,\infty)\to\R$ that is injective, not surjective;
+  \item a function $\R\to[0,\infty)$ that is surjective, not injective;
+  \item a function $[0,\infty)\to[0,\infty)$ that is bijective: for every
+        $y\ge0$ the equation $x^2=y$ has exactly one solution $x\ge0$,
+        namely $x=\sqrt y$ (\cref{real-numbers:thm:roots}).
+\end{itemize}
 
 In a composition the order matters: for $f(x)=x+1$ and $g(x)=x^2$ on $\R$,
-$(g\circ f)(x)=(x+1)^2$ and $(f\circ g)(x)=x^2+1$.
+$(g\circ f)(x)=(x+1)^2$ and $(f\circ g)(x)=x^2+1$. At $x=2$ the two values
+are $9$ and $5$.
+
+A bijective function can be undone: from $b$ one finds again the only $a$
+with $f(a)=b$. The next proposition says this with compositions.
 
 \begin{proposition}[Inverse function]
 \label{sets:prop:inverse}
@@ -261,19 +386,26 @@ $f^{-1}$.
 \emph{($\Rightarrow$)} Let $f$ be bijective. For each $b\in B$ there is
 exactly one $a\in A$ with $f(a)=b$ (at least one by surjectivity, at most
 one by injectivity); define $g(b)$ to be this $a$. Then $f(g(b))=b$ by the
-choice of $g(b)$. And for $a\in A$, $g(f(a))$ is the unique element whose
-image is $f(a)$, which is $a$ itself.
+choice of $g(b)$, so $f\circ g=\id_B$.
+
+Let $a\in A$. By definition $g(f(a))$ is the unique element of $A$ whose
+image is $f(a)$, and $a$ is such an element; therefore $g(f(a))=a$, and
+$g\circ f=\id_A$.
 
 \emph{($\Leftarrow$)} Let $g$ be as in the statement. Injective: if
 $f(a)=f(a')$, then $a=g(f(a))=g(f(a'))=a'$. Surjective: every $b\in B$ is
 $b=f(g(b))$, the image of the element $g(b)$.
 
-\emph{Uniqueness.} If $g'$ is another such map, then, since composition is
-associative, $g'=g'\circ\id_B=g'\circ(f\circ g)=(g'\circ f)\circ g
-=\id_A\circ g=g$.
+\emph{Uniqueness.} Let $g'$ be another map with $g'\circ f=\id_A$ and
+$f\circ g'=\id_B$. Let $b\in B$. As $b=f(g(b))$,
+\[
+  g'(b)=g'\bigl(f(g(b))\bigr)=(g'\circ f)(g(b))=g(b).
+\]
+This holds for every $b\in B$; hence $g'=g$.
 \end{proof}
 
-Both conditions $g\circ f=\id_A$ and $f\circ g=\id_B$ are needed.
+Both conditions $g\circ f=\id_A$ and $f\circ g=\id_B$ are needed, as two
+examples show.
 \begin{itemize}
   \item For $f\colon[0,\infty)\to\R$, $f(x)=x^2$, and
         $g\colon\R\to[0,\infty)$, $g(y)=\sqrt{\abs y}$, we have $g(f(x))=x$
@@ -285,11 +417,11 @@ Both conditions $g\circ f=\id_A$ and $f\circ g=\id_B$ are needed.
         and $f$ is not injective.
 \end{itemize}
 
-When $f$ is bijective, the preimage $f^{-1}(F)$ of
-\cref{sets:def:function} is the image of $F$ under the inverse map
-$f^{-1}$: for $a\in A$, $f(a)\in F$ if and only if $a=f^{-1}(b)$ for some
-$b\in F$ (namely $b=f(a)$). So the two meanings of the notation agree; in
-particular $f^{-1}(\{b\})=\{f^{-1}(b)\}$.
+When $f$ is bijective, the notation $f^{-1}(F)$ has two meanings: the
+preimage of $F$ under $f$ (\cref{sets:def:function}) and the image of $F$
+under the inverse map $f^{-1}$. They are the same set, because, for
+$a\in A$, $f(a)\in F$ if and only if $a=f^{-1}(b)$ for some $b\in F$ (namely
+$b=f(a)$). In particular $f^{-1}(\{b\})=\{f^{-1}(b)\}$.
 
 \begin{proposition}[Composition of bijections]
 \label{sets:prop:composition}
@@ -303,18 +435,26 @@ $(g\circ f)^{-1}=f^{-1}\circ g^{-1}$ (the order is reversed).
 \emph{Injective.} If $g(f(a))=g(f(a'))$, then $f(a)=f(a')$ because $g$ is
 injective, and $a=a'$ because $f$ is injective.
 
-\emph{Surjective.} Let $c\in C$. There is $b\in B$ with $g(b)=c$, and there
-is $a\in A$ with $f(a)=b$; then $g(f(a))=c$.
+\emph{Surjective.} Let $c\in C$. As $g$ is surjective, there is $b\in B$ with
+$g(b)=c$; as $f$ is surjective, there is $a\in A$ with $f(a)=b$. Then
+$g(f(a))=g(b)=c$.
 
-\emph{Bijective.} The first two parts show that $g\circ f$ is bijective.
-Moreover
+\emph{Bijective.} The first two parts show that $g\circ f$ is bijective. For
+$a\in A$ and $c\in C$,
 \begin{gather*}
-  (f^{-1}\circ g^{-1})\circ(g\circ f)=f^{-1}\circ\id_B\circ f=\id_A,\\
-  (g\circ f)\circ(f^{-1}\circ g^{-1})=g\circ\id_B\circ g^{-1}=\id_C ;
+  f^{-1}\bigl(g^{-1}(g(f(a)))\bigr)=f^{-1}(f(a))=a,\\
+  g\bigl(f(f^{-1}(g^{-1}(c)))\bigr)=g(g^{-1}(c))=c .
 \end{gather*}
-therefore, by the uniqueness in \cref{sets:prop:inverse},
-$f^{-1}\circ g^{-1}$ is the inverse of $g\circ f$.
+So $f^{-1}\circ g^{-1}$ satisfies the two conditions of
+\cref{sets:prop:inverse} for the map $g\circ f$; therefore, by the uniqueness
+stated there, $f^{-1}\circ g^{-1}$ is the inverse of $g\circ f$.
 \end{proof}
+
+For example, let $f(x)=x+1$ and $g(x)=2x$ on $\R$. Then $(g\circ f)(x)=2x+2$:
+first add $1$, then double. To go back from $y$, first halve, then subtract
+$1$: $f^{-1}(g^{-1}(y))=\frac y2-1$, and indeed $2(\frac y2-1)+2=y$. In the
+other order one finds $g^{-1}(f^{-1}(y))=\frac{y-1}2$, which is not the
+inverse.
 
 Preimages behave well with unions, intersections and complements; images
 in general only with unions.
@@ -344,34 +484,47 @@ Let $f\colon A\to B$.
 \end{proposition}
 
 \begin{proof}
-(i) If $a\in E$, then $f(a)\in f(E)$, that is, $a\in f^{-1}(f(E))$. Let $f$
-be injective and $a\in f^{-1}(f(E))$. Then $f(a)\in f(E)$, so $f(a)=f(e)$
-for some $e\in E$; hence $a=e\in E$.
+Throughout, recall that ``$a\in f^{-1}(F)$'' means ``$f(a)\in F$'', and
+``$b\in f(E)$'' means ``$b=f(a)$ for some $a\in E$''.
 
-If $b\in f(f^{-1}(F))$, then $b=f(a)$ with $a\in f^{-1}(F)$, that is,
-$b=f(a)\in F$. Let $f$ be surjective and $b\in F$. Then $b=f(a)$ for some
-$a\in A$; since $f(a)\in F$, $a\in f^{-1}(F)$, and so
-$b\in f(f^{-1}(F))$.
+(i) \emph{The set $E$.} If $a\in E$, then $f(a)\in f(E)$, that is,
+$a\in f^{-1}(f(E))$. For the equality, let $f$ be injective and
+$a\in f^{-1}(f(E))$. Then $f(a)\in f(E)$, so $f(a)=f(e)$ for some $e\in E$;
+as $f$ is injective, $a=e$, and therefore $a\in E$.
 
-(ii) Let $a\in A$. Then $a\in f^{-1}\bigl(\bigcup_iF_i\bigr)$ iff
-$f(a)\in F_i$ for some $i$ iff $a\in\bigcup_if^{-1}(F_i)$. With ``for all
-$i$'' in place of ``for some $i$'' this gives the second formula. Finally
-$a\in f^{-1}(B\setminus F)$ iff $f(a)\notin F$ iff $a\notin f^{-1}(F)$.
+\emph{The set $F$.} If $b\in f(f^{-1}(F))$, then $b=f(a)$ with
+$a\in f^{-1}(F)$, that is, $f(a)\in F$; so $b\in F$. For the equality, let
+$f$ be surjective and $b\in F$. Then $b=f(a)$ for some $a\in A$. Since
+$f(a)\in F$, $a\in f^{-1}(F)$; therefore $b=f(a)\in f(f^{-1}(F))$.
 
-(iii) $b\in f\bigl(\bigcup_iE_i\bigr)$ iff $b=f(a)$ with $a\in E_i$ for
-some $i$ iff $b\in f(E_i)$ for some $i$.
+(ii) Let $a\in A$. Then
+\begin{gather*}
+  a\in f^{-1}\Bigl(\bigcup_iF_i\Bigr)\iff f(a)\in F_i\text{ for some }i
+  \iff a\in\bigcup_if^{-1}(F_i),\\
+  a\in f^{-1}\Bigl(\bigcap_iF_i\Bigr)\iff f(a)\in F_i\text{ for all }i
+  \iff a\in\bigcap_if^{-1}(F_i),\\
+  a\in f^{-1}(B\setminus F)\iff f(a)\notin F\iff a\notin f^{-1}(F).
+\end{gather*}
 
-If $b\in f\bigl(\bigcap_iE_i\bigr)$, then $b=f(a)$ with $a$ in every $E_i$,
-so $b$ is in every $f(E_i)$. Let $f$ be injective and
-$b\in\bigcap_if(E_i)$. For every $i$ there is $a_i\in E_i$ with
-$f(a_i)=b$. Since $f$ is injective, all the $a_i$ are one and the same
-element $a$; so $a\in\bigcap_iE_i$ and
+(iii) \emph{Union.} $b\in f\bigl(\bigcup_iE_i\bigr)$ iff $b=f(a)$ with
+$a\in E_i$ for some $i$, iff $b\in f(E_i)$ for some $i$.
+
+\emph{Intersection.} If $b\in f\bigl(\bigcap_iE_i\bigr)$, then $b=f(a)$ with
+$a$ in every $E_i$, so $b$ is in every $f(E_i)$.
+
+For the equality, let $f$ be injective and $b\in\bigcap_if(E_i)$. For every
+$i$ there is a point $a\in E_i$ with $f(a)=b$. As $f$ is injective, there is
+only one point $a\in A$ with $f(a)=b$, so the point is the same for all $i$.
+This $a$ is in every $E_i$; therefore
 $b=f(a)\in f\bigl(\bigcap_iE_i\bigr)$.
 \end{proof}
 
-Without injectivity, the inclusion for intersections can be strict: for
-$f(x)=x^2$ on $\R$, $f(\{-1\}\cap\{1\})=f(\emptyset)=\emptyset$, while
-$f(\{-1\})\cap f(\{1\})=\{1\}$.
+Without injectivity, the inclusion for intersections can be strict. For
+$f(x)=x^2$ on $\R$, $E_1=\{-1\}$ and $E_2=\{1\}$,
+\[
+  f(E_1\cap E_2)=f(\emptyset)=\emptyset,\qquad
+  f(E_1)\cap f(E_2)=\{1\}\cap\{1\}=\{1\}.
+\]
 
 A \emph{sequence} in a set $A$ is a function $\N\to A$, $n\mapsto a_n$,
 written $(a_n)_{n\ge1}$ or $(a_n)$.
@@ -384,11 +537,14 @@ written $(a_n)_{n\ge1}$ or $(a_n)$.
 Induction (\cref{real-numbers:thm:induction}) is proved in
 \cref{ch:real-numbers} from the definition of $\N$ as the smallest inductive
 subset of $\R$. In this ordinary induction, the step from $n$ to $n+1$ may
-use the statement for $n$ only; in \emph{strong induction} the proof of the
+use the statement for $n$ only. In \emph{strong induction} the proof of the
 case $n$ may use the statement for \emph{all} natural numbers smaller than
 $n$. This is convenient when the case $n$ reduces to some smaller case that
-is not necessarily $n-1$. In the statement below, $S$ is the set of the
-natural numbers for which the property to be proved holds.
+is not necessarily $n-1$.
+
+In the theorem below, $S$ is the set of the natural numbers for which the
+property to be proved holds. For $n\in\N$, $\{1,\dots,n\}$ is the set of the
+$k\in\N$ with $k\le n$, and $\{1,\dots,0\}=\emptyset$.
 
 \begin{theorem}[Strong induction]
 \label{sets:thm:strong-induction}
@@ -397,14 +553,29 @@ $\{1,\dots,n-1\}\subseteq S$ then $n\in S$. Then $S=\N$.
 \end{theorem}
 
 \begin{proof}
-Let $T=\{n\in\N:\{1,\dots,n\}\subseteq S\}$. Then $1\in T$: the hypothesis
-with $n=1$ (where $\{1,\dots,0\}=\emptyset\subseteq S$) gives $1\in S$. If
-$n\in T$, then $\{1,\dots,n\}\subseteq S$, so the hypothesis gives $n+1\in S$,
-hence $n+1\in T$, because there is no natural number strictly between $n$
-and $n+1$ (\cref{real-numbers:lem:naturals}(iv)), so
-$\{1,\dots,n+1\}=\{1,\dots,n\}\cup\{n+1\}$. By induction $T=\N$, and
-since $n\in T$ implies $n\in S$, $S=\N$.
+The idea is to apply ordinary induction to the statement ``all of
+$1,\dots,n$ are in $S$'' instead of ``$n$ is in $S$''. So let
+\[
+  T=\{n\in\N:\{1,\dots,n\}\subseteq S\}.
+\]
+
+\emph{First case.} For $n=1$ the hypothesis on $S$ reads ``if
+$\emptyset\subseteq S$ then $1\in S$'', and $\emptyset\subseteq S$ is true;
+so $1\in S$, that is, $1\in T$.
+
+\emph{Step from $n$ to $n+1$.} Let $n\in T$, that is,
+$\{1,\dots,n\}\subseteq S$. The hypothesis on $S$, for the number $n+1$,
+gives $n+1\in S$. There is no natural number strictly between $n$ and $n+1$
+(\cref{real-numbers:lem:naturals}(iv)), so
+$\{1,\dots,n+1\}=\{1,\dots,n\}\cup\{n+1\}\subseteq S$; that is, $n+1\in T$.
+
+\emph{Conclusion.} By induction (\cref{real-numbers:thm:induction}), $T=\N$.
+Every $n\in\N$ is thus in $T$, and $n\in T$ implies $n\in S$; therefore
+$S=\N$.
 \end{proof}
+
+In practice: to prove $P(n)$ for every $n\in\N$, take any $n\in\N$, suppose
+that $P(m)$ holds for every natural number $m<n$, and prove $P(n)$.
 
 A natural number $a$ is a \emph{divisor} of a natural number $n$ if $n=ab$
 for some natural number $b$. A \emph{prime number} is a natural number
@@ -418,8 +589,9 @@ counts as a product with one factor).
 \end{proposition}
 
 \begin{proof}
-Let $n\ge2$ and suppose that the claim holds for all natural numbers $m$
-with $2\le m<n$. If $n$ is prime, there is nothing to prove.
+\emph{Step 1: the case $n$ follows from smaller cases.} Let $n\ge2$ and
+suppose that the claim holds for all natural numbers $m$ with $2\le m<n$. If
+$n$ is prime, there is nothing to prove.
 
 Otherwise $n$ has a divisor $a$ with $a\ne1$ and $a\ne n$: $n=ab$ with
 natural numbers $a,b$. Then $a\ge2$; and $b\ge2$, because $b=1$ would give
@@ -427,17 +599,21 @@ $a=n$. Hence $n=ab\ge2b>b$ and $n=ab\ge2a>a$, that is, $2\le a<n$ and
 $2\le b<n$. By the hypothesis $a$ and $b$ are products of primes, and so is
 $n=ab$.
 
-To fit \cref{sets:thm:strong-induction}, let $S$ be the set of $n\in\N$
-such that $n=1$ or $n$ is a product of primes. If
+\emph{Step 2: strong induction.} To fit \cref{sets:thm:strong-induction}, let
+$S$ be the set of $n\in\N$ such that $n=1$ or $n$ is a product of primes. If
 $\{1,\dots,n-1\}\subseteq S$, then $n\in S$: by definition of $S$ if $n=1$,
-and by the argument above if $n\ge2$. Therefore, by
-\cref{sets:thm:strong-induction}, $S=\N$.
+and by Step~1 if $n\ge2$. Therefore, by \cref{sets:thm:strong-induction},
+$S=\N$.
 \end{proof}
 
-Here the case $n$ uses the cases $a$ and $b$, which are in general not
-$n-1$. No separate base case is needed: for $n=2$ there is no $m$ with
-$2\le m<2$, so the hypothesis is vacuously true, and the step must cover
-the case $n=2$ too (it does: $2$ is prime).
+For example, $60=6\cdot10$; the smaller numbers $6=2\cdot3$ and
+$10=2\cdot5$ are products of primes, and so $60=2\cdot3\cdot2\cdot5$. Here
+the case $n=60$ uses the cases $6$ and $10$, not the case $59$: this is why
+ordinary induction does not fit directly.
+
+No separate base case is needed: for $n=2$ there is no $m$ with $2\le m<2$,
+so the hypothesis of Step~1 is vacuously true, and Step~1 must cover the case
+$n=2$ too (it does: $2$ is prime).
 
 \begin{theorem}[Well-ordering]
 \label{sets:thm:well-ordering}
@@ -448,17 +624,20 @@ element.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: subsets of $\N$.} Let $E\subseteq\N$ have no least element; we
-show $E=\emptyset$. Let $S=\N\setminus E$. If $\{1,\dots,n-1\}\subseteq S$,
-then no element of $E$ is smaller than $n$ (a natural number $m<n$
-satisfies $m\le n-1$ by \cref{real-numbers:lem:naturals}(iv)), so
-$n\notin E$ (otherwise $n$ would be the least element of $E$); that is,
-$n\in S$. By strong induction, $S=\N$, so $E=\emptyset$.
+\emph{Step 1: subsets of $\N$.} We prove the contrapositive: if
+$E\subseteq\N$ has no least element, then $E=\emptyset$. Let
+$S=\N\setminus E$, and let $n\in\N$ with $\{1,\dots,n-1\}\subseteq S$. A
+natural number $m<n$ satisfies $m\le n-1$
+(\cref{real-numbers:lem:naturals}(iv)), so it is in $S$, not in $E$: no
+element of $E$ is smaller than $n$. If $n$ were in $E$, it would be the least
+element of $E$; as $E$ has none, $n\notin E$, that is, $n\in S$. Therefore,
+by strong induction, $S=\N$, and $E=\emptyset$.
 
-\emph{Step 2: subsets of $\Z$ bounded below.} Let $E\subseteq\Z$ be
-non-empty, with a real lower bound $l$. By the Archimedean property there is
-$j\in\N$ with $j>-l$; so the integer $k=-j$ satisfies $k<l$ and is a lower
-bound of $E$.
+\emph{Step 2: subsets of $\Z$ bounded below.} We move the set into $\N$ by
+adding a constant, and use Step~1 there. Let $E\subseteq\Z$ be non-empty,
+with a real lower bound $l$. By the Archimedean property there is $j\in\N$
+with $j>-l$; so the integer $k=-j$ satisfies $k<l$ and is a lower bound of
+$E$.
 
 Let $E'=\{m-k+1: m\in E\}$. For $m\in E$, $m-k\in\Z$ and $m-k\ge0$, so
 $m-k$ is $0$ or in $\N$, and $m-k+1\in\N$ either way
@@ -466,6 +645,9 @@ $m-k$ is $0$ or in $\N$, and $m-k+1\in\N$ either way
 By Step~1 it has a least element, which is $m_0-k+1$ for some $m_0\in E$.
 For every $m\in E$, $m_0-k+1\le m-k+1$, that is, $m_0\le m$; hence $m_0$ is
 the least element of $E$.
+
+For example, let $E=\{-2,0,5\}$ and $l=-2.5$. One can take $j=3$ and $k=-3$;
+then $E'=\{2,4,9\}$, whose least element $2=m_0+4$ gives $m_0=-2$.
 
 \emph{Step 3: subsets of $\Z$ bounded above.} Let $E\subseteq\Z$ be
 non-empty and $m\le u$ for every $m\in E$. Then $\{-m:m\in E\}$ is a
@@ -482,9 +664,13 @@ $m$ is the least element outside $S$. Then $m=(m-1)+1\in S$, a
 contradiction. In this sense induction, strong induction and well-ordering
 are three forms of one principle.
 
-The boundedness matters: the set $\Z$ itself has no least element. So does
-the restriction to integers: the set $\{x\in\Q:x>0\}$ is bounded below by
-$0$ but has no least element (if $x$ is in it, so is $\frac x2<x$).
+Both restrictions of the theorem matter.
+\begin{itemize}
+  \item \emph{Bounded:} the set $\Z$ itself, not bounded below, has no least
+        element.
+  \item \emph{Integers:} the set $\{x\in\Q:x>0\}$ is bounded below by $0$ but
+        has no least element (if $x$ is in it, so is $\frac x2<x$).
+\end{itemize}
 
 Well-ordering is the tool behind ``take the smallest $n$ such that
 \dots'': for instance, the smallest natural number $n$ with $n>x$ exists for
@@ -492,9 +678,14 @@ every real $x$, because the set of such $n$ is a non-empty subset of $\N$
 (\cref{real-numbers:thm:archimedes}).
 
 A sequence is often described by its first term and a rule that gives each
-term from the previous one: $x_1=1$ and $x_{n+1}=2x_n+n$, say. The next
-theorem shows that such a description defines exactly one sequence. In it
-the rule is a function $G$: the term $x_{n+1}$ is $G(n,x_n)$ (in the
+term from the previous one: $x_1=1$ and $x_{n+1}=2x_n+n$, say. The first
+terms are
+\[
+  x_1=1,\qquad x_2=2\cdot1+1=3,\qquad x_3=2\cdot3+2=8,\qquad
+  x_4=2\cdot8+3=19 .
+\]
+The next theorem shows that such a description defines exactly one sequence.
+In it the rule is a function $G$: the term $x_{n+1}$ is $G(n,x_n)$ (in the
 example, $G(n,x)=2x+n$).
 
 \begin{theorem}[Definition by recursion]
@@ -508,16 +699,21 @@ $x_{n+1}=G(n,x_n)$ for every $n\in\N$.
 We first build the finite beginnings of the sequence, then put them
 together. For $n\in\N$, call a function $h\colon\{1,\dots,n\}\to X$ a
 \emph{beginning of length $n$} if $h(1)=c$ and $h(k+1)=G(k,h(k))$ for every
-$k\in\N$ with $k+1\le n$.
+$k\in\N$ with $k+1\le n$. In the example above, the beginning of length $3$
+is the function $h$ with $h(1)=1$, $h(2)=3$, $h(3)=8$.
 
 \emph{Step 1: for every $n$ there is exactly one beginning of length $n$.}
-For $n=1$ it is the function $h$ on $\{1\}$ with $h(1)=c$. Suppose that
-$h_n$ is the only beginning of length $n$. Recall that
+We argue by induction. For $n=1$ it is the function $h$ on $\{1\}$ with
+$h(1)=c$.
+
+Suppose that $h_n$ is the only beginning of length $n$. Recall that
 $\{1,\dots,n+1\}=\{1,\dots,n\}\cup\{n+1\}$. Setting $h(k)=h_n(k)$ for
 $k\le n$ and $h(n+1)=G(n,h_n(n))$ gives a beginning of length $n+1$.
-Conversely, let $h$ be any beginning of length $n+1$. Its restriction to
-$\{1,\dots,n\}$ is a beginning of length $n$, hence equal to $h_n$; and then
-$h(n+1)=G(n,h(n))=G(n,h_n(n))$. So there is only one. Induction concludes.
+
+There is no other one. Let $h$ be any beginning of length $n+1$. Its
+restriction to $\{1,\dots,n\}$ is a beginning of length $n$, hence equal to
+$h_n$; and then $h(n+1)=G(n,h(n))=G(n,h_n(n))$. So all the values of $h$ are
+determined, and induction concludes.
 
 \emph{Step 2: the sequence.} Let $h_n$ be the beginning of length $n$, and
 put $x_n=h_n(n)$. Then $x_1=h_1(1)=c$. By Step~1 the restriction of
