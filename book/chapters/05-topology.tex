@@ -4,15 +4,17 @@
 \chaptersubtitle{Open, closed, compact and connected sets}
 
 \begin{chapterintro}
-The great theorems of the next chapter (a continuous function on $[a,b]$
-attains its maximum, takes every intermediate value, is uniformly continuous)
-use one property of the function, its continuity; everything else they need is
-a property of the \emph{set} $[a,b]$. This
-chapter isolates those properties. Open and closed sets describe nearness;
-compactness (closed and bounded) is what makes $[a,b]$ special; connectedness
-(being an interval) is what makes the intermediate value theorem work. The
-Cantor set shows how strange a closed set can be, and Baire's theorem shows
-that $\R$ cannot be built from countably many ``thin'' pieces.
+The next chapter proves three great theorems on a continuous function on
+$[a,b]$: the function attains its maximum, takes every intermediate value, and
+is uniformly continuous. They use one property of the function, its
+continuity. Everything else they need is a property of the \emph{set} $[a,b]$,
+and this chapter isolates these properties of sets.
+
+Open and closed sets describe nearness. Compactness (being closed and bounded)
+is what makes $[a,b]$ special; connectedness (being an interval) is what makes
+the intermediate value theorem work. The Cantor set shows how strange a closed
+set can be, and Baire's theorem shows that $\R$ cannot be built from countably
+many ``thin'' pieces.
 
 You will learn:
 \begin{itemize}
@@ -37,6 +39,11 @@ here every proof can use the order and the completeness of $\R$.
 \section{Open and closed sets}
 \label{topology:sec:open-closed}
 % =====================================================================
+
+In \cref{ch:sequences}, ``$x_n$ is close to $x$'' meant that $x_n$ lies in a
+small interval $\ball x\eps=(x-\eps,x+\eps)$. Our first question is which sets
+contain, together with each of their points $x$, all the numbers close enough
+to $x$.
 
 \begin{definition}[Open set]
 \label{topology:def:open}
@@ -82,9 +89,16 @@ $\eps=\min(x-a,b-x)>0$ (\cref{topology:fig:open}). If $y\in\ball x\eps$, then
   \qquad\text{and}\qquad
   y<x+\eps\le x+(b-x)=b,
 \]
-so $\ball x\eps\subseteq(a,b)$. In the same way $(a,\infty)$ is open (for
-$x>a$ take $\eps=x-a$) and $(-\infty,b)$ is open (for $x<b$ take
-$\eps=b-x$).
+so $\ball x\eps\subseteq(a,b)$.
+
+With numbers, in $(0,1)$: for $x=0.7$ this choice is
+$\eps=\min(0.7,\,0.3)=0.3$, and for $x=0.99$ it is
+$\eps=\min(0.99,\,0.01)=0.01$. The nearer $x$ is to an end, the smaller
+$\eps$ has to be; but there is a positive $\eps$ for every $x$.
+
+The interval $(a,\infty)$ is open: for $x>a$ take $\eps=x-a$; every
+$y\in\ball x\eps$ satisfies $y>x-\eps=a$. The interval $(-\infty,b)$ is open:
+for $x<b$ take $\eps=b-x$; every $y\in\ball x\eps$ satisfies $y<x+\eps=b$.
 
 The interval $[0,1)$ is not open: for its point $x=0$ and every $\eps>0$, the
 interval $\ball0\eps=(-\eps,\eps)$ contains $-\frac\eps2$, which is negative
@@ -129,12 +143,15 @@ $\ball0\eps$ contains $\frac\eps2\ne0$.
 
 \begin{definition}[Limit point, closed set, closure]
 \label{topology:def:closed}
-Let $A\subseteq\R$. A point $x\in\R$ is a \emph{limit point} of $A$ if every
-$\ball x\eps$, $\eps>0$, contains a point of $A$ other than $x$. A point of $A$
-that is not
-a limit point is \emph{isolated}. The set $A$ is \emph{closed} if it contains
-all its limit points. The \emph{closure} of $A$ is $\cl A=A\cup A'$, where $A'$
-is the set of limit points of $A$.
+Let $A\subseteq\R$.
+
+A point $x\in\R$ is a \emph{limit point} of $A$ if every $\ball x\eps$,
+$\eps>0$, contains a point of $A$ other than $x$. A point of $A$ that is not a
+limit point of $A$ is an \emph{isolated} point of $A$.
+
+The set $A$ is \emph{closed} if it contains all its limit points. The
+\emph{closure} of $A$ is $\cl A=A\cup A'$, where $A'$ is the set of limit
+points of $A$.
 \end{definition}
 
 A point $x$ is therefore \emph{not} a limit point of $A$ exactly when
@@ -150,9 +167,11 @@ A limit point of $A$ is a point that points of $A$ \emph{other than itself}
 approach as closely as one likes. A limit point of $A$ may or may not belong
 to $A$: the definition does not ask for it. An isolated point of $A$ is a
 point of $A$ that is alone in some small interval:
-$A\cap\ball x\eps=\{x\}$ for some $\eps>0$. A closed set is one that cannot be
-left by a limiting process: whatever its points approach is again one of its
-points (\cref{topology:prop:limit-point} makes this precise).
+$A\cap\ball x\eps=\{x\}$ for some $\eps>0$.
+
+A closed set is one that cannot be left by a limiting process: whatever its
+points approach is again one of its points (\cref{topology:prop:limit-point}
+makes this precise).
 \end{intuition}
 
 \Cref{topology:fig:limit-point} shows both kinds of points on the set
@@ -208,13 +227,15 @@ $\eps>0$. By the definition of the limit there is $N$ with
 $\abs{a_N-x}<\eps$. The point $a_N$ lies in $\ball x\eps$, belongs to $A$ and
 differs from $x$. As $\eps>0$ was arbitrary, $x$ is a limit point of $A$.
 
-\emph{The consequence.} Suppose that $A$ is closed, and let $a_n\in A$ with
-$a_n\to x$; we show $x\in A$. If $a_n=x$ for some $n$, then $x=a_n\in A$.
-Otherwise $a_n\ne x$ for all $n$, so $x$ is a limit point of $A$ by the first
-part, and $x\in A$ because $A$ is closed. Conversely, suppose that every
-convergent sequence of points of $A$ has its limit in $A$, and let $x$ be a
-limit point of $A$. By the first part, $x=\lim a_n$ for some $a_n\in A$;
-hence $x\in A$. Thus $A$ contains all its limit points: $A$ is closed.
+\emph{The consequence, first direction.} Suppose that $A$ is closed, and let
+$a_n\in A$ with $a_n\to x$; we show $x\in A$. If $a_n=x$ for some $n$, then
+$x=a_n\in A$. Otherwise $a_n\ne x$ for all $n$, so $x$ is a limit point of $A$
+by the first part, and $x\in A$ because $A$ is closed.
+
+\emph{The consequence, second direction.} Suppose that every convergent
+sequence of points of $A$ has its limit in $A$, and let $x$ be a limit point of
+$A$. By the first part, $x=\lim a_n$ for some points $a_n\in A$; hence
+$x\in A$. Thus $A$ contains all its limit points: $A$ is closed.
 \end{proof}
 
 The first part of the proof chooses a point $a_n$ for every $n\in\N$, that is,
@@ -268,30 +289,47 @@ $\bigcap_\lambda F_\lambda$ and $F_1\cup\dots\cup F_n$ are closed.
 \label{topology:ex:closed}
 (i) $[a,b]$ is closed: its complement $(-\infty,a)\cup(b,\infty)$ is a union
 of two open sets (\cref{topology:ex:open}), hence open, and
-\cref{topology:thm:complement} applies. In the same way $[a,\infty)$ and
-$(-\infty,b]$ are closed, and so is every one-point set $\{a\}=[a,a]$.
+\cref{topology:thm:complement} applies. The complements of $[a,\infty)$ and
+$(-\infty,b]$ are the open sets $(-\infty,a)$ and $(b,\infty)$; so these two
+intervals are closed as well. Every one-point set $\{a\}=[a,a]$ is closed.
 
 (ii) $A=\{\frac1n:n\in\N\}$ is not closed (\cref{topology:fig:limit-point}).
 The point $0$ is a limit point of $A$: given $\eps>0$ there is $n$ with
 $\frac1n<\eps$ (\cref{real-numbers:thm:archimedes}), and $\frac1n$ is a point
-of $A\cap\ball0\eps$ other than $0$. But $0\notin A$. Every point $\frac1n$
-of $A$ is isolated: the points of $A$ nearest to $\frac1n$ are
-$\frac1{n+1}$, at distance $\frac1n-\frac1{n+1}=\frac1{n(n+1)}$, and (if
-$n\ge2$) $\frac1{n-1}$, at distance $\frac1{n(n-1)}>\frac1{n(n+1)}$; so
-$\ball{\frac1n}{r}$ with $r=\frac1{n(n+1)}$ contains no point of $A$ other
-than $\frac1n$. Adding the point $0$ gives the closed set $A\cup\{0\}$
+of $A\cap\ball0\eps$ other than $0$. But $0\notin A$.
+
+Every point $\frac1n$ of $A$ is isolated. The points of $A$ nearest to
+$\frac1n$ are its two neighbours $\frac1{n+1}$ and (if $n\ge2$) $\frac1{n-1}$,
+at the distances
+\[
+  \frac1n-\frac1{n+1}=\frac1{n(n+1)}
+  \qquad\text{and}\qquad
+  \frac1{n-1}-\frac1n=\frac1{n(n-1)}>\frac1{n(n+1)}.
+\]
+So $\ball{\frac1n}{r}$ with $r=\frac1{n(n+1)}$ contains no point of $A$ other
+than $\frac1n$. For $n=3$, the neighbours $\frac14$ and $\frac12$ of $\frac13$
+are at the distances $\frac1{12}$ and $\frac16$, and $r=\frac1{12}$.
+
+Adding the point $0$ gives the closed set $A\cup\{0\}$
 (\cref{topology:exr:classify}).
 
 (iii) $\Q$ is neither open nor closed, and $\cl\Q=\R$. It is not open: every
 $\ball q\eps$ around a rational $q$ contains an irrational number
-(\cref{real-numbers:thm:density}), so no $\ball q\eps$ lies inside $\Q$. Every
-real number $x$ is a limit point of $\Q$: for $\eps>0$ there is a rational in
-$(x,x+\eps)$ (\cref{real-numbers:thm:density}), and it differs from $x$. So
-$\cl\Q=\R$, and $\Q$ is not closed, since an irrational number is a limit
-point of $\Q$ outside $\Q$.
+(\cref{real-numbers:thm:density}), so no $\ball q\eps$ lies inside $\Q$.
+
+Every real number $x$ is a limit point of $\Q$: for $\eps>0$ there is a
+rational in $(x,x+\eps)$ (\cref{real-numbers:thm:density}), and it differs from
+$x$. So $\cl\Q=\R$. In particular an irrational number, for instance $\sqrt2$,
+is a limit point of $\Q$ outside $\Q$; hence $\Q$ is not closed.
 
 (iv) $\R$ and $\emptyset$ are both open and closed. We shall see that they are
 the only such sets (\cref{topology:exr:clopen}).
+
+(v) A finite set $F=\{c_1,\dots,c_m\}$ is closed, and all its points are
+isolated. For $x\in\R$, let $\eps$ be the smallest of the numbers
+$\abs{x-c_j}$ with $c_j\ne x$ (if there are none, let $\eps=1$). Then $\eps>0$,
+and $\ball x\eps$ contains no point of $F$ other than possibly $x$. So no
+$x\in\R$ is a limit point of $F$.
 \end{example}
 
 \begin{pitfall}
@@ -305,49 +343,65 @@ set $\{\frac1n\}$ is closed, and their union over $n\in\N$ is the set $A$ of
 \cref{topology:ex:closed}(ii), which is not closed.
 \end{pitfall}
 
+The closure of $A$ is $A$ with its limit points added. Could the larger set
+$\cl A$ have new limit points, which would have to be added in their turn? The
+next proposition says that this does not happen: one step is enough. We say
+that a set $E$ \emph{meets} $A$ if $E\cap A\ne\emptyset$.
+
 \begin{proposition}[The closure]
 \label{topology:prop:closure}
-For every $A\subseteq\R$, $\cl A$ is closed, and it is the smallest closed set
-containing $A$. A point $x$ lies in $\cl A$ if and only if every $\ball x\eps$
-meets $A$, if and only if $x$ is the limit of a sequence in $A$.
+Let $A\subseteq\R$. The set $\cl A$ is closed, and it is the smallest closed
+set containing $A$: every closed set $F$ with $A\subseteq F$ satisfies
+$\cl A\subseteq F$.
+
+A point $x\in\R$ lies in $\cl A$ if and only if every $\ball x\eps$, $\eps>0$,
+meets $A$; and also if and only if $x$ is the limit of a sequence of points of
+$A$.
 \end{proposition}
 
 \begin{proof}
-\emph{Step 1: the two characterisations.} Let $x\in\cl A=A\cup A'$ and
-$\eps>0$. If $x\in A$, then $x$ itself is a point of $A\cap\ball x\eps$; if
-$x\in A'$, the interval $\ball x\eps$ contains a point of $A$ by the
-definition of a limit point. So every $\ball x\eps$ meets $A$. Conversely,
-suppose that every $\ball x\eps$ meets $A$. If $x\in A$, then $x\in\cl A$. If
-$x\notin A$, the point of $A$ found in $\ball x\eps$ is different from $x$,
-so $x$ is a limit point of $A$: $x\in A'\subseteq\cl A$.
+\emph{Step 1: $x\in\cl A$ if and only if every $\ball x\eps$ meets $A$.} Let
+$x\in\cl A=A\cup A'$ and $\eps>0$. If $x\in A$, then $x$ itself is a point of
+$A\cap\ball x\eps$. If $x\in A'$, the interval $\ball x\eps$ contains a point
+of $A$ by the definition of a limit point. So every $\ball x\eps$ meets $A$.
 
-For the sequences: if every $\ball x{1/n}$ meets $A$, choose
-$a_n\in A\cap\ball x{1/n}$; then $\abs{a_n-x}<\frac1n$, so $a_n\to x$.
-Conversely, if $a_n\in A$ and $a_n\to x$, then for every $\eps>0$ some $a_N$
-lies in $\ball x\eps$, so $\ball x\eps$ meets $A$.
+Conversely, suppose that every $\ball x\eps$ meets $A$. If $x\in A$, then
+$x\in\cl A$. If $x\notin A$, the point of $A$ found in $\ball x\eps$ is
+different from $x$; so $x$ is a limit point of $A$, and
+$x\in A'\subseteq\cl A$.
 
-\emph{Step 2: $\cl A$ is closed.} Let $x\notin\cl A$. By Step~1, some
-$\ball x\eps$ contains no point of $A$. Let $y\in\ball x\eps$ and
-$\delta=\eps-\abs{y-x}>0$. If $\abs{z-y}<\delta$, then
-$\abs{z-x}\le\abs{z-y}+\abs{y-x}<\delta+\abs{y-x}=\eps$; so
-$\ball y\delta\subseteq\ball x\eps$, and $\ball y\delta$ contains no point of
-$A$ either. By Step~1, $y\notin\cl A$. This shows
-$\ball x\eps\subseteq\R\setminus\cl A$; hence $\R\setminus\cl A$ is open.
+\emph{Step 2: every $\ball x\eps$ meets $A$ if and only if $x$ is the limit of
+a sequence of points of $A$.} If every $\ball x\eps$ meets $A$, choose for each
+$n\in\N$ a point $a_n\in A\cap\ball x{1/n}$. Then $\abs{a_n-x}<\frac1n$, so
+$a_n\to x$. Conversely, if $a_n\in A$ and $a_n\to x$, then for every $\eps>0$
+some $a_N$ lies in $\ball x\eps$, so $\ball x\eps$ meets $A$.
+
+\emph{Step 3: $\cl A$ is closed.} We show that $\R\setminus\cl A$ is open. Let
+$x\notin\cl A$. By Step~1, some $\ball x\eps$ contains no point of $A$. We
+claim that this interval contains no point of $\cl A$ either. Let
+$y\in\ball x\eps$ and put $\delta=\eps-\abs{y-x}>0$. If $\abs{z-y}<\delta$,
+then
+\[
+  \abs{z-x}\le\abs{z-y}+\abs{y-x}<\delta+\abs{y-x}=\eps .
+\]
+So $\ball y\delta\subseteq\ball x\eps$, and $\ball y\delta$ contains no point
+of $A$. By Step~1, $y\notin\cl A$, which proves the claim.
+
+Hence $\ball x\eps\subseteq\R\setminus\cl A$, and $\R\setminus\cl A$ is open.
 Therefore, by \cref{topology:thm:complement}, $\cl A$ is closed.
 
-\emph{Step 3: $\cl A$ is the smallest.} By definition $A\subseteq\cl A$. Let
+\emph{Step 4: $\cl A$ is the smallest.} By definition $A\subseteq\cl A$. Let
 $F$ be a closed set with $A\subseteq F$, and let $x\in A'$. Every $\ball x\eps$
-contains a point of $A$
-other than $x$, and this point is in $F$; so $x$ is a limit point of $F$, and
-$x\in F$ because $F$ is closed. Thus $A'\subseteq F$, and
-$\cl A=A\cup A'\subseteq F$.
+contains a point of $A$ other than $x$, and this point is in $F$; so $x$ is a
+limit point of $F$, and $x\in F$ because $F$ is closed. Thus $A'\subseteq F$,
+and $\cl A=A\cup A'\subseteq F$.
 \end{proof}
 
-For instance, $\cl{(a,b)}=[a,b]$ when $a<b$. The point $a$ is a limit point
-of $(a,b)$, because for $\eps>0$ the point $a+\frac12\min(\eps,b-a)$ lies in
-$(a,b)\cap\ball a\eps$; likewise $b$ is one. So
-$[a,b]\subseteq\cl{(a,b)}$; and $\cl{(a,b)}\subseteq[a,b]$ because $[a,b]$ is a
-closed set containing $(a,b)$.
+For instance, $\cl{(a,b)}=[a,b]$ when $a<b$. The points $a$ and $b$ are limit
+points of $(a,b)$: for $\eps>0$ put $h=\frac12\min(\eps,b-a)$; then $a+h$ lies
+in $(a,b)\cap\ball a\eps$, and $b-h$ lies in $(a,b)\cap\ball b\eps$. So
+$[a,b]\subseteq\cl{(a,b)}$. Conversely, $\cl{(a,b)}\subseteq[a,b]$, because
+$[a,b]$ is a closed set containing $(a,b)$.
 
 For $A=\{\frac1n:n\in\N\}$, $\cl A=A\cup\{0\}$: the point $0$ is a limit point
 of $A$ (\cref{topology:ex:closed}(ii)), so $A\cup\{0\}\subseteq\cl A$; and
@@ -365,25 +419,32 @@ Let $A,B\subseteq\R$.
 \end{corollary}
 
 \begin{proof}
-(i) If $A$ is closed, then $A$ is itself the smallest closed set containing
-$A$; so $\cl A=A$ by \cref{topology:prop:closure}. Conversely, if $\cl A=A$,
-then $A$ is closed because $\cl A$ is (\cref{topology:prop:closure}). The set
-$\cl A$ is closed; hence $\cl{\cl A}=\cl A$.
+(i) If $A$ is closed, then $A$ is a closed set containing $A$, so
+$\cl A\subseteq A$ by \cref{topology:prop:closure}; as $A\subseteq\cl A$, we
+get $\cl A=A$. Conversely, if $\cl A=A$, then $A$ is closed because $\cl A$ is
+closed (\cref{topology:prop:closure}).
+
+The set $\cl A$ is closed; hence what we have just proved, applied to $\cl A$
+in place of $A$, gives $\cl{\cl A}=\cl A$.
 
 (ii) The set $\cl B$ is closed and contains $B$, hence $A$. The smallest closed
 set containing $A$ is therefore contained in $\cl B$: $\cl A\subseteq\cl B$.
 \end{proof}
 
-We turn to the structure of open sets. An interval contains every point
-between two of its points. We first show that no other set has this property;
-it is often easier to verify than the list of the types of intervals
-(\cref{real-numbers:def:intervals}).
+We turn to the structure of open sets: the goal is to show that every open set
+is made of disjoint open intervals. For this we must recognise intervals. An
+interval contains every point between two of its points. We first show that no
+other set has this property; it is often easier to verify than the list of the
+types of intervals (\cref{real-numbers:def:intervals}).
 
 \begin{definition}[Order-convex set]
 \label{topology:def:order-convex}
 A set $E\subseteq\R$ is \emph{order-convex} if $u<v<w$ and $u,w\in E$ imply
 $v\in E$.
 \end{definition}
+
+For example, $(0,1)\cup(2,3)$ is not order-convex: it contains $\frac12$ and
+$\frac52$, but not the number $\frac32$ between them.
 
 \begin{lemma}[Order-convex sets are the intervals]
 \label{topology:lem:order-convex}
@@ -420,9 +481,12 @@ ends $a$ and $b$, each real end being in $E$ or not.
 \emph{Step 3: open sets.} Let $E$ be also open. Suppose that $a\in E$. Then
 $(a-\eps,a+\eps)\subseteq E$ for some $\eps>0$, so
 $a-\frac\eps2\in E$; but $a-\frac\eps2<a=\inf E$, a contradiction. So
-$a\notin E$. If $b\in E$, then $b+\frac\eps2\in E$ for some $\eps>0$, and
-$b+\frac\eps2>b=\sup E$, a contradiction; so $b\notin E$. Hence $E$ is the open
-interval with ends $a$ and $b$, and $a<b$ because $E\ne\emptyset$.
+$a\notin E$.
+
+Suppose that $b\in E$. Then $(b-\eps,b+\eps)\subseteq E$ for some $\eps>0$, so
+$b+\frac\eps2\in E$; but $b+\frac\eps2>b=\sup E$, a contradiction. So
+$b\notin E$. Hence $E$ is the open interval with ends $a$ and $b$, and $a<b$
+because $E\ne\emptyset$.
 \end{proof}
 
 \begin{theorem}[Open subsets of $\R$]
@@ -467,62 +531,83 @@ $O$ could be joined to $I_x$.}
 \label{topology:fig:components}
 \end{figure}
 
-There is at least one such interval
-$J$, because $O$ is open: some $\ball x\eps\subseteq O$. The set $I_x$ is open
-(\cref{topology:prop:open}), and $x\in I_x\subseteq O$. It is order-convex:
-let $u<v<w$ with $u,w\in I_x$, say $u\in J_1$ and $w\in J_2$, where $J_1,J_2$
-are open intervals containing $x$ and contained in $O$. If $v\le x$, then
-$u<v\le x$ with $u,x\in J_1$, so $v\in J_1\subseteq I_x$. If $v>x$, then
-$x<v<w$ with $x,w\in J_2$, so $v\in J_2\subseteq I_x$. Therefore, by
-\cref{topology:lem:order-convex}, $I_x$ is an
-open interval; by its definition it contains every open interval $J$ with
-$x\in J\subseteq O$, so it is the largest one.
+There is at least one such interval $J$, because $O$ is open: some
+$\ball x\eps\subseteq O$. The set $I_x$ is open (\cref{topology:prop:open}),
+and $x\in I_x\subseteq O$.
+
+The set $I_x$ is order-convex. Let $u<v<w$ with $u,w\in I_x$, say $u\in J_1$ and
+$w\in J_2$, where $J_1,J_2$ are open intervals containing $x$ and contained in
+$O$.
+\begin{itemize}
+  \item If $v\le x$, then $u<v\le x$ with $u,x\in J_1$, so
+        $v\in J_1\subseteq I_x$.
+  \item If $v>x$, then $x<v<w$ with $x,w\in J_2$, so $v\in J_2\subseteq I_x$.
+\end{itemize}
+Therefore, by \cref{topology:lem:order-convex}, $I_x$ is an open interval. By
+its definition it contains every open interval $J$ with $x\in J\subseteq O$; so
+it is the largest one.
 
 \emph{Step 2: two components are disjoint or equal.} Let $x,y\in O$ and
 suppose that some point $z$ lies in $I_x\cap I_y$. Put $U=I_x\cup I_y$. The
-set $U$ is open, $x\in U$ and $U\subseteq O$. It is order-convex: let
-$u<v<w$ with $u,w\in U$. If $v\le z$, the point $u$ lies in $I_x$ or in
-$I_y$, and that interval also contains $z$; from $u<v\le z$, it contains $v$.
-If $v>z$, the same argument with $z<v<w$ and the interval containing $w$
-shows $v\in U$. By \cref{topology:lem:order-convex}, $U$ is an open interval
-with
-$x\in U\subseteq O$; so $U\subseteq I_x$ by the definition of $I_x$. Hence
-$I_y\subseteq I_x$. Exchanging the roles of $x$ and $y$, $I_x\subseteq I_y$.
-So $I_x=I_y$.
+set $U$ is open, $x\in U$ and $U\subseteq O$.
+
+The set $U$ is order-convex. Let $u<v<w$ with $u,w\in U$.
+\begin{itemize}
+  \item If $v\le z$, the point $u$ lies in $I_x$ or in $I_y$, and that interval
+        also contains $z$. As $u<v\le z$, the interval contains $v$.
+  \item If $v>z$, the point $w$ lies in $I_x$ or in $I_y$, and that interval
+        also contains $z$. As $z<v<w$, the interval contains $v$.
+\end{itemize}
+In both cases $v\in U$. By \cref{topology:lem:order-convex}, $U$ is an open
+interval with $x\in U\subseteq O$; so $U\subseteq I_x$ by the definition of
+$I_x$. Hence $I_y\subseteq U\subseteq I_x$. Exchanging the roles of $x$ and
+$y$, we get $I_x\subseteq I_y$. So $I_x=I_y$.
 
 \emph{Step 3: countably many.} Since $x\in I_x\subseteq O$ for every $x\in O$,
 the set $O$ is the union of the sets $I_x$. Let $\mathcal C$ be the set of
 these intervals (each one counted once, even if $I_x=I_y$ for many $x,y$).
+
 Every $I\in\mathcal C$ contains a rational number
 (\cref{real-numbers:thm:density}); choose one and call it $q_I$. If $I\ne I'$
 are in $\mathcal C$, they are disjoint by Step~2, so $q_I\ne q_{I'}$. Thus
 $I\mapsto q_I$ is an injective map $\mathcal C\to\Q$, and $\mathcal C$ is in
-bijection with a subset of $\Q$. Since $\Q$ is countable
-(\cref{real-numbers:thm:Q-countable}) and subsets of countable sets are
-countable (\cref{real-numbers:lem:countable}), $\mathcal C$ is countable.
+bijection with a subset of $\Q$.
+
+The set $\Q$ is countable (\cref{real-numbers:thm:Q-countable}), and subsets of
+countable sets are countable (\cref{real-numbers:lem:countable}); hence
+$\mathcal C$ is countable.
 \end{proof}
 
 The \emph{components} of $O$ are the intervals $I_x$, $x\in O$, of Step~1:
 by the proof, they are open intervals, pairwise disjoint or equal, and
 there are countably many of them.
 
+How does one find the components of a given open set $O$? A non-empty open
+interval $I\subseteq O$ whose real ends are not in $O$ is a component of $O$: a
+larger interval would contain an end of $I$, and so would not be contained in
+$O$.
+
 The number of components may be finite or countably infinite:
 $(0,1)\cup(2,3)$ has the two components $(0,1)$ and $(2,3)$, and
 $\bigcup_{n\ge1}(\frac1{n+1},\frac1n)$ has the infinitely many components
-$(\frac1{n+1},\frac1n)$. Indeed, in both cases the ends of these intervals are
-not in $O$, so no larger interval contained in $O$ contains one of them. A
-component may be unbounded: the open set
+$(\frac1{n+1},\frac1n)$. A component may be unbounded: the open set
 $\R\setminus\{0\}$ has the two components $(-\infty,0)$ and $(0,\infty)$.
 
-There is no such description of closed sets. The Cantor set below is closed
-and uncountable, but contains no interval of positive length: the only
-intervals in it are $\emptyset$ and the one-point sets, and countably many of
-them do not fill it.
+There is no such description of closed sets by countably many intervals. The
+Cantor set of \cref{topology:sec:cantor} is closed and uncountable, but
+contains no interval of positive length: the only intervals in it are
+$\emptyset$ and the one-point sets, and countably many of them do not fill it.
 
 % =====================================================================
 \section{Compact sets}
 \label{topology:sec:compact}
 % =====================================================================
+
+By the Bolzano--Weierstrass theorem (\cref{sequences:thm:bw}), every sequence
+in $[a,b]$ has a convergent subsequence; and its limit $x$ satisfies
+$a\le x\le b$ (\cref{sequences:thm:order}(iii)), so $x$ is again in $[a,b]$.
+Several proofs of the next chapter use nothing else about $[a,b]$. We give a
+name to the sets that have this property.
 
 \begin{definition}[Compact set]
 \label{topology:def:compact}
@@ -537,21 +622,27 @@ point that is missing from the set. Some subsequence always settles down at a
 point of the set itself.
 \end{intuition}
 
-Some examples can be read off the definition. The empty set is compact, since
-there is no sequence in it. A finite set
-$\{c_1,\dots,c_m\}$ is compact: a sequence in it takes at least one of the
-values $c_j$ for infinitely many indices (otherwise there would be only
-finitely many indices $n\in\N$), and these terms form a constant, hence
-convergent, subsequence with limit $c_j$.
+Some examples can be read off the definition. The interval $[a,b]$ is compact,
+as we have just seen. The empty set is compact, since there is no sequence in
+it. A finite set $\{c_1,\dots,c_m\}$ is compact: a sequence in it takes at
+least one of the values $c_j$ for infinitely many indices (otherwise there
+would be only finitely many indices $n\in\N$), and these terms form a constant,
+hence convergent, subsequence with limit $c_j$.
 
-The interval $(0,1]$ is not compact: the
-sequence $x_n=\frac1n$ converges to $0$, so every subsequence converges to $0$
-(\cref{sequences:prop:subsequence}), and $0\notin(0,1]$. The interval
-$[0,\infty)$ is not compact: for $x_n=n$, a subsequence $(x_{n_k})$ satisfies
-$x_{n_k}=n_k\ge k$, so it is unbounded and does not converge
-(\cref{sequences:prop:bounded}). The first failure comes from a missing limit
-point, the second from unboundedness; \cref{topology:thm:heine-borel} says
-that these are the only two ways to fail.
+The interval $(0,1]$ is not compact: the sequence $x_n=\frac1n$ converges to
+$0$, so every subsequence converges to $0$
+(\cref{sequences:prop:subsequence}), and $0\notin(0,1]$.
+
+The interval $[0,\infty)$ is not compact: for $x_n=n$, a subsequence
+$(x_{n_k})$ satisfies $x_{n_k}=n_k\ge k$ (\cref{real-numbers:lem:indices}), so
+it is unbounded and does not converge (\cref{sequences:prop:bounded}).
+
+The first failure comes from a missing limit point, the second from
+unboundedness; \cref{topology:thm:heine-borel} says that these are the only
+two ways to fail.
+
+The same theorem describes compactness in a third way, which speaks of open
+sets instead of sequences. For this we need the notion of a cover.
 
 \begin{definition}[Open cover]
 \label{topology:def:cover}
@@ -578,9 +669,12 @@ For $K\subseteq\R$ the following are equivalent:
 \end{theorem}
 
 \begin{proof}
-\emph{(i)$\Rightarrow$(ii).} \emph{Bounded.} Suppose $K$ is not bounded. For
-each $n\in\N$ choose $x_n\in K$ with $\abs{x_n}>n$. If $(x_{n_k})$ is a
-subsequence, then $\abs{x_{n_k}}>n_k\ge k$ for every $k$
+We prove (i)$\Rightarrow$(ii)$\Rightarrow$(i), and then
+(iii)$\Rightarrow$(ii)$\Rightarrow$(iii). Only the last implication is long.
+
+\emph{(i)$\Rightarrow$(ii).} \emph{Bounded.} We show that an unbounded set $K$
+is not compact. For each $n\in\N$ choose $x_n\in K$ with $\abs{x_n}>n$. If
+$(x_{n_k})$ is a subsequence, then $\abs{x_{n_k}}>n_k\ge k$ for every $k$
 (\cref{real-numbers:lem:indices}), so $(x_{n_k})$ is unbounded and does not
 converge (\cref{sequences:prop:bounded}). The sequence $(x_n)$ of points of
 $K$ has no convergent subsequence: $K$ is not compact.
@@ -597,32 +691,47 @@ because $K$ is; so it has a subsequence $(x_{n_k})$ converging to some
 $x\in\R$ (\cref{sequences:thm:bw}). As $K$ is closed and $x_{n_k}\in K$, the
 limit $x$ is in $K$ (\cref{topology:prop:limit-point}).
 
-\emph{(iii)$\Rightarrow$(ii).} \emph{Bounded.} The intervals $(-n,n)$,
-$n\in\N$, are open and their union is $\R$ (every real $x$ satisfies
-$\abs x<n$ for some $n$, \cref{real-numbers:thm:archimedes}); so they cover
-$K$. The empty set is bounded; let $K\ne\emptyset$. By (iii), finitely many of
-them, $(-n_1,n_1),\dots,(-n_p,n_p)$, cover
-$K$. With $N=\max(n_1,\dots,n_p)$, each of them is contained in $(-N,N)$;
-hence $K\subseteq(-N,N)$.
+\emph{(iii)$\Rightarrow$(ii).} \emph{Bounded.} The empty set is bounded; let
+$K\ne\emptyset$. The intervals $(-n,n)$, $n\in\N$, are open and their union is
+$\R$ (every real $x$ satisfies $\abs x<n$ for some $n$,
+\cref{real-numbers:thm:archimedes}); so they cover $K$. By (iii), finitely many
+of them, $(-n_1,n_1),\dots,(-n_p,n_p)$, cover $K$. With
+$N=\max(n_1,\dots,n_p)$, each of them is contained in $(-N,N)$; hence
+$K\subseteq(-N,N)$.
 
-\emph{Closed.} Let $x$ be a limit point of $K$ and suppose $x\notin K$. For
-$n\in\N$ put $O_n=\R\setminus[x-\frac1n,x+\frac1n]$. Each $O_n$ is open (the
-complement of a closed set, \cref{topology:thm:complement}). Every $y\ne x$
-lies in some $O_n$: take $n$ with $\frac1n<\abs{y-x}$. So the sets $O_n$ cover
-$\R\setminus\{x\}$, which contains $K$. By (iii), finitely many of them,
-$O_{n_1},\dots,O_{n_p}$, cover $K$. The sets $O_n$ increase with $n$ (as $n$
-grows, the removed interval $[x-\frac1n,x+\frac1n]$ shrinks), so with
-$N=\max(n_1,\dots,n_p)$ we get $K\subseteq O_N$. Then
-$K\cap[x-\frac1N,x+\frac1N]=\emptyset$; in particular $\ball x{1/N}$ contains
-no point of $K$, and $x$ is not a limit point of $K$. This contradiction
-shows that $K$ contains all its limit points.
+\emph{Closed.} Let $x\notin K$; we show that $x$ is not a limit point of $K$.
+If $K=\emptyset$ there is nothing to prove; let $K\ne\emptyset$. For $n\in\N$
+put
+\[
+  O_n=\R\setminus\Bigl[x-\frac1n,\,x+\frac1n\Bigr].
+\]
+Each $O_n$ is open, as the complement of a closed set
+(\cref{topology:thm:complement}). Every $y\ne x$ lies in some $O_n$: take $n$
+with $\frac1n<\abs{y-x}$. So the sets $O_n$ cover $\R\setminus\{x\}$, which
+contains $K$.
 
-% Steps 1--3 and the figure they use stay on one page.
-\needspace{40\baselineskip}
+By (iii), finitely many of them, $O_{n_1},\dots,O_{n_p}$, cover $K$. The sets
+$O_n$ increase with $n$: as $n$ grows, the removed interval
+$[x-\frac1n,x+\frac1n]$ shrinks. So, with $N=\max(n_1,\dots,n_p)$, we get
+\[
+  K\subseteq O_{n_1}\cup\dots\cup O_{n_p}=O_N ,
+  \qquad\text{that is,}\qquad
+  K\cap\Bigl[x-\frac1N,\,x+\frac1N\Bigr]=\emptyset .
+\]
+In particular $\ball x{1/N}$ contains no point of $K$: the point $x$ is not a
+limit point of $K$. Hence no point outside $K$ is a limit point of $K$, that
+is, $K$ contains all its limit points.
+
+\needspace{23\baselineskip}
 \emph{(ii)$\Rightarrow$(iii).} Let $\{O_\lambda\}$ be an open cover of $K$. Say
 that a subset $S\subseteq K$ is \emph{finitely covered} if finitely many of
 the sets $O_\lambda$ cover $S$. Suppose that $K$ is not finitely covered; we
-derive a contradiction (\cref{topology:fig:halving}).
+derive a contradiction.
+
+The path is that of the proof of the Bolzano--Weierstrass theorem: we halve an
+interval that contains $K$ again and again, each time keeping a half on which
+$K$ is not finitely covered. The halves shrink to a point of $K$; but near this
+point one single set $O_{\lambda_0}$ is enough (\cref{topology:fig:halving}).
 
 \begin{figure}[H]
 \centering
@@ -662,11 +771,13 @@ covered, and let $m=\frac{a_n+b_n}2$. Then
 If $O_{\lambda_1},\dots,O_{\lambda_p}$ covered $K\cap[a_n,m]$ and
 $O_{\mu_1},\dots,O_{\mu_q}$ covered $K\cap[m,b_n]$, these $p+q$ sets together
 would cover $K\cap I_n$. So for at least one of the two halves, call it
-$I_{n+1}$, the set $K\cap I_{n+1}$ is not finitely covered. This defines
-closed intervals $I_1\supseteq I_2\supseteq\cdots$ of lengths
-$b_n-a_n=2M/2^{n-1}$ such that no $K\cap I_n$ is finitely covered. In
-particular $K\cap I_n\ne\emptyset$, since the empty set is finitely covered
-(no set $O_\lambda$ is needed to cover it).
+$I_{n+1}$, the set $K\cap I_{n+1}$ is not finitely covered.
+
+This defines closed intervals $I_1\supseteq I_2\supseteq\cdots$ such that no
+$K\cap I_n$ is finitely covered. The length of $I_1$ is $2M$, and it is divided
+by $2$ at each step; so $b_n-a_n=2M/2^{n-1}$. In particular
+$K\cap I_n\ne\emptyset$, since the empty set is finitely covered (no set
+$O_\lambda$ is needed to cover it).
 
 \emph{Step 2: a point of $K$ in all the $I_n$.} Choose $x_n\in K\cap I_n$. By
 the nested intervals theorem (\cref{real-numbers:thm:nested}) there is
@@ -693,7 +804,10 @@ continuous'' can be proved in this way; \cref{ch:continuity} proves them with
 the other form of compactness, convergent subsequences.
 \end{keyidea}
 
-\needspace{15\baselineskip}
+\needspace{17\baselineskip}
+\Cref{topology:fig:cover} shows an open cover of the compact interval $[0,1]$,
+and an open cover of the interval $(0,1]$, which is not compact.
+
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.2]
@@ -745,19 +859,48 @@ Each word of \cref{topology:thm:heine-borel} matters.
 \end{itemize}
 \end{pitfall}
 
+\begin{example}[One point more]
+\label{topology:ex:one-point-more}
+The set $(0,1]$ is not compact, and $[0,1]$ is. What changes when the point $0$
+is added? The intervals $(\frac1n,2)$ do not cover $[0,1]$, since they all miss
+$0$. An open cover of $[0,1]$ must contain an open set $O$ with $0\in O$, and
+$O$ contains not only $0$ but a whole interval $\ball0\eps$.
+
+Take for instance $O=(-\frac1{10},\frac1{10})$ together with all the intervals
+$(\frac1n,2)$, $n\in\N$. Two of these sets are enough: since
+$\frac1{11}<\frac1{10}$,
+\[
+  [0,1]\subseteq\Bigl(-\frac1{10},\frac1{10}\Bigr)
+  \cup\Bigl(\frac1{11},2\Bigr).
+\]
+The points close to $0$, which made every finite subfamily of the intervals
+$(\frac1n,2)$ fail, are now covered by the single set $O$.
+\end{example}
+
+The nested intervals theorem (\cref{real-numbers:thm:nested}) says that closed
+bounded intervals, each contained in the previous one, have a common point. The
+proofs of this chapter also need it for sets that are not intervals.
+
 \begin{proposition}[Nested compact sets]
 \label{topology:prop:nested}
 If $K_1\supseteq K_2\supseteq\cdots$ are non-empty compact sets, then
 $\bigcap_nK_n\ne\emptyset$.
 \end{proposition}
 
+For example, let $K_n=\{0\}\cup\{\frac1k:k\ge n\}$. These sets are nested, and
+they are bounded. They are also closed: a limit point of $K_n$ is a limit point
+of $K_1$, whose only limit point is $0$ (\cref{topology:exr:classify}). So they
+are compact. A point $\frac1k$ is not in $K_{k+1}$; hence $\bigcap_nK_n=\{0\}$.
+
 \begin{proof}
 Choose $x_n\in K_n$ for each $n$. All $x_n$ lie in $K_1$, which is compact; so
-some subsequence $(x_{n_k})$ converges to a point $x\in K_1$. Fix $m\in\N$.
-For $k\ge m$ we have $n_k\ge k\ge m$, so
-$x_{n_k}\in K_{n_k}\subseteq K_m$. The sequence $(x_{n_k})_{k\ge m}$ lies in
-$K_m$ and still converges to $x$. Since $K_m$ is closed
-(\cref{topology:thm:heine-borel}), $x\in K_m$
+some subsequence $(x_{n_k})$ converges to a point $x\in K_1$. We show that $x$
+lies in every $K_m$.
+
+Fix $m\in\N$. For $k\ge m$ we have $n_k\ge k\ge m$
+(\cref{real-numbers:lem:indices}), so $x_{n_k}\in K_{n_k}\subseteq K_m$. The
+sequence $(x_{n_k})_{k\ge m}$ lies in $K_m$ and still converges to $x$. Since
+$K_m$ is closed (\cref{topology:thm:heine-borel}), $x\in K_m$
 (\cref{topology:prop:limit-point}). As $m$ was arbitrary, $x\in\bigcap_mK_m$.
 \end{proof}
 
@@ -775,12 +918,21 @@ point $x>0$ is not in $(0,\frac1n)$ once $\frac1n\le x$.
 \label{topology:sec:cantor}
 % =====================================================================
 
-For a set $A\subseteq\R$ and real numbers $c$, $t$ we write
+Remove from $[0,1]$ its open middle third $(\frac13,\frac23)$; from each of the
+two intervals that remain remove again the open middle third; and so on for
+ever. What is left is the Cantor set. It is a closed set that contains no
+interval of positive length, and it is nevertheless uncountable.
+
+For the definition it is convenient to say that each stage consists of two
+small copies of the previous one; \cref{topology:lem:cantor-stages} shows that
+this is the same as removing middle thirds. For a set $A\subseteq\R$ and real
+numbers $c$, $t$ we write
 \[
   cA=\{ca:a\in A\},\qquad t+A=\{t+a:a\in A\}.
 \]
 So $\frac13A$ is the set $A$ shrunk by the factor $3$ towards $0$, and
 $\frac23+\frac13A$ is this shrunk copy moved to the right by $\frac23$.
+
 \begin{definition}[Cantor set]
 \label{topology:def:cantor}
 Let $C_0=[0,1]$ and $C_{n+1}=\frac13C_n\cup\bigl(\frac23+\frac13C_n\bigr)$. The
@@ -788,7 +940,20 @@ Let $C_0=[0,1]$ and $C_{n+1}=\frac13C_n\cup\bigl(\frac23+\frac13C_n\bigr)$. The
 $C=\bigcap_{n\ge0}C_n$.
 \end{definition}
 
-\begin{figure}[ht]
+The first stages are
+\begin{align*}
+  C_1&=\tfrac13[0,1]\cup\bigl(\tfrac23+\tfrac13[0,1]\bigr)
+      =[0,\tfrac13]\cup[\tfrac23,1],\\
+  C_2&=\tfrac13C_1\cup\bigl(\tfrac23+\tfrac13C_1\bigr)
+      =[0,\tfrac19]\cup[\tfrac29,\tfrac13]\cup[\tfrac23,\tfrac79]
+       \cup[\tfrac89,1].
+\end{align*}
+
+\needspace{15\baselineskip}
+Each stage consists of two copies of the previous one, three times smaller,
+placed at the two ends of $[0,1]$ (\cref{topology:fig:cantor}).
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[xscale=10,yscale=0.5]
   \foreach \row/\y in {0/0,1/-1,2/-2,3/-3,4/-4,5/-5}{
@@ -813,17 +978,6 @@ $0$.}
 \label{topology:fig:cantor}
 \end{figure}
 
-The first stages are
-\begin{align*}
-  C_1&=\tfrac13[0,1]\cup\bigl(\tfrac23+\tfrac13[0,1]\bigr)
-      =[0,\tfrac13]\cup[\tfrac23,1],\\
-  C_2&=\tfrac13C_1\cup\bigl(\tfrac23+\tfrac13C_1\bigr)
-      =[0,\tfrac19]\cup[\tfrac29,\tfrac13]\cup[\tfrac23,\tfrac79]
-       \cup[\tfrac89,1].
-\end{align*}
-Each stage consists of two copies of the previous one, three times smaller,
-placed at the two ends of $[0,1]$.
-
 The intervals that form the stages are obtained by shrinking and moving
 $[0,1]$ again and again. Let
 \[
@@ -847,6 +1001,9 @@ intervals (\cref{topology:fig:cantor}).
 \end{lemma}
 
 \begin{proof}
+We first look at what the two maps do to one interval and to its outer thirds,
+and then prove the lemma by induction on $n$.
+
 \emph{The maps.} Both maps are increasing bijections of $\R$. They
 send a closed interval $[c,d]$ of length $\ell=d-c$ to the closed intervals
 \[
@@ -887,23 +1044,27 @@ $(A_{n+1})$: we have
           \cup\varphi_2(I_1)\cup\dots\cup\varphi_2(I_{2^n}),
 \]
 a union of $2\cdot2^n=2^{n+1}$ closed intervals of length
-$\frac13\cdot3^{-n}=3^{-(n+1)}$. They are pairwise disjoint: for $j\ne k$,
-$\varphi_0(I_j)\cap\varphi_0(I_k)=\emptyset$ because $\varphi_0$ is injective
-and
-$I_j\cap I_k=\emptyset$, and likewise for $\varphi_2$; and every
-$\varphi_0(I_j)$ lies in $\varphi_0([0,1])=[0,\frac13]$, every $\varphi_2(I_k)$
-in
-$\varphi_2([0,1])=[\frac23,1]$. All of them lie in $[0,1]$.
+$\frac13\cdot3^{-n}=3^{-(n+1)}$, all contained in $[0,1]$. They are pairwise
+disjoint:
+\begin{itemize}
+  \item for $j\ne k$, $\varphi_0(I_j)\cap\varphi_0(I_k)=\emptyset$ and
+        $\varphi_2(I_j)\cap\varphi_2(I_k)=\emptyset$, because
+        $I_j\cap I_k=\emptyset$ and the maps $\varphi_0$ and $\varphi_2$ are
+        injective;
+  \item for all $j,k$, $\varphi_0(I_j)\cap\varphi_2(I_k)=\emptyset$, because
+        $\varphi_0(I_j)\subseteq\varphi_0([0,1])=[0,\frac13]$ and
+        $\varphi_2(I_k)\subseteq\varphi_2([0,1])=[\frac23,1]$.
+\end{itemize}
 
 $(B_{n+1})$: an element of $\mathcal I_{n+2}$ is $\varphi_0(T)$ or
-$\varphi_2(T)$
-with $T\in\mathcal I_{n+1}$, and by $(B_n)$ the elements $T$ of
-$\mathcal I_{n+1}$ are the outer thirds of the intervals $I_j$. As we saw above,
-the images under $\varphi_0$ of the outer thirds of $I_j$ are the outer thirds
-of
-$\varphi_0(I_j)$, and the same holds for $\varphi_2$. So the elements of
-$\mathcal I_{n+2}$ are the outer thirds of the intervals $\varphi_0(I_j)$ and
-$\varphi_2(I_j)$, that is, of the elements of $\mathcal I_{n+1}$.
+$\varphi_2(T)$ with $T\in\mathcal I_{n+1}$. By $(B_n)$ the elements $T$ of
+$\mathcal I_{n+1}$ are the outer thirds of the intervals $I_j$.
+
+As we saw above, the images under $\varphi_0$ of the outer thirds of $I_j$ are
+the outer thirds of $\varphi_0(I_j)$, and the images under $\varphi_2$ are the
+outer thirds of $\varphi_2(I_j)$. So the elements of $\mathcal I_{n+2}$ are the
+outer thirds of the intervals $\varphi_0(I_j)$ and $\varphi_2(I_j)$, that is, of
+the elements of $\mathcal I_{n+1}$.
 \end{proof}
 
 In particular $C_0\supseteq C_1\supseteq C_2\supseteq\cdots$, and the two ends
@@ -937,28 +1098,40 @@ By induction, $e\in C_m$ for all $m\ge n$. For $m<n$, $e\in C_n\subseteq C_m$.
 So $e\in C$. In particular $0$ and $1$, the endpoints of $C_0$, are in $C$,
 and $C\ne\emptyset$.
 
-(ii) Suppose $[a,b]\subseteq C$ with $a<b$, and fix $n$. Then
-$[a,b]\subseteq C_n$. We show that $a$ and $b$ lie in the same interval of
-$C_n$. Otherwise $a\in I$ and $b\in I'$ for two different intervals of $C_n$,
-with $I$ to the left of $I'$. Let $d$ be the right endpoint of $I$, and let
-$c'$ be the smallest of the left endpoints of the finitely many intervals of
-$C_n$ lying to the right of $I$. Then $a\le d<c'\le b$, and the points of
-$(d,c')$ belong to no interval of $C_n$. So $(d,c')\subseteq[a,b]$ contains
-points that are not in $C_n$: a contradiction. Hence $a$ and $b$ lie in one
-interval of $C_n$, of length $3^{-n}$, and $0<b-a\le3^{-n}$. This holds for
-every $n$, and $3^{-n}\to0$; so $b-a\le0$, a contradiction.
+(ii) An interval of positive length contains some $[a,b]$ with $a<b$; suppose
+that $[a,b]\subseteq C$ with $a<b$, and fix $n$. Then $[a,b]\subseteq C_n$. We
+show that $a$ and $b$ lie in the same interval of $C_n$.
 
-\needspace{21\baselineskip}
-(iii) \emph{Step 1: addresses.} Let $\sigma=(\sigma_1,\sigma_2,\dots)$ be a
-sequence of $0$s and $1$s. Put $J_0=[0,1]$. Given an interval $J_{n-1}$ of
-$C_{n-1}$, \cref{topology:lem:cantor-stages} says that $C_n\cap J_{n-1}$
-consists of the two outer thirds of $J_{n-1}$; let $J_n$ be the left one if
-$\sigma_n=0$ and the right one if $\sigma_n=1$ (\cref{topology:fig:address}).
+Otherwise $a\in I$ and $b\in I'$ for two different intervals of $C_n$, with $I$
+to the left of $I'$. Let $d$ be the right endpoint of $I$, and let $c'$ be the
+smallest of the left endpoints of the finitely many intervals of $C_n$ lying to
+the right of $I$. Then
+\[
+  a\le d<c'\le b ,
+\]
+and the points of $(d,c')$ belong to no interval of $C_n$. So
+$(d,c')\subseteq[a,b]$ contains points that are not in $C_n$: a contradiction.
+
+Hence $a$ and $b$ lie in one interval of $C_n$, of length $3^{-n}$, and
+$0<b-a\le3^{-n}$. This holds for every $n$, and $3^{-n}\to0$; so $b-a\le0$, a
+contradiction.
+
+(iii) We attach to each sequence of $0$s and $1$s a point of $C$, in such a way
+that different sequences give different points. There are uncountably many such
+sequences; so $C$ is uncountable.
+
+\needspace{23\baselineskip}
+\emph{Step 1: addresses.} Let $\sigma=(\sigma_1,\sigma_2,\dots)$ be a sequence
+of $0$s and $1$s. Put $J_0=[0,1]$. Given an interval $J_{n-1}$ of $C_{n-1}$,
+\cref{topology:lem:cantor-stages} says that $C_n\cap J_{n-1}$ consists of the
+two outer thirds of $J_{n-1}$; let $J_n$ be the left one if $\sigma_n=0$ and
+the right one if $\sigma_n=1$ (\cref{topology:fig:address}).
+
 The intervals $J_0\supseteq J_1\supseteq\cdots$ are closed and nested, and
 $J_n$ has length $3^{-n}$, with $\inf_n3^{-n}=0$. By the nested intervals
-theorem (\cref{real-numbers:thm:nested}) their intersection is a single
-point, which we call $x_\sigma$. Since $x_\sigma\in J_n\subseteq C_n$ for
-every $n$, $x_\sigma\in C$.
+theorem (\cref{real-numbers:thm:nested}) their intersection is a single point,
+which we call $x_\sigma$. Since $x_\sigma\in J_n\subseteq C_n$ for every $n$,
+$x_\sigma\in C$.
 
 \begin{figure}[H]
 \centering
@@ -1000,17 +1173,21 @@ $x_\sigma\in J_n$ and $x_\tau\in J_n'$, we get $x_\sigma\ne x_\tau$.
 \emph{Step 3: uncountable.} The set $\{0,1\}^\N$ of $0$--$1$ sequences is in
 bijection with $\Pow(\N)$: a sequence $\sigma$ corresponds to the set
 $\{n:\sigma_n=1\}$. So $\{0,1\}^\N$ is uncountable
-(\cref{real-numbers:thm:cantor}). If $C$ were countable, its subset
-$\{x_\sigma\}$ would be countable (\cref{real-numbers:lem:countable}), and so
-would $\{0,1\}^\N$, which is in bijection with it by Step~2. Hence $C$ is
-uncountable.
+(\cref{real-numbers:thm:cantor}).
+
+If $C$ were countable, its subset $\{x_\sigma:\sigma\in\{0,1\}^\N\}$ would be
+countable (\cref{real-numbers:lem:countable}), and so would $\{0,1\}^\N$, which
+is in bijection with this subset by Step~2. Hence $C$ is uncountable.
 
 (iv) Let $x\in C$ and $\eps>0$. Choose $n$ with $3^{-n}<\eps$. As $x\in C_n$,
 the point $x$ lies in an interval $[c,d]$ of $C_n$, of length $3^{-n}$. Its
 endpoints $c$ and $d$ are in $C$ by (i), and
-$\abs{c-x}\le3^{-n}<\eps$, $\abs{d-x}\le3^{-n}<\eps$. Since $c\ne d$, at least
-one of $c$, $d$ differs from $x$. So $\ball x\eps$ contains a point of $C$
-other than $x$: $x$ is a limit point of $C$, not an isolated point.
+\[
+  \abs{c-x}\le3^{-n}<\eps,\qquad\abs{d-x}\le3^{-n}<\eps .
+\]
+Since $c\ne d$, at least one of $c$, $d$ differs from $x$. So $\ball x\eps$
+contains a point of $C$ other than $x$. As $\eps$ was arbitrary, $x$ is a limit
+point of $C$, not an isolated point.
 
 (v) For every $n$, $C\subseteq C_n$; and by \cref{topology:lem:cantor-stages},
 $C_n$ is the union of $2^n$ intervals of length $3^{-n}$, of total length
@@ -1018,6 +1195,54 @@ $2^n3^{-n}=(\frac23)^n$. As $(\frac23)^n\to0$
 (\cref{sequences:prop:standard}(i)), this total length is less than $\eps$ for
 $n$ large enough.
 \end{proof}
+
+For instance, take $\eps=0.1$ in (v). Since $(\frac23)^5\approx0.132$ and
+$(\frac23)^6\approx0.088$, the stage $C_6$ will do: it consists of $2^6=64$
+intervals of length $3^{-6}=\frac1{729}$, and
+$\frac{64}{729}\approx0.088<0.1$.
+
+Is total length zero really a restriction? Could a clever choice of finitely
+many short intervals cover even $[0,1]$? The next lemma says no.
+
+\begin{lemma}[Covering an interval by finitely many intervals]
+\label{topology:lem:covering}
+Let $a\le b$, and let $[a,b]$ be contained in the union of finitely many
+bounded intervals with ends $c_j\le d_j$, $j=1,\dots,m$. Then
+\[
+  \sum_{j=1}^m(d_j-c_j)\ge b-a .
+\]
+\end{lemma}
+
+\begin{proof}
+Adding their ends to the intervals does not change the numbers $c_j$, $d_j$,
+and the larger intervals still cover $[a,b]$; so we may suppose that the
+intervals are the closed intervals $[c_j,d_j]$. We prove the statement, for
+all $a\le b$, by induction on $m$.
+
+\emph{One interval.} If $[a,b]\subseteq[c_1,d_1]$, then
+$c_1\le a\le b\le d_1$, so $d_1-c_1\ge b-a$.
+
+\emph{From $m-1$ to $m$ intervals, $m\ge2$.} The point $b$ lies in one of the
+intervals; we number them so that $b\in[c_m,d_m]$.
+
+If $c_m\le a$, then $d_m-c_m\ge b-a$, and the other lengths are $\ge0$; so the
+inequality holds.
+
+If $c_m>a$, the points of $[a,c_m)$ are not in $[c_m,d_m]$, so they lie in the
+union $F$ of the other $m-1$ intervals. The set $F$ is closed
+(\cref{topology:thm:complement}), and $c_m$ is a limit point of $[a,c_m)$,
+hence of $F$; so $c_m\in F$, and $[a,c_m]\subseteq F$. By the induction
+hypothesis, the lengths of these $m-1$ intervals add up to at least $c_m-a$.
+Therefore
+\[
+  \sum_{j=1}^m(d_j-c_j)\ge(c_m-a)+(d_m-c_m)\ge(c_m-a)+(b-c_m)=b-a .
+  \qedhere
+\]
+\end{proof}
+
+So a set that contains an interval $[a,b]$ with $a<b$ does not have total length
+zero: for $\eps=b-a$, no finite union of intervals of total length less than
+$\eps$ contains the set.
 
 \begin{intuition}
 From $C_n$ to $C_{n+1}$ one removes $2^n$ open intervals of length
@@ -1028,11 +1253,11 @@ $3^{-(n+1)}$. The removed intervals have total length
   =\frac13\cdot\frac1{1-\frac23}=1
 \]
 (\cref{series:prop:geometric}): in terms of length, everything was removed.
-Yet uncountably many points remain. The points of $C$ are
-exactly the points of $[0,1]$ with a ternary expansion using only the digits $0$
-and $2$
-(\cref{topology:exr:ternary}); the address $\sigma$ above reads off these
-digits, with $2$ written as $1$.
+Yet uncountably many points remain.
+
+The points of $C$ are exactly the points of $[0,1]$ with a ternary expansion
+using only the digits $0$ and $2$ (\cref{topology:exr:ternary}); the address
+$\sigma$ above reads off these digits, with $2$ written as $1$.
 \end{intuition}
 
 \begin{pitfall}
@@ -1056,10 +1281,18 @@ points.
 An interval $[a,b]$ with $a<b$ is perfect: it is closed, and every
 $x\in[a,b]$ is the limit of points of $[a,b]$ other than $x$ (the points
 $x+\frac{b-x}n$ if $x<b$, the points $b-\frac{b-a}n$ if $x=b$). The Cantor set
-is perfect by \cref{topology:thm:cantor}(i) and (iv). Non-empty finite sets
-and $\Z$ are closed but not perfect: all their points are isolated. The set
-$\Q$ has no isolated points (\cref{topology:ex:closed}(iii)), but it is not
-perfect, because it is not closed.
+is perfect by \cref{topology:thm:cantor}(i) and (iv).
+
+Non-empty finite sets are closed but not perfect, because all their points are
+isolated (\cref{topology:ex:closed}(v)). The set $\Z$ is closed
+(\cref{topology:exr:classify}) but not perfect: each point $m$ of $\Z$ is
+isolated, because $\ball m1$ contains no other integer. The set $\Q$ has no isolated points
+(\cref{topology:ex:closed}(iii)), but it is not perfect, because it is not
+closed.
+
+The interval $[0,1]$ (\cref{real-numbers:thm:R-uncountable}) and the Cantor set
+are both uncountable. The next theorem shows that this is so for every
+non-empty perfect set.
 
 \begin{theorem}[Perfect sets are uncountable]
 \label{topology:thm:perfect}
@@ -1067,9 +1300,16 @@ Every non-empty perfect set $P\subseteq\R$ is uncountable.
 \end{theorem}
 
 \begin{proof}
-A non-empty finite set has only isolated points, so $P$ is infinite. Suppose
-that $P$ is countable, and list its points: $P=\{x_1,x_2,x_3,\dots\}$. We
-construct closed intervals $I_1\supseteq I_2\supseteq\cdots$ and points
+A non-empty finite set has only isolated points
+(\cref{topology:ex:closed}(v)), so $P$ is infinite. Suppose that $P$ is
+countable, and list its points: $P=\{x_1,x_2,x_3,\dots\}$.
+
+The path is the following. We construct nested closed intervals such that the
+$n$-th one does not contain $x_n$, but still contains points of $P$. The
+compact sets $I_n\cap P$ have a common point; it is a point of $P$, and it is
+none of the $x_n$: a contradiction.
+
+So we construct closed intervals $I_1\supseteq I_2\supseteq\cdots$ and points
 $y_n\in P$ such that, for every $n$,
 \begin{equation}
 \label{topology:eq:perfect}
@@ -1088,10 +1328,12 @@ $x_1\notin I_1$ because $\abs{x_1-y_1}=2\rho_1>\rho_1$.
 $y_n\in P$ satisfy \eqref{topology:eq:perfect}, so $c_n<y_n<d_n$. We first
 choose a point $y_{n+1}\in P$ with $c_n<y_{n+1}<d_n$ and
 $y_{n+1}\ne x_{n+1}$ (\cref{topology:fig:perfect}).
-If $y_n\ne x_{n+1}$, put $y_{n+1}=y_n$. If $y_n=x_{n+1}$, let
-$r=\min(y_n-c_n,d_n-y_n)>0$, so that $\ball{y_n}r\subseteq(c_n,d_n)$. The
-point $y_n$ of $P$ is not isolated, so it is a limit point of $P$, and
-$\ball{y_n}r$ contains a point $y_{n+1}\in P$ with
+
+If $y_n\ne x_{n+1}$, put $y_{n+1}=y_n$.
+
+If $y_n=x_{n+1}$, let $r=\min(y_n-c_n,d_n-y_n)>0$, so that
+$\ball{y_n}r\subseteq(c_n,d_n)$. The point $y_n$ of $P$ is not isolated, so it
+is a limit point of $P$, and $\ball{y_n}r$ contains a point $y_{n+1}\in P$ with
 $y_{n+1}\ne y_n=x_{n+1}$.
 
 \begin{figure}[H]
@@ -1127,47 +1369,61 @@ Now put
   \abs{y_{n+1}-x_{n+1}}\bigr)>0,\qquad
   I_{n+1}=[y_{n+1}-\rho_{n+1},\,y_{n+1}+\rho_{n+1}].
 \]
-Then $I_{n+1}\subseteq(c_n,d_n)\subseteq I_n$ because
-$\rho_{n+1}<y_{n+1}-c_n$ and $\rho_{n+1}<d_n-y_{n+1}$; the point $y_{n+1}$ is
-the midpoint of $I_{n+1}$; and $x_{n+1}\notin I_{n+1}$ because
+Then $I_{n+1}\subseteq(c_n,d_n)\subseteq I_n$, because
+$\rho_{n+1}<y_{n+1}-c_n$ and $\rho_{n+1}<d_n-y_{n+1}$. The point $y_{n+1}$ is
+the midpoint of $I_{n+1}$. And $x_{n+1}\notin I_{n+1}$, because
 $\abs{x_{n+1}-y_{n+1}}\ge2\rho_{n+1}>\rho_{n+1}$. So
 \eqref{topology:eq:perfect} holds for $n+1$.
 
 \emph{Step 3: contradiction.} The sets $K_n=I_n\cap P$ are closed and bounded,
 hence compact (\cref{topology:thm:heine-borel}); they are non-empty
 ($y_n\in K_n$) and nested. By \cref{topology:prop:nested} there is a point
-$x\in\bigcap_nK_n$. This $x$ belongs to $P$. But for every $n$, $x\in I_n$ and
-$x_n\notin I_n$, so $x\ne x_n$: the point $x$ of $P$ is missing from the list
-$x_1,x_2,\dots$, which was supposed to contain all points of $P$. This is a
-contradiction.
+$x\in\bigcap_nK_n$, and $x$ belongs to $P$.
+
+But for every $n$, $x\in I_n$ and $x_n\notin I_n$, so $x\ne x_n$: the point $x$
+of $P$ is missing from the list $x_1,x_2,\dots$, which was supposed to contain
+all points of $P$. This is a contradiction.
 \end{proof}
 
 \begin{pitfall}
 Both parts of ``perfect'' are needed. The set $\Q$ has no isolated points and
 is countable: it is not closed, and Step~3 fails because the sets
-$I_n\cap\Q$ are not compact. The set $\{\frac1n:n\in\N\}\cup\{0\}$ is closed
-and countable: it has isolated points, and Step~2 fails when $y_n=x_{n+1}$ is
-an isolated point.
+$I_n\cap\Q$ are not compact.
+
+The set $\{\frac1n:n\in\N\}\cup\{0\}$ is closed and countable: it has isolated
+points, and Step~2 fails when $y_n=x_{n+1}$ is an isolated point.
 \end{pitfall}
+
+We turn to the property of $[a,b]$ behind the intermediate value theorem: the
+set is made of one piece. To define this we say first what it means to fall
+into two pieces.
 
 \begin{definition}[Connected set]
 \label{topology:def:connected}
 Two sets $A,B\subseteq\R$ are \emph{separated} if $\cl A\cap B=\emptyset$ and
-$A\cap\cl B=\emptyset$. A
-set $E$ is \emph{disconnected} if $E=A\cup B$ with $A,B$ non-empty and
-separated,
-and \emph{connected} otherwise.
+$A\cap\cl B=\emptyset$.
+
+A set $E\subseteq\R$ is \emph{disconnected} if $E=A\cup B$ with $A,B$ non-empty
+and separated, and \emph{connected} otherwise.
 \end{definition}
 
 \begin{intuition}
 A set is disconnected when it falls into two pieces that do not touch: no
-point of one piece is a point or a limit point of the other. Asking only that
-the pieces be disjoint would be too weak. The sets $A=[0,1)$ and $B=[1,2]$
-are disjoint, but they are not separated: $\cl A=[0,1]$ contains the point
-$1$ of $B$. And their union $[0,2]$ should certainly count as connected. The
-sets $A=(0,1)$ and $B=(1,2)$ are separated: $\cl A\cap B=[0,1]\cap(1,2)=
-\emptyset$ and $A\cap\cl B=(0,1)\cap[1,2]=\emptyset$. So $(0,1)\cup(1,2)$ is
-disconnected: the missing point $1$ keeps the two pieces apart.
+point of one piece is a point or a limit point of the other.
+
+Asking only that the pieces be disjoint would be too weak. The sets $A=[0,1)$
+and $B=[1,2]$ are disjoint, but they are not separated: $\cl A=[0,1]$ contains
+the point $1$ of $B$. And their union $[0,2]$ should certainly count as
+connected.
+
+The sets $A=(0,1)$ and $B=(1,2)$ are separated:
+\[
+  \cl A\cap B=[0,1]\cap(1,2)=\emptyset
+  \qquad\text{and}\qquad
+  A\cap\cl B=(0,1)\cap[1,2]=\emptyset .
+\]
+So $(0,1)\cup(1,2)$ is disconnected: the missing point $1$ keeps
+the two pieces apart.
 \end{intuition}
 
 \begin{theorem}[Connected sets are intervals]
@@ -1179,23 +1435,31 @@ A set $E\subseteq\R$ is connected if and only if it is an interval.
 We use \cref{topology:lem:order-convex}: $E$ is an interval if and only if it
 is order-convex, that is, $a<c<b$ and $a,b\in E$ imply $c\in E$.
 
-\emph{(Connected $\Rightarrow$ interval.)} We prove the contrapositive.
-If $E$ is not an interval, there are $a<c<b$ with $a,b\in E$ and $c\notin E$.
-Put
-$A=E\cap(-\infty,c)$ and $B=E\cap(c,\infty)$. They are non-empty ($a\in A$,
-$b\in B$), and $E=A\cup B$ because $c\notin E$. The set $(-\infty,c]$ is
-closed and contains $A$, so $\cl A\subseteq(-\infty,c]$
-(\cref{topology:prop:closure}); as $B\subseteq(c,\infty)$, this gives
-$\cl A\cap B=\emptyset$. In the same way $\cl B\subseteq[c,\infty)$ and
-$A\subseteq(-\infty,c)$ give $A\cap\cl B=\emptyset$. So $A$ and $B$ are
-separated, and $E$ is disconnected.
+\emph{(Connected $\Rightarrow$ interval.)} We prove the contrapositive: if $E$
+is not an interval, then $E$ is disconnected. If $E$ is not an interval, there
+are $a<c<b$ with $a,b\in E$ and $c\notin E$. We cut $E$ at the missing point
+$c$: put
+\[
+  A=E\cap(-\infty,c),\qquad B=E\cap(c,\infty).
+\]
+They are non-empty ($a\in A$, $b\in B$), and $E=A\cup B$ because $c\notin E$.
 
-\needspace{13\baselineskip}
+The set $(-\infty,c]$ is closed and contains $A$, so $\cl A\subseteq(-\infty,c]$
+(\cref{topology:prop:closure}); as $B\subseteq(c,\infty)$, this gives
+$\cl A\cap B=\emptyset$. The set $[c,\infty)$ is closed and contains $B$, so
+$\cl B\subseteq[c,\infty)$; as $A\subseteq(-\infty,c)$, this gives
+$A\cap\cl B=\emptyset$. So $A$ and $B$ are separated, and $E$ is disconnected.
+
+\needspace{15\baselineskip}
 \emph{(Interval $\Rightarrow$ connected.)} Let $E$ be an interval and suppose
-$E=A\cup B$ with $A,B$ non-empty and separated; we derive a contradiction
-(\cref{topology:fig:connected}). Pick $a\in A$ and $b\in B$. Then $a\ne b$,
-because $A\cap B\subseteq\cl A\cap B=\emptyset$; say $a<b$ (otherwise
-exchange the names of $A$ and $B$).
+$E=A\cup B$ with $A,B$ non-empty and separated; we derive a contradiction. Pick
+$a\in A$ and $b\in B$. Then $a\ne b$, because
+$A\cap B\subseteq\cl A\cap B=\emptyset$; say $a<b$ (otherwise exchange the
+names of $A$ and $B$).
+
+Going from $a$ to $b$, one must leave $A$ somewhere. We look at the last place
+$s$ where this happens: $s$ will have to be in $A$, and neither $A$ nor $B$ can
+contain the points just after $s$ (\cref{topology:fig:connected}).
 
 \begin{figure}[H]
 \centering
@@ -1243,17 +1507,24 @@ $s=\sup(A\cap[a,b])$.
 
 For instance $\Q$ is disconnected (it contains $1$ and $2$ but not
 $\sqrt2$), and so is $(0,1)\cup(1,2)$, which contains $\frac12$ and
-$\frac32$ but not $1$.
+$\frac32$ but not $1$. A one-point set $\{a\}=[a,a]$ is an interval, hence
+connected.
 
 % =====================================================================
 \section{Baire's theorem}
 \label{topology:sec:baire}
 % =====================================================================
 
+Countable sets are small: countably many points cannot fill $[0,1]$
+(\cref{real-numbers:thm:R-uncountable}). Can countably many \emph{larger} sets,
+Cantor sets for instance, fill an interval? Baire's theorem answers this
+question for the sets that are ``thin'' in the following sense.
+
 \begin{definition}[Dense, nowhere dense]
 \label{topology:def:dense}
-A set $A\subseteq\R$ is \emph{dense} if $\cl A=\R$. It is \emph{nowhere
-dense} if $\cl A$ contains no non-empty open interval.
+A set $A\subseteq\R$ is \emph{dense} if $\cl A=\R$.
+
+It is \emph{nowhere dense} if $\cl A$ contains no non-empty open interval.
 \end{definition}
 
 \begin{proposition}[Dense sets meet every open interval]
@@ -1264,27 +1535,34 @@ meets $A$.
 
 \begin{proof}
 By \cref{topology:prop:closure}, $\cl A=\R$ if and only if, for all $x\in\R$
-and $\eps>0$, the interval $\ball x\eps$ meets $A$. This holds if every
-non-empty open interval meets $A$. Conversely, let $J$ be a non-empty open
-interval, and take $x\in J$ and $\eps>0$ with $\ball x\eps\subseteq J$; if
-$\ball x\eps$ meets $A$, so does $J$.
+and $\eps>0$, the interval $\ball x\eps$ meets $A$. So we compare the intervals
+$\ball x\eps$ with all non-empty open intervals.
+
+If every non-empty open interval meets $A$, so does every $\ball x\eps$, and
+$A$ is dense.
+
+Conversely, let $A$ be dense and let $J$ be a non-empty open interval. Take
+$x\in J$ and $\eps>0$ with $\ball x\eps\subseteq J$. As $\ball x\eps$ meets
+$A$, so does $J$.
 \end{proof}
 
 The set $\Q$ is dense, and so is $\R\setminus\Q$
-(\cref{real-numbers:thm:density}). The sets $\Z$, $\{\frac1n:n\in\N\}$ and the
-Cantor set $C$ are nowhere dense: their closures are $\Z$,
-$\{\frac1n:n\in\N\}\cup\{0\}$ and $C$, and none of these contains a non-empty
-open interval. The first two consist of rational numbers, whereas every
-non-empty open interval contains an irrational number
+(\cref{real-numbers:thm:density}).
+
+The sets $\Z$, $\{\frac1n:n\in\N\}$ and the Cantor set $C$ are nowhere dense.
+Their closures are $\Z$, $\{\frac1n:n\in\N\}\cup\{0\}$ and $C$, and none of
+these contains a non-empty open interval. The first two consist of rational
+numbers, whereas every non-empty open interval contains an irrational number
 (\cref{real-numbers:thm:density}); for $C$ this is
 \cref{topology:thm:cantor}(ii).
 
 \begin{pitfall}
 ``Nowhere dense'' is much stronger than ``not dense''. The set $[0,1]$ is not
 dense ($\cl{[0,1]}=[0,1]\ne\R$), and it is not nowhere dense either, since
-its closure contains $(0,1)$. And a set can be nowhere dense in one sense of
-``small'' while being large in another: the Cantor set is nowhere dense and
-uncountable, whereas $\Q$ is countable and dense.
+its closure contains $(0,1)$.
+
+And a set can be ``small'' in one sense and large in another: the Cantor set is
+nowhere dense and uncountable, whereas $\Q$ is countable and dense.
 \end{pitfall}
 
 \begin{theorem}[Baire category theorem]
@@ -1294,13 +1572,56 @@ Equivalently, no non-empty open interval (in particular not $\R$) is a
 countable union of nowhere dense sets.
 \end{theorem}
 
-\begin{proof}
-We use repeatedly that a non-empty open set $U$ contains a closed interval of
-positive length: if $\ball x\eps\subseteq U$, then
-$[x-\frac\eps2,x+\frac\eps2]\subseteq U$.
+For example, let $\Q=\{q_1,q_2,\dots\}$ (\cref{real-numbers:thm:Q-countable}).
+The sets $O_n=\R\setminus\{q_n\}$ are open and dense, and their intersection
+$\R\setminus\Q$ is dense, as the theorem says. The second form, applied to
+one-point sets, which are nowhere dense, says again that no non-empty open
+interval is countable.
 
-\emph{The first form.} Let $J$ be a non-empty open interval; we find a point
-of $\bigcap_nO_n$ in $J$.
+\begin{proof}
+We prove the first form with nested closed intervals, the $n$-th one inside
+$O_n$, and then show that the two forms are equivalent. We use repeatedly that
+a non-empty open set $U$ contains a closed interval of positive length: if
+$\ball x\eps\subseteq U$, then $[x-\frac\eps2,x+\frac\eps2]\subseteq U$.
+
+\needspace{20\baselineskip}
+\emph{The first form.} By \cref{topology:prop:dense} it is enough to find, in
+every non-empty open interval $J$, a point of $\bigcap_nO_n$
+(\cref{topology:fig:baire}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.35cm,y=1cm]
+  \draw[thick] (0,0) -- (8,0);
+  \draw[thick,fill=white] (0,0) circle (2pt) (8,0) circle (2pt);
+  \node[left] at (-0.12,0) {$J$};
+  % O_1 in J
+  \foreach \a/\b in {0/1.5,1.5/2.4,2.4/6.6,6.6/8}{
+    \draw[very thick,blue!70!black] (\a,-0.8) -- (\b,-0.8);}
+  \foreach \c in {0,1.5,2.4,6.6,8}{
+    \draw[blue!70!black,fill=white] (\c,-0.8) circle (2pt);}
+  \node[blue!70!black,left] at (-0.12,-0.8) {$J\cap O_1$};
+  \draw[red!70!black,line width=2.2pt] (3,-1.15) -- (6,-1.15);
+  \draw[red!70!black] (3,-1.27) -- (3,-1.03) (6,-1.27) -- (6,-1.03);
+  \node[red!70!black,right] at (6.05,-1.2) {$I_1$};
+  % O_2 in the open interval of I_1
+  \foreach \a/\b in {3/3.5,3.5/5.1,5.1/5.6,5.6/6}{
+    \draw[very thick,blue!70!black] (\a,-1.95) -- (\b,-1.95);}
+  \foreach \c in {3,3.5,5.1,5.6,6}{
+    \draw[blue!70!black,fill=white] (\c,-1.95) circle (2pt);}
+  \node[blue!70!black,left] at (2.88,-1.95) {$(a_1,b_1)\cap O_2$};
+  \draw[red!70!black,line width=2.2pt] (3.9,-2.3) -- (4.8,-2.3);
+  \draw[red!70!black] (3.9,-2.42) -- (3.9,-2.18) (4.8,-2.42) -- (4.8,-2.18);
+  \node[red!70!black,right] at (4.85,-2.35) {$I_2$};
+\end{tikzpicture}
+\caption{The first two steps in the proof of \cref{topology:thm:baire}. The
+open sets $O_1$ and $O_2$ (blue) have gaps, here single points (white dots),
+but every open interval meets them. So one can choose a closed interval
+$I_1=[a_1,b_1]$ (red) inside $J\cap O_1$, then a closed interval $I_2$ (red)
+inside $(a_1,b_1)\cap O_2$, and so on. A point common to all the $I_n$ is in
+$J$ and in every $O_n$.}
+\label{topology:fig:baire}
+\end{figure}
 
 \emph{Step 1: the first interval.} The set $J\cap O_1$ is open
 (\cref{topology:prop:open}) and non-empty (the dense set $O_1$ meets $J$). So
@@ -1315,7 +1636,9 @@ $I_{n+1}\subseteq I_n$ and $I_{n+1}\subseteq O_{n+1}$.
 \emph{Step 3: a common point.} The closed intervals $I_n$ are nested, so there
 is a point $x\in\bigcap_nI_n$ (\cref{real-numbers:thm:nested}). Then
 $x\in I_1\subseteq J\cap O_1$, and $x\in I_n\subseteq O_n$ for every $n\ge2$.
-So $x\in J\cap\bigcap_nO_n$.
+So $x\in J\cap\bigcap_nO_n$: every non-empty open interval $J$ meets
+$\bigcap_nO_n$. Therefore, by \cref{topology:prop:dense}, $\bigcap_nO_n$ is
+dense.
 
 \emph{The two forms are equivalent.} We first note three facts.
 \begin{itemize}
@@ -1357,13 +1680,16 @@ nowhere dense sets, which contradicts the second form.
 A nowhere dense set $A$ is ``thin'': inside every non-empty open interval $J$
 there is a non-empty open interval that avoids $A$ entirely, since
 $J\setminus\cl A$ is open and non-empty. Baire's theorem says that
-countably many thin sets cannot fill up an interval. In its first form:
-countably many conditions, each of which holds on a dense open set, hold
-simultaneously on a dense set. Finitely many dense open sets already have a
-dense open intersection (Steps~1 and 2, stopped after finitely many steps);
-the point of the theorem is that countably many still do. ``Open'' cannot be
-dropped: $\Q$ and $\R\setminus\Q$ are both dense, and their intersection is
-empty.
+countably many thin sets cannot fill up an interval.
+
+In its first form: countably many conditions, each of which holds on a dense
+open set, hold simultaneously on a dense set. Finitely many dense open sets
+already have a dense open intersection (Steps~1 and 2, stopped after finitely
+many steps). The point of the theorem is that countably many still have a dense
+intersection, although this intersection need not be open.
+
+``Open'' cannot be dropped: $\Q$ and $\R\setminus\Q$ are both dense, and their
+intersection is empty.
 \end{intuition}
 
 \begin{corollary}[$\Q$ is not a countable intersection of open sets]
@@ -1373,11 +1699,14 @@ There are no open sets $O_n$ with $\Q=\bigcap_nO_n$.
 
 \begin{proof}
 Suppose there were such sets $O_n$. Each $O_n$ contains $\Q$, so
-$\cl{O_n}\supseteq\cl\Q=\R$: each $O_n$ is open and dense. List the rationals
-as $\Q=\{q_1,q_2,\dots\}$ (\cref{real-numbers:thm:Q-countable}) and put
-$U_n=\R\setminus\{q_n\}$. Each $U_n$ is open, as the complement of the closed
-set $\{q_n\}$, and dense, since every non-empty open interval contains points
-other than $q_n$. The family $O_1,U_1,O_2,U_2,\dots$ is a countable family of
+$\cl{O_n}\supseteq\cl\Q=\R$: each $O_n$ is open and dense.
+
+List the rationals as $\Q=\{q_1,q_2,\dots\}$
+(\cref{real-numbers:thm:Q-countable}) and put $U_n=\R\setminus\{q_n\}$. Each
+$U_n$ is open, as the complement of the closed set $\{q_n\}$, and dense, since
+every non-empty open interval contains points other than $q_n$.
+
+The family $O_1,U_1,O_2,U_2,\dots$ is a countable family of
 dense open sets, and its intersection is
 \[
   \bigcap_nO_n\cap\bigcap_nU_n=\Q\cap(\R\setminus\Q)=\emptyset.
@@ -1386,14 +1715,14 @@ By \cref{topology:thm:baire} this intersection is dense, in particular
 non-empty: a contradiction.
 \end{proof}
 
-This will show in \cref{ch:continuity} that no function is continuous at
-exactly the rational points.
+This will show in \cref{ch:continuity} that no function $f:\R\to\R$ is
+continuous at the rational points and at no others.
 
 \begin{mlthread}[Compact parameter sets]
 In optimisation one often restricts the parameters to a closed bounded set:
-weights clipped to $[-c,c]$, probabilities in a simplex, a learning rate
-searched over $[10^{-5},10^{-1}]$. One benefit is compactness; for several
-parameters too, the compact sets of $\R^d$ are the closed bounded ones, as
+weights clipped to $[-c,c]$, probabilities $p_1,\dots,p_d\ge0$ with sum $1$, a
+learning rate searched over $[10^{-5},10^{-1}]$. One benefit is compactness;
+for several parameters too, the compact sets of $\R^d$ are the closed bounded ones, as
 \topobook{} shows.
 
 On a non-empty compact set, a continuous loss attains its minimum
@@ -1473,7 +1802,9 @@ and $\R$. \hint{use \cref{topology:thm:connected}.}
 \begin{exercise}[Limit points form a closed set]
 \label{topology:exr:limit-points}
 Show that for every $A\subseteq\R$, the set $A'$ of limit points of $A$ is
-closed.
+closed. \hint{let $x$ be a limit point of $A'$; near $x$ there is a point
+$y\ne x$ of $A'$, and very near $y$ there is a point of $A$. Make sure that this
+last point is not $x$.}
 \end{exercise}
 
 \begin{exercise}[Operations on compact sets]
@@ -1486,7 +1817,7 @@ closed? \hint{try $\N$ and $\{-n+\frac1n:n\ge2\}$.}
 \begin{exercise}[Covers without finite subcovers]
 \label{topology:exr:covers}
 Give explicit open covers without finite subcovers of (a) $(0,1)$;
-(b) $\N$; (c) $\{\frac1n:n\in\N\}$.
+(b) $\N$; (c) $\{\frac1n:n\in\N\}$. \hint{in (c) all points are isolated.}
 \end{exercise}
 
 \begin{exercise}[Nearest points]
@@ -1494,8 +1825,8 @@ Give explicit open covers without finite subcovers of (a) $(0,1)$;
 Let $F\subseteq\R$ be closed and non-empty, and $x\in\R$. Show that there is
 $y\in F$
 with $\abs{x-y}=\inf\{\abs{x-z}:z\in F\}$. Show that this fails for some
-non-closed
-$F$.
+non-closed $F$. \hint{take points $z_n\in F$ whose distances to $x$ tend to the
+infimum.}
 \end{exercise}
 
 \begin{exercise}[Ternary expansions]
@@ -1503,7 +1834,10 @@ $F$.
 Show that $x\in[0,1]$ lies in the Cantor set if and only if
 $x=\sum_{k=1}^\infty t_k3^{-k}$ with all
 $t_k\in\{0,2\}$. Deduce that $\frac14\in C$, although
-$\frac14$ is not an endpoint of any interval of any $C_n$.
+$\frac14$ is not an endpoint of any interval of any $C_n$. \hint{compute the
+left endpoints of the intervals $J_n$ in the proof of
+\cref{topology:thm:cantor}(iii) from the address $\sigma$, with
+$t_k=2\sigma_k$; and $\frac14=\frac29+\frac2{81}+\frac2{729}+\cdots$.}
 \end{exercise}
 
 \begin{exercise}[{$C+C=[0,2]$}]
@@ -1519,10 +1853,12 @@ $\sum_{k=1}^\infty s_k3^{-k}$ with $s_k\in\{0,1,2\}$.}
 (b) Show that a countable union of nowhere dense sets can be dense.
 (c) Show that a closed set of total length zero in the sense of
 \cref{topology:thm:cantor}(v) (for every $\eps>0$ it is covered by finitely
-many intervals of total length $<\eps$) is nowhere dense.
+many intervals of total length $<\eps$) is nowhere dense. \hint{for (c) use
+\cref{topology:lem:covering}.}
 \end{exercise}
 
 \begin{exercise}[Irrationals are not a countable union of closed sets]
 \label{topology:exr:irrationals}
-Show that $\R\setminus\Q$ is not a countable union of closed sets.
+Show that $\R\setminus\Q$ is not a countable union of closed sets. \hint{take
+complements and use \cref{topology:cor:Q-not-G-delta}.}
 \end{exercise}

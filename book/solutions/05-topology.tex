@@ -3,43 +3,69 @@
 
 % ---------------------------------------------------------------------
 \solution{topology:exr:classify}
-(a) $[0,1)$ is not open (no interval around $0$ lies inside) and not closed
-($1$ is a limit point outside: every $\ball1\eps$ contains a point
-$1-\frac12\min(\eps,1)$ of $[0,1)$). Every $x\in[0,1]$ is a limit point: an
-interval $\ball x\eps$ contains infinitely many points of $[0,1)$. A point
-$x<0$ is not one, because $\ball x{\abs x}$ misses $[0,1)$, and neither is a
-point $x>1$, because $\ball x{x-1}$ misses $[0,1)$. So the set of limit points
+(a) \emph{Neither.} The set $[0,1)$ is not open: no interval around $0$ lies
+inside. It is not closed either: $1$ is a limit point outside the set, because
+every $\ball1\eps$ contains the point $1-\frac12\min(\eps,1)$ of $[0,1)$.
+
+\emph{Limit points and closure.} Every $x\in[0,1]$ is a limit point: for every
+$\eps>0$ the set $\ball x\eps\cap[0,1)$ is an interval of positive length, so
+it contains points other than $x$. A point $x<0$ is not a limit point, because
+$\ball x{\abs x}$ contains only negative numbers; a point $x>1$ is not one,
+because $\ball x{x-1}$ contains only numbers $>1$. So the set of limit points
 is $[0,1]$, and the closure is $[0,1)\cup[0,1]=[0,1]$.
 
-(b) $\Z$ is closed: its complement $\bigcup_n(n,n+1)$ is open. It is not open:
-every interval around $0$ contains numbers that are not integers. It
-has no limit points: $\ball x{1/2}$ contains at most one integer; if it contains
-an integer $m\ne x$, then the smaller interval $\ball x{\abs{x-m}}$ contains no
-integer other than possibly $x$. So $\cl\Z=\Z$.
+(b) \emph{Closed, not open.} $\Z$ is closed: its complement
+$\bigcup_{n\in\Z}(n,n+1)$ is open. It is not open: every interval around $0$
+contains numbers that are not integers.
 
-(c) $A=\{\frac1n:n\in\N\}\cup\{0\}$. The only limit point is $0$: every
-$\ball0\eps$ contains some $\frac1n\ne0$; for $x<0$ the ball
-$\ball x{\abs x}$ misses $A$, and for $x>1$ so does $\ball x{x-1}$; for $0<x\le1$,
-only finitely many points $\frac1n$ exceed $\frac x2$, so a small ball around $x$
-contains no point of $A$ other than possibly $x$. Hence $A$ is closed,
-$\cl A=A$; it is not open, since every interval around $0$ contains negative
-numbers.
+\emph{Limit points and closure.} There are no limit points. Let $x\in\R$. The
+interval $\ball x{1/2}$ has length $1$ and does not contain its ends, so it
+contains at most one integer. If it contains an integer $m\ne x$, then the
+smaller interval $\ball x{\abs{x-m}}$ does not contain $m$, hence contains no
+integer. If it does not, then $\ball x{1/2}$ contains no integer except
+possibly $x$. In both cases $x$ is not a limit point of $\Z$. So $\cl\Z=\Z$.
 
-(d) $A=\Q\cap[0,1]$. By density of $\Q$
-(Theorem~\ref*{book-real-numbers:thm:density}), every interval $\ball x\eps$
-with $x\in[0,1]$ contains a rational of $[0,1]$ other than $x$ (take one in
-$(x,x+\eps)\cap(0,1)$ if $x<1$, in $(1-\eps,1)\cap(0,1)$ if $x=1$); so every
-point of $[0,1]$ is a limit point. Points outside $[0,1]$ are not, as in (a).
-So the limit points and the closure are $[0,1]$. The set $A$ is not closed
-(the irrational $\frac1{\sqrt2}\in[0,1]$ is a limit point outside $A$) and
-not open (every interval around a point of $A$ contains irrationals).
+(c) \emph{Closed, not open.} Let $A=\{\frac1n:n\in\N\}\cup\{0\}$. We show that
+the only limit point of $A$ is $0$. The point $0$ is one: every $\ball0\eps$
+contains some $\frac1n\ne0$.
 
-(e) The union is $(0,1)\setminus\{\frac1n:n\ge2\}$. It is open (a union of open
-intervals) and not closed ($0$ is a limit point outside). Every point
-$x\in[0,1]$ is a limit point: each $\ball x\eps$ contains an interval of
-positive length inside $(0,1)$, hence infinitely many points of $(0,1)$ that
-are not of the form $\frac1n$. Points outside $[0,1]$ are not limit points,
-as in (a). So the limit points and the closure are $[0,1]$.
+For $x<0$ the interval $\ball x{\abs x}$ contains no point of $A$, and for
+$x>1$ neither does $\ball x{x-1}$.
+
+Let $0<x\le1$. Only finitely many points $\frac1n$ are greater than $\frac x2$
+(those with $n<\frac2x$). Let $\eps$ be the smallest of the number $\frac x2$
+and of the distances $\abs{x-\frac1n}$ for these $n$ with $\frac1n\ne x$. Then
+$\eps>0$. All points of $\ball x\eps$ are greater than $x-\eps\ge\frac x2$, and
+$\ball x\eps$ contains none of the points $\frac1n>\frac x2$ other than
+possibly $x$. So $x$ is not a limit point of $A$.
+
+Hence $A$ contains its only limit point: $A$ is closed and $\cl A=A$. It is not
+open, since every interval around $0$ contains negative numbers.
+
+(d) \emph{Neither.} Let $A=\Q\cap[0,1]$. Every point $x$ of $[0,1]$ is a limit
+point of $A$: by density of $\Q$
+(Theorem~\ref*{book-real-numbers:thm:density}) there is a rational number in
+the interval $(x,x+\eps)\cap(0,1)$ if $x<1$, and in $(1-\eps,1)\cap(0,1)$ if
+$x=1$; it lies in $\ball x\eps\cap A$ and differs from $x$. Points outside
+$[0,1]$ are not limit points, by the intervals used in (a). So the set of limit
+points is $[0,1]$, and the closure is $[0,1]$.
+
+The set $A$ is not closed: the irrational number $\frac1{\sqrt2}\in[0,1]$ is a
+limit point outside $A$. It is not open: every interval around a point of $A$
+contains irrational numbers.
+
+(e) \emph{Open, not closed.} The union is
+$E=(0,1)\setminus\{\frac1n:n\ge2\}$. It is open, as a union of open intervals.
+It is not closed: $0$ is a limit point outside $E$, as we show now.
+
+\emph{Limit points and closure.} Every point $x\in[0,1]$ is a limit point: for
+every $\eps>0$ the set $\ball x\eps\cap(0,1)$ is an interval of positive length.
+It contains a smaller open interval without the point $x$, and this one contains
+an irrational number (Theorem~\ref*{book-real-numbers:thm:density}), which is
+different from all the numbers $\frac1n$ and so lies in $E$. Points outside
+$[0,1]$ are
+not limit points, by the intervals used in (a). So the set of limit points is
+$[0,1]$, and the closure is $[0,1]$.
 
 % ---------------------------------------------------------------------
 \solution{topology:exr:infinite}
@@ -56,38 +82,62 @@ open and not closed ($0$ is a limit point outside).
 
 % ---------------------------------------------------------------------
 \solution{topology:exr:interior}
-(a) \emph{Open.} If $\ball x\eps\subseteq A$, then every $y\in\ball x\eps$ has
-$\ball y\delta\subseteq\ball x\eps\subseteq A$ with $\delta=\eps-\abs{y-x}$, so $y\in\interior A$; thus
-$\ball x\eps\subseteq\interior A$. \emph{Largest.} If $O\subseteq A$ is open, each $x\in O$ has a ball
-inside $O\subseteq A$, so $x\in\interior A$. \emph{Complement.} $x\notin\interior A$ iff no
-$\ball x\eps$ lies in $A$, iff every $\ball x\eps$ meets $\R\setminus A$, iff
-$x\in\cl{\R\setminus A}$ (Proposition~\ref*{book-topology:prop:closure}).
+(a) \emph{The interior is open.} Let $x\in\interior A$, say
+$\ball x\eps\subseteq A$. Every $y\in\ball x\eps$ satisfies
+$\ball y\delta\subseteq\ball x\eps\subseteq A$ with $\delta=\eps-\abs{y-x}>0$,
+since $\abs{z-y}<\delta$ gives $\abs{z-x}\le\abs{z-y}+\abs{y-x}<\eps$. So
+$y\in\interior A$; thus $\ball x\eps\subseteq\interior A$.
 
-(b) $\cl A\cup\cl B$ is closed and contains $A\cup B$, so it contains
-$\cl{A\cup B}$ (the smallest such). Conversely $\cl A\subseteq\cl{A\cup B}$, because
-$\cl{A\cup B}$ is a closed set containing $A$; likewise for $B$. So
-$\cl{A\cup B}=\cl A\cup\cl B$. Similarly, $\cl A\cap\cl B$ is closed and contains
-$A\cap B$, so $\cl{A\cap B}\subseteq\cl A\cap\cl B$. For $A=\Q$ and $B=\R\setminus\Q$ the left side is
-$\emptyset$ and the right side is $\R$.
+\emph{It is the largest open subset.} First, $\interior A\subseteq A$, because
+$x\in\ball x\eps$. Let $O\subseteq A$ be open. Each $x\in O$ has some
+$\ball x\eps\subseteq O\subseteq A$, so $x\in\interior A$. Hence
+$O\subseteq\interior A$.
+
+\emph{The complement.} The following statements about $x$ are equivalent:
+\begin{itemize}
+  \item $x\notin\interior A$;
+  \item no $\ball x\eps$, $\eps>0$, is contained in $A$;
+  \item every $\ball x\eps$, $\eps>0$, meets $\R\setminus A$;
+  \item $x\in\cl{\R\setminus A}$
+        (Proposition~\ref*{book-topology:prop:closure}).
+\end{itemize}
+So $\R\setminus\interior A=\cl{\R\setminus A}$.
+
+(b) \emph{Unions.} The set $\cl A\cup\cl B$ is closed and contains $A\cup B$;
+so it contains the smallest closed set containing $A\cup B$, which is
+$\cl{A\cup B}$. Conversely, $A\subseteq A\cup B$ and $B\subseteq A\cup B$ give
+$\cl A\subseteq\cl{A\cup B}$ and $\cl B\subseteq\cl{A\cup B}$
+(Corollary~\ref*{book-topology:cor:closure}(ii)). So
+$\cl{A\cup B}=\cl A\cup\cl B$.
+
+\emph{Intersections.} The set $\cl A\cap\cl B$ is closed and contains
+$A\cap B$; so it contains $\cl{A\cap B}$. For $A=\Q$ and $B=\R\setminus\Q$ the
+inclusion is strict: $\cl{A\cap B}=\cl\emptyset=\emptyset$, whereas
+$\cl A\cap\cl B=\R\cap\R=\R$.
 
 % ---------------------------------------------------------------------
 \solution{topology:exr:clopen}
-Let $E$ be open and closed, with $E\ne\emptyset$ and $E\ne\R$. Put $A=E$ and $B=\R\setminus E$.
-Both are closed (the second because $E$ is open), so $\cl A\cap B=A\cap B=\emptyset$ and
-$A\cap\cl B=\emptyset$. Both are non-empty, so $\R=A\cup B$ is disconnected. But $\R$ is
-an interval, hence connected by Theorem~\ref*{book-topology:thm:connected}:
+Suppose that $E$ is open and closed, with $E\ne\emptyset$ and $E\ne\R$. Put
+$A=E$ and $B=\R\setminus E$. Both are closed (the second because $E$ is open),
+so $\cl A\cap B=A\cap B=\emptyset$ and $A\cap\cl B=A\cap B=\emptyset$. Both are
+non-empty, so $\R=A\cup B$ is disconnected. But $\R$ is an interval, hence
+connected by Theorem~\ref*{book-topology:thm:connected}:
 a contradiction.
 
 % ---------------------------------------------------------------------
 \solution{topology:exr:limit-points}
 Let $x$ be a limit point of $A'$; we show $x\in A'$. Let $\eps>0$.
 
-\emph{Step 1.} Some $y\in A'$ with $y\ne x$ lies in $\ball x\eps$. Put
-$\delta=\min(\abs{y-x},\ \eps-\abs{y-x})>0$. Then $\ball y\delta\subseteq\ball x\eps$, and
-$x\notin\ball y\delta$.
+\emph{Step 1: a limit point $y$ of $A$ close to $x$.} As $x$ is a limit point of
+$A'$, some $y\in A'$ with $y\ne x$ lies in $\ball x\eps$. Put
+$\delta=\min(\abs{y-x},\ \eps-\abs{y-x})>0$. If $\abs{z-y}<\delta$, then
+$\abs{z-x}\le\abs{z-y}+\abs{y-x}<\eps$; so $\ball y\delta\subseteq\ball x\eps$.
+And $x\notin\ball y\delta$, because $\abs{x-y}\ge\delta$.
 
-\emph{Step 2.} Since $y$ is a limit point of $A$, $\ball y\delta$ contains a point
-$a\in A$. Then $a\in\ball x\eps$ and $a\ne x$. As $\eps$ was arbitrary, $x\in A'$.
+\emph{Step 2: a point of $A$ close to $y$.} Since $y$ is a limit point of $A$,
+$\ball y\delta$ contains a point $a\in A$. By Step~1, $a\in\ball x\eps$ and
+$a\ne x$. As $\eps$ was arbitrary, $x$ is a limit point of $A$, that is,
+$x\in A'$.
 
 % ---------------------------------------------------------------------
 \solution{topology:exr:compact-ops}
@@ -107,27 +157,40 @@ $z_{n_{k_j}}=x_{n_{k_j}}+y_{n_{k_j}}\to x+y\in K+L$
 (Theorem~\ref*{book-sequences:thm:algebra}). Every sequence in $K+L$ has a
 subsequence converging to a point of $K+L$: the set $K+L$ is compact.
 
-\emph{Closed sets.} Let $F=\N$ and $G=\{-n+\frac1n:n\ge2\}$. In $F$, and also in
-$G$, two different points are at distance at least $1$: for $G$ and $n<m$,
-$(-n+\frac1n)-(-m+\frac1m)=(m-n)+(\frac1n-\frac1m)>1$. So neither set has a
-limit point, as for $\Z$ in Exercise~\ref*{book-topology:exr:classify}(b), and
-both are closed. But $F+G\ni n+(-n+\frac1n)=\frac1n\to0$, and $0\notin F+G$:
-$m-n+\frac1n=0$
-would make $\frac1n$ an integer with $n\ge2$. So $F+G$ is not closed.
+\emph{Closed sets.} No: the sum of two closed sets need not be closed. Let
+$F=\N$ and $G=\{-n+\frac1n:n\ge2\}$.
+
+In $F$, and also in $G$, two different points are at distance at least $1$: for
+$2\le n<m$,
+\[
+  \Bigl(-n+\frac1n\Bigr)-\Bigl(-m+\frac1m\Bigr)
+  =(m-n)+\Bigl(\frac1n-\frac1m\Bigr)>1 .
+\]
+So neither set has a limit point: an interval $\ball x{1/2}$ contains at most
+one point of the set, and one concludes as for $\Z$ in
+Exercise~\ref*{book-topology:exr:classify}(b). Hence both sets are closed.
+
+The numbers $n+(-n+\frac1n)=\frac1n$, $n\ge2$, are in $F+G$, and they tend to
+$0$. But $0\notin F+G$: if $m+(-n+\frac1n)=0$ with $m\in\N$ and $n\ge2$, then
+$\frac1n=n-m$ would be an integer, whereas $0<\frac1n<1$. So
+$F+G$ is not closed.
 
 % ---------------------------------------------------------------------
 \solution{topology:exr:covers}
-(a) $O_n=(\frac1n,1)$, $n\ge2$: they cover $(0,1)$, and a finite subfamily has union
-$(\frac1N,1)$ for its largest $N$, which misses $\frac1{2N}$.
+(a) Let $O_n=(\frac1n,1)$, $n\ge2$. They cover $(0,1)$: a point $x\in(0,1)$ is
+in $O_n$ as soon as $\frac1n<x$. A finite subfamily has the union
+$(\frac1N,1)$, where $N$ is its largest index, and this union does not contain
+the point $\frac1{2N}$ of $(0,1)$.
 
-(b) $O_n=(n-\frac12,n+\frac12)$, $n\in\N$: each contains exactly one natural
-number, so a finite subfamily covers only finitely many.
+(b) Let $O_n=(n-\frac12,n+\frac12)$, $n\in\N$. Each $O_n$ contains exactly one
+natural number, namely $n$; so a finite subfamily contains only finitely many
+natural numbers.
 
-(c) $O_n=\ball{\frac1n}{\delta_n}$ with $\delta_n=\frac1{2n(n+1)}$. The neighbours of $\frac1n$ in
-the set are at distance $\frac1{n(n+1)}$ and (for $n\ge2$) $\frac1{n(n-1)}$,
-both larger than $\delta_n$, so
-$O_n$ contains only the point $\frac1n$ of the set. A finite subfamily covers
-finitely many points.
+(c) Let $O_n=\ball{\frac1n}{\delta_n}$ with $\delta_n=\frac1{2n(n+1)}$. The
+neighbours of $\frac1n$ in the set are at the distances $\frac1{n(n+1)}$ and
+(for $n\ge2$) $\frac1{n(n-1)}$, both larger than $\delta_n$; so $O_n$ contains
+only the point $\frac1n$ of the set. A finite subfamily contains only finitely
+many of the points $\frac1n$.
 
 % ---------------------------------------------------------------------
 \solution{topology:exr:nearest}
@@ -136,42 +199,77 @@ Let $d=\inf\{\abs{x-z}:z\in F\}$.
 \emph{Step 1: a minimising sequence.} For each $n$ choose $z_n\in F$ with
 $\abs{x-z_n}<d+\frac1n$. Then $\abs{z_n}<\abs x+d+1$, so $(z_n)$ is bounded.
 
-\emph{Step 2: a limit in $F$.} By Bolzano--Weierstrass, $z_{n_k}\to y$, and $y\in F$
-because $F$ is closed.
+\emph{Step 2: a limit in $F$.} By the Bolzano--Weierstrass theorem
+(Theorem~\ref*{book-sequences:thm:bw}) some subsequence $(z_{n_k})$ converges;
+let $y$ be its limit. Then $y\in F$, because $F$ is closed
+(Proposition~\ref*{book-topology:prop:limit-point}).
 
-\emph{Step 3: the distance.} $d\le\abs{x-z_{n_k}}<d+\frac1{n_k}$, so
-$\abs{x-z_{n_k}}\to d$; also $\abs{x-z_{n_k}}\to\abs{x-y}$
-(Exercise~\ref*{book-sequences:exr:abs-sqrt}). So $\abs{x-y}=d$.
+\emph{Step 3: the distance.} We have
+\[
+  d\le\abs{x-z_{n_k}}<d+\frac1{n_k}\qquad\text{and}\qquad\frac1{n_k}\to0,
+\]
+so $\abs{x-z_{n_k}}\to d$ (Theorem~\ref*{book-sequences:thm:squeeze}). On the
+other hand $x-z_{n_k}\to x-y$, so $\abs{x-z_{n_k}}\to\abs{x-y}$
+(Exercise~\ref*{book-sequences:exr:abs-sqrt}). Limits are unique; hence
+$\abs{x-y}=d$.
 
-\emph{Failure.} For $F=(0,1)$ and $x=0$, the infimum is $0$, but no point of $F$
-is at distance $0$ from $x$.
+\emph{Failure.} Let $F=(0,1)$ and $x=0$. The infimum of the distances $z$,
+$z\in(0,1)$, is $0$, but no point of $F$ is at distance $0$ from $x$.
 
 % ---------------------------------------------------------------------
 \solution{topology:exr:ternary}
-\emph{Step 1: the intervals of $C_n$.} Let $J_0\supseteq J_1\supseteq\cdots$ be as in the proof of
-Theorem~\ref*{book-topology:thm:cantor}(iii), with address $\sigma$, and put
-$t_k=2\sigma_k$. We claim $J_n=[a_n,a_n+3^{-n}]$ with $a_n=\sum_{k\le n}t_k3^{-k}$. This
-holds for $n=0$. If it holds for $n$, then $C_{n+1}\cap J_n$ consists of the outer
-thirds of $J_n$ (Lemma~\ref*{book-topology:lem:cantor-stages}), namely $[a_n,a_n+3^{-n-1}]$ ($t_{n+1}=0$) and
-$[a_n+2\cdot3^{-n-1},a_n+3^{-n}]$ ($t_{n+1}=2$); in both cases the left endpoint is
-$a_{n+1}$.
+The path: the address of a point of $C$, multiplied by $2$, gives its ternary
+digits.
 
-\emph{Step 2: points of $C$.} Let $x\in C$. For each $n$, $x$ lies in exactly one
-interval of $C_n$ (they are disjoint), and these intervals are nested, so
-they are $J_n$ for some address $\sigma$. Then $a_n\le x\le a_n+3^{-n}$, so
-$x=\lim a_n=\sum_{k=1}^\infty t_k3^{-k}$ with $t_k\in\{0,2\}$.
+\emph{Step 1: the intervals of $C_n$.} Let $\sigma=(\sigma_1,\sigma_2,\dots)$
+be a sequence of $0$s and $1$s, and let $J_0\supseteq J_1\supseteq\cdots$ be the
+intervals with address $\sigma$ of the proof of
+Theorem~\ref*{book-topology:thm:cantor}(iii): $J_0=[0,1]$, and $J_n$ is the left
+outer third of $J_{n-1}$ if $\sigma_n=0$, the right one if $\sigma_n=1$. Put
+$t_k=2\sigma_k\in\{0,2\}$. We claim that
+\[
+  J_n=[a_n,a_n+3^{-n}]\qquad\text{with}\qquad a_n=\sum_{k=1}^nt_k3^{-k}.
+\]
+For $n=0$ this holds, with $a_0=0$ (an empty sum). Suppose it holds for $n$. The
+outer thirds of $J_n$ are
+\[
+  [a_n,\,a_n+3^{-n-1}]\qquad\text{and}\qquad
+  [a_n+2\cdot3^{-n-1},\,a_n+3^{-n}].
+\]
+The first one is $J_{n+1}$ if $t_{n+1}=0$, the second one if $t_{n+1}=2$. In
+both cases the left endpoint is $a_n+t_{n+1}3^{-(n+1)}=a_{n+1}$, and the length
+is $3^{-(n+1)}$. So the claim holds for $n+1$.
 
-\emph{Step 3: the converse.} Let $x=\sum_{k=1}^\infty t_k3^{-k}$
-with $t_k\in\{0,2\}$, and define
-$\sigma_k=\frac{t_k}2$. The tail satisfies
-$0\le\sum_{k=n+1}^\infty t_k3^{-k}\le2\sum_{k=n+1}^\infty3^{-k}=3^{-n}$,
-so $x\in[a_n,a_n+3^{-n}]=J_n\subseteq C_n$ for all $n$, and $x\in C$.
+\emph{Step 2: points of $C$.} Let $x\in C$. For each $n$, $x$ lies in exactly
+one interval of $C_n$, because these intervals are pairwise disjoint
+(Lemma~\ref*{book-topology:lem:cantor-stages}). The interval of $C_{n+1}$ that
+contains $x$ is an outer third of an interval of $C_n$ containing $x$, that is,
+of the interval of $C_n$ chosen before. So these intervals are the $J_n$ of some
+address $\sigma$. By Step~1, $a_n\le x\le a_n+3^{-n}$ for every $n$; so
+$a_n\to x$, that is, $x=\sum_{k=1}^\infty t_k3^{-k}$ with
+all $t_k\in\{0,2\}$.
 
-\emph{Step 4: $\frac14$.}
-$\sum_{j=1}^\infty2\cdot3^{-2j}=2\cdot\frac{1/9}{1-1/9}=\frac14$, with digits
-$0,2,0,2,\dots$; so $\frac14\in C$. The endpoints of intervals of $C_n$ have the form
-$\frac m{3^n}$ (Step~1), and $\frac14=\frac m{3^n}$ would give $3^n=4m$, which is
-impossible since $3^n$ is odd.
+\emph{Step 3: the converse.} Let $x=\sum_{k=1}^\infty t_k3^{-k}$ with
+$t_k\in\{0,2\}$. Take the address $\sigma_k=\frac{t_k}2$, with its intervals
+$J_n$. For every $n$,
+\[
+  0\le x-a_n=\sum_{k=n+1}^\infty t_k3^{-k}\le2\sum_{k=n+1}^\infty3^{-k}
+  =2\cdot\frac{3^{-(n+1)}}{1-\frac13}=3^{-n} .
+\]
+So $x\in[a_n,a_n+3^{-n}]=J_n\subseteq C_n$ for all $n$, and $x\in C$.
+
+\emph{Step 4: $\frac14\in C$.} The series with the digits $0,2,0,2,\dots$ has
+the sum
+\[
+  \sum_{j=1}^\infty2\cdot3^{-2j}=2\sum_{j=1}^\infty\Bigl(\frac19\Bigr)^j
+  =2\cdot\frac{1/9}{1-1/9}=\frac14 ;
+\]
+so $\frac14\in C$ by Step~3.
+
+\emph{Step 5: $\frac14$ is not an endpoint.} By Step~1 the endpoints of the
+intervals of $C_n$ are $a_n$ and $a_n+3^{-n}$, which have the form
+$\frac m{3^n}$ with an integer $m$. If $\frac14=\frac m{3^n}$, then $3^n=4m$,
+which is impossible since $3^n$ is odd.
 
 % ---------------------------------------------------------------------
 \solution{topology:exr:cantor-sum}
@@ -193,33 +291,36 @@ $x+y=\sum_{k=1}^\infty(t_k+u_k)3^{-k}=2\sum_{k=1}^\infty s_k3^{-k}=z$.
 
 % ---------------------------------------------------------------------
 \solution{topology:exr:nowhere-dense}
-(a) Let $A,B$ be nowhere dense and suppose an open interval $J$ lies in
-$\cl{A\cup B}=\cl A\cup\cl B$ (Exercise~\ref*{book-topology:exr:interior}), with
-$J\ne\emptyset$. As
-$J\not\subseteq\cl A$, the set $J\setminus\cl A$ is open and non-empty, so it contains an open
-interval $J'$; and $J'\subseteq\cl B$, a contradiction. Induction gives finite unions.
+(a) \emph{Two sets.} Let $A,B$ be nowhere dense, and suppose that some non-empty
+open interval $J$ lies in $\cl{A\cup B}=\cl A\cup\cl B$
+(Exercise~\ref*{book-topology:exr:interior}). As $A$ is nowhere dense,
+$J\not\subseteq\cl A$. So the set $J\setminus\cl A=J\cap(\R\setminus\cl A)$ is
+non-empty, and it is open; hence it contains a non-empty open interval $J'$.
+Since $J'\subseteq\cl A\cup\cl B$ and $J'\cap\cl A=\emptyset$, we get
+$J'\subseteq\cl B$, which contradicts the hypothesis that $B$ is nowhere dense.
 
-(b) Each singleton $\{q\}$ is closed and contains no non-empty open interval, so
-it is nowhere dense; and with an enumeration $q_1,q_2,\dots$ of $\Q$, the union
-$\bigcup_n\{q_n\}=\Q$ is dense.
+\emph{Finitely many sets.} By induction: if $A_1\cup\dots\cup A_n$ and
+$A_{n+1}$ are nowhere dense, so is their union, by the case of two sets.
 
-(c) \emph{Step 1: a covering lemma.} If
-$[a,b]\subseteq[c_1,d_1]\cup\dots\cup[c_m,d_m]$ with $a\le b$, then
-$\sum(d_j-c_j)\ge b-a$. By induction on $m$: some $[c_j,d_j]$ contains $b$.
-For $m=1$, $[c_1,d_1]$ also contains $a$, so $c_1\le a$ and
-$d_1-c_1\ge b-a$. If $c_j\le a$, then $d_j-c_j\ge b-a$. Otherwise
-$[a,c_j)$ is covered by the other $m-1$ intervals, whose union is closed, so
-it also covers $[a,c_j]$; by induction their lengths add up to at least
-$c_j-a$, and the total is at least $(c_j-a)+(b-c_j)=b-a$.
+(b) Each one-point set $\{q\}$ is closed and contains no non-empty open
+interval, so it is nowhere dense. With an enumeration $q_1,q_2,\dots$ of $\Q$,
+the union $\bigcup_n\{q_n\}=\Q$ is dense.
 
-\emph{Step 2: conclude.} Let $F$ be closed and coverable by finitely many
-intervals of arbitrarily small total length. If $F$ contained an open interval
-$(a,b)$, it would contain $[a,b]$ ($F$ is closed); covering $F$ with total length
-$<b-a$ (closing the intervals does not change their lengths) contradicts
-Step~1.
+(c) Let $F$ be a closed set of total length zero, and suppose that $F$ is not
+nowhere dense. Then $\cl F=F$ contains a non-empty open interval, hence an
+interval $[a,b]$ with $a<b$. Take $\eps=b-a$. By hypothesis $F$, and so $[a,b]$,
+is covered by finitely many intervals of total length $<b-a$. But the lengths of
+finitely many intervals that cover $[a,b]$ add up to at least $b-a$
+(Lemma~\ref*{book-topology:lem:covering}): a contradiction. Hence $F$ is nowhere
+dense.
 
 % ---------------------------------------------------------------------
 \solution{topology:exr:irrationals}
-If $\R\setminus\Q=\bigcup_nF_n$ with $F_n$ closed, then $\Q=\bigcap_n(\R\setminus F_n)$ would be a
-countable intersection of open sets, contradicting
+Suppose that $\R\setminus\Q=\bigcup_nF_n$ with closed sets $F_n$. Taking
+complements (De Morgan's laws),
+\[
+  \Q=\R\setminus\bigcup_nF_n=\bigcap_n(\R\setminus F_n),
+\]
+and each $\R\setminus F_n$ is open. So $\Q$ would be a countable intersection of
+open sets, which contradicts
 Corollary~\ref*{book-topology:cor:Q-not-G-delta}.
