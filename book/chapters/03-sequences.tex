@@ -213,8 +213,8 @@ $x_n\to0$ if and only if $\abs{x_n}\to0$.
 constant $C>0$, independent of $\eps$ and of $n$, such that for every
 $\eps>0$ there is $N$ with $\abs{x_n-x}<C\eps$ for all $n\ge N$. Then
 $x_n\to x$. To see this, let $\eps>0$ and apply the hypothesis to
-$\eps'=\frac\eps C>0$: it gives $N$ with $\abs{x_n-x}<C\eps'=\eps$ for all
-$n\ge N$.
+the positive number $\eta=\frac\eps C$ in place of $\eps$: it gives $N$ with
+$\abs{x_n-x}<C\eta=\eps$ for all $n\ge N$.
 
 \emph{The negation.} Exchanging the quantifiers (\cref{sets:sec:logic}),
 ``$(x_n)$ does not converge to $x$'' means: there is $\eps>0$ such that for
@@ -492,7 +492,7 @@ In (iv) the sign matters: for
 $z_n=\frac{(-1)^n}n\to0$, $\frac1{z_n}=(-1)^nn$ tends neither to $\infty$
 nor to $-\infty$.
 
-\needspace{10\baselineskip}
+\Needspace{10\baselineskip}
 \begin{theorem}[Order limit theorem]
 \label{sequences:thm:order}
 Let $x_n\to x$ and $y_n\to y$.
@@ -571,7 +571,7 @@ The next limits occur throughout the book. In their proofs a number larger
 than $1$, or at least $1$, is written $1+h$, and a power $(1+h)^n$ is bounded
 below by one or two terms of its expansion.
 
-\needspace{10\baselineskip}
+\Needspace{10\baselineskip}
 \begin{proposition}[Some standard limits]
 \label{sequences:prop:standard}
 \begin{enumerate}
@@ -716,8 +716,7 @@ $\tau_m=\frac{y_1+\dots+y_m}m$ tend to $\ell$. The sum telescopes:
   y_1+\dots+y_m=(x_2-x_1)+(x_3-x_2)+\dots+(x_{m+1}-x_m)=x_{m+1}-x_1 .
 \]
 For $m=n-1$ with $n\ge2$ this gives $\tau_{n-1}=\frac{x_n-x_1}{n-1}$, and
-$\tau_{n-1}\to\ell$ as $n\to\infty$ (\emph{Shift of index},
-p.~\pageref{sequences:par:shift}). Therefore, by
+$\tau_{n-1}\to\ell$ as $n\to\infty$ (\cref{sequences:prop:shift}). Therefore, by
 \cref{sequences:thm:algebra},
 \[
   \frac{x_n}n=\frac{x_n-x_1}{n-1}\cdot\frac{n-1}n+\frac{x_1}n
@@ -770,7 +769,7 @@ Let $(x_n)$ be a sequence.
 \end{enumerate}
 \end{theorem}
 
-\needspace{17\baselineskip}
+\Needspace{17\baselineskip}
 \Cref{sequences:fig:monotone} shows why the theorem holds.
 
 \begin{figure}[H]
@@ -788,7 +787,7 @@ Let $(x_n)$ be a sequence.
 \end{axis}
 \end{tikzpicture}
 \caption{The monotone convergence theorem: once one term $x_N$ passes
-$s-\eps$, all later terms lie between $s-\eps$ and $s=\sup x_n$.}
+$s-\eps$, all later terms lie between $s-\eps$ and $s=\sup_nx_n$.}
 \label{sequences:fig:monotone}
 \end{figure}
 
@@ -853,7 +852,7 @@ and bounded below by $0$, so it converges to some $L\ge0$
 \cref{sequences:thm:order} gives $L^2\ge2$; hence $L\ne0$, and $L>0$.
 
 \emph{Step 4: identify $L$.} The sequence $(x_{n+1})$ has the same limit $L$
-as $(x_n)$ (\emph{Shift of index}, p.~\pageref{sequences:par:shift}). Letting
+as $(x_n)$ (\cref{sequences:prop:shift}). Letting
 $n\to\infty$ on both sides of the recursion, with
 \cref{sequences:thm:algebra} (the quotient $\frac2{x_n}$ is allowed since
 $L\ne0$), gives
@@ -880,7 +879,7 @@ and with $\sqrt2=1.4142135\ldots$,
 \end{align*}
 \end{example}
 
-\needspace{20\baselineskip}
+\Needspace{20\baselineskip}
 The recursion has a geometric meaning (\cref{sequences:fig:newton}), stated
 here with the tangents of school calculus (\cref{ch:derivative}); no proof
 of this chapter uses it. The number $\sqrt2$ is where the parabola
@@ -1025,12 +1024,12 @@ $\ell=\sup_na_n$.
 
 By Step~1 and since $(a_n)$ increases, $b_n\ge a_n\ge a_1$. The decreasing
 sequence $(b_n)$ is bounded below by $a_1$; hence, by the same theorem, it
-converges to $\ell'=\inf_nb_n$.
+converges to $m=\inf_nb_n$.
 
 \emph{Step 3: same limit.} By \cref{sequences:thm:algebra},
-$\ell'-\ell=\lim(b_n-a_n)=0$. Finally, for every $n$,
+$m-\ell=\lim(b_n-a_n)=0$. Finally, for every $n$,
 \[
-  a_n\le\sup_ka_k=\ell=\ell'=\inf_kb_k\le b_n .\qedhere
+  a_n\le\sup_ka_k=\ell=m=\inf_kb_k\le b_n .\qedhere
 \]
 \end{proof}
 
@@ -1063,10 +1062,11 @@ The first brackets $[a_n,b_n]$ are
 \Cref{series:prop:e} shows that $\ell=e$. The bracket is very tight: with
 $n=10$ it already gives $e$ to seven decimal places, since
 $b_{10}-a_{10}=\frac1{10\cdot10!}<3\cdot10^{-8}$. The strict
-inequalities are the key to the irrationality of $e$ (\cref{series:thm:e-irrational}).
+inequalities are the key to the irrationality of $e$
+(\cref{series:thm:e-irrational}).
 \end{example}
 
-\needspace{14\baselineskip}
+\Needspace{14\baselineskip}
 \Cref{sequences:fig:adjacent} shows the first terms of the two sequences.
 
 \begin{figure}[H]
@@ -1150,8 +1150,8 @@ increase, and $x_2=f(x_1)\ge f(x_3)=x_4$, so the even terms decrease. If
 $x_1\ge x_3$, the odd terms decrease, and $x_2=f(x_1)\le f(x_3)=x_4$, so the
 even terms increase.
 
-(iii) The sequence $(x_{n+1})$ also tends to $\ell$ (\emph{Shift of index},
-p.~\pageref{sequences:par:shift}). On the other hand,
+(iii) The sequence $(x_{n+1})$ also tends to $\ell$
+(\cref{sequences:prop:shift}). On the other hand,
 $x_{n+1}=f(x_n)\to f(\ell)$, by the hypothesis applied to $y_n=x_n$. Limits
 are unique (\cref{sequences:prop:unique}); therefore $f(\ell)=\ell$.
 \end{proof}
@@ -1167,7 +1167,7 @@ monotone (both are constant).
 \end{pitfall}
 
 % the example starts with room for its first cases
-\needspace{14\baselineskip}
+\Needspace{14\baselineskip}
 \begin{example}[A recursive sequence with two fixed points]
 \label{sequences:ex:recursive}
 Let $f(x)=\frac{x^2+2}3$, $x_1\ge0$ and $x_{n+1}=f(x_n)$. How does the
@@ -1207,7 +1207,7 @@ The fixed point $1$ attracts the sequences that start near $1$; the fixed
 point $2$ repels those that start near $2$, but not at $2$.
 \end{example}
 
-\needspace{22\baselineskip}
+\Needspace{22\baselineskip}
 \Cref{sequences:fig:recursive} shows one starting point below $1$ and one
 between $1$ and $2$.
 
@@ -1216,14 +1216,14 @@ between $1$ and $2$.
 \begin{tikzpicture}
 \begin{axis}[width=7.4cm,height=6.9cm,xmin=0,xmax=2.3,ymin=0,ymax=2.3,
   axis lines=left,xlabel={$x$},
-  xtick={0.1,1,1.8,2},xticklabels={$x_1$,$1$,$x_1'$,$2$},ytick={1,2},
+  xtick={0.1,1,1.8,2},xticklabels={$x_1$,$1$,$y_1$,$2$},ytick={1,2},
   legend style={at={(1.08,0.5)},anchor=west,font=\small},
   legend cell align=left]
   \addplot[thick,domain=0:2.3,samples=60] {(x^2+2)/3};
   \addplot[gray,domain=0:2.3] {x};
   \addplot[blue!70!black,semithick] table {figures/sequences-cobweb-down.dat};
   \addplot[red!70!black,semithick] table {figures/sequences-cobweb-up.dat};
-  \legend{$y=f(x)$,$y=x$,from $x_1'=1.8$,from $x_1=0.1$}
+  \legend{$y=f(x)$,$y=x$,from $y_1=1.8$,from $x_1=0.1$}
   \draw[blue!70!black,dashed] (axis cs:1.8,0) -- (axis cs:1.8,1.8);
   \draw[red!70!black,dashed] (axis cs:0.1,0) -- (axis cs:0.1,0.1);
   \fill (axis cs:1,1) circle (2pt);
@@ -1233,7 +1233,8 @@ between $1$ and $2$.
 \caption{The staircases of \cref{sequences:ex:recursive}, for
 $f(x)=\frac{x^2+2}3$: from $x_n$ on the diagonal, go vertically to the graph
 to read $x_{n+1}=f(x_n)$, then horizontally back to the diagonal. Ten steps
-are drawn from $x_1=0.1$ (red) and from $x_1'=1.8$ (blue): both staircases
+are drawn from $x_1=0.1$ (red) and, for the sequence $(y_n)$ with
+$y_{n+1}=f(y_n)$, from $y_1=1.8$ (blue): both staircases
 move towards the fixed point $1$; the blue one, which starts near the fixed
 point $2$, moves away from $2$. (Data:
 \texttt{tools/sequences\_data.py}.)}
@@ -1356,7 +1357,7 @@ Let $n_{k+1}$ be the least index $n>n_k$ with $x_n\in I_{k+1}$; there is one,
 since infinitely many indices are available. (These rules make every choice
 definite: no axiom of choice is used.)
 
-\needspace{17\baselineskip}
+\Needspace{17\baselineskip}
 
 \emph{Step 3: nest.} The intervals $I_1\supseteq I_2\supseteq\cdots$ are closed
 and nested, so by the nested interval property (\cref{real-numbers:thm:nested})
@@ -1805,7 +1806,7 @@ $\abs{x_{n_k}-x}<\frac\eps2$. For $n\ge N$,
 \]
 \end{proof}
 
-\needspace{14\baselineskip}
+\Needspace{14\baselineskip}
 \begin{keyidea}
 Completeness of $\R$ has five faces:
 \begin{itemize}

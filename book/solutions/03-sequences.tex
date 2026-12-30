@@ -274,7 +274,7 @@ $a_1$ is not an upper bound of $S$.
 bound), let $m=\frac{a_k+b_k}2$. If $m$ is an upper bound, put $a_{k+1}=a_k$,
 $b_{k+1}=m$; otherwise $a_{k+1}=m$, $b_{k+1}=b_k$. Then $a_k\le a_{k+1}$,
 $b_{k+1}\le b_k$, and $b_k-a_k=\frac{b_1-a_1}{2^{k-1}}$. Also $a_k<b_k$: some
-$s'\in S$ exceeds $a_k$, and $s'\le b_k$.
+$y\in S$ exceeds $a_k$, and $y\le b_k$.
 
 \emph{Step 3: limits.} $(a_k)$ is increasing and bounded above by $b_1$, and
 $(b_k)$ is decreasing and bounded below by $a_1$, so both converge: $a_k\to a$
@@ -282,11 +282,11 @@ and $b_k\to b$. Since $b_k-a_k\to0$ by (a) and
 Proposition~\ref*{book-sequences:prop:standard}(i),
 $a=b$.
 
-\emph{Step 4: $a=\sup S$.} If $s'\in S$, then $s'\le b_k$ for all $k$, so
-$s'\le b=a$. Thus $a$ is an upper bound.
+\emph{Step 4: $a=\sup S$.} If $y\in S$, then $y\le b_k$ for all $k$, so
+$y\le b=a$. Thus $a$ is an upper bound.
 
 Let $u<a$. Then $a_k>u$ for some $k$, because $a_k\to a$. Since $a_k$ is
-not an upper bound, some $s'\in S$ has $s'>a_k>u$, so $u$ is not an upper
+not an upper bound, some $y\in S$ has $y>a_k>u$, so $u$ is not an upper
 bound. Hence $a$ is the least upper bound of $S$.
 
 % ---------------------------------------------------------------------

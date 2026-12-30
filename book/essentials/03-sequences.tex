@@ -122,7 +122,8 @@ $k!\ge2^{k-1}$.
 Let $x_1=2$ and $x_{n+1}=\frac12(x_n+\frac2{x_n})$. By induction $x_n>0$ and
 $x_n^2\ge2$, so the sequence decreases; its limit $L>0$ satisfies
 $L=\frac12(L+\frac2L)$, so $L=\sqrt2$. The new error is smaller than the
-square of the old one: $x_{n+1}-\sqrt2\le \frac{(x_n-\sqrt2)^2}{2\sqrt2}$ (Newton's method for
+square of the old one: $x_{n+1}-\sqrt2\le \frac{(x_n-\sqrt2)^2}{2\sqrt2}$
+(Newton's method for
 $t^2-2$).
 \end{essex}
 
@@ -212,8 +213,10 @@ Every bounded sequence of real numbers has a convergent subsequence.
 \end{essthm}
 
 \begin{essproof}[3]{Halve, keeping infinitely many terms}{sequences:thm:bw}
-The setting is that of \bk{sequences:thm:bw}. \emph{Step 1.} Let $\abs{x_n}\le M$
-for all $n$, and start with $I_1=[-M,M]$, $n_1=1$. \emph{Step 2.} Halve $I_k$ and keep a closed
+The setting is that of \bk{sequences:thm:bw}. \emph{Step 1.} Let $\abs{x_n}\le
+M$
+for all $n$, and start with $I_1=[-M,M]$, $n_1=1$. \emph{Step 2.} Halve $I_k$
+and keep a closed
 half $I_{k+1}$ containing $x_n$ for infinitely many $n$; choose $n_{k+1}>n_k$
 with $x_{n_{k+1}}\in I_{k+1}$. \emph{Step 3.} The nested intervals have a
 common point $x$, and $\abs{x_{n_k}-x}\le\frac{2M} {2^{k-1}}\to0$.
@@ -256,7 +259,8 @@ $N$ with $\abs{x_m-x_n}<\eps$ for all $m,n\ge N$.
 A sequence of real numbers converges if and only if it is Cauchy.
 \end{essthm}
 
-\begin{essproof}[3]{Bounded, a convergent subsequence, then all}{sequences:thm:cauchy}
+\begin{essproof}[3]{Bounded, a convergent subsequence, then
+all}{sequences:thm:cauchy}
 The setting is that of \bk{sequences:thm:cauchy}. Convergent sequences are
 Cauchy by the triangle inequality with $\frac\eps2$. Conversely: \emph{Step
 1.} A Cauchy sequence is bounded ($\eps=1$). \emph{Step 2.} By
@@ -311,8 +315,8 @@ geometric bounds $\abs{x_{k+1}-x_k}\le c^{k-1}\abs{x_2-x_1}$).
   \item \exr{sequences:exr:limsup-sum}: $\limsup(x_n+y_n)\le\limsup x_n+
         \limsup y_n$, strict for $x_n=(-1)^n=-y_n$, with equality if
         $(y_n)$ converges (\stars{1}).
-  \item \exr{sequences:exr:subseq-limits}: every point of $[0,1]$ is a
-        subsequential limit of an enumeration $(r_n)$ of $\Q\cap[0,1]$, so
+  \item \exr{sequences:exr:subseq-limits}: every point of $[0,1]$ is the
+        limit of a subsequence of an enumeration $(r_n)$ of $\Q\cap[0,1]$, so
         $\limsup r_n=1$ and $\liminf r_n=0$ (\stars{1}).
   \item \exr{sequences:exr:fixed-point}: a contraction of $\R$ has a unique
         fixed point, the limit of every iteration $x_{n+1}=f(x_n)$

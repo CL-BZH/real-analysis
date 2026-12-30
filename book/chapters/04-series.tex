@@ -25,7 +25,8 @@ You will learn:
         can be cut into blocks; they are the first form of the Lebesgue
         integral.
 \end{itemize}
-\prerequisites{\cref{ch:sequences}: limits, monotone convergence,
+\prerequisites{\cref{ch:sequences}: limits, monotone convergence, adjacent
+sequences,
 $\limsup$, the Cauchy criterion; from \cref{ch:real-numbers}: geometric sums,
 factorials, and, for the last section, countable sets.}
 \end{chapterintro}
@@ -134,7 +135,7 @@ $n$, so the terms $r^n$ do not tend to $0$, and the series diverges by
 proposition).
 \end{proof}
 
-\needspace{15\baselineskip}
+\Needspace{15\baselineskip}
 For instance, with $r=\frac12$ the sum is
 $1+\frac12+\frac14+\dots=\frac1{1-\frac12}=2$; removing the first term gives
 again $\frac12+\frac14+\frac18+\dots=1$ (\cref{series:fig:geometric}). With
@@ -185,8 +186,8 @@ If $\sum a_n$ converges, then $a_n\to0$.
 \end{theorem}
 
 \begin{proof}
-Let $s_n\to S$. Then also $s_{n-1}\to S$ (\emph{Shift of index},
-p.~\pageref{sequences:par:shift}). For $n\ge2$, $a_n=s_n-s_{n-1}$; therefore,
+Let $s_n\to S$. Then also $s_{n-1}\to S$ (\cref{sequences:prop:shift}). For
+$n\ge2$, $a_n=s_n-s_{n-1}$; therefore,
 by \cref{sequences:thm:algebra}, $a_n\to S-S=0$.
 \end{proof}
 
@@ -374,7 +375,7 @@ Suppose $s_n\le S$ for every $n$. Then $t_k\le2s_{2^k}\le2S$ by Step~2. So
 $(t_k)$ is bounded.
 \end{proof}
 
-\needspace{15\baselineskip}
+\Needspace{15\baselineskip}
 \Cref{series:fig:condensation} shows the blocks of Step~2 for
 $a_n=\frac1n$, where they prove divergence, as in
 \cref{series:ex:harmonic}.
@@ -529,7 +530,7 @@ is not enough that $\limsup\abs{\frac{a_{n+1}}{a_n}}>1$. The series of
 odd $n$, and it converges.
 \end{pitfall}
 
-\needspace{10\baselineskip}
+\Needspace{10\baselineskip}
 \begin{example}[Using the tests]
 \label{series:ex:tests}
 \begin{enumerate}
@@ -689,9 +690,9 @@ $s_n=\sum_{k=1}^n(-1)^{k+1}a_k$.
 \end{theorem}
 
 \begin{proof}
-We show that the partial sums with even index and those with odd index are two
-monotone sequences that approach each other from both sides
-(\cref{series:fig:alternating}).
+We show that the partial sums with even index and those with odd index are
+adjacent sequences (\cref{sequences:def:adjacent}): they approach each other
+from both sides (\cref{series:fig:alternating}).
 
 The terms $a_n$ are $\ge0$: $a_n\ge a_m$ for all $m\ge n$, and letting
 $m\to\infty$ gives $a_n\ge0$ by \cref{sequences:thm:order}.
@@ -702,27 +703,25 @@ $s_{2n+2}-s_{2n}=a_{2n+1}-a_{2n+2}\ge0$, because $(a_n)$ decreases.
 \emph{Step 2: odd partial sums decrease.} For $n\ge1$,
 $s_{2n+1}-s_{2n-1}=-a_{2n}+a_{2n+1}\le0$.
 
-\emph{Step 3: the even ones are below the odd ones.} For $n\ge1$,
-$s_{2n+1}-s_{2n}=a_{2n+1}\ge0$. With Steps~1 and~2,
+\emph{Step 3: the two sequences are adjacent.} By Step~1 the sequence $(s_{2n})$
+is increasing, and by Step~2 the sequence $(s_{2n+1})$ is decreasing. Their
+difference is
 \[
-  s_2\le s_{2n}\le s_{2n+1}\le s_1 .
+  s_{2n+1}-s_{2n}=a_{2n+1}\to0 .
+\]
+Therefore, by \cref{sequences:thm:adjacent}, both converge to the same limit
+$L$, and
+\[
+  s_{2n}\le L\le s_{2n+1}\qquad\text{for every }n\ge1 .
 \]
 
-\emph{Step 4: a common limit.} By Step~3 the increasing sequence
-$(s_{2n})$ is bounded above by $s_1$ and the decreasing sequence
-$(s_{2n+1})$ is bounded below by $s_2$. By monotone convergence
-(\cref{sequences:thm:monotone}), $s_{2n}\to L$ and
-$s_{2n+1}\to L'$, and
-\[
-  L'-L=\lim_{n\to\infty}(s_{2n+1}-s_{2n})=\lim_{n\to\infty}a_{2n+1}=0 .
-\]
-So the even-indexed and the odd-indexed partial sums have the same limit $L$;
-therefore, by \cref{sequences:prop:even-odd}, $s_n\to L$. The series converges,
-and $S=L$.
+\emph{Step 4: the series converges.} The sequence $(s_{2n-1})$ of all the
+odd-indexed partial sums also tends to $L$ (\cref{sequences:prop:shift}). So
+$s_n\to L$, by \cref{sequences:prop:even-odd}: the series converges, and $S=L$.
 
-\emph{Step 5: the error.} An increasing sequence is below its limit and a
-decreasing one above its limit (\cref{sequences:thm:monotone}). So every even
-partial sum is $\le S$ and every odd one is $\ge S$. Of two consecutive
+\emph{Step 5: the error.} By Step~3 every even partial sum is $\le S$, and
+every odd one from $s_3$ on is $\ge S$; moreover $s_1\ge s_3\ge S$ by Step~2.
+Of two consecutive
 partial sums $s_n$ and $s_{n+1}$, one is even and the other odd: $S$ lies
 between them. Hence
 \[
@@ -925,7 +924,7 @@ indices tend to infinity, so $c_j\to0$, and $\max(c_j,c_{j+1})\to0$. Therefore
 the partial sums of the rearrangement tend to $T$.
 \end{proof}
 
-\needspace{17\baselineskip}
+\Needspace{17\baselineskip}
 Let us follow the construction for the alternating harmonic series and
 $T=1.5$ (\cref{series:fig:riemann}); the totals are rounded.
 \begin{itemize}
@@ -998,7 +997,7 @@ $0\le i,j\le N$, and all terms are $\ge0$, so
 The partial sums of $\sum\abs{c_n}$ are bounded; therefore $\sum c_n$
 converges absolutely.
 
-\needspace{19\baselineskip}
+\Needspace{19\baselineskip}
 \emph{Step 2: square minus triangle.} $A_NB_N$ is the sum of $a_ib_j$ over the
 square $0\le i,j\le N$, and $C_N$ over the triangle $i+j\le N$
 (\cref{series:fig:cauchy-product}).
@@ -1066,7 +1065,7 @@ the alternating series test, but $\abs{c_n}\ge1$ for every $n$
 test.
 \end{pitfall}
 
-\needspace{8\baselineskip}
+\Needspace{8\baselineskip}
 \begin{mlthread}[Discounting and step sizes]
 Two series run through reinforcement learning and stochastic optimisation.
 
@@ -1203,8 +1202,8 @@ definition.
   \item \emph{In the family:} if $u_i\le v_i$ for all $i\in I$, then
         $\sum_Iu_i\le\sum_Iv_i$, because $\sum_Ju_i\le\sum_Jv_i$ for every
         finite $J$.
-  \item \emph{In the index set:} if $I'\subseteq I$, then
-        $\sum_{I'}u_i\le\sum_Iu_i$, because the finite subsets of $I'$ are
+  \item \emph{In the index set:} if $I_0\subseteq I$, then
+        $\sum_{I_0}u_i\le\sum_Iu_i$, because the finite subsets of $I_0$ are
         among those of $I$.
 \end{itemize}
 
@@ -1341,15 +1340,15 @@ Let $I$ be any set.
 Taking the supremum over $J$ gives
 $\sum_I(u_i+v_i)\le\sum_Iu_i+\sum_Iv_i$.
 
-\emph{Step 2: $\ge$.} For finite $J,J'\subseteq I$, monotonicity in the index
+\emph{Step 2: $\ge$.} For finite $J,H\subseteq I$, monotonicity in the index
 set gives
 \[
-  \sum_Ju_i+\sum_{J'}v_i\le\sum_{J\cup J'}u_i+\sum_{J\cup J'}v_i
-  =\sum_{J\cup J'}(u_i+v_i)\le\sum_I(u_i+v_i).
+  \sum_Ju_i+\sum_Hv_i\le\sum_{J\cup H}u_i+\sum_{J\cup H}v_i
+  =\sum_{J\cup H}(u_i+v_i)\le\sum_I(u_i+v_i).
 \]
-Fix $J'$ and take the supremum over $J$; by
-\cref{series:lem:extended}(ii) with $c=\sum_{J'}v_i$,
-$\sum_Iu_i+\sum_{J'}v_i\le\sum_I(u_i+v_i)$. Now take the supremum over $J'$,
+Fix $H$ and take the supremum over $J$; by
+\cref{series:lem:extended}(ii) with $c=\sum_Hv_i$,
+$\sum_Iu_i+\sum_Hv_i\le\sum_I(u_i+v_i)$. Now take the supremum over $H$,
 with $c=\sum_Iu_i$, which may be $\infty$:
 $\sum_Iu_i+\sum_Iv_i\le\sum_I(u_i+v_i)$.
 
@@ -1544,9 +1543,10 @@ $\sum_Iu_i^+$ and $\sum_Iu_i^-$. By linearity
 \]
 \end{proof}
 
-\needspace{14\baselineskip}
-A family indexed by the pairs $(m,n)$ can be cut into rows, into columns or
-into diagonals (\cref{series:fig:blocks}).
+\Needspace{14\baselineskip}
+Let $\N_0=\{0,1,2,\dots\}$. A family indexed by the pairs $(m,n)$ of the set
+$\N_0^2=\N_0\times\N_0$ can be cut into rows, into columns or into diagonals
+(\cref{series:fig:blocks}).
 
 \begin{figure}[H]
 \centering
@@ -1586,7 +1586,7 @@ summing, block by block, give the same result.}
 
 \begin{corollary}[Double series]
 \label{series:cor:double}
-Let $\N_0=\{0,1,2,\dots\}$ and let $(a_{mn})_{(m,n)\in\N_0^2}$ be real numbers.
+Let $(a_{mn})_{(m,n)\in\N_0^2}$ be real numbers, where $\N_0=\{0,1,2,\dots\}$.
 \begin{enumerate}
   \item If $a_{mn}\ge0$, then
         $\sum_{m=0}^\infty\sum_{n=0}^\infty
@@ -1665,7 +1665,7 @@ diagonal sums are the numbers $c_k$, and they add up to
 $\sum_{k=0}^\infty c_k$. Both are the sum of the family; therefore
 $\sum_{k=0}^\infty c_k=AB$.
 
-\needspace{19\baselineskip}
+\Needspace{19\baselineskip}
 \begin{pitfall}[Iterated sums of a non-summable family]
 \pagelabel{series:box:iterated}%
 \label{series:pit:double}
@@ -1709,7 +1709,7 @@ $1$.}
 \label{series:fig:double}
 \end{figure}
 
-\needspace{9\baselineskip}
+\Needspace{9\baselineskip}
 \begin{keyidea}
 The sum of a summable family needs no order. For a countably infinite index
 set, summable is the same as absolutely convergent in one, equivalently
@@ -1768,10 +1768,12 @@ Sections~14--16; Zorich, Section~3.1.4.
   \item The series $\sum a_n$ is the sequence of its partial sums; when they
         tend to a real number, that number is the sum
         $\sum_{n=1}^\infty a_n$. The geometric series $\sum r^n$ converges,
-        to $\frac1{1-r}$, iff $\abs r<1$; the term test and the Cauchy
+        to $\frac1{1-r}$, if and only if $\abs r<1$; the term test and the
+        Cauchy
         criterion hold.
   \item For $a_n\ge0$, convergence means bounded partial sums; comparison and
-        condensation give $\sum_{n=1}^\infty n^{-p}<\infty$ iff $p>1$.
+        condensation give $\sum_{n=1}^\infty n^{-p}<\infty$ if and only if
+        $p>1$.
   \item The root and ratio tests compare with a geometric series. The number
         $e$ is the sum $\sum_{k=0}^\infty\frac1{k!}$, and an estimate of the
         tail shows $e\notin\Q$.
@@ -1881,7 +1883,8 @@ converges and that $x=\sum_{k=1}^\infty d_k10^{-k}$.
 (b) Show conversely that every series $\sum d_k10^{-k}$ with digits in
 $\{0,\dots,9\}$ converges to a point of $[0,1]$.
 (c) Show that $x$ is rational if and only if its digit sequence is
-eventually periodic.
+\emph{eventually periodic}, that is, if there are $N\ge0$ and $\ell\ge1$ with
+$d_{k+\ell}=d_k$ for all $k>N$.
 \hint{for (a), $d_k10^{-k}$ is a difference, and the partial sums telescope; for
 (c), if $x=\frac pq$, look at the fractional parts $10^kx-\floor{10^kx}$, which
 can take only $q$ values.}

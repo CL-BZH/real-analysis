@@ -61,7 +61,7 @@ on this.
 \end{essthm}
 
 \begin{essthm}[3]{Comparison test}{series:thm:comparison}
-Let $0\le a_n\le b_n$ for all $n$ from some point on. If $\sum b_n$
+Let $0\le a_n\le b_n$ for all $n$ from some index on. If $\sum b_n$
 converges, so does $\sum a_n$; if $\sum a_n$ diverges, so does $\sum b_n$. If
 $a_n\ge0$, $b_n>0$ and $\frac{a_n}{b_n}\to L\in(0,\infty)$, the two series
 converge or diverge together (\bk{series:cor:limit-comparison}); the case
@@ -97,7 +97,7 @@ Let $(a_n)$ be a sequence of real numbers and
 $\alpha=\limsup\abs{a_n}^{1/n}\in[0,\infty]$. If $\alpha<1$, $\sum\abs{a_n}$
 converges; if $\alpha>1$, $\sum a_n$ diverges (\bk{series:thm:root}). If
 $a_n\ne0$ for all $n$: if $\limsup\abs{\frac{a_{n+1}}{a_n}}<1$,
-$\sum\abs{a_n}$ converges; if $\abs{\frac{a_{n+1}}{a_n}}\ge1$ from some point
+$\sum\abs{a_n}$ converges; if $\abs{\frac{a_{n+1}}{a_n}}\ge1$ from some index
 on (for instance if $\liminf>1$), $\sum a_n$ diverges. A limit equal to $1$
 decides nothing by itself: $\abs{a_n}^{1/n}$ and $\abs{\frac{a_{n+1}}{a_n}}$
 tend to $1$ for both $\sum\frac1n$ (divergent) and $\sum\frac1{n^2}$
@@ -126,6 +126,7 @@ $e=\frac pq$, $q!\bigl(e-\sum_{k\le q}\frac1{k!}\bigr)$ would be an integer in
 $(0,1)$.
 \end{essthm}
 
+\Needspace{8\baselineskip}
 \esssection{Absolute and conditional convergence}
 
 \begin{essdef}[3]{Absolute convergence}{series:def:absolute}
@@ -141,11 +142,13 @@ inequality).
 
 \begin{essthm}[3]{Alternating series test}{series:thm:alternating}
 Let $(a_n)$ be decreasing with $a_n\to0$. Then $\sum(-1)^{n+1}a_n$ converges,
-and its sum $S$ satisfies $\abs{S-s_n}\le a_{n+1}$ for every $n\ge1$, where $s_n=
+and its sum $S$ satisfies $\abs{S-s_n}\le a_{n+1}$ for every $n\ge1$, where
+$s_n=
 \sum_{k=1}^n(-1)^{k+1}a_k$.
 \end{essthm}
 
-\begin{essproof}[3]{Even and odd partial sums are adjacent}{series:thm:alternating}
+\begin{essproof}[3]{Even and odd partial sums are
+adjacent}{series:thm:alternating}
 The setting is that of \bk{series:thm:alternating}.
 \emph{Step 1.} $s_{2n+2}-s_{2n}=a_{2n+1}-a_{2n+2}\ge0$ and $s_{2n+1}-s_{2n-1}
 \le0$. \emph{Step 2.} $s_{2n+1}-s_{2n}=a_{2n+1}\ge0$ tends to $0$, so both
@@ -161,7 +164,7 @@ $\log2$, \bk{elementary:thm:log}(iv)), but not absolutely.
 \begin{essmethod}[3]{decide whether $\sum a_n$ converges}
 \begin{steps}
   \item If $a_n\not\to0$, the series diverges.
-  \item If $a_n\ge0$ (from some point on): compare with a geometric or a
+  \item If $a_n\ge0$ (from some index on): compare with a geometric or a
         $p$-series, directly or through an equivalent
         (\bk{elementary:thm:equivalent-tests}); try the ratio or root test
         for factorials and $n$-th powers; condensation or the integral test
@@ -175,18 +178,21 @@ $\log2$, \bk{elementary:thm:log}(iv)), but not absolutely.
 
 \esssection{Rearrangements and products}
 
-\begin{essthm}[3]{Rearranging absolutely convergent series}{series:thm:rearrange-absolute}
+\begin{essthm}[3]{Rearranging absolutely convergent
+series}{series:thm:rearrange-absolute}
 If $\sum a_n$ converges absolutely, then for every bijection $f\colon\N\to\N$
 the rearrangement $\sum_ka_{f(k)}$ converges absolutely, with the same sum.
 \end{essthm}
 
-\begin{essproof}[2]{Wait until $a_1,\dots,a_N$ have appeared}{series:thm:rearrange-absolute}
+\begin{essproof}[2]{Wait until $a_1,\dots,a_N$ have
+appeared}{series:thm:rearrange-absolute}
 The setting is that of \bk{series:thm:rearrange-absolute}.
 Let $S=\sum_{j=1}^\infty a_j$, $s_n=\sum_{j\le n}a_j$ and
 $t_m=\sum_{k\le m}a_{f(k)}$.
 \emph{Step 1.} The partial sums of $\sum\abs{a_{f(k)}}$ are bounded by
 $\sum_{j=1}^\infty\abs{a_j}$. \emph{Step 2.} Given $\eps>0$, choose $N$ with
-$\sum_{j=N+1}^\infty\abs{a_j}<\frac\eps2$, so $\abs{S-s_N}<\frac\eps2$. \emph{Step 3.}
+$\sum_{j=N+1}^\infty\abs{a_j}<\frac\eps2$, so $\abs{S-s_N}<\frac\eps2$.
+\emph{Step 3.}
 Once $m\ge\max f^{-1}(\{1,\dots,N\})$, $t_m-s_N$ is a sum of distinct $a_j$
 with $j>N$, so $\abs{t_m-s_N}<\frac\eps2$ and $\abs{t_m-S}<\eps$.
 \end{essproof}
@@ -267,7 +273,7 @@ $\sum_{-M\le n\le2M,\ n\ne0}\frac1n=\sum_{n=M+1}^{2M}\frac1n$ tend to $\log2$
 as $M\to\infty$.
 \end{essex}
 
-\needspace{10\baselineskip}
+\Needspace{10\baselineskip}
 \esssection{Exercises}
 
 \begin{essexercises}
@@ -290,7 +296,8 @@ as $M\to\infty$.
         $\sum\frac{\sqrt{a_n}}n$ converges when $\sum a_n$ does (\stars{2}).
   \item \exr{series:exr:dirichlet}: summation by parts and Dirichlet's test,
         which contains the alternating series test (\stars{2}).
-  \item \exr{series:exr:tail}: $\frac1{n+1}<\sum_{k=n+1}^\infty\frac1{k^2}<\frac1n$
+  \item \exr{series:exr:tail}:
+  $\frac1{n+1}<\sum_{k=n+1}^\infty\frac1{k^2}<\frac1n$
         for $n\ge1$
         (\stars{2}).
   \item \exr{series:exr:rearrange}: a rearrangement of the alternating
@@ -298,7 +305,8 @@ as $M\to\infty$.
   \item \exr{series:exr:cauchy-product-fails}: the Cauchy square of
         $\sum\frac{(-1)^n}{\sqrt{n+1}}$ diverges (\stars{1}).
   \item \exr{series:exr:decimal}: every $x\in[0,1)$ is
-        $\sum_{k=1}^\infty d_k10^{-k}$ with digits $d_k\in\{0,\dots,9\}$, and $x$ is rational if and only if its digits are
+        $\sum_{k=1}^\infty d_k10^{-k}$ with digits $d_k\in\{0,\dots,9\}$, and
+        $x$ is rational if and only if its digits are
         eventually periodic (\stars{1}).
   \item \exr{series:exr:grouping}: brackets may be inserted in a convergent
         series without changing the sum; $(1-1)+(1-1)+\cdots$ converges but
@@ -307,7 +315,8 @@ as $M\to\infty$.
   \item \exr{series:exr:pairs}: $\sum_{(m,n)\in\N^2}\frac1{m^2n^2}=
         \bigl(\sum_{n=1}^\infty\frac1{n^2}\bigr)^2$; for rational $s$,
         $\bigl(\frac1{(m+n)^s}\bigr)_{(m,n)\in\N^2}$ is summable if and only
-        if $s>2$; for $\abs a<1$, $\sum_{n\in\Z}a^{\abs n}=\frac{1+a}{1-a}$ (\stars{2}).
+        if $s>2$; for $\abs a<1$, $\sum_{n\in\Z}a^{\abs n}=\frac{1+a}{1-a}$
+        (\stars{2}).
   \item \exr{series:exr:monotone}: if $u_i^{(k)}\in[0,\infty]$ increases to
         $u_i$ for each $i$, then $\sum_Iu_i^{(k)}\to\sum_Iu_i$ (\stars{1}).
   \item \exr{series:exr:tannery}: if $u_i^{(k)}\to u_i$ with
