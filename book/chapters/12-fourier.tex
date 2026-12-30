@@ -336,7 +336,7 @@ not converge to the function at a point of discontinuity.
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=11cm,height=5.6cm,xmin=-3.3,xmax=3.3,ymin=-3.9,ymax=3.9,
-  axis lines=middle,xtick={-pi,pi},xticklabels={$-\pi$,$\pi$},
+  axis lines=middle,xtick={-pi,pi},xticklabels={,$\pi$},
   ytick={-pi,pi},yticklabels={$-\pi$,$\pi$},
   legend style={font=\small,at={(1.03,0.5)},anchor=west}]
   \addplot[very thick,gray,domain=-pi:pi] {x};
@@ -344,15 +344,15 @@ not converge to the function at a point of discontinuity.
   \addplot[blue!60] table {figures/fourier-sawtooth-10.dat};
   \addplot[red!70!black] table {figures/fourier-sawtooth-40.dat};
   \legend{$x$,$S_3$,$S_{10}$,$S_{40}$}
+  \node[above] at (axis cs:-pi,0.1) {$-\pi$};
 \end{axis}
 \end{tikzpicture}
 \caption{Partial sums $S_3$ (green), $S_{10}$ (blue) and $S_{40}$ (red) of the
 Fourier series of the sawtooth (grey). As $N\to\infty$, $S_N$ converges to
 $x$ inside $(-\pi,\pi)$ and to $0$, the average of the two one-sided limits, at
-$\pm\pi$. Near the jump they overshoot $\pi$, by $\figval{fourier}{gibbs10}\%$,
-$\figval{fourier}{gibbs40}\%$ and $\figval{fourier}{gibbs160}\%$ of the jump
-$2\pi$
-for $N=10$, $40$ and $160$: the overshoot does not die out as $N$ grows (the
+$\pm\pi$. Near the jump, $S_{10}$ and $S_{40}$ overshoot $\pi$ by
+$\figval{fourier}{gibbs10}\%$ and $\figval{fourier}{gibbs40}\%$ of the jump
+$2\pi$, and $S_{160}$ (not drawn) by $\figval{fourier}{gibbs160}\%$: the overshoot does not die out as $N$ grows (the
 Gibbs phenomenon).}
 \label{fourier:fig:sawtooth}
 \end{figure}
@@ -544,7 +544,7 @@ $I_k$ do not matter),
 by Step~1.
 
 \emph{Step 3: approximate $g$ by a step function.} Let $\eps>0$. By
-Riemann's criterion choose a partition $P$ with
+Riemann's criterion (\cref{integral:thm:criterion}) choose a partition $P$ with
 $\Usum(g,P)-\Lsum(g,P)<\frac\eps2$, and let $m_k=\inf_{I_k}g$.
 Let $s$ be the step function equal to $m_k$ on the interior of each $I_k$
 and to $g$ at the points of $P$. Then $s\le g$ on $[a,b]$,
@@ -854,8 +854,8 @@ which jumps and whose coefficients decrease only like $\frac1n$.}
 \begin{pitfall}[Continuity is not enough for pointwise convergence]
 \pagelabel{fourier:box:du-bois-reymond}%
 Continuity alone does not guarantee pointwise convergence: there are
-continuous functions whose Fourier series diverge at some points (du
-Bois-Reymond, 1876; a construction is in Stein \& Shakarchi,
+continuous functions whose Fourier series diverge at some points (first shown by
+du Bois-Reymond, in the 1870s; a construction is in Stein \& Shakarchi,
 \emph{Fourier Analysis}, Chapter~3, Section~2.2). The size of the Dirichlet
 kernel is to blame:
 $\int_{-\pi}^\pi\abs{D_N}\to\infty$ (\cref{fourier:exr:lebesgue-constants}).
@@ -1374,8 +1374,9 @@ carry most of the energy.
 \begin{sources}
 \textbf{Sasane} does not treat Fourier series in the text; Exercises~5.71
 (coefficients of a
-trigonometric polynomial) and~6.19 (uniqueness of coefficients under uniform
-convergence) touch on them.
+trigonometric polynomial) and~6.19 (uniform convergence when
+$\sum(\abs{a_n}+\abs{b_n})$ converges; graphs of partial sums for the square
+wave) touch on them.
 \textbf{Abbott.} Section~8.5: Fourier coefficients, the Dirichlet kernel,
 pointwise convergence at points of differentiability, and Ces\`aro means.
 \textbf{Others.} Tao, \emph{Analysis~II}, Chapter~5 (in the complex form, with

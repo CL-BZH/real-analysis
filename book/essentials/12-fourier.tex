@@ -6,7 +6,7 @@ approximation of degree $N$ in the mean-square sense, and Bessel's
 inequality follows. The partial sums are $S_Nf=f*D_N$ with the Dirichlet
 kernel; with Riemann--Lebesgue they converge to the average of the
 one-sided limits wherever $f$ has one-sided Lipschitz bounds. Ces\`aro
-means use the positive Fej\'er kernel and converge uniformly for every
+means use the non-negative Fej\'er kernel and converge uniformly for every
 continuous periodic $f$; Parseval's identity follows, first for continuous
 $f$, then for every integrable $f$, which is a limit of continuous
 functions in the mean square norm.}
@@ -120,8 +120,7 @@ $\sum_{n=1}^\infty\frac1{n^2}=\frac43\cdot\frac{\pi^2}8=\frac{\pi^2}6$.
 
 \begin{esspitfall}
 Continuity alone does not give pointwise convergence: there are continuous
-$2\pi$-periodic functions whose Fourier series diverge at some points (du
-Bois-Reymond, 1876; the book does not construct one, see Stein \&
+$2\pi$-periodic functions whose Fourier series diverge at some points (first shown by du Bois-Reymond, in the 1870s; the book does not construct one, see Stein \&
 Shakarchi, \emph{Fourier Analysis}, Chapter~3, Section~2.2). The reason is the
 size
 of the Dirichlet kernel: $\int_{-\pi}^\pi\abs{D_N}\ge c\log N$
@@ -149,12 +148,12 @@ means $\sigma_Nf$ of its Fourier series (\bk{fourier:def:fejer}) converge
 to $f$ uniformly on $\R$.
 \end{essthm}
 
-\begin{essproof}[2]{A positive kernel concentrating at $0$}{fourier:thm:fejer}
+\begin{essproof}[2]{A non-negative kernel concentrating at $0$}{fourier:thm:fejer}
 The setting is that of \bk{fourier:thm:fejer}. \emph{Step 1.}
 $\abs{\sigma_Nf(x)-f(x)}\le\frac1\pi\int_{-\pi}^\pi\abs{f(x+t)-f(x)}F_N(t)\dd
 t$, as $F_N\ge0$ has integral $\pi$. \emph{Step 2.} $f$ is uniformly
 continuous: choose $\delta\in(0,\pi]$ with $\abs{f(x+t)-f(x)}<\frac\eps2$ for
-$\abs t<\delta$; this part is $<\frac\eps2$. \emph{Step 3.} For $\delta\le\abs
+$\abs t<\delta$; this part is at most $\frac\eps2$. \emph{Step 3.} For $\delta\le\abs
 t\le\pi$ the integrand is at most $2M\cdot\frac1{2(N+1)\sin^2(\delta/2)}$,
 $M=\max\abs f$, so this part is at most
 $\frac1\pi\cdot2\pi\cdot\frac{M}{(N+1)\sin^2(\delta/2)}
@@ -181,8 +180,7 @@ $2\pi$-periodic $g$ with $\norm{f-g}_2<\eps$
 (\bk{fourier:lem:mean-square-density}; replace $f$ by a step function, then
 join the steps by short straight segments), and
 $\norm{f-S_Nf}_2\le\norm{f-S_Ng}_2$ because $S_Nf$ is the closest
-trigonometric polynomial of degree $\le N$ to $f$. The general case is the
-one used in practice: for the sawtooth (\bk{fourier:ex:sawtooth}), which is
+trigonometric polynomial of degree $\le N$ to $f$. The general case covers functions with jumps: for the sawtooth (\bk{fourier:ex:sawtooth}), which is
 not continuous, it gives $\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$.
 \end{essthm}
 

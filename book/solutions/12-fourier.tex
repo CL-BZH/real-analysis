@@ -58,7 +58,7 @@ series $\sum_{k\ge0}\frac{(-1)^k}{2k+1}$ converges and
 periodically; $f$ is continuous. By Example~\ref*{book-fourier:ex:basel},
 $b_n=0$, $a_0=\pi$, $a_n=-\frac4{\pi n^2}$ for odd $n$ and $a_n=0$ for even
 $n\ge2$. So $\frac{a_0^2}2=\frac{\pi^2}2$ and $a_n^2=\frac{16}{\pi^2n^4}$
-for odd $n$. Moreover $f^2=x^2$ and
+for odd $n$. Moreover $f(x)^2=x^2$ on $[-\pi,\pi]$ and
 \[
   \frac1\pi\int_{-\pi}^\pi x^2\dd x
   =\frac1\pi\Bigl[\frac{x^3}3\Bigr]_{-\pi}^\pi
@@ -132,9 +132,7 @@ Corollary~\ref*{book-fourier:cor:bessel} applied to $f'$ and by (a),
 $(u+v)^2\le2u^2+2v^2$ (the difference is $(u-v)^2\ge0$); so
 $(\abs{a_n}+\abs{b_n})^2\le2(a_n^2+b_n^2)$. Write
 $\abs{a_n}+\abs{b_n}=\frac1n\cdot n(\abs{a_n}+\abs{b_n})$. By the
-Cauchy--Schwarz inequality for finite sums (\emph{Cauchy--Schwarz for
-finite sums}, p.~\pageref*{book-integral:par:cauchy-schwarz-sums} of the
-book), for every $N$,
+Cauchy--Schwarz inequality for finite sums (Proposition~\ref*{book-integral:prop:cauchy-schwarz-sums}), for every $N$,
 \[
   \Bigl(\sum_{n=1}^N(\abs{a_n}+\abs{b_n})\Bigr)^2
   \le\sum_{n=1}^N\frac1{n^2}\cdot\sum_{n=1}^Nn^2(\abs{a_n}+\abs{b_n})^2
@@ -392,7 +390,7 @@ $x\in[0,\pi]$,
   \abs{T(x)-p(x)}
   &\le\sum_{n=1}^N\bigl(\abs{c_n}\abs{\cos nx-p_n(x)}
   +\abs{d_n}\abs{\sin nx-q_n(x)}\bigr)\\
-  &<\sum_{n=1}^N2C\eta=2NC\cdot\frac\eps{4N(C+1)}<\frac\eps2 .
+  &\le\sum_{n=1}^N2C\eta=2NC\cdot\frac\eps{4N(C+1)}<\frac\eps2 .
 \end{align*}
 Since $F=f$ on $[0,\pi]$,
 $\abs{f(x)-p(x)}\le\abs{F(x)-T(x)}+\abs{T(x)-p(x)}<\frac\eps2+\frac\eps2
@@ -504,7 +502,7 @@ $\sin n(x-s)=\sin nx\cos ns-\cos nx\sin ns$,
 factor (the integral is linear). Since
 $D_N(t)=\frac12+\sum_{n=1}^N\cos nt$, Step~4 gives
 \[
-  f*D_N=\frac{a_0}2+\sum_{n=1}^N(a_n\cos nx+b_n\sin nx)=S_Nf ,
+  (f*D_N)(x)=\frac{a_0}2+\sum_{n=1}^N(a_n\cos nx+b_n\sin nx)=S_Nf(x) ,
 \]
 and since $F_N=\frac1{N+1}\sum_{k=0}^ND_k$,
 $f*F_N=\frac1{N+1}\sum_{k=0}^NS_kf=\sigma_Nf$. This agrees with
