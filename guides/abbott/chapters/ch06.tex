@@ -11,13 +11,21 @@
 \toprule
 Section & Topic & The book \\
 \midrule
-6.1 & discussion: power series and term-by-term operations & \bookch{ch:function-series} \\
-6.2 & uniform convergence, continuous limit theorem & Section~\bookref{function-series:sec:uniform} \\
-6.3 & uniform convergence and differentiation & Section~\bookref{function-series:sec:interchange} \\
-6.4 & series of functions, $M$-test & Section~\bookref{function-series:sec:series} \\
-6.5 & power series, Abel's theorem & Section~\bookref{function-series:sec:power} \\
-6.6 & Taylor series & Section~\bookref{derivative:sec:taylor}, \bookch{ch:elementary} \\
-6.7 & the Weierstrass approximation theorem & Section~\bookref{function-series:sec:weierstrass} \\
+6.1 & discussion: power series and term-by-term operations &
+  \bookch{ch:function-series} \\
+6.2 & uniform convergence, continuous limit theorem &
+  Section~\bookref{function-series:sec:uniform},
+  Theorem~\bookref{function-series:thm:continuity} \\
+6.3 & uniform convergence and differentiation &
+  Theorem~\bookref{function-series:thm:derivative} \\
+6.4 & series of functions, $M$-test &
+  Section~\bookref{function-series:sec:series} \\
+6.5 & power series, Abel's theorem &
+  Section~\bookref{function-series:sec:power} \\
+6.6 & Taylor series & Section~\bookref{derivative:sec:taylor},
+  \bookch{ch:elementary} \\
+6.7 & the Weierstrass approximation theorem &
+  Section~\bookref{function-series:sec:weierstrass} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -26,37 +34,40 @@ Section & Topic & The book \\
 \section{What Abbott does differently}
 % =====================================================================
 
-\paragraph{Radius of convergence.} Abbott avoids the Cauchy--Hadamard formula: he shows
-that convergence at $x_0$ gives absolute convergence for $\abs x<\abs{x_0}$ (Theorem~6.5.1) and
-works with ``the series converges on $(-R,R)$''. The book defines $R$ by
+\paragraph{Radius of convergence.} Abbott shows that convergence at $x_0$ gives
+absolute convergence for $\abs x<\abs{x_0}$ (Theorem~6.5.1), and then works with ``the
+series converges on $(-R,R)$''. The book gives a formula for $R$, with
 $\limsup\abs{a_n}^{1/n}$ (Theorem~\bookref{function-series:thm:radius}).
 
-\paragraph{Proof of the Weierstrass theorem.} Abbott approximates $\abs x$ by the Taylor
-polynomials of $\sqrt{1-x}$, then polygonal functions by combinations of $\abs{x-a}$
-(Exercises~6.7.4--6.7.8). The book uses Bernstein polynomials
-(Theorem~\bookref{function-series:thm:weierstrass}).
+\paragraph{Proof of the Weierstrass theorem.} Abbott approximates $\abs x$ by
+polynomials, from the Taylor series of $\sqrt{1-x}$, and then polygonal functions by
+combinations of functions $\abs{x-a}$ (Exercises~6.7.4--6.7.8). The book uses
+Bernstein polynomials (Theorem~\bookref{function-series:thm:weierstrass}).
 
-\paragraph{Elementary functions.} Abbott uses $e^x$, $\sin$, $\cos$, $\arctan$, $\log$ with their
-calculus-course properties. The book defines them by power series in
-\bookch{ch:elementary}.
+\paragraph{Elementary functions.} Abbott uses $e^x$, $\sin$, $\cos$, $\arctan$ and
+$\log$ in this chapter with the properties known from calculus. The book defines them
+later, in \bookch{ch:elementary}, with power series.
 
-\paragraph{Arzel\`a--Ascoli and the Cantor function.} Both appear only as exercises in
-Abbott (6.2.12, 6.2.15). The book proves a Lipschitz version of Arzel\`a--Ascoli as
-Exercise~\bookref{function-series:exr:arzela}; it does not treat the Cantor function.
+\paragraph{Arzel\`a--Ascoli and the Cantor function.} Both are exercises in Abbott
+(6.2.15 and 6.2.12). The book proves the Arzel\`a--Ascoli theorem for functions with a
+common Lipschitz constant, in Exercise~\bookref{function-series:exr:arzela}; it does
+not treat the Cantor function.
 
 % =====================================================================
 \section{Points to watch}
 % =====================================================================
 
-\begin{pitfall}[What a counterexample to uniform convergence needs]
-To show $f_n\not\to f$ uniformly, exhibit points $x_n$ (depending on $n$) with $\abs{f_n(x_n)-f(x_n)}$
-bounded below. A continuous limit does not imply uniform convergence
+\begin{pitfall}[Showing that a convergence is not uniform]
+It is enough to find points $x_n$, which may change with $n$, such that
+$\abs{f_n(x_n)-f(x_n)}$ does not tend to $0$. A discontinuous limit of continuous functions
+also shows it. A continuous limit shows nothing: the convergence may be uniform or not
 (Exercise~6.2.2(c)).
 \end{pitfall}
 
 \begin{pitfall}[Term-by-term differentiation]
-The hypothesis is on the \emph{derivatives}: $\sum f_n'$ must converge uniformly. Uniform
-convergence of $\sum f_n$ alone says nothing about $f'$ (Exercises~6.3.4, 6.4.3).
+The hypothesis is on the \emph{derivatives}: $\sum f_n'$ must converge uniformly. The
+uniform convergence of $\sum f_n$ alone says nothing about the derivative of the sum
+(Exercises~6.3.4 and 6.4.3).
 \end{pitfall}
 
 % =====================================================================
@@ -65,130 +76,307 @@ convergence of $\sum f_n$ alone says nothing about $f'$ (Exercises~6.3.4, 6.4.3)
 
 \subsection*{Section 6.2}
 
-\begin{abexercise}{6.2.1}{}
-For $f_n(x)=\frac{nx}{1+nx^2}$: (a) the limit on $(0,\infty)$; uniform on (b) $(0,\infty)$, (c) $(0,1)$, (d)
-$(1,\infty)$?
+\begin{abexercise}{6.2.1}{One sequence, three domains}
+Let $f_n(x)=\frac{nx}{1+nx^2}$. (a) Find the pointwise limit on $(0,\infty)$. Is the
+convergence uniform (b) on $(0,\infty)$; (c) on $(0,1)$; (d) on $(1,\infty)$?
 \end{abexercise}
 \solutionhead
-(a) $f_n(x)=\frac x{1/n+x^2}\to\frac1x$. The error is
-$\abs{f_n(x)-\frac1x}=\frac1{x(1+nx^2)}$. (b), (c) Not uniform: at $x=\frac1n\in(0,1)$ the error is
-$\frac n{1+1/n}\ge\frac n2$. (d) Uniform: for $x>1$ the error is at most $\frac1{1+n}$.
-
-\begin{abexercise}{6.2.2}{}
-Study, at $0$: (a) $f_n=\ind_{\{1,\frac12,\dots,\frac1n\}}$; (b) $g_n(x)=x$ on $\{1,\dots,\frac1n\}$, $0$ elsewhere; (c) $h_n$
-equal to $1$ at $\frac1n$, to $x$ at $1,\dots,\frac1{n-1}$, $0$ elsewhere.
-\end{abexercise}
-\solutionhead
-Each function in (a)--(c) vanishes on $(-\frac1n,\frac1n)$, so it is continuous at $0$.
-\begin{itemize}
-  \item[(a)] $f_n\to f=\ind_{\{1/k:k\in\N\}}$, not uniformly ($\abs{f_n-f}=1$ at $\frac1{n+1}$); $f$ is
-        discontinuous at $0$. No contradiction: the convergence is not uniform.
-  \item[(b)] $g_n\to g(x)=x\,\ind_{\{1/k\}}(x)$, uniformly ($\sup\abs{g_n-g}=\frac1{n+1}$); $g$ is continuous at $0$ as
-        Theorem~\bookref{function-series:thm:continuity} predicts.
-  \item[(c)] $h_n\to g$ pointwise but not uniformly ($\abs{h_n-g}=1-\frac1n$ at $\frac1n$), and still $g$ is
-        continuous at $0$: uniform convergence is sufficient, not necessary.
-\end{itemize}
-
-\begin{abexercise}{6.2.3}{}
-For $g_n(x)=\frac x{1+x^n}$ and $h_n=\min(1,nx)$ on $[0,\infty)$: (a) limits; (b) why not uniform; (c)
-a set of uniform convergence.
-\end{abexercise}
-\solutionhead
-(a) $g_n\to x$ on $[0,1)$, $\frac12$ at $1$, $0$ on $(1,\infty)$. $h_n\to1$ on $(0,\infty)$ and $h_n(0)=0$. (b) Both
-limits are discontinuous, while all $g_n,h_n$ are continuous. (c) For $g_n$, on $[0,a]$ with
-$a<1$: $\abs{g_n(x)-x}=\frac{x^{n+1}}{1+x^n}\le a^{n+1}$. For $h_n$, on $[a,\infty)$ with $a>0$: $h_n=1$ once $n\ge\frac1a$.
-
-\begin{abexercise}{6.2.4}{}
-If $f$ is uniformly differentiable on an interval, $f'$ is continuous.
-\end{abexercise}
-\solutionhead
-On any closed subinterval $[c,d]$ with $d<\sup A$, let $q_n(y)=n\bigl(f(y+\frac1n)-f(y)\bigr)$, continuous.
-Uniform differentiability says exactly that $q_n\to f'$ uniformly. So $f'$ is continuous
-there (Theorem~\bookref{function-series:thm:continuity}). Near the right end use
-$n\bigl(f(y)-f(y-\frac1n)\bigr)$ instead. (Compare Exercise~5.2.8(b).)
-
-\begin{abexercise}{6.2.5}{Cauchy criterion}
-$(f_n)$ converges uniformly iff it is uniformly Cauchy.
-\end{abexercise}
-\solutionhead
-If $f_n\to f$ uniformly, $\abs{f_n-f_m}\le\abs{f_n-f}+\abs{f-f_m}<\eps$ for $n,m\ge N$. Conversely, each $(f_n(x))$ is
-Cauchy; let $f(x)$ be its limit. Given $\eps$, take $N$ with $\abs{f_n(x)-f_m(x)}<\frac\eps2$ for $n,m\ge N$ and all $x$;
-letting $m\to\infty$, $\abs{f_n(x)-f(x)}\le\frac\eps2<\eps$ for $n\ge N$, all $x$. (Book:
-Theorem~\bookref{function-series:thm:cauchy}.)
-
-\begin{abexercise}{6.2.6}{Inherited properties}
-False under pointwise convergence; which are true under uniform convergence? (a)
-uniform continuity; (b) boundedness; (c) finitely many discontinuities; (d) fewer
-than $M$ discontinuities; (e) countably many discontinuities.
-\end{abexercise}
-\solutionhead
-\emph{Pointwise counterexamples.} (a), (b): $f_n(x)=\frac1{x+1/n}$ on $(0,1)$ is bounded and uniformly
-continuous (Lipschitz with constant $n^2$), with limit $\frac1x$. (c), (e): on $[0,1]$, let $f_n$ be the
-indicator of the (finitely many) rationals with denominator $\le n$; the limit is
-Dirichlet's function, discontinuous everywhere. (d): $x^n$ on $[0,1]$ is continuous; its limit
-has one discontinuity (take $M=1$).
-
-\emph{Under uniform convergence.}
-\begin{itemize}
-  \item[(a)] True: if $\abs{f_N-f}<\frac\eps3$ and $\delta$ serves $f_N$ for $\frac\eps3$, then $\delta$ serves $f$ for $\eps$.
-  \item[(b)] True: $\abs f\le\abs{f_N}+1$ for $N$ with $\abs{f_N-f}<1$.
-  \item[(c)] False: $f_n=\sum_{k\le n}2^{-k}\ind_{[1/k,\infty)}$ has $n$ jumps and converges uniformly ($M$-test) to a
-        function with a jump at every $\frac1k$.
-  \item[(d)] True. If $f$ were discontinuous at distinct $x_1,\dots,x_M$, each $f_n$ would be continuous at
-        one of them; some $x_i$ serves infinitely many $n$, and the uniform limit of that
-        subsequence, $f$, would be continuous at $x_i$.
-  \item[(e)] True: off the countable set $\bigcup_nD_{f_n}$ every $f_n$ is continuous, hence so is $f$.
-\end{itemize}
-
-\begin{abexercise}{6.2.7}{}
-If $f$ is uniformly continuous, $f(x+\frac1n)\to f(x)$ uniformly; not for merely continuous $f$.
-\end{abexercise}
-\solutionhead
-With $\delta$ for $\eps$, $\abs{f(x+\frac1n)-f(x)}<\eps$ for all $x$ once $\frac1n<\delta$. For $f(x)=x^2$, the difference
-$\frac{2x}n+\frac1{n^2}$ is unbounded in $x$.
-
-\begin{abexercise}{6.2.8}{}
-If continuous $g_n\to g$ uniformly on compact $K$ and $g\ne0$ on $K$, then $\frac1{g_n}\to\frac1g$ uniformly.
-\end{abexercise}
-\solutionhead
-$g$ is continuous, so $\abs g\ge m>0$ on $K$. For $n\ge N$, $\abs{g_n-g}<\frac m2$, hence $\abs{g_n}>\frac m2$, and
-$\abs{\frac1{g_n}-\frac1g}=\frac{\abs{g-g_n}}{\abs{g_n}\abs g}\le\frac2{m^2}\abs{g_n-g}$.
-
-\begin{abexercise}{6.2.9}{}
-For uniformly convergent $(f_n)$, $(g_n)$: (a) $f_n+g_n$ converges uniformly; (b) $f_ng_n$ may not;
-(c) it does if all are bounded by $M$.
-\end{abexercise}
-\solutionhead
-(a) $\abs{(f_n+g_n)-(f+g)}\le\abs{f_n-f}+\abs{g_n-g}$. (b) $f_n=g_n=x+\frac1n$ on $\R$: $f_ng_n-x^2=\frac{2x}n+\frac1{n^2}$ is
-unbounded. (c) $\abs g\le M$ too, and $\abs{f_ng_n-fg}\le\abs{f_n}\abs{g_n-g}+\abs g\abs{f_n-f}\le M(\abs{g_n-g}+\abs{f_n-f})$.
-
-\begin{abexercise}{6.2.10}{}
-If increasing $f_n\to f$ pointwise on $[a,b]$ with $f$ continuous, the convergence is uniform.
-\end{abexercise}
-\solutionhead
-$f$ is increasing and uniformly continuous; take $a=x_0<\dots<x_k=b$ with $f(x_i)-f(x_{i-1})<\eps$, and $N$
-with $\abs{f_n(x_i)-f(x_i)}<\eps$ for all $i$, $n\ge N$. For $x\in[x_{i-1},x_i]$,
+(a) Dividing by $n$, $f_n(x)=\frac x{\frac1n+x^2}\to\frac x{x^2}=\frac1x$ for every $x>0$. The
+error is
 \[
-f(x)-2\eps<f(x_{i-1})-\eps<f_n(x_{i-1})\le f_n(x)\le f_n(x_i)<f(x_i)+\eps<f(x)+2\eps.
+  \Bigl|f_n(x)-\frac1x\Bigr|=\Bigl|\frac{nx^2-(1+nx^2)}{x(1+nx^2)}\Bigr|
+  =\frac1{x(1+nx^2)}.
 \]
 
-\begin{abexercise}{6.2.11}{Dini's theorem}
-If continuous $f_n$ increase pointwise to a continuous $f$ on compact $K$, the convergence is
-uniform.
+(b), (c) The convergence is not uniform on $(0,1)$, and therefore not on the larger set
+$(0,\infty)$. For $n\ge2$ take $x=\frac1n\in(0,1)$: the error is
+$\frac n{1+\frac1n}\ge\frac n2$, which does not tend to $0$.
+
+(d) The convergence is uniform on $(1,\infty)$: for $x>1$ the error is at most
+$\frac1{1+n}$, a bound which does not depend on $x$ and tends to $0$.
+
+\begin{abexercise}{6.2.2}{Continuity at $0$ of a limit}
+For each of the three sequences: is each function continuous at $0$, is the convergence
+to the pointwise limit uniform on $\R$, is the limit continuous at $0$? Explain why the
+answers agree with the continuous limit theorem.
+(a) $f_n(x)=1$ if $x\in\{1,\frac12,\dots,\frac1n\}$, and $0$ otherwise.
+(b) $g_n(x)=x$ if $x\in\{1,\frac12,\dots,\frac1n\}$, and $0$ otherwise.
+(c) $h_n(x)=1$ if $x=\frac1n$, $h_n(x)=x$ if $x\in\{1,\frac12,\dots,\frac1{n-1}\}$, and $0$
+otherwise.
 \end{abexercise}
 \solutionhead
-(a) $g_n=f-f_n$ is continuous, $g_n\ge0$, $g_n$ decreases in $n$, and $g_n\to0$ pointwise. (b)
-$K_n=\{g_n\ge\eps\}$ is closed in $K$, hence compact, and $K_{n+1}\subseteq K_n$. Their intersection is
-empty, since $g_n(x)\to0$. By Proposition~\bookref{topology:prop:nested} some $K_N$ is empty;
-then $0\le g_n<\eps$ on $K$ for $n\ge N$. (Book: Theorem~\bookref{function-series:thm:dini}, stated for decreasing sequences;
-apply it to $-f_n$.)
+Every function $f_n$, $g_n$, $h_n$ is $0$ on $(-\frac1n,\frac1n)$; so all of them are continuous
+at $0$. Let $E=\{\frac1k:k\in\N\}$.
+
+(a) The limit is $f=\ind_E$, equal to $1$ on $E$ and to $0$ elsewhere. The convergence is
+not uniform: at $x=\frac1{n+1}$, $\abs{f_n(x)-f(x)}=\abs{0-1}=1$. The limit is not continuous at
+$0$, because $f(\frac1k)=1$ does not tend to $f(0)=0$. The theorem does not apply, since the
+convergence is not uniform.
+
+(b) The limit is $g(x)=x$ on $E$ and $0$ elsewhere. The functions $g_n$ and $g$ differ only
+at the points $\frac1k$ with $k>n$, where $\abs{g_n-g}=\frac1k\le\frac1{n+1}$. So the convergence is
+uniform, and the theorem says that $g$ is continuous at $0$. This is right, because
+$\abs{g(x)}\le\abs x$.
+
+(c) The limit is again $g$: if $x=\frac1k$, then $h_n(x)=x$ as soon as $n>k$. The convergence
+is not uniform: $\abs{h_n(\frac1n)-g(\frac1n)}=1-\frac1n\to1$. Nevertheless $g$ is continuous at $0$.
+This does not contradict the theorem: uniform convergence is sufficient for the
+continuity of the limit, not necessary.
+
+\begin{abexercise}{6.2.3}{Uniform on a smaller set}
+On $[0,\infty)$ let $g_n(x)=\frac x{1+x^n}$, and let $h_n(x)=1$ for $x\ge\frac1n$, $h_n(x)=nx$ for
+$0\le x<\frac1n$. (a) Find the pointwise limits. (b) Why is the convergence not uniform on
+$[0,\infty)$? (c) Find a smaller set on which it is uniform.
+\end{abexercise}
+\solutionhead
+(a) If $0\le x<1$, then $x^n\to0$ and $g_n(x)\to x$. If $x=1$, then $g_n(1)=\frac12$ for all $n$. If
+$x>1$, then $x^n\to\infty$ and $g_n(x)\to0$.
+
+For $h_n$: $h_n(0)=0$ for all $n$, and if $x>0$, then $h_n(x)=1$ as soon as $n\ge\frac1x$. So
+the limit is $0$ at $0$ and $1$ on $(0,\infty)$.
+
+(b) All the functions $g_n$ and $h_n$ are continuous on $[0,\infty)$. The limit of $(g_n)$ is
+discontinuous at $1$, and the limit of $(h_n)$ is discontinuous at $0$. If the convergence
+were uniform, the limits would be continuous (Theorem~6.2.6).
+
+(c) \emph{For $g_n$, on $[0,a]$ with $0<a<1$:}
+\[
+  \abs{g_n(x)-x}=\Bigl|\frac{x-x(1+x^n)}{1+x^n}\Bigr|=\frac{x^{n+1}}{1+x^n}\le a^{n+1}\to0 ,
+\]
+and the bound does not depend on $x$.
+
+\emph{For $h_n$, on $[a,\infty)$ with $a>0$:} once $n\ge\frac1a$, every $x\ge a$ satisfies
+$x\ge\frac1n$, so $h_n(x)=1$ and the error is $0$ on the whole set.
+
+\begin{abexercise}{6.2.4}{Uniform differentiability again}
+With the results of Section~6.2, show that $f'$ is continuous if $f$ is uniformly
+differentiable on an interval $A$ (Exercise~5.2.8).
+\end{abexercise}
+\solutionhead
+The idea is to write $f'$ as a uniform limit of continuous difference quotients. Let
+$c\in A$.
+
+\emph{Case 1: $c$ is not the right end of $A$.} Choose $d\in A$ with $d>c$, let
+$r=\frac{d-c}2$, and let $B=\{y\in A:y\le c+r\}$. For $n\ge\frac1r$ and $y\in B$ we have
+$y<y+\frac1n\le c+2r=d$, so $y+\frac1n\in A$, and we can define on $B$
+\[
+  q_n(y)=\frac{f(y+\frac1n)-f(y)}{\frac1n}.
+\]
+Each $q_n$ is continuous on $B$, because $f$ is continuous.
+
+Let $\eps>0$ and let $\delta$ be as in the definition of uniform differentiability. If
+$\frac1n<\delta$, then $\abs{q_n(y)-f'(y)}<\eps$ for all $y\in B$. So $q_n\to f'$ uniformly on $B$.
+Therefore, by Theorem~6.2.6, $f'$ is continuous on $B$. Since $B$ contains every point of
+$A$ at distance less than $r$ from $c$, $f'$ is continuous at $c$ as a function on $A$.
+
+\emph{Case 2: $c$ is the right end of $A$.} Choose $d\in A$ with $d<c$, let
+$r=\frac{c-d}2$, $B=\{y\in A:y\ge c-r\}$, and use the quotients
+$\frac{f(y-1/n)-f(y)}{-1/n}$ on $B$ for $n\ge\frac1r$. The argument of Case~1 applies word for
+word.
+
+(Compare the direct proof in Exercise~5.2.8(b).)
+
+\begin{abexercise}{6.2.5}{Cauchy criterion for uniform convergence}
+Prove Theorem~6.2.5: $(f_n)$ converges uniformly on $A$ if and only if for every $\eps>0$
+there is $N$ with $\abs{f_n(x)-f_m(x)}<\eps$ for all $m,n\ge N$ and all $x\in A$.
+\end{abexercise}
+\solutionhead
+\emph{($\Rightarrow$)} Let $f_n\to f$ uniformly and $\eps>0$. There is $N$ with
+$\abs{f_n(x)-f(x)}<\frac\eps2$ for all $n\ge N$ and $x\in A$. For $m,n\ge N$ and $x\in A$,
+\[
+  \abs{f_n(x)-f_m(x)}\le\abs{f_n(x)-f(x)}+\abs{f(x)-f_m(x)}<\eps .
+\]
+
+\emph{($\Leftarrow$)} \emph{The candidate.} For each $x\in A$, the sequence of numbers
+$(f_n(x))$ is a Cauchy sequence. So it converges (Theorem~2.6.4); call its limit $f(x)$.
+
+\emph{The convergence is uniform.} Let $\eps>0$, and take $N$ with
+$\abs{f_n(x)-f_m(x)}<\frac\eps2$ for all $m,n\ge N$ and $x\in A$. Fix $n\ge N$ and $x\in A$ and let
+$m\to\infty$. By the order limit theorem, $\abs{f_n(x)-f(x)}\le\frac\eps2<\eps$. The number $N$ does not
+depend on $x$; hence $f_n\to f$ uniformly.
+
+(Book: Theorem~\bookref{function-series:thm:cauchy}.)
+
+\begin{abexercise}{6.2.6}{Inherited properties}
+Let $f_n\to f$ on $A$. Show by examples that the following statements are false for
+pointwise convergence, and decide which are true for uniform convergence. (a) If each
+$f_n$ is uniformly continuous, so is $f$. (b) If each $f_n$ is bounded, so is $f$. (c) If
+each $f_n$ has finitely many discontinuities, so has $f$. (d) If each $f_n$ has fewer than
+$M$ discontinuities ($M\in\N$ fixed), so has $f$. (e) If each $f_n$ has at most countably
+many discontinuities, so has $f$.
+\end{abexercise}
+\solutionhead
+\textbf{Pointwise convergence: counterexamples.}
+
+(a), (b) On $(0,1)$ let $f_n(x)=\frac1{x+\frac1n}$. Then $0<f_n<n$, and
+\[
+  \abs{f_n(x)-f_n(y)}=\frac{\abs{x-y}}{(x+\frac1n)(y+\frac1n)}\le n^2\abs{x-y} .
+\]
+So $f_n$ is bounded and uniformly continuous. The limit $f(x)=\frac1x$ is neither bounded nor
+uniformly continuous on $(0,1)$.
+
+(c), (e) On $[0,1]$ let $f_n(x)=1$ if $x$ is a rational number that can be written with a
+denominator $\le n$, and $f_n(x)=0$ otherwise. There are finitely many such rationals in
+$[0,1]$, so $f_n$ has finitely many discontinuities. The limit is Dirichlet's function,
+which is discontinuous at every point of $[0,1]$, an uncountable set.
+
+(d) On $[0,1]$ let $f_n(x)=x^n$, and $M=1$. Each $f_n$ is continuous, so $f_n$ has fewer than one
+discontinuity. The limit has one, at $x=1$.
+
+\textbf{Uniform convergence.}
+
+(a) True. Let $\eps>0$. Take $N$ with $\abs{f_N(x)-f(x)}<\frac\eps3$ for all $x$, and $\delta>0$ with
+$\abs{f_N(x)-f_N(y)}<\frac\eps3$ whenever $\abs{x-y}<\delta$. For $\abs{x-y}<\delta$,
+\[
+  \abs{f(x)-f(y)}\le\abs{f(x)-f_N(x)}+\abs{f_N(x)-f_N(y)}+\abs{f_N(y)-f(y)}<\eps .
+\]
+
+(b) True. Take $N$ with $\abs{f_N(x)-f(x)}<1$ for all $x$. If $\abs{f_N}\le C$, then
+$\abs f\le C+1$.
+
+(c) False. On $\R$ let $f_n=\sum_{k=1}^n2^{-k}\ind_{[1/k,\infty)}$. Then $f_n$ has $n$
+discontinuities, the points $\frac1k$ with $k\le n$. As
+$0\le2^{-k}\ind_{[1/k,\infty)}\le2^{-k}$, the $M$-test shows that $(f_n)$ converges
+uniformly to a function $f$.
+
+Fix $k$. The functions $f_n-2^{-k}\ind_{[1/k,\infty)}$ with $n\ge k$ are continuous at
+$\frac1k$ and converge uniformly to $f-2^{-k}\ind_{[1/k,\infty)}$; so this function is
+continuous at $\frac1k$. Adding a function that is discontinuous at $\frac1k$, we see that
+$f$ is discontinuous at $\frac1k$. This holds for every $k\in\N$: $f$ has infinitely many
+discontinuities.
+
+(d) True. Suppose that $f$ is discontinuous at $M$ different points $x_1,\dots,x_M$. Each
+$f_n$ has fewer than $M$ discontinuities, so $f_n$ is continuous at one of these points at
+least. There are infinitely many $n$ and finitely many points; so one point $x_i$ serves
+infinitely many $n$. The corresponding subsequence converges uniformly to $f$ and its
+terms are continuous at $x_i$. Therefore $f$ is continuous at $x_i$: a contradiction.
+
+(e) True. Let $D_n$ be the set of discontinuities of $f_n$. The union $\bigcup_nD_n$ is
+finite or countable. Outside this union every $f_n$ is continuous; hence so is $f$. So
+the discontinuities of $f$ all lie in $\bigcup_nD_n$.
+
+\begin{abexercise}{6.2.7}{Small translations}
+Let $f$ be uniformly continuous on $\R$ and $f_n(x)=f(x+\frac1n)$. Show that $f_n\to f$
+uniformly. Show by an example that continuity of $f$ is not enough.
+\end{abexercise}
+\solutionhead
+Let $\eps>0$, and take $\delta>0$ with $\abs{f(s)-f(t)}<\eps$ whenever $\abs{s-t}<\delta$. For
+$n>\frac1\delta$ and every $x\in\R$, the points $x+\frac1n$ and $x$ are at distance $\frac1n<\delta$, so
+$\abs{f_n(x)-f(x)}<\eps$. Hence $f_n\to f$ uniformly.
+
+For $f(x)=x^2$, which is continuous but not uniformly continuous on $\R$,
+$f_n(x)-f(x)=\frac{2x}n+\frac1{n^2}$. At $x=n$ this is greater than $2$, for every $n$. So the
+convergence is not uniform.
+
+\begin{abexercise}{6.2.8}{Reciprocals}
+Let $g_n$ be continuous on a compact set $K$, $g_n\to g$ uniformly, and $g(x)\ne0$ on $K$.
+Show that $\frac1{g_n}\to\frac1g$ uniformly on $K$.
+\end{abexercise}
+\solutionhead
+If $K=\emptyset$ there is nothing to prove. The uniform limit $g$ is continuous on $K$, so
+$\abs g$ attains a minimum $m$ on $K$ (extreme value theorem). As $g$ has no zero, $m>0$.
+
+There is $N$ with $\abs{g_n(x)-g(x)}<\frac m2$ for all $n\ge N$ and $x\in K$. For these $n$,
+\[
+  \abs{g_n(x)}\ge\abs{g(x)}-\abs{g_n(x)-g(x)}>m-\frac m2=\frac m2 .
+\]
+So $\frac1{g_n}$ is defined on $K$ for $n\ge N$, and
+\[
+  \Bigl|\frac1{g_n(x)}-\frac1{g(x)}\Bigr|
+  =\frac{\abs{g(x)-g_n(x)}}{\abs{g_n(x)}\,\abs{g(x)}}
+  \le\frac2{m^2}\,\abs{g_n(x)-g(x)} .
+\]
+The constant $\frac2{m^2}$ does not depend on $x$, and $g_n\to g$ uniformly; therefore
+$\frac1{g_n}\to\frac1g$ uniformly.
+
+\begin{abexercise}{6.2.9}{Sums and products}
+Let $(f_n)$ and $(g_n)$ converge uniformly on $A$. (a) Show that $(f_n+g_n)$ converges
+uniformly. (b) Show by an example that $(f_ng_n)$ need not converge uniformly. (c) Show that
+$(f_ng_n)$ converges uniformly if $\abs{f_n}\le M$ and $\abs{g_n}\le M$ for all $n$.
+\end{abexercise}
+\solutionhead
+Let $f$ and $g$ be the limits.
+
+(a) Let $\eps>0$. For $n$ large enough, $\abs{f_n(x)-f(x)}<\frac\eps2$ and $\abs{g_n(x)-g(x)}<\frac\eps2$ for
+all $x\in A$. Then $\abs{(f_n+g_n)(x)-(f+g)(x)}<\eps$ for all $x\in A$.
+
+(b) On $\R$ let $f_n(x)=g_n(x)=x+\frac1n$. Both converge uniformly to $x$, with the error
+$\frac1n$. But $f_n(x)g_n(x)-x^2=\frac{2x}n+\frac1{n^2}$, which is greater than $2$ at $x=n$. So
+$(f_ng_n)$ does not converge uniformly to its pointwise limit $x^2$.
+
+(c) Letting $n\to\infty$ in $\abs{g_n(x)}\le M$ gives $\abs{g(x)}\le M$. Subtract and add $f_n(x)g(x)$:
+\begin{align*}
+  \abs{f_n(x)g_n(x)-f(x)g(x)}
+  &\le\abs{f_n(x)}\,\abs{g_n(x)-g(x)}+\abs{g(x)}\,\abs{f_n(x)-f(x)}\\
+  &\le M\bigl(\abs{g_n(x)-g(x)}+\abs{f_n(x)-f(x)}\bigr).
+\end{align*}
+Given $\eps>0$, both differences are less than $\frac\eps{2M}$ for all $x\in A$, once $n$ is
+large enough. Then the left side is less than $\eps$ for all $x\in A$.
+
+(Book: Exercise~\bookref{function-series:exr:products}.)
+
+\begin{abexercise}{6.2.10}{Increasing functions}
+Let $f_n\to f$ pointwise on $[a,b]$ with $f$ continuous. If each $f_n$ is increasing (but not
+necessarily continuous), show that $f_n\to f$ uniformly.
+\end{abexercise}
+\solutionhead
+The idea is to control the error at finitely many points, and to use the monotonicity
+between them.
+
+If $x<y$, then $f_n(x)\le f_n(y)$ for all $n$, and in the limit $f(x)\le f(y)$. So $f$ is
+increasing. It is also uniformly continuous, as a continuous function on a compact
+set.
+
+Let $\eps>0$. By uniform continuity there is a partition $a=x_0<x_1<\dots<x_k=b$ with
+$f(x_i)-f(x_{i-1})<\eps$ for every $i$. As there are finitely many points $x_i$, there is $N$
+with $\abs{f_n(x_i)-f(x_i)}<\eps$ for all $i$ and all $n\ge N$.
+
+Let $n\ge N$ and $x\in[x_{i-1},x_i]$. Then
+\begin{align*}
+  f_n(x)&\le f_n(x_i)<f(x_i)+\eps<f(x_{i-1})+2\eps\le f(x)+2\eps,\\
+  f_n(x)&\ge f_n(x_{i-1})>f(x_{i-1})-\eps>f(x_i)-2\eps\ge f(x)-2\eps .
+\end{align*}
+So $\abs{f_n(x)-f(x)}<2\eps$ for all $x\in[a,b]$ and $n\ge N$: the convergence is uniform.
+
+\begin{abexercise}{6.2.11}{Dini's theorem}
+Let $f_n\to f$ pointwise on a compact set $K$, with $f_n$ and $f$ continuous, and let the
+sequence $(f_n(x))$ be increasing for each $x\in K$. Show that $f_n\to f$ uniformly: (a)
+restate the hypotheses for $g_n=f-f_n$; (b) study $K_n=\{x\in K:g_n(x)\ge\eps\}$.
+\end{abexercise}
+\solutionhead
+(a) Each $g_n$ is continuous on $K$. For each $x$ the sequence $(g_n(x))$ is decreasing and
+tends to $0$; so $g_n(x)\ge0$. We must show that $g_n\to0$ uniformly.
+
+(b) Let $\eps>0$. The set $K_n$ is closed: if $x$ is the limit of points $x_j\in K_n$, then
+$x\in K$ because $K$ is closed, and $g_n(x)=\lim_jg_n(x_j)\ge\eps$. As a closed and bounded
+set, $K_n$ is compact. As $g_{n+1}\le g_n$, $K_{n+1}\subseteq K_n$.
+
+No point $x\in K$ belongs to all the $K_n$, because $g_n(x)\to0$; so $\bigcap_nK_n=\emptyset$. If
+all the $K_n$ were non-empty, their intersection would be non-empty (Theorem~3.3.5,
+nested compact sets). Hence $K_N=\emptyset$ for some $N$.
+
+For $n\ge N$, $K_n\subseteq K_N=\emptyset$, that is, $0\le g_n(x)<\eps$ for all $x\in K$. Hence
+$g_n\to0$ uniformly.
+
+(Book: Theorem~\bookref{function-series:thm:dini}, stated for decreasing sequences; for an
+increasing sequence apply it to $-f_n$ and $-f$.)
 
 \begin{abexercise}{6.2.12}{The Cantor function}
-$f_0(x)=x$, and $f_{n+1}=\frac12f_n(3x)$ on $[0,\frac13]$, $\frac12$ on $(\frac13,\frac23)$, $\frac12+\frac12f_n(3x-2)$ on $[\frac23,1]$. (a)
-Sketch; (b) $(f_n)$ converges uniformly; (c) the limit $f$ is continuous, increasing,
-$f(0)=0$, $f(1)=1$, and $f'=0$ on $[0,1]\setminus C$.
+Let $f_0(x)=x$ on $[0,1]$ and, for $n\ge0$,
+\[
+  f_{n+1}(x)=\tfrac12f_n(3x)\ \text{ on }[0,\tfrac13],\qquad
+  \tfrac12\ \text{ on }(\tfrac13,\tfrac23),\qquad
+  \tfrac12f_n(3x-2)+\tfrac12\ \text{ on }[\tfrac23,1].
+\]
+(a) Sketch $f_0$ and $f_1$; observe that $f_1$ is continuous, increasing and constant on
+$(\frac13,\frac23)$. (b) Show that $(f_n)$ converges uniformly on $[0,1]$. (c) Show that the limit
+$f$ is continuous and increasing, $f(0)=0$, $f(1)=1$, and $f'(x)=0$ on $[0,1]\setminus C$, where
+$C$ is the Cantor set.
 \end{abexercise}
 \solutionhead
+(a) The picture shows $f_0$, $f_1$, $f_2$, and $f_7$, which is very close to $f$. On $[0,\frac13]$
+and on $[\frac23,1]$ the graph of $f_{n+1}$ is a copy of the graph of $f_n$, three times as
+narrow and half as high.
 \begin{center}
 \begin{tikzpicture}
 \begin{axis}[width=8cm,height=7cm,xmin=0,xmax=1.02,ymin=0,ymax=1.02,axis lines=left,
@@ -206,452 +394,1088 @@ $f(0)=0$, $f(1)=1$, and $f'=0$ on $[0,1]\setminus C$.
 \end{axis}
 \end{tikzpicture}
 \end{center}
-(b) First, $\sup\abs{f_1-f_0}=\frac16$, attained at $\frac13$ and $\frac23$. For $n\ge1$ the recursion gives,
-on $[0,\frac13]$,
-\[
-\abs{f_{n+1}(x)-f_n(x)}=\tfrac12\abs{f_n(3x)-f_{n-1}(3x)};
-\]
-on the middle third both functions equal $\frac12$; and $[\frac23,1]$ behaves like $[0,\frac13]$. So
-\[
-\sup\abs{f_{n+1}-f_n}\le\tfrac12\sup\abs{f_n-f_{n-1}}\le\tfrac16\cdot2^{-n},
-\]
-and for $m>n$, $\sup\abs{f_m-f_n}\le\frac13\cdot2^{-n}$: the sequence is uniformly Cauchy.
-(c) By induction each $f_n$ is continuous and increasing with $f_n(0)=0$, $f_n(1)=1$, and
-constant on each open interval removed in the first $n$ steps of the Cantor
-construction. The limit is continuous (uniform limit), increasing, with $f(0)=0$,
-$f(1)=1$. A point $x\in[0,1]\setminus C$ lies in an interval removed at some step $m$; all $f_n$ with
-$n\ge m$ are constant there, hence so is $f$, and $f'(x)=0$.
 
-\begin{abexercise}{6.2.13}{Diagonal subsequences}
-A uniformly bounded sequence $(f_n)$ on a countable set $A=\{x_1,x_2,\dots\}$ has a subsequence
-converging at every point.
+\emph{Three properties of every $f_n$.} By induction, $f_n$ is continuous and increasing on
+$[0,1]$, with $f_n(0)=0$ and $f_n(1)=1$. This holds for $f_0$. If it holds for $f_n$, then
+$f_{n+1}(0)=\frac12f_n(0)=0$ and $f_{n+1}(1)=\frac12f_n(1)+\frac12=1$. The three pieces of $f_{n+1}$ are
+continuous and increasing; they fit together, because
+\[
+  f_{n+1}(\tfrac13)=\tfrac12f_n(1)=\tfrac12,\qquad
+  f_{n+1}(\tfrac23)=\tfrac12f_n(0)+\tfrac12=\tfrac12 .
+\]
+
+(b) We compare consecutive functions. Let $s_n$ be the maximum of $\abs{f_{n+1}-f_n}$ on
+$[0,1]$. For $n=0$: on $[0,\frac13]$ the difference is $\frac32x-x=\frac x2\le\frac16$; on the middle third
+it is $\abs{\frac12-x}\le\frac16$; on $[\frac23,1]$ it is $\abs{\frac32x-\frac12-x}=\frac12(1-x)\le\frac16$. So
+$s_0=\frac16$.
+
+Let $n\ge1$. On $[0,\frac13]$,
+\[
+  \abs{f_{n+1}(x)-f_n(x)}=\tfrac12\abs{f_n(3x)-f_{n-1}(3x)}\le\tfrac12s_{n-1}.
+\]
+On the middle third both functions are $\frac12$. On $[\frac23,1]$,
+\[
+  \abs{f_{n+1}(x)-f_n(x)}=\tfrac12\abs{f_n(3x-2)-f_{n-1}(3x-2)}\le\tfrac12s_{n-1}.
+\]
+So $s_n\le\frac12s_{n-1}$, and by induction $s_n\le\frac16\cdot2^{-n}$.
+
+For $m>n$ the triangle inequality gives, for all $x\in[0,1]$,
+\[
+  \abs{f_m(x)-f_n(x)}\le\sum_{j=n}^{m-1}s_j\le\frac16\sum_{j=n}^\infty2^{-j}
+  =\frac16\cdot2^{1-n}=\frac13\cdot2^{-n} .
+\]
+Therefore, by the Cauchy criterion (Theorem~6.2.5), $(f_n)$ converges uniformly on
+$[0,1]$.
+
+(c) The limit $f$ is continuous, as a uniform limit of continuous functions. If
+$x<y$, then $f_n(x)\le f_n(y)$ for all $n$, so $f(x)\le f(y)$: $f$ is increasing. Also
+$f(0)=\lim f_n(0)=0$ and $f(1)=\lim f_n(1)=1$.
+
+\emph{Constant on the removed intervals.} We show by induction on $m\ge1$: on each open
+interval removed at the $m$-th step of the construction of $C$, all the functions $f_n$
+with $n\ge m$ are equal to one constant. For $m=1$ the interval is $(\frac13,\frac23)$, and
+$f_n=\frac12$ there for $n\ge1$. Let $J$ be removed at the step $m+1$, and suppose
+$J\subseteq[0,\frac13]$. Then $3J=\{3x:x\in J\}$ is removed at the step $m$. For $n\ge m+1$ and
+$x\in J$, $f_n(x)=\frac12f_{n-1}(3x)$ with $n-1\ge m$, which is a constant by the induction
+hypothesis. If $J\subseteq[\frac23,1]$, the same holds with $3x-2$ and
+$f_n(x)=\frac12f_{n-1}(3x-2)+\frac12$.
+
+\emph{Conclusion.} Let $x\in[0,1]\setminus C$. Then $x$ belongs to an open interval $J$
+removed at some step $m$. The functions $f_n$ with $n\ge m$ are equal to one constant on
+$J$; so $f$ is constant on $J$, and therefore $f'(x)=0$.
+
+\begin{abexercise}{6.2.13}{A subsequence that converges on a countable set}
+Let $A=\{x_1,x_2,x_3,\dots\}$ be countable, and $f_n\colon A\to\R$ with $\abs{f_n(x)}\le M$ for
+all $n$ and $x$. Show that a subsequence of $(f_n)$ converges at every point of $A$: (a)
+at $x_1$; (b) at $x_1$ and $x_2$; (c) at all points, with a nested family of subsequences.
 \end{abexercise}
 \solutionhead
-(a) $(f_n(x_1))$ is bounded; Bolzano--Weierstrass gives a subsequence $(f_{1,k})$ converging at
-$x_1$. (b) $(f_{1,k}(x_2))$ is bounded; take a further subsequence $(f_{2,k})$ converging at $x_2$
-(and still at $x_1$). (c) Inductively, $(f_{m,k})_k$ is a subsequence of $(f_{m-1,k})_k$ converging at
-$x_1,\dots,x_m$. The diagonal $g_k=f_{k,k}$ is a subsequence of $(f_n)$, and for $k\ge m$ it is a
-subsequence of $(f_{m,k})$, so it converges at $x_m$, for every $m$.
+(a) The sequence of numbers $(f_n(x_1))_n$ is bounded by $M$. By the Bolzano--Weierstrass
+theorem it has a convergent subsequence. Write $(f_{1,k})_k$ for the corresponding
+subsequence of $(f_n)$: the numbers $f_{1,k}(x_1)$ converge.
+
+(b) The sequence of numbers $(f_{1,k}(x_2))_k$ is also bounded by $M$. So $(f_{1,k})$ has a
+subsequence $(f_{2,k})_k$ such that $f_{2,k}(x_2)$ converges. As a subsequence of
+$(f_{1,k})$, $(f_{2,k})$ still converges at $x_1$.
+
+(c) Continuing in this way, we get for every $m$ a subsequence $(f_{m,k})_k$ of
+$(f_{m-1,k})_k$ which converges at $x_1,\dots,x_m$. Write the functions in a table, the
+$m$-th row being the $m$-th subsequence, and take the diagonal:
+\[
+  \begin{array}{cccc}
+    \mathbf{f_{1,1}} & f_{1,2} & f_{1,3} & \cdots\\
+    f_{2,1} & \mathbf{f_{2,2}} & f_{2,3} & \cdots\\
+    f_{3,1} & f_{3,2} & \mathbf{f_{3,3}} & \cdots\\
+    \vdots & \vdots & \vdots & \ddots
+  \end{array}
+  \qquad g_k=f_{k,k}.
+\]
+
+\emph{$(g_k)$ is a subsequence of $(f_n)$.} The function $f_{k+1,k+1}$ is the $(k+1)$-st term
+of a subsequence of the $k$-th row. So it stands in the $k$-th row at the place $k+1$ or
+later, that is, strictly after $f_{k,k}$. Hence the indices of $g_1,g_2,\dots$ in the
+original sequence increase strictly.
+
+\emph{$(g_k)$ converges at every $x_m$.} For $k\ge m$ the function $g_k$ belongs to the
+$k$-th row, which is a subsequence of the $m$-th row. So, from $k=m$ on, $(g_k)$ is a
+subsequence of $(f_{m,k})_k$, and the numbers $g_k(x_m)$ converge.
 
 \begin{abexercise}{6.2.14}{Equicontinuity}
-(a) Compare equicontinuity with uniform continuity of each $f_n$. (b) Is $g_n=x^n$
-equicontinuous on $[0,1]$? Uniformly continuous?
+A sequence $(f_n)$ on $E\subseteq\R$ is \emph{equicontinuous} if for every $\eps>0$ there is
+$\delta>0$ with $\abs{f_n(x)-f_n(y)}<\eps$ for all $n$ and all $x,y\in E$ with $\abs{x-y}<\delta$. (a) How
+does this differ from the uniform continuity of each $f_n$? (b) Why is $g_n(x)=x^n$ not
+equicontinuous on $[0,1]$? Is each $g_n$ uniformly continuous?
 \end{abexercise}
 \solutionhead
-(a) Equicontinuity asks for one $\delta$ for all $n$; uniform continuity of each $f_n$ allows $\delta$ to
-depend on $n$. (b) Each $g_n$ is uniformly continuous (continuous on a compact set), but
-the graphs get steeper near $1$: for any $\delta$, $g_n(1)-g_n(1-\frac\delta2)=1-(1-\frac\delta2)^n\to1$. So no single $\delta$
-serves $\eps=\frac12$.
+(a) In both cases $\delta$ does not depend on the points $x,y$. If each $f_n$ is uniformly
+continuous, $\delta$ may depend on $n$. Equicontinuity asks for one $\delta$ that serves all the
+functions $f_n$ at once.
+
+(b) Each $g_n$ is uniformly continuous, as a continuous function on the compact set
+$[0,1]$. But the graphs become steeper and steeper near $1$. Let $0<\delta<1$ and take
+$x=1$, $y=1-\frac\delta2$. Then $\abs{x-y}<\delta$ and
+\[
+  g_n(x)-g_n(y)=1-\Bigl(1-\frac\delta2\Bigr)^n\to1\qquad(n\to\infty).
+\]
+So for $\eps=\frac12$ no $\delta$ serves all $n$.
 
 \begin{abexercise}{6.2.15}{Arzel\`a--Ascoli theorem}
-A bounded equicontinuous sequence on $[0,1]$ has a uniformly convergent subsequence.
+Let $f_n\colon[0,1]\to\R$ with $\abs{f_n(x)}\le M$ for all $n$ and $x$, and let $(f_n)$ be
+equicontinuous. Show that $(f_n)$ has a uniformly convergent subsequence: (a) find a
+subsequence $(g_k)$ that converges at every rational point of $[0,1]$; (b) given $\eps$,
+find finitely many rational points $r_1,\dots,r_m$ and an index $N$; (c) show that
+$\abs{g_s(x)-g_t(x)}<\eps$ for all $s,t\ge N$ and $x\in[0,1]$.
 \end{abexercise}
 \solutionhead
-(a) Apply Exercise~6.2.13 to $\Q\cap[0,1]$: a subsequence $g_k$ converges at every rational. (b)
-With $\delta$ from equicontinuity for $\frac\eps3$, finitely many rationals $r_1,\dots,r_m$ have neighbourhoods
-$\ball{r_i}\delta$ covering $[0,1]$ (compactness, or simply a fine grid). Each $(g_k(r_i))$ is Cauchy; take
-$N$ larger than the $m$ indices obtained. Finiteness makes the maximum exist. (c) For
-$x\in[0,1]$ pick $r_i$ with $\abs{x-r_i}<\delta$; for $s,t\ge N$,
+(a) The set $\Q\cap[0,1]$ is countable. By Exercise~6.2.13, a subsequence $(g_k)$ of
+$(f_n)$ converges at every point of $\Q\cap[0,1]$.
+
+(b) Let $\eps>0$. By equicontinuity there is $\delta>0$ with $\abs{g_k(x)-g_k(y)}<\frac\eps3$ for all
+$k$ and all $x,y$ with $\abs{x-y}<\delta$. Choose $q\in\N$ with $\frac1q<\delta$; every $x\in[0,1]$ is
+at distance less than $\delta$ from one of the finitely many rational points
+$0,\frac1q,\frac2q,\dots,1$. Call these points $r_1,\dots,r_m$.
+
+For each $i$ the sequence $(g_k(r_i))_k$ converges, so it is a Cauchy sequence. There is
+$N_i$ with $\abs{g_s(r_i)-g_t(r_i)}<\frac\eps3$ for all $s,t\ge N_i$. Let
+$N=\max\{N_1,\dots,N_m\}$. This maximum exists because there are finitely many points
+$r_i$; for infinitely many points the numbers $N_i$ could be unbounded.
+
+(c) Let $x\in[0,1]$ and $s,t\ge N$. Choose $r_i$ with $\abs{x-r_i}<\delta$. Then
 \[
-\abs{g_s(x)-g_t(x)}\le\abs{g_s(x)-g_s(r_i)}+\abs{g_s(r_i)-g_t(r_i)}+\abs{g_t(r_i)-g_t(x)}<\eps.
+  \abs{g_s(x)-g_t(x)}\le\abs{g_s(x)-g_s(r_i)}+\abs{g_s(r_i)-g_t(r_i)}
+  +\abs{g_t(r_i)-g_t(x)}<\frac\eps3+\frac\eps3+\frac\eps3=\eps .
 \]
-So $(g_k)$ is uniformly Cauchy and converges uniformly (Exercise~6.2.5).
+Therefore, by the Cauchy criterion (Theorem~6.2.5), $(g_k)$ converges uniformly on
+$[0,1]$.
 
 \subsection*{Section 6.3}
 
-\begin{abexercise}{6.3.1}{}
-$g_n=\frac{x^n}n$ on $[0,1]$: (a) the limit $g$ and $g'$; (b) the limit $h$ of $g_n'$; is it uniform; is $h=g'$?
+\begin{abexercise}{6.3.1}{The limit of the derivatives is not the derivative}
+Let $g_n(x)=\frac{x^n}n$ on $[0,1]$. (a) Show that $(g_n)$ converges uniformly, find
+$g=\lim g_n$ and $g'$. (b) Show that $(g_n')$ converges on $[0,1]$. Is the convergence
+uniform? Compare $h=\lim g_n'$ with $g'$.
 \end{abexercise}
 \solutionhead
-(a) $\abs{g_n}\le\frac1n$: $g_n\to0$ uniformly, $g'=0$. (b) $g_n'=x^{n-1}\to h$, with $h=0$ on $[0,1)$ and $h(1)=1$;
-not uniformly ($h$ is discontinuous). $h\ne g'$ at $x=1$.
+(a) As $0\le g_n(x)\le\frac1n$ on $[0,1]$, $(g_n)$ converges uniformly to $g=0$. So $g'(x)=0$ for
+all $x\in[0,1]$.
 
-\begin{abexercise}{6.3.2}{}
-$h_n=\sqrt{x^2+\frac1n}$: (a) uniform limit; (b) the limit of $h_n'$, and why it is not uniform near $0$.
-\end{abexercise}
-\solutionhead
-(a) $h_n\to\abs x$, and $0\le h_n-\abs x=\frac{1/n}{h_n+\abs x}\le\frac{1/n}{\sqrt{1/n}}=\frac1{\sqrt n}$. (b) $h_n'=\frac x{\sqrt{x^2+1/n}}\to g$,
-with $g=-1,0,1$ for $x<0$, $x=0$, $x>0$. A uniform limit of the continuous $h_n'$ on a neighbourhood
-of $0$ would be continuous there; $g$ is not.
+(b) $g_n'(x)=x^{n-1}$ tends to $0$ if $0\le x<1$ and to $1$ if $x=1$. So $h=0$ on $[0,1)$ and
+$h(1)=1$. The functions $g_n'$ are continuous and $h$ is not; therefore the convergence is
+not uniform. The functions $h$ and $g'$ are not the same: they differ at $x=1$.
 
-\begin{abexercise}{6.3.3}{}
-$f_n=\frac x{1+nx^2}$: (a) extrema, uniform limit; (b) where is $f'(x)=\lim f_n'(x)$?
+\begin{abexercise}{6.3.2}{Smooth functions with a corner in the limit}
+Let $h_n(x)=\sqrt{x^2+\frac1n}$. (a) Find the limit and show that the convergence is uniform on
+$\R$. (b) Show that $\lim h_n'(x)$ exists for all $x$, and explain why the convergence of
+$(h_n')$ is not uniform on any neighbourhood of $0$.
 \end{abexercise}
 \solutionhead
-(a) $f_n'=\frac{1-nx^2}{(1+nx^2)^2}$ vanishes at $\pm\frac1{\sqrt n}$, giving the maximum $\frac1{2\sqrt n}$ and minimum $-\frac1{2\sqrt n}$
-(and $f_n\to0$ at $\pm\infty$). So $\abs{f_n}\le\frac1{2\sqrt n}$, and $f_n\to f=0$ uniformly. (b) $f_n'(0)=1$, while for
-$x\ne0$, $f_n'(x)\to0$. So $f'(x)=\lim f_n'(x)$ exactly for $x\ne0$.
-
-\begin{abexercise}{6.3.4}{}
-$h_n=\frac{\sin nx}{\sqrt n}\to0$ uniformly, but $(h_n'(x))$ diverges for every $x$.
-\end{abexercise}
-\solutionhead
-$\abs{h_n}\le\frac1{\sqrt n}$. If $h_n'(x)=\sqrt n\cos nx$ converged, then $\cos nx\to0$, so
-$\cos2nx=2\cos^2nx-1\to-1$; but $(\cos2nx)$ is a subsequence of $(\cos nx)$.
-
-\begin{abexercise}{6.3.5}{}
-Show in two ways that the limit is differentiable: (a), (b) for $g_n=\frac{nx+x^2}{2n}$; (c) for
-$f_n=\frac{nx^2+1}{2n+x}$.
-\end{abexercise}
-\solutionhead
-(a) $g_n=\frac x2+\frac{x^2}{2n}\to\frac x2$, with derivative $\frac12$. (b) $g_n'=\frac12+\frac xn$, and on $[-M,M]$,
-$\abs{g_n'-\frac12}\le\frac Mn$; the theorem on derivatives
-(Theorem~\bookref{function-series:thm:derivative}) gives $g'=\frac12$. (c) $f_n=\frac{x^2+1/n}{2+x/n}\to\frac{x^2}2$, with
-derivative $x$. For $n>M$ and $\abs x\le M$,
+(a) $h_n(x)\to\sqrt{x^2}=\abs x$. Multiplying and dividing by the sum $h_n(x)+\abs x$,
 \[
-f_n'(x)=\frac{4n^2x+nx^2-1}{(2n+x)^2},\qquad
-\abs{f_n'(x)-x}=\frac{\abs{3nx^2+1+x^3}}{(2n+x)^2}\le\frac{3nM^2+1+M^3}{n^2}\to0,
+  0\le h_n(x)-\abs x=\frac{h_n(x)^2-x^2}{h_n(x)+\abs x}=\frac{\frac1n}{h_n(x)+\abs x}
+  \le\frac{\frac1n}{\frac1{\sqrt n}}=\frac1{\sqrt n},
 \]
-so again the theorem gives $f'=x$.
+because $h_n(x)\ge\sqrt{\frac1n}$. The bound does not depend on $x$, so the convergence is uniform
+on $\R$.
 
-\begin{abexercise}{6.3.6}{}
-(a) Nowhere-differentiable $f_n\to f$ uniformly, $f$ differentiable. (b) Differentiable $f_n$
-with $(f_n')$ uniformly convergent and $(f_n(x))$ divergent everywhere. (c) $(f_n)$, $(f_n')$
-uniformly convergent, $f$ not differentiable somewhere.
+(b) By the chain rule $h_n'(x)=\frac x{\sqrt{x^2+\frac1n}}$. If $x\ne0$, this tends to
+$\frac x{\abs x}$; and $h_n'(0)=0$. So $(h_n')$ converges to the function $g$ with $g(x)=-1$ for
+$x<0$, $g(0)=0$, $g(x)=1$ for $x>0$.
+
+The functions $h_n'$ are continuous. If the convergence were uniform on a neighbourhood
+of $0$, the limit $g$ would be continuous at $0$; but it is not.
+
+\begin{abexercise}{6.3.3}{Where the derivative of the limit is the limit of the derivatives}
+Let $f_n(x)=\frac x{1+nx^2}$ on $\R$. (a) Find the points where $f_n$ attains its maximum and its
+minimum, and show that $(f_n)$ converges uniformly. (b) For which $x$ is
+$f'(x)=\lim f_n'(x)$, where $f=\lim f_n$?
 \end{abexercise}
 \solutionhead
-(a) $f_n=\frac gn$ with $g$ the function of Section~5.4: $f_n\to0$. (b) $f_n=n$. (c) Impossible: on each
-$[a,b]$ Theorem~\bookref{function-series:thm:derivative} makes $f$ differentiable.
+(a) By the quotient rule,
+\[
+  f_n'(x)=\frac{1+nx^2-x\cdot2nx}{(1+nx^2)^2}=\frac{1-nx^2}{(1+nx^2)^2}.
+\]
+It is positive for $\abs x<\frac1{\sqrt n}$ and negative for $\abs x>\frac1{\sqrt n}$. So on
+$[0,\infty)$ the function $f_n$ increases up to $\frac1{\sqrt n}$ and then decreases: its maximum
+there is
+\[
+  f_n\bigl(\tfrac1{\sqrt n}\bigr)=\frac{1/\sqrt n}{1+1}=\frac1{2\sqrt n}.
+\]
+As $f_n(-x)=-f_n(x)$ and $f_n\ge0$ on $[0,\infty)$, this is the maximum on $\R$, and the minimum
+is $-\frac1{2\sqrt n}$, attained at $-\frac1{\sqrt n}$.
 
-\begin{abexercise}{6.3.7}{}
-If $f_n'$ converges uniformly on $[a,b]$ and $f_n(x_0)$ converges, then $f_n$ converges uniformly.
+Hence $\abs{f_n(x)}\le\frac1{2\sqrt n}$ for all $x\in\R$, and $f_n\to f=0$ uniformly on $\R$.
+
+(b) $f'=0$. At $0$, $f_n'(0)=1$ for all $n$. For $x\ne0$,
+\[
+  \abs{f_n'(x)}\le\frac{1+nx^2}{(1+nx^2)^2}=\frac1{1+nx^2}\to0 .
+\]
+So $f'(x)=\lim f_n'(x)$ for every $x\ne0$, and not for $x=0$.
+
+\begin{abexercise}{6.3.4}{Derivatives that diverge everywhere}
+Let $h_n(x)=\frac{\sin(nx)}{\sqrt n}$. Show that $h_n\to0$ uniformly on $\R$, and that $(h_n'(x))$
+diverges for every $x\in\R$.
 \end{abexercise}
 \solutionhead
-By the mean value theorem applied to $f_n-f_m$,
+As $\abs{h_n(x)}\le\frac1{\sqrt n}$ for all $x$, $h_n\to0$ uniformly.
+
+The derivative is $h_n'(x)=\sqrt n\cos(nx)$. Suppose that $(h_n'(x))$ converges for some
+$x$. Then $\cos(nx)=\frac{h_n'(x)}{\sqrt n}\to0$. The subsequence $\cos(2nx)$ tends to $0$ as well.
+But $\cos(2nx)=2\cos^2(nx)-1\to-1$: a contradiction.
+
+\begin{abexercise}{6.3.5}{Differentiating a limit in two ways}
+Let $g_n(x)=\frac{nx+x^2}{2n}$ and $g=\lim g_n$. (a) Compute $g(x)$, then $g'(x)$. (b) Compute
+$g_n'(x)$, show that $(g_n')$ converges uniformly on every $[-M,M]$, and deduce $g'$ from
+Theorem~6.3.3. (c) Do the same for $f_n(x)=\frac{nx^2+1}{2n+x}$.
+\end{abexercise}
+\solutionhead
+(a) $g_n(x)=\frac x2+\frac{x^2}{2n}\to\frac x2$. So $g(x)=\frac x2$ and $g'(x)=\frac12$.
+
+(b) $g_n'(x)=\frac12+\frac xn$. On $[-M,M]$, $\abs{g_n'(x)-\frac12}=\frac{\abs x}n\le\frac Mn\to0$, so
+$g_n'\to\frac12$ uniformly on $[-M,M]$. Also $g_n(0)=0$ converges. Therefore, by
+Theorem~6.3.3, $g'(x)=\frac12$ on $[-M,M]$. As $M$ is arbitrary, this holds on $\R$.
+
+(c) \emph{The limit.} Fix $x$. For $n>\frac{\abs x}2$ the denominator is positive, and
+\[
+  f_n(x)=\frac{x^2+\frac1n}{2+\frac xn}\to\frac{x^2}2=f(x),\qquad f'(x)=x .
+\]
+
+\emph{The derivatives.} By the quotient rule,
+\[
+  f_n'(x)=\frac{2nx(2n+x)-(nx^2+1)}{(2n+x)^2}=\frac{4n^2x+nx^2-1}{(2n+x)^2}.
+\]
+Subtract $x=\frac{x(4n^2+4nx+x^2)}{(2n+x)^2}$:
+\[
+  f_n'(x)-x=\frac{-3nx^2-1-x^3}{(2n+x)^2}.
+\]
+Let $\abs x\le M$ and $n>M$. Then $2n+x\ge2n-M>n$, so
+\[
+  \abs{f_n'(x)-x}\le\frac{3nM^2+1+M^3}{n^2}\to0 .
+\]
+The bound does not depend on $x$. So $f_n'(x)\to x$ uniformly on $[-M,M]$, and
+$f_n(0)=\frac1{2n}$ converges. Therefore, by Theorem~6.3.3, $f'(x)=x$ on $[-M,M]$, for every
+$M$.
+
+\begin{abexercise}{6.3.6}{Three requests}
+Find sequences of functions on $\R$, or explain why there is none. (a) Nowhere
+differentiable $f_n$ that converge uniformly to a differentiable $f$. (b) Differentiable
+$f_n$ such that $(f_n')$ converges uniformly but $(f_n(x))$ converges for no $x$. (c)
+Differentiable $f_n$ such that $(f_n)$ and $(f_n')$ converge uniformly, but $f=\lim f_n$ is
+not differentiable at some point.
+\end{abexercise}
+\solutionhead
+(a) Let $g$ be the nowhere differentiable function of Section~5.4, and $f_n=\frac1ng$. If
+$f_n$ were differentiable at a point, so would be $g=nf_n$. As $0\le g\le2$,
+$\abs{f_n}\le\frac2n$, so $f_n\to0$ uniformly, and the function $0$ is differentiable.
+
+(b) Let $f_n(x)=n$ for all $x$. Then $f_n'=0$ converges uniformly, and $(f_n(x))$ diverges for
+every $x$.
+
+(c) Impossible. Let $x\in\R$ and take $[a,b]$ with $a<x<b$. On $[a,b]$ the sequences $(f_n)$
+and $(f_n')$ converge uniformly. So $f$ is differentiable at $x$, by
+Theorem~6.3.1.
+
+\begin{abexercise}{6.3.7}{Uniform convergence from the derivatives}
+Prove Theorem~6.3.2: if the $f_n$ are differentiable on $[a,b]$, $(f_n')$ converges
+uniformly on $[a,b]$, and $(f_n(x_0))$ converges for some $x_0\in[a,b]$, then $(f_n)$ converges
+uniformly on $[a,b]$.
+\end{abexercise}
+\solutionhead
+Let $\eps>0$. By the Cauchy criterion for $(f_n')$ and for the numbers $f_n(x_0)$, there is $N$
+such that for all $m,n\ge N$
+\[
+  \abs{f_n'(t)-f_m'(t)}<\frac\eps{2(b-a)}\quad(t\in[a,b]),\qquad
+  \abs{f_n(x_0)-f_m(x_0)}<\frac\eps2 .
+\]
+Let $m,n\ge N$ and $x\in[a,b]$, $x\ne x_0$. The mean value theorem for the function
+$f_n-f_m$ gives $c$ between $x$ and $x_0$ with
+\[
+  \bigl(f_n(x)-f_m(x)\bigr)-\bigl(f_n(x_0)-f_m(x_0)\bigr)
+  =\bigl(f_n'(c)-f_m'(c)\bigr)(x-x_0).
+\]
+By the triangle inequality,
 \begin{align*}
-\abs{f_n(x)-f_m(x)}&\le\abs{f_n'(c)-f_m'(c)}\,\abs{x-x_0}+\abs{f_n(x_0)-f_m(x_0)}\\
-&\le(b-a)\sup\abs{f_n'-f_m'}+\abs{f_n(x_0)-f_m(x_0)},
+  \abs{f_n(x)-f_m(x)}
+  &\le\abs{f_n'(c)-f_m'(c)}\,\abs{x-x_0}+\abs{f_n(x_0)-f_m(x_0)}\\
+  &<\frac\eps{2(b-a)}(b-a)+\frac\eps2=\eps .
 \end{align*}
-which is small for $n,m$ large: the sequence is uniformly Cauchy.
+For $x=x_0$ this inequality also holds. Therefore, by the Cauchy criterion
+(Theorem~6.2.5), $(f_n)$ converges uniformly on $[a,b]$.
+
+(Book: Step~1 of the proof of Theorem~\bookref{function-series:thm:derivative}.)
 
 \subsection*{Section 6.4}
 
-\begin{abexercise}{6.4.1}{$M$-test}
-If $\abs{f_n}\le M_n$ and $\sum M_n$ converges,
-then $\sum f_n$ converges uniformly.
+\begin{abexercise}{6.4.1}{The $M$-test}
+Prove Corollary~6.4.5: if $\abs{f_n(x)}\le M_n$ for all $x\in A$ and all $n$, and $\sum M_n$
+converges, then $\sum f_n$ converges uniformly on $A$.
 \end{abexercise}
 \solutionhead
-$\abs{\sum_{k=m+1}^nf_k(x)}\le\sum_{k=m+1}^nM_k<\eps$ for $n>m\ge N$, all $x$; apply the Cauchy criterion.
+Let $\eps>0$. By the Cauchy criterion for the series $\sum M_n$ there is $N$ with
+$M_{m+1}+\dots+M_n<\eps$ for all $n>m\ge N$. For such $m,n$ and every $x\in A$,
+\[
+  \Bigl|\sum_{k=m+1}^nf_k(x)\Bigr|\le\sum_{k=m+1}^n\abs{f_k(x)}\le\sum_{k=m+1}^nM_k<\eps .
+\]
+The left side is the difference of two partial sums of $\sum f_k$. Therefore, by the
+Cauchy criterion for uniform convergence of series (Theorem~6.4.4), $\sum f_n$ converges
+uniformly on $A$.
+
+(Book: Theorem~\bookref{function-series:thm:m-test}.)
 
 \begin{abexercise}{6.4.2}{True or false}
-(a) $\sum g_n$ uniformly convergent implies $g_n\to0$ uniformly. (b) $0\le f_n\le g_n$ with $\sum g_n$
-uniformly convergent implies $\sum f_n$ is. (c) Uniform convergence of $\sum f_n$ gives $M_n$ with
-$\abs{f_n}\le M_n$ and $\sum M_n$ convergent.
+(a) If $\sum g_n$ converges uniformly, then $g_n\to0$ uniformly. (b) If
+$0\le f_n(x)\le g_n(x)$ and $\sum g_n$ converges uniformly, then $\sum f_n$ converges
+uniformly. (c) If $\sum f_n$ converges uniformly on $A$, then there are constants $M_n$
+with $\abs{f_n(x)}\le M_n$ for all $x\in A$ and $\sum M_n$ convergent.
 \end{abexercise}
 \solutionhead
-(a) True: $g_n=s_n-s_{n-1}$ and $(s_n)$ is uniformly Cauchy. (b) True: $\sum_{m+1}^nf_k\le\sum_{m+1}^ng_k$; Cauchy
-criterion. (c) False: the constants $f_n=\frac{(-1)^n}n$.
+(a) True. Let $\eps>0$. The Cauchy criterion for uniform convergence of series gives $N$
+with $\abs{g_{m+1}(x)+\dots+g_n(x)}<\eps$ for all $n>m\ge N$ and all $x$. With $m=n-1$,
+$\abs{g_n(x)}<\eps$ for all $n>N$ and all $x$.
 
-\begin{abexercise}{6.4.3}{}
-(a) $g(x)=\sum_{n=0}^\infty2^{-n}\cos(2^nx)$ is continuous.
-(b) What does term-by-term differentiation give?
-\end{abexercise}
-\solutionhead
-(a) $M$-test with $M_n=2^{-n}$. (b) Nothing: the terms $\sin(2^nx)$ of the differentiated series do
-not tend to $0$ uniformly on any interval (their supremum there is $1$ for large $n$), so the
-differentiated series does not converge uniformly on any interval and the theorem does not apply.
+(b) True. Take $N$ as in (a). For $n>m\ge N$ and all $x$,
+\[
+  0\le\sum_{k=m+1}^nf_k(x)\le\sum_{k=m+1}^ng_k(x)<\eps ;
+\]
+therefore, by the Cauchy criterion, $\sum f_n$ converges uniformly.
 
-\begin{abexercise}{6.4.4}{}
-Where does $\sum\frac{x^{2n}}{1+x^{2n}}$ converge, and is the sum continuous there?
-\end{abexercise}
-\solutionhead
-For $\abs x<1$ the terms are at most $x^{2n}$: convergence. For $\abs x\ge1$ the terms are at least $\frac12$:
-divergence. On $[-a,a]$, $a<1$, the $M$-test with $a^{2n}$ gives uniform convergence, so the
-sum is continuous on each $[-a,a]$, hence on $(-1,1)$.
+(c) False. Take the constant functions $f_n(x)=\frac{(-1)^n}n$. The series $\sum f_n$
+converges, and uniformly since the terms do not depend on $x$. But $\abs{f_n(x)}\le M_n$
+means $M_n\ge\frac1n$, and then $\sum M_n$ diverges, by comparison with the harmonic
+series.
 
-\begin{abexercise}{6.4.5}{}
-(a) The sum of $\sum\frac{x^n}{n^2}$ is continuous on $[-1,1]$. (b)
-The sum of $\sum\frac{x^n}n$ is continuous at each $x_0\in(-1,1)$.
+\begin{abexercise}{6.4.3}{A lacunary cosine series}
+(a) Show that $g(x)=\sum_{n=0}^\infty\frac{\cos(2^nx)}{2^n}$ is continuous on $\R$. (b) What
+happens if we try to use Theorem~6.4.3 to decide whether $g$ is differentiable?
 \end{abexercise}
 \solutionhead
-(a) $M$-test with $\frac1{n^2}$. (b) Choose $\abs{x_0}<a<1$; on $[-a,a]$ the $M$-test with $a^n$ applies, and $x_0$
-is an interior point of $[-a,a]$.
+(a) As $\bigl|\frac{\cos(2^nx)}{2^n}\bigr|\le\frac1{2^n}$ and $\sum\frac1{2^n}$ converges, the
+series converges uniformly on $\R$ by the $M$-test. Each term is continuous; therefore
+$g$ is continuous (Theorem~6.4.2).
 
-\begin{abexercise}{6.4.6}{}
-$f(x)=\frac1x-\frac1{x+1}+\frac1{x+2}-\cdots$ on $(0,\infty)$: defined? continuous? differentiable?
-\end{abexercise}
-\solutionhead
-For $x>0$ the terms decrease to $0$ in absolute value and alternate: the series converges, and
-its tail after $N$ terms is at most $\frac1{x+N}\le\frac1N$, uniformly in $x$. So $f$ is a uniform
-limit of continuous functions: continuous. The differentiated series
-$\sum(-1)^{n+1}\frac1{(x+n)^2}$ converges uniformly on $[a,\infty)$, $a>0$ ($M$-test with $\frac1{(a+n)^2}$),
-so $f$ is differentiable with
-$f'(x)=\sum_{n=0}^\infty\frac{(-1)^{n+1}}{(x+n)^2}$.
+(b) The theorem gives no information. The differentiated series is
+$-\sum\sin(2^nx)$. Let $J$ be an interval of length $\ell>0$. As soon as
+$2^n\ell\ge2\pi$, the numbers $2^nx$ with $x\in J$ fill an interval of length at least
+$2\pi$, so $\sup_{x\in J}\abs{\sin(2^nx)}=1$. Hence the terms do not tend to $0$ uniformly
+on $J$, and by Exercise~6.4.2(a) the differentiated series does not converge uniformly on
+$J$. So the hypothesis of the theorem fails on every interval. This does not prove that
+$g$ is not differentiable.
 
-\begin{abexercise}{6.4.7}{}
-$f(x)=\sum_{k=1}^\infty\frac{\sin kx}{k^3}$: (a) $f'$
-exists and is continuous; (b) is $f$ twice differentiable?
+\begin{abexercise}{6.4.4}{Where does the series converge?}
+Let $g(x)=\sum_{n=0}^\infty\frac{x^{2n}}{1+x^{2n}}$. Find the $x$ for which the series
+converges, and show that $g$ is continuous on the set of these $x$.
 \end{abexercise}
 \solutionhead
-(a) $\sum\frac{\cos kx}{k^2}$ converges uniformly ($M$-test) and
-$f(0)$ converges, so $f'(x)=\sum_{k=1}^\infty\frac{\cos kx}{k^2}$, a
-uniform limit of continuous functions. (b) The theorem cannot be used near $0$: $-\sum\frac{\sin kx}k$ does
-not converge uniformly on any interval around $0$, because its sum is discontinuous at $0$
-(away from the multiples of $2\pi$ it does converge uniformly, and there $f$ is twice differentiable). In fact $f$ is not twice differentiable at $0$: the
-classical Fourier expansion $\sum_{k=1}^\infty\frac{\cos kx}{k^2}=\frac{\pi^2}6-\frac{\pi x}2+\frac{x^2}4$ on $[0,2\pi]$ (from the Fourier
-series of $x^2$, the book's Exercise~\bookref{fourier:exr:parity}, at $x-\pi$) shows that $f'$ is even, with right derivative $-\frac\pi2$ and left derivative $\frac\pi2$ at $0$.
+\emph{$\abs x\ge1$: divergence.} Here $x^{2n}\ge1$, so
+$\frac{x^{2n}}{1+x^{2n}}=1-\frac1{1+x^{2n}}\ge\frac12$. The terms do not tend to $0$.
 
-\begin{abexercise}{6.4.8}{}
-Study $f(x)=\sum_{k=1}^\infty\frac{\sin(x/k)}k$.
-\end{abexercise}
-\solutionhead
-$\abs{\frac{\sin(x/k)}k}\le\frac{\abs x}{k^2}$: the series converges uniformly on every $[-M,M]$, so $f$ is defined and
-continuous on $\R$. The derivative series $\sum\frac{\cos(x/k)}{k^2}$ converges uniformly on $\R$, so $f$ is
-differentiable; the second derivative series $-\sum\frac{\sin(x/k)}{k^3}$ converges uniformly on
-$[-M,M]$, so $f$ is twice differentiable. (The $j$-th derivative series is dominated by $\frac{\max(1,\abs x)}{k^{j+1}}$:
-$f$ is infinitely differentiable.)
+\emph{$\abs x<1$: convergence.} Here $0\le\frac{x^{2n}}{1+x^{2n}}\le x^{2n}=(x^2)^n$, and the
+geometric series of ratio $x^2<1$ converges. So the set is $(-1,1)$.
 
-\begin{abexercise}{6.4.9}{}
-$h(x)=\sum_{n=1}^\infty\frac1{x^2+n^2}$: (a) continuous
-on $\R$; (b) differentiable with continuous derivative?
-\end{abexercise}
-\solutionhead
-(a) $M$-test with $\frac1{n^2}$. (b) Yes. Since $x^2+n^2\ge2\abs xn$, the derivative terms satisfy
-$\abs{\frac{-2x}{(x^2+n^2)^2}}\le\frac1{n(x^2+n^2)}\le\frac1{n^3}$: uniform
-convergence on $\R$, so $h'(x)=\sum_{n=1}^\infty\frac{-2x}{(x^2+n^2)^2}$ is
-continuous.
+\emph{Continuity.} Let $x_0\in(-1,1)$ and choose $a$ with $\abs{x_0}<a<1$. For $x\in[-a,a]$ the
+$n$-th term is at most $a^{2n}$, and $\sum a^{2n}$ converges. By the $M$-test the series
+converges uniformly on $[-a,a]$, and its terms are continuous. So $g$ is continuous on
+$[-a,a]$, and in particular at the interior point $x_0$.
 
-\begin{abexercise}{6.4.10}{}
-With $u_n=2^{-n}\ind_{(r_n,\infty)}$, $h=\sum_{n=1}^\infty u_n$
-is monotone and continuous at every irrational.
+\begin{abexercise}{6.4.5}{Two power series}
+(a) Show that $h(x)=\sum_{n=1}^\infty\frac{x^n}{n^2}$ is continuous on $[-1,1]$. (b) The series
+$\sum\frac{x^n}n$ converges for $x\in[-1,1)$ and not for $x=1$. Let $f$ be its sum and
+$x_0\in(-1,1)$. Explain how the $M$-test still shows that $f$ is continuous at $x_0$.
 \end{abexercise}
 \solutionhead
-$0\le u_n\le2^{-n}$: the series converges uniformly. Each $u_n$ is increasing, so $h$ is. At
-irrational $x$, every $u_n$ is continuous ($r_n\ne x$), so $h$ is continuous at $x$ by
-Theorem~\bookref{function-series:thm:continuity}. (At $r_n$, $h$ jumps by $2^{-n}$.)
+(a) For $x\in[-1,1]$, $\bigl|\frac{x^n}{n^2}\bigr|\le\frac1{n^2}$, and $\sum\frac1{n^2}$ converges. By
+the $M$-test the series converges uniformly on $[-1,1]$; its terms are continuous, hence so
+is $h$.
+
+(b) On the whole interval $(-1,1)$ the best bound for the $n$-th term is $\frac1n$, and
+$\sum\frac1n$ diverges. But continuity at $x_0$ concerns only the points near $x_0$. Choose
+$a$ with $\abs{x_0}<a<1$. On $[-a,a]$,
+\[
+  \Bigl|\frac{x^n}n\Bigr|\le\frac{a^n}n\le a^n ,
+\]
+and $\sum a^n$ converges. So the series converges uniformly on $[-a,a]$, and $f$ is
+continuous on $[-a,a]$. As $x_0$ is an interior point of $[-a,a]$, $f$ is continuous at
+$x_0$.
+
+\begin{abexercise}{6.4.6}{An alternating series of functions}
+Let $f(x)=\frac1x-\frac1{x+1}+\frac1{x+2}-\frac1{x+3}+\cdots$. Show that $f$ is defined for all
+$x>0$. Is $f$ continuous on $(0,\infty)$? Differentiable?
+\end{abexercise}
+\solutionhead
+\emph{Defined.} Fix $x>0$. The numbers $\frac1{x+n}$, $n\ge0$, decrease to $0$; so the series
+$\sum_{n\ge0}\frac{(-1)^n}{x+n}$ converges by the alternating series test.
+
+\emph{Continuous: yes.} For an alternating series, the distance from a partial sum to the
+sum is at most the absolute value of the first omitted term. So, for all $x>0$ and
+$N\ge1$,
+\[
+  \Bigl|f(x)-\sum_{n=0}^{N-1}\frac{(-1)^n}{x+n}\Bigr|\le\frac1{x+N}\le\frac1N .
+\]
+The bound does not depend on $x$: the partial sums converge uniformly to $f$ on
+$(0,\infty)$. They are continuous; therefore $f$ is continuous. (The $M$-test would not
+work here, since $\sum\frac1{x+n}$ diverges.)
+
+\emph{Differentiable: yes.} The differentiated series is
+$\sum_{n\ge0}\frac{(-1)^{n+1}}{(x+n)^2}$. Let $0<a<b$. For $x\in[a,b]$ its terms satisfy
+$\frac1{(x+n)^2}\le\frac1{(a+n)^2}$. For $n\ge1$ this is less than $\frac1{n^2}$, so
+$\sum\frac1{(a+n)^2}$ converges, and by the $M$-test the differentiated series converges
+uniformly on $[a,b]$. Therefore, by Theorem~6.4.3, $f$ is differentiable on $[a,b]$, with
+\[
+  f'(x)=\sum_{n=0}^\infty\frac{(-1)^{n+1}}{(x+n)^2}.
+\]
+As $a$ and $b$ are arbitrary, this holds on $(0,\infty)$.
+
+\begin{abexercise}{6.4.7}{Once differentiable, and twice?}
+Let $f(x)=\sum_{k=1}^\infty\frac{\sin(kx)}{k^3}$. (a) Show that $f$ is differentiable with $f'$
+continuous. (b) Can we determine whether $f$ is twice differentiable?
+\end{abexercise}
+\solutionhead
+(a) The differentiated series is $\sum\frac{\cos(kx)}{k^2}$. As
+$\bigl|\frac{\cos(kx)}{k^2}\bigr|\le\frac1{k^2}$, it converges uniformly on $\R$ by the
+$M$-test. The series of $f$ converges at $0$, all its terms being $0$. Therefore, by
+Theorem~6.4.3 on every $[-M,M]$, $f$ is differentiable on $\R$ and
+$f'(x)=\sum_{k=1}^\infty\frac{\cos(kx)}{k^2}$. This sum is continuous, as a uniform limit of
+continuous functions.
+
+(b) \emph{The theorem does not decide.} Differentiating once more gives the series
+$-\sum\frac{\sin(kx)}k$. It does not converge uniformly on any interval containing $0$ in
+its interior. Indeed, at $x=\frac1{2N}$ the arguments $kx$ with $N<k\le2N$ lie in
+$(\frac12,1]$, where the sine is at least $\sin\frac12>0.47$; so
+\[
+  \sum_{k=N+1}^{2N}\frac{\sin(kx)}k\ge N\cdot\frac{0.47}{2N}>0.2 ,
+\]
+and the Cauchy criterion fails for $\eps=0.2$, however large $N$ is.
+
+\emph{A direct argument does decide: $f$ is not twice differentiable at $0$.} We need a
+lower bound for $1-\cos u$. For $0\le t\le\frac12$ we have $\cos t\ge\cos\frac12>\frac12$, so the
+mean value theorem gives $\sin t\ge\frac t2$. Hence, for $0\le u\le1$,
+\[
+  1-\cos u=2\sin^2\frac u2\ge2\Bigl(\frac u4\Bigr)^2=\frac{u^2}8 .
+\]
+Let $x=\frac1N$ with $N\in\N$. In the series for $f'(0)-f'(x)$ all terms are $\ge0$. We keep
+the terms with $k\le N$, for which $kx\le1$:
+\[
+  f'(0)-f'(x)=\sum_{k=1}^\infty\frac{1-\cos(kx)}{k^2}
+  \ge\sum_{k=1}^N\frac{(kx)^2}{8k^2}=\frac{Nx^2}8=\frac x8 .
+\]
+So $\frac{f'(x)-f'(0)}{x-0}\le-\frac18$ at the points $x=\frac1N$. As $f'$ is even, the same
+quotient at $-x$ is $\frac{f'(x)-f'(0)}{-x}\ge\frac18$. Along the two sequences
+$\frac1N\to0$ and $-\frac1N\to0$ the difference quotients of $f'$ cannot have the same limit.
+Hence $f''(0)$ does not exist.
+
+(The theory of Fourier series gives more: for $0\le x\le2\pi$,
+$f'(x)=\frac{\pi^2}6-\frac{\pi x}2+\frac{x^2}4$. This follows from the series of $x^2$ in the book's
+Exercise~\bookref{fourier:exr:parity}, taken at $x-\pi$. So $f'$ has the one-sided
+derivatives $-\frac\pi2$ and $\frac\pi2$ at $0$, and $f$ is twice differentiable except at the
+multiples of $2\pi$.)
+
+\begin{abexercise}{6.4.8}{Slower and slower sines}
+Let $f(x)=\sum_{k=1}^\infty\frac{\sin(x/k)}k$. Where is $f$ defined? Continuous?
+Differentiable? Twice differentiable?
+\end{abexercise}
+\solutionhead
+Everywhere, in all four cases. We use $\abs{\sin u}\le\abs u$.
+
+\emph{Defined and continuous.} Let $M>0$. For $\abs x\le M$,
+$\bigl|\frac{\sin(x/k)}k\bigr|\le\frac{\abs x}{k^2}\le\frac M{k^2}$. By the $M$-test the series
+converges uniformly on $[-M,M]$, so $f$ is defined and continuous on $[-M,M]$, for every
+$M$.
+
+\emph{Differentiable.} The derivative of the $k$-th term is $\frac{\cos(x/k)}{k^2}$, of
+absolute value at most $\frac1{k^2}$. So the differentiated series converges uniformly on
+$\R$. Therefore, by Theorem~6.4.3 on every $[-M,M]$,
+$f'(x)=\sum_{k=1}^\infty\frac{\cos(x/k)}{k^2}$.
+
+\emph{Twice differentiable.} The second derivative of the $k$-th term is
+$-\frac{\sin(x/k)}{k^3}$, of absolute value at most $\frac1{k^3}$. The same theorem, applied to
+the series of $f'$, gives $f''(x)=-\sum_{k=1}^\infty\frac{\sin(x/k)}{k^3}$.
+
+(For $j\ge1$ the $j$-th derivative of the $k$-th term is at most $\frac1{k^{j+1}}$ in absolute
+value; so $f$ is infinitely differentiable.)
+
+\begin{abexercise}{6.4.9}{A sum of rational functions}
+Let $h(x)=\sum_{n=1}^\infty\frac1{x^2+n^2}$. (a) Show that $h$ is defined and continuous on $\R$.
+(b) Is $h$ differentiable? If so, is $h'$ continuous?
+\end{abexercise}
+\solutionhead
+(a) For all $x$, $0<\frac1{x^2+n^2}\le\frac1{n^2}$. By the $M$-test the series converges
+uniformly on $\R$; its terms are continuous, hence so is $h$.
+
+(b) Yes, and yes. The derivative of the $n$-th term is $\frac{-2x}{(x^2+n^2)^2}$. From
+$(\abs x-n)^2\ge0$ we get $2\abs x\,n\le x^2+n^2$, that is, $2\abs x\le\frac{x^2+n^2}n$. So
+\[
+  \Bigl|\frac{-2x}{(x^2+n^2)^2}\Bigr|\le\frac1{n\,(x^2+n^2)}\le\frac1{n^3}.
+\]
+By the $M$-test the differentiated series converges uniformly on $\R$. Therefore, by
+Theorem~6.4.3 on every $[-M,M]$, $h'(x)=\sum_{n=1}^\infty\frac{-2x}{(x^2+n^2)^2}$, and $h'$ is
+continuous as a uniform limit of continuous functions.
+
+\begin{abexercise}{6.4.10}{A jump at every rational}
+Let $\{r_1,r_2,\dots\}$ be an enumeration of $\Q$, $u_n(x)=\frac1{2^n}$ for $x>r_n$ and
+$u_n(x)=0$ for $x\le r_n$. Show that $h(x)=\sum_{n=1}^\infty u_n(x)$ is a monotone function on
+$\R$, continuous at every irrational point.
+\end{abexercise}
+\solutionhead
+\emph{Defined.} As $0\le u_n(x)\le\frac1{2^n}$, the series converges uniformly on $\R$ by the
+$M$-test.
+
+\emph{Monotone.} Each $u_n$ is increasing. If $x<y$, then $u_n(x)\le u_n(y)$ for all $n$, and
+adding these inequalities gives $h(x)\le h(y)$.
+
+\emph{Continuous at the irrationals.} Let $x$ be irrational. For every $n$, $x\ne r_n$, so
+$u_n$ is constant near $x$, hence continuous at $x$. The partial sums are continuous at $x$
+and converge uniformly to $h$; therefore $h$ is continuous at $x$ (Theorem~6.2.6).
+
+(At $r_n$, $h$ is discontinuous. The sum of the other terms is continuous at $r_n$ by the
+same argument, and $u_n$ jumps there by $\frac1{2^n}$.)
 
 \subsection*{Section 6.5}
 
-\begin{abexercise}{6.5.1}{}
-$g(x)=x-\frac{x^2}2+\frac{x^3}3-\cdots$: (a) where defined and continuous; can it converge for $\abs x>1$? (b) $g'$.
+\begin{abexercise}{6.5.1}{A power series and its endpoints}
+Let $g(x)=x-\frac{x^2}2+\frac{x^3}3-\frac{x^4}4+\cdots$. (a) Is $g$ defined and continuous on
+$(-1,1)$? On $(-1,1]$? What happens on $[-1,1]$? Can the series converge at a point with
+$\abs x>1$? (b) For which $x$ is $g'(x)$ defined? Find a formula for $g'$.
 \end{abexercise}
 \solutionhead
-(a) It converges on $(-1,1)$ (comparison with a geometric series) and is continuous there. It
-converges at $1$ (alternating series) and diverges at $-1$ (minus the harmonic series). On
-$(-1,1]$ it is continuous by Abel's theorem (Theorem~\bookref{function-series:thm:abel}). It
-diverges for $\abs x>1$: convergence at such $x$ would give absolute convergence on $(-\abs x,\abs x)\ni-1$.
-(b) On $(-1,1)$, $g'(x)=\sum_{n=1}^\infty(-1)^{n+1}x^{n-1}=\frac1{1+x}$
-(so $g=\log(1+x)$). The differentiated series diverges at $1$;
-nevertheless $g=\log(1+x)$ on $(-1,1]$ by Abel's theorem, so the left derivative $g'(1)=\frac12$ exists:
-term-by-term differentiation simply gives no information at the endpoint.
+(a) \emph{On $(-1,1]$.} At $x=1$ the series is $1-\frac12+\frac13-\cdots$, which converges by the
+alternating series test. By Theorem~6.5.1 it converges for $\abs x<1$. So $g$ is defined on
+$(-1,1]$, and it is continuous there (Theorem~6.5.7; at the endpoint $1$ this is Abel's
+theorem).
 
-\begin{abexercise}{6.5.2}{Coefficients}
-Find $\sum a_nx^n$ that: (a) converges on $\R$; (b) diverges everywhere; (c) converges absolutely
-exactly on $[-1,1]$; (d) converges conditionally at $-1$, absolutely at $1$; (e) conditionally
-at $\pm1$.
-\end{abexercise}
-\solutionhead
-(a) $a_n=\frac1{n!}$. (b) Impossible: every power series converges at $0$. (c) $a_n=\frac1{n^2}$. (d)
-Impossible: absolute convergence at $1$ means
-$\sum_{n=0}^\infty\abs{a_n}<\infty$, which is absolute convergence at $-1$.
-(e) $\sum_n\frac{(-1)^n}nx^{2n}$: at $\pm1$ it is $\sum\frac{(-1)^n}n$.
+\emph{At $-1$.} The series is $-1-\frac12-\frac13-\cdots$, which diverges. So $g$ is not
+defined on $[-1,1]$.
 
-\begin{abexercise}{6.5.3}{}
-If $\sum a_nx_0^n$ converges absolutely, $\sum a_nx^n$ converges uniformly on $[-\abs{x_0},\abs{x_0}]$.
+\emph{For $\abs x>1$.} If the series converged at such an $x$, it would converge absolutely
+at every point of $(-\abs x,\abs x)$ (Theorem~6.5.1), in particular at $-1$: a
+contradiction.
+
+(b) \emph{On $(-1,1)$.} By term-by-term differentiation (Theorem~6.5.7) and the geometric
+series of ratio $-x$,
+\[
+  g'(x)=1-x+x^2-x^3+\cdots=\frac1{1+x}.
+\]
+
+\emph{At $1$.} The differentiated series $1-1+1-\cdots$ diverges, but $g'(1)$ exists, as a
+one-sided derivative at the end of the domain. Indeed, $g$ is continuous at $1$ and
+$g'(x)=\frac1{1+x}\to\frac12$ as $x\to1^-$. As in Exercise~5.3.8, the mean value theorem
+gives $g'(1)=\frac12$. So $g'(x)=\frac1{1+x}$ on the whole domain $(-1,1]$.
+
+\emph{Which function is $g$?} On $(-1,1]$ the functions $g(x)$ and $\log(1+x)$ have the same
+derivative and the same value $0$ at $0$. Therefore $g(x)=\log(1+x)$ for $-1<x\le1$.
+
+\begin{abexercise}{6.5.2}{Coefficients with given behaviour}
+Find $(a_n)$ such that $\sum a_nx^n$ (a) converges for every $x\in\R$; (b) diverges for
+every $x\in\R$; (c) converges absolutely on $[-1,1]$ and diverges elsewhere; (d) converges
+conditionally at $-1$ and absolutely at $1$; (e) converges conditionally at $-1$ and at
+$1$; or explain why there are none.
 \end{abexercise}
 \solutionhead
-$M$-test with $M_n=\abs{a_nx_0^n}$.
+(a) $a_n=\frac1{n!}$. For $x\ne0$, the ratio of consecutive terms is $\frac x{n+1}\to0$, and the
+ratio test applies.
+
+(b) Impossible. At $x=0$ every power series converges, to $a_0$.
+
+(c) $a_0=0$ and $a_n=\frac1{n^2}$ for $n\ge1$. For $\abs x\le1$,
+$\bigl|\frac{x^n}{n^2}\bigr|\le\frac1{n^2}$, which gives absolute convergence. For $\abs x>1$ the
+terms $\frac{x^n}{n^2}$ are unbounded, so the series diverges.
+
+(d) Impossible. Absolute convergence at $1$ means that $\sum\abs{a_n}$ converges. As
+$\abs{a_n(-1)^n}=\abs{a_n}$, the convergence at $-1$ is then absolute.
+
+(e) Use only even powers, so that $1$ and $-1$ give the same series: the series
+$\sum_{n\ge1}\frac{(-1)^n}nx^{2n}$, that is, $a_{2n}=\frac{(-1)^n}n$ for $n\ge1$ and all other
+coefficients $0$. At $x=1$ and at $x=-1$ the series is $\sum\frac{(-1)^n}n$, which
+converges conditionally.
+
+\begin{abexercise}{6.5.3}{Uniform convergence on $[-c,c]$}
+Use the $M$-test to prove Theorem~6.5.2: if $\sum a_nx^n$ converges absolutely at $x_0$,
+then it converges uniformly on $[-c,c]$, where $c=\abs{x_0}$.
+\end{abexercise}
+\solutionhead
+Let $M_n=\abs{a_nx_0^n}=\abs{a_n}c^n$. By hypothesis $\sum M_n$ converges. For $\abs x\le c$ we
+have $\abs{a_nx^n}\le\abs{a_n}c^n=M_n$. Therefore, by the $M$-test, the series converges
+uniformly on $[-c,c]$.
 
 \begin{abexercise}{6.5.4}{Term-by-term antiderivatives}
-(a) $\sum\frac{a_n}{n+1}x^{n+1}$ converges on $(-R,R)$, and its
-sum $F$ satisfies $F'=f$. (b) Describe every $g$ with $g'=f$.
+Let $f(x)=\sum_{n=0}^\infty a_nx^n$ on $(-R,R)$. (a) Show that
+$F(x)=\sum_{n=0}^\infty\frac{a_n}{n+1}x^{n+1}$ is defined on $(-R,R)$ and $F'=f$. (b) Let $g$ be
+any function with $g'=f$ on $(-R,R)$. Find a power series for $g$.
 \end{abexercise}
 \solutionhead
-(a) $\abs{\frac{a_nx^{n+1}}{n+1}}\le\abs x\,\abs{a_nx^n}$, and $\sum a_nx^n$
-converges absolutely on $(-R,R)$: so the series of $F$ converges
-there; differentiating term by term (Theorem~\bookref{function-series:thm:power-derivative})
-gives $F'=f$. (b) $(g-F)'=0$ on an interval, so
-$g(x)=g(0)+\sum_{n=0}^\infty\frac{a_n}{n+1}x^{n+1}$.
+(a) Let $\abs x<R$. The series $\sum a_nx^n$ converges absolutely at $x$: it converges at a
+point $t$ with $\abs x<t<R$, and Theorem~6.5.1 applies. As
+\[
+  \Bigl|\frac{a_n}{n+1}x^{n+1}\Bigr|\le\abs x\,\abs{a_nx^n},
+\]
+the series of $F$ converges at $x$ by comparison. So $F$ is defined on $(-R,R)$. By
+term-by-term differentiation (Theorem~6.5.7), $F'(x)=\sum_{n=0}^\infty a_nx^n=f(x)$.
 
-\begin{abexercise}{6.5.5}{}
-(a) $ns^{n-1}$ is bounded for $0<s<1$. (b) The differentiated series converges on $(-R,R)$.
-\end{abexercise}
-\solutionhead
-(a) $ns^{n-1}\to0$ (ratio $\frac{n+1}ns\to s<1$), so it is bounded, by $C$ say. (b) For $\abs x<t<R$, the series
-converges absolutely at $t$. With $s=\frac{\abs x}t$,
-$\abs{na_nx^{n-1}}=ns^{n-1}\abs{a_n}t^{n-1}\le\frac Ct\abs{a_nt^n}$, a summable bound.
+(b) On the interval $(-R,R)$, $(g-F)'=f-f=0$, so $g-F$ is a constant. At $0$ its value is
+$g(0)-F(0)=g(0)$. Hence
+\[
+  g(x)=g(0)+\sum_{n=0}^\infty\frac{a_n}{n+1}x^{n+1}
+  =g(0)+a_0x+\frac{a_1}2x^2+\frac{a_2}3x^3+\cdots .
+\]
 
-\begin{abexercise}{6.5.6}{}
-Find $\sum_{n=1}^\infty\frac n{2^n}$ and $\sum_{n=1}^\infty\frac{n^2}{2^n}$.
-\end{abexercise}
-\solutionhead
-Differentiating $\frac1{1-x}=\sum_{n=0}^\infty x^n$
-($\abs x<1$) gives $\sum_{n=1}^\infty nx^n=\frac x{(1-x)^2}$;
-differentiating again and multiplying by $x$,
-$\sum_{n=1}^\infty n^2x^n=\frac{x(1+x)}{(1-x)^3}$. At $x=\frac12$:
-$\sum_{n=1}^\infty\frac n{2^n}=2$ and $\sum_{n=1}^\infty\frac{n^2}{2^n}=6$.
+(Book: Corollary~\bookref{function-series:cor:power-integral}.)
 
-\begin{abexercise}{6.5.7}{Ratio test for power series}
-With $L=\lim\abs{\frac{a_{n+1}}{a_n}}$: (a) convergence on $(-\frac1L,\frac1L)$; (b) on $\R$ if $L=0$; (c) the same with
-$\limsup$.
+\begin{abexercise}{6.5.5}{Convergence of the differentiated series}
+(a) Let $0<s<1$. Show that the numbers $ns^{n-1}$, $n\ge1$, are bounded. (b) Let $\sum a_nx^n$
+converge on $(-R,R)$. For $x\in(-R,R)$ pick $t$ with $\abs x<t<R$, and show that
+$\sum na_nx^{n-1}$ converges at $x$ (Theorem~6.5.6).
 \end{abexercise}
 \solutionhead
-(a), (b) $\abs{\frac{a_{n+1}x^{n+1}}{a_nx^n}}\to L\abs x<1$; the ratio test (Exercise~2.7.9) gives absolute
-convergence. (c) If $L'\abs x<1$ ($L'$ the limsup), choose $r$ with $L'\abs x<r<1$. Eventually the tail
-suprema satisfy $s_n\abs x<r$, so $\abs{a_{k+1}x^{k+1}}\le r\abs{a_kx^k}$ for $k\ge n$: compare with a geometric series.
+(a) Let $b_n=ns^{n-1}$. Then $\frac{b_{n+1}}{b_n}=\bigl(1+\frac1n\bigr)s$, and this is $\le1$ as soon
+as $1+\frac1n\le\frac1s$. As $\frac1s>1$, this holds for all $n\ge N$, for some $N$. So $(b_n)$
+is decreasing from the index $N$ on, and all the terms are at most
+$C=\max\{b_1,\dots,b_N\}$.
 
-\begin{abexercise}{6.5.8}{Uniqueness}
-(a) Equal power series on $(-R,R)$ have equal coefficients. (b) If $f'=f$ and $f(0)=1$, find $a_n$.
-\end{abexercise}
-\solutionhead
-(a) Differentiating $k$ times and setting $x=0$: $k!a_k=f^{(k)}(0)=k!b_k$. (Book:
-Exercise~\bookref{function-series:exr:uniqueness}.)
-(b) $f'(x)=\sum_{n=0}^\infty(n+1)a_{n+1}x^n$; by (a),
-$(n+1)a_{n+1}=a_n$, and $a_0=1$, so $a_n=\frac1{n!}$.
+(b) For $x=0$ only the term $n=1$ can be different from $0$. Let $x\ne0$ and
+$s=\frac{\abs x}t$, so $0<s<1$; let $C$ be the bound of (a). Since $\abs x=st$,
+\[
+  \abs{na_nx^{n-1}}=ns^{n-1}\cdot\abs{a_n}t^{n-1}\le\frac Ct\,\abs{a_nt^n}.
+\]
+The series $\sum a_nx^n$ converges at every point of $(t,R)$, so it converges absolutely at
+$t$ (Theorem~6.5.1). Therefore, by comparison, $\sum na_nx^{n-1}$ converges, even
+absolutely.
 
-\begin{abexercise}{6.5.9}{}
-If $\sum a_n$ and $\sum b_n$ converge, with sums $A$ and $B$, and the
-Cauchy product $\sum d_n$ converges, then $\sum_{n=0}^\infty d_n=AB$.
-\end{abexercise}
-\solutionhead
-The three power series converge at $1$, hence absolutely on $(-1,1)$, where $f(x)g(x)=h(x)$ by
-Exercise~2.8.7. Abel's theorem gives, as $x\to1^-$, $f(x)\to A$, $g(x)\to B$
-and $h(x)\to\sum_{n=0}^\infty d_n$; so $\sum_{n=0}^\infty d_n=AB$.
+\emph{The second claim of Theorem~6.5.6.} The differentiated series is a power series that
+converges absolutely at every point of $(-R,R)$. So by Theorem~6.5.2 it converges
+uniformly on every $[-c,c]$ with $0<c<R$, and every compact subset of $(-R,R)$ lies in such
+an interval.
 
-\begin{abexercise}{6.5.10}{}
-If $g(x_n)=0$ with $x_n\to0$, $x_n\ne0$, then $g\equiv0$.
+\begin{abexercise}{6.5.6}{Two sums from the geometric series}
+From $\frac1{1-x}=\sum_{n=0}^\infty x^n$, $\abs x<1$, find $\sum_{n=1}^\infty\frac n{2^n}$ and
+$\sum_{n=1}^\infty\frac{n^2}{2^n}$.
 \end{abexercise}
 \solutionhead
-If not all $b_k$ vanish, let $b_m$ be the first non-zero one. Then $g(x)=x^mq(x)$, where
-$q(x)=\sum_{k=0}^\infty b_{m+k}x^k$ (the series converges on $(-R,R)$)
-is continuous with $q(0)=b_m\ne0$. So $q\ne0$, hence $g\ne0$,
-on a punctured neighbourhood of $0$, contradicting $g(x_n)=0$. So all $b_k=0$.
+Let $\abs x<1$. Differentiate term by term, then multiply by $x$:
+\[
+  \frac1{(1-x)^2}=\sum_{n=1}^\infty nx^{n-1},\qquad
+  \frac x{(1-x)^2}=\sum_{n=1}^\infty nx^n .
+\]
+Do the same once more. The derivative of $\frac x{(1-x)^2}$ is
+$\frac{(1-x)^2+2x(1-x)}{(1-x)^4}=\frac{1+x}{(1-x)^3}$; so
+\[
+  \frac{x(1+x)}{(1-x)^3}=\sum_{n=1}^\infty n^2x^n .
+\]
+At $x=\frac12$,
+\[
+  \sum_{n=1}^\infty\frac n{2^n}=\frac{1/2}{1/4}=2,\qquad
+  \sum_{n=1}^\infty\frac{n^2}{2^n}=\frac{\frac12\cdot\frac32}{\frac18}=6 .
+\]
+
+\begin{abexercise}{6.5.7}{Ratios and the interval of convergence}
+Let $a_n\ne0$ for all $n$ and suppose that $L=\lim\bigl|\frac{a_{n+1}}{a_n}\bigr|$ exists. (a) If
+$L\ne0$, show that $\sum a_nx^n$ converges for $x\in(-\frac1L,\frac1L)$. (b) If $L=0$, show that it
+converges for all $x\in\R$. (c) Show that (a) and (b) still hold with $L=\lim s_n$, where
+$s_n=\sup\bigl\{\bigl|\frac{a_{k+1}}{a_k}\bigr|:k\ge n\bigr\}$.
+\end{abexercise}
+\solutionhead
+(a), (b) At $x=0$ the series converges. Let $x\ne0$, with $\abs x<\frac1L$ if $L\ne0$. The terms
+$a_nx^n$ are not $0$, and
+\[
+  \Bigl|\frac{a_{n+1}x^{n+1}}{a_nx^n}\Bigr|=\Bigl|\frac{a_{n+1}}{a_n}\Bigr|\abs x\to L\abs x<1 .
+\]
+Therefore, by the ratio test (Exercise~2.7.9), $\sum a_nx^n$ converges absolutely.
+
+(c) Let $x\ne0$ with $L\abs x<1$, and choose $r$ with $L\abs x<r<1$. As $s_n\abs x\to L\abs x$, there is
+$n$ with $s_n\abs x<r$. For every $k\ge n$, by the definition of the supremum,
+\[
+  \Bigl|\frac{a_{k+1}x^{k+1}}{a_kx^k}\Bigr|\le s_n\abs x<r,\qquad\text{so}\qquad
+  \abs{a_{k+1}x^{k+1}}\le r\,\abs{a_kx^k}.
+\]
+By induction $\abs{a_{n+j}x^{n+j}}\le r^j\abs{a_nx^n}$ for $j\ge0$. The geometric series
+$\sum r^j$ converges; therefore, by comparison, $\sum a_nx^n$ converges absolutely.
+
+(Book: Proposition~\bookref{function-series:prop:ratio}, which also gives divergence for
+$\abs x>\frac1L$.)
+
+\begin{abexercise}{6.5.8}{Uniqueness of the coefficients}
+(a) Suppose $\sum_{n=0}^\infty a_nx^n=\sum_{n=0}^\infty b_nx^n$ for all $x\in(-R,R)$. Show that $a_n=b_n$
+for all $n$. (b) Let $f(x)=\sum_{n=0}^\infty a_nx^n$ on $(-R,R)$, with $f'=f$ and $f(0)=1$. Find the
+$a_n$.
+\end{abexercise}
+\solutionhead
+(a) Let $f$ be the common sum. Differentiating the first series $k$ times term by term
+gives
+\[
+  f^{(k)}(x)=\sum_{n=k}^\infty n(n-1)\cdots(n-k+1)\,a_nx^{n-k}.
+\]
+At $x=0$ only the term $n=k$ remains: $f^{(k)}(0)=k!\,a_k$. The second series gives
+$f^{(k)}(0)=k!\,b_k$. Hence $a_k=b_k$ for every $k$.
+
+(b) Term-by-term differentiation gives
+$f'(x)=\sum_{n=1}^\infty na_nx^{n-1}=\sum_{n=0}^\infty(n+1)a_{n+1}x^n$. As $f'=f$, (a) gives
+$(n+1)a_{n+1}=a_n$ for all $n\ge0$. Also $a_0=f(0)=1$. So $a_1=1$, $a_2=\frac12$,
+$a_3=\frac1{2\cdot3}$, and by induction $a_n=\frac1{n!}$.
+
+(Book: Exercise~\bookref{function-series:exr:uniqueness}.)
+
+\begin{abexercise}{6.5.9}{Convergent Cauchy products}
+Let $\sum a_n$ and $\sum b_n$ converge, with the sums $A$ and $B$, and let
+$d_n=a_0b_n+a_1b_{n-1}+\dots+a_nb_0$. Show that if $\sum d_n$ converges, then its sum is
+$AB$. (Use Abel's theorem and Exercise~2.8.7.)
+\end{abexercise}
+\solutionhead
+Let $f$, $g$, $h$ be the sums of $\sum a_nx^n$, $\sum b_nx^n$, $\sum d_nx^n$. The three series
+converge at $x=1$; so they converge absolutely for $\abs x<1$ (Theorem~6.5.1).
+
+\emph{Inside the interval.} Let $0\le x<1$. The Cauchy product of $\sum a_nx^n$ and
+$\sum b_nx^n$ has the terms
+\[
+  \sum_{i=0}^na_ix^i\,b_{n-i}x^{n-i}=d_nx^n .
+\]
+Both series converge absolutely; therefore, by Exercise~2.8.7, $f(x)g(x)=h(x)$.
+
+\emph{At the endpoint.} The three series converge at $1$; so by Abel's theorem $f$, $g$ and
+$h$ are continuous on $[0,1]$. Letting $x\to1^-$ in $f(x)g(x)=h(x)$ gives
+$f(1)g(1)=h(1)$, that is, $AB=\sum_{n=0}^\infty d_n$.
+
+(That $\sum d_n$ converges must be assumed: Book,
+Exercise~\bookref{series:exr:cauchy-product-fails}.)
+
+\begin{abexercise}{6.5.10}{Zeros that accumulate at $0$}
+Let $g(x)=\sum_{n=0}^\infty b_nx^n$ converge on $(-R,R)$, let $x_n\to0$ with $x_n\ne0$, and
+suppose that $g(x_n)=0$ for all $n$. Show that $g(x)=0$ for all $x\in(-R,R)$.
+\end{abexercise}
+\solutionhead
+Suppose that some coefficient is not $0$, and let $b_m$ be the first one. For $\abs x<R$ put
+\[
+  q(x)=\sum_{k=0}^\infty b_{m+k}x^k,\qquad\text{so that}\qquad g(x)=x^mq(x).
+\]
+The series of $q$ converges on $(-R,R)$: for $x\ne0$ its terms are those of $g(x)$ divided by
+$x^m$. So $q$ is continuous on $(-R,R)$, and $q(0)=b_m\ne0$. Hence there is $\delta>0$ with
+$q(x)\ne0$ for $\abs x<\delta$.
+
+As $x_n\to0$, some $n$ satisfies $0<\abs{x_n}<\delta$. Then $g(x_n)=x_n^mq(x_n)\ne0$: a
+contradiction. So all the coefficients are $0$, and $g=0$.
 
 \begin{abexercise}{6.5.11}{Abel summability}
-(a) Convergent series are Abel-summable to their sum. (b) $\sum(-1)^n$ is Abel-summable.
+$\sum_{n\ge0}a_n$ is \emph{Abel-summable} to $L$ if $f(x)=\sum_{n=0}^\infty a_nx^n$ converges for all
+$x\in[0,1)$ and $\lim_{x\to1^-}f(x)=L$. (a) Show that a series that converges to $L$ is
+Abel-summable to $L$. (b) Show that $\sum_{n\ge0}(-1)^n$ is Abel-summable, and find the sum.
 \end{abexercise}
 \solutionhead
-(a) Abel's theorem. (b)
-$\sum_{n=0}^\infty(-1)^nx^n=\frac1{1+x}\to\frac12$ as $x\to1^-$.
+(a) The power series $\sum a_nx^n$ converges at $1$. By Theorem~6.5.1 it converges on
+$[0,1)$, and by Abel's theorem its sum is continuous on $[0,1]$. Hence
+$\lim_{x\to1^-}f(x)=f(1)=L$.
+
+(b) For $0\le x<1$, $\sum_{n=0}^\infty(-1)^nx^n=\frac1{1+x}$, which tends to $\frac12$ as
+$x\to1^-$. So the series is Abel-summable to $\frac12$, although it diverges.
 
 \subsection*{Section 6.6}
 
-\begin{abexercise}{6.6.1}{}
-Why is the value at $x=1$ of the arctangent series equal to $\arctan1$?
+\begin{abexercise}{6.6.1}{The arctangent series at $1$}
+For $\abs x<1$, $\arctan x=x-\frac{x^3}3+\frac{x^5}5-\cdots$, and the series converges also at
+$x=1$. Assuming that $\arctan$ is continuous, explain why its sum at $1$ is $\arctan1$. Which
+identity is this?
 \end{abexercise}
 \solutionhead
-The series converges at $1$ (alternating), so by Abel's theorem its sum is continuous on
-$[0,1]$. It equals $\arctan$ on $[0,1)$, and $\arctan$ is continuous at $1$; so the two agree at $1$:
-$1-\frac13+\frac15-\cdots=\frac\pi4$. (Book: Exercise~\bookref{function-series:exr:arctan},
+The power series converges at $1$ (alternating series test). By Abel's theorem its sum $T$ is
+continuous on $[0,1]$. For $0\le x<1$, $T(x)=\arctan x$. Let $x\to1^-$: the left side tends to
+$T(1)$, because $T$ is continuous at $1$, and the right side tends to $\arctan1$, because
+$\arctan$ is continuous. So
+\[
+  1-\frac13+\frac15-\frac17+\cdots=\arctan1=\frac\pi4 .
+\]
+
+(Book: Exercise~\bookref{function-series:exr:arctan},
 Theorem~\bookref{elementary:thm:arctan}.)
 
-\begin{abexercise}{6.6.2}{}
-Taylor series, with their exact domains, of (a) $x\cos(x^2)$; (b) $\frac x{(1+4x^2)^2}$; (c) $\log(1+x^2)$.
+\begin{abexercise}{6.6.2}{Taylor series by manipulation}
+Find Taylor series for (a) $x\cos(x^2)$; (b) $\frac x{(1+4x^2)^2}$; (c) $\log(1+x^2)$. For
+exactly which $x$ is each representation valid?
 \end{abexercise}
 \solutionhead
-(a) $\sum_n\frac{(-1)^nx^{4n+1}}{(2n)!}$, valid on $\R$.
-(b) Differentiate $\frac1{1+4x^2}=\sum_{n=0}^\infty(-4)^nx^{2n}$ ($\abs
-x<\frac12$): $\frac{-8x}{(1+4x^2)^2}=\sum_{n=1}^\infty2n(-4)^nx^{2n-1}$, so
-$\frac x{(1+4x^2)^2}=\sum_{n=1}^\infty(-1)^{n+1}n4^{n-1}x^{2n-1}$, valid
-exactly on $(-\frac12,\frac12)$; at $\abs x=\frac12$ the terms have
-absolute value $\frac n2$.
-(c) $\sum_{n\ge1}\frac{(-1)^{n+1}x^{2n}}n$, from $\log(1+t)=\sum_{n=1}^\infty\frac{(-1)^{n+1}t^n}n$ on $(-1,1]$ with $t=x^2$: valid exactly on
-$[-1,1]$.
-
-\begin{abexercise}{6.6.3}{}
-Derive $a_n=\frac{f^{(n)}(0)}{n!}$.
-\end{abexercise}
-\solutionhead
-Differentiate $f(x)=\sum_{k=0}^\infty a_kx^k$ term by term
-$n$ times and set $x=0$: only the term $k=n$ survives,
-giving $n!a_n$.
-
-\begin{abexercise}{6.6.4}{}
-Show $1-\frac12+\frac13-\cdots=\log2$ with Lagrange's remainder.
-\end{abexercise}
-\solutionhead
-Lagrange's theorem is stated for $x$ inside the interval of convergence $(-1,1)$, but its proof only
-uses that $f$ is $N+1$ times differentiable on an interval containing $[0,x]$; $\log(1+x)$ is, on $(-1,\infty)$, so
-the formula also holds at $x=1$. For $f=\log(1+x)$, $f^{(N+1)}(t)=\frac{(-1)^NN!}{(1+t)^{N+1}}$. At $x=1$, $\abs{E_N(1)}=\frac{N!}{(N+1)!(1+c)^{N+1}}\le\frac1{N+1}\to0$, with
-$c\in(0,1)$. (Book: Example~\bookref{function-series:ex:log2}.)
-
-\begin{abexercise}{6.6.5}{}
-(a) The Taylor series of $e^x$ converges uniformly on $[-R,R]$. (b) Check $f'=f$ from it. (c)
-Multiply the series of $e^x$ and $e^{-x}$.
-\end{abexercise}
-\solutionhead
-(a) $a_n=\frac1{n!}$, and $\abs{E_N(x)}\le e^R\frac{R^{N+1}}{(N+1)!}\to0$
-uniformly on $[-R,R]$. (b) $\sum_{n=1}^\infty\frac{nx^{n-1}}{n!}=\sum_{n=1}^\infty\frac{x^{n-1}}{(n-1)!}$. (c)
-The coefficient of $x^n$ in the product is $\sum_k\frac1{k!}\frac{(-1)^{n-k}}{(n-k)!}=\frac{(1-1)^n}{n!}$, which is $0$ for $n\ge1$; the
-product is $1$.
-
-\begin{abexercise}{6.6.6}{$e^{-1/x^2}$}
-(a) $g'$ for $x\ne0$, and $g'(0)$. (b) $g''$, $g'''$; the general form. (c) $g^{(n)}(0)=0$.
-\end{abexercise}
-\solutionhead
-(a) $g'(x)=\frac2{x^3}e^{-1/x^2}$; $g'(0)=\lim_{x\to0}\frac1xe^{-1/x^2}=\lim_{\abs t\to\infty}te^{-t^2}=0$. (b)
-$g''(x)=\bigl(\frac4{x^6}-\frac6{x^4}\bigr)e^{-1/x^2}$ and $g'''(x)=\bigl(\frac8{x^9}-\frac{36}{x^7}+\frac{24}{x^5}\bigr)e^{-1/x^2}$. In general
-$g^{(n)}(x)=p_n(\frac1x)e^{-1/x^2}$ for $x\ne0$, with $p_0=1$ and $p_{n+1}(t)=2t^3p_n(t)-t^2p_n'(t)$ (differentiate, using
-$\frac d{dx}\frac1x=-\frac1{x^2}$). (c) By induction: if $g^{(n)}(0)=0$, then
-$g^{(n+1)}(0)=\lim\frac{g^{(n)}(x)}x=\lim_{\abs t\to\infty}tp_n(t)e^{-t^2}=0$, since $e^{t^2}\ge\frac{t^{2k}}{k!}$ for every $k$. (Book:
-Theorem~\bookref{elementary:thm:smooth}.)
-
-\begin{abexercise}{6.6.7}{}
-Infinitely differentiable functions: (a) whose Taylor series converges to it exactly on
-$(-1,1)$; (b) with the Taylor series of $\sin$ but different from $\sin$ off $0$; (c) whose Taylor
-series converges to it exactly for $x\le0$.
-\end{abexercise}
-\solutionhead
-(a) $\frac1{1+x^2}$, with series $\sum(-1)^nx^{2n}$. (b) $\sin x+e^{-1/x^2}$ (value $0$ at $0$). (c) $f=e^{-1/x^2}$ for $x>0$, $f=0$ for $x\le0$:
-smooth by the argument of Exercise~6.6.6, with Taylor series $0$, which equals $f$ exactly on
-$(-\infty,0]$.
-
-\begin{abexercise}{6.6.8}{A weak Lagrange bound}
-(a) If $g(0)=h(0)$ and $g'\le h'$ on $[0,x]$, then $g\le h$. (b) $\abs{E_N(x)}\le\frac{Mx^{N+1}}{(N+1)!}$ when $\abs{f^{(N+1)}}\le M$.
-\end{abexercise}
-\solutionhead
-(a) $h-g$ has non-negative derivative, so it increases from $0$. (b) $E_N=f-S_N$ satisfies
-$E_N^{(k)}(0)=0$ for $k\le N$ and $E_N^{(N+1)}=f^{(N+1)}$. By (a), $-Mt\le E_N^{(N)}(t)\le Mt$; applying (a) again,
-$\abs{E_N^{(N-1)}(t)}\le\frac{Mt^2}2$; after $N+1$ steps, $\abs{E_N(t)}\le\frac{Mt^{N+1}}{(N+1)!}$.
-
-\begin{abexercise}{6.6.9}{Cauchy's remainder}
-With $E_N(x,a)=f(x)-S_N(x,a)$: (a) $E_N(x,x)$; (b) $\partial_aE_N(x,a)=-\frac{f^{(N+1)}(a)}{N!}(x-a)^N$; (c)
-$E_N(x)=\frac{f^{(N+1)}(c)}{N!}(x-c)^Nx$.
-\end{abexercise}
-\solutionhead
-(a) $0$. (b) Differentiating each term in $a$,
+(a) In $\cos t=\sum_{n=0}^\infty\frac{(-1)^nt^{2n}}{(2n)!}$, valid for all $t\in\R$, put $t=x^2$ and
+multiply by $x$:
 \[
-\frac{\partial}{\partial a}S_N(x,a)=\sum_{n=0}^N\frac{f^{(n+1)}(a)}{n!}(x-a)^n-\sum_{n=1}^N\frac{f^{(n)}(a)}{(n-1)!}(x-a)^{n-1}
-=\frac{f^{(N+1)}(a)}{N!}(x-a)^N
+  x\cos(x^2)=\sum_{n=0}^\infty\frac{(-1)^nx^{4n+1}}{(2n)!}
+  =x-\frac{x^5}2+\frac{x^9}{24}-\cdots\qquad(x\in\R).
 \]
-(the sums telescope). (c) Mean value theorem in $a$ on $[0,x]$:
-$E_N(x,x)-E_N(x,0)=x\,\partial_aE_N(x,c)$, that is $E_N(x)=\frac{f^{(N+1)}(c)}{N!}(x-c)^Nx$.
 
-\begin{abexercise}{6.6.10}{}
-$f=(1-x)^{-1/2}$: (a) Taylor series; Lagrange on $[0,\frac12]$; beyond? (b) Cauchy on $[0,1)$.
+(b) In the geometric series put $-4x^2$ for the ratio. It converges for $4x^2<1$, that is,
+for $\abs x<\frac12$:
+\[
+  \frac1{1+4x^2}=\sum_{n=0}^\infty(-4)^nx^{2n}.
+\]
+Differentiate both sides:
+$\frac{-8x}{(1+4x^2)^2}=\sum_{n=1}^\infty2n(-4)^nx^{2n-1}$. Divide by $-8$, using
+$\frac{2n(-4)^n}{-8}=n(-4)^{n-1}$:
+\[
+  \frac x{(1+4x^2)^2}=\sum_{n=1}^\infty n(-4)^{n-1}x^{2n-1}
+  =x-8x^3+48x^5-\cdots\qquad\Bigl(\abs x<\frac12\Bigr).
+\]
+At $x=\pm\frac12$ the terms have absolute value $n\,4^{n-1}2^{-(2n-1)}=\frac n2$, which does not
+tend to $0$. So the series diverges at $\pm\frac12$, and also for $\abs x>\frac12$
+(Theorem~6.5.1). The representation is valid exactly on $(-\frac12,\frac12)$.
+
+(c) From Exercise~6.5.1, $\log(1+t)=\sum_{n=1}^\infty\frac{(-1)^{n+1}}nt^n$ for $-1<t\le1$. For
+$\abs x\le1$ the number $t=x^2$ is in $[0,1]$, so
+\[
+  \log(1+x^2)=\sum_{n=1}^\infty\frac{(-1)^{n+1}}nx^{2n}
+  =x^2-\frac{x^4}2+\frac{x^6}3-\cdots\qquad(\abs x\le1).
+\]
+For $\abs x>1$ the terms are unbounded and the series diverges. The representation is valid
+exactly on $[-1,1]$.
+
+\begin{abexercise}{6.6.3}{Taylor's formula for the coefficients}
+Prove Theorem~6.6.2: if $f(x)=\sum_{n=0}^\infty a_nx^n$ on an interval $(-R,R)$, $R>0$, then
+$a_n=\frac{f^{(n)}(0)}{n!}$.
 \end{abexercise}
 \solutionhead
-$f^{(n)}(x)=\frac{1\cdot3\cdots(2n-1)}{2^n}(1-x)^{-n-1/2}$, so $a_n=c_n=\frac{1\cdot3\cdots(2n-1)}{2\cdot4\cdots2n}$. Note $c_n<\frac1{\sqrt{2n+1}}$
-(Exercise~6.7.6) and $c_n\le1$.
-(a) Lagrange: $E_N(x)=c_{N+1}\bigl(\frac x{1-c}\bigr)^{N+1}(1-c)^{-1/2}$ with $0<c<x$. For $x\le\frac12$, $\frac x{1-c}\le\frac x{1-x}\le1$
-and $(1-c)^{-1/2}\le\sqrt2$, so $\abs{E_N}\le\sqrt2c_{N+1}\to0$. For $x>\frac12$, $\frac x{1-c}$ may exceed $1$ (when $c$ is near
-$x$), and the bound is useless.
-(b) Cauchy: $E_N(x)=(N+1)c_{N+1}\,x\bigl(\frac{x-c}{1-c}\bigr)^N(1-c)^{-3/2}$ with $0<c<x<1$. Since $\frac{x-c}{1-c}\le x$ (equivalent
-to $c(1-x)\ge0$), $\abs{E_N}\le(N+1)x^{N+1}(1-x)^{-3/2}\to0$.
+By Theorem~6.5.7 the series can be differentiated term by term as often as we like. After
+$n$ differentiations
+\[
+  f^{(n)}(x)=\sum_{k=n}^\infty k(k-1)\cdots(k-n+1)\,a_kx^{k-n}.
+\]
+At $x=0$ only the term $k=n$ remains, and it is $n(n-1)\cdots1\cdot a_n=n!\,a_n$. So
+$f^{(n)}(0)=n!\,a_n$.
+
+\begin{abexercise}{6.6.4}{The alternating harmonic series}
+How can Lagrange's remainder theorem be modified to prove
+$1-\frac12+\frac13-\frac14+\cdots=\log2$?
+\end{abexercise}
+\solutionhead
+\emph{The modification.} Theorem~6.6.3 assumes that $f$ is differentiable $N+1$ times on
+$(-R,R)$. The function $f(x)=\log(1+x)$ is not defined at $-1$, so we cannot take
+$R>1$, and $x=1$ is not covered. But for $x>0$ the proof uses $f$ on $[0,x]$ only. So the
+formula for $E_N(x)$ holds for every $x>0$ such that $f$ is differentiable $N+1$ times on an
+open interval containing $[0,x]$. For $\log(1+x)$ on $(-1,\infty)$ we may take $x=1$.
+
+\emph{The derivatives.} $f'(t)=(1+t)^{-1}$, and by induction
+$f^{(n)}(t)=\frac{(-1)^{n+1}(n-1)!}{(1+t)^n}$ for $n\ge1$. So the coefficients are $a_0=0$ and
+$a_n=\frac{f^{(n)}(0)}{n!}=\frac{(-1)^{n+1}}n$.
+
+\emph{The error at $1$.} There is $c\in(0,1)$ with
+\[
+  \abs{E_N(1)}=\frac{\abs{f^{(N+1)}(c)}}{(N+1)!}
+  =\frac{N!}{(N+1)!\,(1+c)^{N+1}}\le\frac1{N+1}\to0 .
+\]
+Hence the partial sums $S_N(1)=1-\frac12+\dots+\frac{(-1)^{N+1}}N$ tend to $f(1)=\log2$.
+
+(Book: Example~\bookref{function-series:ex:log2}, with Abel's theorem.)
+
+\begin{abexercise}{6.6.5}{The exponential series}
+(a) Find the Taylor coefficients of $f(x)=e^x$, and show that the Taylor series converges
+uniformly to $e^x$ on every $[-R,R]$. (b) Verify $f'(x)=e^x$ on the series. (c) Find the
+series of $e^{-x}$, and multiply the two series.
+\end{abexercise}
+\solutionhead
+(a) Every derivative of $f$ is $e^x$, so $f^{(n)}(0)=1$ and $a_n=\frac1{n!}$. By Lagrange's
+theorem, for $0<\abs x\le R$ there is $c$ with $\abs c<\abs x$ and
+\[
+  \abs{E_N(x)}=\frac{e^c}{(N+1)!}\abs x^{N+1}\le e^R\frac{R^{N+1}}{(N+1)!}.
+\]
+At $x=0$ the error is $0$. The bound does not depend on $x$, and it tends to $0$, because it is
+a constant times the general term of the convergent series $\sum\frac{R^n}{n!}$ (ratio test).
+So the convergence is uniform on $[-R,R]$.
+
+(b) Term by term,
+$\sum_{n=1}^\infty\frac{nx^{n-1}}{n!}=\sum_{n=1}^\infty\frac{x^{n-1}}{(n-1)!}=\sum_{k=0}^\infty\frac{x^k}{k!}=e^x$.
+
+(c) Replacing $x$ by $-x$, $e^{-x}=\sum_{n=0}^\infty\frac{(-1)^nx^n}{n!}$. In the product, the
+coefficient of $x^n$ is
+\[
+  \sum_{k=0}^n\frac1{k!}\cdot\frac{(-1)^{n-k}}{(n-k)!}
+  =\frac1{n!}\sum_{k=0}^n\binom nk1^k(-1)^{n-k}=\frac{(1-1)^n}{n!},
+\]
+by the binomial formula. This is $0$ for $n\ge1$, and for $n=0$ the coefficient is $1$. So
+$e^x\cdot e^{-x}=1$. (The calculation is legitimate: both series converge absolutely, so
+their Cauchy product converges to the product of the sums, Exercise~2.8.7.)
+
+\begin{abexercise}{6.6.6}{All derivatives of $e^{-1/x^2}$ at $0$}
+Let $g(x)=e^{-1/x^2}$ for $x\ne0$ and $g(0)=0$. (a) Compute $g'(x)$ for $x\ne0$, and $g'(0)$ from
+the definition. (b) Compute $g''(x)$ and $g'''(x)$ for $x\ne0$, and describe $g^{(n)}(x)$ in
+general. (c) Show that $g^{(n)}(0)=0$ for all $n\in\N$.
+\end{abexercise}
+\solutionhead
+\emph{A limit.} For every polynomial $p$, $p\bigl(\frac1x\bigr)e^{-1/x^2}\to0$ as $x\to0$. It is
+enough to show this for $p(t)=t^j$, $j\ge0$, since a polynomial is a finite sum of multiples
+of such powers. Let $t=\frac1x$; then $\abs t\to\infty$. Choose $k\in\N$ with $2k>j$. The
+series of the exponential has positive terms at $t^2$, so $e^{t^2}\ge\frac{t^{2k}}{k!}$, and
+\[
+  \abs t^je^{-t^2}\le k!\,\abs t^{j-2k}\to0 .
+\]
+
+(a) For $x\ne0$, $g'(x)=\frac2{x^3}e^{-1/x^2}$ by the chain rule. At $0$, by the limit above,
+\[
+  g'(0)=\lim_{x\to0}\frac{g(x)-g(0)}{x-0}=\lim_{x\to0}\frac1x\,e^{-1/x^2}=0 .
+\]
+
+(b) For $x\ne0$, differentiating again,
+\[
+  g''(x)=\Bigl(\frac4{x^6}-\frac6{x^4}\Bigr)e^{-1/x^2},\qquad
+  g'''(x)=\Bigl(\frac8{x^9}-\frac{36}{x^7}+\frac{24}{x^5}\Bigr)e^{-1/x^2}.
+\]
+In general, \emph{for every $n\ge0$ there is a polynomial $p_n$ with
+$g^{(n)}(x)=p_n\bigl(\frac1x\bigr)e^{-1/x^2}$ for $x\ne0$}. For $n=0$ take $p_0=1$. If this holds for
+$n$, then by the product and chain rules, with $\frac{\mathrm d}{\mathrm dx}\frac1x=-\frac1{x^2}$,
+\[
+  g^{(n+1)}(x)=\Bigl[-\frac1{x^2}\,p_n'\Bigl(\frac1x\Bigr)
+  +\frac2{x^3}\,p_n\Bigl(\frac1x\Bigr)\Bigr]e^{-1/x^2},
+\]
+so $p_{n+1}(t)=2t^3p_n(t)-t^2p_n'(t)$, again a polynomial. For instance $p_1(t)=2t^3$ and
+$p_2(t)=4t^6-6t^4$, as found above.
+
+(c) By induction on $n\ge0$. First $g(0)=0$. Suppose $g^{(n)}(0)=0$. Then, for $x\ne0$,
+\[
+  \frac{g^{(n)}(x)-g^{(n)}(0)}x=\frac1x\,p_n\Bigl(\frac1x\Bigr)e^{-1/x^2}.
+\]
+As $tp_n(t)$ is a polynomial in $t$, this tends to $0$ as $x\to0$, by the limit above. So
+$g^{(n+1)}(0)$ exists and is $0$.
+
+(Book: Theorem~\bookref{elementary:thm:smooth}.)
+
+\begin{abexercise}{6.6.7}{How a Taylor series can fail}
+Find infinitely differentiable functions on $\R$, or explain why there is none: (a) $g$ whose
+Taylor series converges to $g(x)$ only for $x\in(-1,1)$; (b) $h$ with the same Taylor series as
+$\sin x$, and $h(x)\ne\sin x$ for all $x\ne0$; (c) $f$ whose Taylor series converges to $f(x)$
+if and only if $x\le0$.
+\end{abexercise}
+\solutionhead
+(a) $g(x)=\frac1{1+x^2}$. Its Taylor series is $\sum(-1)^nx^{2n}$, which converges to $g(x)$ for
+$\abs x<1$, and diverges for $\abs x\ge1$ because the terms do not tend to $0$.
+
+(b) Let $g$ be the function of Exercise~6.6.6, and $h(x)=\sin x+g(x)$. All the derivatives of
+$g$ at $0$ are $0$, and $g(0)=0$, so $h$ has the same Taylor coefficients as $\sin$. For
+$x\ne0$, $h(x)-\sin x=e^{-1/x^2}>0$.
+
+(c) Let $f(x)=e^{-1/x^2}$ for $x>0$ and $f(x)=0$ for $x\le0$. For $x\ne0$, $f$ is infinitely
+differentiable near $x$. At $0$, the left-hand difference quotients of $f$ and of all its
+derivatives are $0$, and the right-hand ones tend to $0$ as in Exercise~6.6.6(c). So
+$f$ is infinitely differentiable and $f^{(n)}(0)=0$ for all $n\ge0$. The Taylor series is $0$,
+which is equal to $f(x)$ if and only if $x\le0$.
+
+\begin{abexercise}{6.6.8}{A weaker form of Lagrange's theorem}
+(a) Let $g$ and $h$ be differentiable on $[0,x]$ with $g(0)=h(0)$ and $g'(t)\le h'(t)$ for all
+$t\in[0,x]$. Show that $g(t)\le h(t)$ on $[0,x]$. (b) Let $f$, $S_N$, $E_N$ be as in
+Theorem~6.6.3 and $0<x<R$. If $\abs{f^{(N+1)}(t)}\le M$ on $[0,x]$, show that
+$\abs{E_N(x)}\le\frac{Mx^{N+1}}{(N+1)!}$.
+\end{abexercise}
+\solutionhead
+(a) The function $h-g$ has a non-negative derivative on $[0,x]$, so it is increasing. As
+$(h-g)(0)=0$, $h(t)-g(t)\ge0$ on $[0,x]$.
+
+(b) The Taylor coefficients are chosen so that $E_N^{(k)}(0)=f^{(k)}(0)-S_N^{(k)}(0)=0$ for
+$k=0,1,\dots,N$. Since $S_N$ has degree at most $N$, $E_N^{(N+1)}=f^{(N+1)}$.
+
+\emph{Claim: $\abs{E_N^{(N+1-j)}(t)}\le\frac{Mt^j}{j!}$ on $[0,x]$, for $j=0,1,\dots,N+1$.} For $j=0$
+this is the hypothesis $\abs{f^{(N+1)}(t)}\le M$. Suppose it holds for some $j\le N$, and let
+$u=E_N^{(N-j)}$. Then $u(0)=0$ and, on $[0,x]$,
+\[
+  -\frac{Mt^j}{j!}\le u'(t)\le\frac{Mt^j}{j!}.
+\]
+The outer functions are the derivatives of $\mp\frac{Mt^{j+1}}{(j+1)!}$, which are $0$ at $0$.
+Applying (a) twice, $-\frac{Mt^{j+1}}{(j+1)!}\le u(t)\le\frac{Mt^{j+1}}{(j+1)!}$, which is the claim for
+$j+1$.
+
+For $j=N+1$ and $t=x$ the claim is $\abs{E_N(x)}\le\frac{Mx^{N+1}}{(N+1)!}$.
+
+\begin{abexercise}{6.6.9}{Cauchy's form of the remainder}
+Let $f$ be differentiable $N+1$ times on $(-R,R)$. For $a\in(-R,R)$ let
+$S_N(x,a)=\sum_{n=0}^N\frac{f^{(n)}(a)}{n!}(x-a)^n$ and $E_N(x,a)=f(x)-S_N(x,a)$. Fix $x\ne0$. (a) Find
+$E_N(x,x)$. (b) Show that $E_N(x,a)$ is differentiable in $a$, with derivative
+$-\frac{f^{(N+1)}(a)}{N!}(x-a)^N$. (c) Show that
+$E_N(x)=E_N(x,0)=\frac{f^{(N+1)}(c)}{N!}(x-c)^Nx$ for some $c$ between $0$ and $x$.
+\end{abexercise}
+\solutionhead
+(a) In $S_N(x,x)$ only the term $n=0$ is not $0$, and it is $f(x)$. So
+$E_N(x,x)=f(x)-f(x)=0$.
+
+(b) In $S_N(x,a)$ the variable $a$ appears in $f^{(n)}(a)$ with $n\le N$, which is
+differentiable, and in the polynomials $(x-a)^n$. So $S_N(x,a)$ is differentiable in $a$. For
+$n\ge1$ the product rule gives
+\[
+  \frac{\mathrm d}{\mathrm da}\Bigl[\frac{f^{(n)}(a)}{n!}(x-a)^n\Bigr]
+  =\frac{f^{(n+1)}(a)}{n!}(x-a)^n-\frac{f^{(n)}(a)}{(n-1)!}(x-a)^{n-1},
+\]
+and for $n=0$ the derivative is $f'(a)$. Let $v_n=\frac{f^{(n+1)}(a)}{n!}(x-a)^n$. The derivative
+of the term of index $n\ge1$ is $v_n-v_{n-1}$, and that of the term of index $0$ is $v_0$. The
+sum telescopes:
+\[
+  v_0+(v_1-v_0)+(v_2-v_1)+\dots+(v_N-v_{N-1})=v_N=\frac{f^{(N+1)}(a)}{N!}(x-a)^N .
+\]
+As $f(x)$ does not depend on $a$, the derivative of $E_N(x,a)=f(x)-S_N(x,a)$ is $-v_N$.
+
+(c) Apply the mean value theorem to $a\mapsto E_N(x,a)$ on the closed interval with ends $0$
+and $x$. There is $c$ strictly between $0$ and $x$ with
+\[
+  E_N(x,x)-E_N(x,0)=-\frac{f^{(N+1)}(c)}{N!}(x-c)^N\cdot(x-0).
+\]
+By (a) the left side is $-E_N(x,0)$. Changing the signs gives the formula.
+
+\begin{abexercise}{6.6.10}{Lagrange against Cauchy}
+Let $f(x)=\frac1{\sqrt{1-x}}$. (a) Find the Taylor series of $f$ at $0$, and show with
+Lagrange's theorem that it converges to $f$ on $[0,\frac12]$. What happens for $x>\frac12$? (b)
+Show with Cauchy's theorem that it converges to $f$ on $[0,1)$.
+\end{abexercise}
+\solutionhead
+\emph{The derivatives.} From $f(x)=(1-x)^{-1/2}$, each differentiation multiplies by the next
+of the numbers $\frac12,\frac32,\frac52,\dots$ and lowers the exponent by $1$. So for $n\ge1$
+\[
+  f^{(n)}(x)=\frac{1\cdot3\cdots(2n-1)}{2^n}(1-x)^{-n-1/2} .
+\]
+As $2^nn!=2\cdot4\cdots2n$, the Taylor coefficients are $c_0=1$ and
+\[
+  c_n=\frac{f^{(n)}(0)}{n!}=\frac{1\cdot3\cdots(2n-1)}{2\cdot4\cdots2n}\quad(n\ge1),
+  \qquad\text{and}\qquad\frac{f^{(n)}(t)}{n!}=c_n(1-t)^{-n-1/2}.
+\]
+All the factors $\frac{2k-1}{2k}$ are less than $1$, so $0<c_n\le1$. Moreover
+$c_n<\frac1{\sqrt{2n+1}}$ for $n\ge1$, by Exercise~6.7.6(a), whose
+proof uses only this formula for $c_n$. In particular $c_n\to0$. We write $\xi$ for the
+intermediate point.
+
+(a) Let $0<x\le\frac12$. By Lagrange's theorem there is $\xi\in(0,x)$ with
+\[
+  E_N(x)=c_{N+1}(1-\xi)^{-N-3/2}x^{N+1}
+  =c_{N+1}\Bigl(\frac x{1-\xi}\Bigr)^{N+1}\frac1{\sqrt{1-\xi}} .
+\]
+As $\xi<x\le\frac12$, $1-\xi>\frac12\ge x$. So $\frac x{1-\xi}\le1$ and $\frac1{\sqrt{1-\xi}}\le\sqrt2$, and
+$0\le E_N(x)\le\sqrt2\,c_{N+1}\to0$. (For $x<\frac12$ the factor
+$\bigl(\frac x{1-\xi}\bigr)^{N+1}\le\bigl(\frac x{1-x}\bigr)^{N+1}$ tends to $0$ by itself; for $x=\frac12$ we need
+$c_{N+1}\to0$.) At $x=0$ the error is $0$.
+
+For $x>\frac12$ we know only that $0<\xi<x$, and $\frac x{1-\xi}$ is greater than $1$ if $\xi$ is
+close to $x$. The bound that we get, a constant times
+$c_{N+1}\bigl(\frac x{1-x}\bigr)^{N+1}$, tends to $\infty$. The method gives no conclusion.
+
+(b) Let $0<x<1$. By Cauchy's theorem there is $\xi\in(0,x)$ with
+\[
+  E_N(x)=\frac{f^{(N+1)}(\xi)}{N!}(x-\xi)^Nx
+  =(N+1)\,c_{N+1}\,x\Bigl(\frac{x-\xi}{1-\xi}\Bigr)^N(1-\xi)^{-3/2}.
+\]
+Since $x(1-\xi)-(x-\xi)=\xi(1-x)\ge0$, we have $0\le\frac{x-\xi}{1-\xi}\le x$. Also
+$(1-\xi)^{-3/2}\le(1-x)^{-3/2}$ and $c_{N+1}\le1$. So
+\[
+  0\le E_N(x)\le(1-x)^{-3/2}\,(N+1)\,x^{N+1}\to0\qquad(N\to\infty),
+\]
+because $nx^n\to0$ for $0<x<1$.
 
 \subsection*{Section 6.7}
 
-\begin{abexercise}{6.7.1}{}
-WAT gives polynomials $p_n\to f$ uniformly on $[a,b]$.
+\begin{abexercise}{6.7.1}{A sequence of polynomials}
+Assume the Weierstrass approximation theorem (WAT). Show that for every continuous $f$ on
+$[a,b]$ there are polynomials $p_n$ with $p_n\to f$ uniformly on $[a,b]$.
 \end{abexercise}
 \solutionhead
-Take $p_n$ with $\abs{f-p_n}<\frac1n$ on $[a,b]$.
+For each $n\in\N$, WAT with $\eps=\frac1n$ gives a polynomial $p_n$ with
+$\abs{f(x)-p_n(x)}<\frac1n$ for all $x\in[a,b]$. The bound $\frac1n$ does not depend on $x$ and
+tends to $0$; hence $p_n\to f$ uniformly.
 
 \begin{abexercise}{6.7.2}{Polygonal approximation}
-Every continuous $f$ on $[a,b]$ is within $\eps$ of a polygonal function.
+Prove Theorem~6.7.3: for every continuous $f$ on $[a,b]$ and $\eps>0$ there is a polygonal
+function $\varphi$ with $\abs{f(x)-\varphi(x)}<\eps$ for all $x\in[a,b]$.
 \end{abexercise}
 \solutionhead
-$f$ is uniformly continuous: take $\delta$ for $\frac\eps2$ and a partition of mesh $<\delta$, and let $\varphi$ interpolate $f$
-at the partition points. For $x\in[x_{i-1},x_i]$, $\varphi(x)$ lies between $f(x_{i-1})$ and $f(x_i)$, both within $\frac\eps2$
-of $f(x)$; so $\abs{f(x)-\varphi(x)}<\eps$.
+The function $f$ is uniformly continuous on $[a,b]$. Take $\delta>0$ with
+$\abs{f(s)-f(t)}<\frac\eps2$ whenever $\abs{s-t}<\delta$, and a partition
+$a=x_0<x_1<\dots<x_n=b$ with $x_i-x_{i-1}<\delta$ for every $i$. Let $\varphi$ be the function that is
+equal to $f$ at the points $x_i$ and linear on each $[x_{i-1},x_i]$. It is continuous, so it is
+polygonal.
+
+Let $x\in[x_{i-1},x_i]$. A linear function on an interval takes its values between its values
+at the two ends, so $\varphi(x)$ lies between $f(x_{i-1})$ and $f(x_i)$. Both of these numbers
+are at distance less than $\frac\eps2$ from $f(x)$; hence so is $\varphi(x)$. Therefore
+$\abs{f(x)-\varphi(x)}<\frac\eps2<\eps$.
 
 \begin{abexercise}{6.7.3}{Interpolating $\abs x$}
-(a) The quadratic through $(-1,1)$, $(0,0)$, $(1,1)$. (b) The quartic through the values at
-$0,\pm\frac12,\pm1$.
+Let $g(x)=\abs x$. (a) Find the polynomial of degree $2$ through $(-1,1)$, $(0,0)$, $(1,1)$. (b)
+Find the polynomial of degree $4$ equal to $g$ at $-1,-\frac12,0,\frac12,1$. Sketch both.
 \end{abexercise}
 \solutionhead
-(a) $p(x)=x^2$. (b) By symmetry the quartic is even with $p(0)=0$: $p=ax^2+bx^4$, with $\frac a4+\frac b{16}=\frac12$ and
-$a+b=1$, so $p(x)=\frac{7x^2-4x^4}3$.
+A polynomial of degree at most $m$ is determined by its values at $m+1$ points: the
+difference of two such polynomials would have $m+1$ zeros and degree at most $m$, so it is
+$0$. It is therefore enough to find one polynomial that takes the values.
+
+(a) $p(x)=x^2$ takes the values $1,0,1$ at $-1,0,1$.
+
+(b) We look for an even polynomial that is $0$ at $0$: $p(x)=ax^2+bx^4$. The conditions at
+$\pm1$ and at $\pm\frac12$ are
+\[
+  a+b=1,\qquad\frac a4+\frac b{16}=\frac12,\ \text{ that is, }\ 4a+b=8 .
+\]
+Subtracting, $3a=7$; so $a=\frac73$, $b=-\frac43$ and $p(x)=\frac{7x^2-4x^4}3$.
 \begin{center}
 \begin{tikzpicture}
 \begin{axis}[width=8cm,height=5.5cm,xmin=-1.1,xmax=1.1,ymin=-0.05,ymax=1.15,axis lines=middle,
@@ -667,72 +1491,217 @@ $a+b=1$, so $p(x)=\frac{7x^2-4x^4}3$.
 \end{tikzpicture}
 \end{center}
 
-\begin{abexercise}{6.7.4}{}
-The Taylor coefficients of $\sqrt{1-x}$ are $a_0=1$, $a_n=-\frac{1\cdot3\cdots(2n-3)}{2\cdot4\cdots2n}$.
+\begin{abexercise}{6.7.4}{Taylor coefficients of $\sqrt{1-x}$}
+Show that the Taylor coefficients of $f(x)=\sqrt{1-x}$ are $a_0=1$ and
+$a_n=-\frac{1\cdot3\cdot5\cdots(2n-3)}{2\cdot4\cdot6\cdots2n}$ for $n\ge1$.
 \end{abexercise}
 \solutionhead
-By induction, $f^{(n)}(x)=-\frac{1\cdot3\cdots(2n-3)}{2^n}(1-x)^{1/2-n}$ for $n\ge1$ (for $n=1$, $-\frac12(1-x)^{-1/2}$; each
-differentiation multiplies by $\frac{2n-1}2$). Divide $f^{(n)}(0)$ by $n!=\frac{2\cdot4\cdots2n}{2^n}$.
+For $n=1$ the product in the numerator is empty, hence equal to $1$. First $a_0=f(0)=1$. We
+show by induction that for $n\ge1$
+\[
+  f^{(n)}(x)=-\frac{1\cdot3\cdots(2n-3)}{2^n}(1-x)^{\frac12-n}.
+\]
+For $n=1$ this is $f'(x)=-\frac12(1-x)^{-1/2}$. If the formula holds for $n$, then
+\[
+  \frac{\mathrm d}{\mathrm dx}(1-x)^{\frac12-n}=\Bigl(n-\frac12\Bigr)(1-x)^{-\frac12-n}
+  =\frac{2n-1}2\,(1-x)^{\frac12-(n+1)},
+\]
+which gives the formula for $n+1$. At $x=0$, dividing by $n!=\frac{2\cdot4\cdots2n}{2^n}$, we get
+$a_n=\frac{f^{(n)}(0)}{n!}=-\frac{1\cdot3\cdots(2n-3)}{2\cdot4\cdots2n}$.
 
-\begin{abexercise}{6.7.5}{}
-(a) Cauchy's remainder (Exercise~6.6.9). (b)
-$\sqrt{1-x}=\sum_{n=0}^\infty a_nx^n$ on $(-1,1)$.
+\begin{abexercise}{6.7.5}{The expansion of $\sqrt{1-x}$ on $(-1,1)$}
+(a) Prove Cauchy's form of the remainder, $E_N(x)=\frac{f^{(N+1)}(c)}{N!}(x-c)^Nx$. (b) Use it to
+prove $\sqrt{1-x}=\sum_{n=0}^\infty a_nx^n$ for all $x\in(-1,1)$.
 \end{abexercise}
 \solutionhead
-(a) See Exercise~6.6.9. (b) With $c_N$ as in 6.6.10,
-$\abs{E_N(x)}=\frac{c_N}2\abs x\bigl|\frac{x-c}{1-c}\bigr|^N(1-c)^{-1/2}$, $c$ between $0$ and $x$. One checks
-$\abs{\frac{x-c}{1-c}}\le\abs x$ in both cases $x>0$ and $x<0$ (it reduces to $c(1-x)\ge0$, respectively $c(1-x)\le0$), and
-$(1-c)^{-1/2}\le(1-\abs x)^{-1/2}$. So $\abs{E_N(x)}\le\abs x^{N+1}(1-\abs x)^{-1/2}\to0$.
+(a) This is Exercise~6.6.9.
 
-\begin{abexercise}{6.7.6}{}
-(a) $c_n<\frac2{\sqrt{2n+1}}$. (b) $\sum_{n=0}^\infty\abs{a_n}<\infty$.
-(c) The expansion holds on $[-1,1]$.
-\end{abexercise}
-\solutionhead
-(a) Since $\frac{2k-1}{2k}<\frac{2k}{2k+1}$, $c_n^2<\prod_{k\le n}\frac{2k-1}{2k}\cdot\frac{2k}{2k+1}=\frac1{2n+1}$; even $c_n<\frac1{\sqrt{2n+1}}$. (b) $\abs{a_n}=\frac{c_{n-1}}{2n}<\frac1{2n\sqrt{2n-1}}$,
-which is summable. (c) By the $M$-test the series converges uniformly on $[-1,1]$, so its sum is
-continuous there; it equals $\sqrt{1-x}$ on $(-1,1)$, and both sides are continuous at $\pm1$.
+(b) At $x=0$ both sides are $1$. Let $0<\abs x<1$ and let $\xi$ be the point $c$ of (a), strictly
+between $0$ and $x$. Let $c_0=1$ and $c_N=\frac{1\cdot3\cdots(2N-1)}{2\cdot4\cdots2N}$ for $N\ge1$. By the formula for the
+derivatives in Exercise~6.7.4 and $2^NN!=2\cdot4\cdots2N$,
+\[
+  \frac{f^{(N+1)}(\xi)}{N!}=-\frac{1\cdot3\cdots(2N-1)}{2^{N+1}N!}(1-\xi)^{-N-\frac12}
+  =-\frac{c_N}2(1-\xi)^{-N-\frac12},
+\]
+so
+\[
+  \abs{E_N(x)}=\frac{c_N}2\,\abs x\,\Bigl|\frac{x-\xi}{1-\xi}\Bigr|^N\frac1{\sqrt{1-\xi}} .
+\]
 
-\begin{abexercise}{6.7.7}{}
-(a) Polynomials approximate $\abs x$ uniformly on $[-1,1]$. (b) On any $[a,b]$.
-\end{abexercise}
-\solutionhead
-(a) $\abs x=\sqrt{1-(1-x^2)}$ with $1-x^2\in[0,1]$. By Exercise~6.7.6, for $N$ large
-$\bigl|\abs x-\sum_{n\le N}a_n(1-x^2)^n\bigr|<\eps$ on $[-1,1]$, and the sum is a polynomial. (b) If $[a,b]\subseteq[-M,M]$, then
-$\abs x=M\abs{\frac xM}$, so $Mq(\frac xM)$ works, with $q$ from (a) for $\frac\eps M$.
+\emph{Claim: $\bigl|\frac{x-\xi}{1-\xi}\bigr|\le\abs x$.} If $x>0$, then $0<\xi<x$, and
+$x(1-\xi)-(x-\xi)=\xi(1-x)>0$; so $0<x-\xi<x(1-\xi)$. If $x<0$, then $x<\xi<0$, and
+$\abs x(1-\xi)-(\xi-x)=-x+x\xi-\xi+x=-\xi(1-x)>0$; so $0<\xi-x<\abs x(1-\xi)$. In both cases divide
+by $1-\xi>0$.
 
-\begin{abexercise}{6.7.8}{Proof of WAT}
-With $h_a(x)=\frac12(\abs{x-a}+(x-a))$: (a) sketch; (b) $h_a$ is a uniform limit of polynomials; (c) every
-polygonal $\varphi$ equals $\varphi(-1)+\sum b_ih_{a_i}$; (d) conclude.
-\end{abexercise}
-\solutionhead
-(a) $h_a=0$ on $[-1,a]$ and $h_a(x)=x-a$ for $x\ge a$: a ramp starting at $a$. (b) Approximate $\abs y$ on $[-2,2]$
-by $q$ (Exercise~6.7.7) and use $\frac12(q(x-a)+(x-a))$. (c) Let $m_i$ be the slope of $\varphi$ on $[a_i,a_{i+1}]$,
-and put $b_0=m_0$, $b_i=m_i-m_{i-1}$. On $[a_j,a_{j+1}]$, $\varphi(-1)+\sum_ib_ih_{a_i}$ is linear with slope
-$b_0+\dots+b_j=m_j$. It is continuous and equals $\varphi(-1)$ at $-1$, so it coincides with $\varphi$. (d) Given $f$
-and $\eps$, take a polygonal $\varphi$ with $\abs{f-\varphi}<\frac\eps2$ (Exercise~6.7.2), and polynomials $p_i$ with
-$\abs{h_{a_i}-p_i}<\frac\eps{2n(\abs{b_i}+1)}$. Then $p=\varphi(-1)+\sum b_ip_i$ satisfies $\abs{f-p}<\eps$ on $[-1,1]$. For $[a,b]$,
-apply this to $t\mapsto f\bigl(\frac{(b-a)t+a+b}2\bigr)$ and substitute back; polynomials stay polynomials.
+Moreover $1-\xi\ge1-\abs x$ and $c_N\le1$. Hence
+\[
+  \abs{E_N(x)}\le\frac{\abs x^{N+1}}{2\sqrt{1-\abs x}}\to0\qquad(N\to\infty).
+\]
 
-\begin{abexercise}{6.7.9}{}
-Does WAT hold on (a) $(a,b)$; (b) $[a,\infty)$?
+\begin{abexercise}{6.7.6}{The endpoints}
+Let $c_n=\frac{1\cdot3\cdot5\cdots(2n-1)}{2\cdot4\cdot6\cdots2n}$ for $n\ge1$. (a) Show that
+$c_n<\frac2{\sqrt{2n+1}}$. (b) Show that $\sum a_n$ converges absolutely, where the $a_n$ are the
+coefficients of Exercise~6.7.4. (c) Explain why $\sqrt{1-x}=\sum_{n=0}^\infty a_nx^n$ holds for all
+$x\in[-1,1]$.
 \end{abexercise}
 \solutionhead
-(a) No: $\frac1{x-a}$ is unbounded on $(a,b)$, while every polynomial is bounded there, so no
-polynomial is within $1$ of it. (b) No: a polynomial within $\frac12$ of the bounded function $\sin x$
-on $[a,\infty)$ would be bounded, hence constant, $c$; but $\abs{1-c}<\frac12$ and $\abs{-1-c}<\frac12$ cannot both hold.
+(a) We prove the stronger inequality $c_n<\frac1{\sqrt{2n+1}}$. For $k\ge1$,
+$\frac{2k-1}{2k}<\frac{2k}{2k+1}$, because $(2k-1)(2k+1)=4k^2-1<(2k)^2$. So in $c_n^2$ we can
+replace one of the two factors $\frac{2k-1}{2k}$ by the larger number $\frac{2k}{2k+1}$:
+\[
+  c_n^2=\prod_{k=1}^n\frac{2k-1}{2k}\cdot\frac{2k-1}{2k}
+  <\prod_{k=1}^n\frac{2k-1}{2k}\cdot\frac{2k}{2k+1}
+  =\prod_{k=1}^n\frac{2k-1}{2k+1}=\frac1{2n+1},
+\]
+since the last product telescopes.
 
-\begin{abexercise}{6.7.10}{}
-Is there a countable set of polynomials that suffices?
-\end{abexercise}
-\solutionhead
-Yes: polynomials with rational coefficients. Given $p=\sum_{k\le n}p_kx^k$ with $\abs{f-p}<\frac\eps2$, choose rationals
-$q_k$ with $\abs{p_k-q_k}<\eta$; with $K=\max(\abs a,\abs b,1)$, $\abs{p-q}\le(n+1)K^n\eta<\frac\eps2$ for small $\eta$.
+(b) For $n\ge2$, the formulas for $a_n$ and $c_{n-1}$ give $\abs{a_n}=\frac{c_{n-1}}{2n}$. By (a),
+and since $2n-1\ge n$,
+\[
+  \abs{a_n}<\frac1{2n\sqrt{2n-1}}\le\frac1{2n\sqrt n}=\frac1{2n^{3/2}} .
+\]
+The series $\sum\frac1{n^{3/2}}$ converges; therefore, by comparison, $\sum\abs{a_n}$ converges.
 
-\begin{abexercise}{6.7.11}{}
-If $f'$ is continuous on $[a,b]$, some polynomial $p$ has $\abs{f-p}<\eps$ and $\abs{f'-p'}<\eps$.
+(c) For $\abs x\le1$, $\abs{a_nx^n}\le\abs{a_n}$. By (b) and the $M$-test, $\sum a_nx^n$ converges
+uniformly on $[-1,1]$, so its sum $s$ is continuous on $[-1,1]$. By Exercise~6.7.5,
+$s(x)=\sqrt{1-x}$ on $(-1,1)$. Both functions are continuous on $[-1,1]$. Letting $x\to1^-$ and
+$x\to-1^+$, we get $s(1)=0$ and $s(-1)=\sqrt2$, which are the values of $\sqrt{1-x}$.
+
+\begin{abexercise}{6.7.7}{Approximating $\abs x$}
+(a) Use $\abs a=\sqrt{a^2}$ to show that for $\eps>0$ there is a polynomial $q$ with
+$\bigl|\abs x-q(x)\bigr|<\eps$ on $[-1,1]$. (b) Generalise to an arbitrary interval $[a,b]$.
 \end{abexercise}
 \solutionhead
-Take a polynomial $q$ with $\abs{f'-q}<\frac\eps{b-a+1}$, let $Q$ be a polynomial with $Q'=q$, and put
-$p(x)=f(a)+Q(x)-Q(a)$. Then $p'=q$, and $f-p$ vanishes at $a$ with derivative bounded by $\frac\eps{b-a+1}$; by
-the mean value theorem $\abs{f-p}\le(b-a)\frac\eps{b-a+1}<\eps$.
+(a) Write $\abs x=\sqrt{x^2}=\sqrt{1-(1-x^2)}$. For $x\in[-1,1]$ the number $y=1-x^2$ is in $[0,1]$.
+By Exercise~6.7.6 the series $\sum a_ny^n$ converges uniformly to $\sqrt{1-y}$ on $[-1,1]$; so
+there is $N$ with
+\[
+  \Bigl|\sqrt{1-y}-\sum_{n=0}^Na_ny^n\Bigr|<\eps\qquad\text{for all }y\in[0,1].
+\]
+With $y=1-x^2$ this says $\bigl|\abs x-q(x)\bigr|<\eps$ on $[-1,1]$, where
+$q(x)=\sum_{n=0}^Na_n(1-x^2)^n$ is a polynomial.
+
+(b) Choose $M>0$ with $[a,b]\subseteq[-M,M]$, and let $q$ be a polynomial as in (a) for
+$\frac\eps M$ in place of $\eps$. For $x\in[a,b]$, $\frac xM\in[-1,1]$, so
+\[
+  \Bigl|\abs x-M\,q\Bigl(\frac xM\Bigr)\Bigr|
+  =M\,\Bigl|\Bigl|\frac xM\Bigr|-q\Bigl(\frac xM\Bigr)\Bigr|<M\cdot\frac\eps M=\eps .
+\]
+The function $x\mapsto M\,q(\frac xM)$ is a polynomial.
+
+\begin{abexercise}{6.7.8}{Proof of the approximation theorem}
+(a) For $a\in[-1,1]$ sketch $h_a(x)=\frac12(\abs{x-a}+(x-a))$ on $[-1,1]$. (b) Why can $h_a$ be
+uniformly approximated by a polynomial on $[-1,1]$? (c) Let $\varphi$ be a polygonal function
+that is linear on each $[a_i,a_{i+1}]$, where $-1=a_0<a_1<\dots<a_n=1$. Show that there are
+constants $b_0,\dots,b_{n-1}$ with
+$\varphi(x)=\varphi(-1)+b_0h_{a_0}(x)+\dots+b_{n-1}h_{a_{n-1}}(x)$ on $[-1,1]$. (d) Complete the proof
+of WAT for $[-1,1]$, then for $[a,b]$.
+\end{abexercise}
+\solutionhead
+(a) For $x\le a$, $\abs{x-a}=-(x-a)$ and $h_a(x)=0$. For $x\ge a$, $\abs{x-a}=x-a$ and
+$h_a(x)=x-a$. The graph is a ramp: it is flat up to $a$, and has slope $1$ after $a$. The
+picture shows $h_a$ for $a=-0.2$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=7.5cm,height=5cm,xmin=-1.15,xmax=1.25,ymin=-0.12,ymax=1.35,
+  axis lines=middle,xtick={-1,-0.2,1},xticklabels={$-1$,$a$,$1$},ytick={1.2},
+  yticklabels={$1-a$},xlabel={$x$}]
+  \addplot[very thick,blue!70!black] coordinates {(-1,0) (-0.2,0) (1,1.2)};
+  \node[blue!70!black,right] at (axis cs:0.35,0.42) {$h_a$};
+  \draw[densely dashed,gray] (axis cs:0,1.2) -- (axis cs:1,1.2) -- (axis cs:1,0);
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+(b) Let $\eps>0$. By Exercise~6.7.7(b) there is a polynomial $q$ with
+$\bigl|\abs y-q(y)\bigr|<\eps$ for all $y\in[-2,2]$. For $x\in[-1,1]$ the number $y=x-a$ is in
+$[-2,2]$. So the polynomial $\frac12\bigl(q(x-a)+(x-a)\bigr)$ differs from $h_a(x)$ by less
+than $\frac\eps2$ on $[-1,1]$.
+
+(c) Let $m_i$ be the slope of $\varphi$ on $[a_i,a_{i+1}]$, $i=0,\dots,n-1$. On $[a_j,a_{j+1}]$ the
+function $h_{a_i}$ has slope $1$ if $i\le j$ and slope $0$ if $i>j$. So
+$\psi=\varphi(-1)+\sum_{i=0}^{n-1}b_ih_{a_i}$ is linear on $[a_j,a_{j+1}]$, with slope
+$b_0+b_1+\dots+b_j$. These slopes are those of $\varphi$ if we take
+\[
+  b_0=m_0,\qquad b_i=m_i-m_{i-1}\quad(1\le i\le n-1).
+\]
+Then $\psi$ and $\varphi$ are continuous, have the same slope on every $[a_j,a_{j+1}]$, and have the
+same value at $-1$, since every $h_{a_i}(-1)=0$. Going from left to right, they are equal on
+$[a_0,a_1]$, then on $[a_1,a_2]$, and so on. Hence $\psi=\varphi$ on $[-1,1]$.
+
+(d) \emph{On $[-1,1]$.} Let $f$ be continuous on $[-1,1]$ and $\eps>0$. By Exercise~6.7.2 there is
+a polygonal $\varphi$ with $\abs{f(x)-\varphi(x)}<\frac\eps2$ on $[-1,1]$. Write $\varphi$ as in (c). By (b)
+there are polynomials $p_i$ with
+\[
+  \abs{h_{a_i}(x)-p_i(x)}<\frac\eps{2n(\abs{b_i}+1)}\qquad(x\in[-1,1],\ 0\le i\le n-1).
+\]
+Then $p=\varphi(-1)+\sum_{i=0}^{n-1}b_ip_i$ is a polynomial, and for $x\in[-1,1]$
+\[
+  \abs{f(x)-p(x)}\le\abs{f(x)-\varphi(x)}+\sum_{i=0}^{n-1}\abs{b_i}\,\abs{h_{a_i}(x)-p_i(x)}
+  <\frac\eps2+n\cdot\frac\eps{2n}=\eps .
+\]
+
+\emph{On $[a,b]$.} The function $x(t)=\frac{(b-a)t+a+b}2$ maps $[-1,1]$ onto $[a,b]$, and
+$t=\frac{2x-a-b}{b-a}$. If $f$ is continuous on $[a,b]$, then $t\mapsto f(x(t))$ is continuous
+on $[-1,1]$, and there is a polynomial $p$ with $\abs{f(x(t))-p(t)}<\eps$ for all $t\in[-1,1]$.
+So $\bigl|f(x)-p\bigl(\frac{2x-a-b}{b-a}\bigr)\bigr|<\eps$ for all $x\in[a,b]$, and
+$x\mapsto p\bigl(\frac{2x-a-b}{b-a}\bigr)$ is a polynomial.
+
+(Book: Theorem~\bookref{function-series:thm:weierstrass}, with Bernstein polynomials.)
+
+\begin{abexercise}{6.7.9}{Other intervals}
+(a) Show by a counterexample that WAT fails on an open interval $(a,b)$. (b) Does it hold on
+$[a,\infty)$?
+\end{abexercise}
+\solutionhead
+(a) Let $f(x)=\frac1{x-a}$ on $(a,b)$, a continuous function. A polynomial $p$ is bounded on
+$[a,b]$, hence on $(a,b)$. If $\abs{f(x)-p(x)}<1$ held on $(a,b)$, $f$ would be bounded there; but
+$f(x)\to\infty$ as $x\to a^+$.
+
+(b) No. Let $f(x)=\sin x$, and suppose that $\abs{f(x)-p(x)}<\frac12$ on $[a,\infty)$ for a
+polynomial $p$. Then $\abs{p(x)}<\frac32$ on $[a,\infty)$. A polynomial that is not constant
+tends to $\infty$ or to $-\infty$ as $x\to\infty$; so $p$ is a constant $k$. But $\sin x$ takes
+the values $1$ and $-1$ on $[a,\infty)$, so $\abs{1-k}<\frac12$ and $\abs{-1-k}<\frac12$. Then
+$2=\abs{(1-k)-(-1-k)}<\frac12+\frac12=1$: a contradiction.
+
+\begin{abexercise}{6.7.10}{A countable set of polynomials}
+Is there a countable set $\mathcal C$ of polynomials such that every continuous function on
+$[a,b]$ can be uniformly approximated by polynomials of $\mathcal C$?
+\end{abexercise}
+\solutionhead
+Yes: the set $\mathcal C$ of the polynomials with rational coefficients.
+
+\emph{$\mathcal C$ is countable.} The polynomials of degree at most $n$ with rational
+coefficients correspond to the points of $\Q^{n+1}$, a countable set. So $\mathcal C$ is a
+countable union of countable sets.
+
+\emph{Approximation.} Let $f$ be continuous on $[a,b]$ and $\eps>0$. By WAT there is
+$p(x)=\sum_{k=0}^np_kx^k$ with $\abs{f(x)-p(x)}<\frac\eps2$ on $[a,b]$. Let
+$K=\max\{\abs a,\abs b,1\}$, so that $\abs{x^k}\le K^k\le K^n$ for $x\in[a,b]$ and $k\le n$. By the
+density of $\Q$ there are rational numbers $q_k$ with
+$\abs{p_k-q_k}<\frac\eps{2(n+1)K^n}$. For $q(x)=\sum_{k=0}^nq_kx^k$ and $x\in[a,b]$,
+\[
+  \abs{p(x)-q(x)}\le\sum_{k=0}^n\abs{p_k-q_k}\,\abs x^k
+  <(n+1)\cdot\frac\eps{2(n+1)K^n}\cdot K^n=\frac\eps2 .
+\]
+So $q\in\mathcal C$ and $\abs{f(x)-q(x)}<\eps$ on $[a,b]$.
+
+\begin{abexercise}{6.7.11}{Approximating a function and its derivative}
+Let $f'$ be continuous on $[a,b]$ and $\eps>0$. Show that there is a polynomial $p$ with
+$\abs{f(x)-p(x)}<\eps$ and $\abs{f'(x)-p'(x)}<\eps$ for all $x\in[a,b]$.
+\end{abexercise}
+\solutionhead
+The idea is to approximate $f'$ first, and to take an antiderivative.
+
+Let $\eta=\frac\eps{b-a+1}$, so that $\eta<\eps$ and $(b-a)\eta<\eps$. By WAT there is a polynomial
+$q$ with $\abs{f'(x)-q(x)}<\eta$ on $[a,b]$. If $q(x)=\sum_{k=0}^nq_kx^k$, the polynomial
+$Q(x)=\sum_{k=0}^n\frac{q_k}{k+1}x^{k+1}$ satisfies $Q'=q$. Put
+\[
+  p(x)=f(a)+Q(x)-Q(a).
+\]
+
+Then $p'=q$, so $\abs{f'(x)-p'(x)}<\eta<\eps$ on $[a,b]$.
+
+Moreover $f(a)-p(a)=0$. For $x\in(a,b]$ the mean value theorem for $f-p$ on $[a,x]$ gives
+$c\in(a,x)$ with $f(x)-p(x)=\bigl(f'(c)-p'(c)\bigr)(x-a)$. Hence
+$\abs{f(x)-p(x)}\le\eta(b-a)<\eps$ on $[a,b]$.
