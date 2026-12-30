@@ -11,15 +11,19 @@ $x<0$ is not one, because $\ball x{\abs x}$ misses $[0,1)$, and neither is a
 point $x>1$, because $\ball x{x-1}$ misses $[0,1)$. So the set of limit points
 is $[0,1]$, and the closure is $[0,1)\cup[0,1]=[0,1]$.
 
-(b) $\Z$ is closed: its complement $\bigcup_n(n,n+1)$ is open. It is not open. It
-has no limit points, since $\ball x{1/2}$ contains at most one integer; so
-$\cl\Z=\Z$.
+(b) $\Z$ is closed: its complement $\bigcup_n(n,n+1)$ is open. It is not open:
+every interval around $0$ contains numbers that are not integers. It
+has no limit points: $\ball x{1/2}$ contains at most one integer; if it contains
+an integer $m\ne x$, then the smaller interval $\ball x{\abs{x-m}}$ contains no
+integer other than possibly $x$. So $\cl\Z=\Z$.
 
-(c) $A=\{\frac1n\}\cup\{0\}$. The only limit point is $0$: for $x<0$ the ball
+(c) $A=\{\frac1n:n\in\N\}\cup\{0\}$. The only limit point is $0$: every
+$\ball0\eps$ contains some $\frac1n\ne0$; for $x<0$ the ball
 $\ball x{\abs x}$ misses $A$, and for $x>1$ so does $\ball x{x-1}$; for $0<x\le1$,
 only finitely many points $\frac1n$ exceed $\frac x2$, so a small ball around $x$
 contains no point of $A$ other than possibly $x$. Hence $A$ is closed,
-$\cl A=A$; it is not open.
+$\cl A=A$; it is not open, since every interval around $0$ contains negative
+numbers.
 
 (d) $A=\Q\cap[0,1]$. By density of $\Q$
 (Theorem~\ref*{book-real-numbers:thm:density}), every interval $\ball x\eps$
@@ -103,9 +107,12 @@ $z_{n_{k_j}}=x_{n_{k_j}}+y_{n_{k_j}}\to x+y\in K+L$
 (Theorem~\ref*{book-sequences:thm:algebra}). Every sequence in $K+L$ has a
 subsequence converging to a point of $K+L$: the set $K+L$ is compact.
 
-\emph{Closed sets.} Let $F=\N$ and $G=\{-n+\frac1n:n\ge2\}$. Both are closed: their
-points are at distance at least $\frac12$ from each other, so neither has limit
-points. But $F+G\ni n+(-n+\frac1n)=\frac1n\to0$, and $0\notin F+G$: $m-n+\frac1n=0$
+\emph{Closed sets.} Let $F=\N$ and $G=\{-n+\frac1n:n\ge2\}$. In $F$, and also in
+$G$, two different points are at distance at least $1$: for $G$ and $n<m$,
+$(-n+\frac1n)-(-m+\frac1m)=(m-n)+(\frac1n-\frac1m)>1$. So neither set has a
+limit point, as for $\Z$ in Exercise~\ref*{book-topology:exr:classify}(b), and
+both are closed. But $F+G\ni n+(-n+\frac1n)=\frac1n\to0$, and $0\notin F+G$:
+$m-n+\frac1n=0$
 would make $\frac1n$ an integer with $n\ge2$. So $F+G$ is not closed.
 
 % ---------------------------------------------------------------------
@@ -113,11 +120,12 @@ would make $\frac1n$ an integer with $n\ge2$. So $F+G$ is not closed.
 (a) $O_n=(\frac1n,1)$, $n\ge2$: they cover $(0,1)$, and a finite subfamily has union
 $(\frac1N,1)$ for its largest $N$, which misses $\frac1{2N}$.
 
-(b) $O_n=(n-\frac12,n+\frac12)$: each contains exactly one natural number, so a
-finite subfamily covers finitely many.
+(b) $O_n=(n-\frac12,n+\frac12)$, $n\in\N$: each contains exactly one natural
+number, so a finite subfamily covers only finitely many.
 
 (c) $O_n=\ball{\frac1n}{\delta_n}$ with $\delta_n=\frac1{2n(n+1)}$. The neighbours of $\frac1n$ in
-the set are at distance $\frac1{n(n+1)}$ and $\frac1{n(n-1)}$, both larger than $\delta_n$, so
+the set are at distance $\frac1{n(n+1)}$ and (for $n\ge2$) $\frac1{n(n-1)}$,
+both larger than $\delta_n$, so
 $O_n$ contains only the point $\frac1n$ of the set. A finite subfamily covers
 finitely many points.
 
@@ -186,11 +194,14 @@ $x+y=\sum_{k=1}^\infty(t_k+u_k)3^{-k}=2\sum_{k=1}^\infty s_k3^{-k}=z$.
 % ---------------------------------------------------------------------
 \solution{topology:exr:nowhere-dense}
 (a) Let $A,B$ be nowhere dense and suppose an open interval $J$ lies in
-$\cl{A\cup B}=\cl A\cup\cl B$ (Exercise~\ref*{book-topology:exr:interior}). As
+$\cl{A\cup B}=\cl A\cup\cl B$ (Exercise~\ref*{book-topology:exr:interior}), with
+$J\ne\emptyset$. As
 $J\not\subseteq\cl A$, the set $J\setminus\cl A$ is open and non-empty, so it contains an open
 interval $J'$; and $J'\subseteq\cl B$, a contradiction. Induction gives finite unions.
 
-(b) Each singleton $\{q\}$ is nowhere dense, and $\Q=\bigcup_n\{q_n\}$ is dense.
+(b) Each singleton $\{q\}$ is closed and contains no non-empty open interval, so
+it is nowhere dense; and with an enumeration $q_1,q_2,\dots$ of $\Q$, the union
+$\bigcup_n\{q_n\}=\Q$ is dense.
 
 (c) \emph{Step 1: a covering lemma.} If
 $[a,b]\subseteq[c_1,d_1]\cup\dots\cup[c_m,d_m]$ with $a\le b$, then

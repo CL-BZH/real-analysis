@@ -6,7 +6,7 @@ the complements of open sets. Compact sets, defined by convergent
 subsequences, are exactly the closed bounded sets, and exactly those whose
 open covers have finite subcovers (Heine--Borel). Connected sets are the
 intervals. The Cantor set is compact, uncountable and contains no
-interval; Baire's theorem says that $\R$ is not a countable union of
+interval of positive length; Baire's theorem says that $\R$ is not a countable union of
 nowhere dense sets.}
 
 \esssection{Open and closed sets}
@@ -168,8 +168,9 @@ connected otherwise.
 \end{essdef}
 
 \begin{essthm}[3]{Connected sets are intervals}{topology:thm:connected}
-A set $E\subseteq\R$ is connected if and only if it is an interval: $a<c<b$ with
-$a,b\in E$ implies $c\in E$.
+A set $E\subseteq\R$ is connected if and only if it is an interval. The
+intervals are exactly the order-convex sets: $a<c<b$ with
+$a,b\in E$ implies $c\in E$ (\bk{topology:lem:order-convex}).
 \end{essthm}
 
 \begin{essproof}[2]{Cut at a missing point; the last point of $A$}{topology:thm:connected}
