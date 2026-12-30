@@ -5,19 +5,19 @@
 \chaptersubtitle{Interpolating the factorial, and how large $n!$ is}
 
 \begin{chapterintro}
-The factorial $n!$ is defined for integers. What should $(\frac12)!$ be? In other
-words, is there a natural function of a real variable that takes the value $n!$ at
-$n+1$? Many functions do, so the question is which one is natural.
+The factorial $n!$ is defined for integers. What should $(\frac12)!$ be? In
+other words, is there a natural function of a real variable that takes the value
+$n!$ at $n+1$? Many functions do, so the question is which one is natural.
 
-Euler's integral $\Gamma(x)=\int_0^\infty t^{x-1}e^{-t}\dd t$ is the answer, and the
-Bohr--Mollerup theorem says why. It is the only positive function $f$ on
-$(0,\infty)$ with $f(1)=1$ and $f(x+1)=xf(x)$ that is \emph{logarithmically convex},
-that is, whose logarithm is convex.
+Euler's integral $\Gamma(x)=\int_0^\infty t^{x-1}e^{-t}\dd t$ is the answer, and
+the Bohr--Mollerup theorem says why. It is the only positive function $f$ on
+$(0,\infty)$ with $f(1)=1$ and $f(x+1)=xf(x)$ that is \emph{logarithmically
+convex}, that is, whose logarithm is convex.
 
 The same circle of ideas gives Gauss's product formula, Wallis's
 product for $\pi$, the beta integrals, and Stirling's formula
-$n!\sim\sqrt{2\pi n}\,(n/e)^n$, which tells how large $n!$ is and is used everywhere
-in probability, statistics and information theory.
+$n!\sim\sqrt{2\pi n}\,(n/e)^n$, which tells how large $n!$ is and is used
+everywhere in probability, statistics and information theory.
 
 You will learn:
 \begin{itemize}
@@ -39,14 +39,14 @@ logarithm, real powers, sine, the symbol $\sim$).}
 % =====================================================================
 
 Where does the factorial appear in an integral? The function $e^{-t}$ has the
-integral $1$ over $[0,\infty)$, since $\int_0^Re^{-t}\dd t=1-e^{-R}\to1$. Integrating
-by parts,
+integral $1$ over $[0,\infty)$, since $\int_0^Re^{-t}\dd t=1-e^{-R}\to1$.
+Integrating by parts,
 \[
   \int_0^Rte^{-t}\dd t=-Re^{-R}+\int_0^Re^{-t}\dd t\to1,\qquad
   \int_0^Rt^2e^{-t}\dd t=-R^2e^{-R}+2\int_0^Rte^{-t}\dd t\to2 .
 \]
-Each further power of $t$ brings its exponent as a factor, so $t^n$ gives $n!$. But
-the exponent of $t$ in the integral need not be an integer.
+Each further power of $t$ brings its exponent as a factor, so $t^n$ gives $n!$.
+But the exponent of $t$ in the integral need not be an integer.
 
 For $x>0$ consider the function $t\mapsto t^{x-1}e^{-t}$ on $(0,\infty)$.
 We want to integrate it over the whole of $(0,\infty)$. This is an
@@ -55,9 +55,9 @@ and for $0<x<1$ the integrand is also unbounded near $0$, since
 $t^{x-1}=\frac1{t^{1-x}}\to\infty$ as $t\to0^+$.
 
 So the integral is cut at
-$1$ (any other point would do) and each piece is treated as a limit. Near $0$ the
-factor $e^{-t}$ lies between $e^{-1}$ and $1$, and the power $t^{x-1}$ decides; near
-$\infty$ the exponential decides.
+$1$ (any other point would do) and each piece is treated as a limit. Near $0$
+the factor $e^{-t}$ lies between $e^{-1}$ and $1$, and the power $t^{x-1}$
+decides; near $\infty$ the exponential decides.
 
 \begin{proposition}[Euler's integral converges]
 \label{gamma:prop:converges}
@@ -76,13 +76,13 @@ $0<\eps_1<\eps_2<1$ and $1<R_1<R_2$, then
   \qquad
   \int_1^{R_2}=\int_1^{R_1}+\int_{R_1}^{R_2}\ge\int_1^{R_1} .
 \]
-So $\int_\eps^1$ increases as $\eps$ decreases, and $\int_1^R$ increases with $R$. A
-bounded monotone function has a limit at each end of its interval
+So $\int_\eps^1$ increases as $\eps$ decreases, and $\int_1^R$ increases with
+$R$. A bounded monotone function has a limit at each end of its interval
 (\cref{continuity:prop:monotone-ends}); so it suffices to bound both
 integrals by numbers that do not depend on $\eps$ and $R$.
 
 % this sentence, the figure and Step 2, which reads it, stay on one page
-\needspace{21\baselineskip}
+\Needspace{21\baselineskip}
 \Cref{gamma:fig:integrand} shows the integrand for four values of $x$.
 Step~2 bounds the area under it near $0$, and Step~3 the area near
 $\infty$.
@@ -111,7 +111,8 @@ $1$ and $2$ (\cref{gamma:thm:functional,gamma:cor:half}).}
 \end{figure}
 
 \emph{Step 2: near $0$.} On $(0,1]$ we have $t^{x-1}e^{-t}\le t^{x-1}$, and
-$\frac{t^x}x$ has the derivative $t^{x-1}$ (\cref{elementary:prop:powers}). So, by
+$\frac{t^x}x$ has the derivative $t^{x-1}$ (\cref{elementary:prop:powers}). So,
+by
 \cref{integral:thm:ftc1}, for $0<\eps<1$,
 \[
   \int_\eps^1t^{x-1}e^{-t}\dd t\le\int_\eps^1t^{x-1}\dd t
@@ -129,7 +130,7 @@ $s=\frac t2\ge1$,
 \]
 which tends to $0$ as $t\to\infty$ by \cref{elementary:prop:growth}. So
 the continuous function $t\mapsto t^{x-1}e^{-t/2}$ is at most $1$ on some
-$[T,\infty)$, $T\ge1$, and it is bounded on $[1,T]$ by the extreme value
+$[t_0,\infty)$, $t_0\ge1$, and it is bounded on $[1,t_0]$ by the extreme value
 theorem (\cref{continuity:thm:evt}). Let $C$ be a bound of this function on
 $[1,\infty)$.
 
@@ -196,8 +197,8 @@ $0<\eps^xe^{-\eps}\le\eps^x\to0$ (\cref{elementary:prop:powers}(iii)). As
 $R\to\infty$, for $R\ge1$ and $k\in\N$ with $k\ge x$,
 $0<R^xe^{-R}\le R^ke^{-R}\to0$ (\cref{elementary:prop:growth}).
 
-The integrand on the left is that of $\Gamma(x+1)$, since $t^x=t^{(x+1)-1}$. So the
-left-hand side tends to $\Gamma(x+1)$ and the
+The integrand on the left is that of $\Gamma(x+1)$, since $t^x=t^{(x+1)-1}$. So
+the left-hand side tends to $\Gamma(x+1)$ and the
 last integral to $\Gamma(x)$. Hence $\Gamma(x+1)=0-0+x\,\Gamma(x)$.
 
 \emph{Step 3: the integers.} For $x=1$ the integrand is $e^{-t}$, which is
@@ -244,10 +245,10 @@ $x_{\min}\approx\figval{gamma}{xminshort}$.}
 \label{gamma:fig:gamma}
 \end{figure}
 
-Other functions satisfy the same functional equation with the value $1$ at $1$ (an
-example comes after \cref{gamma:thm:bohr-mollerup}). Their graphs pass through the
-same red points, but wiggle between them. The property that singles out $\Gamma$ is a
-strong form of convexity.
+Other functions satisfy the same functional equation with the value $1$ at $1$
+(an example comes after \cref{gamma:thm:bohr-mollerup}). Their graphs pass
+through the same red points, but wiggle between them. The property that singles
+out $\Gamma$ is a strong form of convexity.
 
 \begin{definition}[Log-convexity]
 \label{gamma:def:log-convex}
@@ -256,14 +257,15 @@ A positive function $f$ on an interval is \emph{logarithmically convex}, or
 \end{definition}
 
 The convexity inequality for $\log f$ is
-$\log f\bigl(\lambda x+(1-\lambda)y\bigr)\le\lambda\log f(x)+(1-\lambda)\log f(y)$.
-Applying $\exp$, which is increasing, we see that $f$ is log-convex if and only if
+$\log f\bigl(\lambda x+(1-\lambda)y\bigr)\le\lambda\log f(x)+(1-\lambda)\log
+f(y)$. Applying $\exp$, which is increasing, we see that $f$ is log-convex if
+and only if
 \[
   f\bigl(\lambda x+(1-\lambda)y\bigr)\le f(x)^\lambda f(y)^{1-\lambda}
 \]
-for all $x,y$ in the interval and $\lambda\in[0,1]$. For $\lambda=\frac12$: the value
-at the midpoint is at most the geometric mean $\sqrt{f(x)f(y)}$ of the values at the
-ends. For a convex function it is at most the arithmetic mean
+for all $x,y$ in the interval and $\lambda\in[0,1]$. For $\lambda=\frac12$: the
+value at the midpoint is at most the geometric mean $\sqrt{f(x)f(y)}$ of the
+values at the ends. For a convex function it is at most the arithmetic mean
 $\frac12\bigl(f(x)+f(y)\bigr)$, which is a weaker condition, as we now show.
 
 \begin{proposition}[Weighted means; log-convex functions are convex]
@@ -359,10 +361,11 @@ $\frac{g(x)}B$, and integrate:
 because $\int f^p=A^p$ and $\int g^q=B^q$; the function $fg$ is integrable by
 \cref{integral:prop:products}. So $\int fg\le AB$.
 
-\emph{Step 3: the case $A=0$ or $B=0$.} If $A=0$, apply Step~1 to $\tau f(x)$ and
-$\frac{g(x)}\tau$ for a number $\tau>0$. As $\int f^p=0$,
+\emph{Step 3: the case $A=0$ or $B=0$.} If $A=0$, apply Step~1 to $\tau f(x)$
+and $\frac{g(x)}\tau$ for a number $\tau>0$. As $\int f^p=0$,
 \[
-  \int fg=\int(\tau f)\,\frac g\tau\le\frac{\tau^p}p\int f^p+\frac1{q\tau^q}\int g^q
+  \int fg=\int(\tau f)\,\frac g\tau\le\frac{\tau^p}p\int f^p+\frac1{q\tau^q}\int
+  g^q
   =\frac1{q\tau^q}\int g^q .
 \]
 This holds for every $\tau>0$, and the right-hand
@@ -370,8 +373,8 @@ side tends to $0$ as $\tau\to\infty$; so $\int fg\le0=AB$. If $B=0$, exchange
 $f$ and $g$, and $p$ and $q$.
 
 \emph{Step 4: improper integrals.} Let $R$ be the right-hand side of the second
-inequality of the lemma. For $[c,d]\subset(\alpha,\beta)$, the first inequality on
-$[c,d]$ gives
+inequality of the lemma. For $[c,d]\subset(\alpha,\beta)$, the first inequality
+on $[c,d]$ gives
 \[
   \int_c^dfg\le\Bigl(\int_c^df^p\Bigr)^{1/p}\Bigl(\int_c^dg^q\Bigr)^{1/q}
   \le R ,
@@ -380,8 +383,8 @@ since $\int_c^df^p$ and $\int_c^dg^q$ increase as $[c,d]$ grows ($f^p,g^q\ge0$).
 
 Fix $m\in(\alpha,\beta)$. Taking $c=m$, the function $d\mapsto\int_m^dfg$ is
 increasing ($fg\ge0$) and bounded by $R$, so it has a
-limit as $d\to\beta^-$. Taking $d=m$, the function $c\mapsto\int_c^mfg$ is decreasing
-and bounded by $R$, so it has a limit as $c\to\alpha^+$
+limit as $d\to\beta^-$. Taking $d=m$, the function $c\mapsto\int_c^mfg$ is
+decreasing and bounded by $R$, so it has a limit as $c\to\alpha^+$
 (\cref{continuity:prop:monotone-ends}). So the improper integral of $fg$ on
 $(\alpha,\beta)$ converges. Letting $c\to\alpha^+$ and then
 $d\to\beta^-$ in $\int_c^mfg+\int_m^dfg=\int_c^dfg\le R$, we get
@@ -409,8 +412,8 @@ $e^{-\lambda t}e^{-(1-\lambda)t}=e^{-t}$.
 Put
 $f(t)=(t^{x-1}e^{-t})^\lambda$ and $g(t)=(t^{y-1}e^{-t})^{1-\lambda}$.
 These are positive continuous functions on $(0,\infty)$, with
-$f(t)^p=t^{x-1}e^{-t}$ and $g(t)^q=t^{y-1}e^{-t}$. The improper integrals of $f^p$
-and $g^q$ on $(0,\infty)$ converge to $\Gamma(x)$ and $\Gamma(y)$
+$f(t)^p=t^{x-1}e^{-t}$ and $g(t)^q=t^{y-1}e^{-t}$. The improper integrals of
+$f^p$ and $g^q$ on $(0,\infty)$ converge to $\Gamma(x)$ and $\Gamma(y)$
 (\cref{gamma:prop:converges}). Therefore, by H\"older's inequality in its
 form for improper integrals (\cref{gamma:lem:holder} with
 $(\alpha,\beta)=(0,\infty)$), and since $\frac1p=\lambda$,
@@ -444,8 +447,8 @@ every value of $\Gamma$ below $1$ is taken between $1$ and $2$
 \label{gamma:sec:bohr-mollerup}
 % =====================================================================
 
-The functional equation and the value $f(1)=1$ fix a function at the integers only.
-Together with log-convexity they fix it everywhere.
+The functional equation and the value $f(1)=1$ fix a function at the integers
+only. Together with log-convexity they fix it everywhere.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Bohr--Mollerup]
@@ -484,12 +487,12 @@ $f(n+1)=n\,f(n)$; so by induction $f(n+1)=n!$ for $n\in\N$. Hence, with
 $\varphi=\log f$, $\varphi(n+1)-\varphi(n)=\log\frac{n!}{(n-1)!}=\log n$.
 
 % this paragraph and the figure of the three chords stay on one page
-\needspace{22\baselineskip}
+\Needspace{22\baselineskip}
 \emph{Step 2: three chords.} Let $0<x<1$ and $n\in\N$. The points
 $n<n+1<n+1+x<n+2$ are in increasing order. For a convex function the
 slope of a chord increases when either end moves to the right
-(\cref{derivative:lem:three-chords}). We compare the chords of $\varphi$ from $n$ to
-$n+1$, from $n+1$ to $n+1+x$ and from $n+1$ to $n+2$
+(\cref{derivative:lem:three-chords}). We compare the chords of $\varphi$ from
+$n$ to $n+1$, from $n+1$ to $n+1+x$ and from $n+1$ to $n+2$
 (\cref{gamma:fig:bohr-mollerup}).
 
 \begin{figure}[H]
@@ -636,7 +639,7 @@ $I_0$ for even indices and to $I_1$ for odd ones,
 For instance $I_2=\frac\pi4$, $I_3=\frac23$, $I_4=\frac{3\pi}{16}$.
 
 % this sentence and the figure stay on one page
-\needspace{18\baselineskip}
+\Needspace{18\baselineskip}
 The integrals $I_n$ are the areas under the curves of
 \cref{gamma:fig:wallis}.
 
@@ -652,10 +655,10 @@ The integrals $I_n$ are the areas under the curves of
 \end{tikzpicture}
 \caption{$\sin^nx$ on $[0,\frac\pi2]$ for $n=1,2,4,8,16,32$ (from top to
 bottom). The areas $I_n$ decrease slowly, like $\sqrt{\pi/(2n)}$
-(\cref{gamma:prop:wallis-size}): when $n$ doubles, as from one curve to the next,
-the area is divided by about $\sqrt2$ for large $n$. From $n$ to $n+1$ it changes
-much less, and $\frac{I_{n+1}}{I_n}\to1$: this is the squeeze in Wallis's
-product.}
+(\cref{gamma:prop:wallis-size}): when $n$ doubles, as from one curve to the
+next, the area is divided by about $\sqrt2$ for large $n$. From $n$ to $n+1$ it
+changes much less, and $\frac{I_{n+1}}{I_n}\to1$: this is the squeeze in
+Wallis's product.}
 \label{gamma:fig:wallis}
 \end{figure}
 
@@ -665,8 +668,8 @@ using the recursion of Step~1 for $I_{2n+1}$,
 \[
   I_{2n+1}\le I_{2n}\le I_{2n-1}=\frac{2n+1}{2n}\,I_{2n+1} .
 \]
-Since $I_{2n+1}>0$ by Step~2, $1\le\frac{I_{2n}}{I_{2n+1}}\le1+\frac1{2n}$, and the
-ratio tends to $1$. For instance
+Since $I_{2n+1}>0$ by Step~2, $1\le\frac{I_{2n}}{I_{2n+1}}\le1+\frac1{2n}$, and
+the ratio tends to $1$. For instance
 $\frac{I_4}{I_5}=\frac{3\pi}{16}\cdot\frac{15}8=1.104\ldots$, between $1$ and
 $1+\frac14$.
 
@@ -682,8 +685,8 @@ which is the first form.
 \emph{Step 5: the second form.} All products are over $1\le k\le n$.
 First, $\prod(2k)=2^nn!$. The product of all integers from $1$ to $2n$ is
 the product of the even ones times the product of the odd ones, so
-$(2n)!=2^nn!\cdot\prod(2k-1)$. The odd integers from $1$ to $2n+1$ are $1$ and the
-numbers $2k+1$, so $(2n+1)!=2^nn!\cdot\prod(2k+1)$. That is,
+$(2n)!=2^nn!\cdot\prod(2k-1)$. The odd integers from $1$ to $2n+1$ are $1$ and
+the numbers $2k+1$, so $(2n+1)!=2^nn!\cdot\prod(2k+1)$. That is,
 \[
   \prod_{k=1}^n(2k-1)=\frac{(2n)!}{2^nn!},\qquad
   \prod_{k=1}^n(2k+1)=\frac{(2n+1)!}{2^nn!} .
@@ -706,8 +709,8 @@ $n\ge0$, and $I_n\sim\sqrt{\frac\pi{2n}}$ as $n\to\infty$.
 \end{proposition}
 
 \begin{proof}
-\emph{The product.} For $n\ge1$, the recursion $I_{n+1}=\frac n{n+1}I_{n-1}$ (Step~1
-of the proof of \cref{gamma:thm:wallis}) gives
+\emph{The product.} For $n\ge1$, the recursion $I_{n+1}=\frac n{n+1}I_{n-1}$
+(Step~1 of the proof of \cref{gamma:thm:wallis}) gives
 \[
   (n+1)I_{n+1}I_n=(n+1)\frac n{n+1}I_{n-1}I_n=nI_nI_{n-1} :
 \]
@@ -737,14 +740,14 @@ and
 
 For $n=4$, $I_4=\frac{3\pi}{16}\approx0.589$ and $\sqrt{\frac\pi8}\approx0.627$.
 
-\needspace{12\baselineskip}
+\Needspace{12\baselineskip}
 % =====================================================================
 \section{Stirling's formula}
 \label{gamma:sec:stirling}
 % =====================================================================
 
-The factorials grow fast: $5!=120$, $10!=3\,628\,800$. Is there a simple expression,
-with powers and roots only, that has the same size as $n!$?
+The factorials grow fast: $5!=120$, $10!=3\,628\,800$. Is there a simple
+expression, with powers and roots only, that has the same size as $n!$?
 
 \begin{theorem}[Stirling's formula]
 \label{gamma:thm:stirling}
@@ -761,7 +764,7 @@ For example, for $n=10$: $10!=3\,628\,800$, while
 $\sqrt{20\pi}\,(\frac{10}e)^{10}=3\,598\,695.6\ldots$; the ratio is
 $1.008365\ldots$, just below $e^{1/120}=1.008368\ldots$
 
-\needspace{18\baselineskip}
+\Needspace{18\baselineskip}
 The relative error of Stirling's approximation is about $\frac1{12n}$.
 \Cref{gamma:fig:stirling} shows how close the ratio is to the upper bound.
 
@@ -780,7 +783,8 @@ The relative error of Stirling's approximation is about $\frac1{12n}$.
 \end{tikzpicture}
 \caption{The ratio of $n!$ to Stirling's approximation (blue dots) decreases
 to $1$ (dashed line) and stays below $e^{1/(12n)}$ (red curve), so
-closely that the dots lie on the curve at this scale. Already at $n=1$ the ratio is $\figval{gamma}{rone}$.}
+closely that the dots lie on the curve at this scale. Already at $n=1$ the ratio
+is $\figval{gamma}{rone}$.}
 \label{gamma:fig:stirling}
 \end{figure}
 
@@ -822,8 +826,8 @@ By \cref{elementary:thm:log}(iv) with $x=u$ and $x=-u$,
   \log(1+u)=u-\frac{u^2}2+\frac{u^3}3-\cdots,\qquad
   \log(1-u)=-u-\frac{u^2}2-\frac{u^3}3-\cdots .
 \]
-We subtract these two convergent series term by term. The even powers cancel, the odd
-ones double:
+We subtract these two convergent series term by term. The even powers cancel,
+the odd ones double:
 \[
   \log\frac{1+u}{1-u}=\log(1+u)-\log(1-u)
   =2\Bigl(u+\frac{u^3}3+\frac{u^5}5+\cdots\Bigr).
@@ -900,8 +904,8 @@ $n!-s_n\to\infty$.
 \end{proposition}
 
 \begin{proof}
-We keep the notation of the proof of \cref{gamma:thm:stirling}: $n!=s_ne^{d_n-L}$,
-with $0<d_n-L<\frac1{12n}$. So $\log n!-\log s_n=d_n-L\to0$.
+We keep the notation of the proof of \cref{gamma:thm:stirling}:
+$n!=s_ne^{d_n-L}$, with $0<d_n-L<\frac1{12n}$. So $\log n!-\log s_n=d_n-L\to0$.
 
 For the difference, recall that $e^y\ge1+y$ for all real $y$
 (\cref{elementary:prop:exp-inequality}). Hence
@@ -915,7 +919,8 @@ $d_n-d_{n+1}>\frac{u^2}3=\frac1{3(2n+1)^2}$. So
 \]
 For $n\ge6$, $\frac ne>2$, so $s_n>(\frac ne)^n>2^n$; and
 $\frac{2^n}{3(2n+1)^2}\ge\frac{2^n}{27n^2}\to\infty$, since $2n+1\le3n$ and
-$n^2=o(2^n)$ (\cref{elementary:prop:compared}(iii)). Therefore $n!-s_n\to\infty$.
+$n^2=o(2^n)$ (\cref{elementary:prop:compared}(iii)). Therefore
+$n!-s_n\to\infty$.
 \end{proof}
 
 \begin{pitfall}[What $\sim$ does and does not say here]
@@ -932,7 +937,8 @@ $(\frac ne)^n$, their ratio tends to $\infty$.
 \end{pitfall}
 
 In Gauss's formula at $x=\frac12$ only factorials and a square root appear, and
-Stirling's formula tells how large they are. Together they give $\Gamma(\frac12)$.
+Stirling's formula tells how large they are. Together they give
+$\Gamma(\frac12)$.
 
 \begin{corollary}[$\Gamma(\frac12)=\sqrt\pi$]
 \label{gamma:cor:half}
@@ -988,8 +994,8 @@ $\Gamma(\frac52)=\frac34\sqrt\pi=1.3293\ldots$, between $\Gamma(2)=1$ and
 $\Gamma(3)=2$ (\cref{gamma:fig:gamma}).
 
 As $\Gamma(n+1)=n!$, one also writes
-``$(\frac12)!=\Gamma(\frac32)=\frac{\sqrt\pi}2$''. This answers the question at the
-beginning of the chapter.
+``$(\frac12)!=\Gamma(\frac32)=\frac{\sqrt\pi}2$''. This answers the question at
+the beginning of the chapter.
 
 \begin{mlthread}[Stirling, entropy and log-gamma]
 Stirling's formula turns counting into entropy: for $0<p<1$,
@@ -1015,15 +1021,15 @@ by Stirling.
 \label{gamma:sec:beta}
 % =====================================================================
 
-The integrals $\int_0^1t^{x-1}(1-t)^{y-1}\dd t$, with $x,y>0$, are the normalising
-constants of the Beta distributions of statistics. For $x=y=2$ the integral is
-elementary: $\int_0^1t(1-t)\dd t=\frac12-\frac13=\frac16$. For general $x$ and $y$
-there is no such direct computation; the Bohr--Mollerup theorem expresses these
-integrals through $\Gamma$.
+The integrals $\int_0^1t^{x-1}(1-t)^{y-1}\dd t$, with $x,y>0$, are the
+normalising constants of the Beta distributions of statistics. For $x=y=2$ the
+integral is elementary: $\int_0^1t(1-t)\dd t=\frac12-\frac13=\frac16$. For
+general $x$ and $y$ there is no such direct computation; the Bohr--Mollerup
+theorem expresses these integrals through $\Gamma$.
 
-\needspace{17\baselineskip}
-\Cref{gamma:fig:beta} shows the integrand for four pairs $(x,y)$. For $x<1$ it is
-unbounded near $0$, for $y<1$ near $1$.
+\Needspace{17\baselineskip}
+\Cref{gamma:fig:beta} shows the integrand for four pairs $(x,y)$. For $x<1$ it
+is unbounded near $0$, for $y<1$ near $1$.
 
 \begin{figure}[H]
 \centering
@@ -1043,10 +1049,10 @@ unbounded near $0$, for $y<1$ near $1$.
   \legend{{$x=y=\frac12$},{$x=y=1$},{$x=2,\ y=1$},{$x=y=\frac32$}}
 \end{axis}
 \end{tikzpicture}
-\caption{The integrand $t^{x-1}(1-t)^{y-1}$ on $(0,1)$ for $x=y=\frac12$ (red), for
-$x=y=1$ (black), for $x=2$, $y=1$ (blue) and for $x=y=\frac32$ (green, the half
-circle of radius $\frac12$ around $(\frac12,0)$; the scales of the two axes are
-different). The areas under the curves are $\pi$, $1$, $\frac12$ and
+\caption{The integrand $t^{x-1}(1-t)^{y-1}$ on $(0,1)$ for $x=y=\frac12$ (red),
+for $x=y=1$ (black), for $x=2$, $y=1$ (blue) and for $x=y=\frac32$ (green, the
+half circle of radius $\frac12$ around $(\frac12,0)$; the scales of the two axes
+are different). The areas under the curves are $\pi$, $1$, $\frac12$ and
 $\frac12\pi\bigl(\frac12\bigr)^2=\frac\pi8$.}
 \label{gamma:fig:beta}
 \end{figure}
@@ -1061,8 +1067,8 @@ and its value is positive.
 \emph{Step 1: monotone limits.} The integrand is positive and continuous on
 $(0,1)$, so $\int_\eps^{1/2}$ increases as $\eps$ decreases, and so does
 $\int_{1/2}^{1-\eps}$. As bounded monotone functions have limits
-(\cref{continuity:prop:monotone-ends}), it suffices to bound both by numbers that do
-not depend on $\eps\in(0,\frac12)$.
+(\cref{continuity:prop:monotone-ends}), it suffices to bound both by numbers
+that do not depend on $\eps\in(0,\frac12)$.
 
 \emph{Step 2: near $0$.} Let $M=\max(1,2^{1-y})$. For $t\in(0,\frac12]$ we have
 $\frac12\le1-t<1$. So $(1-t)^{y-1}\le1$ if $y\ge1$, and
@@ -1096,7 +1102,7 @@ integral of \cref{gamma:prop:beta-converges}.
 (The comma distinguishes the number $B(x,y)$ from the open interval
 $\ball xr$.)
 
-\needspace{11\baselineskip}
+\Needspace{11\baselineskip}
 \begin{theorem}[Beta and gamma]
 \label{gamma:thm:beta}
 For $x,y>0$:
@@ -1180,17 +1186,17 @@ function $f$ is positive.
 $\log f(x)=\log\Gamma(x+y)+\log B(x,y)-\log\Gamma(y)$. The function
 $x\mapsto\log\Gamma(x+y)$ is a translate of the convex
 function $\log\Gamma$ (\cref{gamma:thm:log-convex}), $x\mapsto\log B(x,y)$ is
-convex by (ii), and $\log\Gamma(y)$ is a constant. So $\log f$ is convex, as a sum of
-convex functions.
+convex by (ii), and $\log\Gamma(y)$ is a constant. So $\log f$ is convex, as a
+sum of convex functions.
 
 Therefore, by Bohr--Mollerup (\cref{gamma:thm:bohr-mollerup}), $f=\Gamma$,
 that is, $B(x,y)=\frac{\Gamma(x)\Gamma(y)}{\Gamma(x+y)}$.
 \end{proof}
 
-For $x=y=2$ this is $\frac{\Gamma(2)^2}{\Gamma(4)}=\frac16$, as computed above. For
-$x=y=\frac32$ it is
-$\frac{\Gamma(\frac32)^2}{\Gamma(3)}=\frac{\pi/4}2=\frac\pi8$, the area of the half
-disc of \cref{gamma:fig:beta}.
+For $x=y=2$ this is $\frac{\Gamma(2)^2}{\Gamma(4)}=\frac16$, as computed above.
+For $x=y=\frac32$ it is
+$\frac{\Gamma(\frac32)^2}{\Gamma(3)}=\frac{\pi/4}2=\frac\pi8$, the area of the
+half disc of \cref{gamma:fig:beta}.
 
 \begin{corollary}[Two consequences]
 \label{gamma:cor:beta}
@@ -1209,9 +1215,9 @@ $\Gamma(k+1)=k!$ (\cref{gamma:thm:functional}; for $k=0$, $\Gamma(1)=1=0!$).
 (ii) \emph{Step 1: $B$ and $\Gamma$.} By \cref{gamma:thm:beta}(iii),
 $B(\frac12,\frac12)=\frac{\Gamma(\frac12)^2}{\Gamma(1)}=\Gamma(\frac12)^2$.
 
-\emph{Step 2: the map $\theta\mapsto\sin^2\theta$.} The function $\sin$ is strictly
-increasing on $[0,\frac\pi2]$, from $0$ to $1$ (\cref{elementary:prop:signs}(iii)).
-So $\theta\mapsto\sin^2\theta$ is a
+\emph{Step 2: the map $\theta\mapsto\sin^2\theta$.} The function $\sin$ is
+strictly increasing on $[0,\frac\pi2]$, from $0$ to $1$
+(\cref{elementary:prop:signs}(iii)). So $\theta\mapsto\sin^2\theta$ is a
 continuous strictly increasing bijection of $[0,\frac\pi2]$ onto $[0,1]$, and
 its inverse is continuous (\cref{continuity:thm:inverse}). For $0<c<d<1$, let
 $\theta_c,\theta_d\in(0,\frac\pi2)$ with $\sin^2\theta_c=c$ and
@@ -1234,8 +1240,8 @@ Hence
 
 \emph{Step 4: the limits.} As $c\to0^+$ and $d\to1^-$, $\theta_c\to0$ and
 $\theta_d\to\frac\pi2$, because the inverse map of Step~2 is continuous. So
-$B(\frac12,\frac12)=2\cdot\frac\pi2=\pi$. With Step~1, $\Gamma(\frac12)^2=\pi$; and
-as $\Gamma(\frac12)>0$, $\Gamma(\frac12)=\sqrt\pi$.
+$B(\frac12,\frac12)=2\cdot\frac\pi2=\pi$. With Step~1, $\Gamma(\frac12)^2=\pi$;
+and as $\Gamma(\frac12)>0$, $\Gamma(\frac12)=\sqrt\pi$.
 \end{proof}
 
 \begin{sources}
@@ -1248,9 +1254,9 @@ proves the Bohr--Mollerup theorem and Gauss's product formula, and recovers
 Wallis's product from $\Gamma(\frac12)$ in its exercises.
 \textbf{Others.} Laczkovich \& S\'os, Chapter~15 (Wallis's formula and
 Stirling's formula) and Exercises~19.38--19.46 (the gamma function, Gauss's
-formula, duplication); Rudin, \emph{Principles of Mathematical Analysis}, Chapter~8
-(Bohr--Mollerup, beta function, Stirling); Zorich, volume~II, for Euler's
-integrals.
+formula, duplication); Rudin, \emph{Principles of Mathematical Analysis},
+Chapter~8 (Bohr--Mollerup, beta function, Stirling); Zorich, volume~II, for
+Euler's integrals.
 \end{sources}
 
 \begin{chaptersummary}
@@ -1261,11 +1267,11 @@ integrals.
         $\Gamma(n+1)=n!$.
   \item By H\"older's inequality, $\log\Gamma$ is convex; Bohr--Mollerup:
   $\Gamma$ is the only positive
-        log-convex solution on $(0,\infty)$ of $f(x+1)=xf(x)$, $f(1)=1$, and Gauss's product
-        formula holds.
+        log-convex solution on $(0,\infty)$ of $f(x+1)=xf(x)$, $f(1)=1$, and
+        Gauss's product formula holds.
   \item Wallis:
-  $\frac\pi2=\lim_{n\to\infty}\prod_{k=1}^n\frac{(2k)^2}{(2k-1)(2k+1)}$, from the
-  integrals of $\sin^nx$ over $[0,\frac\pi2]$.
+  $\frac\pi2=\lim_{n\to\infty}\prod_{k=1}^n\frac{(2k)^2}{(2k-1)(2k+1)}$, from
+  the integrals of $\sin^nx$ over $[0,\frac\pi2]$.
   \item Stirling: $n!=\sqrt{2\pi n}(\frac ne)^ne^{\theta_n}$ with
   $0<\theta_n<\frac1{12n}$; and
         $\Gamma(\frac12)=\sqrt\pi$.
@@ -1282,14 +1288,14 @@ integrals.
 \label{gamma:exr:continuity}
 Show that $\Gamma$ is continuous on $(0,\infty)$ and that $x\Gamma(x)\to1$ as
 $x\to0^+$.
-\hint{$\log\Gamma$ is convex; use \cref{derivative:exr:convex-continuous}. For the
-limit, $x\Gamma(x)=\Gamma(x+1)$.}
+\hint{$\log\Gamma$ is convex; use \cref{derivative:exr:convex-continuous}. For
+the limit, $x\Gamma(x)=\Gamma(x+1)$.}
 \end{exercise}
 
 \begin{exercise}[Central binomial coefficients]
 \label{gamma:exr:central}
-Show that $\binom{2n}n\sim\frac{4^n}{\sqrt{\pi n}}$. \hint{Stirling's formula for
-$(2n)!$ and for $n!$.}
+Show that $\binom{2n}n\sim\frac{4^n}{\sqrt{\pi n}}$. \hint{Stirling's formula
+for $(2n)!$ and for $n!$.}
 \end{exercise}
 
 \begin{exercise}[Crude bounds]
@@ -1320,7 +1326,7 @@ to $f(x)=\frac{2^{x-1}}{\sqrt\pi}\Gamma(\frac x2)\Gamma(\frac{x+1}2)$.}
 
 \begin{exercise}[Values of $\Gamma$]
 \label{gamma:exr:values}
-Compute $\Gamma(\frac52)$ and $\Gamma(\frac72)$, and show that $\int_0^\infty
+Compute $\Gamma(\frac72)$ and $\Gamma(\frac92)$, and show that $\int_0^\infty
 e^{-s^2}\dd s=\frac{\sqrt\pi}2$. \hint{substitute
 $t=s^2$ in $\Gamma(\frac12)$.}
 \end{exercise}
@@ -1329,7 +1335,8 @@ $t=s^2$ in $\Gamma(\frac12)$.}
 \label{gamma:exr:product}
 Show that for $x>0$,
 \[
-  \frac1{\Gamma(x)}=\lim_{n\to\infty}x\,n^{-x}\prod_{k=1}^n\Bigl(1+\frac xk\Bigr),
+  \frac1{\Gamma(x)}=\lim_{n\to\infty}x\,n^{-x}\prod_{k=1}^n\Bigl(1+\frac
+  xk\Bigr),
 \]
 and use this formula for $x$ and for $1-x$ to show that, for $0<x<1$,
 \[
@@ -1338,6 +1345,6 @@ and use this formula for $x$ and for $1-x$ to show that, for $0<x<1$,
 \]
 \hint{take reciprocals in Gauss's formula.}
 
-(With Euler's product for $\sin\pi x$, which is not proved in this book, this gives
-$\Gamma(x)\Gamma(1-x)=\frac\pi{\sin\pi x}$.)
+(With Euler's product for $\sin\pi x$, which is not proved in this book, this
+gives $\Gamma(x)\Gamma(1-x)=\frac\pi{\sin\pi x}$.)
 \end{exercise}

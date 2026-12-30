@@ -85,8 +85,9 @@ $C^1$ (\bk{variation:prop:length}).
 As $f(x)=x^2$ decreases on $[-1,0]$ and increases on $[0,2]$,
 $\TV{-1}2f=1+4=5$; $\sgn$ is increasing, so $\TV{-1}1{\sgn}=2$; and
 $\sin$ is monotone on $[0,\frac\pi2]$, $[\frac\pi2,\frac{3\pi}2]$ and
-$[\frac{3\pi}2,2\pi]$, so $\TV0{2\pi}{\sin}=1+2+1=4$
-(\exr{variation:exr:compute}).
+$[\frac{3\pi}2,2\pi]$, so $\TV0{2\pi}{\sin}=1+2+1=4$ (book,
+\emph{Computing a variation piece by piece},
+p.~\pageref*{book-variation:par:pieces}).
 \end{essmethod}
 
 \esssection{The Riemann--Stieltjes integral}
@@ -148,7 +149,7 @@ then $\int_a^bf\dd\alpha+\int_a^b\alpha\dd f=f(b)\alpha(b)-f(a)\alpha(a)$.
         $0$) is differentiable on $[0,1]$ without bounded variation
         (\exr{variation:exr:not-bv}).
   \item An integrand that jumps where the integrator jumps may fail to be
-        integrable: for $f=\alpha=\ind_{[1/2,1]}$ on $[0,1]$,
+        integrable: for $f=\alpha=\ind_{(1/2,1]}$ on $[0,1]$,
         $\Usum(f,\alpha,P)- \Lsum(f,\alpha,P)\ge1$ for every $P$
         (\exr{variation:exr:monotone}).
 \end{tight}
@@ -158,8 +159,9 @@ then $\int_a^bf\dd\alpha+\int_a^b\alpha\dd f=f(b)\alpha(b)-f(a)\alpha(a)$.
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{variation:exr:compute}: $\TV{-1}2f=5$ for $f(x)=x^2$,
-        $\TV{-1}1{\sgn}=2$, $\TV0{2\pi}{\sin}=4$; Thomae's function is not of
+  \item \exr{variation:exr:compute}: $\TV{-2}3f=28$ for $f(x)=x^3-3x$,
+        $\TV03f=6$ for $f(x)=x-\floor x$, $\TV0{2\pi}f=4\sqrt2$ for
+        $f=\sin+\cos$; Thomae's function is not of
         bounded variation (\stars{3}).
   \item \exr{variation:exr:not-bv}: on $[0,1]$, with value $0$ at $0$,
         $x^2\sin\frac1x$ is of bounded variation, $x^2\sin\frac1{x^2}$ is not
@@ -174,7 +176,8 @@ then $\int_a^bf\dd\alpha+\int_a^b\alpha\dd f=f(b)\alpha(b)-f(a)\alpha(a)$.
         length $\sinh a$ (\stars{2}).
   \item \exr{variation:exr:floor}: for $f$ continuous on $[0,n]$,
         $\int_0^nf\dd\floor x=\sum_{k=1}^nf(k)$ (\stars{3}).
-  \item \exr{variation:exr:change}: $\int_0^1x\dd(x^2)=\frac23$, $\int_0^2x^2\dd
+  \item \exr{variation:exr:change}: $\int_0^1x^2\dd(x^3)=\frac35$,
+        $\int_0^2x^2\dd
         \floor x=5$, and integration by parts checked (\stars{2}).
   \item \exr{variation:exr:abel}: with $A(t)=\sum_{n\le t}a_n$ and $f$ of
         class $C^1$ on $[1,N]$, $\sum_{n\le

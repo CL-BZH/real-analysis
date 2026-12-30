@@ -4,20 +4,43 @@
 
 % ---------------------------------------------------------------------
 \solution{variation:exr:compute}
-For (a) to (c) we cut the interval into pieces on which $f$ is monotone. On such a
-piece $[c,d]$, $\TV cdf=\abs{f(d)-f(c)}$
+For (a) to (c) we cut the interval into pieces on which $f$ is monotone. On such
+a piece $[c,d]$, $\TV cdf=\abs{f(d)-f(c)}$
 (Example~\ref*{book-variation:ex:examples}(i)), and the variations of the pieces
 add up (Proposition~\ref*{book-variation:prop:properties}(iii)).
 
-(a) $f(x)=x^2$ decreases on $[-1,0]$ and increases on $[0,2]$:
-$\TV{-1}2f=\abs{0-1}+\abs{4-0}=1+4=5$.
+(a) The derivative $f'(x)=3x^2-3$ is positive on $[-2,-1)$, negative on $(-1,1)$
+and positive on $(1,3]$. So $f$ increases on $[-2,-1]$, decreases on $[-1,1]$
+and increases on $[1,3]$, with the values $f(-2)=-2$, $f(-1)=2$, $f(1)=-2$ and
+$f(3)=18$. Hence
+\[
+  \TV{-2}3f=\abs{2-(-2)}+\abs{-2-2}+\abs{18-(-2)}=4+4+20=28 .
+\]
 
-(b) $\sgn$ is increasing on $[-1,1]$: the variation is $\abs{1-(-1)}=2$.
+(b) Let $n\in\{0,1,2\}$. On $[n,n+1]$ we have $f(x)=x-n$ for $x<n+1$, and
+$f(n+1)=0$: the function rises towards $1$, and falls to $0$ at the last point.
+It is not monotone on this piece, so we go back to the definition.
 
-(c) $\sin$ increases on $[0,\frac\pi2]$, decreases on $[\frac\pi2,\frac{3\pi}2]$
-and increases on $[\frac{3\pi}2,2\pi]$ (the sign of its derivative $\cos$), with
-the values $0,1,-1,0$ at the ends of the pieces. So the variation is
-$\abs{1-0}+\abs{-1-1}+\abs{0-(-1)}=1+2+1=4$.
+\emph{Upper bound.} On $[n,n+1]$, $f$ is the difference of the increasing
+functions $x\mapsto x-n$ and $\ind_{\{n+1\}}$, each of variation $1$; so
+$\TV n{n+1}f\le1+1=2$ (Proposition~\ref*{book-variation:prop:properties}(ii)).
+
+\emph{Lower bound.} For $n<y<n+1$ the partition $P=\{n,y,n+1\}$ gives
+$V(f,P)=\abs{(y-n)-0}+\abs{0-(y-n)}=2(y-n)$, which tends to $2$ as $y\to n+1$.
+
+So $\TV n{n+1}f=2$ for $n=0,1,2$, and $\TV03f=2+2+2=6$.
+
+(c) By the addition formula and $\cos\frac\pi4=\sin\frac\pi4=\frac1{\sqrt2}$,
+\[
+  f'(x)=\cos x-\sin x=\sqrt2\cos\bigl(x+\tfrac\pi4\bigr).
+\]
+This is $\ge0$ on $[0,\frac\pi4]$, $\le0$ on $[\frac\pi4,\frac{5\pi}4]$ and
+$\ge0$ on $[\frac{5\pi}4,2\pi]$. The values of $f$ at the ends of the pieces are
+$f(0)=1$, $f(\frac\pi4)=\frac2{\sqrt2}=\sqrt2$, $f(\frac{5\pi}4)=-\sqrt2$ and
+$f(2\pi)=1$. Hence
+\[
+  \TV0{2\pi}f=(\sqrt2-1)+2\sqrt2+(1+\sqrt2)=4\sqrt2 .
+\]
 
 (d) Thomae's function $t$ takes the value $\frac1q$ at a rational
 $\frac pq$ in lowest terms and $0$ at every irrational
@@ -52,14 +75,14 @@ $0<x\le1$,
   \abs{f'(x)}\le2x+1\le3 .
 \]
 By the mean value theorem
-(Corollary~\ref*{book-derivative:cor:mvt}(iii)), $\abs{f(x)-f(y)}\le3\abs{x-y}$ on
-$[0,1]$; therefore, by Example~\ref*{book-variation:ex:examples}(ii), $f$ is of
-bounded variation, with $\TV01f\le3$.
+(Corollary~\ref*{book-derivative:cor:mvt}(iii)), $\abs{f(x)-f(y)}\le3\abs{x-y}$
+on $[0,1]$; therefore, by Example~\ref*{book-variation:ex:examples}(ii), $f$ is
+of bounded variation, with $\TV01f\le3$.
 
 \emph{Second function.} Let $g(x)=x^2\sin\frac1{x^2}$ for $x\ne0$ and $g(0)=0$.
-The difference quotient at $0$ is $x\sin\frac1{x^2}$, bounded by $\abs x$; so $g$
-is differentiable at $0$, with $g'(0)=0$. For $x>0$, $g$ is differentiable by the
-rules for products and compositions.
+The difference quotient at $0$ is $x\sin\frac1{x^2}$, bounded by $\abs x$; so
+$g$ is differentiable at $0$, with $g'(0)=0$. For $x>0$, $g$ is differentiable
+by the rules for products and compositions.
 
 For $k\ge1$ let $x_k=\bigl((k+\frac12)\pi\bigr)^{-1/2}$. Then
 $\frac1{x_k^2}=(k+\frac12)\pi$ and $\sin\frac1{x_k^2}=(-1)^k$, so
@@ -111,17 +134,17 @@ $\TV ab{\frac1f}\le\frac1{c^2}\TV abf<\infty$.
 % ---------------------------------------------------------------------
 \solution{variation:exr:continuity}
 Let $g(x)=\TV axf$, which is increasing. For $x<y$, additivity gives
-$g(y)-g(x)=\TV xyf$. So we must show that the variation of $f$ on a short interval
-that ends at $c$, or starts at $c$, is small. We prove right continuity at
-$c\in[a,b)$ (Steps 1--3), then left continuity at $c\in(a,b]$ (Step~4).
+$g(y)-g(x)=\TV xyf$. So we must show that the variation of $f$ on a short
+interval that ends at $c$, or starts at $c$, is small. We prove right continuity
+at $c\in[a,b)$ (Steps 1--3), then left continuity at $c\in(a,b]$ (Step~4).
 
 \emph{Step 1: a good partition of $[c,b]$.} Let $\eps>0$. Choose a partition
 $P=\{c=y_0<y_1<\dots<y_m=b\}$ with $V(f,P)>\TV cbf-\frac\eps2$. As $f$ is
 continuous at $c$, there are points $y$ of $(c,b)$, as close to $c$ as we like,
-with $\abs{f(y)-f(c)}<\frac\eps2$. We add one of them, smaller than $y_1$, to $P$;
-this does not decrease $V(f,P)$
-(Lemma~\ref*{book-variation:lem:refinement}). So, after renumbering, we may assume
-that $y_1<b$ and $\abs{f(y_1)-f(c)}<\frac\eps2$.
+with $\abs{f(y)-f(c)}<\frac\eps2$. We add one of them, smaller than $y_1$, to
+$P$; this does not decrease $V(f,P)$
+(Lemma~\ref*{book-variation:lem:refinement}). So, after renumbering, we may
+assume that $y_1<b$ and $\abs{f(y_1)-f(c)}<\frac\eps2$.
 
 \emph{Step 2: little variation near $c$.} The points $y_1<\dots<y_m$ form a
 partition of $[y_1,b]$, so $\sum_{k\ge2}\abs{f(y_k)-f(y_{k-1})}\le\TV{y_1}bf$.
@@ -169,8 +192,8 @@ Therefore, by Proposition~\ref*{book-variation:prop:length}, the length is
 % ---------------------------------------------------------------------
 \solution{variation:exr:floor}
 On $[0,n]$, $\floor x$ is the number of integers $k\in\{1,\dots,n\}$ with
-$k\le x$. The function $\ind_{[k,n]}$ has the value $1$ at $x$ if $k\le x$ and the
-value $0$ if $k>x$; so
+$k\le x$. The function $\ind_{[k,n]}$ has the value $1$ at $x$ if $k\le x$ and
+the value $0$ if $k>x$; so
 \[
   \floor x=\sum_{k=1}^n\ind_{[k,n]}(x)\qquad(0\le x\le n).
 \]
@@ -182,18 +205,19 @@ and the formula for a unit jump (iv) give
 
 % ---------------------------------------------------------------------
 \solution{variation:exr:change}
-\emph{The first integral.} The integrator $x^2$ is $C^1$, with derivative $2x$. By
-Theorem~\ref*{book-variation:thm:properties}(iii),
+\emph{The first integral.} The integrator $x^3$ is $C^1$, with derivative
+$3x^2$. By Theorem~\ref*{book-variation:thm:properties}(iii),
 \[
-  \int_0^1x\dd(x^2)=\int_0^1x\cdot2x\dd x=\tfrac23 .
+  \int_0^1x^2\dd(x^3)=\int_0^1x^2\cdot3x^2\dd x=\tfrac35 .
 \]
 
-\emph{The second integral.} By Exercise~\ref*{book-variation:exr:floor} with $n=2$
-and $f(x)=x^2$, $\int_0^2x^2\dd\floor x=1^2+2^2=5$.
+\emph{The second integral.} By Exercise~\ref*{book-variation:exr:floor} with
+$n=2$ and $f(x)=x^2$, $\int_0^2x^2\dd\floor x=1^2+2^2=5$.
 
-\emph{Integration by parts.} With $f(x)=x$ and $\alpha(x)=x^2$ on $[0,1]$,
-$\int_0^1\alpha\dd f=\int_0^1x^2\dd x=\frac13$. The sum of the two integrals is
-$\frac23+\frac13=1$, and $f(1)\alpha(1)-f(0)\alpha(0)=1\cdot1-0\cdot0=1$, as
+\emph{Integration by parts.} With $f(x)=x^2$ and $\alpha(x)=x^3$ on $[0,1]$,
+$\int_0^1\alpha\dd f=\int_0^1x^3\cdot2x\dd x=\frac25$. The sum of the two
+integrals is $\frac35+\frac25=1$, and
+$f(1)\alpha(1)-f(0)\alpha(0)=1\cdot1-0\cdot0=1$, as
 Theorem~\ref*{book-variation:thm:parts} says.
 
 % ---------------------------------------------------------------------
@@ -210,15 +234,15 @@ $\sum_{n=1}^{N-1}A(n)f(n+1)$. Hence
   =A(N)f(N)-\sum_{n=1}^{N-1}A(n)\bigl(f(n+1)-f(n)\bigr).
 \]
 
-\emph{Step 2: integrals.} Let $1\le n\le N-1$. On $[n,n+1)$, $A(t)=A(n)$; changing
-the integrand at the single point $n+1$ does not change the integral
+\emph{Step 2: integrals.} Let $1\le n\le N-1$. On $[n,n+1)$, $A(t)=A(n)$;
+changing the integrand at the single point $n+1$ does not change the integral
 (Proposition~\ref*{book-integral:prop:finite-change}). So
 \[
   \int_n^{n+1}A(t)f'(t)\dd t=A(n)\int_n^{n+1}f'(t)\dd t
   =A(n)\bigl(f(n+1)-f(n)\bigr).
 \]
-Summing over $n=1,\dots,N-1$, the last sum of Step~1 is $\int_1^NA(t)f'(t)\dd t$.
-This is the formula.
+Summing over $n=1,\dots,N-1$, the last sum of Step~1 is $\int_1^NA(t)f'(t)\dd
+t$. This is the formula.
 
 \emph{Harmonic sums.} Take $a_n=1$ for all $n$ and $f(t)=\frac1t$. Then
 $A(t)=\floor t$, $f'(t)=-\frac1{t^2}$ and $A(N)f(N)=N\cdot\frac1N=1$, so
@@ -229,8 +253,8 @@ $A(t)=\floor t$, $f'(t)=-\frac1{t^2}$ and $A(N)f(N)=N\cdot\frac1N=1$, so
   =\log N+1-\int_1^N\frac{t-\floor t}{t^2}\dd t .
 \end{align*}
 For $N=2$ the last integral is
-$\int_1^2\bigl(\frac1t-\frac1{t^2}\bigr)\dd t=\log2-\frac12$, and the formula gives
-$\frac32=1+\frac12$, as it should.
+$\int_1^2\bigl(\frac1t-\frac1{t^2}\bigr)\dd t=\log2-\frac12$, and the formula
+gives $\frac32=1+\frac12$, as it should.
 
 % ---------------------------------------------------------------------
 \solution{variation:exr:expectation}
@@ -241,17 +265,21 @@ continuous $g$,
 \[
   \int_0^1g\dd F=\int_0^1\frac{g(x)}2\dd x+\frac12\,g\bigl(\tfrac12\bigr).
 \]
-With $g(x)=x$ and $g(x)=x^2$,
-\[
-  \int_0^1x\dd F=\frac14+\frac12\cdot\frac12=\frac12,\qquad
-  \int_0^1x^2\dd F=\frac16+\frac12\cdot\frac14=\frac7{24}.
-\]
+With $g(x)=x^2$ and $g(x)=(x-\frac12)^2$,
+\begin{align*}
+  \int_0^1x^2\dd F&=\frac12\cdot\frac13+\frac12\cdot\frac14=\frac7{24},\\
+  \int_0^1\bigl(x-\tfrac12\bigr)^2\dd F
+  &=\frac12\Bigl[\frac{(x-\frac12)^3}3\Bigr]_0^1+\frac12\cdot0
+  =\frac12\cdot\frac1{12}=\frac1{24}.
+\end{align*}
 
 \emph{Interpretation.} $F$ is the distribution function of a random variable $X$
 equal to $\frac12$ with probability $\frac12$ and otherwise uniform on $[0,1]$.
-The two integrals are the expected values of $X$ and of $X^2$:
-$\mathbb E X=\frac12$ and $\mathbb E X^2=\frac7{24}$. The variance of $X$ is
-$\mathbb E X^2-(\mathbb EX)^2=\frac7{24}-\frac14=\frac1{24}$.
+The numbers $\int_0^1x\dd F=\frac12$ and $\int_0^1x^2\dd F=\frac7{24}$ are the
+expected values $\mathbb E[X]$ and $\mathbb E[X^2]$. The third one,
+$\mathbb E\bigl[(X-\frac12)^2\bigr]=\frac1{24}$, is the variance of $X$. It is
+also $\mathbb E[X^2]-\mathbb E[X]^2=\frac7{24}-\frac14=\frac1{24}$, as it should
+be.
 
 % ---------------------------------------------------------------------
 \solution{variation:exr:monotone}
@@ -273,8 +301,14 @@ As $f$ is increasing, $M_k=f(x_k)$ and $m_k=f(x_{k-1})$, so
 \end{align*}
 Therefore $f$ is integrable with respect to $\alpha$.
 
-\emph{Common jump.} Let $f=\alpha=\ind_{[1/2,1]}$ on $[0,1]$. In any partition $P$,
-let $I_k$ be the subinterval with $x_{k-1}<\frac12\le x_k$. Then
-$\Delta\alpha_k=1$, $M_k=f(x_k)=1$ and $m_k=f(x_{k-1})=0$, and all other increments
-of $\alpha$ are $0$. So $\Usum(f,\alpha,P)-\Lsum(f,\alpha,P)=1$ for every $P$;
-therefore, by the same criterion, $f$ is not integrable with respect to $\alpha$.
+\emph{Common jump.} Let $f=\alpha=\ind_{(1/2,1]}$ on $[0,1]$. In any partition
+$P$, let $I_k$ be the subinterval with $x_{k-1}\le\frac12<x_k$. Then
+$\Delta\alpha_k=1$, $M_k=f(x_k)=1$ and $m_k=f(x_{k-1})=0$, and all other
+increments of $\alpha$ are $0$. So $\Usum(f,\alpha,P)-\Lsum(f,\alpha,P)=1$ for
+every $P$; therefore, by the same criterion, $f$ is not integrable with respect
+to $\alpha$.
+
+In the example of the book, $\alpha=\ind_{[c,b]}$ has the value $1$ at the jump:
+in a partition that contains $c$, the only subinterval with $\Delta\alpha_k\ne0$
+ends at $c$, and $f=0$ on it. Here this subinterval starts at $\frac12$ and
+contains points where $f=1$.

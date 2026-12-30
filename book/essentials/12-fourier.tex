@@ -2,7 +2,7 @@
 \esschapter{ch:fourier}{Fourier Series}{The functions $1,\cos nx,\sin nx$ are
 orthogonal on $[-\pi,\pi]$; the Fourier coefficients of $f$ are the
 coefficients of its orthogonal projections, so $S_Nf$ is the best
-approximation of degree $N$ in the mean-square sense, and Bessel's
+approximation of degree $N$ in the mean square sense, and Bessel's
 inequality follows. The partial sums are $S_Nf=f*D_N$ with the Dirichlet
 kernel; with Riemann--Lebesgue they converge to the average of the
 one-sided limits wherever $f$ has one-sided Lipschitz bounds. Ces\`aro
@@ -73,9 +73,9 @@ Complete the squares: $c_n^2-2c_na_n=(c_n-a_n)^2-a_n^2$.
 \end{essproof}
 
 \begin{essthm}[3]{Riemann--Lebesgue lemma}{fourier:lem:riemann-lebesgue}
-If $g$ is Riemann integrable on $[a,b]$, $a<b$, then $\int_a^bg(t)\sin(Mt)\dd
-t\to0$ and $\int_a^bg(t)\cos(Mt) \dd t\to0$ as $M\to\infty$ through real
-values.
+If $g$ is Riemann integrable on $[a,b]$, $a<b$, then $\int_a^bg(t)\sin(\lambda
+t)\dd t\to0$ and $\int_a^bg(t)\cos(\lambda t) \dd t\to0$ as $\lambda\to\infty$
+through real values.
 \end{essthm}
 
 \esssection{Pointwise convergence}
@@ -215,7 +215,7 @@ equal to $0$. Such an $f$ vanishes at every point where it is continuous
         extended periodically, has the series
         $\frac4\pi\sum_{k\ge0}\frac{\sin(2k+1)x}{2k+1}$, and
         $1-\frac13+\frac15-\cdots=\frac\pi4$ (\stars{3}).
-  \item \exr{fourier:exr:zeta4}: Parseval for $\abs x$ gives
+  \item \exr{fourier:exr:zeta4}: Parseval for $\abs x$, or for $x^2$, gives
         $\sum_{n=1}^\infty\frac1{n^4}=
         \frac{\pi^4}{90}$ (\stars{3}).
   \item \exr{fourier:exr:smoothness}: for $2\pi$-periodic $f$ of class $C^1$
