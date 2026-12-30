@@ -4,10 +4,12 @@
 \chaptersubtitle{Exponential, logarithm, powers and trigonometric functions}
 
 \begin{chapterintro}
-Until now, $e^x$, $\log x$, $x^p$ for irrational $p$, $\sin x$ and $\cos x$ have
-been
-off limits: we had no definitions. This chapter defines them by power
-series (\cref{ch:function-series}) and derives every familiar property from
+Until now we had no definition of $e^x$, $\log x$, $x^p$ for irrational $p$,
+$\sin x$ and $\cos x$. A few examples of the earlier chapters borrowed these
+functions, and said so; no proof used them. This chapter defines $\exp$, $\sin$
+and $\cos$ by power
+series (\cref{ch:function-series}), $\log$ and the real powers from $\exp$, and
+derives the familiar properties from
 the definitions: the functional equation $e^{x+y}=e^xe^y$, the logarithm as an
 inverse and as an integral, real powers, the addition formulas, the number
 $\pi$ as twice the first positive zero of $\cos$, and the series
@@ -16,12 +18,14 @@ further section shows that
 a function can be infinitely differentiable without being the sum of its
 Taylor series. The last section compares functions near a point ($o$, $O$,
 $\sim$), gives the local and integral forms of Taylor's formula, and the
-expansions of all these functions at $0$, the everyday tools for limits,
+expansions at $0$ of $e^x$, $\log(1+x)$, $(1+x)^\alpha$, $\sin x$, $\cos x$ and
+$\arctan x$, the everyday tools for limits,
 equivalents and convergence tests.
 
 You will learn:
 \begin{itemize}
-  \item the exponential function and its properties, all from $E'=E$, $E(0)=1$;
+  \item the exponential function and its properties, most of them from $E'=E$
+        and $E(0)=1$ alone;
   \item the logarithm and real powers $a^x$, $x^p$; the hyperbolic functions;
   \item sine and cosine from their series, the definition of $\pi$, and the
         inverse tangent;
@@ -32,7 +36,8 @@ You will learn:
 \end{itemize}
 \prerequisites{\cref{ch:function-series} (power series, Abel's theorem),
 \cref{ch:derivative} (mean value theorem, inverse functions, the equation
-$f'=f$), \cref{ch:integral}; for the last section also \cref{ch:sequences}
+$f'=f$, convex functions), \cref{ch:real-numbers} (roots and rational powers),
+\cref{ch:integral}; for the last section also \cref{ch:sequences}
 (Ces\`aro's lemma), \cref{ch:series} (comparison tests) and
 \cref{ch:continuity} (limits of functions).}
 \end{chapterintro}
@@ -62,8 +67,10 @@ The first terms are $E(x)=1+x+\frac{x^2}2+\frac{x^3}6+\frac{x^4}{24}+\cdots$:
 differentiating $\frac{x^{n}}{n!}$ gives the preceding term
 $\frac{x^{n-1}}{(n-1)!}$, so the series reproduces itself.
 By \cref{derivative:prop:ode}, $E$ is the \emph{only} differentiable function
-$f\colon\R\to\R$ with $f'=f$ and $f(0)=1$. Every property below is derived
-from these two facts, not from the series.
+$f\colon\R\to\R$ with $f'=f$ and $f(0)=1$. The functional equation, the sign,
+the monotonicity and the convexity of $E$ are derived below from these two
+facts alone. The series is used again for the limits at $\pm\infty$ and for
+$E(1)=e$.
 
 \begin{theorem}[Properties of the exponential]
 \label{elementary:thm:exp}
@@ -137,22 +144,31 @@ $e^{-x}=\frac1{e^x}$, $e^0=1$, and $(e^x)'=e^x$. A few values, from the
 series: $e=2.71828\ldots$, $e^2=7.389\ldots$, $e^{-1}=0.3678\ldots$,
 $\sqrt e=e^{1/2}=1.6487\ldots$
 
-\begin{keyidea}[The inequality $e^x\ge1+x$]
-For \emph{all} real $x$,
-\[
-  e^x\ge1+x,\qquad\text{with equality only at }x=0 .
-\]
+\begin{proposition}[The inequality $e^x\ge1+x$]
+\label{elementary:prop:exp-inequality}
+For all $x\in\R$, $e^x\ge1+x$, with equality only at $x=0$. Consequently
+$1-x\le e^{-x}$ for all $x\in\R$, and $e^x\le\frac1{1-x}$ for $x<1$.
+\end{proposition}
+
+\begin{proof}
+Let $\varphi(x)=e^x-1-x$, so that $\varphi(0)=0$ and $\varphi'(x)=e^x-1$.
+Since $\exp$ is strictly increasing and $e^0=1$, $\varphi'(c)<0$ for $c<0$ and
+$\varphi'(c)>0$ for $c>0$.
+
+Let $x\ne0$. By the mean value theorem (\cref{derivative:thm:mvt}) there is $c$
+strictly between $0$ and $x$ with
+$\varphi(x)=\varphi(x)-\varphi(0)=\varphi'(c)\,x$. The numbers $\varphi'(c)$ and
+$x$ have the same sign; therefore $\varphi(x)>0$, that is, $e^x>1+x$.
+
+Replacing $x$ by $-x$ gives $e^{-x}\ge1-x$. For $x<1$, $1-x>0$, and taking
+reciprocals gives $e^x\le\frac1{1-x}$.
+\end{proof}
+
 The line $y=1+x$ is the tangent to the graph of $\exp$ at $0$ (slope
-$\exp'(0)=1$, value $1$), and a convex function lies above its tangents
-(\cref{derivative:thm:convex}(ii) with the point $0$:
-$e^x\ge e^0+e^0(x-0)$). For strictness, let $\varphi(x)=e^x-1-x$; then
-$\varphi'(x)=e^x-1$ is $<0$ for $x<0$ and $>0$ for $x>0$ ($\exp$ is
-strictly increasing and $e^0=1$), so $\varphi$ is strictly decreasing on
-$(-\infty,0]$ and strictly increasing on $[0,\infty)$: $\varphi(x)>\varphi(0)=0$
-for $x\ne0$. This inequality is used constantly, often in the forms
-$1-x\le e^{-x}$ and $e^x\le\frac1{1-x}$ for $x<1$ (replace $x$ by $-x$,
-then take reciprocals).
-\end{keyidea}
+$\exp'(0)=1$, value $1$): the proposition says that the graph lies above this
+tangent, as for every convex function (\cref{derivative:thm:convex}(ii)), and
+touches it only at $0$. The inequality is used constantly, often in the forms
+$1-x\le e^{-x}$ and $e^x\le\frac1{1-x}$.
 
 \begin{proposition}[Exponential growth]
 \label{elementary:prop:growth}
@@ -298,21 +314,28 @@ say, one cannot put $x=2$ in the series; one can write
 $\log3=-\log\frac13=-\log(1-\frac23)$ and use the series at $x=-\frac23$.
 \end{pitfall}
 
-\paragraph{Limits of the logarithm.}
-Since $\log$ is strictly increasing with image $\R$:
-\[
-  \log x\to\infty\ \text{ as }x\to\infty,\qquad
-  \log x\to-\infty\ \text{ as }x\to0^+ .
-\]
-Indeed, given $M$, $\log x>M$ for all $x>e^M$, and $\log x<-M$ for all
-$0<x<e^{-M}$. Also $\log x<0$ for $0<x<1$, $\log1=0$ and $\log x>0$ for
-$x>1$. Taking logarithms in $e^y\ge1+y$ (for $y>-1$, as $\log$ is
-increasing) gives the companion of the inequality $e^x\ge1+x$:
-\[
-  \log(1+y)\le y\quad(y>-1),\qquad\text{equivalently}\qquad
-  \log x\le x-1\quad(x>0).
-\]
+\begin{proposition}[Limits, sign and an upper bound of the logarithm]
+\label{elementary:prop:log-limits}
+\begin{enumerate}
+  \item $\log x\to\infty$ as $x\to\infty$, and $\log x\to-\infty$ as
+        $x\to0^+$.
+  \item $\log x<0$ for $0<x<1$, and $\log x>0$ for $x>1$.
+  \item $\log(1+y)\le y$ for $y>-1$, with equality only at $y=0$;
+        equivalently, $\log x\le x-1$ for $x>0$, with equality only at $x=1$.
+\end{enumerate}
+\end{proposition}
 
+\begin{proof}
+(i) Let $M\in\R$. Since $\log$ is strictly increasing and $\log(e^M)=M$,
+$\log x>M$ for all $x>e^M$, and $\log x<M$ for all $0<x<e^M$.
+
+(ii) $\log1=0$ and $\log$ is strictly increasing.
+
+(iii) Let $y>-1$. By \cref{elementary:prop:exp-inequality}, $e^y\ge1+y>0$, with
+equality only at $y=0$. As $\log$ is strictly increasing,
+$y=\log(e^y)\ge\log(1+y)$, with equality only at $y=0$. The second form is the
+first one with $y=x-1$.
+\end{proof}
 
 So far $a^x$ is defined for $a>0$ and rational $x$ only
 (\cref{real-numbers:def:rational-powers}): $2^{3/2}=(\sqrt2)^3$ makes
@@ -330,8 +353,8 @@ earlier meanings of $a^x$ and $e^x$.
 
 \begin{lemma}[Consistency of $a^x$]
 \label{elementary:lem:powers}
-For rational $x=\frac mn$, $e^{x\log a}=(a^{1/n})^m$, the rational power of
-\cref{real-numbers:def:rational-powers}. For
+Let $a>0$. For rational $x=\frac mn$, $e^{x\log a}=(a^{1/n})^m$, the rational power of
+\cref{real-numbers:def:rational-powers} ($m\in\Z$, $n\in\N$). For
 $a=e$, $e^{x\log e}=E(x)$ for all real $x$.
 \end{lemma}
 
@@ -388,16 +411,19 @@ $(\log x)'=\frac1x$ (\cref{elementary:thm:log}(i)),
 $(e^{p\log x})'=e^{p\log x}\frac px=px^px^{-1}=px^{p-1}$, using (i) and
 $x^{-1}=e^{-\log x}=\frac1x$ (\cref{elementary:thm:exp}(ii)).
 
-(iii) Let $p>0$. As $\log$ and $u\mapsto e^{pu}$ are strictly increasing,
-so is $x^p=e^{p\log x}$. Since $\log$ is increasing from $(0,\infty)$ onto
-$\R$, \cref{continuity:prop:monotone-ends} gives, for every $Y$, some $X$
-with $\log x>Y$ for $x>X$, and some $\delta>0$ with $\log x<-Y$ for
-$0<x<\delta$. Given $M>0$, choose $Y$ with $e^u>M$ for $u>Y$
-(\cref{elementary:thm:exp}(iii)); then $x^p=e^{p\log x}>M$ for
-$x>X$, $X$ chosen for $\frac Yp$. Given $\eps>0$, choose $Y$ with $e^u<\eps$
-for $u<-Y$; then $x^p<\eps$ for $0<x<\delta$, $\delta$ chosen for
-$\frac Yp$. For $p<0$, $x^p=\frac1{x^{-p}}$ by (i), and the claims follow
-from the case $-p>0$.
+(iii) \emph{The case $p>0$.} As $\log$ and $u\mapsto e^{pu}$ are strictly
+increasing, so is $x\mapsto x^p=e^{p\log x}$.
+
+Let $M>0$, and put $X=M^{1/p}$. For $x>X$, $x^p>X^p=(M^{1/p})^p=M$ by (i). So
+$x^p\to\infty$ as $x\to\infty$.
+
+Let $\eps>0$, and put $\delta=\eps^{1/p}$. For $0<x<\delta$,
+$0<x^p<\delta^p=\eps$. So $x^p\to0$ as $x\to0^+$.
+
+\emph{The case $p<0$.} By (i), $x^p=\frac1{x^{-p}}$, where $-p>0$. By the first
+case $x\mapsto x^{-p}$ is positive and strictly increasing, with limits
+$\infty$ at $\infty$ and $0$ at $0^+$. Hence $x\mapsto x^p$ is strictly
+decreasing, $x^p\to0$ as $x\to\infty$, and $x^p\to\infty$ as $x\to0^+$.
 \end{proof}
 
 \begin{corollary}[Real exponents in series and integrals]
@@ -429,11 +455,12 @@ $\int_1^cx^{-p}\dd x=\frac{c^{1-p}-1}{1-p}$ (\cref{integral:thm:ftc1}). As
 $c\to\infty$, $c^{1-p}\to0$ if $p>1$ and $c^{1-p}\to\infty$ if $p<1$
 (\cref{elementary:prop:powers}(iii)). For $p=1$,
 $\int_1^c\frac{\dd x}x=\log c$ (\cref{elementary:thm:log}(iii)), which tends
-to $\infty$ (proof of \cref{elementary:prop:powers}(iii)).
+to $\infty$ (\cref{elementary:prop:log-limits}(i)).
 
 (iii) For $p\ne1$ and $0<c<1$, $\int_c^1x^{-p}\dd x=\frac{1-c^{1-p}}{1-p}$, and
 as $c\to0^+$, $c^{1-p}\to0$ if $p<1$ and $c^{1-p}\to\infty$ if $p>1$. For
-$p=1$, $\int_c^1\frac{\dd x}x=-\log c\to\infty$.
+$p=1$, $\int_c^1\frac{\dd x}x=-\log c\to\infty$
+(\cref{elementary:prop:log-limits}(i)).
 \end{proof}
 
 So \cref{series:cor:p-series} and \cref{integral:ex:powers}, proved there
@@ -449,8 +476,11 @@ $x^x=e^{x\log x}$, and by the chain and product rules
   (x^x)'=e^{x\log x}\,(x\log x)'=x^x\Bigl(\log x+x\cdot\frac1x\Bigr)
   =x^x(\log x+1).
 \]
-This derivative vanishes when $\log x=-1$, at $x=\frac1e$, where $x^x$ has
-its minimum $e^{-1/e}=0.6922\ldots$ In the same way a limit such as
+This derivative is negative for $\log x<-1$, that is for $0<x<\frac1e$, and
+positive for $x>\frac1e$; so $x^x$ has its minimum
+$e^{-1/e}=0.6922\ldots$ at $x=\frac1e$.
+
+In the same way a limit such as
 $\lim(1+\frac xn)^n$ is computed through
 $\exp\bigl(n\log(1+\frac xn)\bigr)$ (\cref{elementary:exr:limit}), never by
 taking the limit in the base and in the exponent separately: that would
@@ -468,7 +498,8 @@ $\sigma'=\sigma(1-\sigma)$
 $z$,
 so one computes $\log\sum_je^{z_j}=m+\log\sum_je^{z_j-m}$ with $m=\max_jz_j$,
 using only
-$e^{x+y}=e^xe^y$. The function $\log\sum e^{z_j}$ is a smooth, convex
+$e^{x+y}=e^xe^y$ and $\log(xy)=\log x+\log y$. The function
+$\log\sum_je^{z_j}$ is a smooth, convex
 approximation of
 $\max_jz_j$.
 \end{mlthread}
@@ -529,12 +560,19 @@ Hence $\cosh^2x=1+\sinh^2x\ge1$, and $\cosh x\ge1$ because $\cosh x>0$.
 (ii) $(e^{-x})'=-e^{-x}$ by the chain rule, so $\sinh'=\frac{e^x+e^{-x}}2=\cosh$
 and $\cosh'=\frac{e^x-e^{-x}}2=\sinh$.
 
-(iii) Average the series of $e^x$ (\cref{elementary:def:exp}) and of
-$e^{-x}=\sum_n\frac{(-1)^nx^n}{n!}$ (\cref{series:prop:linear}): the series of
-$\cosh x$ so obtained has the terms $\frac{x^{2n}}{(2n)!}$ at even indices and
-$0$ at odd ones. Its partial sums of order $2n$ and $2n+1$ both equal the $n$-th
-partial sum of $\sum\frac{x^{2n}}{(2n)!}$, which therefore has the same limit.
-Likewise for $\sinh$, with the even terms equal to $0$.
+(iii) By linearity (\cref{series:prop:linear}), the half-sum of
+$e^x=\sum_{k=0}^\infty\frac{x^k}{k!}$ (\cref{elementary:def:exp}) and
+$e^{-x}=\sum_{k=0}^\infty\frac{(-1)^kx^k}{k!}$ is
+$\cosh x=\sum_{k=0}^\infty\frac{1+(-1)^k}2\cdot\frac{x^k}{k!}$. The terms of
+this series are $\frac{x^k}{k!}$ for even $k$ and $0$ for odd $k$. So its
+partial sum up to $k=2n$ is $\sum_{j=0}^n\frac{x^{2j}}{(2j)!}$; letting
+$n\to\infty$, $\cosh x=\sum_{n=0}^\infty\frac{x^{2n}}{(2n)!}$.
+
+The half-difference is
+$\sinh x=\sum_{k=0}^\infty\frac{1-(-1)^k}2\cdot\frac{x^k}{k!}$, with the terms
+$0$ for even $k$ and $\frac{x^k}{k!}$ for odd $k$. Its partial sum up to
+$k=2n+1$ is $\sum_{j=0}^n\frac{x^{2j+1}}{(2j+1)!}$, and
+$\sinh x=\sum_{n=0}^\infty\frac{x^{2n+1}}{(2n+1)!}$.
 
 (iv) \emph{Step 1: a bijection.} $\sinh'=\cosh\ge1>0$, so $\sinh$ is strictly
 increasing (\cref{derivative:cor:mvt}). As $x\to\infty$, $e^x\to\infty$ and
@@ -544,7 +582,8 @@ the image is $\R$.
 
 \emph{Step 2: the inverse.} Let $y=\sinh x$. Multiplying $2y=e^x-e^{-x}$ by
 $e^x$ gives $(e^x)^2-2ye^x-1=0$, a quadratic equation in $e^x>0$. Its roots are
-$y\pm\sqrt{y^2+1}$, and only $y+\sqrt{y^2+1}$ is positive. So
+$y\pm\sqrt{y^2+1}$. Since $\sqrt{y^2+1}>\abs y$, only $y+\sqrt{y^2+1}$ is
+positive. So
 $e^x=y+\sqrt{y^2+1}$ and $x=\log\bigl(y+\sqrt{y^2+1}\bigr)$.
 
 \emph{Step 3: the derivative.} By \cref{derivative:thm:inverse},
@@ -608,13 +647,14 @@ $\sin(-x)=-\sin x$ and $\cos(-x)=\cos x$.
 
 As $E$ was characterised by $f'=f$ and $f(0)=1$, the functions $\sin$ and
 $\cos$ are characterised by the equation $f''=-f$ and the values of $f$
-and $f'$ at $0$; this is the content of the next lemma, and all identities
-will follow from it.
+and $f'$ at $0$; this is the content of the next lemma, and the addition
+formulas will follow from it.
 
 \begin{lemma}[Uniqueness for $f''=-f$]
 \label{elementary:lem:harmonic}
 If $f$ is twice differentiable on $\R$ with $f''=-f$ and $f(0)=f'(0)=0$, then
-$f=0$.
+$f=0$. Consequently, two twice differentiable functions $f_1,f_2$ on $\R$ with
+$f_1''=-f_1$, $f_2''=-f_2$, $f_1(0)=f_2(0)$ and $f_1'(0)=f_2'(0)$ are equal.
 \end{lemma}
 
 \begin{proof}
@@ -625,11 +665,12 @@ Let $h=f^2+(f')^2$. By the product rule and $f''=-f$,
 Therefore, by \cref{derivative:cor:mvt}(i), $h$ is constant on $\R$, equal
 to $h(0)=f(0)^2+f'(0)^2=0$. So $f(x)^2+f'(x)^2=0$ for every $x$; a sum of
 two squares vanishes only if both squares do; hence $f(x)=0$.
+
+For the second claim, let $f=f_1-f_2$. Then $f''=-f_1+f_2=-f$ and
+$f(0)=f'(0)=0$; therefore $f=0$, that is, $f_1=f_2$.
 \end{proof}
 
-Consequently, \emph{two twice differentiable functions $f_1,f_2$ with
-$f_i''=-f_i$, $f_1(0)=f_2(0)$ and $f_1'(0)=f_2'(0)$ are equal}: apply the
-lemma to $f_1-f_2$. This is how the identities below are proved: both
+This is how the addition formulas below are proved: both
 sides satisfy $f''=-f$ and agree, with their derivatives, at $0$.
 
 \begin{theorem}[Trigonometric identities]
@@ -665,28 +706,45 @@ $\sin(x+y)$. Then $f'=0$ as well, and the expression of $f'(x)$ above
 reads $\cos(x+y)=\cos x\cos y-\sin x\sin y$.
 \end{proof}
 
-With $y$ replaced by $-y$ (and $\cos(-y)=\cos y$, $\sin(-y)=-\sin y$), and
-with $y=x$, the addition formulas give the forms used most often:
+The addition formulas are often used in the following forms.
+
+\begin{corollary}[Subtraction, double angle and product formulas]
+\label{elementary:cor:trig-formulas}
+For all $x,y\in\R$:
 \begin{gather*}
   \sin(x-y)=\sin x\cos y-\cos x\sin y,\qquad
   \cos(x-y)=\cos x\cos y+\sin x\sin y,\\
   \sin2x=2\sin x\cos x,\qquad
-  \cos2x=\cos^2x-\sin^2x=2\cos^2x-1=1-2\sin^2x,
-\end{gather*}
-the last two by (i). Adding and subtracting the formulas for $x+y$ and
-$x-y$ gives the products
-\begin{gather*}
+  \cos2x=\cos^2x-\sin^2x=2\cos^2x-1=1-2\sin^2x,\\[4pt]
   \cos x\cos y=\tfrac12\bigl(\cos(x-y)+\cos(x+y)\bigr),\qquad
   \sin x\sin y=\tfrac12\bigl(\cos(x-y)-\cos(x+y)\bigr),\\
-  \sin x\cos y=\tfrac12\bigl(\sin(x+y)+\sin(x-y)\bigr),
+  \sin x\cos y=\tfrac12\bigl(\sin(x+y)+\sin(x-y)\bigr).
 \end{gather*}
-which turn products into sums (they are the key to the integrals of
-\cref{ch:fourier}).
+\end{corollary}
+
+\begin{proof}
+\emph{Subtraction.} Replace $y$ by $-y$ in the addition formulas, with
+$\cos(-y)=\cos y$ and $\sin(-y)=-\sin y$.
+
+\emph{Double angle.} Put $y=x$ in the addition formulas. The last two forms of
+$\cos2x$ follow from $\sin^2x=1-\cos^2x$ and $\cos^2x=1-\sin^2x$
+(\cref{elementary:thm:trig}(i)).
+
+\emph{Products.} The sum of $\cos(x-y)=\cos x\cos y+\sin x\sin y$ and
+$\cos(x+y)=\cos x\cos y-\sin x\sin y$ is $2\cos x\cos y$, and their difference
+is $2\sin x\sin y$.
+
+The sum of $\sin(x+y)=\sin x\cos y+\cos x\sin y$ and
+$\sin(x-y)=\sin x\cos y-\cos x\sin y$ is $2\sin x\cos y$.
+\end{proof}
+
+The last three formulas turn products into sums; they are the key to the
+integrals of \cref{ch:fourier}.
 
 \begin{theorem}[The number $\pi$]
 \label{elementary:thm:pi}
 $\cos$ has a smallest positive zero, which lies in $(0,2)$; call it $\frac\pi2$.
-Then
+Then $\cos>0$ on $[0,\frac\pi2)$,
 $\sin\frac\pi2=1$, and for all $x$:
 \begin{gather*}
   \sin(x+\tfrac\pi2)=\cos x,\qquad\cos(x+\tfrac\pi2)=-\sin x,\\
@@ -711,8 +769,9 @@ $S\ge b_1-b_2-b_3$. Hence
 \emph{Step 2: the first zero.} Since $\cos0=1>0>\cos2$ and $\cos$ is
 continuous, the intermediate value theorem (\cref{continuity:thm:ivt})
 gives a zero of $\cos$ in $(0,2)$. Let $Z=\{x\in[0,2]:\cos x=0\}$. It is
-non-empty and bounded below; let $z=\inf Z$. There are $x_j\in Z$ with
-$x_j\to z$ (\cref{real-numbers:prop:approx}), and by continuity
+non-empty and bounded below; let $z=\inf Z$. For every $j\in\N$ there is
+$x_j\in Z$ with $z\le x_j<z+\frac1j$ (\cref{real-numbers:cor:approx-inf}). So
+$x_j\to z$, and by continuity
 $\cos z=\lim\cos x_j=0$. So $z\in Z$: it is the smallest zero of $\cos$ in
 $[0,2]$, and $z>0$ because $\cos0=1\ne0$. Every positive zero of $\cos$
 outside $[0,2]$ is larger than $2>z$, so $z$ is the smallest positive zero
@@ -748,7 +807,11 @@ $0<\pi<4$; \cref{elementary:exr:pi} shows $3<\pi<3.2$, and
 \cref{elementary:rem:circle} identifies $\pi$ with the usual constant of
 the circle.
 
-\begin{figure}[ht]
+\Needspace{16\baselineskip}
+The next proposition collects the facts that one reads off
+\cref{elementary:fig:trig}.
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=12cm,height=5cm,xmin=-0.3,xmax=6.6,ymin=-1.3,ymax=1.3,
@@ -766,62 +829,97 @@ positive zero of $\cos$, and $2\pi$ turns out to be the period of both.}
 \label{elementary:fig:trig}
 \end{figure}
 
-\paragraph{Signs, zeros, values and period.}%
-\pagelabel{elementary:par:signs}
-The following facts are read off \cref{elementary:fig:trig}; here are their
-proofs, from \cref{elementary:thm:pi,elementary:thm:trig}.
-\begin{itemize}
-  \item \emph{Values.} $\cos0=1$, $\sin0=0$; $\cos\frac\pi2=0$,
-        $\sin\frac\pi2=1$; from the shift by $\pi$, $\cos\pi=-1$,
-        $\sin\pi=0$, $\cos\frac{3\pi}2=0$, $\sin\frac{3\pi}2=-1$,
-        $\cos2\pi=1$, $\sin2\pi=0$. More generally $\cos k\pi=(-1)^k$ and
-        $\sin k\pi=0$ for $k\in\Z$.
-  \item \emph{Complementary angles.} From the subtraction formulas,
-        $\cos(\frac\pi2-x)=0\cdot\cos x+1\cdot\sin x=\sin x$ and
-        $\sin(\frac\pi2-x)=1\cdot\cos x-0\cdot\sin x=\cos x$.
-  \item \emph{On $[0,\frac\pi2]$.} $\cos>0$ on $[0,\frac\pi2)$ (proof
-        above). So $\sin$, whose derivative is $\cos$, is strictly
-        increasing from $0$ to $1$ on $[0,\frac\pi2]$; in particular
-        $\sin>0$ on $(0,\frac\pi2]$. Then $\cos'=-\sin<0$ on
-        $(0,\frac\pi2]$: $\cos$ is strictly decreasing from $1$ to $0$.
-  \item \emph{On $[\frac\pi2,\pi]$.} For $x\in[0,\frac\pi2]$,
-        $\sin(x+\frac\pi2)=\cos x$ and $\cos(x+\frac\pi2)=-\sin x$. So
-        on $[\frac\pi2,\pi]$, $\sin$ decreases strictly from $1$ to $0$ and
-        $\cos$ decreases strictly from $0$ to $-1$. Altogether:
-        $\sin>0$ on $(0,\pi)$, and $\cos$ is strictly decreasing on
+\begin{proposition}[Signs, zeros, values and period]
+\pagelabel{elementary:par:signs}%
+\label{elementary:prop:signs}
+\begin{enumerate}
+  \item \emph{Values.} $\cos k\pi=(-1)^k$ and $\sin k\pi=0$ for $k\in\Z$;
+        $\cos\frac\pi2=\cos\frac{3\pi}2=0$, $\sin\frac\pi2=1$,
+        $\sin\frac{3\pi}2=-1$, and
+        $\cos\frac\pi4=\sin\frac\pi4=\frac1{\sqrt2}$.
+  \item \emph{Shift by $\pi$ and complementary angles.} For all $x\in\R$,
+        $\sin(x+\pi)=-\sin x$, $\cos(x+\pi)=-\cos x$,
+        $\cos(\frac\pi2-x)=\sin x$ and $\sin(\frac\pi2-x)=\cos x$.
+  \item \emph{Monotonicity.} $\sin$ is strictly increasing on
+        $[0,\frac\pi2]$, from $0$ to $1$, and strictly decreasing on
+        $[\frac\pi2,\pi]$, from $1$ to $0$. $\cos$ is strictly decreasing on
         $[0,\pi]$, from $1$ to $-1$.
-  \item \emph{Zeros.} Since $\sin(x+\pi)=-\sin x$, $\sin<0$ on $(\pi,2\pi)$;
-        so the zeros of $\sin$ in $[0,2\pi)$ are $0$ and $\pi$, and by
-        periodicity
-        \[
-          \sin x=0\iff x\in\pi\Z,\qquad
-          \cos x=0\iff x\in\tfrac\pi2+\pi\Z
-        \]
-        (the second because $\cos x=\sin(x+\frac\pi2)$).
-  \item \emph{The period.} $2\pi$ is the smallest positive period of $\cos$
-        (and of $\sin$): if $\cos(x+T)=\cos x$ for all $x$ with
-        $0<T<2\pi$, then $\cos T=\cos0=1$. But $\cos<1$ on $(0,\pi]$
-        (strictly decreasing) and, for $T\in(\pi,2\pi)$,
-        $\cos T=-\cos(T-\pi)<1$ as $\cos(T-\pi)>-1$. More precisely,
-        $\cos x=1\iff x\in2\pi\Z$.
-  \item \emph{Points of the unit circle.} Every pair $(a,b)$ of real
-        numbers with $a^2+b^2=1$ is $(\cos t,\sin t)$ for exactly one
-        $t\in[0,2\pi)$. If $b\ge0$: $\cos$ is continuous and strictly
-        decreasing from $1$ to $-1$ on $[0,\pi]$, so there is exactly one
-        $t\in[0,\pi]$ with $\cos t=a$
-        (\cref{continuity:thm:inverse}); then $\sin t\ge0$ and
-        $\sin^2t=1-a^2=b^2$, so $\sin t=b$. If $b<0$, apply this to
-        $(-a,-b)$: it gives $s\in(0,\pi)$ with
-        $(\cos s,\sin s)=(-a,-b)$, and $t=s+\pi\in(\pi,2\pi)$ satisfies
-        $(\cos t,\sin t)=(a,b)$. Uniqueness: $\sin\ge0$ on $[0,\pi]$ and
-        $\sin<0$ on $(\pi,2\pi)$, so the sign of $b$ decides in which of
-        the two intervals $t$ lies, and $\cos$ is injective on $[0,\pi]$
-        and, by $\cos(s+\pi)=-\cos s$, on $[\pi,2\pi)$.
-  \item \emph{The value at $\frac\pi4$.} $\cos\frac\pi4=\sin(\frac\pi2-
-        \frac\pi4)=\sin\frac\pi4$, both positive, and their squares add up
-        to $1$: $\cos\frac\pi4=\sin\frac\pi4=\frac1{\sqrt2}$.
-\end{itemize}
+  \item \emph{Signs and zeros.} $\sin>0$ on $(0,\pi)$ and $\sin<0$ on
+        $(\pi,2\pi)$. For $x\in\R$: $\sin x=0$ if and only if $x\in\pi\Z$, and
+        $\cos x=0$ if and only if $x\in\frac\pi2+\pi\Z$.
+  \item \emph{The period.} For $x\in\R$, $\cos x=1$ if and only if
+        $x\in2\pi\Z$. The smallest positive period of $\cos$, and of $\sin$, is
+        $2\pi$.
+  \item \emph{Points of the unit circle.} For every pair $(a,b)$ of real
+        numbers with $a^2+b^2=1$ there is exactly one $t\in[0,2\pi)$ with
+        $(a,b)=(\cos t,\sin t)$.
+\end{enumerate}
+\end{proposition}
 
+\begin{proof}
+We use \cref{elementary:thm:pi,elementary:thm:trig}.
+
+(ii) The shift by $\pi$ is in Step~4 of the proof of \cref{elementary:thm:pi}.
+By the subtraction formulas (\cref{elementary:cor:trig-formulas}),
+$\cos(\frac\pi2-x)=0\cdot\cos x+1\cdot\sin x=\sin x$ and
+$\sin(\frac\pi2-x)=1\cdot\cos x-0\cdot\sin x=\cos x$.
+
+(i) $\cos0=1$ and $\sin0=0$. By (ii), adding $\pi$ or $-\pi$ to $x$ changes the
+sign of $\cos x$ and of $\sin x$; by induction on $\abs k$, $\cos k\pi=(-1)^k$
+and $\sin k\pi=0$. The values at $\frac\pi2$ are in \cref{elementary:thm:pi},
+and $\frac{3\pi}2=\frac\pi2+\pi$. By (ii) with $x=\frac\pi4$,
+$\cos\frac\pi4=\sin\frac\pi4$. This number is positive, since $\cos>0$ on
+$[0,\frac\pi2)$, and twice its square is $1$; hence it is $\frac1{\sqrt2}$.
+
+(iii) \emph{$\sin$ on $[0,\frac\pi2]$.} On $[0,\frac\pi2)$,
+$\sin'=\cos>0$, so $\sin$ is strictly increasing there
+(\cref{derivative:cor:mvt}(ii)). For $0\le x<\frac\pi2$ choose $y$ with
+$x<y<\frac\pi2$; then $\sin x<\sin y\le1=\sin\frac\pi2$. So $\sin$ is strictly
+increasing on $[0,\frac\pi2]$; in particular $\sin>0$ on $(0,\frac\pi2]$.
+
+\emph{$\cos$ on $[0,\frac\pi2]$.} For $0\le x<y\le\frac\pi2$,
+$\frac\pi2-x$ and $\frac\pi2-y$ lie in $[0,\frac\pi2]$ and
+$\frac\pi2-x>\frac\pi2-y$; hence, by (ii),
+$\cos x=\sin(\frac\pi2-x)>\sin(\frac\pi2-y)=\cos y$. So $\cos$ is strictly
+decreasing on $[0,\frac\pi2]$, from $1$ to $0$.
+
+\emph{On $[\frac\pi2,\pi]$.} For $x\in[0,\frac\pi2]$,
+$\sin(x+\frac\pi2)=\cos x$ and $\cos(x+\frac\pi2)=-\sin x$. So on
+$[\frac\pi2,\pi]$, $\sin$ decreases strictly from $1$ to $0$ and $\cos$
+decreases strictly from $0$ to $-1$. Together with the previous case, $\cos$ is
+strictly decreasing on $[0,\pi]$.
+
+(iv) By (iii), $\sin>0$ on $(0,\frac\pi2]$ and on $[\frac\pi2,\pi)$. By (ii),
+$\sin(x+\pi)=-\sin x<0$ for $0<x<\pi$, so $\sin<0$ on $(\pi,2\pi)$. Hence the
+zeros of $\sin$ in $[0,2\pi)$ are $0$ and $\pi$. Every $x\in\R$ is $x=r+2k\pi$
+with $k\in\Z$ and $r\in[0,2\pi)$, and $\sin x=\sin r$; therefore $\sin x=0$ if
+and only if $x\in\pi\Z$. Since $\cos x=\sin(x+\frac\pi2)$, $\cos x=0$ if and only
+if $x+\frac\pi2\in\pi\Z$, that is, $x\in\frac\pi2+\pi\Z$.
+
+(v) On $(0,\pi]$, $\cos<1$ by (iii). For $x\in(\pi,2\pi)$, $x-\pi\in(0,\pi)$,
+so $\cos(x-\pi)>-1$ by (iii) and $\cos x=-\cos(x-\pi)<1$. So $0$ is the only
+point of $[0,2\pi)$ where $\cos$ is $1$, and by the period $2\pi$, $\cos x=1$ if
+and only if $x\in2\pi\Z$.
+
+If $T>0$ is a period of $\cos$, then $\cos T=\cos0=1$, so $T\in2\pi\Z$ and
+$T\ge2\pi$. If $T>0$ is a period of $\sin$, then
+$\cos(x+T)=\sin(x+T+\frac\pi2)=\sin(x+\frac\pi2)=\cos x$ for all $x$, so $T$ is a
+period of $\cos$ and $T\ge2\pi$. And $2\pi$ is a period of both
+(\cref{elementary:thm:pi}).
+
+(vi) \emph{Existence, $b\ge0$.} Here $a^2\le1$, so $a\in[-1,1]$. By (iii) and
+the intermediate value theorem there is $t\in[0,\pi]$ with $\cos t=a$. Then
+$\sin t\ge0$ and $\sin^2t=1-a^2=b^2$, so $\sin t=b$.
+
+\emph{Existence, $b<0$.} The previous case, applied to $(-a,-b)$, gives
+$s\in[0,\pi]$ with $\cos s=-a$ and $\sin s=-b>0$; so $s\in(0,\pi)$. By (ii),
+$t=s+\pi\in(\pi,2\pi)$ satisfies $\cos t=a$ and $\sin t=b$.
+
+\emph{Uniqueness.} Let $t_1,t_2\in[0,2\pi)$ with $\cos t_1=\cos t_2$ and
+$\sin t_1=\sin t_2$. By the subtraction formula,
+$\cos(t_1-t_2)=\cos^2t_1+\sin^2t_1=1$. So $t_1-t_2\in2\pi\Z$ by (v), and
+$\abs{t_1-t_2}<2\pi$; hence $t_1=t_2$.
+\end{proof}
 
 \begin{center}
 \begin{minipage}{\linewidth}
@@ -856,92 +954,37 @@ $t=2\pi$ brings the point back to $(1,0)$.}
 \nopagebreak
 \begin{remark}[The circle]
 \label{elementary:rem:circle}
-By (i), the point $(\cos t,\sin t)$ lies on the unit circle, and it moves with
-speed $\sqrt{\sin^2t+\cos^2t}=1$. So $t$ is the arc length from $(1,0)$, and
-$2\pi$, the
-time for one full turn, is the circumference of the unit circle. This
-connects the analytic definition with the geometric one (the length of a
-graph is defined in \cref{variation:def:length}). Every point of the unit circle is reached exactly once for
-$t\in[0,2\pi)$ (see the list above;
-\cref{elementary:fig:circle}).
+Since $\cos^2t+\sin^2t=1$, the point $(\cos t,\sin t)$ lies on the unit circle.
+At the time $t$ its coordinates have the derivatives $-\sin t$ and $\cos t$, so
+the point moves with speed $\sqrt{\sin^2t+\cos^2t}=1$
+(\cref{elementary:fig:circle}).
+
+A point that moves with speed $1$ covers in the time $t$ a path of length $t$.
+(This is the usual definition of the length of a path as the integral of the
+speed; for the graph of a function, length is defined and computed in
+\cref{ch:variation}.) So $t$ is the length of the arc from $(1,0)$ to
+$(\cos t,\sin t)$, for $0\le t<2\pi$. Every point of the circle is reached
+exactly once for $t\in[0,2\pi)$ (\cref{elementary:prop:signs}(vi)); hence
+$2\pi$, the time of one full turn, is the circumference of the unit circle.
+This connects the analytic definition of $\pi$ with the geometric one.
 \end{remark}
 
-
+\Needspace{12\baselineskip}
 \begin{theorem}[The inverse tangent]
 \label{elementary:thm:arctan}
 $\tan=\frac{\sin}{\cos}$ is a strictly increasing bijection from
 $(-\frac\pi2,\frac\pi2)$ onto
-$\R$. Its inverse $\arctan$ is differentiable with
-$\arctan'x=\frac1{1+x^2}$, and
+$\R$. Its inverse $\arctan\colon\R\to(-\frac\pi2,\frac\pi2)$ is strictly
+increasing and differentiable, with
+$\arctan'x=\frac1{1+x^2}$; it tends to $\frac\pi2$ as $x\to\infty$ and to
+$-\frac\pi2$ as $x\to-\infty$ (\cref{elementary:fig:arctan}). Moreover
 \[
   \arctan x=\sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{2n+1}\quad(\abs x\le1),\qquad
   \frac\pi4=1-\frac13+\frac15-\frac17+\cdots .
 \]
 \end{theorem}
 
-\begin{proof}
-\emph{Step 1: $\tan$ is a strictly increasing bijection.} On
-$(-\frac\pi2,\frac\pi2)$, $\cos>0$ (it is even, and positive on
-$[0,\frac\pi2)$ by Step~2 of the proof of \cref{elementary:thm:pi}); so
-$\tan=\frac\sin\cos$ is defined and differentiable there. By the quotient
-rule and \cref{elementary:thm:trig}(i),
-\[
-  \tan'=\frac{\sin'\cos-\sin\cos'}{\cos^2}=\frac{\cos^2+\sin^2}{\cos^2}
-  =\frac1{\cos^2}=1+\tan^2>0 ,
-\]
-so $\tan$ is strictly increasing (\cref{derivative:cor:mvt}(ii)). As
-$x\to\frac\pi2^-$, $\sin x\to\sin\frac\pi2=1$ and $\cos x\to0$ with
-$\cos x>0$. Given $M>0$, there is $\delta>0$ with $\sin x>\frac12$ and
-$0<\cos x<\frac1{2M}$ for $\frac\pi2-\delta<x<\frac\pi2$; then
-$\tan x>\frac12\cdot2M=M$. So $\tan x\to\infty$ as $x\to\frac\pi2^-$. Since
-$\tan$ is odd ($\sin$ is odd, $\cos$ even), $\tan x\to-\infty$ as
-$x\to-\frac\pi2^+$. Being continuous, $\tan$ takes every real value on
-$(-\frac\pi2,\frac\pi2)$, by the intermediate value theorem.
-
-\emph{Step 2: $\arctan$.} By \cref{continuity:thm:inverse}, the inverse
-$\arctan\colon\R\to(-\frac\pi2,\frac\pi2)$ is continuous and strictly
-increasing. Let $x\in\R$ and $y=\arctan x$, so $\tan y=x$. Since
-$\tan'y=1+\tan^2y\ne0$, \cref{derivative:thm:inverse} gives
-\[
-  \arctan'x=\frac1{\tan'y}=\frac1{1+\tan^2y}=\frac1{1+x^2} .
-\]
-
-\emph{Step 3: radius $1$.} Consider the power series
-$\sum_{n\ge0}\frac{(-1)^nx^{2n+1}}{2n+1}$. For $\abs x<1$, its terms are at
-most $\abs x^{2n+1}\le\abs x^n$ in absolute value, so it converges by
-comparison with a geometric series
-(\cref{series:thm:comparison,series:prop:geometric}). For $\abs x>1$, with
-$q=\frac1{\abs x}<1$, $mq^m\to0$ (\cref{sequences:prop:standard}(iv)), so
-$\frac{\abs x^m}m\ge1$ for large $m$; the terms do not tend to $0$ and the
-series diverges (\cref{series:thm:term-test}). By
-\cref{function-series:thm:radius}, the radius $R$ is $1$: $R<1$ or $R>1$
-would contradict one of these two facts at some $\abs x$ between $R$
-and $1$.
-
-\emph{Step 4: the series on $(-1,1)$.} Let
-$T(x)=\sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{2n+1}$ for $\abs x<1$. By
-\cref{function-series:thm:power-derivative},
-$T'(x)=\sum_{n=0}^\infty(-1)^nx^{2n}=\frac1{1+x^2}$, a geometric series of
-ratio $-x^2\in(-1,0]$. So $T-\arctan$ has derivative $0$ on $(-1,1)$, hence
-is constant (\cref{derivative:cor:mvt}), equal to $T(0)-\arctan0=0$.
-
-\emph{Step 5: at $x=\pm1$.} At $x=1$ the series is
-$\sum\frac{(-1)^n}{2n+1}$, which converges by the alternating series test
-(\cref{series:thm:alternating}), since $\frac1{2n+1}$ decreases to $0$. By
-Abel's theorem (\cref{function-series:thm:abel}), its sum is
-$\lim_{x\to1^-}T(x)=\lim_{x\to1^-}\arctan x=\arctan1$, as $\arctan$ is
-continuous (Step~2). At $x=-1$ every term changes sign, so the series
-converges to $-\arctan1$, and $\arctan(-1)=-\arctan1$ because $\tan$ is
-odd.
-
-\emph{Step 6: $\arctan1=\frac\pi4$.} From the subtraction formula,
-$\cos(\frac\pi2-x)=\cos\frac\pi2\cos x+\sin\frac\pi2\sin x=\sin x$; with
-$x=\frac\pi4$, $\cos\frac\pi4=\sin\frac\pi4$. So $\tan\frac\pi4=1$, and
-since $\frac\pi4\in(-\frac\pi2,\frac\pi2)$, $\arctan1=\frac\pi4$. With
-Step~5, $\frac\pi4=1-\frac13+\frac15-\frac17+\cdots$
-\end{proof}
-
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \noindent\begin{tikzpicture}
 \begin{axis}[width=6.6cm,height=6.2cm,xmin=-2.1,xmax=2.1,ymin=-4.2,ymax=4.2,
@@ -982,6 +1025,72 @@ axes) and $(1,\frac\pi4)$ (right) correspond to each other.}
 \label{elementary:fig:arctan}
 \end{figure}
 
+\begin{proof}
+\emph{Step 1: $\tan$ is a strictly increasing bijection.} On
+$(-\frac\pi2,\frac\pi2)$, $\cos>0$ (it is even, and positive on
+$[0,\frac\pi2)$ by \cref{elementary:thm:pi}); so
+$\tan=\frac\sin\cos$ is defined and differentiable there. By the quotient
+rule and \cref{elementary:thm:trig}(i),
+\[
+  \tan'=\frac{\sin'\cos-\sin\cos'}{\cos^2}=\frac{\cos^2+\sin^2}{\cos^2}
+  =\frac1{\cos^2}=1+\tan^2>0 ,
+\]
+so $\tan$ is strictly increasing (\cref{derivative:cor:mvt}(ii)). As
+$x\to\frac\pi2^-$, $\sin x\to\sin\frac\pi2=1$ and $\cos x\to0$ with
+$\cos x>0$. Given $M>0$, there is $\delta>0$ with $\sin x>\frac12$ and
+$0<\cos x<\frac1{2M}$ for $\frac\pi2-\delta<x<\frac\pi2$; then
+$\tan x>\frac12\cdot2M=M$. So $\tan x\to\infty$ as $x\to\frac\pi2^-$. Since
+$\tan$ is odd ($\sin$ is odd, $\cos$ even), $\tan x\to-\infty$ as
+$x\to-\frac\pi2^+$. Being continuous, $\tan$ takes every real value on
+$(-\frac\pi2,\frac\pi2)$, by the intermediate value theorem.
+
+\emph{Step 2: $\arctan$.} By \cref{continuity:thm:inverse}, the inverse
+$\arctan\colon\R\to(-\frac\pi2,\frac\pi2)$ is continuous and strictly
+increasing. Its image is $(-\frac\pi2,\frac\pi2)$; therefore, by
+\cref{continuity:prop:monotone-ends}, $\arctan x$ tends to the supremum
+$\frac\pi2$ of the image as $x\to\infty$, and to the infimum $-\frac\pi2$ as
+$x\to-\infty$.
+
+Let $x\in\R$ and $y=\arctan x$, so $\tan y=x$. Since
+$\tan'y=1+\tan^2y\ne0$, \cref{derivative:thm:inverse} gives
+\[
+  \arctan'x=\frac1{\tan'y}=\frac1{1+\tan^2y}=\frac1{1+x^2} .
+\]
+
+\emph{Step 3: radius $1$.} Consider the power series
+$\sum_{n\ge0}\frac{(-1)^nx^{2n+1}}{2n+1}$. For $\abs x<1$, its terms are at
+most $\abs x^{2n+1}\le\abs x^n$ in absolute value, so it converges by
+comparison with a geometric series
+(\cref{series:thm:comparison,series:prop:geometric}). For $\abs x>1$, with
+$q=\frac1{\abs x}<1$, $mq^m\to0$ (\cref{sequences:prop:standard}(iv)), so
+$\frac{\abs x^m}m\ge1$ for large $m$; the terms do not tend to $0$ and the
+series diverges (\cref{series:thm:term-test}). By
+\cref{function-series:thm:radius}, the radius $R$ is $1$: $R<1$ or $R>1$
+would contradict one of these two facts at some $\abs x$ between $R$
+and $1$.
+
+\emph{Step 4: the series on $(-1,1)$.} Let
+$T(x)=\sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{2n+1}$ for $\abs x<1$. By
+\cref{function-series:thm:power-derivative},
+$T'(x)=\sum_{n=0}^\infty(-1)^nx^{2n}=\frac1{1+x^2}$, a geometric series of
+ratio $-x^2\in(-1,0]$. So $T-\arctan$ has derivative $0$ on $(-1,1)$, hence
+is constant (\cref{derivative:cor:mvt}), equal to $T(0)-\arctan0=0$.
+
+\emph{Step 5: at $x=\pm1$.} At $x=1$ the series is
+$\sum\frac{(-1)^n}{2n+1}$, which converges by the alternating series test
+(\cref{series:thm:alternating}), since $\frac1{2n+1}$ decreases to $0$. By
+Abel's theorem (\cref{function-series:thm:abel}), its sum is
+$\lim_{x\to1^-}T(x)=\lim_{x\to1^-}\arctan x=\arctan1$, as $\arctan$ is
+continuous (Step~2). At $x=-1$ every term changes sign, so the series
+converges to $-\arctan1$, and $\arctan(-1)=-\arctan1$ because $\tan$ is
+odd.
+
+\emph{Step 6: $\arctan1=\frac\pi4$.} By \cref{elementary:prop:signs}(i),
+$\cos\frac\pi4=\sin\frac\pi4\ne0$. So $\tan\frac\pi4=1$, and
+since $\frac\pi4\in(-\frac\pi2,\frac\pi2)$, $\arctan1=\frac\pi4$. With
+Step~5, $\frac\pi4=1-\frac13+\frac15-\frac17+\cdots$
+\end{proof}
+
 \begin{pitfall}[What $\arctan$ inverts, and where its series is valid]
 The function $\tan$ is defined on all of $\R\setminus(\frac\pi2+\pi\Z)$
 and has period $\pi$ (because $\sin(x+\pi)=-\sin x$ and
@@ -993,7 +1102,7 @@ $\abs y<\frac\pi2$: for instance $\arctan(\tan\pi)=\arctan0=0\ne\pi$.
 As for $\log(1+x)$, the power series of $\arctan$ at $0$ represents it only
 on $[-1,1]$, although $\arctan$ is defined and $C^\infty$ on all of $\R$:
 for $\abs x>1$ the series diverges (Step~3). Nothing on the real line
-announces the radius $1$; the complex analysis book of this series
+announces the radius $1$; \complexanbook{}
 explains it by the zeros $\pm i$ of $1+x^2$.
 \end{pitfall}
 
@@ -1002,10 +1111,19 @@ explains it by the zeros $\pm i$ of $1+x^2$.
 \label{elementary:sec:smooth}
 % =====================================================================
 
-A function is \emph{analytic} at $x_0$ if it equals the sum of a power series in
-$x-x_0$ on some interval around $x_0$; then the series is its Taylor series
-(\cref{function-series:thm:power-derivative}). $\exp$, $\sin$, $\cos$ and
-$\log(1+x)$ are
+\begin{definition}[Analytic at a point]
+\label{elementary:def:analytic}
+A function $f$, defined on an open interval containing $x_0$, is \emph{analytic}
+at $x_0$ if there are $r>0$ and real numbers $a_0,a_1,\dots$ such that
+$f(x)=\sum_{n=0}^\infty a_n(x-x_0)^n$ for all $x$ with $\abs{x-x_0}<r$.
+\end{definition}
+
+The series is then the Taylor series of $f$ at $x_0$:
+\cref{function-series:thm:power-derivative}, applied to $h\mapsto f(x_0+h)$,
+shows that $f$ is $C^\infty$ on $(x_0-r,x_0+r)$ and that
+$a_n=\frac{f^{(n)}(x_0)}{n!}$. For example $x\mapsto e^x$, $x\mapsto\sin x$,
+$x\mapsto\cos x$ and
+$x\mapsto\log(1+x)$ are
 analytic at $0$. Being $C^\infty$ is not enough.
 
 \begin{theorem}[A smooth, non-analytic function]
@@ -1017,6 +1135,7 @@ while
 $f(x)>0$ for $x\ne0$.
 \end{theorem}
 
+\Needspace{20\baselineskip}
 The reason is that $e^{-1/x^2}$ tends to $0$ as $x\to0$ faster than every
 power of $x$: with $t=\frac1{x^2}$, it is $e^{-t}$ with $t\to\infty$, and
 the exponential beats every power (\cref{elementary:prop:growth}). For
@@ -1024,7 +1143,7 @@ instance $f(0.1)=e^{-100}\approx3.7\cdot10^{-44}$, whereas
 $0.1^{20}=10^{-20}$. The graph is extremely flat near $0$
 (\cref{elementary:fig:smooth}).
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=10cm,height=5cm,xmin=-3,xmax=3,ymin=-0.05,ymax=1,
@@ -1032,7 +1151,7 @@ $0.1^{20}=10^{-20}$. The graph is extremely flat near $0$
   \addplot[very thick,blue!70!black,domain=-3:-0.05,samples=100] {exp(-1/x^2)};
   \addplot[very thick,blue!70!black,domain=0.05:3,samples=100] {exp(-1/x^2)};
   \addplot[very thick,blue!70!black,domain=-0.05:0.05] {0};
-  \addplot[dashed,red!70!black,domain=-3:3] {0};
+  \addplot[very thick,dashed,red!70!black,domain=-3:3] {0};
 \end{axis}
 \end{tikzpicture}
 \caption{The function $e^{-1/x^2}$ (blue) is extremely flat at $0$: all its
@@ -1095,12 +1214,12 @@ $(-r,r)$. But $f(x)=e^{-1/x^2}>0$ for $x\ne0$.
 
 
 \begin{keyidea}
-Analytic functions are rigid: their values near one point determine them
-everywhere on an interval of convergence
-(\cref{function-series:exr:uniqueness}).
+The sum of a power series is rigid: its values near $0$ determine the
+coefficients (\cref{function-series:exr:uniqueness}), hence the sum on the whole
+interval of convergence.
 $C^\infty$ functions are flexible: \cref{elementary:exr:bump} builds smooth
-functions that vanish on one interval and not on another. The complex
-analysis book of this series explains the rigidity: a power series is really
+functions that vanish on one interval and not on another. \complexanbook{}
+explains the rigidity: a power series is really
 a function of a complex variable.
 \end{keyidea}
 
@@ -1126,10 +1245,8 @@ $\delta>0$ if $a\in\R$, an interval $(M,\infty)$ if $a=\infty$, and
 $(-\infty,M)$ if $a=-\infty$. A property holds \emph{near $a$} if it holds
 for all $x\in A$, $x\ne a$, in some neighbourhood of $a$. Sequences are the
 case $A=\N$, $a=\infty$; one-sided versions ($x\to a^+$) are obtained by
-restricting the functions to $A\cap(a,\infty)$. Infinite limits at infinity
-are defined like the others: $f(x)\to\infty$ as $x\to\infty$ means that for
-every $M$ there is $X$ with $f(x)>M$ for all $x\in A$, $x>X$; and similarly
-for $-\infty$ and for $x\to-\infty$.
+restricting the functions to $A\cap(a,\infty)$. Infinite limits, also at
+infinity, are those of \cref{continuity:def:one-sided}.
 
 \begin{definition}[Comparison of functions]
 \label{elementary:def:landau}
@@ -1193,8 +1310,10 @@ differentiable at $0$ with $f(0)=0$ and $f'(0)\ne0$, then
 $f(x)\sim f'(0)\,x$.
 
 \emph{As $x\to\infty$.} $3x^2+x\sim3x^2$, since
-$\frac{3x^2+x}{3x^2}=1+\frac1{3x}\to1$: a polynomial is equivalent to its
-term of highest degree. And $x\sin x=O(x)$, since
+$\frac{3x^2+x}{3x^2}=1+\frac1{3x}\to1$. In general a non-zero polynomial is
+equivalent to its term of highest degree $cx^d$, $c\ne0$: the quotient is $1$
+plus a finite sum of terms $\frac{c_k}c x^{k-d}$ with $k<d$, which tend to $0$.
+And $x\sin x=O(x)$, since
 $\abs{x\sin x}\le\abs x$; but $x\sin x$ is not equivalent to $x$, because
 $\frac{x\sin x}x=\sin x$ has no limit as $x\to\infty$ (it is $0$ at
 $x=k\pi$ and $1$ at $x=\frac\pi2+2k\pi$). So $O$ does not imply $\sim$.
@@ -1233,21 +1352,23 @@ Each claim combines finitely many conditions ``near $a$''; the intersection
 of finitely many neighbourhoods of $a$ is a neighbourhood of $a$, so they
 hold simultaneously near $a$.
 
-(i) $\abs{f_1+f_2}\le\abs{f_1}+\abs{f_2}\le2\eps\abs g$, and $2\eps$ is
-arbitrary;
+(i) Given $\eps>0$, near $a$ both $\abs{f_1}$ and $\abs{f_2}$ are at most
+$\frac\eps2\abs g$, so
+$\abs{f_1+f_2}\le\abs{f_1}+\abs{f_2}\le\eps\abs g$;
 with $O$, $\abs{f_1+f_2}\le(C_1+C_2)\abs g$. The last claim is the case
 $\eps=1$.
 
 (ii) If $\abs f\le\eps\abs g$ and $\abs g\le C\abs h$, then
 $\abs f\le\eps C\abs h$;
-given $\eps'>0$, apply the first with $\eps=\frac{\eps'}{C+1}$, which gives
-$\abs f\le\frac{C}{C+1}\eps'\abs h\le\eps'\abs h$ near $a$. If instead
+given $\eta>0$, take $\eps=\frac\eta{C+1}$, which gives
+$\abs f\le\frac{C}{C+1}\eta\abs h\le\eta\abs h$ near $a$. If instead
 $\abs f\le C\abs g$ and $\abs g\le\eps\abs h$, then again
 $\abs f\le C\eps\abs h$, and the same choice of $\eps$ works. If
 $\abs f\le C_1\abs g$ and $\abs g\le C_2\abs h$, then
 $\abs f\le C_1C_2\abs h$.
 
-(iii) $\abs{f_1f_2}\le\eps\abs{g_1}\,C\abs{g_2}$, and $\eps C$ is arbitrary; the
+(iii) $\abs{f_1f_2}\le\eps\abs{g_1}\,C\abs{g_2}$; given $\eta>0$, the choice
+$\eps=\frac\eta{C+1}$ gives $\abs{f_1f_2}\le\eta\abs{g_1g_2}$ near $a$. The
 second claim is the same with $C_1C_2$.
 
 (iv) Reflexive: $f-f=0$. \emph{A bound.} If $f\sim g$, then
@@ -1374,8 +1495,9 @@ n$ (\cref{elementary:lem:quotient}). So $c_j=0$, a contradiction.
 \emph{Step 2: parity.} If $f(x)=\sum_ka_kx^k+o(x^n)$, then also $f(-x)=\sum_k
 (-1)^ka_kx^k+o(x^n)$, since $\abs{(-x)^n}=\abs{x^n}$. If $f$ is even,
 $f(-x)=f(x)$,
-and Step~1 gives $(-1)^ka_k=a_k$, so $a_k=0$ for odd $k$. The odd case is the
-same.
+and Step~1 gives $(-1)^ka_k=a_k$, so $a_k=0$ for odd $k$. If $f$ is odd,
+$f(-x)=-f(x)=\sum_k(-a_k)x^k+o(x^n)$, and Step~1 gives $(-1)^ka_k=-a_k$, so
+$a_k=0$ for even $k$.
 \end{proof}
 
 \begin{theorem}[Taylor--Young formula]
@@ -1448,8 +1570,8 @@ $f(x)=f(x_0)+o(1)$ says that $f$ is continuous at $x_0$, which is an
 assumption, not a conclusion, when $f$ is only defined near $x_0$.
 
 Taylor's theorem with Lagrange remainder (\cref{derivative:thm:taylor})
-needs $f^{(n+1)}$ on the whole interval and gives a bound on the error at
-every $x$; Taylor--Young needs only $f^{(n)}(x_0)$ and describes the error only
+needs $f^{(n+1)}$ on the whole interval and bounds the error at
+every $x$, as soon as a bound of $\abs{f^{(n+1)}}$ is known; Taylor--Young needs only $f^{(n)}(x_0)$ and describes the error only
 as $x\to x_0$. A third form expresses the error exactly, as an integral.
 
 \begin{theorem}[Taylor's formula with integral remainder]
@@ -1486,7 +1608,7 @@ and $u'=f^{(n+1)}$ is continuous:
 The bracket equals $\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n$, because it vanishes at
 $t=x$. Substituting in the formula of order $n-1$ gives the formula of
 order $n$. (For $x<x_0$, apply integration by parts on $[x,x_0]$ and change
-signs.)
+signs; for $x=x_0$ both sides are $f(x_0)$.)
 \end{proof}
 
 
@@ -1528,8 +1650,8 @@ For every $n\ge0$, as $x\to0$:
   \cos x&=\sum_{k=0}^n\frac{(-1)^kx^{2k}}{(2k)!}+o(x^{2n+1}), &
   \arctan x&=\sum_{k=0}^n\frac{(-1)^kx^{2k+1}}{2k+1}+o(x^{2n+2}),
 \end{align*}
-and, for every real $\alpha$, with
-$\binom\alpha k=\frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}$,
+and, for every real $\alpha$, with $\binom\alpha0=1$ and
+$\binom\alpha k=\frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}$ for $k\ge1$,
 \[
   (1+x)^\alpha=\sum_{k=0}^n\binom\alpha kx^k+o(x^n).
 \]
@@ -1556,7 +1678,8 @@ $f^{(k)}(x)=\alpha(\alpha-1)\cdots(\alpha-k+1)(1+x)^{\alpha-k}$ for every $k$,
 so
 $f$ is infinitely differentiable and $\frac{f^{(k)}(0)}{k!}=\binom\alpha k$. The
 Taylor--Young formula (\cref{elementary:thm:taylor-young}) gives the
-expansion.
+expansion for $n\ge1$. For $n=0$ it says that $f(x)\to1=f(0)$, which holds
+because $f$ is continuous.
 \end{proof}
 
 Written out to the orders most often needed, as $x\to0$:
@@ -1626,21 +1749,24 @@ is $o(x^n)$ by \cref{elementary:prop:landau-rules}(iii), and
 $PQ=T_n(PQ)+o(x^n)$.
 At $0$: $(f+g)(0)=P(0)+Q(0)$ and $(fg)(0)=P(0)Q(0)=T_n(PQ)(0)$.
 
-(ii) \emph{Step 1: $g^n=O(x^n)$.} For $n=0$ this is trivial. For $n\ge1$,
+(ii) \emph{Step 1: $g^n=O(x^n)$.} For $n=0$ both sides are $1$. For $n\ge1$,
 $Q=O(x)$ since $Q(0)=0$, and $o(x^n)=O(x)$, so $g=O(x)$ and $g^n=O(x^n)$
 (\cref{elementary:prop:landau-rules}(iii)). The function $g$ is continuous at
 $0$ with $g(0)=0$, so $g(x)$ lies in the domain of $f$ for $x$ near $0$.
-\emph{Step 2: the error of $f$.} Write $f(y)=P(y)+y^n\varepsilon(y)$, with
-$\varepsilon(y)=\frac{f(y)-P(y)}{y^n}$ for $y\ne0$ and $\varepsilon(0)=0$; this
+
+\emph{Step 2: the error of $f$.} Write $f(y)=P(y)+y^n\theta(y)$, with
+$\theta(y)=\frac{f(y)-P(y)}{y^n}$ for $y\ne0$ and $\theta(0)=0$; this
 holds at $y=0$ too, since $f(0)=a_0=P(0)$. Then
-$\varepsilon(y)\to0=\varepsilon(0)$
-as $y\to0$: $\varepsilon$ is continuous at $0$, and so is $g$, with $g(0)=0$;
-hence $\varepsilon\circ g$ is continuous at $0$
+$\theta(y)\to0=\theta(0)$
+as $y\to0$: $\theta$ is continuous at $0$, and so is $g$, with $g(0)=0$;
+hence $\theta\circ g$ is continuous at $0$
 (\cref{continuity:prop:operations})
-and $\varepsilon(g(x))\to0$ as $x\to0$. So
-$f(g(x))=P(g(x))+g(x)^n\varepsilon(g(x))$ with
-$g(x)^n\varepsilon(g(x))=O(x^n)\,o(1)
-=o(x^n)$. \emph{Step 3: the polynomial part.} For each $k$,
+and $\theta(g(x))\to0$ as $x\to0$. So
+$f(g(x))=P(g(x))+g(x)^n\theta(g(x))$ with
+$g(x)^n\theta(g(x))=O(x^n)\,o(1)
+=o(x^n)$.
+
+\emph{Step 3: the polynomial part.} For each $k$,
 $g^k-Q^k=(g-Q)(g^{k-1}+g^{k-2}Q+\dots+Q^{k-1})=o(x^n)\,O(1)=o(x^n)$, so
 $P(g(x))=P(Q(x))+o(x^n)=T_n(P\circ Q)(x)+o(x^n)$. At $0$:
 $f(g(0))=f(0)=P(0)=P(Q(0))=T_n(P\circ Q)(0)$.
@@ -1806,7 +1932,8 @@ French texts treat this material as a chapter of its own
 \begin{itemize}
   \item $e^x=\sum_{n=0}^\infty\frac{x^n}{n!}$ is
   the unique solution of $f'=f$, $f(0)=1$; hence
-        $e^{x+y}=e^xe^y$, positivity, monotonicity, convexity and $e^x\gg x^k$.
+        $e^{x+y}=e^xe^y$, positivity, monotonicity, convexity; and
+        $e^x\ge1+x$, $x^k=o(e^x)$ as $x\to\infty$.
   \item $\log$ is its inverse: $(\log x)'=\frac1x$, $\log x=\int_1^x\frac{\dd
   t}t$,
         $\log(1+x)=\sum_{n=1}^\infty\frac{(-1)^{n+1}x^n}n$ ($-1<x\le1$) and

@@ -6,7 +6,7 @@ $\int_1^x\frac{\dd t}t$, real powers $a^x=e^{x\log a}$, the hyperbolic functions
 $\cosh$ and $\sinh$. Sine and cosine are power series too, $\frac\pi2$ is the
 first positive zero of $\cos$, and $\arctan'=\frac1{1+x^2}$. $e^{-1/x^2}$ is
 smooth but not analytic. Near a point, functions are compared with $o$, $O$ and
-$\sim$; Taylor--Young gives the expansions of all these functions at $0$, which
+$\sim$; Taylor--Young gives the standard expansions at $0$, which
 compute limits, equivalents, and the nature of series and integrals.}
 
 \esssection{Exponential and logarithm}
@@ -22,7 +22,9 @@ $\infty$, and $E'=E$, $E(0)=1$, which determines $E$
 (\bk{derivative:prop:ode}). Moreover, for all $x,y\in\R$, $E(x+y)=E(x)E(y)$;
 $E>0$, $E(-x)= \frac1{E(x)}$, $E$ is strictly increasing and convex;
 $E(x)\to\infty$ as $x\to\infty$ and $E(x)\to0$ as $x\to-\infty$, so
-$E(\R)=(0,\infty)$; $E(1)=e$ and $E(q)=e^q$ for rational $q$. Finally
+$E(\R)=(0,\infty)$; $E(1)=e$ and $E(q)=e^q$ for rational $q$;
+$e^x\ge1+x$, with equality only at $x=0$
+(\bk{elementary:prop:exp-inequality}). Finally
 $\frac{x^k}{e^x}\to0$ as $x\to\infty$ for every $k\in\N$
 (\bk{elementary:prop:growth}).
 \end{essthm}
@@ -39,6 +41,8 @@ $\log\colon(0,\infty)\to\R$ is the inverse of $\exp$
 (\bk{elementary:def:log}). It is continuous, strictly increasing, concave,
 with $(\log x)'=\frac1x$; for $x,y>0$, $\log(xy)=\log x+\log y$,
 $\log\frac1x=-\log x$, $\log1=0$, $\log e=1$; $\log x=\int_1^x\frac{\dd t}t$;
+$\log x\to\infty$ as $x\to\infty$, $\log x\to-\infty$ as $x\to0^+$, and
+$\log(1+x)\le x$ for $x>-1$ (\bk{elementary:prop:log-limits});
 and for $-1<x\le1$, $\log(1+x)=\sum_{n=1}^\infty \frac{(-1)^{n+1}}nx^n$, so
 $1-\frac12+\frac13-\cdots=\log2$.
 \end{essthm}
@@ -99,7 +103,8 @@ circle (\bk{elementary:rem:circle}).
 \begin{essthm}[3]{The inverse tangent}{elementary:thm:arctan}
 $\tan=\frac\sin\cos$ is a strictly increasing bijection from
 $(-\frac\pi2,\frac\pi2)$ onto $\R$, with $\tan'=1+\tan^2$; its inverse has
-$\arctan'x=\frac1{1+x^2}$, and $\arctan x=
+$\arctan'x=\frac1{1+x^2}$ and tends to $\pm\frac\pi2$ as $x\to\pm\infty$;
+and $\arctan x=
 \sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{2n+1}$ for $\abs x\le1$, so
 $\frac\pi4=1-\frac13+\frac15-\cdots$.
 \end{essthm}
@@ -294,8 +299,8 @@ the first diverges and that of the second converges.
         $\frac12\log\frac{1+y}{1-y}$, and $\tanh x=2\sigma(2x)-1$ for the
         sigmoid $\sigma$ (\stars{2}).
   \item \exr{elementary:exr:taylor-exp}: $\abs{e^x-\sum_{k\le
-        n}\frac{x^k}{k!}}\le \frac{\abs x^{n+1}}{(n+1)!}e^{\abs x}$ from
-        $E'=E$ alone (\stars{2}).
+        n}\frac{x^k}{k!}}\le \frac{\abs x^{n+1}}{(n+1)!}e^{\abs x}$ from $E'=E$ and
+        $E(0)=1$ alone (\stars{2}).
   \item \exr{elementary:exr:sinc}: the improper integral of $\frac{\sin x}x$ on
         $[1,\infty)$ converges, that of $\frac{\abs{\sin x}}x$ diverges
         (\stars{3}).

@@ -75,7 +75,11 @@ $c=g(1)=\log f(1)=\log a$.
 % ---------------------------------------------------------------------
 \solution{elementary:exr:discontinuous-derivative}
 We use $\sin(\frac\pi2+2\pi n)=1$, $\sin(\frac{3\pi}2+2\pi n)=-1$, $\cos(2\pi n)=1$ and
-$\cos((2n+1)\pi)=-1$ (Theorem~\ref*{book-elementary:thm:pi}).
+$\cos((2n+1)\pi)=-1$ for integers $n$
+(Theorem~\ref*{book-elementary:thm:pi} and
+Proposition~\ref*{book-elementary:prop:signs}(i)).
+
+Below, $n\ge1$.
 
 (a) $\abs{g(x)}\le\abs x$, so $g$ is continuous at $0$; elsewhere it is a product and
 composition of continuous functions. The quotient $\frac{g(x)-g(0)}x=\sin\frac1x$ equals $1$
@@ -114,9 +118,19 @@ $\log2=-\log\frac12=\sum_{n=1}^\infty\frac1{n2^n}$.
 
 \emph{Speed.} The tail after $N$ terms is
 $\sum_{n=N+1}^\infty\frac1{n2^n}\le\frac1{N+1}\sum_{n=N+1}^\infty2^{-n}
-=\frac1{(N+1)2^N}$, below $10^{-6}$ for $N=16$. For
-the alternating series the error after $N$ terms is at most $\frac1{N+1}$ and in fact about $\frac1{2N}$,
-which needs of the order of a million terms. The new series is far better.
+=\frac1{(N+1)2^N}$, below $10^{-6}$ for $N=16$ ($17\cdot2^{16}=1\,114\,112$).
+
+For the alternating series let $r_N$ be the absolute value of the error after
+$N$ terms. Grouping the terms of the tail in pairs,
+\[
+  r_N=\sum_{j=0}^\infty\Bigl(\frac1{N+2j+1}-\frac1{N+2j+2}\Bigr)
+  =\sum_{j=0}^\infty\frac1{(N+2j+1)(N+2j+2)},
+\]
+which decreases when $N$ increases. The errors after $N$ and $N+1$ terms have
+opposite signs and differ by the term of index $N+1$, so
+$r_N+r_{N+1}=\frac1{N+1}$; since $r_N\ge r_{N+1}$, $r_N\ge\frac1{2(N+1)}$. So
+$r_N<10^{-6}$ requires $N+1>500\,000$: about half a million terms instead of
+$16$. The new series is far better.
 
 % ---------------------------------------------------------------------
 \solution{elementary:exr:bump}
@@ -240,7 +254,7 @@ limit.
 
 \emph{Divergence of the absolute integral.} For $k\ge1$, on $[k\pi,(k+1)\pi]$ we have $\frac1x\ge\frac1{(k+1)\pi}$ and
 $\int_{k\pi}^{(k+1)\pi}\abs{\sin x}\dd x\ge\bigl|\int_{k\pi}^{(k+1)\pi}\sin x\dd x\bigr|=\abs{\cos k\pi-\cos(k+1)\pi}=2$, because
-$\cos(x+\pi)=-\cos x$ and $\cos0=1$ give $\cos k\pi=(-1)^k$ (Theorem~\ref*{book-elementary:thm:pi}); so $\int_{k\pi}^{(k+1)\pi}\frac{\abs{\sin x}}x\dd x\ge\frac2{(k+1)\pi}$. Summing over $1\le k<N$,
+$\cos k\pi=(-1)^k$ (Proposition~\ref*{book-elementary:prop:signs}(i)); so $\int_{k\pi}^{(k+1)\pi}\frac{\abs{\sin x}}x\dd x\ge\frac2{(k+1)\pi}$. Summing over $1\le k<N$,
 $\int_\pi^{N\pi}\frac{\abs{\sin x}}x\dd x\ge\frac2\pi\sum_{k=2}^N\frac1k$, which tends to $\infty$.
 
 So, like $1-\frac12+\frac13-\cdots$, this improper integral converges only because positive and negative
@@ -330,11 +344,10 @@ converge by (b).
 
 % ---------------------------------------------------------------------
 \solution{elementary:exr:sine-iteration}
-(a) \emph{Step 1: $0<\sin x<x$.} By Step~2 of the proof of
-Theorem~\ref*{book-elementary:thm:pi}, $\cos>0$ on $[0,\frac\pi2)$. So $\sin$,
-whose derivative is $\cos$, is strictly increasing on $[0,\frac\pi2]$, and
-$\sin x>\sin0=0$ for $0<x\le\frac\pi2$. Then $\cos'=-\sin<0$ on $(0,\frac\pi2]$,
-so $\cos x<\cos0=1$ there. The function $h(x)=x-\sin x$ has $h(0)=0$ and
+(a) \emph{Step 1: $0<\sin x<x$.} By
+Proposition~\ref*{book-elementary:prop:signs}(iii), on $[0,\frac\pi2]$ $\sin$ is
+strictly increasing and $\cos$ is strictly decreasing. So
+$\sin x>\sin0=0$ and $\cos x<\cos0=1$ for $0<x\le\frac\pi2$. The function $h(x)=x-\sin x$ has $h(0)=0$ and
 $h'(x)=1-\cos x>0$ on $(0,\frac\pi2]$; by the mean value theorem,
 $h(x)=h'(c)x>0$ for $0<x\le\frac\pi2$, with $0<c<x$.
 
