@@ -32,7 +32,8 @@ $f(x_n)\le g(x_n)\le h(x_n)$; the outer sequences tend to $L$
 (Theorem~\ref*{book-sequences:thm:squeeze}). Apply the sequential criterion
 again.
 
-(b) \emph{At $0$.} $-\abs x\le xD(x)\le\abs x$, and both bounds tend to $0=f(0)$; by (a),
+(b) \emph{At $0$.} Since $0\le D(x)\le1$, $-\abs x\le xD(x)\le\abs x$, and both
+bounds tend to $0=f(0)$; by (a),
 $\lim_{x\to0}f(x)=f(0)$, so $f$ is continuous at $0$.
 
 \emph{At $c\ne0$.} Rationals $r_n\to c$ with $r_n\ne c$ give $f(r_n)=r_n\to c$, and irrationals
@@ -91,7 +92,9 @@ solution of Exercise~\ref*{book-sequences:exr:fixed-point}.
 \solution{continuity:exr:extension}
 (a) Let $(x_n)$ be Cauchy and $\eps>0$. Choose $\delta$ from uniform continuity and
 then $N$ with $\abs{x_m-x_n}<\delta$ for $m,n\ge N$; then $\abs{f(x_m)-f(x_n)}<\eps$. For $\frac1x$
-on $(0,1)$, $x_n=\frac1{n+1}$ is Cauchy but $f(x_n)=n+1$ is not.
+on $(0,1)$, the sequence of the $x_n=\frac1{n+1}$ is Cauchy (it converges to
+$0$),
+but that of the values $f(x_n)=n+1$ is not, since it is unbounded.
 
 (b) \emph{Step 1: limits along sequences.} If $x_n\to a$ with $x_n\in(a,b)$, then
 $(x_n)$ is Cauchy, so $(f(x_n))$ is Cauchy by (a), and converges.
@@ -128,8 +131,8 @@ intermediate value theorem gives $x\in(0,\frac12)$ with $g(x)=0$.
 
 % ---------------------------------------------------------------------
 \solution{continuity:exr:two-to-one}
-Suppose $f$ takes every value exactly twice, and let $x_1<x_2$ with
-$f(x_1)=f(x_2)=y_0$.
+Suppose $f$ takes every value exactly twice. Fix a value $y_0$, and let
+$x_1<x_2$ be the two points with $f(x_1)=f(x_2)=y_0$.
 
 \emph{Step 1: an interior extremum.} $f$ is not constant on $[x_1,x_2]$ (it would
 take $y_0$ infinitely often). Replacing $f$ by $-f$ if necessary, $f$ takes a value
@@ -156,7 +159,8 @@ on $[0,p]$ are global.
 
 \emph{Uniform continuity.} Let $\eps>0$. $f$ is uniformly continuous on $[0,2p]$;
 choose $\delta<p$ that works there. If $x<y$ with $y-x<\delta$, let $k=\floor{x/p}$,
-$x'=x-kp\in[0,p)$ and $y'=y-kp<x'+p<2p$. Then $\abs{x'-y'}<\delta$ and
+$x'=x-kp\in[0,p)$ and $y'=y-kp=x'+(y-x)$, so that $x'<y'<x'+p<2p$. Then
+$\abs{x'-y'}<\delta$ and
 $\abs{f(x)-f(y)}=\abs{f(x')-f(y')}<\eps$.
 
 % ---------------------------------------------------------------------

@@ -26,7 +26,8 @@ You will learn:
         discontinuity.
 \end{itemize}
 \prerequisites{\cref{ch:sequences} (limits of sequences,
-Bolzano--Weierstrass) and \cref{ch:topology} (open, closed, compact sets).}
+Bolzano--Weierstrass) and \cref{ch:topology} (open, closed, compact sets,
+intervals, and Baire's theorem for the last section).}
 \end{chapterintro}
 
 Throughout, $A\subseteq\R$ is the domain of the function $f\colon A\to\R$ under
@@ -41,9 +42,9 @@ discussion.
 
 \begin{definition}[Functional limit]
 \label{continuity:def:limit}
-Let $c$ be a limit point of $A$. We say $\lim_{x\to c}f(x)=L$ if for every
-$\eps>0$
-there is $\delta>0$ such that
+Let $c$ be a limit point of $A$ and $L\in\R$. We say that $f$ has the
+\emph{limit} $L$ at $c$, and write $\lim_{x\to c}f(x)=L$, or $f(x)\to L$ as
+$x\to c$, if for every $\eps>0$ there is $\delta>0$ such that
 \[
   \abs{f(x)-L}<\eps\qquad\text{for all }x\in A\text{ with }0<\abs{x-c}<\delta.
 \]
@@ -77,6 +78,12 @@ graph
 stays inside the horizontal band (except possibly at $x=c$ itself).}
 \label{continuity:fig:eps-delta}
 \end{figure}
+
+Some texts, among them many French ones, do not exclude $x=c$ in the
+definition. For $c\notin A$ this changes nothing. For $c\in A$ the point $x=c$
+is
+then tested too, so $\abs{f(c)-L}<\eps$ for every $\eps>0$, that is, $L=f(c)$:
+in those texts a limit at a point $c$ of the domain can only be $f(c)$.
 
 \begin{example}[An $\eps$--$\delta$ proof]
 \label{continuity:ex:square}
@@ -159,13 +166,13 @@ $L=L'$ (\cref{sequences:prop:unique}).
 \begin{corollary}[Limit laws; divergence criterion]
 \label{continuity:cor:algebra}
 Let $f,g\colon A\to\R$ and let $c$ be a limit point of $A$.
-If $\lim_{x\to c}f(x)=L$ and $\lim_{x\to c}g(x)=M$, then $f+g$, $fg$ and $\frac
-fg$ (if
-$M\ne0$) have limits $L+M$, $LM$ and $\frac LM$ at $c$. If there are two
-sequences
-$x_n,y_n\to c$ in $A\setminus\{c\}$ with $\lim f(x_n)\ne\lim f(y_n)$, then
-$\lim_{x\to c}f(x)$
-does not exist.
+If $\lim_{x\to c}f(x)=L$ and $\lim_{x\to c}g(x)=M$, then $f+g$ and $fg$ have the
+limits $L+M$ and $LM$ at $c$, and, if $M\ne0$, the function $\frac fg$, defined
+on $\{x\in A:g(x)\ne0\}$, has the limit $\frac LM$ at $c$.
+
+If there are two sequences $x_n\to c$ and $y_n\to c$ in $A\setminus\{c\}$ such
+that $(f(x_n))$ and $(f(y_n))$ converge to different limits, then $f$ has no
+limit at $c$.
 \end{corollary}
 
 \begin{proof}
@@ -208,23 +215,32 @@ at $0$: $\sgn\frac1n\to1$ and $\sgn(-\frac1n)\to-1$.
 
 \begin{definition}[One-sided limits and limits at infinity]
 \label{continuity:def:one-sided}
-Let $A_c^+=A\cap(c,\infty)$ and $A_c^-=A\cap(-\infty,c)$. If $c$ is a limit
+Let $A_c^+=A\cap(c,\infty)$ and $A_c^-=A\cap(-\infty,c)$, and let $L\in\R$.
+
+\emph{One-sided limits.} If $c$ is a limit
 point of $A_c^+$, then
 $\lim_{x\to c^+}f(x)=L$ means that the restriction of $f$ to $A_c^+$ has limit
 $L$ at $c$, that is, for every
 $\eps>0$ there is $\delta>0$ with $\abs{f(x)-L}<\eps$ for all $x\in A$ with
 $0<x-c<\delta$. Symmetrically, if $c$ is a
 limit point of $A_c^-$, $\lim_{x\to c^-}f(x)=L$ uses $A_c^-$ and $0<c-x<\delta$.
-If $A$ is not bounded above, we write
-$\lim_{x\to\infty}f(x)=L$ if for every $\eps>0$ there is $M$ with
-$\abs{f(x)-L}<\eps$ for all $x\in A$, $x>M$. If $c$ is a limit
-point of $A$, we write $\lim_{x\to c}f(x)=\infty$ if for every $M$ there is
+
+\emph{Limits at infinity.} If $A$ is not bounded above, we write
+$\lim_{x\to\infty}f(x)=L$ if for every $\eps>0$ there is $M\in\R$ with
+$\abs{f(x)-L}<\eps$ for all $x\in A$, $x>M$. If $A$ is not bounded below,
+$\lim_{x\to-\infty}f(x)=L$ means that for every $\eps>0$ there is $M\in\R$ with
+$\abs{f(x)-L}<\eps$ for all $x\in A$, $x<-M$.
+
+\emph{Infinite limits.} If $c$ is a limit
+point of $A$, we write $\lim_{x\to c}f(x)=\infty$ if for every $M\in\R$ there is
 $\delta>0$ with $f(x)>M$ for all $x\in A$ with
 $0<\abs{x-c}<\delta$. The one-sided infinite limits
-$\lim_{x\to c^\pm}f(x)=\infty$ are defined by restriction to $A_c^\pm$;
-$\lim f=-\infty$ means $\lim(-f)=\infty$; and, if $A$ is not bounded below,
-$\lim_{x\to-\infty}f(x)=L$ means that for every $\eps>0$ there is $M$ with
-$\abs{f(x)-L}<\eps$ for all $x\in A$, $x<-M$.
+$\lim_{x\to c^\pm}f(x)=\infty$ are defined by restriction to $A_c^\pm$. If $A$
+is not bounded above, $\lim_{x\to\infty}f(x)=\infty$ means that for every
+$M\in\R$ there is $x_0\in\R$ with $f(x)>M$ for all $x\in A$, $x>x_0$; if $A$ is
+not bounded below, $\lim_{x\to-\infty}f(x)=\infty$ means the same for all
+$x\in A$, $x<x_0$. In all these cases, $\lim f(x)=-\infty$ means
+$\lim(-f(x))=\infty$.
 \end{definition}
 
 For example, the sign function of \cref{continuity:ex:sign} has no limit at
@@ -233,7 +249,8 @@ $\lim_{x\to0^+}\sgn x=1$, and $\sgn x=-1$ for all $x<0$, so
 $\lim_{x\to0^-}\sgn x=-1$. For $f(x)=\frac1x$ on $(0,\infty)$:
 $\lim_{x\to\infty}\frac1x=0$, because for $\eps>0$ and $x>M=\frac1\eps$ we have
 $\abs{\frac1x-0}=\frac1x<\eps$; and $\lim_{x\to0^+}\frac1x=\infty$, because for
-$M>0$ and $0<x<\delta=\frac1M$ we have $\frac1x>M$.
+$M>0$ and $0<x<\delta=\frac1M$ we have $\frac1x>M$ (for $M\le0$ any $\delta$
+works, as $\frac1x>0$).
 
 Since a one-sided limit is the limit of a restriction,
 \cref{continuity:thm:sequential} applies to it:
@@ -249,8 +266,9 @@ in $A_c^+$ with $x_n\to c$.
   \item If $c$ is a limit point of $A$, $\lim_{x\to c}f(x)=\infty$ if and only
         if $f(x_n)\to\infty$ for every sequence $(x_n)$ in $A\setminus\{c\}$
         with $x_n\to c$.
-  \item Limits at $\pm\infty$ are unique, and the rules for sums, products
-        and quotients of \cref{continuity:cor:algebra} hold for them.
+  \item A limit $L\in\R$ at $\infty$ or at $-\infty$ is unique, and the rules
+        for sums, products
+        and quotients of \cref{continuity:cor:algebra} hold for such limits.
 \end{enumerate}
 \end{proposition}
 
@@ -271,10 +289,23 @@ $x_n\to c$ and $f(x_n)\not\to\infty$.
 (iii) As $A$ is not bounded above, there is a sequence in $A$ with
 $x_n\to\infty$ (choose $x_n\in A$ with $x_n>n$). By (i), two limits $L$, $L'$
 at $\infty$ are both limits of $(f(x_n))$, hence equal
-(\cref{sequences:prop:unique}); and the rules follow from (i) and the
-algebraic limit theorem (\cref{sequences:thm:algebra}), as in
-\cref{continuity:cor:algebra}. The case $-\infty$ is the same with
-$x_n<-n$.
+(\cref{sequences:prop:unique}).
+
+Let $f(x)\to L$ and $g(x)\to M$ as $x\to\infty$. For every sequence $(x_n)$ in
+$A$ with $x_n\to\infty$, (i) gives $f(x_n)\to L$ and $g(x_n)\to M$, so
+$f(x_n)+g(x_n)\to L+M$ and $f(x_n)g(x_n)\to LM$
+(\cref{sequences:thm:algebra}); hence, by (i) again, $f+g$ and $fg$ have the
+limits $L+M$ and $LM$ at $\infty$.
+
+If $M\ne0$, there is $x_0$ with $\abs{g(x)-M}<\abs M$, hence $g(x)\ne0$, for
+all $x\in A$, $x>x_0$. So the domain of $\frac fg$ is not bounded above, and
+for every sequence $(x_n)$ in this domain with $x_n\to\infty$,
+$\frac{f(x_n)}{g(x_n)}\to\frac LM$ (\cref{sequences:thm:algebra}); hence, by
+(i), $\frac fg$ has the limit $\frac LM$ at $\infty$.
+
+For the limits at $-\infty$, apply these results to $x\mapsto f(-x)$ and
+$x\mapsto g(-x)$ on $\{-x:x\in A\}$: by the definition, $f$ has the limit $L$ at
+$-\infty$ if and only if $x\mapsto f(-x)$ has the limit $L$ at $\infty$.
 \end{proof}
 
 \begin{lemma}[Two sides make a limit]
@@ -309,7 +340,7 @@ point of $A$.
 \end{definition}
 
 \begin{intuition}
-Compare with \cref{continuity:def:limit}. Three things change. The point $c$
+Compare with \cref{continuity:def:limit}. Four things change. The point $c$
 must now belong to $A$, since $f(c)$ appears. The limit $L$ is replaced by
 the value $f(c)$. And the condition $0<\abs{x-c}$ has gone: $x=c$ is allowed,
 harmlessly, since $\abs{f(c)-f(c)}=0<\eps$. Finally $c$ is not required to be
@@ -360,18 +391,33 @@ $x\in A$ with $\abs{x-c}<\delta$. The only additional point is $x=c$, for
 which $\abs{f(c)-f(c)}=0<\eps$ always holds. So (i) and (iii) are equivalent.
 \end{proof}
 
-One consequence of continuity is used again and again: \emph{a strict
-inequality at $c$ persists near $c$}. If $f$ is continuous at $c$ and
-$f(c)>L$, apply the definition with $\eps=f(c)-L>0$: there is $\delta>0$ such
-that, for all $x\in A$ with $\abs{x-c}<\delta$,
+Continuity passes to restrictions: if $f\colon A\to\R$ is continuous at $c$ and
+$c\in B\subseteq A$, then the restriction of $f$ to $B$ is continuous at $c$,
+with the same $\delta$ for each $\eps$.
+
+One consequence of continuity is used again and again: a strict inequality at
+$c$ persists near $c$.
+
+\begin{proposition}[Strict inequalities persist]
+\label{continuity:prop:local-sign}
+Let $f\colon A\to\R$ be continuous at $c\in A$, and let $L\in\R$. If $f(c)>L$,
+there is $\delta>0$ such that
 \begin{equation}
 \label{continuity:eq:local-sign}
-  f(x)>f(c)-\eps=L.
+  f(x)>L\qquad\text{for all }x\in A\text{ with }\abs{x-c}<\delta.
 \end{equation}
-In the same way, if $f(c)<L$, then $f(x)<L$ for all $x\in A$ close enough to
-$c$ (take $\eps=L-f(c)$). In particular, with $L=0$: a continuous function
-that is non-zero at $c$ keeps the sign of $f(c)$ on some
-$\ball c\delta\cap A$.
+If $f(c)<L$, there is $\delta>0$ such that $f(x)<L$ for all $x\in A$ with
+$\abs{x-c}<\delta$. In particular ($L=0$), if $f(c)\ne0$, then $f$ keeps the
+sign of $f(c)$ on some $\ball c\delta\cap A$.
+\end{proposition}
+
+\begin{proof}
+Let $f(c)>L$. Apply \cref{continuity:def:continuous} with $\eps=f(c)-L>0$:
+there is $\delta>0$ such that $\abs{f(x)-f(c)}<\eps$, hence
+$f(x)>f(c)-\eps=L$, for all $x\in A$ with $\abs{x-c}<\delta$. If $f(c)<L$, take
+$\eps=L-f(c)>0$: then $f(x)<f(c)+\eps=L$ for all $x\in A$ with
+$\abs{x-c}<\delta$.
+\end{proof}
 
 \begin{proposition}[Operations preserve continuity]
 \label{continuity:prop:operations}
@@ -405,6 +451,30 @@ in the domain of $g$, and $g$ is continuous at $f(c)$; so
 $g(y_n)\to g(f(c))$. That is, $(g\circ f)(x_n)\to(g\circ f)(c)$, and
 $g\circ f$ is continuous at $c$.
 \end{proof}
+
+For limits, the rule for compositions needs the continuity of the outer
+function.
+
+\begin{proposition}[Limit of a composition]
+\label{continuity:prop:limit-composition}
+Let $c$ be a limit point of $A$, let $f\colon A\to\R$ with
+$\lim_{x\to c}f(x)=L$, and let $g\colon B\to\R$ with $f(A)\subseteq B$ be
+continuous at the point $L\in B$. Then $\lim_{x\to c}g(f(x))=g(L)$.
+\end{proposition}
+
+\begin{proof}
+Let $(x_n)$ be a sequence in $A\setminus\{c\}$ with $x_n\to c$. By
+\cref{continuity:thm:sequential}, $f(x_n)\to L$. The points $f(x_n)$ lie in $B$,
+and $g$ is continuous at $L$; so $g(f(x_n))\to g(L)$
+(\cref{continuity:thm:characterisations}(ii)). This holds for every such
+sequence; therefore, by \cref{continuity:thm:sequential},
+$\lim_{x\to c}g(f(x))=g(L)$.
+\end{proof}
+
+It is not enough that $g$ has a limit at $L$. Let $f(x)=0$ for all $x\in\R$, and
+let $g(0)=1$ and $g(y)=0$ for $y\ne0$. Then $\lim_{x\to0}f(x)=0$ and
+$\lim_{y\to0}g(y)=0$, but $g(f(x))=g(0)=1$ for all $x$, so
+$\lim_{x\to0}g(f(x))=1$.
 
 \begin{example}[Continuous functions]
 \label{continuity:ex:continuous}
@@ -443,6 +513,7 @@ $s_n\to c$, while $D(r_n)=1\to1$ and $D(s_n)=0\to0$. The two limits differ,
 so they cannot both be $D(c)$: by
 \cref{continuity:thm:characterisations}(ii), $D$ is not continuous at $c$.
 
+\begin{keeptogether}
 (ii) Thomae's function is $t(x)=\frac1q$ if $x=\frac pq$ in lowest terms with
 $q\ge1$, and $t(x)=0$ if $x$ is irrational (\cref{continuity:fig:thomae}). For
 example $t(\frac12)=\frac12$, $t(\frac34)=\frac14$, $t(3)=t(\frac31)=1$ and
@@ -451,17 +522,21 @@ $t(\sqrt2)=0$.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=11cm,height=4.6cm,xmin=-0.02,xmax=1.02,ymin=0,ymax=1.08,
+\begin{axis}[width=11cm,height=4.1cm,xmin=-0.02,xmax=1.02,ymin=0,ymax=1.08,
   axis lines=left,xtick={0,0.5,1},ytick={0.5,1},xlabel={$x$}]
   \addplot[only marks,mark=*,mark size=0.9pt,blue!70!black] table
   {figures/continuity-thomae.dat};
 \end{axis}
 \end{tikzpicture}
 \caption{Thomae's function on $[0,1]$ (rationals with denominator up to $25$).
-Near any irrational the dots are low; near a rational $\frac pq$ the value
-$\frac1q$ stands above points where the function is $0$.}
+The values $0$ at the
+irrational points are not drawn. The closer to a given irrational point, the
+lower
+the dots; at a rational point $\frac pq$ the value is $\frac1q$, while $t=0$ at
+irrational points as close as one likes.}
 \label{continuity:fig:thomae}
 \end{figure}
+\end{keeptogether}
 
 It is discontinuous at every rational $r$: take irrationals $x_n\to r$ (as
 in (i)); then $t(x_n)=0\to0$, whereas $t(r)>0$.
@@ -472,8 +547,7 @@ It is continuous at every irrational $c$. Let $\eps>0$.
 $\frac pq$ in $(c-1,c+1)$ with denominator $1\le q\le\frac1\eps$. For a given
 $q$, the condition $c-1<\frac pq<c+1$ means $q(c-1)<p<q(c+1)$, and an
 interval of length $2q$ contains at most $2q+1$ integers $p$. There are at
-most $\frac1\eps$ possible values of $q$. So $F$ is finite
-(\cref{continuity:fig:thomae-continuity}).
+most $\frac1\eps$ possible values of $q$. So $F$ is finite.
 
 \emph{Step 2: choose $\delta$.} No point of $F$ equals $c$, because $c$ is
 irrational. Let $\delta>0$ be smaller than $1$ and smaller than the distance
@@ -487,6 +561,10 @@ every point of $F$; so $q>\frac1\eps$ and $t(x)=\frac1q<\eps$. In both cases
 \[
   \abs{t(x)-t(c)}=\abs{t(x)-0}=t(x)<\eps.
 \]
+
+\begin{keeptogether}
+\Cref{continuity:fig:thomae-continuity} shows the three steps for
+$c=\frac1{\sqrt2}$ and $\eps=0.18$.
 
 \begin{figure}[H]
 \centering
@@ -526,14 +604,15 @@ every point of $F$; so $q>\frac1\eps$ and $t(x)=\frac1q<\eps$. In both cases
 \caption{Thomae's function near the irrational point
 $c=\frac1{\sqrt2}\approx\figval{continuity}{c}$, with $\eps=0.18$
 (rationals with $q\le40$). Step~1: finitely many points lie on or above the
-dashed line $y=\eps$ (red: $\frac35,\frac23,\frac34,\frac45$, with
-$q\le5<\frac1\eps$). Step~2: $\delta=0.038$ is smaller than the distance
+dashed line $y=\eps$; in the part of $(c-1,c+1)$ that is drawn they are the
+red ones, above $\frac35,\frac23,\frac34,\frac45$, with $q\le5<\frac1\eps$.
+Step~2: $\delta=0.038$ is smaller than the distance
 $\figval{continuity}{dist}$ from $c$ to the nearest of them, $\frac23$.
 Step~3: inside the green band every value is $0$ or a blue point below
 $\eps$.}
 \label{continuity:fig:thomae-continuity}
 \end{figure}
-
+\end{keeptogether}
 \end{example}
 
 % =====================================================================
@@ -579,7 +658,11 @@ because $f(K)$ is closed: $m=f(x_*)$ for some $x_*\in K$, and
 $f(x_*)\le f(x)$ for all $x\in K$.
 \end{proof}
 
-\begin{figure}[ht]
+\needspace{17\baselineskip}
+\Cref{continuity:fig:evt} shows the two points $x_*$ and $x^*$ for a function on
+an interval $K=[a,b]$.
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=10.5cm,height=6cm,xmin=0,xmax=4.4,ymin=-1.2,ymax=1.6,
@@ -641,21 +724,31 @@ The difference with continuity is the order of the quantifiers. Written out,
 In the first line $\delta$ is chosen after the point $c$ and may depend on
 it; in the second, one $\delta$ must serve for all points at once: it depends
 on $\eps$ only. So a uniformly continuous function is continuous (fix $y=c$).
-The negation of the second line is the form used to disprove uniform
-continuity: $f$ is \emph{not} uniformly continuous if and only if
+The negation of the second line, written with sequences, is the form used to
+disprove uniform continuity.
+
+\begin{proposition}[Failure of uniform continuity]
+\label{continuity:prop:not-uniform}
+A function $f\colon A\to\R$ is \emph{not} uniformly continuous if and only if
 \begin{equation}
 \label{continuity:eq:not-uniform}
   \text{there are $\eps_0>0$ and $x_n,y_n\in A$ with $\abs{x_n-y_n}\to0$ and
   $\abs{f(x_n)-f(y_n)}\ge\eps_0$ for all $n$.}
 \end{equation}
-Indeed, if $f$ is not uniformly continuous, some $\eps_0>0$ admits no
+In that case $x_n$ and $y_n$ can be chosen with $\abs{x_n-y_n}<\frac1n$ for all
+$n$.
+\end{proposition}
+
+\begin{proof}
+If $f$ is not uniformly continuous, some $\eps_0>0$ admits no
 $\delta$; taking $\delta=\frac1n$ gives $x_n,y_n\in A$ with
 $\abs{x_n-y_n}<\frac1n$ and $\abs{f(x_n)-f(y_n)}\ge\eps_0$. Conversely, if
 such sequences exist, then for every $\delta>0$ there is $n$ with
 $\abs{x_n-y_n}<\delta$ and $\abs{f(x_n)-f(y_n)}\ge\eps_0$, so no $\delta$
 works for $\eps=\eps_0$.
+\end{proof}
 
-\needspace{21\baselineskip}
+\needspace{19\baselineskip}
 \begin{example}[Not uniformly continuous]
 \label{continuity:ex:not-uniform}
 (i) $f(x)=\frac1x$ on $(0,1)$. Take $x_n=\frac1{n+1}$ and $y_n=\frac1{n+2}$.
@@ -664,6 +757,8 @@ Then
   \abs{x_n-y_n}&=\frac1{n+1}-\frac1{n+2}=\frac1{(n+1)(n+2)}\to0,\\
   \abs{f(x_n)-f(y_n)}&=\abs{(n+1)-(n+2)}=1.
 \end{align*}
+
+\begin{keeptogether}
 By \eqref{continuity:eq:not-uniform} with $\eps_0=1$, $f$ is not uniformly
 continuous (\cref{continuity:fig:uniform}), although it is continuous on
 $(0,1)$ (\cref{continuity:ex:continuous}(i)).
@@ -695,6 +790,7 @@ it shrinks to $0$ as $c$ approaches $0$, so $\frac1x$ is continuous but not
 uniformly continuous on $(0,1)$.}
 \label{continuity:fig:uniform}
 \end{figure}
+\end{keeptogether}
 
 (ii) $f(x)=x^2$ on $\R$. Take $x_n=n+\frac1n$ and $y_n=n$. Then
 $\abs{x_n-y_n}=\frac1n\to0$, but
@@ -714,8 +810,8 @@ A continuous function on a compact set is uniformly continuous.
 
 \begin{proof}
 \emph{Step 1: negate.} Suppose $f\colon K\to\R$ is continuous but not
-uniformly continuous. By \eqref{continuity:eq:not-uniform} (in the form
-obtained in its proof), there are $\eps_0>0$ and, for every $n$, points
+uniformly continuous. By \cref{continuity:prop:not-uniform}, there are
+$\eps_0>0$ and, for every $n$, points
 $x_n,y_n\in K$ with $\abs{x_n-y_n}<\frac1n$ and
 $\abs{f(x_n)-f(y_n)}\ge\eps_0$.
 
@@ -739,26 +835,38 @@ domain; for $x^2$ on $\R$ they have no convergent subsequence at all.
 
 \begin{definition}[Lipschitz function]
 \label{continuity:def:lipschitz}
-$f$ is \emph{Lipschitz} with constant $M\ge0$ if
+A function $f\colon A\to\R$ is \emph{Lipschitz} with constant $M\ge0$ if
 $\abs{f(x)-f(y)}\le M\abs{x-y}$ for all $x,y\in A$.
 \end{definition}
 
-A Lipschitz function is uniformly continuous: given $\eps>0$, the choice
-$\delta=\frac\eps{M+1}$ works, since $\abs{x-y}<\delta$ gives
-$\abs{f(x)-f(y)}\le M\abs{x-y}\le\frac{M\eps}{M+1}<\eps$. (We divide by $M+1$
-rather than $M$ because $M$ may be $0$.) For example $\abs x$ is Lipschitz
-with constant $1$ on $\R$ (\cref{continuity:ex:continuous}(ii)), and $x^2$ is
+\begin{proposition}[Lipschitz functions are uniformly continuous]
+\label{continuity:prop:lipschitz}
+If $f\colon A\to\R$ is Lipschitz with constant $M$, then $f$ is uniformly
+continuous.
+\end{proposition}
+
+\begin{proof}
+Given $\eps>0$, let $\delta=\frac\eps{M+1}$. (We divide by $M+1$
+rather than $M$ because $M$ may be $0$.) If $x,y\in A$ and
+$\abs{x-y}<\delta$, then
+$\abs{f(x)-f(y)}\le M\abs{x-y}\le\frac{M\eps}{M+1}<\eps$.
+\end{proof}
+
+For example $x\mapsto\abs x$ is Lipschitz
+with constant $1$ on $\R$ (\cref{continuity:ex:continuous}(ii)), and
+$x\mapsto x^2$ is
 Lipschitz with constant $2R$ on $[-R,R]$, because
-$\abs{x^2-y^2}=\abs{x+y}\abs{x-y}\le2R\abs{x-y}$ there; but $x^2$ is not
+$\abs{x^2-y^2}=\abs{x+y}\abs{x-y}\le2R\abs{x-y}$ there; but $x\mapsto x^2$ is
+not
 Lipschitz on $\R$, since it is not even uniformly continuous
 (\cref{continuity:ex:not-uniform}(ii)).
 
 The converse fails: $\sqrt x$ on $[0,1]$ is uniformly continuous (by
 \cref{continuity:thm:uniform}) but not Lipschitz. Indeed, if
-$\abs{\sqrt x-\sqrt y}\le M\abs{x-y}$ held on $[0,1]$ for some $M>0$, then
+$\abs{\sqrt x-\sqrt y}\le M\abs{x-y}$ held on $[0,1]$ for some $M\ge0$, then
 $y=0$ would give $\sqrt x\le Mx$, that is, $\frac1{\sqrt x}\le M$, for all
 $x\in(0,1]$; this is false for $x=\frac1{4M^2+1}$, where
-$\frac1{\sqrt x}=\sqrt{4M^2+1}>2M>M$. So there are three levels,
+$\frac1{\sqrt x}=\sqrt{4M^2+1}>2M\ge M$. So there are three levels,
 \[
   \text{Lipschitz}\implies\text{uniformly continuous}\implies
   \text{continuous},
@@ -767,16 +875,18 @@ and neither implication can be reversed: $\sqrt x$ on $[0,1]$ separates the
 first two, $\frac1x$ on $(0,1)$ the last two.
 
 \begin{mlthread}[Lipschitz constants in machine learning]
-The Lipschitz constant of a network bounds how much its output can change
-when the input is perturbed: if $\abs{f(x)-f(y)}\le M\abs{x-y}$, a perturbation
-of
-size $\eta$ changes the prediction by at most $M\eta$. This is the quantity
+A Lipschitz constant $M$ of a network $f$ bounds how much its output can change
+when the input is perturbed: if $\abs{f(x)-f(y)}\le M\abs{x-y}$ (with norms
+instead of absolute values when $x$ and $f(x)$ are vectors), a perturbation of
+size $\eta$ changes the prediction by at most $M\eta$. Such constants are
 controlled in certified robustness against adversarial examples, by spectral
 normalisation of weight matrices, and in Wasserstein GANs, whose critic must
-be $1$-Lipschitz. The activation $\mathrm{ReLU}(x)=\max(x,0)$ is $1$-Lipschitz,
-and compositions multiply Lipschitz constants
-(\cref{continuity:exr:lipschitz}), which is why bounding each layer bounds
-the whole network.
+be $1$-Lipschitz.
+
+The activation $\mathrm{ReLU}(x)=\max(x,0)$ is Lipschitz with constant $1$. If
+$M$ and $M'$ are Lipschitz constants of $f$ and $g$, then $MM'$ is one of
+$g\circ f$ (\cref{continuity:exr:lipschitz}): the product of constants of the
+layers is a constant of the whole network, often much larger than necessary.
 \end{mlthread}
 
 \needspace{19\baselineskip}
@@ -792,10 +902,13 @@ and
 $f(b)$. Then $f(c)=L$ for some $c\in(a,b)$.
 \end{theorem}
 
+\Cref{continuity:fig:ivt} shows a case with several such points, and the one
+that the proof below finds.
+
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=10cm,height=5.3cm,xmin=0,xmax=4.3,ymin=-0.3,ymax=3.2,
+\begin{axis}[width=10cm,height=4.6cm,xmin=0,xmax=4.3,ymin=-0.3,ymax=3.2,
   axis lines=left,xtick={0.5,4},xticklabels={$a$,$b$},
   ytick={0.4,1.5,\figval{continuity}{fb}},yticklabels={$f(a)$,$L$,$f(b)$}]
   \addplot[thick,blue!70!black,domain=0.5:4,samples=150]
@@ -821,14 +934,14 @@ contains $a$ and is bounded above by $b$; let $c=\sup S$. Then
 $a\le c\le b$.
 
 \emph{Step 2: $f(c)<L$ is impossible.} Suppose $f(c)<L$. Then $c\ne b$
-(because $f(b)>L$), so $c<b$. By \eqref{continuity:eq:local-sign} (a strict
+(because $f(b)>L$), so $c<b$. By \cref{continuity:prop:local-sign} (a strict
 inequality persists near $c$) there is $\delta>0$ with $f(x)<L$ for all
 $x\in[a,b]$ with $\abs{x-c}<\delta$. Choose $x$ with
 $c<x<\min(c+\delta,b)$. Then $x\in[a,b]$ and $f(x)<L$, so $x\in S$; but
 $x>c=\sup S$: a contradiction.
 
 \emph{Step 3: $f(c)>L$ is impossible.} Suppose $f(c)>L$. Then $c\ne a$
-(because $f(a)<L$), so $c>a$. By \eqref{continuity:eq:local-sign} there is
+(because $f(a)<L$), so $c>a$. By \cref{continuity:prop:local-sign} there is
 $\delta>0$ with $f(x)>L$ for all $x\in[a,b]$ with $\abs{x-c}<\delta$. So no
 point of $S$ lies in $(c-\delta,c]$. Every point of $S$ is $\le c$; hence
 every point of $S$ is $\le c-\delta$. Thus $c-\delta$ is an upper bound of
@@ -863,8 +976,9 @@ intervals to closed bounded intervals.
 \end{corollary}
 
 \begin{proof}
-Let $f$ be continuous on an interval $I$. To show that $f(I)$ is an interval,
-let $y_1<L<y_2$ with $y_1,y_2\in f(I)$; we must show $L\in f(I)$. Write
+Let $f$ be continuous on an interval $I$. By \cref{topology:lem:order-convex},
+$f(I)$ is an interval if it contains every point between two of its points.
+So let $y_1<L<y_2$ with $y_1,y_2\in f(I)$; we must show $L\in f(I)$. Write
 $y_1=f(x_1)$ and $y_2=f(x_2)$ with $x_1,x_2\in I$. Then $x_1\ne x_2$, and the
 closed interval with ends $x_1$ and $x_2$ is contained in $I$, because $I$
 is an interval. The function $f$ is continuous on it and $L$ lies strictly
@@ -888,15 +1002,17 @@ $x\mapsto\frac1x$ maps $[1,\infty)$ onto $(0,1]$.
 
 \begin{example}[Roots and fixed points]
 \label{continuity:ex:roots}
-(i) Every polynomial of odd degree has a real root: if
-$p(x)=x^n+a_{n-1}x^{n-1}+\dots+a_0$ with $n$ odd, then for $x\ne0$,
+(i) Every polynomial of odd degree $n$ has a real root. Dividing by the leading
+coefficient does not change the roots, so let
+$p(x)=x^n+a_{n-1}x^{n-1}+\dots+a_0$. For $x\ne0$,
 $p(x)=x^n(1+r(x))$ with $r(x)=\frac{a_{n-1}}x+\dots+\frac{a_0}{x^n}$. For
 $\abs x\ge1$, $\abs{r(x)}\le\frac{S}{\abs x}$ with
 $S=\abs{a_{n-1}}+\dots+\abs{a_0}$, since $\abs x^k\ge\abs x$ for $k\ge1$; so
 for $\abs x>\max(1,2S)$, $\abs{r(x)}<\frac12$ and $1+r(x)>0$. There $p(x)$
 has the sign of $x^n$, which is that of $x$ as $n$ is odd: $p(x)<0$ for
-$x<-\max(1,2S)$ and $p(x)>0$ for $x>\max(1,2S)$, and $p$ has a root in
-between.
+$x<-\max(1,2S)$ and $p(x)>0$ for $x>\max(1,2S)$. With $R=1+\max(1,2S)$,
+$p(-R)<0<p(R)$, and $p$ is continuous on $[-R,R]$; therefore, by
+\cref{continuity:thm:ivt}, $p(c)=0$ for some $c\in(-R,R)$.
 
 (ii) A continuous $f\colon[0,1]\to[0,1]$ has a fixed point, that is, a point
 $x$ with $f(x)=x$. Let $g(x)=f(x)-x$, a continuous function on $[0,1]$. Since
@@ -922,8 +1038,9 @@ the inequalities reversed, and
 
 \begin{proposition}[One-sided limits of monotone functions]
 \label{continuity:prop:monotone-limits}
-Let $f$ be increasing on an interval $I$ and $c\in I$. If $c$ is not the left
-endpoint of $I$, then
+Let $f$ be increasing on an interval $I$ and $c\in I$. (In a supremum or an
+infimum below, $x$ runs over the points of $I$ that satisfy the condition.) If
+$c$ is not the left endpoint of $I$, then
 $f(c^-)=\lim_{x\to c^-}f(x)=\sup_{x<c}f(x)$ exists and $f(c^-)\le f(c)$; if $c$
 is not the right endpoint, then
 $f(c^+)=\lim_{x\to c^+}f(x)=\inf_{x>c}f(x)$ exists and $f(c)\le f(c^+)$. The
@@ -931,6 +1048,11 @@ function $f$ is continuous at $c$ if
 and only if each of these one-sided limits that exists equals $f(c)$. At an
 interior point this means
 $f(c^-)=f(c^+)$.
+
+If $f$ is decreasing on $I$, apply this to $-f$: the one-sided limits exist,
+$f(c^-)=\inf_{x<c}f(x)\ge f(c)$ if $c$ is not the left endpoint,
+$f(c)\ge f(c^+)=\sup_{x>c}f(x)$ if $c$ is not the right endpoint, and the
+criterion of continuity is the same.
 \end{proposition}
 
 \begin{proof}
@@ -965,7 +1087,12 @@ inequalities $f(c^-)\le f(c)\le f(c^+)$ show that both equal $f(c)$ if and only
 if $f(c^-)=f(c^+)$.
 \end{proof}
 
-\begin{figure}[ht]
+\needspace{17\baselineskip}
+So an increasing function is discontinuous at an interior point $c$ of $I$
+exactly when $f(c^-)<f(c^+)$: the function jumps at $c$
+(\cref{continuity:fig:jump}).
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=10cm,height=6cm,xmin=0,xmax=4,ymin=0,ymax=3.4,
@@ -984,8 +1111,8 @@ if $f(c^-)=f(c^+)$.
 \end{axis}
 \end{tikzpicture}
 \caption{An increasing function can only jump: at a discontinuity $c$ the
-one-sided limits exist and $f(c^-)\le f(c)\le f(c^+)$, with a gap
-$(f(c^-),f(c^+))$ that the function skips.}
+one-sided limits exist and $f(c^-)\le f(c)\le f(c^+)$. In the gap
+$(f(c^-),f(c^+))$ the function has at most one value, namely $f(c)$.}
 \label{continuity:fig:jump}
 \end{figure}
 
@@ -994,16 +1121,17 @@ $\pm\infty$, the same argument gives a limit in $\R$ or an infinite limit.
 
 \begin{proposition}[Monotone functions at the ends of an interval]
 \label{continuity:prop:monotone-ends}
-Let $f$ be increasing on an interval $I$.
+Let $f$ be increasing on a non-empty interval $I$, and write
+$\sup_If=\sup\{f(x):x\in I\}$ and $\inf_If=\inf\{f(x):x\in I\}$, in $\Rext$.
 \begin{enumerate}
-  \item If $I$ is not bounded above and $s=\sup_If<\infty$, then
-        $\lim_{x\to\infty}f(x)=s$. If $\sup_If=\infty$, then for every $M$
-        there is $x_0\in I$ with $f(x)>M$ for all $x\in I$, $x>x_0$.
-  \item If $b=\sup I$ is finite, $b\notin I$, and $I$ has more than one
-        point, then $\lim_{x\to b^-}f(x)=\sup_If$ if this supremum is
-        finite, and $\lim_{x\to b^-}f(x)=\infty$ otherwise.
-  \item Symmetrically, at the left end $a=\inf I\notin I$ (finite or
-        $-\infty$), $f$ tends to $\inf_If$, finite or $-\infty$.
+  \item If $I$ is not bounded above, then $\lim_{x\to\infty}f(x)=\sup_If$,
+        finite or $\infty$.
+  \item If $b=\sup I$ is finite and $b\notin I$, then
+        $\lim_{x\to b^-}f(x)=\sup_If$, finite or $\infty$.
+  \item At the left end: if $I$ is not bounded below, then
+        $\lim_{x\to-\infty}f(x)=\inf_If$; if $a=\inf I$ is finite and
+        $a\notin I$, then $\lim_{x\to a^+}f(x)=\inf_If$. Here $\inf_If$ is
+        finite or $-\infty$.
 \end{enumerate}
 For $f$ decreasing, apply this to $-f$: the roles of $\sup$ and $\inf$ are
 exchanged. In particular, a bounded monotone function has a limit in $\R$
@@ -1011,21 +1139,26 @@ at each end of $I$ that does not belong to $I$.
 \end{proposition}
 
 \begin{proof}
-(i) Let $\eps>0$. Some $x_0\in I$ has $f(x_0)>s-\eps$, and for $x\in I$,
+(i) Let $s=\sup_If<\infty$ and $\eps>0$. Some $x_0\in I$ has $f(x_0)>s-\eps$,
+and for $x\in I$,
 $x>x_0$, $s-\eps<f(x_0)\le f(x)\le s$; so $M=x_0$ works. If
 $\sup_If=\infty$, for every $M$ some $x_0\in I$ has $f(x_0)>M$, and then
 $f(x)\ge f(x_0)>M$ for $x>x_0$.
 
-(ii) $I$ contains an interval $(b-r,b)$, so $b$ is a limit point of $I$
-and all points of $I$ are $<b$. If $s=\sup_If<\infty$ and $\eps>0$, some
+(ii) All points of $I$ are $<b$, because $b=\sup I\notin I$. If $x_1\in I$, then
+$I$ contains $[x_1,b)$, so $b$ is a limit point of $I$. If $s=\sup_If<\infty$
+and $\eps>0$, some
 $x_0\in I$ has $f(x_0)>s-\eps$. Put $\delta=b-x_0>0$. For $x\in I$ with
 $0<b-x<\delta$ we have $x>x_0$, so $s-\eps<f(x_0)\le f(x)\le s$, that is,
 $\abs{f(x)-s}<\eps$. If $\sup_If=\infty$ and $M\in\R$, some $x_0\in I$ has
 $f(x_0)>M$, and for $x\in I$ with $0<b-x<b-x_0$ we have $x>x_0$, so
 $f(x)\ge f(x_0)>M$.
 
-(iii) Apply (i) and (ii) to $x\mapsto-f(-x)$, which is increasing on
-$-I=\{-x:x\in I\}$, and whose supremum is $-\inf_If$.
+(iii) The function $h(x)=-f(-x)$ is increasing on the interval
+$-I=\{-x:x\in I\}$, and its supremum is $-\inf_If$. By (i) and (ii), $h$ tends
+to
+$-\inf_If$ at the right end of $-I$. As $f(x)=-h(-x)$, $f$ tends to $\inf_If$ at
+the left end of $I$.
 \end{proof}
 
 \begin{theorem}[Discontinuities of monotone functions]
@@ -1062,9 +1195,9 @@ $D\to\Q$, and $D$ is in bijection with a subset of $\Q$. Therefore $D$ is
 countable (\cref{real-numbers:thm:Q-countable,real-numbers:lem:countable}).
 \end{proof}
 
-For example, the integer part $x\mapsto\floor x$ is increasing on $\R$ and
-discontinuous exactly at the integers, with $\floor{c^-}=c-1$ and
-$\floor{c^+}=c=\floor c$ at $c\in\Z$. The bound ``countable'' cannot be
+For example, the integer part $f(x)=\floor x$ is increasing on $\R$ and
+discontinuous exactly at the integers, with $f(c^-)=c-1$ and
+$f(c^+)=c=f(c)$ at $c\in\Z$. The bound ``countable'' cannot be
 improved: every countable set is the set of discontinuities of some
 increasing function (\cref{continuity:exr:jumps}).
 
@@ -1099,11 +1232,20 @@ $g(y_0^-)<t<g(y_0)$.
         $g(y)\ge g(y_0)>t$.
   \item The number $t$ lies in $I$: pick any $y_1<y_0$ in $J$; then
         $g(y_1)\le g(y_0^-)<t<g(y_0)$, so $t$ lies between the two points
-        $g(y_1)$ and $g(y_0)$ of the interval $I$, hence $t\in I$.
+        $g(y_1)$ and $g(y_0)$ of the interval $I$, hence $t\in I$
+        (\cref{topology:lem:order-convex}).
 \end{itemize}
 But $I=g(J)$, so every point of $I$ is a value of $g$: a contradiction. Hence
-$g(y_0^-)=g(y_0)$. In the same way $g(y_0^+)=g(y_0)$ when $y_0$ is not the
-right endpoint of $J$. Therefore, by
+$g(y_0^-)=g(y_0)$.
+
+Now let $y_0\in J$ not be the right endpoint of $J$. By
+\cref{continuity:prop:monotone-limits}, $g(y_0)\le g(y_0^+)$. Suppose
+$g(y_0)<t<g(y_0^+)$ for some $t$. For $y\le y_0$, $g(y)\le g(y_0)<t$; for
+$y>y_0$, $g(y)\ge g(y_0^+)>t$; so $t$ is not a value of $g$. But for any
+$y_1>y_0$ in $J$, $g(y_0)<t<g(y_0^+)\le g(y_1)$, so $t\in I=g(J)$: a
+contradiction. Hence $g(y_0^+)=g(y_0)$.
+
+Therefore, by
 \cref{continuity:prop:monotone-limits}, $g$ is continuous at $y_0$; this
 covers interior points and endpoints of $J$ alike.
 
@@ -1170,11 +1312,11 @@ values near $1$ to the value $2$ at $y=1$.}
 
 \begin{example}[Roots are continuous]
 \label{continuity:ex:roots-continuous}
-For $n\in\N$, $x\mapsto x^n$ is continuous and strictly increasing on
-$[0,\infty)$, with
-image $[0,\infty)$ (by \cref{real-numbers:thm:roots}, or by the intermediate
-value
-theorem). So $x\mapsto x^{1/n}$ is continuous on $[0,\infty)$.
+For $n\in\N$, the function $x\mapsto x^n$ is continuous and strictly increasing
+on $[0,\infty)$, with image $[0,\infty)$ (\cref{real-numbers:thm:roots}, and
+$0^n=0$). Its inverse is $x\mapsto x^{1/n}$, with $0^{1/n}=0$. Therefore, by
+\cref{continuity:thm:inverse}, $x\mapsto x^{1/n}$ is continuous on
+$[0,\infty)$.
 \end{example}
 
 % =====================================================================
@@ -1233,12 +1375,12 @@ $\osc_f(c)=\inf_{\delta>0}2\delta=0$.
   \node[below] at (4,0) {$c$};
   \node[below] at (3.1,0) {$c-\delta$};
   \node[below] at (4.9,0) {$c+\delta$};
-  \draw[dashed,red!70!black] (0,1.02) -- (6.1,1.02);
-  \draw[dashed,red!70!black] (0,2.58) -- (6.1,2.58);
-  \draw[<->,red!70!black] (6.0,1.02) -- (6.0,2.58)
+  \draw[dashed,red!70!black] (0,1.00) -- (6.1,1.00);
+  \draw[dashed,red!70!black] (0,2.594) -- (6.1,2.594);
+  \draw[<->,red!70!black] (6.0,1.00) -- (6.0,2.594)
     node[midway,right] {$\omega(\delta)=M_\delta-m_\delta$};
-  \node[left,red!70!black] at (0,1.02) {$m_\delta$};
-  \node[left,red!70!black] at (0,2.58) {$M_\delta$};
+  \node[left,red!70!black] at (0,1.00) {$m_\delta$};
+  \node[left,red!70!black] at (0,2.594) {$M_\delta$};
 \end{tikzpicture}
 \caption{The oscillation at a jump. On the blue strip
 $\ball c\delta$ the values of $f$ (blue graph) range from $m_\delta$ to
@@ -1283,8 +1425,8 @@ $\osc_f(c)<\alpha$. Then some $\delta>0$ has $\omega_c(\delta)<\alpha$. Take
 $n$ with $\abs{c_n-c}<\delta$ and put $\delta'=\delta-\abs{c_n-c}>0$. If
 $\abs{x-c_n}<\delta'$, then
 $\abs{x-c}\le\abs{x-c_n}+\abs{c_n-c}<\delta'+\abs{c_n-c}=\delta$; so
-$B_{\delta'}(c_n)\subseteq B_\delta(c)$. A supremum over a smaller set is
-smaller, hence
+$B_{\delta'}(c_n)\subseteq B_\delta(c)$. The supremum over a subset is at most
+the supremum over the whole set, hence
 \[
   \osc_f(c_n)\le\omega_{c_n}(\delta')\le\omega_c(\delta)<\alpha,
 \]
@@ -1334,7 +1476,7 @@ continuity (3.6) and limits of functions (3.7).
 \textbf{Abbott.} Chapter~4: Dirichlet and Thomae (4.1), functional limits
 (4.2), continuity (4.3), compact sets (4.4), the intermediate value theorem
 (4.5) and sets of discontinuity (4.6).
-\textbf{Others.} Tao, Sections~9.3--9.9; Laczkovich \& S\'os, Chapters~9--10;
+\textbf{Others.} Tao, Sections~9.3--9.10; Laczkovich \& S\'os, Chapters~9--10;
 Ross, Sections~17--20; Zorich, Sections~3.2 and~4.1--4.2.
 \end{sources}
 
@@ -1342,14 +1484,17 @@ Ross, Sections~17--20; Zorich, Sections~3.2 and~4.1--4.2.
 \begin{itemize}
   \item $\lim_{x\to c}f(x)=L$ and continuity are defined with $\eps$ and
   $\delta$, and
-        are equivalent to statements about all sequences $x_n\to c$; sums,
-        products, quotients and compositions preserve them.
-  \item On a compact set a continuous function is bounded, attains its
-        maximum and minimum, and is uniformly continuous.
+        are equivalent to statements about all sequences $x_n\to c$. Sums,
+        products and quotients preserve both; compositions preserve
+        continuity, and $\lim_{x\to c}g(f(x))=g(L)$ if $g$ is continuous at
+        $L=\lim_{x\to c}f(x)$.
+  \item On a non-empty compact set a continuous function is bounded, attains
+        its maximum and minimum, and is uniformly continuous.
   \item A continuous function on an interval takes every intermediate value;
-        a continuous strictly monotone function has a continuous inverse.
-  \item Monotone functions have one-sided limits everywhere and at most
-        countably many (jump) discontinuities.
+        a continuous strictly monotone function on an interval has a continuous
+        inverse.
+  \item A monotone function on an interval has one-sided limits everywhere and
+        at most countably many discontinuities, all of them jumps.
   \item The discontinuity set of any $f\colon\R\to\R$ is a countable union of
         closed sets, so it cannot be $\R\setminus\Q$; Thomae's function shows it
         can be
@@ -1406,9 +1551,10 @@ continuous function on $[a,b]$.
 
 \begin{exercise}[Lipschitz compositions]
 \label{continuity:exr:lipschitz}
-Show that if $f$ is Lipschitz with constant $M$ and $g$ is Lipschitz with
-constant $M'$, then $g\circ f$ is Lipschitz with constant $MM'$, and $f+g$ with
-constant $M+M'$. Show that $\max(x,0)$ is $1$-Lipschitz.
+Let $f$ be Lipschitz with constant $M$ and $g$ Lipschitz with constant $M'$.
+Show that $g\circ f$ is Lipschitz with constant $MM'$ if the values of $f$ lie
+in the domain of $g$, and that $f+g$ is Lipschitz with constant $M+M'$ if $f$
+and $g$ have the same domain. Show that $\max(x,0)$ is $1$-Lipschitz.
 \end{exercise}
 
 \begin{exercise}[Horizontal chords]

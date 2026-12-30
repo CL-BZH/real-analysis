@@ -43,7 +43,9 @@ $A\cap(-\infty,c)$. If $A$ is not bounded above, $\lim_{x\to\infty}f(x)=L$
 means: for every $\eps>0$ there is $M$ with $\abs{f(x)-L}<\eps$ for $x\in A$,
 $x>M$; likewise at $-\infty$ if $A$ is not bounded below. For a limit point
 $c$ of $A$, $\lim_{x\to c}f(x)=\infty$ means: for every $M$ there is
-$\delta>0$ with $f(x)>M$ for $x\in A$, $0<\abs{x-c}<\delta$; and $\lim
+$\delta>0$ with $f(x)>M$ for $x\in A$, $0<\abs{x-c}<\delta$; similarly
+$\lim_{x\to\infty}f(x)=\infty$ means: for every $M$ there is $x_0$ with
+$f(x)>M$ for $x\in A$, $x>x_0$; and $\lim
 f=-\infty$ means $\lim (-f)=\infty$.
 \end{essdef}
 
@@ -57,7 +59,7 @@ only if both one-sided limits exist and equal $L$.
 Let $A\subseteq\R$ and $f\colon A\to\R$. If $A$ is not bounded above,
 $\lim_{x\to\infty}f(x)=L$ iff $f(x_n)\to L$ for every sequence in $A$ with
 $x_n\to\infty$; for a limit point $c$ of $A$, $\lim_{x\to c}f(x)=\infty$ iff
-$f(x_n)\to\infty$ whenever $x_n\to c$ in $A\setminus\{c\}$. Limits at
+$f(x_n)\to\infty$ whenever $x_n\to c$ in $A\setminus\{c\}$. Finite limits at
 $\pm\infty$ are unique and obey the rules for sums, products and quotients.
 \end{essthm}
 
@@ -86,7 +88,10 @@ continuous at $c$; $f(x_n)\to f(c)$ for every sequence $x_n\to c$ in $A$; $c$
 is isolated in $A$, or $c$ is a limit point of $A$ and $\lim_{x\to
 c}f(x)=f(c)$. Sums, products, quotients (where the denominator is non-zero)
 and composites of continuous functions are continuous
-(\bk{continuity:prop:operations}); so are polynomials, rational functions,
+(\bk{continuity:prop:operations}); and if $\lim_{x\to c}f(x)=L$ and $g$ is
+continuous at $L$, then $\lim_{x\to c}g(f(x))=g(L)$
+(\bk{continuity:prop:limit-composition}). Continuous on their domains are
+polynomials, rational functions,
 $\abs x$ and $\sqrt x$ (\bk{continuity:ex:continuous}).
 \end{essthm}
 
@@ -128,11 +133,11 @@ with constant $M\ge0$ if $\abs{f(x)-f(y)}\le M\abs{x-y}$ for all $x,y\in A$
 (\bk{continuity:def:lipschitz}).
 \end{essdef}
 
-\begin{essthm}[2]{Lipschitz implies uniformly continuous}{continuity:def:lipschitz}
+\begin{essthm}[2]{Lipschitz implies uniformly
+continuous}{continuity:prop:lipschitz}
 A Lipschitz function with constant $M$ is uniformly continuous: take $\delta=
 \frac\eps{M+1}$. The converse fails: $\sqrt x$ on $[0,1]$ is uniformly
-continuous but not Lipschitz (the paragraph after
-Definition~\bk{continuity:def:lipschitz}).
+continuous but not Lipschitz.
 \end{essthm}
 
 \begin{essex}[3]{Not uniformly continuous}{continuity:ex:not-uniform}
