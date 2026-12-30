@@ -23,8 +23,8 @@ f}\le\int\abs f$ &
 5.3 & fundamental theorem, l'H\^opital ($\frac\infty\infty$), integration by
 parts and substitution &
   Theorems~\bookref{integral:thm:ftc1}, \bookref{integral:thm:ftc2},
-  Corollary~\bookref{integral:cor:parts}; the rule for $\frac\infty\infty$ is
-  not in the book \\
+  Corollary~\bookref{integral:cor:parts},
+  Corollary~\bookref{derivative:cor:lhopital-at-infinity} \\
 5.4 & Riemann sums and the mesh of a partition &
 Theorem~\bookref{integral:thm:riemann-sums},
   Corollary~\bookref{integral:cor:riemann-sum-sequence} \\
@@ -78,9 +78,11 @@ $\frac\eps2g-f$ has a positive derivative on $[c,\infty)$, so it is increasing
 (Corollary~\bookref{derivative:cor:mvt}), and therefore
 $f(x)-f(c)\le\frac\eps2(g(x)-g(c))$ for $x\ge c$.
 
-The book proves the $\frac00$ form only
-(Theorem~\bookref{derivative:thm:lhopital}), and compares the growth of
-logarithms, powers and exponentials directly
+The book proves the rule for a denominator that tends to infinity with Cauchy's
+mean value theorem, without integrals
+(Proposition~\bookref{derivative:prop:lhopital-infinity},
+Corollary~\bookref{derivative:cor:lhopital-at-infinity}). It compares the growth
+of logarithms, powers and exponentials directly
 (Proposition~\bookref{elementary:prop:compared}).
 
 \paragraph{No Lebesgue criterion.} Sasane proves integrability of continuous
@@ -171,8 +173,8 @@ Exercise~\bookref{integral:exr:mean-value} \\
 Theorem~\bookref{variation:thm:properties} \\
 5.14, 5.15 & Leibniz's rule for variable limits &
 Exercise~\bookref{integral:exr:variable-limits} \\
-5.16 & functions determined by an equation with an integral; one of the
-equations has no solution &
+5.16 & functions determined by an equation with an integral; two of the
+three equations have no solution &
   Theorem~\bookref{integral:thm:ftc2} \\
 5.17 & a particular solution of $y''+\lambda^2y=f$ &
 Theorem~\bookref{integral:thm:ftc2} \\
@@ -204,8 +206,8 @@ Corollary~\bookref{integral:cor:riemann-sum-sequence} \\
 Exercise~\bookref{integral:exr:riemann-error} \\
 5.37 & $\int_9^\infty\frac{\dd x}{(x-3)^2}$ &
 Example~\bookref{integral:ex:powers} \\
-5.38 & which of the improper integrals of $\frac1{\sqrt{1+x^3}}$ and $\frac
-x{\sqrt{1+x^3}}$ on $[0,\infty)$ exist &
+5.38 & which of the improper integrals of $\frac1{\sqrt{1+x^3}}$ and
+$\frac x{1+\sqrt{x^3}}$ on $[0,\infty)$ exist &
   Proposition~\bookref{integral:prop:improper-positive},
   Exercise~\bookref{integral:exr:improper} \\
 5.39 & the gamma function: $\Gamma(1)=1$, $\Gamma(s+1)=s\Gamma(s)$,
@@ -264,7 +266,7 @@ and logarithms & --- \\
 5.65 & an integral by partial fractions & --- \\
 5.67 & a product related to $\sum\frac1{k!}$ &
 Proposition~\bookref{series:prop:e} \\
-5.68 & three limits at $0$, by l'H\^opital's rule or by expansions &
+5.68 & four limits at $0$, by l'H\^opital's rule or by expansions &
   Theorems~\bookref{derivative:thm:lhopital},
   \bookref{elementary:thm:standard-expansions} \\
 5.69 & $\int_{-1/2}^{1/2}\cos x\,\log\frac{1-x}{1+x}\dd x$, an odd integrand &
