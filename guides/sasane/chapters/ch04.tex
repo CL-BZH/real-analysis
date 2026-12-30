@@ -11,16 +11,19 @@
 \toprule
 Section & Topic & The book \\
 \midrule
-4 (intro) & the derivative; differentiable implies continuous; sum, product, quotient rules &
+4 (intro) & the derivative; differentiable implies continuous; sum, product,
+quotient rules &
   Definition~\bookref{derivative:def:derivative},
   Corollary~\bookref{derivative:cor:continuous},
   Theorem~\bookref{derivative:thm:rules} \\
-4.1 & differentiable inverse theorem & Theorem~\bookref{derivative:thm:inverse} \\
+4.1 & differentiable inverse theorem & Theorem~\bookref{derivative:thm:inverse}
+\\
 4.2 & chain rule & Theorem~\bookref{derivative:thm:chain} \\
 4.3 & higher derivatives; one-sided derivatives at endpoints &
   Section~\bookref{derivative:sec:taylor},
   Definition~\bookref{derivative:def:derivative} \\
-4.4 & tangent and normal lines, implicit curves, Newton--Raphson & Example~\bookref{sequences:ex:babylonian} \\
+4.4 & tangent and normal lines, implicit curves, Newton--Raphson &
+Example~\bookref{sequences:ex:babylonian} \\
 4.5 & local extrema and $f'=0$ & Theorem~\bookref{derivative:thm:fermat} \\
 4.6 & mean value, Rolle's and Cauchy's theorems; monotonicity &
   Theorems~\bookref{derivative:thm:rolle}, \bookref{derivative:thm:mvt},
@@ -28,7 +31,8 @@ Section & Topic & The book \\
 4.7 & Taylor's formula & Theorem~\bookref{derivative:thm:taylor} \\
 4.8 & convex functions & Definition~\bookref{derivative:def:convex},
   Theorem~\bookref{derivative:thm:convex} \\
-4.9 & l'H\^opital's rule, $\frac00$ form & Theorem~\bookref{derivative:thm:lhopital} \\
+4.9 & l'H\^opital's rule, $\frac00$ form &
+Theorem~\bookref{derivative:thm:lhopital} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -59,7 +63,8 @@ assuming the formulas $\sin'=\cos$ and $\cos'=-\sin$. The book proves these from
 the power series in \bookch{ch:elementary}.
 
 \paragraph{Darboux's theorem.} Sasane does not prove that derivatives have the
-intermediate value property; the book does (Theorem~\bookref{derivative:thm:darboux}).
+intermediate value property; the book does
+(Theorem~\bookref{derivative:thm:darboux}).
 
 \paragraph{Applications.} Sasane spends time on tangent lines, implicit curves,
 Newton--Raphson, optimisation problems and curve sketching. The book keeps
@@ -72,7 +77,8 @@ adds the descent lemma of gradient descent
 % =====================================================================
 
 \begin{pitfall}[Implicit differentiation]
-Exercises 4.33--4.36 differentiate curves given implicitly, assuming that $y$ is a
+Exercises 4.33--4.36 differentiate curves given implicitly, assuming that $y$ is
+a
 differentiable function of $x$ near the point. That this is legitimate is the
 implicit function theorem, which belongs to several-variable calculus (the
 advanced calculus book of this series).
@@ -103,81 +109,132 @@ $\frac4{-1}=-4$, not $3$.
 No. & What is asked & In the book \\
 \midrule
 \endhead
-4.1 & derivative of $\sqrt{x^2+1}$ from the definition & Exercise~\bookref{derivative:exr:definition} \\
-4.2 & differentiability at $c>0$ through the quotients $\frac{f(kc)-f(c)}{k-1}$ as $k\to1$ &
+4.1 & derivative of $\sqrt{x^2+1}$ from the definition &
+Exercise~\bookref{derivative:exr:definition} \\
+4.2 & differentiability at $c>0$ through the quotients $\frac{f(kc)-f(c)}{k-1}$
+as $k\to1$ &
   Definition~\bookref{derivative:def:derivative} \\
-4.3, 4.21 & the derivative of an even function is odd, that of an odd function is even &
+4.3, 4.21 & the derivative of an even function is odd, that of an odd function
+is even &
   Theorem~\bookref{derivative:thm:chain} \\
 4.4 & linear approximation of relativistic mass & --- \\
-4.5 & functions that agree near $c$ have the same derivative at $c$ & Definition~\bookref{derivative:def:derivative} \\
-4.6 & $x^2$ on $\Q$, $0$ elsewhere: differentiable only at $0$ & Exercise~\bookref{derivative:exr:one-point} \\
-4.7 & symmetric difference quotients; the converse fails & Definition~\bookref{derivative:def:derivative} \\
+4.5 & functions that agree near $c$ have the same derivative at $c$ &
+Definition~\bookref{derivative:def:derivative} \\
+4.6 & $x^2$ on $\Q$, $0$ elsewhere: differentiable only at $0$ &
+Exercise~\bookref{derivative:exr:one-point} \\
+4.7 & symmetric difference quotients; the converse fails &
+Definition~\bookref{derivative:def:derivative} \\
 4.8 & $x^2\sin\frac1x$ is differentiable with discontinuous derivative &
   Exercise~\bookref{elementary:exr:discontinuous-derivative} \\
-4.9 & true or false: continuity and differentiability of $f$ and $f^2$ & Corollary~\bookref{derivative:cor:continuous} \\
-4.10, 4.11 & product rule for three factors; derivative of a $2\times2$ determinant & Theorem~\bookref{derivative:thm:rules} \\
-4.12 & where the derivative of a cubic is zero, and where it is positive & Corollary~\bookref{derivative:cor:mvt} \\
-4.13 & the polynomial $\sum_{k=0}^n\frac{x^k}{k!}$ has no repeated real root & Theorem~\bookref{derivative:thm:rules} \\
-4.14, 4.15 & derivatives of $\cot$, $\sec$, $\operatorname{cosec}$ and of $\frac{4\sin x}{2x+\cos x}$ &
+4.9 & true or false: continuity and differentiability of $f$ and $f^2$ &
+Corollary~\bookref{derivative:cor:continuous} \\
+4.10, 4.11 & product rule for three factors; derivative of a $2\times2$
+determinant & Theorem~\bookref{derivative:thm:rules} \\
+4.12 & where the derivative of a cubic is zero, and where it is positive &
+Corollary~\bookref{derivative:cor:mvt} \\
+4.13 & the polynomial $\sum_{k=0}^n\frac{x^k}{k!}$ has no repeated real root &
+Theorem~\bookref{derivative:thm:rules} \\
+4.14, 4.15 & derivatives of $\cot$, $\sec$, $\operatorname{cosec}$ and of
+$\frac{4\sin x}{2x+\cos x}$ &
   Theorem~\bookref{derivative:thm:rules} \\
-4.16, 4.17 & derivatives of inverse functions & Theorem~\bookref{derivative:thm:inverse} \\
-4.18 & derivative of $\sin(\cos(1+x^2))$ & Theorem~\bookref{derivative:thm:chain} \\
+4.16, 4.17 & derivatives of inverse functions &
+Theorem~\bookref{derivative:thm:inverse} \\
+4.18 & derivative of $\sin(\cos(1+x^2))$ &
+Theorem~\bookref{derivative:thm:chain} \\
 4.19 & $\sum_{k=1}^n\frac{k^2}{2^k}$ by differentiating $\sum_{k=1}^nx^k$ &
   Theorem~\bookref{derivative:thm:rules} \\
-4.20 & $\sum\binom nk3^k$, $\sum k^2\binom nk$ and $\sum(2k+1)\binom nk$ from the expansion of $(1+x)^n$ &
-  Lemma~\bookref{real-numbers:lem:binomial}, compare Lemma~\bookref{function-series:lem:bernstein} \\
-4.22, 4.23 & tables of compositions and their derivatives & Theorem~\bookref{derivative:thm:chain} \\
-4.24 & $g'$ in terms of $f$ and $f'$ when $g(x)=f(x^2)$, $f(x)^2$ or $f(f(x))$, or $g(x^2)=f(x)$ &
+4.20 & $\sum\binom nk3^k$, $\sum k^2\binom nk$ and $\sum(2k+1)\binom nk$ from
+the expansion of $(1+x)^n$ &
+  Lemma~\bookref{real-numbers:lem:binomial}, compare
+  Lemma~\bookref{function-series:lem:bernstein} \\
+4.22, 4.23 & tables of compositions and their derivatives &
+Theorem~\bookref{derivative:thm:chain} \\
+4.24 & $g'$ in terms of $f$ and $f'$ when $g(x)=f(x^2)$, $f(x)^2$ or $f(f(x))$,
+or $g(x^2)=f(x)$ &
   Theorem~\bookref{derivative:thm:chain} \\
-4.25 & if $f(xy)=f(x)+f(y)$ and $f$ is differentiable at $1$, then $f'(c)=\frac{f'(1)}c$ for every $c>0$ &
+4.25 & if $f(xy)=f(x)+f(y)$ and $f$ is differentiable at $1$, then
+$f'(c)=\frac{f'(1)}c$ for every $c>0$ &
   compare Theorem~\bookref{elementary:thm:log} \\
-4.26 & second derivative of a product; Leibniz's formula for $(fg)^{(n)}$; a binomial formula for the products
+4.26 & second derivative of a product; Leibniz's formula for $(fg)^{(n)}$; a
+binomial formula for the products
   $x(x-1)\cdots(x-n+1)$ & Theorem~\bookref{derivative:thm:rules} \\
-4.27 & second derivative of a composition & Theorems~\bookref{derivative:thm:chain}, \bookref{derivative:thm:rules} \\
-4.28 & $k$-th derivatives of $(x-a)^{-n}$ and $\frac1{x^2-1}$ & Section~\bookref{derivative:sec:taylor} \\
-4.29 & $x\abs x$ is differentiable once but not twice; the same with $n$ derivatives & Exercise~\bookref{derivative:exr:definition} \\
-4.30 & two graphs with a common tangent at a common point & Definition~\bookref{derivative:def:derivative} \\
+4.27 & second derivative of a composition &
+Theorems~\bookref{derivative:thm:chain}, \bookref{derivative:thm:rules} \\
+4.28 & $k$-th derivatives of $(x-a)^{-n}$ and $\frac1{x^2-1}$ &
+Section~\bookref{derivative:sec:taylor} \\
+4.29 & $x\abs x$ is differentiable once but not twice; the same with $n$
+derivatives & Exercise~\bookref{derivative:exr:definition} \\
+4.30 & two graphs with a common tangent at a common point &
+Definition~\bookref{derivative:def:derivative} \\
 4.31 & a tangent to a curve $t\mapsto(x(t),y(t))$ & --- \\
-4.32 & which statements on tangent lines are always true & Definition~\bookref{derivative:def:derivative} \\
+4.32 & which statements on tangent lines are always true &
+Definition~\bookref{derivative:def:derivative} \\
 4.33--4.36 & tangents to curves given by an equation in $x$ and $y$ & --- \\
 4.37--4.39 & Newton--Raphson: $\sqrt2$, a quartic, and a case where it fails &
   Example~\bookref{sequences:ex:babylonian} \\
-4.40--4.42 & optimisation: distance to a parabola, a trigonometric maximum, Snell's law &
+4.40--4.42 & optimisation: distance to a parabola, a trigonometric maximum,
+Snell's law &
   Theorem~\bookref{derivative:thm:fermat} \\
-4.43 & for a quadratic polynomial, the mean value point is the midpoint & Theorem~\bookref{derivative:thm:mvt} \\
-4.44 & which of four statements is equivalent to the mean value theorem & Theorem~\bookref{derivative:thm:mvt} \\
-4.45 & $\abs{\cos a-\cos b}\le\abs{a-b}$ & Corollary~\bookref{derivative:cor:mvt} \\
-4.46 & $\abs{f'}\le1$ and $f(\pm a)=\pm a$ force $f(0)=0$ & Corollary~\bookref{derivative:cor:mvt} \\
-4.47 & if $f$ and $f'$ have limits at $\infty$, the limit of $f'$ is $0$ & Theorem~\bookref{derivative:thm:mvt} \\
-4.48 & if $f$ is continuous at $c$ and $f'$ has a limit at $c$, this limit is $f'(c)$ &
-  Theorem~\bookref{derivative:thm:mvt}, compare Exercise~\bookref{derivative:exr:nonvanishing} \\
-4.49 & a bounded derivative implies uniform continuity & Exercise~\bookref{derivative:exr:lipschitz} \\
-4.50, 4.51 & zeros of polynomials and of derivatives by Rolle's theorem & Theorem~\bookref{derivative:thm:rolle} \\
+4.43 & for a quadratic polynomial, the mean value point is the midpoint &
+Theorem~\bookref{derivative:thm:mvt} \\
+4.44 & which of four statements is equivalent to the mean value theorem &
+Theorem~\bookref{derivative:thm:mvt} \\
+4.45 & $\abs{\cos a-\cos b}\le\abs{a-b}$ &
+Corollary~\bookref{derivative:cor:mvt} \\
+4.46 & $\abs{f'}\le1$ and $f(\pm a)=\pm a$ force $f(0)=0$ &
+Corollary~\bookref{derivative:cor:mvt} \\
+4.47 & if $f$ and $f'$ have limits at $\infty$, the limit of $f'$ is $0$ &
+Theorem~\bookref{derivative:thm:mvt} \\
+4.48 & if $f$ is continuous at $c$ and $f'$ has a limit at $c$, this limit is
+$f'(c)$ &
+  Theorem~\bookref{derivative:thm:mvt}, compare
+  Exercise~\bookref{derivative:exr:nonvanishing} \\
+4.49 & a bounded derivative implies uniform continuity &
+Exercise~\bookref{derivative:exr:lipschitz} \\
+4.50, 4.51 & zeros of polynomials and of derivatives by Rolle's theorem &
+Theorem~\bookref{derivative:thm:rolle} \\
 4.52 & exactly two solutions of $x^2=x\sin x+\cos x$ &
   Theorems~\bookref{continuity:thm:ivt}, \bookref{derivative:thm:rolle} \\
-4.53 & no $f$ has $f''>0$, $f'(-1)=\frac12$ and $f'(0)=0$ & Theorem~\bookref{derivative:thm:mvt}, applied to $f'$ \\
-4.54 & $\abs{f(x)-f(y)}\le(x-y)^2$ forces $f$ constant & Corollary~\bookref{derivative:cor:mvt} \\
-4.55 & $f'(x)=\frac{f(x+n)-f(x)}n$ for all $x$ and $n$ forces $f$ affine & Corollary~\bookref{derivative:cor:mvt} \\
-4.56 & the oscillator $y''+y=0$: $y^2+(y')^2$ is constant; all solutions; the addition formulas &
-  Lemma~\bookref{elementary:lem:harmonic}, Theorem~\bookref{elementary:thm:trig} \\
-4.57 & at most one fixed point when $f'\ne1$; iteration converges when $\abs{f'}\le M<1$ &
-  Theorem~\bookref{derivative:thm:mvt}, Exercise~\bookref{sequences:exr:fixed-point} \\
-4.58, 4.72 & $\frac{\sin x-x}{x^3}\to-\frac16$ by Taylor's formula and by l'H\^opital's rule &
+4.53 & no $f$ has $f''>0$, $f'(-1)=\frac12$ and $f'(0)=0$ &
+Theorem~\bookref{derivative:thm:mvt}, applied to $f'$ \\
+4.54 & $\abs{f(x)-f(y)}\le(x-y)^2$ forces $f$ constant &
+Corollary~\bookref{derivative:cor:mvt} \\
+4.55 & $f'(x)=\frac{f(x+n)-f(x)}n$ for all $x$ and $n$ forces $f$ affine &
+Corollary~\bookref{derivative:cor:mvt} \\
+4.56 & the oscillator $y''+y=0$: $y^2+(y')^2$ is constant; all solutions; the
+addition formulas &
+  Lemma~\bookref{elementary:lem:harmonic}, Theorem~\bookref{elementary:thm:trig}
+  \\
+4.57 & at most one fixed point when $f'\ne1$; iteration converges when
+$\abs{f'}\le M<1$ &
+  Theorem~\bookref{derivative:thm:mvt},
+  Exercise~\bookref{sequences:exr:fixed-point} \\
+4.58, 4.72 & $\frac{\sin x-x}{x^3}\to-\frac16$ by Taylor's formula and by
+l'H\^opital's rule &
   Theorems~\bookref{derivative:thm:taylor}, \bookref{derivative:thm:lhopital} \\
 4.59 & Landau's $o$-notation and Taylor's formula &
-  Definition~\bookref{elementary:def:landau}, Theorem~\bookref{elementary:thm:taylor-young},
+  Definition~\bookref{elementary:def:landau},
+  Theorem~\bookref{elementary:thm:taylor-young},
   Example~\bookref{elementary:ex:expansions} \\
-4.60--4.62 & convexity of $\abs x$; epigraphs; true or false on convexity & Definition~\bookref{derivative:def:convex} \\
-4.63, 4.67, 4.69 & shortest path with a reflection; rectangles of given perimeter; a wire cut in two &
+4.60--4.62 & convexity of $\abs x$; epigraphs; true or false on convexity &
+Definition~\bookref{derivative:def:convex} \\
+4.63, 4.67, 4.69 & shortest path with a reflection; rectangles of given
+perimeter; a wire cut in two &
   Theorem~\bookref{derivative:thm:fermat} \\
-4.64 & the minimum of $\sum_{k=1}^n(x-a_k)^2$ & Theorem~\bookref{derivative:thm:fermat} \\
+4.64 & the minimum of $\sum_{k=1}^n(x-a_k)^2$ &
+Theorem~\bookref{derivative:thm:fermat} \\
 4.65 & Cauchy--Schwarz for finite sums from a non-negative quadratic &
   Proposition~\bookref{integral:prop:cauchy-schwarz-sums} \\
-4.66 & Jensen's inequality; $-\log$ is convex; the inequality of the arithmetic and geometric means &
-  Exercise~\bookref{derivative:exr:jensen}, Theorem~\bookref{elementary:thm:log} \\
+4.66 & Jensen's inequality; $-\log$ is convex; the inequality of the arithmetic
+and geometric means &
+  Exercise~\bookref{derivative:exr:jensen}, Theorem~\bookref{elementary:thm:log}
+  \\
 4.68, 4.70 & curve sketching; properties of $f$ read from the graph of $f'$ &
-  Corollary~\bookref{derivative:cor:mvt}, Theorem~\bookref{derivative:thm:convex} \\
-4.71 & a wrong use of l'H\^opital's rule & Theorem~\bookref{derivative:thm:lhopital} \\
-4.73--4.75 & limits by l'H\^opital's rule & Theorem~\bookref{derivative:thm:lhopital} \\
+  Corollary~\bookref{derivative:cor:mvt},
+  Theorem~\bookref{derivative:thm:convex} \\
+4.71 & a wrong use of l'H\^opital's rule &
+Theorem~\bookref{derivative:thm:lhopital} \\
+4.73--4.75 & limits by l'H\^opital's rule &
+Theorem~\bookref{derivative:thm:lhopital} \\
 \bottomrule
 \end{longtable}}
