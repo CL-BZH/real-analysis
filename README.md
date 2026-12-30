@@ -47,9 +47,6 @@ functions. This is the foundation of the series: the other books
 [*Advanced Calculus for Machine Learning*](https://github.com/CL-BZH/advanced-calculus-for-ml))
 build on it.
 
-**Status.** All chapters are complete (*drafted* in the table below). The
-text may still be revised.
-
 The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
 - [the book](https://github.com/CL-BZH/real-analysis/releases/download/latest/Real_Analysis.pdf)
@@ -61,31 +58,29 @@ The PDFs are rebuilt by GitHub Actions on every push to `main`:
 ## Contents and concordance
 
 Sections of Sasane and of Abbott, and chapters of Tao (II.n is *Analysis II*), Laczkovich & Sós,
-Ross and Zorich. A dash means that the textbook does not treat the topic.
+Ross and Zorich (II.n is *Mathematical Analysis II*). A dash means that the textbook does not treat the topic.
 
-| | Chapter | Status | Sasane | Abbott | Tao | Laczkovich & Sós | Ross | Zorich |
-|---|---|---|---|---|---|---|---|---|
-| | **Part I — Numbers** | | | | | | | |
-| 1 | The Real Numbers | drafted | 1.1–1.7, 1.9–1.10 | 1.1–1.6 | 3, 8 | 2, 3, 8 | 1–5 | 1, 2 |
-| 2 | Constructing the Real Numbers | drafted | 1.8 | 8.6 | 2, 4, 5 | 3.1 | 6 | 2.1, 2.2.4 |
-| | **Part II — Limits** | | | | | | | |
-| 3 | Sequences | drafted | 2.1–2.6 | 2.2–2.6 | 6 | 4–6 | 7–12 | 3.1 |
-| 4 | Series | drafted | 6.1–6.2 | 2.1, 2.7–2.8 | 7, 8.2 | 7 | 14–16 | 3.1.4 |
-| 5 | The Topology of the Real Line | drafted | 1.6 | 3 | 9.1 | — | 13 | 2.3 |
-| | **Part III — The Calculus of One Variable** | | | | | | | |
-| 6 | Limits of Functions and Continuity | drafted | 3 | 4 | 9 | 9, 10 | 17–20 | 3.2, 4 |
-| 7 | The Derivative | drafted | 4 | 5 | 10 | 12, 13 | 28–31 | 5.1–5.4 |
-| 8 | The Riemann Integral | drafted | 5.1–5.5 | 7 | 11 | 14, 15, 19 | 32–34, 36 | 6 |
-| 9 | Sequences and Series of Functions | drafted | 2.7, 3.5, 6.3 | 5.4, 6 | II.3–4 | — | 23–27 | — |
-| 10 | The Elementary Functions | drafted | 5.6, Ex. 4.59, 5.51, 5.59 | 6.6 | II.4.5–4.7 | 10.3, 11, 13.2 | 31, 37 | 3.2.4, 5.3.3, 5.5–5.6 |
-| | **Part IV — Further Topics** | | | | | | | |
-| 11 | Bounded Variation and the Riemann–Stieltjes Integral | drafted | — | — | — | 16.4, 17, 18 | 35 | 6.4 |
-| 12 | Fourier Series | drafted | — | 8.5 | II.5 | — | — | — |
-| 13 | The Gamma Function and Stirling's Formula | drafted | Ex. 5.23, 5.50 | 8.3–8.4 | — | 15 | — | — |
-| | **Appendix** | | | | | | | |
-| A | Logic, Sets and Functions | drafted | 1.9 | 1.2 | 3 | 2 | — | 1 |
-
-The concordance is filled in chapter by chapter as the book is written.
+| | Chapter | Sasane | Abbott | Tao | Laczkovich & Sós | Ross | Zorich |
+|---|---|---|---|---|---|---|---|
+| | **Part I — Numbers** | | | | | | |
+| 1 | The Real Numbers | 1.1–1.7, 1.9–1.10 | 1.1–1.6 | 3, 4.4, 5.4–5.6, 8 | 2, 3, 8 | 1–5 | 1, 2 |
+| 2 | Constructing the Real Numbers | 1.8 | 8.6 | 2, 4, 5 | 3.1 | 6 | 2.1, 2.2.4 |
+| | **Part II — Limits** | | | | | | |
+| 3 | Sequences | 2.1–2.6 | 2.2–2.6 | 6 | 4–6 | 7–12 | 3.1 |
+| 4 | Series | 6.1–6.2 | 2.1, 2.7–2.8 | 7, 8.2 | 7 | 14–16 | 3.1.4 |
+| 5 | The Topology of the Real Line | 1.6, 2.5 | 3 | 9.1 | — | 13 | 2.3 |
+| | **Part III — The Calculus of One Variable** | | | | | | |
+| 6 | Limits of Functions and Continuity | 3 | 4 | 9 | 9, 10 | 17–20 | 3.2, 4 |
+| 7 | The Derivative | 4, 5.3 | 5, 6.6 | 10 | 12, 13 | 28–31 | 5.1–5.4 |
+| 8 | The Riemann Integral | 5.1–5.5 | 7 | 11 | 14, 15, 19 | 32–34, 36 | 6 |
+| 9 | Sequences and Series of Functions | 2.7, 3.5, 6.3 | 5.4, 6 | II.3–4 | — | 23–27, 38 | II.16, II.17.4 |
+| 10 | The Elementary Functions | 5.6, Ex. 4.59, 5.51, 5.59 | 6.6, 8.4 | II.4.5–4.7 | 5.4, 10.3, 11, 13.2 | 31, 37 | 3.2.4, 5.3.3, 5.5–5.6 |
+| | **Part IV — Further Topics** | | | | | | |
+| 11 | Bounded Variation and the Riemann–Stieltjes Integral | 5.7 | Ex. 7.5.9 | 11.8 | 16.4, 17, 18 | 35 | 6.4 |
+| 12 | Fourier Series | Ex. 5.71, 6.19 | 8.5 | II.5 | — | — | II.18.1–18.2 |
+| 13 | The Gamma Function and Stirling's Formula | Ex. 5.23, 5.50 | 8.3–8.4 | — | 15, Ex. 19.38–19.46 | — | II.17.3, II.19.2 |
+| | **Appendix** | | | | | | |
+| A | Logic, Sets and Functions | 1.9 | 1.2 | 2.1–2.2, 3, 8.4, A | 2 | — | 1 |
 
 ## Layout
 

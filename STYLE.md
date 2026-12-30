@@ -77,6 +77,8 @@ results they concern. Rules:
 | Laczkovich & Sós | M. Laczkovich and V. T. Sós, *Real Analysis: Foundations and Functions of One Variable*, Springer (UTM), 2015 |
 | Ross | K. A. Ross, *Elementary Analysis*, 2nd edition, Springer (UTM), 2013 |
 | Zorich | V. A. Zorich, *Mathematical Analysis I*, 2nd edition, Springer, 2015 |
+| Zorich, *Mathematical Analysis II* | V. A. Zorich, *Mathematical Analysis II*, 2nd edition, Springer, 2016 (cited for series of functions, Fourier series and the Gamma function) |
+| Apostol | T. M. Apostol, *Mathematical Analysis*, 2nd edition, Addison-Wesley, 1974 (cited for bounded variation, the Riemann–Stieltjes integral and Fourier series) |
 | Candelpergher | B. Candelpergher, *Calcul intégral*, Cassini (Enseignement des mathématiques), Paris, 2009 (cited for summable families and series as integrals) |
 
 The `sources` box at the end of a chapter gives section numbers for Sasane
@@ -129,8 +131,8 @@ converge; never "$\sum_{n=1}^\infty a_n$ converges". For non-negative terms
 $\sum_{n=1}^\infty a_n$ is always defined, in $[0,\infty]$, and
 $\sum_{n=1}^\infty a_n<\infty$ means that the series converges. A sum over an
 index set ($\sum_{i\in I}u_i$) is a family sum, Section `series:sec:summable`.
-Improper integrals follow the same rule (Definition `integral:def:improper`,
-Bourbaki's convention): "the improper integral of $f$ on $[a,\infty)$
+Improper integrals follow the same rule (Definition `integral:def:improper`):
+"the improper integral of $f$ on $[a,\infty)$
 converges" (the object is $c\mapsto\int_a^cf$), and only then
 $\int_a^\infty f$; for $f\ge0$, $\int_a^\infty f\in[0,\infty]$ always.
 
@@ -174,9 +176,10 @@ gives the translation once.
   `tools/`, not sketched by hand.
 - A figure sits on the page of the text that uses it. It is placed with
   `\begin{figure}[H]` (package `float`) right after the paragraph or the
-  proof step that cites it, and `\needspace{<n>\baselineskip}` (package
-  `needspace`) before that text keeps the two together; `\needspace` goes
-  before a section heading or a box, never inside a box. After a change
+  proof step that cites it, and `\Needspace{<n>\baselineskip}` (package
+  `needspace`) before that text keeps the two together; `\Needspace` goes
+  before a section heading or a box, never inside a box, where the
+  environment `keeptogether` does the same. After a change
   that moves text, check the pages again (figure and citing text on the
   same page, no page more than about a quarter empty).
 - An unnumbered box, example or titled paragraph that later text cites
@@ -190,4 +193,11 @@ gives the translation once.
 - Nothing is copied from the textbooks: statements, proofs and exercises
   are written in our own words, exercises are referred to by number, and a
   textbook is cited where it is followed.
+- A prime denotes a derivative. A second point, partition, set or index gets
+  another letter or an index, not a prime. (The set $A'$ of the limit points
+  of $A$ keeps its usual name.)
+- One idea per paragraph; the steps of a proof and the parts of a computation
+  start a paragraph; a formula that carries the argument is displayed. The
+  space between paragraphs is set in `tex/`, never by hand.
+- "If and only if" is written in full; "endpoint" is one word.
 - LaTeX sources are wrapped at 80 columns.

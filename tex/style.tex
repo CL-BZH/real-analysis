@@ -125,10 +125,7 @@
 % given a title and \pagelabel{slug:box:name}; it is then cited as
 % "<title> (p.~\pageref{slug:box:name})", never by its position.
 \newcommand{\pagelabel}[1]{\phantomsection\label{#1}}
-% \needspace starts a new page only if the room is really missing, exactly as
-% \Needspace does
-\let\needspace\Needspace
-% Inside a box or a list item, where \needspace has no effect: a figure and
+% Inside a box or a list item, where \Needspace has no effect: a figure and
 % the text that uses it go into a keeptogether environment, which is never
 % split between two pages.
 \newenvironment{keeptogether}
