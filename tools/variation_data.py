@@ -10,7 +10,8 @@ Writes, in book/figures/:
       the points (x, f(x)) for x = 0, x1, x2, 4
       (Figure variation:fig:variation);
   variation-xsin.dat
-      x sin(1/x) at x = 0.004 * 1.01^k, k = 0, ..., 554
+      x sin(1/x) at x = 0 (value 0) and at x = 1/u for u from 1 to 12
+      with step 0.05, then to 250.8 with step 0.2
       (Figure variation:fig:xsin);
   variation-jordan.dat
       columns x, f, g, h at x = 0, 0.08, ..., 4, with g(x) the total
@@ -65,8 +66,10 @@ def arc_length(m=20000):
 write_table("variation-turning.dat", ["x", "y"],
             [(x, f(x)) for x in (0, x1, x2, 4)])
 write_table("variation-xsin.dat", ["x", "y"],
-            [(x, x * sin(1 / x))
-             for x in (0.004 * 1.01 ** k for k in range(555))])
+            [(0, 0)]
+            + [(5 / m, 5 / m * sin(m / 5)) for m in range(1254, 60, -1)]
+            + [(20 / m, 20 / m * sin(m / 20)) for m in range(240, 19, -1)],
+            "%.5f")
 write_table("variation-jordan.dat", ["x", "f", "g", "h"],
             [(x, f(x), g(x), g(x) - f(x))
              for x in (0.08 * k for k in range(51))],
@@ -80,6 +83,6 @@ write_values("variation", "variation_data.py", {
     "xone": "%.4f" % x1, "fxone": "%.4f" % f(x1),
     "xtwo": "%.4f" % x2, "fxtwo": "%.4f" % f(x2),
     "fb": "%.4f" % f(4),
-    "fall": "%.3f" % fall, "twofall": "%.3f" % (2 * fall),
+    "fall": "%.4f" % fall, "twofall": "%.4f" % (2 * fall),
     "lengthfour": "%.3f" % L4, "lengtheight": "%.3f" % L8,
     "length": "%.3f" % arc_length()})

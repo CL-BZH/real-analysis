@@ -4,7 +4,7 @@
 Integral}{The total variation measures how far a function travels up and
 down. Functions of bounded variation are exactly the differences of two
 increasing functions (Jordan), so they are integrable, have one-sided
-limits and countably many jumps; a graph has finite length exactly when
+limits and at most countably many discontinuities; a graph has finite length exactly when
 the function has bounded variation. The Riemann--Stieltjes integral $\int
 f\dd\alpha$ weights $[a,b]$ by the increments of $\alpha$; it turns sums and
 ordinary integrals into one formula, as probability distributions need.}
@@ -82,8 +82,8 @@ $C^1$ (\bk{variation:prop:length}).
   \item If $f$ is $C^1$ on $[a,b]$, $\TV abf=\int_a^b\abs{f'}$ directly
         (\bk{variation:thm:c1}).
 \end{steps}
-As $x^2$ decreases on $[-1,0]$ and increases on $[0,2]$,
-$\TV{-1}2{x^2}=1+4=5$; $\sgn$ is increasing, so $\TV{-1}1{\sgn}=2$; and
+As $f(x)=x^2$ decreases on $[-1,0]$ and increases on $[0,2]$,
+$\TV{-1}2f=1+4=5$; $\sgn$ is increasing, so $\TV{-1}1{\sgn}=2$; and
 $\sin$ is monotone on $[0,\frac\pi2]$, $[\frac\pi2,\frac{3\pi}2]$ and
 $[\frac{3\pi}2,2\pi]$, so $\TV0{2\pi}{\sin}=1+2+1=4$
 (\exr{variation:exr:compute}).
@@ -158,7 +158,7 @@ then $\int_a^bf\dd\alpha+\int_a^b\alpha\dd f=f(b)\alpha(b)-f(a)\alpha(a)$.
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{variation:exr:compute}: $\TV{-1}2{x^2}=5$, $\TV{-1}1{\sgn}=2$,
+  \item \exr{variation:exr:compute}: $\TV{-1}2f=5$ for $f(x)=x^2$, $\TV{-1}1{\sgn}=2$,
         $\TV0{2\pi}{\sin}=4$; Thomae's function is not of bounded variation
         (\stars{3}).
   \item \exr{variation:exr:not-bv}: on $[0,1]$, with value $0$ at $0$,

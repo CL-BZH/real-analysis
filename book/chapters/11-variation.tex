@@ -62,7 +62,7 @@ For example, let $f(x)=x^2$ on $[-1,2]$. With $P=\{-1,2\}$,
 $V(f,P)=\abs{f(2)-f(-1)}=\abs{4-1}=3$: the descent from $1$ to $0$ on
 $[-1,0]$ is not seen. With $Q=\{-1,0,2\}$,
 $V(f,Q)=\abs{0-1}+\abs{4-0}=5$. No partition does better, so
-$\TV{-1}2{x^2}=5$ (\cref{variation:ex:examples}(i) and
+$\TV{-1}2f=5$ (\cref{variation:ex:examples}(i) and
 \cref{variation:prop:properties}(iii)).
 
 Adding points to a partition cannot decrease the sum, just as for lower sums
@@ -96,26 +96,26 @@ $P$ gives a partition $Q$ with $V(f,Q)\ge V(f,P)$
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=10.5cm,height=6cm,xmin=0,xmax=4.3,ymin=-0.6,ymax=2.5,
+\begin{axis}[width=10.5cm,height=6cm,xmin=0,xmax=4.6,ymin=-0.6,ymax=2.5,
   axis lines=left,xtick={0,4},xticklabels={$a$,$b$},ytick=\empty]
   \addplot[very thick,domain=0:4,samples=120] {sin(deg(2*x))+0.3*x};
   \addplot[only marks,mark=*,mark size=1.6pt,blue!70!black] table
   {figures/variation-turning.dat};
-  \draw[blue!70!black,->,thick] (axis cs:4.1,0) -- (axis
-  cs:4.1,\figval{variation}{fxone});
-  \draw[red!70!black,->,thick] (axis cs:4.15,\figval{variation}{fxone}) -- (axis
-  cs:4.15,\figval{variation}{fxtwo});
-  \draw[blue!70!black,->,thick] (axis cs:4.2,\figval{variation}{fxtwo}) --
-  (axis cs:4.2,\figval{variation}{fb});
-  \draw[dashed,gray] (axis cs:0,0) -- (axis cs:4.1,0);
+  \draw[blue!70!black,->,thick] (axis cs:4.15,0) -- (axis
+  cs:4.15,\figval{variation}{fxone});
+  \draw[red!70!black,->,thick] (axis cs:4.3,\figval{variation}{fxone}) -- (axis
+  cs:4.3,\figval{variation}{fxtwo});
+  \draw[blue!70!black,->,thick] (axis cs:4.45,\figval{variation}{fxtwo}) --
+  (axis cs:4.45,\figval{variation}{fb});
+  \draw[dashed,gray] (axis cs:0,0) -- (axis cs:4.15,0);
   \draw[dashed,gray] (axis
   cs:\figval{variation}{xone},\figval{variation}{fxone}) -- (axis
-  cs:4.1,\figval{variation}{fxone});
+  cs:4.3,\figval{variation}{fxone});
   \draw[dashed,gray] (axis
   cs:\figval{variation}{xtwo},\figval{variation}{fxtwo}) -- (axis
-  cs:4.2,\figval{variation}{fxtwo});
+  cs:4.45,\figval{variation}{fxtwo});
   \draw[dashed,gray] (axis cs:4,\figval{variation}{fb}) -- (axis
-  cs:4.15,\figval{variation}{fb});
+  cs:4.45,\figval{variation}{fb});
 \end{axis}
 \end{tikzpicture}
 \caption{The total variation adds up all rises (blue arrows, at the right)
@@ -474,8 +474,7 @@ numbers $u_1,v_1,u_2,v_2$,
 (the triangle inequality in the plane): squaring both sides, it is
 equivalent to
 $u_1u_2+v_1v_2\le\sqrt{u_1^2+v_1^2}\sqrt{u_2^2+v_2^2}$, which is the
-Cauchy--Schwarz inequality for two terms (\emph{Cauchy--Schwarz for finite
-sums}, p.~\pageref{integral:par:cauchy-schwarz-sums}). If $Q=P\cup\{y\}$ with
+Cauchy--Schwarz inequality for two terms (\cref{integral:prop:cauchy-schwarz-sums}). If $Q=P\cup\{y\}$ with
 $x_{k-1}<y<x_k$, apply this with $(u_1,v_1)$ and $(u_2,v_2)$ the increments
 of $(x,f(x))$ from $x_{k-1}$ to $y$ and from $y$ to $x_k$: the term of
 $\Lambda(f,P)$ for $I_k$ is at most the sum of the two terms of
@@ -518,8 +517,8 @@ length by the increment $\Delta\alpha_k=\alpha(x_k)-\alpha(x_{k-1})$ of a
 given function $\alpha$, the \emph{integrator}: $\Delta\alpha_k$ is the
 ``mass'' that $\alpha$ puts on $I_k$. If $\alpha$ grows fast on a region,
 the values of $f$ there count more; if $\alpha$ is constant on an open
-interval, the values of $f$ there do not count at all; and if $\alpha$ jumps at
-a point $c$, the single value $f(c)$ receives a positive weight. Everything
+interval, the values of a continuous $f$ there do not count at all; and if
+$\alpha$ jumps at a point $c$, the single value $f(c)$ receives a positive weight. Everything
 is modelled on \cref{ch:integral}, with $\Delta\alpha_k$ in place of
 $\Delta x_k$.
 
@@ -684,8 +683,9 @@ $t_j=x_j$.
 Conversely, if the sums have a limit as the mesh tends to $0$, then $f$ is
 integrable: tags with $f(t_k)$ close to $M_k$, then tags with $f(t_k)$ close to
 $m_k$, show that $\Usum(f,\alpha,P)-\Lsum(f,\alpha,P)$ is as small as we like.
-So a book that defines $\int f\dd\alpha$ as the limit of the sums has fewer
-integrable functions. For continuous $f$, the theorem says that the two
+So a book that defines $\int f\dd\alpha$ as the limit of the sums (Laczkovich
+\& S\'os does) has fewer integrable functions for some integrators, such as
+this $\alpha$. For continuous $f$, the theorem says that the two
 definitions agree.
 \end{example*}
 
@@ -797,7 +797,9 @@ $t_j\to c$ and $f(t_j)\to f(c)$ by continuity of $f$.
 \end{proof}
 
 Formula (iii) explains the notation: when $\alpha$ is $C^1$,
-``$\dd\alpha=\alpha'(x)\dd x$''. For example
+``$\dd\alpha=\alpha'(x)\dd x$''. When $\alpha$ is given by a formula, the formula
+is written after the $\dd$: $\int_0^1x\dd(x^2)$ is the integral of $f(x)=x$ with
+respect to $\alpha(x)=x^2$ on $[0,1]$, and
 $\int_0^1x\dd(x^2)=\int_0^1x\cdot2x\dd x=\frac23$.
 
 \begin{example}[Sums as integrals]
@@ -918,9 +920,11 @@ $F$ and $G$ is $\int_{-\infty}^\infty\abs{F(x)-G(x)}\dd x$.
 \textbf{Others.} Tao, Section~11.8 (the Riemann--Stieltjes integral for
 increasing integrators); Laczkovich \& S\'os, Section~16.4 (arc length) and
 Chapters~17 (functions of bounded variation) and~18 (the Stieltjes integral);
-Ross, Section~35
-(Riemann--Stieltjes integrals); Zorich, Section~6.4, for arc length. Apostol's
-\emph{Mathematical Analysis}, Chapters~6--7, treats both topics in full.
+Ross, Section~35 (Riemann--Stieltjes integrals; the upper and lower sums there
+count each jump of the integrator separately, so that a common jump of $f$ and
+$\alpha$ is no obstacle); Zorich, Section~6.4, for arc length. Apostol's
+\emph{Mathematical Analysis} (2nd edition), Chapters~6--7, treats both topics in
+full.
 \end{sources}
 
 \begin{chaptersummary}
@@ -948,7 +952,7 @@ Ross, Section~35
 
 \begin{exercise}[Computing variations]
 \label{variation:exr:compute}
-Compute (a) $\TV{-1}2{x^2}$; (b) $\TV{-1}1{\sgn}$; (c) $\TV0{2\pi}{\sin}$. (d)
+Compute (a) $\TV{-1}2f$ for $f(x)=x^2$; (b) $\TV{-1}1{\sgn}$; (c) $\TV0{2\pi}{\sin}$. (d)
 Show
 that Thomae's function is not of bounded variation on $[0,1]$.
 \end{exercise}
