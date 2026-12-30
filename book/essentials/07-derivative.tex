@@ -1,282 +1,561 @@
 % Essentials of Chapter 7: The Derivative
-\esschapter{ch:derivative}{The Derivative}{The derivative is the limit
-of difference quotients; Carath\'eodory's factorisation $f(x)-f(c)=\varphi(x)
-(x-c)$ gives the rules without dividing by zero. At an interior extremum
-the derivative vanishes; Rolle's theorem and the mean value theorem
-follow, and with them monotonicity from the sign of $f'$ and Lipschitz
-bounds from $\abs{f'}$. Derivatives have the intermediate value property.
-Cauchy's mean value theorem gives l'H\^opital's rule, and Rolle's theorem,
-applied repeatedly, gives Taylor's theorem with Lagrange remainder. Convex
-functions are those whose chords have increasing slopes.}
+\esschapter{ch:derivative}{The Derivative}{The derivative is the limit of the
+difference quotients. A factorisation $f(x)-f(c)=\varphi(x)(x-c)$ gives the
+rules of calculus without a division by zero. At an interior extremum the
+derivative vanishes; from this follow Rolle's theorem and the mean value
+theorem, which turns the sign and the size of $f'$ into monotonicity and
+Lipschitz bounds, and then l'H\^opital's rule and Taylor's theorem. For a
+convex function every critical point is a global minimum.}
 
 \esssection{Differentiability}
 
 \begin{essdef}[3]{Derivative}{derivative:def:derivative}
-Let $f\colon I\to\R$, $I$ an interval with more than one point, and $c\in I$.
-$f$ is differentiable at $c$ if $f'(c)=\lim_{x\to c}\frac{f(x)-f(c)}{x-c}$
-exists in $\R$ (one-sided at an endpoint of $I$), and differentiable on $I$ if
-it is differentiable at every point; then $f'\colon I\to\R$ is its derivative.
-$f$ is $n$ times differentiable at $c$ if $f',\dots,f^{(n-1)}$ exist near $c$
-and $f^{(n-1)}$ is differentiable at $c$, and of class $C^n$ on $I$ if
-$f^{(n)}$ exists and is continuous on $I$.
+Let $I$ be an interval with more than one point, $f\colon I\to\R$ and $c\in I$.
+The function $f$ is \emph{differentiable at} $c$ if the limit
+\[
+  f'(c)=\lim_{x\to c}\frac{f(x)-f(c)}{x-c}
+\]
+exists in $\R$ (at an endpoint of $I$, this is a one-sided limit).
+
+If $f$ is differentiable at every point of $I$, it is \emph{differentiable on}
+$I$, and the function $f'\colon I\to\R$ is its \emph{derivative}.
 \end{essdef}
 
 \begin{essex}[2]{Powers and the absolute value}{derivative:ex:powers}
-For $n\in\N$, $(x^n)'=nx^{n-1}$ on $\R$, since
-$\frac{x^n-c^n}{x-c}=x^{n-1}+x^{n-2}c+\dots+c^{n-1}\to nc^{n-1}$ as $x\to c$.
-The function $\abs x$ is not differentiable at $0$: the quotient is $1$ for
-$x>0$ and $-1$ for $x<0$.
+\emph{Powers.} For $n\in\N$, $(x^n)'=nx^{n-1}$ on $\R$: as $x\to c$,
+\[
+  \frac{x^n-c^n}{x-c}=x^{n-1}+x^{n-2}c+\dots+xc^{n-2}+c^{n-1}
+  \longrightarrow nc^{n-1} .
+\]
+
+\emph{The absolute value.} The function $x\mapsto\abs x$ is not differentiable
+at $0$: its difference quotient $\frac{\abs x}x$ is $1$ for $x>0$ and $-1$ for
+$x<0$.
 \end{essex}
 
-\begin{essthm}[2]{Carath\'eodory's characterisation}{derivative:lem:caratheodory}
-Let $I$ be an interval with more than one point, $f\colon I\to\R$ and
-$c\in I$. Then $f$ is differentiable at $c$ if and only if
-$f(x)-f(c)=\varphi(x)(x-c)$ on $I$ for some $\varphi\colon I\to\R$ continuous at
-$c$; then $f'(c)=\varphi(c)$. In particular a function differentiable at $c$ is
-continuous at $c$ (\bk{derivative:cor:continuous}). The tangent
-$T(x)=f(c)+f'(c)(x-c)$ is the best affine approximation near $c$: for every
-other affine function $A$ there is $\delta>0$ with
-$\abs{f(x)-T(x)}<\abs{f(x)-A(x)}$ for $x\in I$, $0<\abs{x-c}<\delta$
-(\bk{derivative:prop:best-affine}).
+\begin{essthm}[2]{Carath\'eodory's
+characterisation}{derivative:lem:caratheodory}
+Let $I$ be an interval with more than one point, $f\colon I\to\R$ and $c\in I$.
+Then $f$ is differentiable at $c$ if and only if there is a function
+$\varphi\colon I\to\R$, continuous at $c$, with
+\[
+  f(x)-f(c)=\varphi(x)(x-c)\qquad\text{for all }x\in I ;
+\]
+in that case $f'(c)=\varphi(c)$.
+
+For $f(x)=x^2$ and $c=1$: $x^2-1=(x+1)(x-1)$, so $\varphi(x)=x+1$ and
+$f'(1)=\varphi(1)=2$.
+
+In particular, a function differentiable at $c$ is continuous at $c$
+(\bk{derivative:cor:continuous}).
+\end{essthm}
+
+\begin{essthm}[1]{The tangent is the best affine
+approximation}{derivative:prop:best-affine}
+Let $I$ be an interval with more than one point, and let $f\colon I\to\R$ be
+differentiable at $c\in I$. Let $T(x)=f(c)+f'(c)(x-c)$, the function whose graph
+is the tangent. For every other affine function $A$ (a function $x\mapsto kx+m$)
+there is $\delta>0$ with
+\[
+  \abs{f(x)-T(x)}<\abs{f(x)-A(x)}\qquad
+  \text{for all }x\in I\text{ with }0<\abs{x-c}<\delta .
+\]
+
+For $f(x)=x^2$, $c=1$ and $A(x)=x$, the errors at $x=1.1$ are $0.01$ for
+$T(x)=2x-1$ and $0.11$ for $A$.
 \end{essthm}
 
 \begin{essthm}[3]{Differentiation rules}{derivative:thm:rules}
-Let $I$ be an interval with more than one point, $f,g\colon I\to\R$
-differentiable at $c\in I$, and $k\in\R$. Then at $c$: $(f+g)'=f'+g'$,
-$(kf)'=kf'$, $(fg)'=f'g+fg'$, and $(\frac fg)'=\frac{f'g-fg'}{g^2}$ if
-$g(c)\ne0$. Chain rule: if $f$ is differentiable at $c$ and $g$ is instead a
-function on an interval containing $f(I)$, differentiable at $f(c)$, then
-$(g\circ f)'(c)=g'(f(c))f'(c)$ (\bk{derivative:thm:chain}).
+Let $I$ be an interval with more than one point, let $f,g\colon I\to\R$ be
+differentiable at $c\in I$, and let $k\in\R$. Then:
+\begin{itemize}
+  \item $(f+g)'(c)=f'(c)+g'(c)$ and $(kf)'(c)=kf'(c)$;
+  \item $(fg)'(c)=f'(c)g(c)+f(c)g'(c)$;
+  \item $\bigl(\frac fg\bigr)'(c)=\frac{f'(c)g(c)-f(c)g'(c)}{g(c)^2}$ if
+        $g(c)\ne0$.
+\end{itemize}
+
+\emph{Chain rule} (\bk{derivative:thm:chain}). Let $f\colon I\to\R$ be
+differentiable at $c$, and let $g$ be defined on an interval $J\supseteq f(I)$
+with more than one point, and differentiable at $f(c)$. Then
+\[
+  (g\circ f)'(c)=g'(f(c))\,f'(c) .
+\]
+
+For example, the derivative of $x\mapsto(x^2+1)^5$ is
+$5(x^2+1)^4\cdot2x=10x(x^2+1)^4$.
 \end{essthm}
 
-\begin{essproof}[2]{Chain rule: multiply the factorisations}{derivative:thm:chain}
-The setting is that of \bk{derivative:thm:chain}. Write
-$f(x)-f(c)=\varphi(x)(x-c)$ and $g(y)-g(f(c))=\psi(y)(y-f(c))$. Then
-$g(f(x))-g(f(c))=\psi(f(x))\varphi(x)(x-c)$, and $\psi\circ f\cdot\varphi$ is
-continuous at $c$, with value $g'(f(c))f'(c)$. The tempting proof that
-multiplies and divides by $f(x)-f(c)$ fails when $f(x)=f(c)$ for $x$
-arbitrarily close to $c$; this factorisation never divides.
+\begin{essproof}[2]{The chain rule, without a division}{derivative:thm:chain}
+Let $f\colon I\to\R$ be differentiable at $c$, and $g\colon J\to\R$
+differentiable at $f(c)$, where $I$ and $J$ are intervals with more than one
+point and $f(I)\subseteq J$.
+
+\emph{Step 1: factor both.} By Carath\'eodory's characterisation,
+\[
+  f(x)-f(c)=\varphi(x)(x-c)\qquad\text{and}\qquad
+  g(y)-g(f(c))=\psi(y)\bigl(y-f(c)\bigr),
+\]
+with $\varphi$ continuous at $c$, $\varphi(c)=f'(c)$, and $\psi$ continuous at
+$f(c)$, $\psi(f(c))=g'(f(c))$.
+
+\emph{Step 2: substitute $y=f(x)$.} Then
+$g(f(x))-g(f(c))=\psi(f(x))\,\varphi(x)\,(x-c)$.
+
+\emph{Step 3: the factor is continuous.} The function
+$x\mapsto\psi(f(x))\,\varphi(x)$ is continuous at $c$, with value
+$g'(f(c))\,f'(c)$; this is therefore the derivative of $g\circ f$ at $c$.
+
+The tempting proof that multiplies and divides by $f(x)-f(c)$ fails when
+$f(x)=f(c)$ for points $x\ne c$ arbitrarily close to $c$.
 \end{essproof}
 
-\begin{essthm}[3]{Derivative of the inverse}{derivative:thm:inverse}
+\begin{essthm}[2]{Derivative of the inverse}{derivative:thm:inverse}
 Let $f$ be continuous and strictly monotone on an interval $I$ with more than
-one point, and differentiable at $c\in I$ with $f'(c)\ne0$. Then $f^{-1}$ is
-differentiable at $d=f(c)$, and $(f^{-1})'(d)=\frac1{f'(c)}$. Hence
-$(x^r)'=rx^{r-1}$ on $(0,\infty)$ for rational $r$
-(\bk{derivative:prop:rational-powers}).
+one point, and differentiable at $c\in I$ with $f'(c)\ne0$. Then
+$f^{-1}\colon f(I)\to I$ is differentiable at $d=f(c)$, and
+\[
+  (f^{-1})'(d)=\frac1{f'(c)} .
+\]
+
+It follows that $(x^r)'=rx^{r-1}$ on $(0,\infty)$ for every rational $r$
+(\bk{derivative:prop:rational-powers}); for instance
+$(\sqrt x)'=\frac1{2\sqrt x}$.
 \end{essthm}
 
-\Needspace{10\baselineskip}
+\Needspace{13\baselineskip}
+\begin{esspitfall}
+\emph{Continuous does not imply differentiable.} The function $x\mapsto\abs x$
+is continuous on $\R$ and not differentiable at $0$.
+
+\emph{In the rule for the inverse, $f'(c)\ne0$ is needed.} The function
+$f(x)=x^3$ is a continuous, strictly increasing bijection of $\R$ with
+$f'(0)=0$; its inverse, the cube root, is not differentiable at $0$, because its
+difference quotient there is $y^{-2/3}\to\infty$ as $y\to0^+$.
+
+\emph{One point says nothing about its neighbours.} Let $D(x)=1$ for $x\in\Q$
+and $D(x)=0$ for $x\notin\Q$. The function $f(x)=x^2D(x)$ is differentiable at
+$0$, with $f'(0)=0$, and discontinuous at every $c\ne0$
+(\exr{derivative:exr:one-point}).
+\end{esspitfall}
+
 \esssection{The mean value theorem}
 
 \begin{essthm}[3]{Interior extremum (Fermat)}{derivative:thm:fermat}
-Let $f\colon I\to\R$, $I$ an interval. If $f$ has a maximum or a minimum on
-$I$ at an interior point $c$ of $I$, and $f$ is differentiable at $c$, then
-$f'(c)=0$ (the difference quotients have opposite signs on the two sides, or
-vanish). The same holds for a local maximum or minimum, that is, one on
-$I\cap(c-r,c+r)$ for some $r>0$ (\bk{derivative:cor:local-extremum}).
+Let $I$ be an interval, $f\colon I\to\R$, and $c$ an interior point of $I$ at
+which $f$ is differentiable. If $f$ has a maximum or a minimum on $I$ at $c$,
+then $f'(c)=0$.
+
+The same holds for a \emph{local} maximum or minimum at $c$, that is, a maximum
+or minimum of $f$ on $I\cap(c-r,c+r)$ for some $r>0$
+(\bk{derivative:cor:local-extremum}).
+
+\emph{Reason.} At a maximum, the difference quotient is $\le0$ on the right of
+$c$ and $\ge0$ on the left; its limit $f'(c)$ is both $\le0$ and $\ge0$.
 \end{essthm}
 
-\begin{essthm}[3]{Rolle and the mean value theorem}{derivative:thm:mvt}
-Let $a<b$ and $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$. If
-$f(a)=f(b)$, then $f'(c)=0$ for some $c\in(a,b)$ (Rolle,
-\bk{derivative:thm:rolle}). In general $f'(c)=\frac{f(b)-f(a)}{b-a}$ for some
-$c\in(a,b)$.
+\begin{essmethod}[2]{find the maximum and the minimum of a continuous $f$ on
+$[a,b]$}
+\begin{steps}
+  \item They exist, by the extreme value theorem
+        (\bk{continuity:thm:evt}).
+  \item List the points where they can be: the zeros of $f'$ in $(a,b)$, the
+        points of $(a,b)$ where $f'$ does not exist, and the endpoints $a$ and
+        $b$.
+  \item Compare the values of $f$ at these points.
+\end{steps}
+
+\emph{Example.} Let $f(x)=x^3-3x$ on $[0,2]$. The only zero of $f'(x)=3x^2-3$ in
+$(0,2)$ is $1$. From $f(0)=0$, $f(1)=-2$ and $f(2)=2$, the minimum is $-2$, at
+$1$, and the maximum is $2$, at the endpoint $2$, where $f'(2)=9$.
+\end{essmethod}
+
+\begin{essthm}[3]{Rolle's theorem and the mean value
+theorem}{derivative:thm:mvt}
+Let $a<b$, and let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$.
+
+\emph{Rolle} (\bk{derivative:thm:rolle}). If $f(a)=f(b)$, then $f'(c)=0$ for
+some $c\in(a,b)$.
+
+\emph{Mean value theorem.} For some $c\in(a,b)$,
+\[
+  f'(c)=\frac{f(b)-f(a)}{b-a} :
+\]
+somewhere the tangent is parallel to the chord.
 \end{essthm}
 
-\begin{essproof}[3]{Extreme values, then subtract the chord}{derivative:thm:mvt}
-The setting is that of \bk{derivative:thm:mvt}. \emph{Rolle.} $f$ attains a
-maximum and a minimum on $[a,b]$; if both are at the endpoints, $f$ is
-constant, otherwise one is at an interior point, where $f'=0$. \emph{Mean
-value theorem.} Apply Rolle to $h(x)=f(x)-f(a)- \frac{f(b)-f(a)}{b-a}(x-a)$,
-which vanishes at $a$ and $b$.
+\Needspace{16\baselineskip}
+\begin{essproof}[2]{Rolle's theorem, then subtract the
+chord}{derivative:thm:mvt}
+Let $a<b$, and let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$.
+
+\emph{Rolle.} Suppose that $f(a)=f(b)$. By the extreme value theorem, $f$
+attains a maximum and a minimum on $[a,b]$. If both are attained at endpoints,
+they are equal, so $f$ is constant and $f'=0$ on $(a,b)$. Otherwise one of them
+is attained at some $c\in(a,b)$, and $f'(c)=0$ by Fermat's theorem.
+
+\emph{Mean value theorem.} Let $m=\frac{f(b)-f(a)}{b-a}$ be the slope of the
+chord, and let
+\[
+  h(x)=f(x)-\bigl(f(a)+m(x-a)\bigr)
+\]
+be the height of the graph above the chord. Then $h(a)=h(b)=0$, so Rolle's
+theorem gives $c\in(a,b)$ with $0=h'(c)=f'(c)-m$.
 \end{essproof}
 
 \begin{essthm}[3]{Consequences of the mean value theorem}{derivative:cor:mvt}
-Let $f$ be differentiable on an interval $I$. If $f'=0$ on $I$, $f$ is
-constant (so $f'=g'$ implies $f-g$ constant). If $f'\ge0$, $f$ is increasing;
-if $f'>0$, strictly increasing; conversely, if $f$ is increasing, then $f'\ge0$
-(\bk{derivative:prop:increasing}). If $\abs{f'}\le M$ on $I$, then
-$\abs{f(x)-f(y)}\le M\abs{x-y}$ for all $x,y\in I$; conversely an
-$M$-Lipschitz differentiable function has $\abs{f'}\le M$
-(\exr{derivative:exr:lipschitz}).
+Let $f$ and $g$ be differentiable on an \emph{interval} $I$.
+\begin{itemize}
+  \item If $f'=0$ on $I$, then $f$ is constant. If $f'=g'$ on $I$, then $f-g$ is
+        constant.
+  \item $f$ is increasing if and only if $f'\ge0$ on $I$, and decreasing if and
+        only if $f'\le0$ on $I$ (\bk{derivative:prop:increasing}). If $f'>0$ on
+        $I$, then $f$ is strictly increasing.
+  \item Let $M\ge0$. Then $\abs{f'}\le M$ on $I$ if and only if
+        $\abs{f(x)-f(y)}\le M\abs{x-y}$ for all $x,y\in I$
+        (\exr{derivative:exr:lipschitz}).
+\end{itemize}
+
+For example, $\abs{\sqrt{1+x}-\sqrt{1+y}}\le\frac12\abs{x-y}$ for $x,y\ge0$,
+because $0<\frac1{2\sqrt{1+t}}\le\frac12$ for $t\ge0$.
+\end{essthm}
+
+\begin{essthm}[1]{Uniqueness for $f'=f$}{derivative:prop:ode}
+Let $f\colon\R\to\R$ be differentiable with $f'=f$ and $f(0)=0$. Then $f=0$.
+
+Hence two differentiable functions $f,g\colon\R\to\R$ with $f'=f$, $g'=g$ and
+$f(0)=g(0)$ are equal. This is what makes the exponential function unique.
 \end{essthm}
 
 \begin{essthm}[2]{Cauchy's mean value theorem}{derivative:thm:cauchy-mvt}
-Let $a<b$ and $f,g$ be continuous on $[a,b]$ and differentiable on $(a,b)$.
-Then $(f(b)-f(a))g'(c)=(g(b)-g(a))f'(c)$ for some $c\in(a,b)$ (Rolle applied to
-$(f(b)-f(a))g-(g(b)-g(a))f$).
+Let $a<b$, and let $f,g$ be continuous on $[a,b]$ and differentiable on $(a,b)$.
+Then for some $c\in(a,b)$,
+\[
+  \bigl(f(b)-f(a)\bigr)g'(c)=\bigl(g(b)-g(a)\bigr)f'(c) .
+\]
+
+The same point $c$ serves for both functions. The proof applies Rolle's theorem
+to $h=\bigl(f(b)-f(a)\bigr)g-\bigl(g(b)-g(a)\bigr)f$.
 \end{essthm}
 
+\Needspace{11\baselineskip}
 \begin{essthm}[2]{Darboux's theorem}{derivative:thm:darboux}
-If $f$ is differentiable on $[a,b]$, $a<b$, and $\alpha$ lies strictly between
-$f'(a)$ and $f'(b)$, then $f'(c)=\alpha$ for some $c\in(a,b)$: if
-$f'(a)<\alpha<f'(b)$ (otherwise use $-f$), $g(x)=f(x)-\alpha x$ attains its
-minimum at an interior point. So a derivative has no jump discontinuities, and
-a nowhere vanishing derivative on an interval has constant sign
-(\exr{derivative:exr:nonvanishing}); yet a derivative can be discontinuous, as
-for $x^2\sin\frac1x$ extended by $0$ at $0$
-(\exr{elementary:exr:discontinuous-derivative}).
+Let $a<b$. If $f$ is differentiable on $[a,b]$ and $\alpha$ lies strictly
+between $f'(a)$ and $f'(b)$, then $f'(c)=\alpha$ for some $c\in(a,b)$. The
+derivative $f'$ need not be continuous.
+
+\emph{Idea of the proof.} Let $f'(a)<\alpha<f'(b)$. The function
+$g(x)=f(x)-\alpha x$ has $g'(a)<0<g'(b)$, so its minimum on $[a,b]$ is not
+attained at $a$ nor at $b$. At an interior minimum $c$, $g'(c)=0$.
+
+Two consequences (\exr{derivative:exr:nonvanishing}): a function whose
+derivative has no zero on an interval is strictly monotone there; and a
+derivative on an interval has no jump.
 \end{essthm}
 
-\begin{essthm}[3]{L'H\^opital's rule, $\frac00$ form}{derivative:thm:lhopital}
-Let $a<b$ and $f,g$ be continuous on $[a,b)$ and differentiable on $(a,b)$,
-with $f(a)=g(a)=0$ and $g'\ne0$ on $(a,b)$. If
-$\frac{f'(x)}{g'(x)}\to L\in\R$ as $x\to a^+$, then $\frac{f(x)}{g(x)}\to L$.
-The same holds from the left, hence for two-sided limits at an interior point.
+\begin{esspitfall}
+\emph{Fermat's theorem needs an interior point.} The function $f(x)=x$ on
+$[0,1]$ has its maximum at the endpoint $1$, where $f'(1)=1$.
+
+\emph{A zero of $f'$ need not be an extremum, and strictly increasing does not
+imply $f'>0$.} The function $f(x)=x^3$ is strictly increasing on $\R$, and
+$f'(0)=0$.
+
+\emph{Rolle's theorem needs differentiability at every point of $(a,b)$.} The
+function $f(x)=\abs x$ is continuous on $[-1,1]$ with $f(-1)=f(1)$, and its
+derivative $\pm1$, defined for $x\ne0$, has no zero.
+
+\emph{The consequences of the mean value theorem need an interval.} The function
+$f(x)=-\frac1x$ has $f'(x)=\frac1{x^2}>0$ at every $x\ne0$, but
+$f(-1)=1>-1=f(1)$.
+
+\emph{A derivative need not be continuous.} Let $f(x)=x^2\sin\frac1x$ for
+$x\ne0$ and $f(0)=0$. Then $f$ is differentiable on $\R$, and $f'$ is not
+continuous at $0$ (\exr{elementary:exr:discontinuous-derivative}).
+\end{esspitfall}
+
+\esssection{L'H\^opital's rule}
+
+\begin{essthm}[2]{L'H\^opital's rule, $\frac00$ form}{derivative:thm:lhopital}
+Let $a<b$, and let $f,g$ be continuous on $[a,b)$ and differentiable on $(a,b)$,
+with $f(a)=g(a)=0$ and $g'(x)\ne0$ for $x\in(a,b)$. Let $L\in\R$. If
+\[
+  \lim_{x\to a^+}\frac{f'(x)}{g'(x)}=L,\qquad\text{then}\qquad
+  \lim_{x\to a^+}\frac{f(x)}{g(x)}=L .
+\]
+
+The same holds for left-hand limits at $b$, and for two-sided limits at a point
+$p$: then $f$ and $g$ are continuous on an open interval $J$ containing $p$,
+$f(p)=g(p)=0$, and on $J\setminus\{p\}$ they are differentiable with $g'\ne0$.
 \end{essthm}
 
-\begin{essproof}[2]{Cauchy on $[a,x]$}{derivative:thm:lhopital}
-The setting is that of \bk{derivative:thm:lhopital}.
-\emph{Step 1.} $g\ne0$ on $(a,b)$, by Rolle. \emph{Step 2.} Cauchy's mean value
-theorem on $[a,x]$ gives $\frac{f(x)}{g(x)}=\frac{f'(c_x)}{g'(c_x)}$ with
-$a<c_x<x$. \emph{Step 3.} As $x\to a^+$, $c_x\to a^+$, so the quotient tends to
-$L$.
+\Needspace{17\baselineskip}
+\begin{essproof}[2]{Cauchy's mean value theorem on
+$[a,x]$}{derivative:thm:lhopital}
+Let $f,g$ be continuous on $[a,b)$ and differentiable on $(a,b)$, with
+$f(a)=g(a)=0$, $g'\ne0$ on $(a,b)$ and $\frac{f'(x)}{g'(x)}\to L\in\R$ as
+$x\to a^+$.
+
+\emph{Step 1: $g\ne0$ on $(a,b)$.} If $g(x)=0=g(a)$ for some $x\in(a,b)$,
+Rolle's theorem would give a zero of $g'$ in $(a,x)$.
+
+\emph{Step 2: Cauchy.} For $x\in(a,b)$, Cauchy's mean value theorem on $[a,x]$
+gives a point $c_x\in(a,x)$ with
+\[
+  \frac{f(x)}{g(x)}=\frac{f(x)-f(a)}{g(x)-g(a)}=\frac{f'(c_x)}{g'(c_x)} .
+\]
+
+\emph{Step 3: the limit.} If $\bigl|\frac{f'(t)}{g'(t)}-L\bigr|<\eps$ for
+$a<t<a+\delta$, then for $a<x<a+\delta$ this holds for $t=c_x$; so
+$\bigl|\frac{f(x)}{g(x)}-L\bigr|<\eps$.
 \end{essproof}
 
-\begin{essex}[2]{Using the rule}{derivative:ex:lhopital}
-$\lim_{x\to0}\frac{\sqrt{1+x}-1}x=\lim_{x\to0}\frac1{2\sqrt{1+x}}=\frac12$.
-The rule may be applied again as long as its hypotheses hold:
-$\frac{\sqrt{1+x}-1-x/2}{x^2}\to-\frac18$ (\exr{derivative:exr:lhopital}).
-\end{essex}
+\begin{essthm}[2]{L'H\^opital's rule: denominator tending to infinity, and
+limits at infinity}{derivative:prop:lhopital-infinity}
+\emph{At a point.} Let $a<b$ and $L\in\R$, and let $f,g$ be differentiable on
+$(a,b)$ with $g'\ne0$ on $(a,b)$. If $\abs{g(x)}\to\infty$ and
+$\frac{f'(x)}{g'(x)}\to L$ as $x\to a^+$, then $\frac{f(x)}{g(x)}\to L$ as
+$x\to a^+$. The same holds as $x\to b^-$. Nothing is assumed about the limit of
+$f$.
 
-\esssection{Taylor's theorem}
+\emph{At infinity} (\bk{derivative:cor:lhopital-at-infinity}). Let $a>0$ and
+$L\in\R$, and let $f,g$ be differentiable on $(a,\infty)$ with $g'\ne0$ there.
+Suppose that $f(x)\to0$ and $g(x)\to0$, or that $\abs{g(x)}\to\infty$, as
+$x\to\infty$. If $\frac{f'(x)}{g'(x)}\to L$ as $x\to\infty$, then
+$\frac{f(x)}{g(x)}\to L$ as $x\to\infty$.
 
-\begin{essdef}[3]{Taylor polynomial}{derivative:def:taylor}
-If $f$, defined on an interval $I$, is $n$ times differentiable at $x_0\in I$,
-its Taylor polynomial of degree $n$ at $x_0$ is
-$P_n(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k$. It satisfies
-$P_n^{(j)}(x_0)=f^{(j)}(x_0)$ for $j\le n$, and $P_n^{(n+1)}=0$
-(\bk{derivative:lem:taylor}).
-\end{essdef}
-
-\begin{essthm}[3]{Taylor's theorem with Lagrange remainder}{derivative:thm:taylor}
-Let $f$ be $n+1$ times differentiable on an interval $I$ containing $x_0$ and
-$x$, $n\ge0$, and $P_n(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k$ its
-Taylor polynomial at $x_0$ (\bk{derivative:def:taylor}). Then for some $c$
-between $x_0$ and $x$, $f(x)=P_n(x)+\frac{f^{(n+1)}(c)}{(n+1)!}(x-x_0)^{n+1}$.
-The local form (Taylor--Young) and the integral form are in
-Chapter~\bk{ch:elementary} (\bk{elementary:thm:taylor-young},
-\bk{elementary:thm:taylor-integral}).
+\emph{Example.} For $f(x)=x+\sqrt x$ and $g(x)=2x+1$,
+$\frac{f'(x)}{g'(x)}=\frac12\bigl(1+\frac1{2\sqrt x}\bigr)\to\frac12$ as
+$x\to\infty$; so $\frac{x+\sqrt x}{2x+1}\to\frac12$.
 \end{essthm}
 
-\begin{essproof}[2]{Rolle, $n+1$ times}{derivative:thm:taylor}
-The setting is that of \bk{derivative:thm:taylor}.
-\emph{Step 1.} Choose $M$ with $f(x)=P_n(x)+M(x-x_0)^{n+1}$, and let $g(t)=f(t)-
-P_n(t)-M(t-x_0)^{n+1}$. \emph{Step 2.} $g$ and its first $n$ derivatives vanish
-at $x_0$, and $g(x)=0$. \emph{Step 3.} Rolle gives $x_1$ between $x_0$ and $x$
-with $g'(x_1)=0$, then $x_2$ between $x_0$ and $x_1$ with $g''(x_2)=0$, \dots,
-$c=x_{n+1}$ with $g^{(n+1)}(c)=f^{(n+1)}(c)-(n+1)!\,M=0$.
+\begin{essex}[2]{Using the rule}{derivative:ex:lhopital}
+As $x\to0$, with $f(x)=\sqrt{1+x}-1$ and $g(x)=x$, both zero at $0$,
+\[
+  \frac{f'(x)}{g'(x)}=\frac1{2\sqrt{1+x}}\longrightarrow\frac12,\qquad
+  \text{so}\qquad\frac{\sqrt{1+x}-1}x\longrightarrow\frac12 .
+\]
+
+The rule may be applied again as long as its hypotheses hold: two applications
+give $\frac{\sqrt{1+x}-1-x/2}{x^2}\to-\frac18$
+(\exr{derivative:exr:lhopital}).
+\end{essex}
+
+\begin{esspitfall}
+\emph{Check the form first.} The rule applies to a quotient of the form
+$\frac00$, or when the absolute value of the denominator tends to infinity. As
+$x\to0$, $\frac{x+1}{x+2}\to\frac12$, whereas the quotient of the derivatives
+is $1$.
+
+\emph{The rule works in one direction only.} Let $f(x)=x^2\sin\frac1x$ for
+$x\ne0$, $f(0)=0$, and $g(x)=x$. As $x\to0$, $\frac{f(x)}{g(x)}\to0$, whereas
+$\frac{f'(x)}{g'(x)}=2x\sin\frac1x-\cos\frac1x$ has no limit.
+\end{esspitfall}
+
+\Needspace{14\baselineskip}
+\esssection{Taylor's theorem}
+
+\begin{essdef}[1]{Higher derivatives, class $C^n$}{derivative:sec:taylor}
+Let $f\colon I\to\R$, $I$ an interval with more than one point. Put $f^{(0)}=f$;
+the \emph{$n$-th derivative} $f^{(n)}$ is the derivative of $f^{(n-1)}$.
+
+For $n\ge0$, $f$ is \emph{of class $C^n$ on} $I$ if $f^{(n)}$ exists and is
+continuous on $I$, and of class $C^\infty$ if this holds for every $n$.
+
+For $n\ge1$, $f$ is \emph{$n$ times differentiable at} $x_0\in I$ if
+$f',\dots,f^{(n-1)}$ exist on $I\cap(x_0-r,x_0+r)$ for some $r>0$ and
+$f^{(n-1)}$ is differentiable at $x_0$.
+\end{essdef}
+
+\begin{essdef}[2]{Taylor polynomial}{derivative:def:taylor}
+Let $f$ be defined on an interval and $n$ times differentiable at the point
+$x_0$ of this interval. Its \emph{Taylor polynomial of degree $n$} at $x_0$ is
+\[
+  P_n(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k .
+\]
+
+It has the same derivatives at $x_0$ as $f$ up to order $n$:
+$P_n^{(j)}(x_0)=f^{(j)}(x_0)$ for $0\le j\le n$ (\bk{derivative:lem:taylor}).
+
+For $f(x)=x^3$, $x_0=1$ and $n=2$: $P_2(x)=1+3(x-1)+3(x-1)^2$, and the error is
+$f(x)-P_2(x)=(x-1)^3$.
+\end{essdef}
+
+\begin{essthm}[3]{Taylor's theorem with Lagrange
+remainder}{derivative:thm:taylor}
+Let $n\ge0$, let $f$ be $n+1$ times differentiable on an interval $I$ containing
+$x_0$ and $x$, and let
+$P_n(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k$ be its Taylor polynomial
+of degree $n$ at $x_0$. Then there is $c$ between $x_0$ and $x$ (strictly
+between them if $x\ne x_0$) with
+\[
+  f(x)=P_n(x)+\frac{f^{(n+1)}(c)}{(n+1)!}(x-x_0)^{n+1} .
+\]
+
+Hence, if $\abs{f^{(n+1)}}\le K$ between $x_0$ and $x$,
+\[
+  \abs{f(x)-P_n(x)}\le\frac K{(n+1)!}\abs{x-x_0}^{n+1} .
+\]
+
+For $n=0$ this is the mean value theorem.
+\end{essthm}
+
+\Needspace{18\baselineskip}
+\begin{essproof}[2]{Rolle's theorem, $n+1$ times}{derivative:thm:taylor}
+Let $f$ be $n+1$ times differentiable on an interval containing $x_0$ and
+$x\ne x_0$, and let $P_n$ be its Taylor polynomial of degree $n$ at $x_0$.
+
+\emph{Step 1: the unknown constant.} Choose $M$ with
+$f(x)=P_n(x)+M(x-x_0)^{n+1}$, and let
+\[
+  g(t)=f(t)-P_n(t)-M(t-x_0)^{n+1} .
+\]
+
+\emph{Step 2: the zeros.} $g(x)=0$ by the choice of $M$, and
+$g(x_0)=g'(x_0)=\dots=g^{(n)}(x_0)=0$, because $P_n$ and $f$ have the same
+derivatives up to order $n$ at $x_0$.
+
+\emph{Step 3: Rolle.} From $g(x_0)=g(x)=0$ there is $x_1$ strictly between $x_0$
+and $x$ with $g'(x_1)=0$. From $g'(x_0)=g'(x_1)=0$ there is $x_2$ strictly
+between $x_0$ and $x_1$ with $g''(x_2)=0$. After $n+1$ applications,
+$c=x_{n+1}$ satisfies $g^{(n+1)}(c)=0$.
+
+\emph{Step 4: read off $M$.} Since $P_n^{(n+1)}=0$,
+$0=g^{(n+1)}(c)=f^{(n+1)}(c)-(n+1)!\,M$, that is,
+$M=\frac{f^{(n+1)}(c)}{(n+1)!}$.
 \end{essproof}
 
 \begin{essex}[2]{Estimating a remainder}{derivative:ex:remainder}
-For $f(x)=\sqrt{1+x}$ at $x_0=0$, $P_1(x)=1+\frac x2$ and
-$f''(c)=-\frac14(1+c)^{-3/2}$, so by Taylor's theorem
-(\bk{derivative:thm:taylor}) with $n=1$, for $x\ge0$,
-$1+\frac x2-\frac{x^2}8\le\sqrt{1+x}\le1+\frac x2$.
+Let $f(x)=\sqrt{1+x}$ and $x_0=0$. Then $f'(0)=\frac12$ and
+$f''(x)=-\frac14(1+x)^{-3/2}$, so $P_1(x)=1+\frac x2$. Taylor's theorem with
+$n=1$ gives, for $x>0$, a point $c\in(0,x)$ with
+\[
+  \sqrt{1+x}=1+\frac x2-\frac{x^2}{8(1+c)^{3/2}} .
+\]
+
+Since $0<(1+c)^{-3/2}<1$, it follows that
+\[
+  1+\frac x2-\frac{x^2}8\le\sqrt{1+x}\le1+\frac x2\qquad\text{for }x\ge0 .
+\]
+
+For $x=0.21$: $1.0994875\le\sqrt{1.21}=1.1\le1.105$.
 \end{essex}
 
+\begin{essex}[2]{A remainder that does not tend to $0$}{derivative:ex:geometric}
+The function $f(x)=\frac1{1+x^2}$ is of class $C^\infty$ on $\R$. For every
+$m\ge0$, its Taylor polynomial of degree $2m$ at $0$ is
+\[
+  P_{2m}(x)=1-x^2+x^4-\dots+(-1)^mx^{2m},\qquad\text{and}\qquad
+  \abs{f(x)-P_{2m}(x)}=\frac{x^{2m+2}}{1+x^2} .
+\]
+
+As $m\to\infty$, this error tends to $0$ if $\abs x<1$, is $\frac12$ for every
+$m$ if $\abs x=1$, and tends to $\infty$ if $\abs x>1$. So the Taylor
+polynomials of a function of class $C^\infty$ need not converge to the function.
+\end{essex}
+
+\Needspace{13\baselineskip}
 \esssection{Convex functions}
 
-\begin{essdef}[3]{Convex function}{derivative:def:convex}
-Let $I$ be an interval. A function $f\colon I\to\R$ is convex if
-$f((1-t)x+ty)\le(1-t)f(x)+tf(y)$ for all $x,y\in I$ and $t\in[0,1]$: chords
-lie on or above the graph. It is concave if $-f$ is convex.
+\begin{essdef}[2]{Convex function}{derivative:def:convex}
+Let $I$ be an interval. A function $f\colon I\to\R$ is \emph{convex} if
+\[
+  f\bigl((1-t)x+ty\bigr)\le(1-t)f(x)+tf(y)\qquad
+  \text{for all }x,y\in I\text{ and }t\in[0,1] :
+\]
+every chord lies on or above the graph. It is \emph{concave} if $-f$ is convex.
+
+For $f(x)=x^2$, the points $x=1$, $y=3$ and $t=\frac12$ give $f(2)=4$ on the
+graph and $\frac{1+9}2=5$ on the chord.
 \end{essdef}
 
 \begin{essthm}[2]{Three chords}{derivative:lem:three-chords}
-Let $f\colon I\to\R$, $I$ an interval, $x<y<z$ in $I$ and
-$s(u,v)=\frac{f(v)-f(u)}{v-u}$. The convexity inequality at $y$,
-$f(y)\le\frac{z-y}{z-x}f(x)+\frac{y-x}{z-x}f(z)$, is equivalent to $s(x,y)\le
-s(x,z) \le s(y,z)$, and to $s(x,y)\le s(y,z)$. So $f$ is convex if and only if
-these hold for all $x<y<z$ in $I$: its slopes increase.
+Let $I$ be an interval, $f\colon I\to\R$, and let
+$s(u,v)=\frac{f(v)-f(u)}{v-u}$ be the slope of the chord between the points of
+abscissas $u\ne v$. If $f$ is convex, then for all $x<y<z$ in $I$,
+\[
+  s(x,y)\le s(x,z)\le s(y,z) .
+\]
+
+Conversely, if $s(x,y)\le s(y,z)$ for all $x<y<z$ in $I$, then $f$ is convex.
+
+For $f(x)=x^2$ and the points $0<1<3$ the slopes are $1\le3\le4$.
 \end{essthm}
 
 \begin{essthm}[3]{Convexity and derivatives}{derivative:thm:convex}
-Let $f$ be differentiable on an open interval $I$. Then $f$ is convex if and
-only if $f'$ is increasing; a convex $f$ lies on or above its tangents, $f(y)\ge
-f(x)+f'(x)(y-x)$ for all $x,y\in I$; and if $f$ is twice differentiable, $f$
-is convex if and only if $f''\ge0$. Hence, at a critical point (a zero of
-$f'$), a convex differentiable function has a global minimum.
+Let $f$ be differentiable on an open interval $I$.
+\begin{itemize}
+  \item $f$ is convex if and only if $f'$ is increasing. If $f$ is twice
+        differentiable, $f$ is convex if and only if $f''\ge0$.
+  \item If $f$ is convex, the graph lies on or above each tangent:
+        \[
+          f(y)\ge f(x)+f'(x)(y-x)\qquad\text{for all }x,y\in I .
+        \]
+\end{itemize}
+
+Consequently a convex differentiable function on $I$ has a global minimum at
+every critical point, that is, at every zero of $f'$.
 \end{essthm}
 
 \begin{essmethod}[2]{prove an inequality between functions}
 \begin{steps}
-  \item Study $h=f-g$: compute $h'$, find its sign, deduce where $h$
-        increases and decreases (\bk{derivative:cor:mvt}), and compare with
-        the value of $h$ at its minimum; for example $\log(1+x)-\frac x{1+x}$ is
-        smallest at $0$ (\exr{elementary:exr:log-inequalities}).
-  \item Or use convexity: a convex function lies above its tangents and below
-        its chords, and Jensen's inequality (\exr{derivative:exr:jensen}).
-  \item Or Taylor's formula with the sign of the remainder
-        (\bk{derivative:ex:remainder}).
+  \item \emph{Study the difference} $h=f-g$ on an interval: compute $h'$, find
+        its sign, deduce where $h$ increases and decreases, and compare the
+        minimum of $h$ with $0$. For example $h(x)=\log(1+x)-\frac x{1+x}$ has
+        $h'(x)=\frac x{(1+x)^2}$ on $(-1,\infty)$, so its minimum is $h(0)=0$:
+        $\log(1+x)\ge\frac x{1+x}$.
+  \item \emph{Or use convexity.} A convex function lies on or above its
+        tangents and on or below its chords.
+  \item \emph{Or use Taylor's theorem} and the sign of the remainder, as for
+        $\sqrt{1+x}\le1+\frac x2$ (\bk{derivative:ex:remainder}).
 \end{steps}
 \end{essmethod}
 
 \begin{esspitfall}
-\begin{tight}
-  \item Differentiable implies continuous (\bk{derivative:cor:continuous}),
-        not conversely: $\abs x$ is continuous on $\R$ but not differentiable
-        at $0$ (\bk{derivative:ex:powers}).
-  \item At an interior extremum of a differentiable function $f'=0$
-        (\bk{derivative:thm:fermat}), but not conversely, and not at an
-        endpoint: $x^3$ has derivative $0$ at $0$ without an extremum there,
-        and $f(x)=x$ on $[0,1]$ has its maximum at $1$, where $f'=1$.
-        Likewise $f'>0$ on an interval makes $f$ strictly increasing
-        (\bk{derivative:cor:mvt}), but $x^3$ is strictly increasing with
-        derivative $0$ at $0$.
-  \item Differentiability at one point says nothing about the points nearby:
-        with Dirichlet's function $D$ ($D=1$ on $\Q$, $D=0$ elsewhere),
-        $f(x)=x^2D(x)$ is differentiable at $0$, with $f'(0)=0$, but it is not
-        even continuous at any $c\ne0$ (\exr{derivative:exr:one-point}).
-  \item A derivative need not be continuous: $f(x)=x^2\sin\frac1x$ for
-        $x\ne0$, $f(0)=0$, is differentiable on $\R$, but $f'$ is not
-        continuous at $0$ (\exr{elementary:exr:discontinuous-derivative}). By
-        Darboux's theorem (\bk{derivative:thm:darboux}) such a discontinuity
-        is never a jump.
-  \item A convex function is continuous on an open interval, not always at the
-        endpoints of a closed one: $f=0$ on $[0,1)$ with $f(1)=1$ is convex on
-        $[0,1]$ and discontinuous at $1$
-        (\exr{derivative:exr:convex-continuous}).
-\end{tight}
+\emph{Convex on a closed interval does not imply continuous.} A convex function
+on an open interval is continuous. But the function with $f=0$ on $[0,1)$ and
+$f(1)=1$ is convex on $[0,1]$ and discontinuous at $1$
+(\exr{derivative:exr:convex-continuous}).
 \end{esspitfall}
 
+\Needspace{34\baselineskip}
 \esssection{Exercises}
 
 \begin{essexercises}
-\begin{tight}
-  \item \exr{derivative:exr:definition}: derivatives of $\sqrt x$, $\frac1x$
-        and $x\abs x$ from the definition; $(x\abs x)'=2\abs x$ is not
-        differentiable at $0$ (\stars{3}).
-  \item \exr{derivative:exr:rational-powers}: the derivative of
-        $\sqrt[3]{x^2+1}$ by the chain rule and rational powers (\stars{1}).
-  \item \exr{derivative:exr:one-point}: with Dirichlet's function $D=1$ on $\Q$,
-        $0$ elsewhere, $x^2D(x)$ is differentiable at $0$ only (\stars{1}).
-  \item \exr{derivative:exr:lipschitz}: a differentiable $f$ on an interval is
-        $M$-Lipschitz if and only if $\abs{f'}\le M$ (\stars{3}).
-  \item \exr{derivative:exr:nonvanishing}: on an interval, a nowhere vanishing
-        derivative has constant sign, and a derivative has no jumps
-        (\stars{2}).
+\begin{itemize}
+  \item \exr{derivative:exr:definition}: the derivatives of $\sqrt x$, $\frac1x$
+        and $x\abs x$ from the definition; $(x\abs x)'=2\abs x$, which is not
+        differentiable at $0$ (\stars{2}).
+  \item \exr{derivative:exr:rational-powers}: by the chain rule, the derivative
+        of $\sqrt[3]{x^2+1}$ is $\frac{2x}{3(x^2+1)^{2/3}}$ (\stars{1}).
+  \item \exr{derivative:exr:one-point}: with $D=1$ on $\Q$ and $D=0$ elsewhere,
+        $x\mapsto x^2D(x)$ is differentiable at $0$ and at no other point
+        (\stars{1}).
+  \item \exr{derivative:exr:lipschitz}: a differentiable function $f$ on an
+        interval is $M$-Lipschitz if and only if $\abs{f'}\le M$ (\stars{3}).
+  \item \exr{derivative:exr:nonvanishing}: on an interval, a function whose
+        derivative has no zero is strictly monotone, and a derivative has no
+        jump (\stars{2}).
   \item \exr{derivative:exr:lhopital}:
-        $\frac{\sqrt{1+x}-1-x/2}{x^2}\to-\frac18$ by applying the rule twice,
-        in agreement with the Taylor remainder (\stars{2}).
-  \item \exr{derivative:exr:second-derivative}: for $f$ twice differentiable
-        on an open interval containing $c$, $f'(c)=0$ and $f''(c)>0$
-        give a strict local minimum (\stars{3}).
-  \item \exr{derivative:exr:jensen}: Jensen's inequality $f(\sum t_ix_i)\le
-        \sum t_if(x_i)$ for convex $f$, $t_i\ge0$, $\sum t_i=1$; hence
-        $(\frac{x_1+\dots+x_n}n)^2\le\frac{x_1^2+\dots+x_n^2}n$ (\stars{3}).
-  \item \exr{derivative:exr:convex-continuous}: a convex function on an
-        open interval has one-sided derivatives, so it is continuous; on
-        $[0,1]$, $f=0$ on $[0,1)$ with $f(1)=1$ is convex and discontinuous
-        (\stars{2}).
-  \item \exr{derivative:exr:descent}: if $f$ is differentiable on $\R$ and
-        $f'$ is $L$-Lipschitz, $L>0$, then $f(y)\le f(x) +f'(x)(y-x)+\frac
-        L2(y-x)^2$; gradient steps $x-\frac1Lf'(x)$ decrease $f$ by at least
-        $\frac1{2L}f'(x)^2$; if $f$ is bounded below, the iterates have $\sum
-        f'(x_k)^2<\infty$, so $f'(x_k)\to0$ (\stars{2}).
-  \item \exr{derivative:exr:ode}: for differentiable $f\colon\R\to\R$,
-        $f'=2f$ and $f(0)=0$ force $f=0$, as in \bk{derivative:prop:ode}
-        (\stars{2}).
-\end{tight}
+        $\frac{\sqrt{1+x}-1-x/2}{x^2}\to-\frac18$ as $x\to0$, by applying
+        l'H\^opital's rule twice (\stars{2}).
+  \item \exr{derivative:exr:second-derivative}: if $f$ is twice differentiable
+        on an open interval containing $c$, $f'(c)=0$ and $f''(c)>0$, then $f$
+        has a strict local minimum at $c$ (\stars{3}).
+  \item \exr{derivative:exr:jensen}: Jensen's inequality. If $f$ is convex on an
+        interval $I$, $x_i\in I$, $t_i\ge0$ and $\sum_{i=1}^nt_i=1$, then
+        $f\bigl(\sum_{i=1}^nt_ix_i\bigr)\le\sum_{i=1}^nt_if(x_i)$. Hence
+        $\bigl(\frac{x_1+\dots+x_n}n\bigr)^2\le\frac{x_1^2+\dots+x_n^2}n$
+        (\stars{3}).
+  \item \exr{derivative:exr:convex-continuous}: a convex function on an open
+        interval has a left and a right derivative at every point, so it is
+        continuous (\stars{2}).
+  \item \exr{derivative:exr:descent}: the descent lemma. If $f$ is
+        differentiable on $\R$ and $f'$ is $L$-Lipschitz, $L>0$, then
+        $f(y)\le f(x)+f'(x)(y-x)+\frac L2(y-x)^2$. So a gradient step
+        $x-\frac1Lf'(x)$ decreases $f$ by at least $\frac1{2L}f'(x)^2$; if $f$
+        is bounded below, the iterates $x_k$ satisfy $f'(x_k)\to0$ (\stars{2}).
+  \item \exr{derivative:exr:ode}: if $f\colon\R\to\R$ is differentiable, $f'=2f$
+        and $f(0)=0$, then $f=0$ (\stars{1}).
+\end{itemize}
 \end{essexercises}
