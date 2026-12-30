@@ -7,7 +7,7 @@
 telescope: $s_N=1-\frac1{N+1}\to1$. The sum is $1$.
 
 \emph{Second series.} $\frac1{n^2-1}=\frac12\bigl(\frac1{n-1}-\frac1{n+1}\bigr)$, so
-for $N\ge3$
+for $N\ge2$
 \[
   \sum_{n=2}^N\frac1{n^2-1}=\frac12\Bigl(1+\frac12-\frac1N-\frac1{N+1}\Bigr)
   \to\frac34 .
@@ -66,7 +66,7 @@ $n$, so $\limsup a_n^{1/n}=\frac12<1$, and the series converges.
 $n$, $\frac{a_{n+1}}{a_n}=\frac{3^n}{2^{n+1}}\to\infty$. So
 $\limsup\frac{a_{n+1}}{a_n}=\infty$, and part (i) of
 Theorem~\ref*{book-series:thm:ratio} does not apply; neither does part (ii),
-since the ratio is below $1$ for all large even $n$.
+since the ratio $\frac{2^n}{3^{n+1}}$ is below $1$ for every even $n$.
 
 % ---------------------------------------------------------------------
 \solution{series:exr:squares}
@@ -123,7 +123,8 @@ series $\sum\frac{(-1)^{n+1}}n$ converges
 linearity, $\frac12S=\frac12-\frac14+\frac16-\frac18+\cdots$. Inserting a $0$
 before each term gives the series
 $0+\frac12+0-\frac14+0+\frac16+0-\frac18+\cdots$, whose partial sums are
-those of $\frac12S$, each repeated twice; it still converges to $\frac12S$.
+$0$, followed by those of $\frac12S$, each repeated twice; it still converges
+to $\frac12S$.
 
 \emph{Step 2: add term by term.} Adding this series to $S$ term by term
 (Proposition~\ref*{book-series:prop:linear}): the terms of $S$ at odd
@@ -153,7 +154,8 @@ the alternating series test.
   c_n=\sum_{i=0}^n\frac{(-1)^i(-1)^{n-i}}{\sqrt{i+1}\sqrt{n-i+1}}
   =(-1)^n\sum_{i=0}^n\frac1{\sqrt{(i+1)(n-i+1)}}.
 \]
-By the inequality between geometric and arithmetic means,
+For $a,b\ge0$, $a+b-2\sqrt{ab}=(\sqrt a-\sqrt b)^2\ge0$, so
+$\sqrt{ab}\le\frac{a+b}2$. With $a=i+1$ and $b=n-i+1$,
 \[
   \sqrt{(i+1)(n-i+1)}\le\frac{(i+1)+(n-i+1)}2=\frac{n+2}2.
 \]
@@ -230,7 +232,7 @@ $\sum_{k=2}^\infty(k-1)k^{-s}\in[0,\infty]$, which is finite if and only if
 the series $\sum_{k\ge2}(k-1)k^{-s}$ converges. Since
 $\frac12k\le k-1\le k$ for $k\ge2$, this series converges if and only if
 $\sum k^{1-s}$ does, that is, if and only if $s-1>1$ (Corollary~\ref*{book-series:cor:p-series};
-for $s\le1$ the terms do not even tend to $0$).
+with $p=s-1$).
 
 (c) Cut $\Z$ into $\{0\}$, $\{1,2,\dots\}$ and $\{-1,-2,\dots\}$. For the absolute values,
 $\sum_{n\in\Z}\abs a^{\abs n}=1+2\sum_{n=1}^\infty\abs

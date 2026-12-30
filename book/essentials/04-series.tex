@@ -32,7 +32,10 @@ $\eps>0$ there is $N$ with $\abs{a_{m+1}+\dots+a_n}<\eps$ for all $n>m\ge N$.
 If a series $\sum a_n$ of real numbers converges, then $a_n\to0$ (as
 $a_n=s_n-s_{n-1}$ for the partial sums $s_n=a_1+\dots+a_n$).
 Convergent series can be added and multiplied by constants term by term
-(\bk{series:prop:linear}).
+(\bk{series:prop:linear}). For $N\in\N$, $\sum a_n$ converges if and only if
+its tail $\sum_{k\ge N}a_k$ does, and the sums $\sum_{k=N}^\infty a_k$ of the
+tails of a convergent series tend to $0$ as $N\to\infty$
+(\bk{series:prop:tail}).
 \end{essthm}
 
 \begin{essex}[3]{The harmonic series}{series:ex:harmonic}
@@ -95,9 +98,10 @@ $\alpha=\limsup\abs{a_n}^{1/n}\in[0,\infty]$. If $\alpha<1$, $\sum\abs{a_n}$
 converges; if $\alpha>1$, $\sum a_n$ diverges (\bk{series:thm:root}). If
 $a_n\ne0$ for all $n$: if $\limsup\abs{\frac{a_{n+1}}{a_n}}<1$,
 $\sum\abs{a_n}$ converges; if $\abs{\frac{a_{n+1}}{a_n}}\ge1$ from some point
-on (for instance if $\liminf>1$), $\sum a_n$ diverges. With limit $1$ both
-tests are inconclusive: $\alpha=1$ for both $\sum\frac1n$ (divergent) and
-$\sum\frac1{n^2}$ (convergent).
+on (for instance if $\liminf>1$), $\sum a_n$ diverges. A limit equal to $1$
+decides nothing by itself: $\abs{a_n}^{1/n}$ and $\abs{\frac{a_{n+1}}{a_n}}$
+tend to $1$ for both $\sum\frac1n$ (divergent) and $\sum\frac1{n^2}$
+(convergent).
 \end{essthm}
 
 \begin{essproof}[2]{Compare with a geometric series}{series:thm:ratio}
@@ -137,7 +141,7 @@ inequality).
 
 \begin{essthm}[3]{Alternating series test}{series:thm:alternating}
 Let $(a_n)$ be decreasing with $a_n\to0$. Then $\sum(-1)^{n+1}a_n$ converges,
-and its sum $S$ satisfies $\abs{S-s_n}\le a_{n+1}$ for every $n$, where $s_n=
+and its sum $S$ satisfies $\abs{S-s_n}\le a_{n+1}$ for every $n\ge1$, where $s_n=
 \sum_{k=1}^n(-1)^{k+1}a_k$.
 \end{essthm}
 
