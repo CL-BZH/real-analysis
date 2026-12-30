@@ -333,8 +333,7 @@ If $\alpha=1$ the test is inconclusive.
 suprema $u_n=\sup_{k\ge n}\abs{a_k}^{1/k}$ decrease to $\alpha$, so $u_N<q$ for
 some
 $N$, and then $\abs{a_n}^{1/n}\le u_n\le u_N<q$, that is $\abs{a_n}<q^n$,
-for $n\ge N$ (this is the first statement of the box \emph{The form used
-in the convergence tests}, p.~\pageref{sequences:box:limsup-form}; taking
+for $n\ge N$ (this is \cref{sequences:prop:limsup-form}(i); taking
 $n$-th powers preserves the
 inequality, by Step~1 of the proof of \cref{real-numbers:thm:roots}).
 
@@ -529,9 +528,7 @@ $(s_{2n+1})$ is bounded below by $s_2$. By monotone convergence
 (\cref{sequences:thm:monotone}), $s_{2n}\to L$ and
 $s_{2n+1}\to L'$; and $L'-L=\lim(s_{2n+1}-s_{2n})=\lim a_{2n+1}=0$. So the
 even-indexed and the odd-indexed partial sums have the same limit $L$;
-therefore $s_n\to L$ (box \emph{Even and odd terms},
-p.~\pageref{sequences:box:even-odd}), and
-$S=L$.
+therefore, by \cref{sequences:prop:even-odd}, $s_n\to L$, and $S=L$.
 
 \emph{Step 5: the error.} An increasing sequence is below its limit and a
 decreasing one above it (\cref{sequences:thm:monotone}): for every $k$,

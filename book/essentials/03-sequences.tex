@@ -40,13 +40,18 @@ $\abs{x_n}\le\max(\abs{x_1},\dots,\abs{x_{N-1}},\abs x+1)$ for all $n$.
 \begin{essthm}[3]{Algebraic limit theorem}{sequences:thm:algebra}
 If $x_n\to x$ and $y_n\to y$, then $cx_n\to cx$ for every $c\in\R$,
 $x_n+y_n\to x+y$, $x_ny_n\to xy$, and $\frac{x_n}{y_n}\to\frac xy$ if $y\ne0$
-(the finitely many terms with $y_n=0$ being discarded).
+(the finitely many terms with $y_n=0$ being discarded). For infinite limits
+(\bk{sequences:prop:infinity}): if $x_n\to\infty$, then $\frac1{x_n}\to0$,
+$x_n+y_n\to\infty$ when $(y_n)$ is bounded below, and $x_ny_n\to\infty$ when
+$y_n\to y>0$ or $y_n\to\infty$; nothing can be said of a difference
+$x_n-y_n$ of two sequences tending to $\infty$.
 \end{essthm}
 
 \begin{essthm}[3]{Order limit theorem}{sequences:thm:order}
 Let $x_n\to x$ and $y_n\to y$. If $x_n\ge0$ from some $n$ on, then $x\ge0$;
 if $x_n\le y_n$ for all $n$, then $x\le y$; if $a\le x_n\le b$ for all $n$,
-then $a\le x\le b$.
+then $a\le x\le b$. It is enough that the inequalities hold from some index
+on.
 \end{essthm}
 
 \begin{essthm}[3]{Squeeze theorem}{sequences:thm:squeeze}
@@ -93,7 +98,8 @@ to $\frac{x_n-x_1}{n-1}$.
 An increasing sequence $(x_n)$ of real numbers that is bounded above
 converges, to $\sup_nx_n$; a decreasing sequence $(x_n)$ that is bounded below
 converges, to $\inf_nx_n$. An increasing sequence that is not bounded above
-tends to $\infty$.
+tends to $\infty$, and a decreasing one that is not bounded below tends to
+$-\infty$.
 \end{essthm}
 
 \begin{essproof}[3]{One term beyond $s-\eps$, then all}{sequences:thm:monotone}
@@ -106,8 +112,8 @@ $\eps>0$, $s-\eps$ is not an upper bound, so $x_N>s-\eps$ for some $N$.
 \begin{essex}[3]{The number $e$}{sequences:ex:e}
 The sequence $e_n=(1+\frac1n)^n$ is increasing and bounded above by $3$, so it
 converges; its limit is $e$, with $2<e\le3$. Expand by the binomial theorem:
-$e_n=\sum_{k=0}^n\frac1{k!}(1-\frac1n)\cdots(1-\frac{k-1}n)$; each term
-increases with $n$, and
+$e_n=\sum_{k=0}^n\frac1{k!}(1-\frac1n)\cdots(1-\frac{k-1}n)$; when $n$
+becomes $n+1$, no term decreases and a positive term is added; and
 $e_n\le\sum_{k=0}^n\frac1{k!}\le1+\sum_{k=1}^n2^{1-k}<3$ because
 $k!\ge2^{k-1}$.
 \end{essex}
@@ -115,8 +121,8 @@ $k!\ge2^{k-1}$.
 \begin{essex}[2]{The Babylonian method}{sequences:ex:babylonian}
 Let $x_1=2$ and $x_{n+1}=\frac12(x_n+\frac2{x_n})$. By induction $x_n>0$ and
 $x_n^2\ge2$, so the sequence decreases; its limit $L>0$ satisfies
-$L=\frac12(L+\frac2L)$, so $L=\sqrt2$. The error is roughly squared at each
-step: $x_{n+1}-\sqrt2\le \frac{(x_n-\sqrt2)^2}{2\sqrt2}$ (Newton's method for
+$L=\frac12(L+\frac2L)$, so $L=\sqrt2$. The new error is smaller than the
+square of the old one: $x_{n+1}-\sqrt2\le \frac{(x_n-\sqrt2)^2}{2\sqrt2}$ (Newton's method for
 $t^2-2$).
 \end{essex}
 
@@ -197,7 +203,8 @@ For natural numbers $n_1<n_2<\cdots$, the sequence $(x_{n_k})_{k\ge1}$ is a
 subsequence of $(x_n)$. If $x_n\to x$, every subsequence converges to $x$
 (\bk{sequences:prop:subsequence}), because $n_k\ge k$. So two subsequences
 with different limits prove divergence, as for $(-1)^n$. In the other
-direction, if $x_{2n}\to L$ and $x_{2n-1}\to L$, then $x_n\to L$.
+direction, if $x_{2n}\to L$ and $x_{2n-1}\to L$, then $x_n\to L$
+(\bk{sequences:prop:even-odd}).
 \end{essdef}
 
 \begin{essthm}[3]{Bolzano--Weierstrass}{sequences:thm:bw}
@@ -230,9 +237,10 @@ For a bounded sequence $(x_n)$: $\liminf x_n\le\limsup x_n$; some subsequence
 converges to $\limsup x_n$, and every convergent subsequence has a limit
 $\le\limsup x_n$ (likewise for $\liminf$ with $\ge$); and $(x_n)$ converges if
 and only if $\liminf x_n=\limsup x_n$, the limit being this common value.
-The form used in the convergence tests: for every $\eps>0$,
-$x_n<\limsup x_n+\eps$ for all $n$ from some index on, and
-$x_n>\limsup x_n-\eps$ for infinitely many $n$.
+The form used in the convergence tests (\bk{sequences:prop:limsup-form}),
+valid for every sequence, bounded or not, and $q\in\R$: if $\limsup x_n<q$,
+then $x_n<q$ for all $n$ from some index on; if $\limsup x_n>q$, then $x_n>q$
+for infinitely many $n$.
 For $x_n\ge0$ and $c>0$, $\limsup cx_n=c\limsup x_n$ in $[0,\infty]$
 (\bk{sequences:lem:limsup-scaling}).
 \end{essthm}

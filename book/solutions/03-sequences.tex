@@ -93,10 +93,9 @@ $g(\ell_2)=\ell_2$.
 (c) $g(\ell)=\ell$ means $2\ell+1=\ell^2+\ell$, that is $\ell^2-\ell-1=0$, whose
 roots are $\frac{1\pm\sqrt5}2$; only $\varphi=\frac{1+\sqrt5}2\approx1.618$ lies
 in
-$[1,2]$. So $\ell_1=\ell_2=\varphi$. Given $\eps>0$, choose $N_1$ and $N_2$ with
-$\abs{x_{2n-1}-\varphi}<\eps$ for $n\ge N_1$ and $\abs{x_{2n}-\varphi}<\eps$ for
-$n\ge N_2$; then $\abs{x_m-\varphi}<\eps$ for $m\ge2\max(N_1,N_2)$. So
-$x_n\to\varphi$.
+$[1,2]$. So $\ell_1=\ell_2=\varphi$; that is, $x_{2n-1}\to\varphi$ and
+$x_{2n}\to\varphi$. Therefore, by
+Proposition~\ref*{book-sequences:prop:even-odd}, $x_n\to\varphi$.
 
 % ---------------------------------------------------------------------
 \solution{sequences:exr:ratio}
@@ -133,8 +132,8 @@ not a peak, there is $n_2>n_1$ with $x_{n_2}>x_{n_1}$. Since $n_2$ is also large
 than every peak, it is not a peak, so there is $n_3>n_2$ with $x_{n_3}>x_{n_2}$.
 Continuing by induction gives a strictly increasing subsequence.
 
-(b) A bounded sequence has a monotone subsequence by (a). That subsequence is
-bounded, so it converges by Theorem~\ref*{book-sequences:thm:monotone}.
+(b) A bounded sequence has a monotone subsequence by (a) (``finitely many
+peaks'' includes the case of no peak). That subsequence is bounded, so it converges by Theorem~\ref*{book-sequences:thm:monotone}.
 
 % ---------------------------------------------------------------------
 \solution{sequences:exr:limsup-sum}

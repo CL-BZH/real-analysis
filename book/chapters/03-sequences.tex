@@ -5,8 +5,8 @@
 \chaptersubtitle{Limits, monotone sequences, Bolzano--Weierstrass and Cauchy}
 
 \begin{chapterintro}
-Every limiting process in analysis (continuity, derivative, integral, sum of
-a series) is built from limits of sequences. This chapter gives the
+The limiting processes of analysis (continuity, derivative, integral, sum of
+a series) can all be described with limits of sequences. This chapter gives the
 definition of $x_n\to x$, the rules for computing limits, and the three
 theorems that turn the completeness axiom into a working tool: bounded
 monotone sequences converge, bounded sequences have convergent
@@ -25,7 +25,8 @@ You will learn:
   \item $\limsup$ and $\liminf$, and how they detect convergence.
 \end{itemize}
 \prerequisites{\cref{ch:real-numbers}: suprema, the Archimedean
-property, nested intervals, the triangle inequality.}
+property, nested intervals, the triangle inequality, roots, Bernoulli's
+inequality and the binomial theorem.}
 \end{chapterintro}
 
 % =====================================================================
@@ -52,17 +53,6 @@ A sequence that converges to some $x$ is \emph{convergent}; otherwise it is
 \emph{divergent}.
 \end{definition}
 
-\paragraph{Shift of index.}\pagelabel{sequences:par:shift}
-Shifting the index does not change convergence: for $k\in\N$,
-$(x_{n+k})_n$ converges to $x$ if and only if $(x_n)$ does. Let $\eps>0$.
-If $\abs{x_m-x}<\eps$ for all $m\ge N$, then $\abs{x_{n+k}-x}<\eps$ for all
-$n\ge N$, because $n+k\ge N$. Conversely, if $\abs{x_{n+k}-x}<\eps$ for all
-$n\ge N$, then $\abs{x_m-x}<\eps$ for all $m\ge N+k$, because $m=n+k$ with
-$n=m-k\ge N$. In the same way, changing or deleting finitely many terms of
-a sequence changes neither its convergence nor its limit: only the terms
-with $n\ge N$ enter the definition, and $N$ may be taken beyond the last
-changed term.
-
 In words: whatever tolerance $\eps$ is prescribed, the sequence eventually
 stays within $\eps$ of $x$, that is, in the interval $\ball
 x\eps=(x-\eps,x+\eps)$
@@ -85,9 +75,44 @@ tolerances usually need larger $N$.
 \end{axis}
 \end{tikzpicture}
 \caption{$x_n\to x$: for the band of half-width $\eps$ around $x$ there is an
-$N$ after which every term lies in the band. Here $x_n=1+(-1)^n\frac{1.3}n$.}
+$N$ from which on every term lies in the band. Here
+$x_n=1+(-1)^n\frac{1.3}n$, $x=1$, $\eps=0.15$ and $N=9$.}
 \label{sequences:fig:limit}
 \end{figure}
+
+The beginning of a sequence plays no role in the definition: only the terms
+from some index on matter.
+
+\begin{proposition}[Shift of index]
+\label{sequences:prop:shift}%
+\pagelabel{sequences:par:shift}%
+Let $(x_n)$ be a sequence and $x\in\R$.
+\begin{enumerate}
+  \item For $k\in\N$, the shifted sequence $(x_{n+k})_{n\ge1}$ converges to
+        $x$ if and only if $(x_n)$ converges to $x$.
+  \item If $(y_n)$ is a sequence with $y_n=x_n$ for all $n$ from some index
+        on, then $(y_n)$ converges to $x$ if and only if $(x_n)$ converges
+        to $x$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $\eps>0$.
+
+(i) If $\abs{x_m-x}<\eps$ for all $m\ge N$, then $\abs{x_{n+k}-x}<\eps$ for
+all $n\ge N$, because $n+k\ge N$. Conversely, if $\abs{x_{n+k}-x}<\eps$ for
+all $n\ge N$, then $\abs{x_m-x}<\eps$ for all $m\ge N+k$, because $m=n+k$
+with $n=m-k\ge N$.
+
+(ii) Let $y_n=x_n$ for all $n\ge n_0$. If $\abs{x_n-x}<\eps$ for all
+$n\ge N$, then $\abs{y_n-x}=\abs{x_n-x}<\eps$ for all $n\ge\max(N,n_0)$. The
+converse is the same statement with $(x_n)$ and $(y_n)$ exchanged.
+\end{proof}
+
+Hence changing finitely many terms of a sequence changes neither its
+convergence nor its limit. Nor does deleting finitely many terms: if $k$
+terms are deleted, the $n$-th term of the new sequence is $x_{n+k}$ for all
+$n$ from some index on, so both parts of the proposition apply.
 
 \begin{example}[$1/n\to0$]
 \label{sequences:ex:one-over-n}
@@ -196,6 +221,10 @@ being unbounded above: the sequence $y_n=\bigl(1+(-1)^n\bigr)n$, that is
 $0,4,0,8,0,12,\dots$, is not bounded above, but $y_n=0$ for every odd $n$,
 so no $N$ satisfies $y_n>1$ for all $n\ge N$, and $y_n\not\to\infty$.
 
+A sequence with $x_n\to\infty$ does not converge: if $x_n\to x\in\R$, then
+$x_n<x+1$ for all $n$ from some index on, while $x_n\to\infty$ gives
+$x_n>x+1$ for all $n$ from some index on.
+
 % =====================================================================
 \section{The limit theorems}
 \label{sequences:sec:theorems}
@@ -289,26 +318,75 @@ The algebraic limit theorem starts from two \emph{convergent} sequences. It
 does not say that a convergent sum has convergent terms: for
 $x_n=(-1)^n$ and $y_n=(-1)^{n+1}$, $x_n+y_n=0$ for every $n$, so
 $(x_n+y_n)$ converges, while neither $(x_n)$ nor $(y_n)$ does; writing
-$\lim(x_n+y_n)=\lim x_n+\lim y_n$ here would be meaningless. Nor does it
-cover limits $\pm\infty$: for $x_n=n+1$ and $y_n=n$, both tend to $\infty$,
-and $x_n-y_n=1\to1$, whereas for $x_n=2n$ and $y_n=n$, $x_n-y_n=n\to\infty$.
-A difference of two sequences tending to $\infty$ can do anything.
+$\lim(x_n+y_n)=\lim x_n+\lim y_n$ here would be meaningless.
+
+Nor does the theorem cover limits $\pm\infty$: for $x_n=n+1$ and $y_n=n$,
+both tend to $\infty$, and $x_n-y_n=1\to1$, whereas for $x_n=2n$ and
+$y_n=n$, $x_n-y_n=n\to\infty$. A difference of two sequences tending to
+$\infty$ can be any sequence $(d_n)$ at all: take $y_n=n+\abs{d_n}$ and
+$x_n=y_n+d_n$; then $y_n\ge n$ and $x_n\ge n$, so both tend to $\infty$, and
+$x_n-y_n=d_n$.
 \end{pitfall}
+
+Some rules do hold for limits equal to $\infty$.
+
+\begin{proposition}[Computing with infinite limits]
+\label{sequences:prop:infinity}
+Let $x_n\to\infty$.
+\begin{enumerate}
+  \item If $y_n\ge x_n$ for all $n$, then $y_n\to\infty$.
+  \item If $(y_n)$ is bounded below, then $x_n+y_n\to\infty$.
+  \item If $y_n\to y$ with $y>0$, or if $y_n\to\infty$, then
+        $x_ny_n\to\infty$.
+  \item $\frac1{x_n}\to0$ (the finitely many terms with $x_n=0$ are
+        discarded). Conversely, if $z_n>0$ for all $n$ and $z_n\to0$, then
+        $\frac1{z_n}\to\infty$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $M\in\R$; it is enough to consider $M>0$, since a sequence that is
+eventually larger than $1$ is eventually larger than every $M\le0$.
+
+(i) There is $N$ with $x_n>M$ for $n\ge N$; then $y_n\ge x_n>M$ for
+$n\ge N$.
+
+(ii) Let $y_n\ge m$ for all $n$. There is $N$ with $x_n>M-m$ for $n\ge N$;
+then $x_n+y_n>(M-m)+m=M$ for $n\ge N$.
+
+(iii) In both cases there are $c>0$ and $N_1$ with $y_n>c$ for $n\ge N_1$:
+take $c=\frac y2$ if $y_n\to y$ (tolerance $\frac y2$), and $c=1$ if
+$y_n\to\infty$. There is $N_2$ with $x_n>\frac Mc$ for $n\ge N_2$. For
+$n\ge\max(N_1,N_2)$, $x_ny_n>\frac Mc\cdot c=M$
+(\cref{real-numbers:prop:order}(v)).
+
+(iv) Let $\eps>0$. There is $N$ with $x_n>\frac1\eps$ for $n\ge N$; then
+$0<\frac1{x_n}<\eps$ for $n\ge N$. Conversely, there is $N$ with
+$0<z_n<\frac1M$ for $n\ge N$; then $\frac1{z_n}>M$ for $n\ge N$.
+\end{proof}
+
+For example, $n^2-n=n^2\bigl(1-\frac1n\bigr)\to\infty$ by (iii), since
+$n^2\ge n\to\infty$ and $1-\frac1n\to1$. In (iv) the sign matters: for
+$z_n=\frac{(-1)^n}n\to0$, $\frac1{z_n}=(-1)^nn$ tends neither to $\infty$
+nor to $-\infty$.
 
 \begin{theorem}[Order limit theorem]
 \label{sequences:thm:order}
 Let $x_n\to x$ and $y_n\to y$.
 \begin{enumerate}
-  \item If $x_n\ge0$ for all $n$ (or for all $n$ from some point on), then
-        $x\ge0$.
+  \item If $x_n\ge0$ for all $n$, then $x\ge0$.
   \item If $x_n\le y_n$ for all $n$, then $x\le y$.
   \item If $a\le x_n\le b$ for all $n$, then $a\le x\le b$.
 \end{enumerate}
+It is enough that the inequalities hold for all $n$ from some index on.
 \end{theorem}
 
 \begin{proof}
-(i) Suppose $x<0$ and take $\eps=-x>0$. For large $n$,
-$\abs{x_n-x}<-x$, which gives $x_n<x-x=0$: a contradiction.
+(i) Suppose $x<0$ and take $\eps=-x>0$. There is $N$ with $\abs{x_n-x}<-x$
+for all $n\ge N$, which gives $x_n<x+(-x)=0$ for all $n\ge N$. This
+contradicts $x_n\ge0$, even if the inequality $x_n\ge0$ is only known from
+some index on.
+
 (ii) Apply (i) to $y_n-x_n\to y-x$ (\cref{sequences:thm:algebra}).
 (iii) Apply (ii) to the constant sequences $a$ and $b$.
 \end{proof}
@@ -320,13 +398,14 @@ is $0$. The order limit theorem only ever gives $\le$.
 
 \begin{theorem}[Squeeze theorem]
 \label{sequences:thm:squeeze}
-If $x_n\le y_n\le z_n$ for all $n$, and $x_n\to L$ and $z_n\to L$, then $y_n\to
-L$.
+If $x_n\le y_n\le z_n$ for all $n$ (or for all $n$ from some index on), and
+$x_n\to L$ and $z_n\to L$, then $y_n\to L$ (\cref{sequences:fig:squeeze}).
 \end{theorem}
 
 \begin{proof}
-Let $\eps>0$. Choose $N$ with $L-\eps<x_n$ and $z_n<L+\eps$ for $n\ge N$ (take
-the larger of the two indices given by the two limits). For $n\ge N$,
+Let $\eps>0$. Choose $N$ with $x_n\le y_n\le z_n$, $L-\eps<x_n$ and
+$z_n<L+\eps$ for all $n\ge N$ (take the largest of the three indices given by
+the hypothesis and by the two limits). For $n\ge N$,
 $L-\eps<x_n\le y_n\le z_n<L+\eps$, so $\abs{y_n-L}<\eps$.
 \end{proof}
 
@@ -372,7 +451,8 @@ to $0$ if and only if its absolute values do: first reading in the box
 \emph{Three ways to read the definition},
 p.~\pageref{sequences:box:readings}).
 
-(ii) \emph{Case $a\ge1$.} Write $a^{1/n}=1+h_n$ with $h_n\ge0$. Bernoulli gives
+(ii) \emph{Case $a\ge1$.} Write $a^{1/n}=1+h_n$; then $h_n\ge0$, because
+$0<t<1$ would give $t^n<1\le a$. Bernoulli gives
 $a=(1+h_n)^n\ge1+nh_n$, so $0\le h_n\le\frac{a-1}n\to0$. By the squeeze
 theorem $h_n\to0$; therefore $a^{1/n}=1+h_n\to1$. \emph{Case $a<1$.}
 Then $(\frac1a)^{1/n}a^{1/n}$ is a positive number whose $n$-th power is
@@ -380,7 +460,8 @@ $\frac1a\cdot a=1$, so it equals $1$ (\cref{real-numbers:thm:roots}). Hence
 $a^{1/n}=1/(1/a)^{1/n}\to\frac11=1$ by the first case and
 \cref{sequences:thm:algebra}(iv).
 
-(iii) Write $n^{1/n}=1+h_n$ with $h_n\ge0$. For $n\ge2$, keeping one term of the
+(iii) Write $n^{1/n}=1+h_n$, with $h_n\ge0$ as in (ii), since $n\ge1$. For
+$n\ge2$, keeping one term of the
 binomial expansion (\cref{real-numbers:lem:binomial}; all terms are $\ge0$),
 \[
   n=(1+h_n)^n\ge\binom n2h_n^2=\frac{n(n-1)}2h_n^2,
@@ -475,29 +556,13 @@ one or the other. (``Strictly'' increasing means $x_n<x_{n+1}$.)
 An increasing sequence that is bounded above converges, to
 $\sup\{x_n:n\in\N\}$. A decreasing sequence that is bounded below converges,
 to $\inf\{x_n:n\in\N\}$. An increasing sequence that is not bounded above
-tends to $\infty$.
+tends to $\infty$, and a decreasing sequence that is not bounded below
+tends to $-\infty$.
 \end{theorem}
 
-\begin{proof}
-\emph{Step 1: the candidate.} Let $(x_n)$ be increasing and bounded above. By
-completeness, $s=\sup\{x_n\}$ exists.
+\Cref{sequences:fig:monotone} shows why the theorem holds.
 
-\emph{Step 2: a term close to $s$.} Let $\eps>0$. Since $s-\eps$ is not an upper
-bound (\cref{real-numbers:prop:approx}), there is $N$ with $x_N>s-\eps$.
-
-\emph{Step 3: all later terms are close.} For $n\ge N$, monotonicity and the
-upper bound give $s-\eps<x_N\le x_n\le s$, so $\abs{x_n-s}<\eps$.
-
-The decreasing case follows by applying this to $(-x_n)$: if $(x_n)$ is
-decreasing and bounded below by $m$, then $(-x_n)$ is increasing and
-bounded above by $-m$; therefore $-x_n\to\sup\{-x_n\}=-\inf\{x_n\}$
-(\cref{real-numbers:prop:inf}), and $x_n\to\inf\{x_n\}$ by
-\cref{sequences:thm:algebra}(i). If $(x_n)$ is
-increasing and not bounded above, then for every $M$ some $x_N>M$, and then
-$x_n\ge x_N>M$ for $n\ge N$.
-\end{proof}
-
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=11cm,height=5cm,xmin=0,xmax=26,ymin=0,ymax=2.3,
@@ -516,8 +581,32 @@ $s-\eps$, all later terms lie between $s-\eps$ and $s=\sup x_n$.}
 \label{sequences:fig:monotone}
 \end{figure}
 
-The theorem is the main way to prove convergence when the limit is not
-known in advance: show that the sequence is monotone and bounded, then
+\begin{proof}
+\emph{Step 1: the candidate.} Let $(x_n)$ be increasing and bounded above. By
+completeness, $s=\sup\{x_n\}$ exists.
+
+\emph{Step 2: a term close to $s$.} Let $\eps>0$. Since $s-\eps$ is not an upper
+bound (\cref{real-numbers:prop:approx}), there is $N$ with $x_N>s-\eps$.
+
+\emph{Step 3: all later terms are close.} For $n\ge N$, monotonicity and the
+upper bound give $s-\eps<x_N\le x_n\le s$, so $\abs{x_n-s}<\eps$
+(\cref{sequences:fig:monotone}).
+
+\emph{Step 4: decreasing sequences.} Apply Steps~1--3 to $(-x_n)$: if $(x_n)$ is
+decreasing and bounded below by $m$, then $(-x_n)$ is increasing and
+bounded above by $-m$; therefore $-x_n\to\sup\{-x_n\}=-\inf\{x_n\}$
+(\cref{real-numbers:prop:inf}), and $x_n\to\inf\{x_n\}$ by
+\cref{sequences:thm:algebra}(i).
+
+\emph{Step 5: unbounded sequences.} If $(x_n)$ is
+increasing and not bounded above, then for every $M$ some $x_N>M$, and then
+$x_n\ge x_N>M$ for $n\ge N$; that is, $x_n\to\infty$. If $(x_n)$ is
+decreasing and not bounded below, then $(-x_n)$ is increasing and not
+bounded above, so $-x_n\to\infty$, which means $x_n\to-\infty$.
+\end{proof}
+
+The theorem is one of the main ways to prove convergence when the limit is
+not known in advance: show that the sequence is monotone and bounded, then
 identify the limit by passing to the limit in an equation it satisfies.
 
 \begin{example}[The Babylonian method for $\sqrt2$]
@@ -546,13 +635,22 @@ $L=\frac12(L+\frac2L)$, that is $L^2=2$. So $L=\sqrt2$.
 \emph{Step 5: the speed.} From the recursion,
 $x_{n+1}-\sqrt2=\frac{x_n^2+2}{2x_n}-\sqrt2=\frac{x_n^2-2\sqrt2x_n+2}{2x_n}=
 \frac{(x_n-\sqrt2)^2}{2x_n}$, and $x_n\ge\sqrt2$, so this is at most
-$\frac{(x_n-\sqrt2)^2}{2\sqrt2}$: the error is roughly squared at each step,
-so the number of correct digits roughly doubles. Starting from $x_1=2$:
+$\frac{(x_n-\sqrt2)^2}{2\sqrt2}$: the new error is smaller than the square of
+the old one, so the number of correct digits roughly doubles at each step. Starting from $x_1=2$:
 $x_2=\frac32$, $x_3=\frac{17}{12}=1.41\overline{6}$,
 $x_4=\frac{577}{408}=1.4142156\ldots$, whereas $\sqrt2=1.4142135\ldots$.
 \end{example}
 
-\begin{figure}[ht]
+\needspace{17\baselineskip}
+The recursion has a geometric meaning (\cref{sequences:fig:newton}), stated
+here with the tangents of school calculus (\cref{ch:derivative}); no proof
+of this chapter uses it. The tangent to the graph of $t\mapsto t^2-2$ at the point of abscissa $x_n$ is the
+line $y=(x_n^2-2)+2x_n(t-x_n)$. It meets the axis $y=0$ at
+\[
+  t=x_n-\frac{x_n^2-2}{2x_n}=\frac12\Bigl(x_n+\frac2{x_n}\Bigr)=x_{n+1}.
+\]
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=10cm,height=6cm,xmin=1.2,xmax=2.15,ymin=-0.8,ymax=2.4,
@@ -590,9 +688,11 @@ theorem (\cref{real-numbers:lem:binomial}),
 \]
 since $\binom nk\frac1{n^k}=\frac{n(n-1)\cdots(n-k+1)}{k!\,n^k}$.
 
-\emph{Step 2: increasing.} Passing from $n$ to $n+1$, each factor $1-\frac jn$
-increases to $1-\frac j{n+1}$, so each of the $n+1$ terms increases, and a
-further positive term (with $k=n+1$) is added. So $e_n<e_{n+1}$.
+\emph{Step 2: increasing.} Passing from $n$ to $n+1$, each factor
+$1-\frac jn$ (positive, since $j\le k-1<n$) is replaced by the larger factor
+$1-\frac j{n+1}$. So none of the $n+1$ terms decreases (the terms $k=0$ and
+$k=1$, which have no factor of this kind, stay equal to $1$), and a further
+positive term (with $k=n+1$) is added. Therefore $e_n<e_{n+1}$.
 
 \emph{Step 3: bounded.} Each product of factors $1-\frac jn$ is at most $1$, and
 $k!\ge2^{k-1}$ for $k\ge1$ (\cref{real-numbers:lem:geometric}), so
@@ -601,8 +701,9 @@ $k!\ge2^{k-1}$ for $k\ge1$ (\cref{real-numbers:lem:geometric}), so
   =1+\frac{1-2^{-n}}{1-\frac12}<1+2=3,
 \]
 by the geometric sum (\cref{real-numbers:lem:geometric}).
-\emph{Step 4.} \Cref{sequences:thm:monotone} gives the limit $e=\lim e_n$, with
-$2=e_1<e\le3$. Its connection with the exponential function is made in
+
+\emph{Step 4: the limit.} By \cref{sequences:thm:monotone}, $(e_n)$ converges
+to $e=\sup_ne_n$, and $2=e_1<e_2\le e\le3$. Its connection with the exponential function is made in
 \cref{ch:elementary}.
 \end{example}
 
@@ -641,7 +742,25 @@ so it converges, to $\ell'=\inf_nb_n$.
 \cref{sequences:thm:algebra}. Finally $a_n\le\sup_ka_k=\ell=\inf_kb_k\le b_n$.
 \end{proof}
 
-\begin{figure}[ht]
+\begin{example}[Bracketing $\sum\frac1{k!}$]
+\label{sequences:ex:adjacent-e}
+Let $a_n=\sum_{k=0}^n\frac1{k!}$ and $b_n=a_n+\frac1{n\cdot n!}$ for $n\ge1$.
+Then $(a_n)$ is increasing, $b_n-a_n=\frac1{n\cdot n!}\to0$ (because
+$0<\frac1{n\cdot n!}\le\frac1n$), and $(b_n)$ is decreasing:
+\begin{align*}
+  b_{n+1}-b_n&=\frac1{(n+1)!}+\frac1{(n+1)(n+1)!}-\frac1{n\cdot n!}\\
+  &=\frac{n(n+1)+n-(n+1)^2}{n(n+1)\,(n+1)!}=-\frac1{n(n+1)\,(n+1)!}<0 .
+\end{align*}
+So both converge to a common limit $\ell$ with $a_n<\ell<b_n$ (strictly,
+since $(a_n)$ is strictly increasing and $(b_n)$ strictly decreasing);
+\cref{sequences:fig:adjacent} shows the first terms.
+\Cref{series:prop:e} shows that $\ell=e$. The bracket is very tight: with
+$n=10$ it already gives $e$ to seven decimal places, and the strict
+inequalities are the key to the irrationality of $e$
+(\cref{series:thm:e-irrational}).
+\end{example}
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=11cm,height=5.5cm,xmin=0.5,xmax=6.5,ymin=1.9,ymax=3.1,
@@ -664,29 +783,13 @@ agree to three decimals, too close to be told apart at this scale. (Data:
 \label{sequences:fig:adjacent}
 \end{figure}
 
-\begin{example}[Bracketing $\sum\frac1{k!}$]
-\label{sequences:ex:adjacent-e}
-Let $a_n=\sum_{k=0}^n\frac1{k!}$ and $b_n=a_n+\frac1{n\cdot n!}$ for $n\ge1$.
-Then $(a_n)$ is increasing, $b_n-a_n=\frac1{n\cdot n!}\to0$, and $(b_n)$ is
-decreasing:
-\begin{align*}
-  b_{n+1}-b_n&=\frac1{(n+1)!}+\frac1{(n+1)(n+1)!}-\frac1{n\cdot n!}\\
-  &=\frac{n(n+1)+n-(n+1)^2}{n(n+1)\,(n+1)!}=-\frac1{n(n+1)\,(n+1)!}<0 .
-\end{align*}
-So both converge to a common limit $\ell$ with $a_n<\ell<b_n$ (strictly,
-since $(a_n)$ is strictly increasing and $(b_n)$ strictly decreasing).
-\Cref{series:prop:e} shows that $\ell=e$. The bracket is very tight: with
-$n=10$ it already gives $e$ to seven decimal places, and the strict
-inequalities are the key to the irrationality of $e$
-(\cref{series:thm:e-irrational}).
-\end{example}
-
 \subsection*{Recursive sequences}
 
 A sequence defined by $x_{n+1}=f(x_n)$ is studied in three moves: find an
 interval that $f$ maps into itself, so that the sequence stays there; use
 the monotonicity of $f$ to get monotone sequences; and identify the
-possible limits as fixed points of $f$.
+possible limits as fixed points of $f$. The third move needs a hypothesis on
+$f$, stated in (iii) below.
 
 \begin{proposition}[Recursive sequences]
 \label{sequences:prop:recursive}
@@ -712,15 +815,16 @@ Since $f(I)\subseteq I$, induction gives $x_n\in I$ for all $n$.
 
 (i) Suppose $x_1\le x_2$. If $x_n\le x_{n+1}$, then $x_{n+1}=f(x_n)\le
 f(x_{n+1})=x_{n+2}$, as $f$ is increasing. By induction $(x_n)$ is
-increasing. The case $x_1\ge x_2$ is the same with the inequalities
-reversed.
+increasing. If $x_1\ge x_2$, then $x_n\ge x_{n+1}$ implies
+$x_{n+1}=f(x_n)\ge f(x_{n+1})=x_{n+2}$, and $(x_n)$ is decreasing.
 
 (ii) The composite $g=f\circ f$ maps $I$ into $I$ and is increasing: if
 $x\le y$, then $f(x)\ge f(y)$, so $g(x)\le g(y)$. The odd terms satisfy
 $x_{2n+1}=g(x_{2n-1})$, so by (i) applied to $g$ they form a monotone
-sequence; so do the even terms, as $x_{2n+2}=g(x_{2n})$. If the odd terms
-increase, $x_1\le x_3$, then $x_2=f(x_1)\ge f(x_3)=x_4$, and the even terms
-decrease; and conversely.
+sequence; so do the even terms, as $x_{2n+2}=g(x_{2n})$. If $x_1\le x_3$, the odd terms
+increase, and $x_2=f(x_1)\ge f(x_3)=x_4$, so the even terms decrease. If
+$x_1\ge x_3$, the odd terms decrease, and $x_2=f(x_1)\le f(x_3)=x_4$, so the
+even terms increase.
 
 (iii) The sequence $(x_{n+1})$ also tends to $\ell$ (shift of index), and
 $x_{n+1}=f(x_n)\to
@@ -737,26 +841,14 @@ Here $f(y)=3-y$ is decreasing, and by
 monotone (both are constant).
 \end{pitfall}
 
-\begin{mlthread}[Convergence rates of iterative algorithms]
-Training a model means running an iteration $x_{n+1}=T(x_n)$, and two
-questions are always asked: does $x_n$ converge, and how fast? Monotone
-convergence answers the first for many algorithms (a loss that decreases and
-is bounded below converges, although not necessarily to the minimum).
-For speed, an error $\abs{x_n-x}\le Cq^n$ with $q<1$ is \emph{linear}
-convergence, typical of gradient descent; $\abs{x_{n+1}-x}\le C\abs{x_n-x}^2$
-is \emph{quadratic} convergence, typical of Newton's method
-(\cref{sequences:ex:babylonian}), where each step doubles the number of
-correct digits. \Cref{sequences:prop:contractive} below is the prototype of a
-linear convergence proof.
-\end{mlthread}
-
 % the example and its staircase figure stay on one page
 \needspace{28\baselineskip}
 \begin{example}[A recursive sequence with two fixed points]
 \label{sequences:ex:recursive}
 Let $f(x)=\frac{x^2+2}3$, $x_1\ge0$ and $x_{n+1}=f(x_n)$. The function $f$ is
 increasing on $[0,\infty)$, and $f(x)-x=\frac{(x-1)(x-2)}3$, so its fixed
-points are $1$ and $2$, $f(x)>x$ outside $[1,2]$ and $f(x)<x$ inside $(1,2)$.
+points are $1$ and $2$; for $x\ge0$, $f(x)>x$ if $x<1$ or $x>2$, and
+$f(x)<x$ if $1<x<2$.
 \begin{itemize}
   \item If $0\le x_1<1$: $f$ maps $I=[0,1]$ into $[\frac23,1]\subseteq I$, and
         $x_2>x_1$. By \cref{sequences:prop:recursive}(i) the sequence
@@ -803,6 +895,28 @@ the fixed point $1$, and away from the fixed point $2$. (Data:
 \label{sequences:fig:recursive}
 \end{figure}
 
+\begin{mlthread}[Convergence rates of iterative algorithms]
+Many training algorithms, such as gradient descent with a fixed step size,
+run an iteration $x_{n+1}=T(x_n)$. Two questions arise: does $(x_n)$
+converge, and how fast?
+
+Monotone convergence often answers a weaker question than the first: if the
+loss decreases at every step and is bounded below, the values of the loss
+converge. They need not converge to its infimum, and the iterates $x_n$ need
+not converge: for the loss $\frac1x$ on $(0,\infty)$ and $x_n=n$, the losses
+$\frac1n$ decrease to $0$, while $x_n\to\infty$.
+
+For the speed, an error bound $\abs{x_n-x}\le Cq^n$ with $0\le q<1$ is called
+\emph{linear} convergence; gradient descent has it under suitable hypotheses
+(for instance a strongly convex loss with Lipschitz gradient, and a small
+enough step size).
+A bound $\abs{x_{n+1}-x}\le C\abs{x_n-x}^2$ is called \emph{quadratic}
+convergence. It is typical of Newton's method started close enough to a
+solution (\cref{sequences:ex:babylonian}), where each step roughly doubles
+the number of correct digits. \Cref{sequences:prop:contractive} below is the
+prototype of a linear convergence proof.
+\end{mlthread}
+
 % =====================================================================
 \section{Subsequences and the Bolzano--Weierstrass theorem}
 \label{sequences:sec:bw}
@@ -814,14 +928,16 @@ If $(x_n)$ is a sequence and $n_1<n_2<n_3<\cdots$ are natural numbers, the
 sequence $(x_{n_k})_{k\ge1}$ is a \emph{subsequence} of $(x_n)$.
 \end{definition}
 
-A subsequence keeps some terms and drops the others, without changing the
-order and without repeating a term. From
+A subsequence keeps infinitely many terms and drops the others (possibly
+none), without changing the order and without repeating an index. From
 $(x_n)=(1,\frac12,\frac13,\frac14,\dots)$, the choice $n_k=2k$ gives the
 subsequence $(\frac12,\frac14,\frac16,\dots)$ of even-indexed terms, and
 $n_k=k^2$ gives $(1,\frac14,\frac19,\dots)$. The sequences
 $(\frac12,1,\frac14,\frac13,\dots)$ (order changed) and
 $(1,1,\frac12,\frac12,\dots)$ (terms repeated) are not subsequences of
-$(x_n)$: their indices are not strictly increasing.
+$(x_n)$: the number $\frac1n$ occurs in $(x_n)$ only at the index $n$, and
+the indices $2,1,4,3,\dots$ and $1,1,2,2,\dots$ are not strictly
+increasing.
 
 \begin{proposition}[Subsequences of a convergent sequence]
 \label{sequences:prop:subsequence}
@@ -840,19 +956,26 @@ diverges; this gives a second proof for $(-1)^n$
 (\cref{sequences:ex:alternating}): the even-indexed terms are all $1$ and
 the odd-indexed terms are all $-1$.
 
-\begin{keyidea}[Even and odd terms]
-\pagelabel{sequences:box:even-odd}%
 In the other direction, two subsequences that together contain every term
-decide convergence: \emph{if $x_{2n}\to L$ and $x_{2n-1}\to L$, then
-$x_n\to L$.} Let $\eps>0$. Choose $N_1$ with $\abs{x_{2n}-L}<\eps$ for
+decide convergence.
+
+\begin{proposition}[Even and odd terms]
+\label{sequences:prop:even-odd}%
+\pagelabel{sequences:box:even-odd}%
+If $x_{2n}\to L$ and $x_{2n-1}\to L$, then $x_n\to L$.
+\end{proposition}
+
+\begin{proof}
+Let $\eps>0$. Choose $N_1$ with $\abs{x_{2n}-L}<\eps$ for
 $n\ge N_1$, and $N_2$ with $\abs{x_{2n-1}-L}<\eps$ for $n\ge N_2$, and put
 $N=2\max(N_1,N_2)$. Let $m\ge N$. If $m$ is even, $m=2n$, then
 $n=\frac m2\ge N_1$, so $\abs{x_m-L}<\eps$. If $m$ is odd, $m=2n-1$, then
-$n=\frac{m+1}2>N_2$, so $\abs{x_m-L}<\eps$. Hence $x_n\to L$. This is
-how alternating sums and recursions $x_{n+1}=f(x_n)$ with decreasing $f$
-are handled (\cref{sequences:prop:recursive}(ii),
-\cref{series:thm:alternating}).
-\end{keyidea}
+$n=\frac{m+1}2>N_2$, so $\abs{x_m-L}<\eps$. Hence $x_n\to L$.
+\end{proof}
+
+This is how alternating sums and recursions $x_{n+1}=f(x_n)$ with decreasing
+$f$ are handled (\cref{series:thm:alternating},
+\cref{sequences:prop:recursive}(ii)).
 
 \begin{theorem}[Bolzano--Weierstrass]
 \label{sequences:thm:bw}
@@ -860,25 +983,22 @@ Every bounded sequence of real numbers has a convergent subsequence.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: start.} Let $\abs{x_n}\le M$ for all $n$, and $I_1=[-M,M]$. Put
+\emph{Step 1: start.} Let $\abs{x_n}\le M$ for all $n$, with $M>0$, and
+$I_1=[-M,M]$. Put
 $n_1=1$.
 
 \emph{Step 2: halve.} Suppose a closed interval $I_k$ of length $2M/2^{k-1}$
 contains $x_n$ for infinitely many $n$. Cut $I_k$ into two closed halves. At
 least one of them contains $x_n$ for infinitely many $n$ (otherwise $I_k$
-would contain only finitely many); call it $I_{k+1}$. Choose $n_{k+1}>n_k$ with
-$x_{n_{k+1}}\in I_{k+1}$, which is possible since infinitely many indices are
-available.
+would contain $x_n$ for finitely many $n$ only); let $I_{k+1}$ be this half,
+the left one if both have the property. Let $n_{k+1}$ be the least index
+$n>n_k$ with $x_n\in I_{k+1}$; there is one, since infinitely many indices
+are available. (These rules make every choice definite: no axiom of choice is
+used.)
 
 \emph{Step 3: nest.} The intervals $I_1\supseteq I_2\supseteq\cdots$ are closed
 and nested, so by the nested interval property (\cref{real-numbers:thm:nested})
-there is $x\in\bigcap_kI_k$.
-
-\emph{Step 4: converge.} Both $x$ and $x_{n_k}$ lie in $I_k$, so
-$\abs{x_{n_k}-x}\le\frac{2M}{2^{k-1}}$. Given $\eps>0$, choose $K$ with
-$\frac{2M}{2^{K-1}}<\eps$ (possible by \cref{sequences:prop:standard}(i)); then
-$\abs{x_{n_k}-x}<\eps$ for $k\ge K$, since the lengths decrease.
-\end{proof}
+there is $x\in\bigcap_kI_k$ (\cref{sequences:fig:bisection}).
 
 \begin{figure}[H]
 \centering
@@ -904,6 +1024,12 @@ contains infinitely many terms; the nested halves shrink to a point $x$, and
 one term is picked from each.}
 \label{sequences:fig:bisection}
 \end{figure}
+
+\emph{Step 4: converge.} Both $x$ and $x_{n_k}$ lie in $I_k$, so
+$\abs{x_{n_k}-x}\le\frac{2M}{2^{k-1}}$. Given $\eps>0$, choose $K$ with
+$\frac{2M}{2^{K-1}}<\eps$ (possible by \cref{sequences:prop:standard}(i)); then
+$\abs{x_{n_k}-x}<\eps$ for $k\ge K$, since the lengths decrease.
+\end{proof}
 
 \begin{pitfall}[What Bolzano--Weierstrass does not say]
 Boundedness is needed: every subsequence of $x_n=n$ satisfies
@@ -989,8 +1115,8 @@ if $n$ is odd; that is, $u_1=u_2=1.75$, $u_3=u_4=1.375$, $u_5=u_6=1.25$,
 and $u_n\to1$. In the same way $\ell_n$ is the first odd-indexed term of
 the tail: $\ell_1=-2.5$, $\ell_2=\ell_3=-1.5$, $\ell_4=\ell_5=-1.3$, and
 $\ell_n\to-1$. Hence $\limsup x_n=1$ and $\liminf x_n=-1$: the sequence
-has no limit, but its terms eventually lie in any band slightly larger
-than $[-1,1]$.
+has no limit, but for every $\eps>0$ its terms lie in the band
+$[-1-\eps,1+\eps]$ from some index on.
 
 \begin{proposition}[Properties of $\limsup$ and $\liminf$]
 \label{sequences:prop:limsup}
@@ -1037,32 +1163,15 @@ u_n$
 with $\ell_n\to L$ and $u_n\to L$, and the squeeze theorem gives $x_n\to L$.
 \end{proof}
 
-\begin{keyidea}[The form used in the convergence tests]
-\pagelabel{sequences:box:limsup-form}%
-Let $(x_n)$ be bounded and $\overline x=\limsup x_n$. For every $\eps>0$:
-\begin{itemize}
-  \item there is $N$ with $x_n<\overline x+\eps$ for \emph{all} $n\ge N$;
-  \item $x_n>\overline x-\eps$ for \emph{infinitely many} $n$.
-\end{itemize}
-For the first: $(u_n)$ decreases to $\overline x$, so $u_N<\overline
-x+\eps$ for some $N$, and $x_n\le u_n\le u_N$ for $n\ge N$. For the second:
-by \cref{sequences:prop:limsup}(ii) a subsequence $x_{n_k}\to\overline x$,
-so $x_{n_k}>\overline x-\eps$ for all $k$ from some $K$ on, and the indices
-$n_k$, $k\ge K$, are infinitely many. Consequently, if $\limsup x_n<q$,
-then $x_n<q$ from some index on (take $\eps=q-\overline x$); and if
-$\limsup x_n>q$, then $x_n>q$ for infinitely many $n$ (take
-$\eps=\overline x-q$). The root and ratio tests of \cref{ch:series} use the
-upper limit in exactly this way. Symmetrically, with
-$\underline x=\liminf x_n$: $x_n>\underline x-\eps$ for all $n$ from some
-index on, and $x_n<\underline x+\eps$ for infinitely many $n$.
-\end{keyidea}
-
 \begin{definition}[$\limsup$ and $\liminf$ of unbounded sequences]
 \label{sequences:def:limsup-unbounded}
 If $(x_n)$ is not bounded above, $\limsup x_n=+\infty$. If it is bounded
 above but not below, the $u_n$ of \cref{sequences:lem:tails} are real and
 decrease, and $\limsup x_n=\lim u_n$ if $(u_n)$ is bounded below, and
-$\limsup x_n=-\infty$ otherwise. Symmetrically for $\liminf$.
+$\limsup x_n=-\infty$ otherwise. The lower limit of an unbounded sequence is
+defined by $\liminf x_n=-\limsup(-x_n)$, with $-(+\infty)=-\infty$ and
+$-(-\infty)=+\infty$; for a bounded sequence this identity was shown in the
+proof of \cref{sequences:prop:limsup}.
 \end{definition}
 
 The case $\limsup x_n=-\infty$ happens exactly when $x_n\to-\infty$. If
@@ -1070,6 +1179,51 @@ $(u_n)$ is not bounded below, then for every $M$ some $u_N<M$, and
 $x_k\le u_k\le u_N<M$ for $k\ge N$; conversely, if $x_k<M$ for all
 $k\ge N$, then $u_N\le M$, and $u_n\le M$ for $n\ge N$ as $(u_n)$
 decreases.
+
+\begin{proposition}[The form used in the convergence tests]
+\label{sequences:prop:limsup-form}%
+\pagelabel{sequences:box:limsup-form}%
+Let $(x_n)$ be a sequence, bounded or not, and $q\in\R$.
+\begin{enumerate}
+  \item If $\limsup x_n<q$, there is $N$ with $x_n<q$ for \emph{all}
+        $n\ge N$.
+  \item If $\limsup x_n>q$, then $x_n>q$ for \emph{infinitely many} $n$.
+\end{enumerate}
+In particular, if $\overline x=\limsup x_n$ is a real number, then for every
+$\eps>0$: $x_n<\overline x+\eps$ for all $n$ from some index on, and
+$x_n>\overline x-\eps$ for infinitely many $n$.
+
+Likewise, if $\liminf x_n>q$, then $x_n>q$ for all $n$ from some index on,
+and if $\liminf x_n<q$, then $x_n<q$ for infinitely many $n$.
+\end{proposition}
+
+\begin{proof}
+Suppose first that $(x_n)$ is bounded above, and let
+$u_n=\sup\{x_k:k\ge n\}$, a real number. By
+\cref{sequences:def:limsup,sequences:def:limsup-unbounded}, $(u_n)$ is
+decreasing and tends to $\limsup x_n=\inf_nu_n\in[-\infty,\infty)$.
+
+(i) If $\inf_nu_n<q$, then $q$ is not a lower bound of the numbers $u_n$, so
+$u_N<q$ for some $N$; hence $x_n\le u_n\le u_N<q$ for $n\ge N$.
+
+(ii) If $\inf_nu_n>q$, then $u_n>q$ for every $n$. So for every $n$ the
+number $q$ is not an upper bound of $\{x_k:k\ge n\}$: there is $k\ge n$ with
+$x_k>q$. Since $n$ is arbitrary, there are infinitely many such indices $k$.
+
+If $(x_n)$ is not bounded above, then $\limsup x_n=+\infty$, and only (ii)
+has to be shown. If $x_n>q$ held for finitely many $n$ only, then $q$ and
+these finitely many terms would have a maximum, which would be an upper bound
+of $(x_n)$: a contradiction.
+
+For the second part take $q=\overline x+\eps$ in (i) and
+$q=\overline x-\eps$ in (ii). The statements for $\liminf$ follow by applying
+(i) and (ii) to $(-x_n)$ and $-q$, since $\liminf x_n=-\limsup(-x_n)$.
+\end{proof}
+
+The words ``all'' and ``infinitely many'' cannot be exchanged: for
+$x_n=(-1)^n$, $\limsup x_n=1>0$, and $x_n>0$ holds for infinitely many $n$
+but not for all $n$ from some index on. The root and ratio tests of
+\cref{ch:series} use the upper limit exactly in the form of the proposition.
 
 \begin{lemma}[Scaling a $\limsup$]
 \label{sequences:lem:limsup-scaling}
@@ -1113,13 +1267,13 @@ $\abs{x_m-x_n}<\eps$ for all $m,n\ge N$.
   \draw[<->] (axis cs:31.5,1.15) -- node[right] {$\eps$} (axis cs:31.5,1.5);
 \end{axis}
 \end{tikzpicture}
-\caption{A Cauchy sequence: after $N$, any two terms are within $\eps$ of each
-other. The band is not centred at a known limit.}
+\caption{A Cauchy sequence: from $N$ on, any two terms are within $\eps$ of
+each other. The band is not centred at a known limit.}
 \label{sequences:fig:cauchy}
 \end{figure}
 
 The condition compares \emph{any} two terms beyond $N$, not only
-consecutive ones. The sequence $x_n=\sqrt n$ has
+consecutive ones (\cref{sequences:fig:cauchy}). The sequence $x_n=\sqrt n$ has
 $x_{n+1}-x_n=\frac1{\sqrt{n+1}+\sqrt n}\to0$, and yet it is not Cauchy:
 $x_{4n}-x_n=2\sqrt n-\sqrt n=\sqrt n\ge1$ for every $n$, so for $\eps=1$
 no $N$ works (\cref{sequences:exr:not-cauchy}).
@@ -1151,15 +1305,18 @@ $\abs{x_n-x}\le\abs{x_n-x_{n_k}}+\abs{x_{n_k}-x}<\eps$.
 \end{proof}
 
 \begin{keyidea}
-Completeness of $\R$ has four faces: the least upper bound property, the
-monotone convergence theorem, Bolzano--Weierstrass, and the Cauchy criterion
-(with nested intervals as a fifth). We started from the first; the others
-follow in this chapter, and \cref{sequences:exr:mct-lub} goes back from the
-second. In an Archimedean ordered field all five are equivalent (Abbott,
+Completeness of $\R$ has five faces: the least upper bound property, the
+nested interval property, the monotone convergence theorem,
+Bolzano--Weierstrass, and the Cauchy criterion. We started from the first; the
+second was deduced from it in \cref{ch:real-numbers}, the others in this
+chapter, and \cref{sequences:exr:mct-lub} goes back from monotone convergence
+to the first. In an Archimedean ordered field all five are equivalent (Abbott,
 Exercises~2.4.4, 2.5.4 and 2.6.7); we do not prove the remaining
 converses. In $\Q$ all of
-them fail: the Babylonian sequence is a decreasing Cauchy sequence of
-rationals with no rational limit.
+them fail. For the first two, see \cref{real-numbers:ex:no-sup-in-Q} and the
+decimal intervals around $\sqrt2$ in \cref{real-numbers:sec:consequences}.
+For the others, the Babylonian sequence is a decreasing Cauchy sequence of rationals,
+bounded, with no rational limit and no subsequence with a rational limit.
 \end{keyidea}
 
 \begin{proposition}[Contractive sequences]
@@ -1181,6 +1338,7 @@ $\abs{x_{k+1}-x_k}\le c^{k-1}d$ with $d=\abs{x_2-x_1}$.
   =dc^{n-1}\frac{1-c^{m-n}}{1-c}\le\frac{c^{n-1}}{1-c}\,d
 \]
 (geometric sum, \cref{real-numbers:lem:geometric}, with $c^0=1$).
+
 \emph{Step 3: Cauchy.} The bound tends to $0$
 (\cref{sequences:prop:standard}(i)),
 so given $\eps>0$ there is $N$ with $\frac{c^{N-1}d}{1-c}<\eps$; for $m>n\ge N$,
@@ -1210,8 +1368,8 @@ Section~3.1.
   \item $x_n\to x$ means: for every $\eps>0$ there is $N$ with
   $\abs{x_n-x}<\eps$ for
         $n\ge N$. Limits are unique; convergent sequences are bounded.
-  \item Limits respect sums, products, quotients and non-strict
-        inequalities; the squeeze theorem traps a sequence between two with
+  \item Limits respect sums, products, quotients (when the limit of the
+        denominator is not $0$) and non-strict inequalities; the squeeze theorem traps a sequence between two with
         the same limit.
   \item Bounded monotone sequences converge (to their supremum or infimum);
         this proves convergence of $\bigl(1+\frac1n\bigr)^n$ and of recursive
@@ -1222,8 +1380,8 @@ Section~3.1.
   \item If $x_n\to x$, the averages $\frac{x_1+\dots+x_n}n$ tend to $x$
         (Ces\`aro).
   \item Every bounded sequence has a convergent subsequence
-        (Bolzano--Weierstrass), and $\limsup$, $\liminf$ are its largest and
-        smallest subsequential limits.
+        (Bolzano--Weierstrass), and its $\limsup$ and $\liminf$ are the
+        largest and the smallest limit of a convergent subsequence.
   \item A sequence converges if and only if it is Cauchy; contractive
         sequences are Cauchy, with a geometric error bound.
 \end{itemize}
@@ -1268,8 +1426,8 @@ bounded above by $2$, and find its limit.
 Let $x_1=1$ and $x_{n+1}=1+\frac1{x_n}$. (a) Show that $f(x)=1+\frac1x$ maps
 $[1,2]$ into itself and is decreasing there. (b) Using
 \cref{sequences:prop:recursive}(ii), show that $(x_{2n-1})$ increases,
-$(x_{2n})$ decreases, and both converge to a fixed point of $f\circ f$ in
-$[1,2]$. (c) Deduce that $x_n\to\frac{1+\sqrt5}2$.
+$(x_{2n})$ decreases, and each of them converges to a fixed point of
+$f\circ f$ in $[1,2]$. (c) Deduce that $x_n\to\frac{1+\sqrt5}2$.
 \end{exercise}
 
 \begin{exercise}[Ratio test for sequences]
