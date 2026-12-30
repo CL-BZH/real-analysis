@@ -31,18 +31,20 @@ $V(f,P)\ge\frac1{2\pi}\sum_{k<n}\frac1k\to\infty$.
 \end{essex}
 
 \begin{essthm}[2]{Properties of the variation}{variation:prop:properties}
-If $f,g$ have bounded variation on $[a,b]$, $a<b$, and $c\in\R$:
+If $f,g$ have bounded variation on $[a,b]$, $a<b$, and $\lambda\in\R$:
 $\abs{f(x)}\le\abs{f(a)}+\TV abf$ for $x\in[a,b]$; $f+g$
-and $cf$ have bounded variation, with $\TV ab{f+g}\le\TV abf+\TV abg$ and
-$\TV ab{cf}=\abs c\TV abf$; and $\TV abf=\TV a\gamma f+\TV\gamma bf$ for
-$a<\gamma<b$.
+and $\lambda f$ have bounded variation, with $\TV ab{f+g}\le\TV abf+\TV abg$
+and $\TV ab{\lambda f}=\abs\lambda\TV abf$. For every $f\colon[a,b]\to\R$ and
+$a<c<b$, $\TV abf=\TV acf+\TV cbf$ in $[0,\infty]$: $f$ has bounded variation
+on $[a,b]$ if and only if it has on $[a,c]$ and on $[c,b]$.
 \end{essthm}
 
 \begin{essthm}[3]{Jordan decomposition}{variation:thm:jordan}
 For $a<b$, a function $f\colon[a,b]\to\R$ has bounded variation if and only if
 $f=g-h$ with $g,h$ increasing on $[a,b]$; one can take $g(a)=0$, $g(x)=\TV
 axf$ for $x>a$, and $h=g-f$. Hence a function of bounded variation is Riemann
-integrable, has one-sided limits everywhere, and has at most countably many
+integrable, has a left-hand limit on $(a,b]$ and a right-hand limit on
+$[a,b)$, and has at most countably many
 discontinuities (\bk{variation:cor:regularity}).
 \end{essthm}
 

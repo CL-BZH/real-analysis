@@ -8,13 +8,11 @@
 The total variation of $f$ on $[a,b]$ measures the total vertical distance
 travelled by its graph, up and down. Functions with finite variation are
 exactly the differences of two increasing functions (Jordan), they are the
-functions with rectifiable graphs, and they are the right integrators for the
+functions with rectifiable graphs, and they serve as integrators for the
 Riemann--Stieltjes integral $\int f\dd\alpha$, in which the length $\Delta x$ of
-a
-subinterval is replaced by the increment $\Delta\alpha$. That integral treats
-sums
-and integrals on the same footing; in probability it is how expectations
-$\int g\dd F$ are written for an arbitrary distribution function $F$.
+a subinterval is replaced by the increment $\Delta\alpha$. That integral treats
+sums and integrals on the same footing; in probability, expectations are
+written $\int g\dd F$, with $F$ a distribution function.
 
 You will learn:
 \begin{itemize}
@@ -25,9 +23,14 @@ You will learn:
   \item how it reduces to $\int fg'$ for $C^1$ integrators and to sums for step
         integrators, and its integration by parts formula.
 \end{itemize}
-\prerequisites{\cref{ch:integral} (Darboux sums, Riemann sums) and
-\cref{ch:continuity} (monotone functions).}
+\prerequisites{\cref{ch:integral} (Darboux sums, Riemann sums, the
+fundamental theorem of calculus), \cref{ch:derivative} (the mean value
+theorem) and \cref{ch:continuity} (monotone functions, uniform continuity);
+$\sin$, $\cos$, $\log$ and $\cosh$ (\cref{ch:elementary}) in the examples
+and exercises.}
 \end{chapterintro}
+
+Throughout, $a<b$.
 
 % =====================================================================
 \section{Functions of bounded variation}
@@ -39,9 +42,10 @@ You will learn:
 For $f\colon[a,b]\to\R$ and a partition $P=\{x_0<\dots<x_n\}$ let
 $V(f,P)=\sum_{k=1}^n\abs{f(x_k)-f(x_{k-1})}$. The \emph{total variation} of $f$
 on
-$[a,b]$ is $\TV ab f=\sup_PV(f,P)\in[0,\infty]$, and $f$ is of \emph{bounded
-variation}
+$[a,b]$ is $\TV ab f=\sup_PV(f,P)\in[0,\infty]$, the supremum over all
+partitions $P$ of $[a,b]$, and $f$ is of \emph{bounded variation} on $[a,b]$
 if $\TV abf<\infty$. For a partition we write $\Delta f_k=f(x_k)-f(x_{k-1})$.
+We also put $\TV aaf=0$.
 \end{definition}
 
 As in \cref{ch:integral}, a partition of $[a,b]$ is a finite set
@@ -61,17 +65,33 @@ $V(f,Q)=\abs{0-1}+\abs{4-0}=5$. No partition does better, so
 $\TV{-1}2{x^2}=5$ (\cref{variation:ex:examples}(i) and
 \cref{variation:prop:properties}(iii)).
 
-\emph{Adding a point to $P$ can only increase $V(f,P)$.} Let
-$Q=P\cup\{y\}$ with $x_{k-1}<y<x_k$. The sums $V(f,P)$ and $V(f,Q)$ have
-the same terms, except that $\abs{f(x_k)-f(x_{k-1})}$ is replaced by
-$\abs{f(y)-f(x_{k-1})}+\abs{f(x_k)-f(y)}$, which is at least as large by
-the triangle inequality. Hence, adding points one at a time,
+Adding points to a partition cannot decrease the sum, just as for lower sums
+(\cref{integral:lem:refinement}).
+
+\begin{lemma}[Refining increases the variation sum]
+\label{variation:lem:refinement}
+Let $f\colon[a,b]\to\R$, and let $P$ and $Q$ be partitions of $[a,b]$ with
+$P\subseteq Q$. Then $V(f,P)\le V(f,Q)$.
+\end{lemma}
+
+\begin{proof}
+Suppose first that $Q=P\cup\{y\}$ with one new point, $x_{k-1}<y<x_k$. The sums
+$V(f,P)$ and $V(f,Q)$ have the same terms, except that
+$\abs{f(x_k)-f(x_{k-1})}$ is replaced by
+$\abs{f(y)-f(x_{k-1})}+\abs{f(x_k)-f(y)}$. By the triangle inequality,
 \[
-  P\subseteq Q\implies V(f,P)\le V(f,Q),
+  \abs{f(x_k)-f(x_{k-1})}\le\abs{f(y)-f(x_{k-1})}+\abs{f(x_k)-f(y)};
 \]
-just as for lower sums (\cref{integral:lem:refinement}). Consequently, to
-compute or to bound $\TV abf$ one may restrict to partitions containing
-any given points (\cref{variation:fig:variation}).
+hence $V(f,P)\le V(f,Q)$.
+
+In general, $Q$ is obtained from $P$ by adding the finitely many points of
+$Q\setminus P$ one at a time, and no step decreases the sum.
+\end{proof}
+
+Consequently, to compute or to bound $\TV abf$ one may restrict to the
+partitions that contain finitely many given points: adding these points to
+$P$ gives a partition $Q$ with $V(f,Q)\ge V(f,P)$
+(\cref{variation:fig:variation}).
 
 \begin{figure}[ht]
 \centering
@@ -126,7 +146,6 @@ $x_2,x_4,\dots,x_{2n-2}$ irrational (both kinds are dense,
 \cref{real-numbers:thm:density}). Then $\abs{\Delta f_k}=1$ for
 $2\le k\le2n-1$, so $V(f,P)\ge2n-2$, which is unbounded.
 
-\tcbbreak
 (iv) \emph{A continuous function of unbounded variation.} Let
 $f(x)=x\sin\frac1x$ for $0<x\le1$ and $f(0)=0$; it is continuous on
 $[0,1]$ ($\abs{f(x)}\le x$). At the points
@@ -175,12 +194,17 @@ oscillations are allowed only if their sizes have a finite sum
 
 \begin{proposition}[Properties of the variation]
 \label{variation:prop:properties}
-Let $f,g$ be of bounded variation on $[a,b]$.
 \begin{enumerate}
-  \item $f$ is bounded: $\abs{f(x)}\le\abs{f(a)}+\TV abf$.
-  \item $f+g$ and $cf$ are of bounded variation, with
-        $\TV ab{f+g}\le\TV abf+\TV abg$ and $\TV ab{cf}=\abs c\TV abf$.
-  \item For $a<c<b$, $\TV abf=\TV acf+\TV cbf$.
+  \item Let $f$ be of bounded variation on $[a,b]$. Then $f$ is bounded:
+        $\abs{f(x)}\le\abs{f(a)}+\TV abf$ for all $x\in[a,b]$.
+  \item Let $f,g$ be of bounded variation on $[a,b]$ and $\lambda\in\R$. Then
+        $f+g$ and $\lambda f$ are of bounded variation, with
+        $\TV ab{f+g}\le\TV abf+\TV abg$ and
+        $\TV ab{\lambda f}=\abs\lambda\TV abf$.
+  \item Let $f\colon[a,b]\to\R$ be any function and $a<c<b$. Then
+        $\TV abf=\TV acf+\TV cbf$ in $[0,\infty]$. In particular, $f$ is of
+        bounded variation on $[a,b]$ if and only if it is on $[a,c]$ and on
+        $[c,b]$.
 \end{enumerate}
 \end{proposition}
 
@@ -197,14 +221,19 @@ $\abs{\Delta(f+g)_k}=\abs{\Delta f_k+\Delta g_k}
   V(f+g,P)\le V(f,P)+V(g,P)\le\TV abf+\TV abg .
 \]
 The right-hand side is an upper bound of all the $V(f+g,P)$; hence
-$\TV ab{f+g}\le\TV abf+\TV abg$. Also
-$\abs{\Delta(cf)_k}=\abs c\abs{\Delta f_k}$, so $V(cf,P)=\abs c\,V(f,P)$
-for every $P$, and taking suprema, $\TV ab{cf}=\abs c\TV abf$.
+$\TV ab{f+g}\le\TV abf+\TV abg$.
 
-(iii) \emph{$\TV abf\le\TV acf+\TV cbf$.} Let $P$ be a partition of
+Also $\abs{\Delta(\lambda f)_k}=\abs\lambda\abs{\Delta f_k}$, so
+$V(\lambda f,P)=\abs\lambda\,V(f,P)$ for every $P$, and taking suprema,
+$\TV ab{\lambda f}=\abs\lambda\TV abf$.
+
+(iii) The variations may be infinite here; sums and inequalities are those of
+$[0,\infty]$.
+
+\emph{$\TV abf\le\TV acf+\TV cbf$.} Let $P$ be a partition of
 $[a,b]$ and $Q=P\cup\{c\}$. The points of $Q$ that are $\le c$ form a
 partition $Q_1$ of $[a,c]$, those $\ge c$ a partition $Q_2$ of $[c,b]$, and
-the sum $V(f,Q)$ splits accordingly. So
+the sum $V(f,Q)$ splits accordingly. So, by \cref{variation:lem:refinement},
 \[
   V(f,P)\le V(f,Q)=V(f,Q_1)+V(f,Q_2)\le\TV acf+\TV cbf ;
 \]
@@ -217,9 +246,12 @@ and
   V(f,P_1)+V(f,P_2)=V(f,P_1\cup P_2)\le\TV abf .
 \]
 Taking the supremum over $P_1$ gives $\TV acf+V(f,P_2)\le\TV abf$, and
-then the supremum over $P_2$ gives $\TV acf+\TV cbf\le\TV abf$. (In
-particular both $\TV acf$ and $\TV cbf$ are finite: $f$ is of bounded
-variation on $[a,c]$ and on $[c,b]$.)
+then the supremum over $P_2$ gives $\TV acf+\TV cbf\le\TV abf$
+(\cref{series:lem:extended}(ii)).
+
+A sum of two elements of $[0,\infty]$ is finite if and only if both are;
+therefore $\TV abf<\infty$ if and only if $\TV acf<\infty$ and
+$\TV cbf<\infty$.
 \end{proof}
 
 The inequality in (ii) can be strict: for $f(x)=x$ and $g(x)=-x$ on
@@ -229,10 +261,10 @@ variation on $[a,b]$ form a vector space.
 
 \paragraph{Computing a variation piece by piece.}%
 \pagelabel{variation:par:pieces}
-By (iii), the variation is
-computed piece by piece: cut $[a,b]$ at the points where $f$ changes
-direction and add the variations $\abs{f(d)-f(c)}$ of the monotone pieces
-(\cref{variation:ex:examples}(i)). For $\sin$ on $[0,2\pi]$, which
+If $[a,b]$ can be cut into finitely many intervals $[c,d]$ on each of which
+$f$ is monotone, then $f$ is of bounded variation, and by (iii) its variation
+is computed piece by piece: add the variations $\abs{f(d)-f(c)}$ of the
+monotone pieces (\cref{variation:ex:examples}(i)). For $\sin$ on $[0,2\pi]$, which
 increases on $[0,\frac\pi2]$, decreases on $[\frac\pi2,\frac{3\pi}2]$ and
 increases on $[\frac{3\pi}2,2\pi]$:
 $\TV0{2\pi}\sin=\abs{1-0}+\abs{-1-1}+\abs{0-(-1)}=4$.
@@ -244,11 +276,12 @@ increasing. One can take $g(a)=0$, $g(x)=\TV axf$ for $a<x\le b$, and
 $h=g-f$.
 \end{theorem}
 
+\Needspace{20\baselineskip}
 The idea: let $g(x)$ record all the movement of $f$ up to $x$, rises and
 falls alike. Then $g$ increases at least as fast as $f$ moves, in either
 direction, so $g-f$ is increasing too (\cref{variation:fig:jordan}).
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=9cm,height=6.5cm,xmin=0,xmax=4,ymin=-0.6,ymax=5.6,
@@ -317,15 +350,17 @@ $f=(g+u)-(h+u)$ for every increasing function $u$.
 
 \begin{corollary}[Regularity of bounded variation functions]
 \label{variation:cor:regularity}
-A function of bounded variation on $[a,b]$ is Riemann integrable, has one-sided
-limits at every point, and has at most countably many discontinuities.
+A function of bounded variation on $[a,b]$ is Riemann integrable, has a
+left-hand limit at every point of $(a,b]$ and a right-hand limit at every
+point of $[a,b)$, and has at most countably many discontinuities.
 \end{corollary}
 
 \begin{proof}
 By \cref{variation:thm:jordan}, $f=g-h$ with $g,h$ increasing.
 \emph{Integrable:} $g,h\in\Riem[a,b]$ (\cref{integral:thm:monotone}), so
 $f\in\Riem[a,b]$ (\cref{integral:thm:properties}(i)). \emph{One-sided
-limits:} $g$ and $h$ have them (\cref{continuity:prop:monotone-limits}),
+limits:} the increasing functions $g$ and $h$ have these limits
+(\cref{continuity:prop:monotone-limits}),
 and the limit of a difference is the difference of the limits
 (\cref{continuity:cor:algebra}). \emph{Discontinuities:} if $g$ and $h$ are
 continuous at $x$, so is $f$; so the discontinuities of $f$ lie in the
@@ -333,7 +368,8 @@ union of those of $g$ and $h$, two countable sets
 (\cref{continuity:thm:monotone-countable}), and this union is countable.
 \end{proof}
 
-None of the three properties characterises bounded variation: the function
+Even together, these three properties do not imply bounded variation: the
+function
 $x\sin\frac1x$ of \cref{variation:ex:examples}(iv) is continuous on
 $[0,1]$, hence integrable, with limits everywhere and no discontinuity,
 and yet its variation is infinite.
@@ -367,7 +403,7 @@ $f(x_k)-f(x_{k-1})=f'(t_k)\Delta x_k$. Hence
 \]
 which is a Riemann sum of the continuous function $\abs{f'}$ for the
 tagged partition $(P_n,t)$. The mesh $\frac{b-a}n$ of $P_n$ tends to $0$;
-therefore, by \cref{integral:thm:riemann-sums},
+therefore, by \cref{integral:cor:riemann-sum-sequence},
 $V(f,P_n)\to\int_a^b\abs{f'}$. Since $V(f,P_n)\le\TV abf$ for every $n$,
 the limit satisfies $\int_a^b\abs{f'}\le\TV abf$.
 \end{proof}
@@ -379,14 +415,16 @@ p.~\pageref{variation:par:pieces}.
 
 \begin{definition}[Arc length of a graph]
 \label{variation:def:length}
-The \emph{length} of the graph of $f$ on $[a,b]$ is the supremum over partitions
-of
-the lengths $\Lambda(f,P)=\sum_k\sqrt{(\Delta x_k)^2+(\Delta f_k)^2}$ of
+The \emph{length} of the graph of $f\colon[a,b]\to\R$ is the supremum over the
+partitions $P$ of $[a,b]$ of the lengths $\Lambda(f,P)=\sum_k\sqrt{(\Delta x_k)^2+(\Delta f_k)^2}$ of
 inscribed polygons. The
 graph is \emph{rectifiable} if this is finite.
 \end{definition}
 
-\begin{figure}[ht]
+\Needspace{20\baselineskip}
+\cref{variation:fig:length} shows two inscribed polygons of the same graph.
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=10.5cm,height=6cm,xmin=0,xmax=4.2,ymin=-0.6,ymax=2.5,
@@ -454,7 +492,7 @@ gives $t_k\in I_k$ with $\Delta f_k=f'(t_k)\Delta x_k$, so
 a Riemann sum of $\sqrt{1+f'^2}$. Fix a partition $P$, and let $Q_n$ be
 $P$ together with the points cutting $[a,b]$ into $n$ equal parts; its
 mesh is at most $\frac{b-a}n$. Therefore, by
-\cref{integral:thm:riemann-sums}, $\Lambda(f,Q_n)\to J$. On one hand
+\cref{integral:cor:riemann-sum-sequence}, $\Lambda(f,Q_n)\to J$. On one hand
 $\Lambda(f,Q_n)\le\ell(f)$ for all $n$, so $J\le\ell(f)$. On the other
 hand $\Lambda(f,P)\le\Lambda(f,Q_n)$ for all $n$ (as $P\subseteq Q_n$), so
 $\Lambda(f,P)\le J$; this holds for every $P$, so $\ell(f)\le J$. Hence
@@ -479,15 +517,15 @@ by its length $\Delta x_k$. The Riemann--Stieltjes integral replaces the
 length by the increment $\Delta\alpha_k=\alpha(x_k)-\alpha(x_{k-1})$ of a
 given function $\alpha$, the \emph{integrator}: $\Delta\alpha_k$ is the
 ``mass'' that $\alpha$ puts on $I_k$. If $\alpha$ grows fast on a region,
-the values of $f$ there count more; if $\alpha$ is constant on a region,
-the values of $f$ there do not count at all; and if $\alpha$ jumps at a
-point $c$, the single value $f(c)$ receives a positive weight. Everything
+the values of $f$ there count more; if $\alpha$ is constant on an open
+interval, the values of $f$ there do not count at all; and if $\alpha$ jumps at
+a point $c$, the single value $f(c)$ receives a positive weight. Everything
 is modelled on \cref{ch:integral}, with $\Delta\alpha_k$ in place of
 $\Delta x_k$.
 
 \begin{definition}[Riemann--Stieltjes integral, increasing integrator]
 \label{variation:def:stieltjes}
-Let $\alpha$ be increasing on $[a,b]$ and $f$ bounded. For a partition $P$ put
+Let $\alpha$ be increasing on $[a,b]$ and $f\colon[a,b]\to\R$ bounded. For a partition $P$ put
 $\Delta\alpha_k=\alpha(x_k)-\alpha(x_{k-1})\ge0$,
 $m_k=\inf_{I_k}f$, $M_k=\sup_{I_k}f$, and
 \[
@@ -513,9 +551,10 @@ $\Delta\alpha_k=0$ for all $k\ne j$. So
   \Lsum(f,\alpha,P)=m_j=\inf_{[x_{j-1},x_j]}f,\qquad
   \Usum(f,\alpha,P)=M_j=\sup_{[x_{j-1},x_j]}f .
 \]
-If $f$ is continuous at $c$, then given $\eps>0$ we can choose $P$ with
-$I_j$ so short that $f(c)-\eps<m_j\le f(c)\le M_j<f(c)+\eps$; hence
-$\sup_P\Lsum=\inf_P\Usum=f(c)$, and
+Since $c\in I_j$, $m_j\le f(c)\le M_j$ for every $P$. If $f$ is continuous at
+$c$, then given $\eps>0$ we can choose $P$ with
+$I_j$ so short that $f(c)-\eps<m_j$ and $M_j<f(c)+\eps$; hence
+$\sup_P\Lsum(f,\alpha,P)=\inf_P\Usum(f,\alpha,P)=f(c)$, and
 \[
   \int_a^bf\dd\alpha=f(c) :
 \]
@@ -528,8 +567,8 @@ discontinuous at the same point, even for very simple functions. Let
 $f=\alpha=\ind_{[c,b]}$ with $a<c\le b$. As in the example, for every
 partition $\Lsum(f,\alpha,P)=m_j$ and $\Usum(f,\alpha,P)=M_j$, where
 $x_{j-1}<c\le x_j$; and $f(x_{j-1})=0$, $f(x_j)=1$ give $m_j=0$ and
-$M_j=1$. So $\sup_P\Lsum=0\ne1=\inf_P\Usum$: $f$ is not integrable with
-respect to $\alpha$. This is why the theory below takes $f$ continuous.
+$M_j=1$. So $\sup_P\Lsum(f,\alpha,P)=0$ and $\inf_P\Usum(f,\alpha,P)=1$: $f$
+is not integrable with respect to $\alpha$. This is why the theory below takes $f$ continuous.
 \end{pitfall}
 
 \begin{lemma}[Riemann's criterion for an increasing integrator]
@@ -549,18 +588,27 @@ Let $\alpha$ be increasing and $f$ bounded on $[a,b]$.
 \begin{proof}
 (i) Let $Q=P\cup\{y\}$ with $x_{k-1}<y<x_k$. The term $m_k\Delta\alpha_k$
 becomes
-$m'(\alpha(y)-\alpha(x_{k-1}))+m''(\alpha(x_k)-\alpha(y))$ with
-$m',m''\ge m_k$, and both increments of $\alpha$ are $\ge0$, so the lower sum
-does not decrease; likewise the upper sum does not increase, and
-$m_k\le M_k$ gives $\Lsum\le\Usum$. Add the points of $Q\setminus P$ one at
-a time; for $P_1,P_2$, compare both with $P_1\cup P_2$. This is the proof
-of \cref{integral:lem:refinement}, with $\Delta\alpha_k$ in place of
-$\Delta x_k$.
+$m'(\alpha(y)-\alpha(x_{k-1}))+m''(\alpha(x_k)-\alpha(y))$, where $m'$ and
+$m''$ are the infima of $f$ on $[x_{k-1},y]$ and $[y,x_k]$. Since
+$m',m''\ge m_k$ and both increments of $\alpha$ are $\ge0$, the new sum is at
+least $m_k\Delta\alpha_k$: the lower sum does not decrease. The suprema $M'$
+and $M''$ of $f$ on the two pieces are $\le M_k$, so the upper sum does not
+increase. Adding the points of $Q\setminus P$ one at a time, we get
+$\Lsum(f,\alpha,P)\le\Lsum(f,\alpha,Q)$ and
+$\Usum(f,\alpha,Q)\le\Usum(f,\alpha,P)$; and $m_k\le M_k$,
+$\Delta\alpha_k\ge0$ give $\Lsum(f,\alpha,Q)\le\Usum(f,\alpha,Q)$.
+
+For two partitions $P_1,P_2$, the partition $Q=P_1\cup P_2$ refines both;
+hence $\Lsum(f,\alpha,P_1)\le\Lsum(f,\alpha,Q)\le\Usum(f,\alpha,Q)
+\le\Usum(f,\alpha,P_2)$.
 
 (ii) By (i), $\sup_P\Lsum(f,\alpha,P)\le\inf_P\Usum(f,\alpha,P)$, and both
-lie in $[\Lsum(f,\alpha,P),\Usum(f,\alpha,P)]$ for every $P$. If some $P$
-has $\Usum-\Lsum<\eps$ for each $\eps$, the supremum and the infimum differ
-by less than every $\eps$, so they are equal. Conversely, if they are equal
+lie in $[\Lsum(f,\alpha,P),\Usum(f,\alpha,P)]$ for every $P$. If for every
+$\eps>0$ there is $P$ with $\Usum(f,\alpha,P)-\Lsum(f,\alpha,P)<\eps$, the
+supremum and the infimum differ by less than every $\eps>0$, so they are
+equal.
+
+Conversely, if they are equal
 to $I$ and $\eps>0$, choose $P_1$ with $\Lsum(f,\alpha,P_1)>I-\frac\eps2$
 and $P_2$ with $\Usum(f,\alpha,P_2)<I+\frac\eps2$; by (i),
 $P=P_1\cup P_2$ has $\Usum(f,\alpha,P)-\Lsum(f,\alpha,P)<\eps$.
@@ -583,22 +631,23 @@ $\bigl|S(f,\alpha,P,t)-\int_a^bf\dd\alpha\bigr|\le\eps$ for every tagged
 partition $(P,t)$ of mesh $<\delta$.
 
 \begin{proof}
-Let $A=\alpha(b)-\alpha(a)\ge0$, and let $\eps>0$.
+Let $A=\alpha(b)-\alpha(a)\ge0$, let $\eps>0$, and put
+$\eta=\frac\eps{A+1}>0$, so that $\eta A<\eps$.
 
 \emph{Step 1: a mesh.} The function $f$ is uniformly continuous on $[a,b]$
 (\cref{continuity:thm:uniform}): there is $\delta>0$ with
-$\abs{f(s)-f(t)}<\eps$ whenever $\abs{s-t}<\delta$. Let $P$ be a partition
+$\abs{f(s)-f(t)}<\eta$ whenever $\abs{s-t}<\delta$. Let $P$ be a partition
 of mesh $<\delta$. On $I_k$ the continuous function $f$ attains its
 supremum $M_k$ and its infimum $m_k$ (\cref{continuity:thm:evt}), at two
 points of $I_k$, which are less than $\delta$ apart; hence
-$M_k-m_k<\eps$. Multiplying by $\Delta\alpha_k\ge0$ and summing,
+$M_k-m_k<\eta$. Multiplying by $\Delta\alpha_k\ge0$ and summing,
 \[
   \Usum(f,\alpha,P)-\Lsum(f,\alpha,P)=\sum_k(M_k-m_k)\Delta\alpha_k
-  \le\eps\sum_k\Delta\alpha_k=\eps A .
+  \le\eta\sum_k\Delta\alpha_k=\eta A<\eps .
 \]
 
-\emph{Step 2: the integral exists.} As $\eps$ is arbitrary, Riemann's
-criterion (\cref{variation:lem:criterion}(ii)) shows that
+\emph{Step 2: the integral exists.} Step~1 gives such a partition $P$ for
+every $\eps>0$; therefore Riemann's criterion (\cref{variation:lem:criterion}(ii)) shows that
 $\int_a^bf\dd\alpha$ exists, and that
 $\Lsum(f,\alpha,P)\le\int_a^bf\dd\alpha\le\Usum(f,\alpha,P)$ for every $P$.
 
@@ -607,10 +656,38 @@ $<\delta$. Since $m_k\le f(t_k)\le M_k$ and $\Delta\alpha_k\ge0$,
 \[
   \Lsum(f,\alpha,P)\le S(f,\alpha,P,t)\le\Usum(f,\alpha,P).
 \]
-The integral lies in the same interval, whose length is at most $\eps A$
-by Step~1; hence
-$\bigl|S(f,\alpha,P,t)-\int_a^bf\dd\alpha\bigr|\le\eps A$.
+The integral lies between the same two numbers, whose difference is less
+than $\eps$ by Step~1; hence
+$\bigl|S(f,\alpha,P,t)-\int_a^bf\dd\alpha\bigr|<\eps$.
 \end{proof}
+
+\begin{example*}[Integrable, but the sums have no limit]
+\pagelabel{variation:ex:sums-without-limit}
+For the Riemann integral, integrability and the convergence of the sums as
+the mesh tends to $0$ are equivalent (\cref{integral:thm:riemann-sums} and
+\cref{integral:prop:riemann-definition}). For $\int f\dd\alpha$ with $f$
+discontinuous they are not.
+
+Let $a<c<b$, $\alpha=\ind_{[c,b]}$ and $f=\ind_{(c,b]}$: at $c$, $\alpha$
+already has the value $1$, but $f$ still has the value $0$.
+
+\emph{The integral exists.} Let $P$ be a partition that contains $c$. The only
+subinterval with $\Delta\alpha_j\ne0$ is $I_j=[x_{j-1},c]$, and $f=0$ on $I_j$.
+So $\Lsum(f,\alpha,P)=\Usum(f,\alpha,P)=0$; thus, by
+\cref{variation:lem:criterion}(ii), $\int_a^bf\dd\alpha=0=f(c)$.
+
+\emph{The sums have no limit.} Let $P$ be a partition that does not contain
+$c$, of mesh as small as we like. Then $x_{j-1}<c<x_j$ for some $j$, and
+$S(f,\alpha,P,t)=f(t_j)$. This is $0$ for the tag $t_j=c$ and $1$ for the tag
+$t_j=x_j$.
+
+Conversely, if the sums have a limit as the mesh tends to $0$, then $f$ is
+integrable: tags with $f(t_k)$ close to $M_k$, then tags with $f(t_k)$ close to
+$m_k$, show that $\Usum(f,\alpha,P)-\Lsum(f,\alpha,P)$ is as small as we like.
+So a book that defines $\int f\dd\alpha$ as the limit of the sums has fewer
+integrable functions. For continuous $f$, the theorem says that the two
+definitions agree.
+\end{example*}
 
 \begin{lemma}[Stieltjes sums converge]
 \label{variation:lem:bv-sums}
@@ -671,8 +748,8 @@ and $\int_a^bf\dd\alpha=\int_a^cf\dd\alpha+\int_c^bf\dd\alpha$ for $a<c<b$.
 \begin{proof}
 All four follow from the description of $\int f\dd\alpha$ as the limit of
 $S(f,\alpha,P,t)$ as the mesh tends to $0$ (\cref{variation:lem:bv-sums}).
-We apply it along the tagged partitions $(P_n,t)$ into $n$ equal parts
-(with any tags), whose mesh $\frac{b-a}n$ tends to $0$.
+Tagged partitions of arbitrarily small mesh exist (for instance into $n$ equal
+parts, of mesh $\frac{b-a}n$), so such a limit is unique.
 
 (i) For each tagged partition,
 $S(c_1f+c_2g,\alpha,P,t)=c_1S(f,\alpha,P,t)+c_2S(g,\alpha,P,t)$, and
@@ -692,8 +769,9 @@ $\abs{S(f,\alpha,P,t)}\le\sum_k\abs{f(t_k)}\abs{\Delta\alpha_k}
 \le\max\abs f\cdot V(\alpha,P)\le\max\abs f\cdot\TV ab\alpha$; the limit
 satisfies the same bound.
 
-(iii) A $C^1$ function is Lipschitz on $[a,b]$
-(\cref{derivative:cor:mvt}(iii)), hence of bounded variation. Let
+(iii) The continuous function $\alpha'$ is bounded on $[a,b]$, so $\alpha$ is
+Lipschitz (\cref{derivative:cor:mvt}(iii)), hence of bounded variation
+(\cref{variation:ex:examples}(ii)). Let
 $(P,t)$ be a tagged partition. By the mean value theorem there are
 $s_k\in I_k$ with $\Delta\alpha_k=\alpha'(s_k)\Delta x_k$. Hence
 \begin{align*}
@@ -726,8 +804,10 @@ $\int_0^1x\dd(x^2)=\int_0^1x\cdot2x\dd x=\frac23$.
 \label{variation:ex:sums}
 If $\alpha$ is a right-continuous step function with jumps $p_1,\dots,p_m$ at
 points $c_1<\dots<c_m$ in
-$(a,b]$ (as distribution functions are), then
-$\alpha=\alpha(a)+\sum_ip_i\ind_{[c_i,b]}$ and by (i) and (iv),
+$(a,b]$, such as the distribution function of a random variable with finitely
+many values, then
+$\alpha=\alpha(a)+\sum_ip_i\ind_{[c_i,b]}$ and by
+\cref{variation:thm:properties}(i) and~(iv),
 $\int_a^bf\dd\alpha=\sum_ip_if(c_i)$ (the constant $\alpha(a)$ contributes
 nothing: all its increments vanish). For instance, for a fair die let
 $\alpha$ jump by $\frac16$ at each of $1,2,\dots,6$ on $[0,6]$; then
@@ -780,8 +860,7 @@ integration by parts, $\int_a^bf\alpha'+\int_a^b\alpha f'
 
 
 \emph{A mixed integrator.} Let $F(x)=\frac x2$ for $0\le x<\frac12$ and
-$F(x)=\frac12+\frac x2$ for $\frac12\le x\le1$
-(\cref{variation:fig:cdf}). Then $F=\gamma+\frac12\ind_{[1/2,1]}$ with
+$F(x)=\frac12+\frac x2$ for $\frac12\le x\le1$. Then $F=\gamma+\frac12\ind_{[1/2,1]}$ with
 $\gamma(x)=\frac x2$ of class $C^1$, so by
 \cref{variation:thm:properties}(i), (iii) and (iv), for every continuous
 $g$ on $[0,1]$,
@@ -791,7 +870,10 @@ $g$ on $[0,1]$,
 For $g(x)=x$: $\int_0^1x\dd F=\frac12\cdot\frac12+\frac12\cdot\frac12
 =\frac12$.
 
-\begin{figure}[ht]
+\Needspace{19\baselineskip}
+\cref{variation:fig:cdf} shows $F$ and its jump.
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=10cm,height=5.5cm,xmin=-0.2,xmax=1.2,ymin=0,ymax=1.15,
@@ -809,7 +891,8 @@ For $g(x)=x$: $\int_0^1x\dd F=\frac12\cdot\frac12+\frac12\cdot\frac12
 \caption{The distribution function $F$ (blue) of a random variable that
 equals $\frac12$ with probability $\frac12$ and is otherwise uniform on
 $[0,1]$: $F(x)=\frac x2$ for $0\le x<\frac12$ and $F(x)=\frac12+\frac x2$
-for $\frac12\le x\le1$, a $C^1$ part $\frac x2$ plus a jump of $\frac12$
+for $\frac12\le x\le1$, with $F=0$ to the left of $0$ and $F=1$ to the right
+of $1$. On $[0,1]$ it is a $C^1$ part $\frac x2$ plus a jump of $\frac12$
 (red) at $\frac12$. Its expectation
 is $\int_0^1x\dd F=\frac12$ (\cref{variation:exr:expectation}).}
 \label{variation:fig:cdf}
@@ -824,8 +907,9 @@ distributions with one formula. Total variation also appears directly in
 machine learning: the \emph{total variation regulariser}
 $\sum_k\abs{u_{k}-u_{k-1}}$, the
 discrete $V(u,P)$, is used in signal and image denoising because it penalises
-oscillation while allowing jumps (edges); and in one dimension the
-Wasserstein-$1$ distance between two distributions is $\int\abs{F-G}\dd x$.
+oscillation while allowing jumps (edges). In one dimension, the
+Wasserstein-$1$ distance between two distributions with distribution functions
+$F$ and $G$ is $\int_{-\infty}^\infty\abs{F(x)-G(x)}\dd x$.
 \end{mlthread}
 
 \begin{sources}
@@ -847,15 +931,15 @@ Ross, Section~35
         does
         not.
   \item $f$ has bounded variation iff it is a difference of increasing
-        functions; then it is integrable, has one-sided limits, and countably
-        many discontinuities.
+        functions; then it is integrable, has one-sided limits, and at most
+        countably many discontinuities.
   \item For $C^1$ functions, $\TV abf=\int\abs{f'}$ and the graph has length
         $\int\sqrt{1+f'^2}$.
   \item $\int f\dd\alpha$ replaces $\Delta x$ by $\Delta\alpha$; it exists for
   continuous $f$ and bounded
         variation $\alpha$, equals $\int f\alpha'$ for $C^1$ integrators and a
-        sum for step
-        integrators, and satisfies an integration by parts formula.
+        sum for step integrators. If $f$ and $\alpha$ are both continuous and
+        of bounded variation, it satisfies an integration by parts formula.
 \end{itemize}
 \end{chaptersummary}
 
@@ -880,7 +964,7 @@ bounded variation.
 \begin{exercise}[Products and quotients]
 \label{variation:exr:products}
 Let $f,g$ be of bounded variation on $[a,b]$. Show that $fg$ is of bounded
-variation, and that $\frac1f$ is if $\abs f\ge c>0$.
+variation, and that $\frac1f$ is if $\abs f\ge c$ on $[a,b]$ for some $c>0$.
 \end{exercise}
 
 \begin{exercise}[Continuity of the variation function]
@@ -893,12 +977,12 @@ increasing functions.
 
 \begin{exercise}[A catenary]
 \label{variation:exr:catenary}
-Show that the graph of $\cosh$ on $[0,a]$ has length $\sinh a$.
+Show that, for $a>0$, the graph of $\cosh$ on $[0,a]$ has length $\sinh a$.
 \end{exercise}
 
 \begin{exercise}[Integrating against the floor function]
 \label{variation:exr:floor}
-For continuous $f$ on $[0,n]$, show that $\int_0^nf\dd\floor
+For $n\in\N$ and continuous $f$ on $[0,n]$, show that $\int_0^nf\dd\floor
 x=\sum_{k=1}^nf(k)$.
 \end{exercise}
 
@@ -910,9 +994,8 @@ Compute $\int_0^1x\dd(x^2)$ and $\int_0^2x^2\dd\floor x$, and check
 
 \begin{exercise}[Abel summation]
 \label{variation:exr:abel}
-Let $a_1,a_2,\dots$ be real, $A(t)=\sum_{n\le t}a_n$, and $f$ be $C^1$ on
-$[1,N]$. Show
-directly that
+Let $a_1,a_2,\dots$ be real, $A(t)=\sum_{n\le t}a_n$ for $t\ge0$, $N\in\N$, and
+$f$ be $C^1$ on $[1,N]$. Show directly that
 $\sum_{n=1}^Na_nf(n)=A(N)f(N)-\int_1^NA(t)f'(t)\dd t$. \hint{$A$ is constant on
 each
 $[n,n+1)$.} Deduce $\sum_{n\le N}\frac1n=\log N+1-\int_1^N\frac{t-\floor
