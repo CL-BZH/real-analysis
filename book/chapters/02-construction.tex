@@ -42,7 +42,8 @@ From \cref{ch:real-numbers} we use:
 \begin{itemize}
   \item what is proved there for \emph{every} ordered field, and hence holds
         in $\Q$: the rules of algebra and of inequalities, the arithmetic of
-        $\N$ and $\Z$, induction, Bernoulli's inequality;
+        $\N$ and $\Z$, induction, Bernoulli's inequality, the comparison of
+        powers (\cref{real-numbers:lem:power-differences});
   \item the well-ordering of $\N$, which rests on induction only;
   \item \cref{real-numbers:thm:sqrt2,real-numbers:ex:no-sup-in-Q}, which
         speak of rationals only.
@@ -206,7 +207,6 @@ otherwise $b_0<a_0+kw$ would give $b_0\in A$ by (C2).
 $a_0+kw\notin A$ (well-ordering); $k_0\ge1$ since $a_0\in A$. Then
 $a=a_0+(k_0-1)w\in A$ and $b=a_0+k_0w\notin A$, and $b-a=w$.
 \end{proof}
-
 
 For instance, take the cut $S$ of \cref{construction:ex:cuts}(ii) and
 $w=\frac1{10}$, starting from $a_0=1\in S$. The rungs are
@@ -720,9 +720,11 @@ $A\ne O$ has an inverse. If $A<B$ and $C>O$, then $AC<BC$.
 \end{proposition}
 
 \begin{proof}
-Each cut is a sign times a positive cut, its absolute value. All the laws
-except distributivity (Steps~5 and~6) then follow from the laws for positive
-cuts, because the signs multiply separately.
+Each cut other than $O$ is a sign times a positive cut, its absolute value.
+Commutativity, associativity, unit and inverses (Steps~2 to~4) then follow
+from the laws for positive cuts, because the signs multiply separately.
+Distributivity needs a comparison of the terms $B$ and $C$ (Steps~5 and~6),
+and the rule for the order follows from distributivity (Step~7).
 
 \emph{Step 1: sign notation.} Write $\eps(A)=1,0,-1$ according as
 $A>O$, $A=O$, $A<O$. For a cut $X$, $1X$ stands for $X$ and $(-1)X$ for $-X$.
@@ -924,7 +926,9 @@ sign rules of \cref{real-numbers:prop:algebra},
   ((-a)(-c))_F&=(ac)_F=a_Fc_F=(-a_F)(-c_F)=(-a)_F(-c)_F .
 \end{align*}
 If $a<b$ in $\Z$, then $b-a\in\N$, and $b_F-a_F=(b-a)_F>0$ by Steps~1 and~2;
-so $a_F<b_F$. In particular the map is injective on $\Z$.
+so $a_F<b_F$. Conversely, $a_F<b_F$ implies $a<b$, because $a=b$ and $b<a$
+would give $a_F=b_F$ and $b_F<a_F$. In particular the map is injective on
+$\Z$.
 
 \emph{Step 4: $\Q$, the map is well defined.} For $m,p\in\Z$ and $n,q\in\N$,
 by Step~3,
