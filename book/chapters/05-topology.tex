@@ -164,7 +164,7 @@ belong to $A$, and each point $\frac1n$ of $A$ is isolated
 \centering
 \begin{tikzpicture}[x=11cm,y=1cm]
   \draw[->] (-0.12,0) -- (1.1,0);
-  \foreach \n in {1,...,40}{\fill[blue!70!black] ({1/\n},0) circle (1.4pt);}
+  \foreach \n in {1,...,150}{\fill[blue!70!black] ({1/\n},0) circle (1.4pt);}
   \node[below=3pt] at (1,0) {$1$};
   \node[below=3pt] at (0.5,0) {$\frac12$};
   \node[below=3pt] at (0.3333,0) {$\frac13$};
@@ -219,9 +219,13 @@ hence $x\in A$. Thus $A$ contains all its limit points: $A$ is closed.
 
 The first part of the proof chooses a point $a_n$ for every $n\in\N$, that is,
 it makes infinitely many choices at once. That this is possible is the
-\emph{axiom of countable choice}, which we accept, as everywhere in this book.
-Many proofs below choose a sequence in this way; in some of them the choice
-of one term depends on the terms already chosen.
+\emph{axiom of countable choice}, which we accept, as everywhere in this book
+(\emph{Infinitely many choices}, p.~\pageref{sets:par:choice}). Many proofs
+below choose a sequence in this way.
+
+In some of them the choice of one term depends on the terms already chosen.
+That is the \emph{axiom of dependent choice}, which contains countable choice
+as a special case and is accepted too.
 
 \begin{theorem}[Closed sets are complements of open sets]
 \label{topology:thm:complement}
@@ -558,10 +562,10 @@ finite
 subfamily that still covers $A$.
 \end{definition}
 
-For example, the intervals $(n-1,n+1)$, $n\in\Z$, form an open cover of $\R$.
-The four intervals $(-1,1)$, $(0,2)$, $(1,3)$, $(2,4)$ are a finite subcover
-of the set $[0,3]$. There is no finite subcover of $\R$: the union of
-finitely many intervals $(n-1,n+1)$ is bounded.
+For example, the intervals $(n-1,n+1)$, $n\in\Z$, form an open cover of $\R$,
+hence of each of its subsets. As a cover of $[0,3]$, this family has a finite
+subcover: the four intervals $(-1,1)$, $(0,2)$, $(1,3)$, $(2,4)$. As a cover of
+$\R$, it has none: the union of finitely many intervals $(n-1,n+1)$ is bounded.
 
 \begin{theorem}[Heine--Borel]
 \label{topology:thm:heine-borel}
@@ -1107,7 +1111,7 @@ $y_{n+1}\ne y_n=x_{n+1}$.
   \fill (5.6,0) circle (1.7pt) node[below=3pt] {$y_{n+1}$};
   \draw[green!45!black,line width=2.2pt] (4.8,0.22) -- (6.4,0.22);
   \draw[green!45!black] (4.8,0.12) -- (4.8,0.32) (6.4,0.12) -- (6.4,0.32);
-  \node[green!45!black,right] at (6.65,0.3) {$I_{n+1}$};
+  \node[green!45!black,left] at (4.78,0.27) {$I_{n+1}$};
 \end{tikzpicture}
 \caption{Step~2 in the proof of \cref{topology:thm:perfect}, in the case
 $y_n=x_{n+1}$. The red interval $\ball{y_n}r$ lies inside $I_n$ (blue) and
@@ -1142,8 +1146,8 @@ contradiction.
 Both parts of ``perfect'' are needed. The set $\Q$ has no isolated points and
 is countable: it is not closed, and Step~3 fails because the sets
 $I_n\cap\Q$ are not compact. The set $\{\frac1n:n\in\N\}\cup\{0\}$ is closed
-and countable: it has isolated points, and Step~2 fails at an isolated point
-$y_n$.
+and countable: it has isolated points, and Step~2 fails when $y_n=x_{n+1}$ is
+an isolated point.
 \end{pitfall}
 
 \begin{definition}[Connected set]
@@ -1404,8 +1408,9 @@ $[1,\infty)$ has infimum $0$, approached for large $w$ but not attained.
 \end{mlthread}
 
 \begin{sources}
-\textbf{Sasane.} Section~1.6 (intervals); compactness enters through the
-extreme value theorem in Section~3.4.
+\textbf{Sasane.} Section~1.6 (intervals); the end of Section~2.5 (every
+sequence in $[a,b]$ has a subsequence converging to a point of $[a,b]$); the
+same argument proves the extreme value theorem in Section~3.4.
 \textbf{Abbott.} Chapter~3: the Cantor set (3.1), open and closed sets (3.2),
 compact sets (3.3), perfect and connected sets (3.4), Baire's theorem (3.5).
 \textbf{Others.} Tao, Section~9.1; Ross, Section~13 (in metric spaces);
