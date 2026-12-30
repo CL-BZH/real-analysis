@@ -1423,7 +1423,7 @@ lines=middle,
   \addplot[thick,blue!70!black,domain=-1.95:-1.05,samples=80] {1/((x+1)*(x+2))};
   \addplot[thick,blue!70!black,domain=-2.97:-2.03,samples=80]
   {1/((x+1)*(x+2)*(x+3))};
-  \addplot[thick,blue!70!black,domain=-3.99:-3.01,samples=80]
+  \addplot[thick,blue!70!black,domain=-3.975:-3.01,samples=80]
   {1/((x+1)*(x+2)*(x+3)*(x+4))};
   \draw[dashed,gray] (axis cs:-1,-6) -- (axis cs:-1,6);
   \draw[dashed,gray] (axis cs:-2,-6) -- (axis cs:-2,6);
@@ -1694,7 +1694,7 @@ for $x>0$,}
 \]
 For $n=0$ this is the definition of $x!$. As $\frac{\mathrm d}{\mathrm
 dx}t^x=t^x\log t$, the derivative of $f_n$
-with respect to $x$ is $f_{n+1}$. So the claim follows by induction from
+with respect to $x$ is $f_{n+1}$ (at $t=0$ both are $0$). So the claim follows by induction from
 Theorem~8.4.9, if for every
 $n\ge0$ and $0<a<b$: (1) $f_n$ is continuous for $a\le x\le b$, $t\ge0$; (2) its
 improper integral
