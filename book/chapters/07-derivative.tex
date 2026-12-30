@@ -26,7 +26,8 @@ You will learn:
   \item Fermat's, Rolle's and the mean value theorems, and Cauchy's
         version;
   \item Darboux's theorem: derivatives have the intermediate value property;
-  \item l'H\^opital's rule and Taylor's theorem with Lagrange remainder;
+  \item l'H\^opital's rule, for quotients $\frac00$ and for denominators that
+        tend to infinity, and Taylor's theorem with Lagrange remainder;
   \item convex functions and their characterisation by derivatives.
 \end{itemize}
 \prerequisites{\cref{ch:continuity} (functional limits, continuity, the
@@ -83,7 +84,7 @@ $I\cap(c-r,c+r)$ for some $r>0$, then $\tilde f$ is differentiable at $c$ if
 and only if $f$ is, with the same derivative.
 
 % this paragraph and the figure it describes stay on one page
-\needspace{19\baselineskip}
+\Needspace{19\baselineskip}
 The difference quotient is the slope of the secant, the line through $(c,f(c))$
 and $(x,f(x))$. The derivative is the limit of these slopes. The \emph{tangent}
 to the graph at $(c,f(c))$ is the line through this point with slope $f'(c)$
@@ -226,8 +227,8 @@ $c$ is $f(c)+\varphi(c)\cdot0=f(c)$.)
 
 \begin{pitfall}
 The converse is false: $x\mapsto\abs x$ is continuous at $0$ but not
-differentiable there (\cref{derivative:ex:powers}(ii)). Continuity is necessary for
-differentiability, not sufficient.
+differentiable there (\cref{derivative:ex:powers}(ii)). Continuity is necessary
+for differentiability, not sufficient.
 \end{pitfall}
 
 Among all affine functions, the tangent is the one that approximates $f$ best
@@ -336,7 +337,8 @@ $\bigl(\frac1g\bigr)'(c)=-\frac{g'(c)}{g(c)^2}$.
 \emph{Step 3: the quotient.} On this interval $\frac fg=f\cdot\frac1g$, so the
 product rule (ii) gives
 \[
-  \Bigl(\frac fg\Bigr)'(c)=f'(c)\,\frac1{g(c)}+f(c)\Bigl(-\frac{g'(c)}{g(c)^2}\Bigr)
+  \Bigl(\frac
+  fg\Bigr)'(c)=f'(c)\,\frac1{g(c)}+f(c)\Bigl(-\frac{g'(c)}{g(c)^2}\Bigr)
   =\frac{f'(c)g(c)-f(c)g'(c)}{g(c)^2}.\qedhere
 \]
 \end{proof}
@@ -401,7 +403,8 @@ why it works.
 \end{pitfall}
 
 For example, $h(x)=(x^2+1)^5$ is $g\circ f$ with $f(x)=x^2+1$ and $g(y)=y^5$.
-Here $f'(x)=2x$ and $g'(y)=5y^4$ (\cref{derivative:ex:powers,derivative:thm:rules}), so
+Here $f'(x)=2x$ and $g'(y)=5y^4$
+(\cref{derivative:ex:powers,derivative:thm:rules}), so
 $h'(x)=g'(f(x))\,f'(x)=5(x^2+1)^4\cdot2x=10x(x^2+1)^4$.
 
 \begin{theorem}[Derivative of the inverse]
@@ -411,7 +414,7 @@ with $f'(c)\ne0$. Then $f^{-1}\colon f(I)\to I$ is differentiable at $d=f(c)$,
 with $(f^{-1})'(d)=\frac1{f'(c)}$.
 \end{theorem}
 
-\needspace{30\baselineskip}
+\Needspace{30\baselineskip}
 In a picture (\cref{derivative:fig:inverse}), the graph of $f^{-1}$ is obtained
 from the graph of $f$ by exchanging the two axes, and this turns a line of slope
 $m\ne0$ into a line of slope $\frac1m$.
@@ -511,7 +514,8 @@ For $r=0$ the function is constant, with derivative $0$. So $(x^p)'=px^{p-1}$
 for all $p\in\Z$.
 
 \emph{Step 2: $q$-th roots.} For $q\in\N$, $t\mapsto t^q$ is continuous and
-strictly increasing on $(0,\infty)$, with derivative $qt^{q-1}\ne0$; its
+strictly increasing (\cref{real-numbers:lem:power-differences}(iii)) on
+$(0,\infty)$, with derivative $qt^{q-1}\ne0$; its
 inverse is $x\mapsto x^{1/q}$. By \cref{derivative:thm:inverse} with
 $c=x^{1/q}$ and $d=x$, and the laws of rational powers
 (\cref{real-numbers:prop:rational-powers}),
@@ -610,7 +614,7 @@ $f(0)=0$, $f(1)=-2$ and $f(2)=8-6=2$. So the minimum is $-2$, at $1$, and the
 maximum is $2$, at the endpoint $2$, where $f'(2)=9\ne0$.
 
 % the figure and the start of the warnings that cite it stay on one page
-\needspace{23\baselineskip}
+\Needspace{23\baselineskip}
 Each hypothesis is needed, and the converse is false.
 \Cref{derivative:fig:fermat} shows two of the situations explained in the box
 after it.
@@ -661,8 +665,8 @@ Three warnings about the interior extremum theorem,
 \end{itemize}
 \end{pitfall}
 
-The next theorem concerns a function with the same value at both ends. A function
-that comes back to its starting value must turn around somewhere, or be
+The next theorem concerns a function with the same value at both ends. A
+function that comes back to its starting value must turn around somewhere, or be
 constant; if it is differentiable, there is a horizontal tangent in both cases.
 
 \begin{theorem}[Rolle's theorem]
@@ -713,7 +717,8 @@ parallel to the chord.
 
 \begin{theorem}[Mean value theorem]
 \label{derivative:thm:mvt}
-Let $a<b$, and let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$. Then
+Let $a<b$, and let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$.
+Then
 \[
   f'(c)=\frac{f(b)-f(a)}{b-a}\qquad\text{for some }c\in(a,b).
 \]
@@ -767,9 +772,9 @@ with $h'(x)=f'(x)-m$ (\cref{derivative:thm:rules,derivative:ex:powers}). By
 $f'(c)=m=\frac{f(b)-f(a)}{b-a}$.
 \end{proof}
 
-In terms of speed: a car that covers $150$ kilometres in $2$ hours has the average
-speed $75$ kilometres per hour, and at some moment its speed is exactly $75$
-(if its position is a differentiable function of time).
+In terms of speed: a car that covers $150$ kilometres in $2$ hours has the
+average speed $75$ kilometres per hour, and at some moment its speed is exactly
+$75$ (if its position is a differentiable function of time).
 
 The theorem is mostly used in the form
 \[
@@ -876,8 +881,8 @@ $f'=f$, $g'=g$ and $f(0)=g(0)$ are equal.
 \end{proposition}
 
 \begin{proof}
-The plan: Step 1 shows that $f$ vanishes on an interval of length $1$ around each
-of its zeros, and Step 2 goes from $0$ to all of $\R$ in steps of length
+The plan: Step 1 shows that $f$ vanishes on an interval of length $1$ around
+each of its zeros, and Step 2 goes from $0$ to all of $\R$ in steps of length
 $\frac12$.
 
 \emph{Step 1: near a zero.} Suppose $f(a)=0$ for some $a\in\R$; we show that
@@ -922,8 +927,8 @@ once.
 
 \begin{theorem}[Cauchy's mean value theorem]
 \label{derivative:thm:cauchy-mvt}
-Let $a<b$, and let $f,g$ be continuous on $[a,b]$ and differentiable on $(a,b)$. Then for some
-$c\in(a,b)$,
+Let $a<b$, and let $f,g$ be continuous on $[a,b]$ and differentiable on $(a,b)$.
+Then for some $c\in(a,b)$,
 \[
   \bigl(f(b)-f(a)\bigr)g'(c)=\bigl(g(b)-g(a)\bigr)f'(c).
 \]
@@ -1107,8 +1112,8 @@ the derivative of $x\mapsto\sqrt{1+x}$ at $0$.)
 
 (ii) $\lim_{x\to1}\frac{x^3-1}{x^2-1}=\frac32$. Here $f(x)=x^3-1$ and
 $g(x)=x^2-1$ on $(0,2)$: $f(1)=g(1)=0$ and $g'(x)=2x\ne0$. As
-$\frac{f'(x)}{g'(x)}=\frac{3x^2}{2x}=\frac{3x}2\to\frac32$ when $x\to1$, the rule
-gives the limit $\frac32$. Check, without the rule: for $x\ne1$ in $(0,2)$,
+$\frac{f'(x)}{g'(x)}=\frac{3x^2}{2x}=\frac{3x}2\to\frac32$ when $x\to1$, the
+rule gives the limit $\frac32$. Check, without the rule: for $x\ne1$ in $(0,2)$,
 \[
   \frac{x^3-1}{x^2-1}=\frac{(x-1)(x^2+x+1)}{(x-1)(x+1)}
   =\frac{x^2+x+1}{x+1}\longrightarrow\frac32\qquad(x\to1).
@@ -1118,11 +1123,189 @@ The rule can be applied repeatedly, as long as the hypotheses hold at each
 stage (\cref{derivative:exr:lhopital}).
 \end{example}
 
+\paragraph{A denominator that tends to infinity.} The limit laws say nothing
+either about $\frac{f(x)}{g(x)}$ when both $\abs{f(x)}$ and $\abs{g(x)}$ tend to
+infinity. The same rule holds in this case.
+
+The proof cannot start from the values at the endpoint $a$, because $f$ and $g$
+are not defined there. It compares the values at $x$ with those at a point $c$
+that does not move: as $x$ approaches $a$, the values at $c$ become negligible
+in comparison with $g(x)$.
+
+\begin{proposition}[L'H\^opital's rule, denominator tending to infinity]
+\label{derivative:prop:lhopital-infinity}
+Let $a<b$ and $L\in\R$, and let $f,g$ be differentiable on $(a,b)$, with
+$g'(x)\ne0$ for all $x\in(a,b)$.
+\begin{enumerate}
+  \item If $\lim_{x\to a^+}\abs{g(x)}=\infty$ and
+        $\lim_{x\to a^+}\frac{f'(x)}{g'(x)}=L$, then
+        $\lim_{x\to a^+}\frac{f(x)}{g(x)}=L$.
+  \item If $\lim_{x\to b^-}\abs{g(x)}=\infty$ and
+        $\lim_{x\to b^-}\frac{f'(x)}{g'(x)}=L$, then
+        $\lim_{x\to b^-}\frac{f(x)}{g(x)}=L$.
+\end{enumerate}
+Nothing is assumed about the limit of $f$. The quotient $\frac{f(x)}{g(x)}$ is
+defined for all $x$ close enough to $a$ in (i), and to $b$ in (ii), because
+$g(x)\ne0$ there.
+\end{proposition}
+
+\begin{proof}
+Steps 1 to 4 prove (i), Step 5 proves (ii). We first reduce to the limit $0$,
+then bound $f$ by $g$ with Cauchy's mean value theorem.
+
+\emph{Step 1: reduction to the limit $0$.} Let $h=f-Lg$. This function is
+differentiable on $(a,b)$, and
+\[
+  \frac{h'(x)}{g'(x)}=\frac{f'(x)-Lg'(x)}{g'(x)}=\frac{f'(x)}{g'(x)}-L
+  \longrightarrow0\qquad(x\to a^+).
+\]
+Where $g(x)\ne0$, $\frac{f(x)}{g(x)}=L+\frac{h(x)}{g(x)}$. So it is enough to
+show that $\frac{h(x)}{g(x)}\to0$ as $x\to a^+$. Let $\eps>0$.
+
+\Needspace{12\baselineskip}
+\emph{Step 2: the point $c$.} By Step~1 there is $c\in(a,b)$ with
+\[
+  \Bigl|\frac{h'(t)}{g'(t)}\Bigr|<\frac\eps2\qquad\text{for all }t\in(a,c).
+\]
+This point $c$ depends on $\eps$ only. From now on it is fixed, and $x$ moves
+between $a$ and $c$ (\cref{derivative:fig:lhopital-infinity}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=1cm]
+  \draw[red!70!black,line width=2.4pt] (0,0) -- (6,0);
+  \draw (6,0) -- (9,0);
+  \draw (0,0.12) -- (0,-0.12) node[below] {$a$};
+  \draw (9,0.12) -- (9,-0.12) node[below] {$b$};
+  \fill (1.6,0) circle (2pt) node[below=3pt] {$x$};
+  \fill[blue!70!black] (3.7,0) circle (2pt) node[below=3pt] {$\xi$};
+  \fill (6,0) circle (2pt) node[below=3pt] {$c$};
+  \draw[->] (1.45,0.28) -- (0.45,0.28);
+  \node[red!70!black,above] at (3.7,0.1)
+    {$\bigl|\frac{h'}{g'}\bigr|<\frac\eps2$};
+\end{tikzpicture}
+\caption{The points of the proof. On $(a,c)$ (red) the quotient
+$\frac{h'}{g'}$ is small. The point $c$ is fixed, $x$ tends to $a$ (arrow), and
+the point $\xi$ (blue) of Cauchy's mean value theorem lies between $x$ and
+$c$.}
+\label{derivative:fig:lhopital-infinity}
+\end{figure}
+
+\emph{Step 3: a bound of $h$ by $g$.} Let $a<x<c$. The functions $h$ and $g$
+are differentiable, hence continuous (\cref{derivative:cor:continuous}), on
+$[x,c]$. By \cref{derivative:thm:cauchy-mvt} there is $\xi\in(x,c)$ with
+$\bigl(h(c)-h(x)\bigr)g'(\xi)=\bigl(g(c)-g(x)\bigr)h'(\xi)$. Dividing by
+$g'(\xi)\ne0$ and using Step~2 for $t=\xi$,
+\[
+  \abs{h(c)-h(x)}=\abs{g(c)-g(x)}\,\Bigl|\frac{h'(\xi)}{g'(\xi)}\Bigr|
+  \le\frac\eps2\abs{g(c)-g(x)}\le\frac\eps2\abs{g(x)}+\frac\eps2\abs{g(c)}.
+\]
+Since $\abs{h(x)}\le\abs{h(c)-h(x)}+\abs{h(c)}$, it follows that
+\[
+  \abs{h(x)}\le\frac\eps2\abs{g(x)}+K,\qquad
+  \text{where }K=\frac\eps2\abs{g(c)}+\abs{h(c)}.
+\]
+The number $K$ does not depend on $x$.
+
+\emph{Step 4: the limit.} Since $\abs{g(x)}\to\infty$ as $x\to a^+$, there is
+$\delta\in(0,c-a)$ with $\abs{g(x)}>\frac{2K}\eps$ for $a<x<a+\delta$. For these
+$x$ we have $g(x)\ne0$ and $\frac K{\abs{g(x)}}<\frac\eps2$, and Step~3 gives
+\[
+  \Bigl|\frac{h(x)}{g(x)}\Bigr|\le\frac\eps2+\frac K{\abs{g(x)}}
+  <\frac\eps2+\frac\eps2=\eps .
+\]
+Hence $\frac{h(x)}{g(x)}\to0$, and therefore, by Step~1,
+$\frac{f(x)}{g(x)}\to L$ as $x\to a^+$.
+
+\emph{Step 5: the left-hand limit at $b$.} As in Step~4 of the proof of
+\cref{derivative:thm:lhopital}, let $\tilde f(x)=f(-x)$ and $\tilde g(x)=g(-x)$
+on $(-b,-a)$. Then $\tilde g'(x)=-g'(-x)\ne0$, and as $x\to(-b)^+$,
+\[
+  \abs{\tilde g(x)}=\abs{g(-x)}\to\infty\qquad\text{and}\qquad
+  \frac{\tilde f'(x)}{\tilde g'(x)}=\frac{f'(-x)}{g'(-x)}\to L .
+\]
+Therefore, by (i), $\frac{f(-x)}{g(-x)}\to L$ as $x\to(-b)^+$, that is,
+$\frac{f(x)}{g(x)}\to L$ as $x\to b^-$.
+\end{proof}
+
+For a two-sided limit at a point $p$, apply (i) on the right of $p$ and (ii) on
+the left of $p$, and then \cref{continuity:lem:two-sided}.
+
+Limits at infinity are reduced to limits at $0$ by the substitution
+$x=\frac1t$: when $t>0$ tends to $0$, $\frac1t$ tends to $\infty$.
+
+\begin{corollary}[L'H\^opital's rule at infinity]
+\label{derivative:cor:lhopital-at-infinity}
+Let $a>0$ and $L\in\R$, and let $f,g$ be differentiable on $(a,\infty)$, with
+$g'(x)\ne0$ for all $x>a$. Suppose that one of the following two conditions
+holds:
+\begin{enumerate}
+  \item $f(x)\to0$ and $g(x)\to0$ as $x\to\infty$;
+  \item $\abs{g(x)}\to\infty$ as $x\to\infty$.
+\end{enumerate}
+If $\lim_{x\to\infty}\frac{f'(x)}{g'(x)}=L$, then
+$\lim_{x\to\infty}\frac{f(x)}{g(x)}=L$.
+\end{corollary}
+
+\begin{proof}
+\emph{Step 1: substitution.} Let $F(t)=f(\frac1t)$ and $G(t)=g(\frac1t)$ for
+$0<t<\frac1a$; then $\frac1t>a$. By the chain rule
+(\cref{derivative:thm:chain}) and
+$\bigl(\frac1t\bigr)'=-\frac1{t^2}$ (\cref{derivative:prop:rational-powers}),
+\[
+  F'(t)=-\frac1{t^2}\,f'\bigl(\tfrac1t\bigr),\qquad
+  G'(t)=-\frac1{t^2}\,g'\bigl(\tfrac1t\bigr)\ne0,\qquad
+  \frac{F'(t)}{G'(t)}=\frac{f'(1/t)}{g'(1/t)} .
+\]
+
+\emph{Step 2: limits at $\infty$ become limits at $0$.} Let $u$ be a function on
+$(a,\infty)$ and $\ell\in\R$. For $x_0\ge a$ and $x=\frac1t$, the conditions
+$x>x_0$ and $0<t<\frac1{x_0}$ are the same. So, by
+\cref{continuity:def:one-sided} (with $\delta=\frac1{x_0}$), $u(x)\to\ell$ as
+$x\to\infty$ if and only if $u(\frac1t)\to\ell$ as $t\to0^+$, and the same holds
+with $\infty$ in place of $\ell$. In particular $\frac{F'(t)}{G'(t)}\to L$ as
+$t\to0^+$, and we must show that $\frac{F(t)}{G(t)}\to L$ as $t\to0^+$.
+
+\emph{Step 3: apply the rules at $0$.} In case (i), $F(t)\to0$ and $G(t)\to0$ as
+$t\to0^+$. With the additional values $F(0)=G(0)=0$, the functions $F$ and $G$
+are continuous on $[0,\frac1a)$; therefore, by
+\cref{derivative:thm:lhopital}(i), $\frac{F(t)}{G(t)}\to L$.
+
+In case (ii), $\abs{G(t)}\to\infty$ as $t\to0^+$; therefore, by
+\cref{derivative:prop:lhopital-infinity}(i), $\frac{F(t)}{G(t)}\to L$.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\begin{example}[Denominators that tend to infinity]
+\label{derivative:ex:lhopital-infinity}
+(i) Let $f(x)=\frac1x+\frac1{\sqrt x}$ and $g(x)=\frac1x+3$ on $(0,1)$. As
+$x\to0^+$, $g(x)\to\infty$. By \cref{derivative:prop:rational-powers},
+$f'(x)=-x^{-2}-\frac12x^{-3/2}$ and $g'(x)=-x^{-2}\ne0$, so
+\[
+  \frac{f'(x)}{g'(x)}=1+\tfrac12x^{1/2}\longrightarrow1\qquad(x\to0^+),
+\]
+and \cref{derivative:prop:lhopital-infinity}(i) gives
+$\lim_{x\to0^+}\frac{f(x)}{g(x)}=1$. Check, without the rule: multiplying the
+numerator and the denominator by $x$,
+$\frac{f(x)}{g(x)}=\frac{1+\sqrt x}{1+3x}\to1$. At $x=0.01$ the quotient is
+$\frac{110}{103}\approx1.07$.
+
+(ii) Let $f(x)=x+\sqrt x$ and $g(x)=2x+1$ on $(1,\infty)$. As $x\to\infty$,
+$g(x)\to\infty$ and
+\[
+  \frac{f'(x)}{g'(x)}=\frac{1+\frac1{2\sqrt x}}2\longrightarrow\frac12 ;
+\]
+therefore, by \cref{derivative:cor:lhopital-at-infinity},
+$\lim_{x\to\infty}\frac{x+\sqrt x}{2x+1}=\frac12$. At $x=10\,000$ the quotient
+is $\frac{10\,100}{20\,001}\approx0.505$.
+\end{example}
+
 \begin{pitfall}
-The hypothesis $f(a)=g(a)=0$ is essential. For $f(x)=x+1$ and $g(x)=x+2$,
+Without one of the hypotheses $f(a)=g(a)=0$ and $\abs{g(x)}\to\infty$ the rule
+is false. For $f(x)=x+1$ and $g(x)=x+2$,
 $\lim_{x\to0}\frac{f(x)}{g(x)}=\frac12$, whereas
 $\frac{f'(x)}{g'(x)}=\frac11=1$. Check that the quotient has the form
-$\frac00$ before differentiating.
+$\frac00$, or that $\abs{g(x)}\to\infty$, before differentiating.
 
 The rule differentiates $f$ and $g$ separately: $\frac{f'}{g'}$ is not the
 derivative of $\frac fg$.
@@ -1144,9 +1327,9 @@ to $1$ along $y_n=\frac1{(2n+1)\pi}$.
 % =====================================================================
 
 The tangent at $x_0$ is the graph of a polynomial of degree at most $1$ with the
-same value and the same derivative at $x_0$ as $f$. A polynomial of higher degree
-can also share the second derivative, the third, and so on. Does it approximate
-$f$ better, and how large is the error?
+same value and the same derivative at $x_0$ as $f$. A polynomial of higher
+degree can also share the second derivative, the third, and so on. Does it
+approximate $f$ better, and how large is the error?
 
 \paragraph{Higher derivatives.} Put $f^{(0)}=f$ and $f^{(1)}=f'$. If $f'$ is
 differentiable, its derivative is $f''=f^{(2)}$, and so on: the \emph{$n$-th
@@ -1202,8 +1385,8 @@ its value at $x_0$ is $0$. Thus the value at $x_0$ is $k!$ if $j=k$ and $0$ if
 $j\ne k$.
 
 Let $j\le n$. In $P_n^{(j)}(x_0)$ only the term $k=j$ is left, and it equals
-$\frac{f^{(j)}(x_0)}{j!}\,j!=f^{(j)}(x_0)$. For $j=n+1$, every term has $k\le n<j$,
-so its derivative of order $n+1$ is $0$.
+$\frac{f^{(j)}(x_0)}{j!}\,j!=f^{(j)}(x_0)$. For $j=n+1$, every term has $k\le
+n<j$, so its derivative of order $n+1$ is $0$.
 \end{proof}
 
 \begin{theorem}[Taylor's theorem with Lagrange remainder]
@@ -1434,7 +1617,7 @@ equivalent, and they hold if $f$ is convex:
 Conversely, if they hold for all $x<y<z$ in $I$, then $f$ is convex.
 \end{lemma}
 
-\needspace{20\baselineskip}
+\Needspace{20\baselineskip}
 \Cref{derivative:fig:convex} shows the three chords and their slopes. For
 $f(x)=x^2$ and the points $0<1<3$, the slopes are $s(0,1)=1$, $s(0,3)=\frac93=3$
 and $s(1,3)=\frac{9-1}2=4$, and indeed $1\le3\le4$.
@@ -1545,7 +1728,7 @@ Let $f$ be differentiable on an open interval $I$.
 \end{enumerate}
 \end{theorem}
 
-\needspace{18\baselineskip}
+\Needspace{18\baselineskip}
 \Cref{derivative:fig:tangent-below} shows the graph of a convex function between
 a chord and a tangent.
 
@@ -1637,9 +1820,9 @@ amount proportional to the squared derivative. The learning rate
 $\eta=\frac1L$ is the classical ``safe'' choice.
 
 For $f(x)=x^2$ the derivative $f'(x)=2x$ is $2$-Lipschitz, so $L=2$ and
-$\eta=\frac12$: the step leads from $x$ to $x^+=x-\frac12\cdot2x=0$, the minimum.
-Here $f(x)-f(x^+)=x^2=\frac14(2x)^2$, exactly the decrease $\frac1{2L}f'(x)^2$
-of the estimate.
+$\eta=\frac12$: the step leads from $x$ to $x^+=x-\frac12\cdot2x=0$, the
+minimum. Here $f(x)-f(x^+)=x^2=\frac14(2x)^2$, exactly the decrease
+$\frac1{2L}f'(x)^2$ of the estimate.
 
 If such an $f$ is also bounded below, convex or not, summing over the steps
 $x_0,x_1,x_2,\dots$ shows that $f'(x_k)\to0$. This does not say that the $x_k$
@@ -1650,7 +1833,8 @@ approach a minimum.
 \textbf{Sasane.} Chapter~4: differentiation, the inverse and chain rules
 (4.1--4.2), higher derivatives (4.3), local extrema (4.5), the mean value,
 Rolle's and Cauchy's theorems (4.6), Taylor's formula (4.7), convexity (4.8)
-and l'H\^opital's rule (4.9).
+and l'H\^opital's rule (4.9; for a denominator that tends to infinity,
+Theorem~5.11 in 5.3).
 \textbf{Abbott.} Chapter~5: derivatives and the intermediate value property
 (5.2, including Darboux's theorem), the mean value theorems and l'H\^opital's
 rule (5.3); Taylor's formula appears in Section~6.6.
@@ -1671,11 +1855,14 @@ Sections~5.1--5.4.
         size of $f'$ control monotonicity and Lipschitz bounds.
   \item Derivatives have the intermediate value property (Darboux), even when
         discontinuous.
-  \item L'H\^opital's rule follows from Cauchy's mean value theorem, Taylor's
-        formula with Lagrange remainder from Rolle's theorem applied repeatedly.
-  \item On an open interval, a differentiable $f$ is convex iff $f'$ is
-        increasing (iff $f''\ge0$, when $f''$ exists); then tangents lie on or
-        below the graph and critical points are global minima.
+  \item L'H\^opital's rule follows from Cauchy's mean value theorem, in the form
+        $\frac00$, for denominators that tend to infinity, and at $\infty$.
+        Taylor's formula with Lagrange remainder follows from Rolle's theorem
+        applied repeatedly.
+  \item On an open interval, a differentiable $f$ is convex if and only if $f'$
+        is increasing (if and only if $f''\ge0$, when $f''$ exists); then
+        tangents lie on or below the graph and critical points are global
+        minima.
 \end{itemize}
 \end{chaptersummary}
 

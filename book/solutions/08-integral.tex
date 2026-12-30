@@ -4,8 +4,8 @@
 % ---------------------------------------------------------------------
 \solution{integral:exr:definition}
 Let $f(x)=x^2$ and let $P_n=\{0,\frac1n,\frac2n,\dots,1\}$, so that
-$I_k=[\frac{k-1}n,\frac kn]$ and $\Delta x_k=\frac1n$. Since $f$ is increasing on
-$[0,1]$, $m_k=f(\frac{k-1}n)=\frac{(k-1)^2}{n^2}$ and
+$I_k=[\frac{k-1}n,\frac kn]$ and $\Delta x_k=\frac1n$. Since $f$ is increasing
+on $[0,1]$, $m_k=f(\frac{k-1}n)=\frac{(k-1)^2}{n^2}$ and
 $M_k=f(\frac kn)=\frac{k^2}{n^2}$.
 
 \emph{Upper sums.} With $\sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}6$,
@@ -42,22 +42,22 @@ bounded, and continuous except at $c$. Suppose that a function $g$ is continuous
 on $[a,b]$ and equal to $f$ except at finitely many points; we look for a
 contradiction.
 
-Choose $r>0$ so small that $a<c-r$, $c+r<b$, and that none of these finitely many
-points lies in $(c-r,c)\cup(c,c+r)$. Then $g=f=0$ on $(c-r,c)$ and $g=f=1$ on
-$(c,c+r)$.
+Choose $r>0$ so small that $a<c-r$, $c+r<b$, and that none of these finitely
+many points lies in $(c-r,c)\cup(c,c+r)$. Then $g=f=0$ on $(c-r,c)$ and $g=f=1$
+on $(c,c+r)$.
 
-For $n\ge2$, $g(c-\frac rn)=0$ and $g(c+\frac rn)=1$. As $n\to\infty$, both points
-tend to $c$, and $g$ is continuous at $c$. So the first equation gives $g(c)=0$
-and the second one $g(c)=1$: a contradiction.
+For $n\ge2$, $g(c-\frac rn)=0$ and $g(c+\frac rn)=1$. As $n\to\infty$, both
+points tend to $c$, and $g$ is continuous at $c$. So the first equation gives
+$g(c)=0$ and the second one $g(c)=1$: a contradiction.
 
 % ---------------------------------------------------------------------
 \solution{integral:exr:products}
 By Lebesgue's criterion (Theorem~\ref*{book-integral:thm:lebesgue}), a function
 on $[a,b]$ is integrable as soon as it is bounded and its discontinuities form a
-set of measure zero. We check these two properties. Write $D_f$ and $D_g$ for the
-sets of points of discontinuity of $f$ and of $g$; as $f$ and $g$ are integrable,
-$D_f$ and $D_g$ have measure zero. Let $\abs f\le M$ and $\abs g\le M'$ on
-$[a,b]$.
+set of measure zero. We check these two properties. Write $D_f$ and $D_g$ for
+the sets of points of discontinuity of $f$ and of $g$; as $f$ and $g$ are
+integrable, $D_f$ and $D_g$ have measure zero. Let $\abs f\le M$ and $\abs g\le
+K$ on $[a,b]$.
 
 \emph{The composition $\varphi\circ f$ is bounded.} The values of $f$ lie in the
 compact interval $[-M,M]$, on which the continuous function $\varphi$ is bounded
@@ -65,16 +65,16 @@ compact interval $[-M,M]$, on which the continuous function $\varphi$ is bounded
 
 \emph{Its discontinuities.} If $f$ is continuous at $x$, then so is
 $\varphi\circ f$ (Proposition~\ref*{book-continuity:prop:operations}). So the
-points of discontinuity of $\varphi\circ f$ all lie in $D_f$. A subset of a set of
-measure zero has measure zero
+points of discontinuity of $\varphi\circ f$ all lie in $D_f$. A subset of a set
+of measure zero has measure zero
 (Proposition~\ref*{book-integral:prop:measure-zero}); therefore $\varphi\circ f$
 is integrable.
 
-\emph{The product $fg$.} It is bounded, since $\abs{fg}\le MM'$. If $f$ and $g$
+\emph{The product $fg$.} It is bounded, since $\abs{fg}\le MK$. If $f$ and $g$
 are both continuous at $x$, then so is $fg$. So the points of discontinuity of
-$fg$ all lie in $D_f\cup D_g$. This union of two sets of measure zero has measure
-zero, by the same proposition, and so has every subset of it; therefore $fg$ is
-integrable.
+$fg$ all lie in $D_f\cup D_g$. This union of two sets of measure zero has
+measure zero, by the same proposition, and so has every subset of it; therefore
+$fg$ is integrable.
 
 % ---------------------------------------------------------------------
 \solution{integral:exr:positive}
@@ -85,26 +85,26 @@ $f(x)>\frac{f(c)}2$ for all $x\in[a,b]$ with $\abs{x-c}<\delta$
 Choose $u<v$ in $[a,b]$ with $c\in[u,v]$ and $v-u<\delta$. Then
 $f>\frac{f(c)}2$ on $[u,v]$.
 
-By additivity (Corollary~\ref*{book-integral:cor:chasles}) and monotonicity, since
-$f\ge0$ on $[a,u]$ and on $[v,b]$,
+By additivity (Corollary~\ref*{book-integral:cor:chasles}) and monotonicity,
+since $f\ge0$ on $[a,u]$ and on $[v,b]$,
 \[
   \int_a^bf=\int_a^uf+\int_u^vf+\int_v^bf
   \ge0+\frac{f(c)}2\,(v-u)+0>0 .
 \]
 This contradicts $\int_a^bf=0$. So $f(c)=0$ for every $c$, that is, $f=0$.
 
-\emph{Integrable $f$.} Let $f(a)=1$ and $f(x)=0$ for $a<x\le b$. Then $f\ge0$ and
-$f\ne0$, but $f$ differs from the function $0$ at one point only; so $f$ is
+\emph{Integrable $f$.} Let $f(a)=1$ and $f(x)=0$ for $a<x\le b$. Then $f\ge0$
+and $f\ne0$, but $f$ differs from the function $0$ at one point only; so $f$ is
 integrable and $\int_a^bf=0$
 (Proposition~\ref*{book-integral:prop:finite-change}(i)).
 
 % ---------------------------------------------------------------------
 \solution{integral:exr:mean-value}
 \emph{Step 1: bounds.} The continuous function $f$ is integrable, so $fg$ is
-integrable (Proposition~\ref*{book-integral:prop:products}). Let $m$ and $M$ be the
-minimum and the maximum of $f$ on $[a,b]$
-(Theorem~\ref*{book-continuity:thm:evt}). As $g\ge0$, multiplying $m\le f\le M$ by
-$g$ gives $mg\le fg\le Mg$. Hence, by monotonicity and linearity,
+integrable (Proposition~\ref*{book-integral:prop:products}). Let $m$ and $M$ be
+the minimum and the maximum of $f$ on $[a,b]$
+(Theorem~\ref*{book-continuity:thm:evt}). As $g\ge0$, multiplying $m\le f\le M$
+by $g$ gives $mg\le fg\le Mg$. Hence, by monotonicity and linearity,
 \[
   m\int_a^bg\le\int_a^bfg\le M\int_a^bg .
 \]
@@ -113,10 +113,10 @@ $g$ gives $mg\le fg\le Mg$. Hence, by monotonicity and linearity,
 holds for any $c\in[a,b]$.
 
 \emph{Step 3: if $\int_a^bg>0$.} Dividing by $\int_a^bg$, the number
-$y=\frac{\int_a^bfg}{\int_a^bg}$ lies in $[m,M]$. The values $m$ and $M$ are taken
-by the continuous function $f$; so, by the intermediate value theorem
-(Theorem~\ref*{book-continuity:thm:ivt}), $y=f(c)$ for some $c\in[a,b]$. That is,
-$\int_a^bfg=f(c)\int_a^bg$.
+$y=\frac{\int_a^bfg}{\int_a^bg}$ lies in $[m,M]$. The values $m$ and $M$ are
+taken by the continuous function $f$; so, by the intermediate value theorem
+(Theorem~\ref*{book-continuity:thm:ivt}), $y=f(c)$ for some $c\in[a,b]$. That
+is, $\int_a^bfg=f(c)\int_a^bg$.
 
 % ---------------------------------------------------------------------
 \solution{integral:exr:variable-limits}
@@ -129,8 +129,8 @@ $y\in[-A,A]$, additivity (Corollary~\ref*{book-integral:cor:chasles}) gives
   F(y)=\int_{-A}^yf-\int_{-A}^0f .
 \]
 The second integral does not depend on $y$, and by
-Theorem~\ref*{book-integral:thm:ftc2} on $[-A,A]$ the first one has the derivative
-$f(y_0)$ at $y_0$. So $F'(y_0)=f(y_0)$.
+Theorem~\ref*{book-integral:thm:ftc2} on $[-A,A]$ the first one has the
+derivative $f(y_0)$ at $y_0$. So $F'(y_0)=f(y_0)$.
 
 \emph{Step 2: chain rule.} By Theorem~\ref*{book-derivative:thm:chain}, $G$ is
 differentiable and
@@ -145,8 +145,8 @@ Write the factor $\frac1{n^{p+1}}$ as $\frac1{n^p}\cdot\frac1n$:
   \frac1{n^{p+1}}\sum_{k=1}^nk^p
   =\sum_{k=1}^n\Bigl(\frac kn\Bigr)^p\cdot\frac1n .
 \]
-This is the Riemann sum of $f(x)=x^p$ on $[0,1]$ for the partition into $n$ equal
-parts, with the right end points $\frac kn$ as tags. The function $f$ is
+This is the Riemann sum of $f(x)=x^p$ on $[0,1]$ for the partition into $n$
+equal parts, with the right endpoints $\frac kn$ as tags. The function $f$ is
 continuous, hence integrable, and the mesh $\frac1n$ tends to $0$. Therefore, by
 Corollary~\ref*{book-integral:cor:riemann-sum-sequence}, the sums tend to
 $\int_0^1x^p\dd x$.
@@ -159,11 +159,11 @@ fundamental theorem (Theorem~\ref*{book-integral:thm:ftc1})
 
 % ---------------------------------------------------------------------
 \solution{integral:exr:riemann-error}
-A Lipschitz function is continuous, so $f$ is integrable. Let $h=\frac{b-a}n$ and
-$x_k=a+kh$; then $S_n=\sum_{k=1}^nf(x_{k-1})\,h$.
+A Lipschitz function is continuous, so $f$ is integrable. Let $h=\frac{b-a}n$
+and $x_k=a+kh$; then $S_n=\sum_{k=1}^nf(x_{k-1})\,h$.
 
-\emph{Step 1: one subinterval.} The number $f(x_{k-1})\,h$ is the integral of the
-constant $f(x_{k-1})$ over $[x_{k-1},x_k]$. For $t$ in this interval,
+\emph{Step 1: one subinterval.} The number $f(x_{k-1})\,h$ is the integral of
+the constant $f(x_{k-1})$ over $[x_{k-1},x_k]$. For $t$ in this interval,
 $\abs{f(t)-f(x_{k-1})}\le L(t-x_{k-1})$. So, by
 Theorem~\ref*{book-integral:thm:properties}(ii)--(iii),
 \begin{align*}
@@ -224,8 +224,8 @@ $\varphi(0)=1$ and $\varphi(c)=1+c^2$
   =\frac12\int_1^{1+c^2}\frac{\dd u}u .
 \]
 The improper integral of $\frac1u$ on $[1,\infty)$ diverges
-(Example~\ref*{book-integral:ex:p-one}), so the integrals $\int_1^d\frac{\dd u}u$
-are not bounded. Since $1+c^2$ takes every value $d\ge1$, the integrals
+(Example~\ref*{book-integral:ex:p-one}), so the integrals $\int_1^d\frac{\dd
+u}u$ are not bounded. Since $1+c^2$ takes every value $d\ge1$, the integrals
 $\int_0^c\frac{x}{1+x^2}\dd x$ are not bounded either.
 
 % ---------------------------------------------------------------------
@@ -244,14 +244,14 @@ bounded intervals that cover $[a,b]$ is at least $b-a$. Hence
 \]
 a contradiction. So $[a,b]$ does not have measure zero.
 
-\emph{Step 2: the irrationals.} The set $\Q$ is countable, so it has measure zero.
-If $\R\setminus\Q$ had measure zero too, then the union
+\emph{Step 2: the irrationals.} The set $\Q$ is countable, so it has measure
+zero. If $\R\setminus\Q$ had measure zero too, then the union
 $\R=\Q\cup(\R\setminus\Q)$ and its subset $[a,b]$ would have measure zero
 (Proposition~\ref*{book-integral:prop:measure-zero}), contrary to Step~1.
 
-\emph{Step 3: Dirichlet's function.} This function is discontinuous at every point
-of $[0,1]$ (Example~\ref*{book-continuity:ex:thomae}(i); the proof given there
-uses rationals and irrationals in $(c,c+\frac1n)$, and for $c=1$ one takes
+\emph{Step 3: Dirichlet's function.} This function is discontinuous at every
+point of $[0,1]$ (Example~\ref*{book-continuity:ex:thomae}(i); the proof given
+there uses rationals and irrationals in $(c,c+\frac1n)$, and for $c=1$ one takes
 $(1-\frac1n,1)$ instead). So its set of discontinuities on $[0,1]$ is $[0,1]$,
 which does not have measure zero by Step~1. Therefore, by Lebesgue's criterion
 (Theorem~\ref*{book-integral:thm:lebesgue}), it is not integrable on $[0,1]$.
@@ -263,20 +263,21 @@ discontinuities is countable, hence of measure zero
 (Proposition~\ref*{book-integral:prop:measure-zero}). Therefore, by Lebesgue's
 criterion (Theorem~\ref*{book-integral:thm:lebesgue}), $f'\in\Riem[a,b]$.
 
-\emph{The value.} The function $f$ is differentiable on $[a,b]$, hence continuous
-there, and its derivative $f'$ is integrable. These are the hypotheses of the
-fundamental theorem, part~1 (Theorem~\ref*{book-integral:thm:ftc1}), with $F=f$;
-hence $\int_a^bf'=f(b)-f(a)$.
+\emph{The value.} The function $f$ is differentiable on $[a,b]$, hence
+continuous there, and its derivative $f'$ is integrable. These are the
+hypotheses of the fundamental theorem, part~1
+(Theorem~\ref*{book-integral:thm:ftc1}), with $F=f$; hence
+$\int_a^bf'=f(b)-f(a)$.
 
 % ---------------------------------------------------------------------
 \solution{integral:exr:exhaustion}
 The integral of $f$ over $[n,n+1]$ is a term of the alternating harmonic series;
 we choose the order of the intervals as in Riemann's rearrangement theorem.
 
-\emph{Step 1: rearrange the series.} Let $a_n=\frac{(-1)^n}{n+1}$ for $n\ge0$, so
-that $f=a_n$ on $[n,n+1)$. The series $\sum_{n\ge0}a_n$ converges conditionally.
-Therefore, by Theorem~\ref*{book-series:thm:riemann}, there is a bijection
-$\sigma\colon\N\to\{0,1,2,\dots\}$ such that
+\emph{Step 1: rearrange the series.} Let $a_n=\frac{(-1)^n}{n+1}$ for $n\ge0$,
+so that $f=a_n$ on $[n,n+1)$. The series $\sum_{n\ge0}a_n$ converges
+conditionally. Therefore, by Theorem~\ref*{book-series:thm:riemann}, there is a
+bijection $\sigma\colon\N\to\{0,1,2,\dots\}$ such that
 \[
   \sum_{j=1}^\infty a_{\sigma(j)}=T .
 \]
@@ -289,9 +290,9 @@ Then $E_1\subseteq E_2\subseteq\cdots$. Every interval $[n,n+1]$, $n\ge0$, is
 contained in $E_k$ for $k\ge\sigma^{-1}(n)$; hence $\bigcup_kE_k=[0,\infty)$.
 
 \emph{Step 3: the integrals.} On $[n,n+1]$ the function $f$ equals $a_n$ except
-perhaps at the end point $n+1$, so $\int_n^{n+1}f=a_n$
-(Proposition~\ref*{book-integral:prop:finite-change}). The set $E_k$ is made up of
-the $k$ different intervals $[\sigma(j),\sigma(j)+1]$, $j=1,\dots,k$, so
+perhaps at the endpoint $n+1$, so $\int_n^{n+1}f=a_n$
+(Proposition~\ref*{book-integral:prop:finite-change}). The set $E_k$ is made up
+of the $k$ different intervals $[\sigma(j),\sigma(j)+1]$, $j=1,\dots,k$, so
 \[
   \int_{E_k}f=\sum_{j=1}^k\int_{\sigma(j)}^{\sigma(j)+1}f
   =\sum_{j=1}^ka_{\sigma(j)}\longrightarrow T\qquad(k\to\infty).

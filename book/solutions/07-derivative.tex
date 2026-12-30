@@ -35,8 +35,8 @@ $\R$: $f$ is differentiable once, but not twice.
 \solution{derivative:exr:rational-powers}
 By Proposition~\ref*{book-derivative:prop:rational-powers},
 $(u^{1/3})'=\frac13u^{-2/3}$ on $(0,\infty)$. The function $x\mapsto x^2+1$ is
-differentiable on $\R$ with derivative $2x$, and its values are $\ge1>0$. By the chain rule
-(Theorem~\ref*{book-derivative:thm:chain}),
+differentiable on $\R$ with derivative $2x$, and its values are $\ge1>0$. By the
+chain rule (Theorem~\ref*{book-derivative:thm:chain}),
 \[
   \bigl(\sqrt[3]{x^2+1}\bigr)'=\frac13(x^2+1)^{-2/3}\cdot2x
   =\frac{2x}{3(x^2+1)^{2/3}}.
@@ -95,11 +95,11 @@ As $x\to c^+$, we have $\xi_x\to c$ with $\xi_x>c$, so $f'(\xi_x)\to L$: the
 right-hand limit of the difference quotient at $c$ is $L$. Since $f'(c)$ exists,
 this limit is $f'(c)$. So $f'(c)=L$.
 
-\emph{From the left.} Suppose that $L'=\lim_{x\to c^-}f'(x)$ exists in $\R$. For
-$x<c$ in the interval, the mean value theorem on $[x,c]$ gives
+\emph{From the left.} Suppose that $\ell=\lim_{x\to c^-}f'(x)$ exists in $\R$.
+For $x<c$ in the interval, the mean value theorem on $[x,c]$ gives
 $\frac{f(x)-f(c)}{x-c}=f'(\xi_x)$ with $x<\xi_x<c$. As $x\to c^-$, we have
 $\xi_x\to c$ with $\xi_x<c$, so the left-hand limit of the difference quotient
-at $c$ is $L'$; hence $f'(c)=L'$.
+at $c$ is $\ell$; hence $f'(c)=\ell$.
 
 \emph{Conclusion.} If the one-sided limits of $f'$ that make sense at $c$ exist
 in $\R$, they are all equal to $f'(c)$. If $c$ is an interior point, then
@@ -109,8 +109,8 @@ $c$.
 
 % ---------------------------------------------------------------------
 \solution{derivative:exr:lhopital}
-Let $f(x)=\sqrt{1+x}-1-\frac x2$ and $g(x)=x^2$, on $(-1,\infty)$. Then $f(0)=g(0)=0$ and
-$g'(x)=2x\ne0$ for $x\ne0$.
+Let $f(x)=\sqrt{1+x}-1-\frac x2$ and $g(x)=x^2$, on $(-1,\infty)$. Then
+$f(0)=g(0)=0$ and $g'(x)=2x\ne0$ for $x\ne0$.
 
 \emph{Step 1: first derivatives.} We have
 $f'(x)=\frac12(1+x)^{-1/2}-\frac12$ and $g'(x)=2x$. Again $f'(0)=g'(0)=0$, and
@@ -122,8 +122,9 @@ $g''(x)=2\ne0$.
   \longrightarrow-\frac18 .
 \]
 
-\emph{Step 3: apply the rule twice.} Theorem~\ref*{book-derivative:thm:lhopital}(iii),
-with $J=(-1,\infty)$ and $p=0$, applied to $f'$ and $g'$ gives
+\emph{Step 3: apply the rule twice.}
+Theorem~\ref*{book-derivative:thm:lhopital}(iii), with $J=(-1,\infty)$ and
+$p=0$, applied to $f'$ and $g'$ gives
 $\lim_{x\to0}\frac{f'(x)}{g'(x)}=-\frac18$. The same theorem applied to $f$ and
 $g$ then gives $\lim_{x\to0}\frac{f(x)}{g(x)}=-\frac18$.
 
@@ -147,11 +148,11 @@ Taking $\eps=f''(c)$ in the definition of this limit, there is $\delta>0$ with
 $\frac{f'(x)}{x-c}>f''(c)-\eps=0$ for $0<\abs{x-c}<\delta$. So $f'(x)$ has the
 sign of $x-c$: $f'>0$ on $(c,c+\delta)$ and $f'<0$ on $(c-\delta,c)$.
 
-\emph{Step 2: compare values.} For $0<\abs{x-c}<\delta$, the mean value theorem gives
-$f(x)-f(c)=f'(\xi)(x-c)$ with $\xi$ strictly between $c$ and $x$. By Step~1,
-$f'(\xi)$ has the sign of $\xi-c$, which is the sign of $x-c$. So the product
-$f'(\xi)(x-c)$ is positive, and $f(x)>f(c)$ for $0<\abs{x-c}<\delta$: $f$ has a
-strict local minimum at $c$.
+\emph{Step 2: compare values.} For $0<\abs{x-c}<\delta$, the mean value theorem
+gives $f(x)-f(c)=f'(\xi)(x-c)$ with $\xi$ strictly between $c$ and $x$. By
+Step~1, $f'(\xi)$ has the sign of $\xi-c$, which is the sign of $x-c$. So the
+product $f'(\xi)(x-c)$ is positive, and $f(x)>f(c)$ for $0<\abs{x-c}<\delta$:
+$f$ has a strict local minimum at $c$.
 
 % ---------------------------------------------------------------------
 \solution{derivative:exr:jensen}
@@ -186,16 +187,16 @@ $f''=2\ge0$. With $t_i=\frac1n$ for every $i$, the inequality reads
 % ---------------------------------------------------------------------
 \solution{derivative:exr:convex-continuous}
 Fix $x\in I$. As $I$ is open, there are $a,b\in I$ with $a<x<b$. We write
-$s(u,v)=\frac{f(v)-f(u)}{v-u}$ for the slope of a chord. For $h>0$ the difference
-quotients of $f$ at $x$ are $s(x,x+h)$ on the right and $s(x-h,x)$ on the left.
-We show that each is a monotone and bounded function of $h$; so it has a limit as
-$h\to0^+$.
+$s(u,v)=\frac{f(v)-f(u)}{v-u}$ for the slope of a chord. For $h>0$ the
+difference quotients of $f$ at $x$ are $s(x,x+h)$ on the right and $s(x-h,x)$ on
+the left. We show that each is a monotone and bounded function of $h$; so it has
+a limit as $h\to0^+$.
 
-\emph{Step 1: right derivative.} Let $0<h'<h<b-x$. The three-chords lemma
-(Lemma~\ref*{book-derivative:lem:three-chords}) for $x<x+h'<x+h$ and for
+\emph{Step 1: right derivative.} Let $0<k<h<b-x$. The three-chords lemma
+(Lemma~\ref*{book-derivative:lem:three-chords}) for $x<x+k<x+h$ and for
 $a<x<x+h$ gives
 \[
-  s(x,x+h')\le s(x,x+h)\qquad\text{and}\qquad s(a,x)\le s(x,x+h).
+  s(x,x+k)\le s(x,x+h)\qquad\text{and}\qquad s(a,x)\le s(x,x+h).
 \]
 So $h\mapsto s(x,x+h)$ is increasing on $(0,b-x)$ and bounded below by $s(a,x)$.
 Let $m=\inf\{s(x,x+h):0<h<b-x\}$.
@@ -207,10 +208,10 @@ $0<h<h_0$,
 \]
 Hence $f'_+(x)=\lim_{h\to0^+}s(x,x+h)=m$ exists.
 
-\emph{Step 2: left derivative.} Let $0<h'<h<x-a$. The lemma for $x-h<x-h'<x$ and
+\emph{Step 2: left derivative.} Let $0<k<h<x-a$. The lemma for $x-h<x-k<x$ and
 for $x-h<x<b$ gives
 \[
-  s(x-h,x)\le s(x-h',x)\qquad\text{and}\qquad s(x-h,x)\le s(x,b).
+  s(x-h,x)\le s(x-k,x)\qquad\text{and}\qquad s(x-h,x)\le s(x,b).
 \]
 So $h\mapsto s(x-h,x)$ is decreasing on $(0,x-a)$ and bounded above by $s(x,b)$.
 Let $M=\sup\{s(x-h,x):0<h<x-a\}$.
@@ -222,9 +223,9 @@ $0<h<h_0$,
 \]
 Hence $f'_-(x)=\lim_{h\to0^+}s(x-h,x)=M$ exists.
 
-\emph{Step 3: comparison.} For $0<h<x-a$ and $0<h'<b-x$, the lemma for
-$x-h<x<x+h'$ gives $s(x-h,x)\le s(x,x+h')$. Letting $h\to0^+$ with $h'$ fixed,
-$f'_-(x)\le s(x,x+h')$; letting then $h'\to0^+$, $f'_-(x)\le f'_+(x)$.
+\emph{Step 3: comparison.} For $0<h<x-a$ and $0<k<b-x$, the lemma for
+$x-h<x<x+k$ gives $s(x-h,x)\le s(x,x+k)$. Letting $h\to0^+$ with $k$ fixed,
+$f'_-(x)\le s(x,x+k)$; letting then $k\to0^+$, $f'_-(x)\le f'_+(x)$.
 
 \emph{Step 4: continuity.} As $h\to0^+$,
 \begin{align*}
@@ -233,10 +234,10 @@ $f'_-(x)\le s(x,x+h')$; letting then $h'\to0^+$, $f'_-(x)\le f'_+(x)$.
 \end{align*}
 So both one-sided limits of $f$ at $x$ are $f(x)$, and $f$ is continuous at $x$.
 
-\emph{Example.} Let $f=0$ on $[0,1)$ and $f(1)=1$. This function is discontinuous
-at $1$. To see that $f$ is convex, let $x\le y$ in $[0,1]$ (otherwise exchange
-$x$ and $y$, and replace $t$ by $1-t$), let $t\in[0,1]$ and $p=(1-t)x+ty$. We
-compare $f(p)$ with $(1-t)f(x)+tf(y)$.
+\emph{Example.} Let $f=0$ on $[0,1)$ and $f(1)=1$. This function is
+discontinuous at $1$. To see that $f$ is convex, let $x\le y$ in $[0,1]$
+(otherwise exchange $x$ and $y$, and replace $t$ by $1-t$), let $t\in[0,1]$ and
+$p=(1-t)x+ty$. We compare $f(p)$ with $(1-t)f(x)+tf(y)$.
 
 If $p<1$, then $f(p)=0$, and the other side is $\ge0$. If $p=1$, then either
 $x=y=1$, or $x<1$, $t=1$ and $y=1$; in both cases both sides are $1$.
@@ -277,13 +278,13 @@ these inequalities for $k=0,\dots,n-1$, the right-hand sides telescope:
 Let $m$ be a lower bound of $f$. Then $f(x_n)\ge m$, so
 $\sum_{k=0}^{n-1}f'(x_k)^2\le2L\bigl(f(x_0)-m\bigr)$ for all $n$. The partial
 sums of this series of non-negative terms are bounded, so the series converges,
-that is, $\sum_{k=0}^\infty f'(x_k)^2<\infty$. Hence its terms $f'(x_k)^2$ tend to
-$0$, and so do $\abs{f'(x_k)}$ and $f'(x_k)$.
+that is, $\sum_{k=0}^\infty f'(x_k)^2<\infty$. Hence its terms $f'(x_k)^2$ tend
+to $0$, and so do $\abs{f'(x_k)}$ and $f'(x_k)$.
 
 % ---------------------------------------------------------------------
 \solution{derivative:exr:ode}
-As for $f'=f$, we show that $f$ vanishes near each of its zeros, and then go from
-$0$ to all of $\R$ in steps of a fixed length.
+As for $f'=f$, we show that $f$ vanishes near each of its zeros, and then go
+from $0$ to all of $\R$ in steps of a fixed length.
 
 \emph{Step 1: near a zero.} Suppose $f(a)=0$, and let
 $J=[a-\frac14,a+\frac14]$. The function $\abs f$ is continuous, so
@@ -294,8 +295,8 @@ and $x$, hence in $J$, with
 \[
   f(x)=f(x)-f(a)=f'(\xi)(x-a)=2f(\xi)(x-a).
 \]
-So $\abs{f(x)}\le2M\cdot\frac14=\frac M2$, and this holds for $x=a$ too. Hence the
-maximum satisfies $M\le\frac M2$, and as $M\ge0$, $M=0$: $f=0$ on $J$.
+So $\abs{f(x)}\le2M\cdot\frac14=\frac M2$, and this holds for $x=a$ too. Hence
+the maximum satisfies $M\le\frac M2$, and as $M\ge0$, $M=0$: $f=0$ on $J$.
 
 \emph{Step 2: from $0$ to $\R$.} We show by induction on $k\in\N$ that $f=0$ on
 $[-\frac k4,\frac k4]$. For $k=1$ this is Step~1 with $a=0$.
