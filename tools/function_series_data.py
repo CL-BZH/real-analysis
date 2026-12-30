@@ -7,7 +7,8 @@ Writes, in book/figures/:
       (Figure function-series:fig:bernstein);
   function-series-nowhere-<m>.dat, m = 0, 1, 3
       the partial sum sum_{n <= m} (3/4)^n phi(4^n x), phi the distance to
-      the nearest even integer, at x = 0, 1/600, ..., 1
+      the nearest even integer, at x = 0, 1/640, ..., 1 (a grid
+      that contains the corners, the multiples of 4^(-m))
       (Figure function-series:fig:nowhere);
   function-series-weights.dat
       the weights p_{n,k}(x) = C(n,k) x^k (1-x)^(n-k), k = 0, ..., n, for
@@ -45,7 +46,7 @@ for n, fmt in ((3, "%.4f"), (10, "%.3f"), (40, "%.3f")):
                 [(x, bernstein(n, x)) for x in xs], ("%.2f", fmt))
 err = {n: bernstein(n, 0.5) - f(0.5) for n in (10, 40)}
 
-ys = [k / 600 for k in range(601)]
+ys = [k / 640 for k in range(641)]
 for m in (0, 1, 3):
     write_table("function-series-nowhere-%d.dat" % m, ["x", "y"],
                 [(x, sum(0.75 ** n * phi(4 ** n * x) for n in range(m + 1)))

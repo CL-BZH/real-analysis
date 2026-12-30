@@ -48,6 +48,7 @@ $f_ng_n-fg=f_n(g_n-g)+(f_n-f)g$. For $n\ge N$ and all $x\in A$,
 \]
 The right-hand side does not depend on $x$ and tends to $0$; hence
 $\norm{f_ng_n-fg}_\infty\to0$.
+
 \emph{Counterexample.} $f_n(x)=g_n(x)=x+\frac1n$ converge uniformly to
 $f(x)=g(x)=x$ on $\R$ ($\norm{f_n-f}_\infty=\frac1n$), and $f$ is
 unbounded. Here
@@ -58,7 +59,8 @@ products converge pointwise to $x^2$, not uniformly.
 % ---------------------------------------------------------------------
 \solution{function-series:exr:dini}
 (a) On $K=(0,1)$, $x^n$ decreases to the continuous limit $0$, but
-$\sup_{(0,1)}x^n=1$ for all $n$.
+$\sup_{(0,1)}x^n=1$ for all $n$ (as $x\to1^-$, $x^n\to1$).
+
 (b) On $[0,1]$, $x^n$ decreases to a discontinuous limit; the convergence is not
 uniform (Example~\ref*{book-function-series:ex:powers}).
 (c) On $[0,1]$, for $n\ge2$ let $f_n$ be the tent of height $1$ on $[0,\frac2n]$ (with peak at
@@ -100,7 +102,7 @@ interior of such an interval, so the sum is differentiable on $\R$.
 For every $x\ne0$ the ratio of consecutive terms,
 $\frac{\abs x}{n+1}$, tends to $0<1$, so the series converges absolutely
 by the ratio test (Theorem~\ref*{book-series:thm:ratio}): $R=\infty$, and
-there are no endpoints. (With the root formula: among the factors of
+there are no endpoints. (With the root formula, for $n\ge2$: among the factors of
 $n!=1\cdot2\cdots n$, at least $\frac n2$ are $\ge\frac n2$, so
 $n!\ge(\frac n2)^{n/2}$, $(n!)^{1/n}\ge\sqrt{n/2}\to\infty$ and
 $(\frac1{n!})^{1/n}\to0$.)

@@ -4,7 +4,7 @@ convergence preserves almost nothing; uniform convergence preserves
 continuity and integrals, and the derivative passes to the limit when the
 derivatives converge uniformly. The Weierstrass $M$-test gives uniform
 convergence of series. A power series converges absolutely inside its
-radius $R=1/\limsup\abs{a_n}^{1/n}$, uniformly on smaller intervals, and can
+radius $R=1/\limsup\abs{a_n}^{1/n}$, uniformly on each $[-r,r]$ with $r<R$, and can
 be differentiated term by term; Abel's theorem handles the endpoint.
 Bernstein polynomials prove that continuous functions are uniform limits
 of polynomials.}
@@ -98,7 +98,8 @@ Let $A\subseteq\R$, $f_n\colon A\to\R$ and $M_n\in\R$. If $\abs{f_n(x)}\le
 M_n$ for all $x\in A$ and all $n$, and $\sum M_n$ converges, then $\sum f_n$
 converges uniformly and absolutely on $A$. Applied to the partial sums, the
 theorems above show that a uniformly convergent series of continuous functions
-has a continuous sum and can be integrated term by term.
+has a continuous sum and can be integrated term by term
+(\bk{function-series:cor:series}).
 \end{essthm}
 
 \begin{essthm}[3]{Radius of convergence}{function-series:thm:radius}
@@ -115,7 +116,9 @@ $f$ is its sum on $(-R,R)$, the derived series $\sum na_nx^{n-1}$ has radius
 $R$, $f$ is differentiable on $(-R,R)$, and $f'(x)=\sum_{n=1}^\infty na_nx^{n-1}$.
 Hence $f$ is $C^\infty$ on $(-R,R)$ and $a_n=\frac{f^{(n)}(0)}{n!}$: the
 series is the Taylor series of its sum, and its coefficients are unique
-(\exr{function-series:exr:uniqueness}).
+(\exr{function-series:exr:uniqueness}). It can also be integrated term by
+term: $\int_0^xf=\sum_{n=0}^\infty\frac{a_n}{n+1}x^{n+1}$ for $\abs x<R$
+(\bk{function-series:cor:power-integral}).
 \end{essthm}
 
 \begin{essthm}[2]{Abel's theorem}{function-series:thm:abel}
@@ -138,8 +141,8 @@ $1-\frac13+\frac15-\cdots=\frac\pi4$ (\exr{function-series:exr:arctan},
 
 \begin{essmethod}[2]{find the sum of a power series}
 \begin{steps}
-  \item Find the radius with $R=1/\limsup\abs{a_n}^{1/n}$ (or the ratio test,
-        \bk{series:thm:ratio}).
+  \item Find the radius with $R=1/\limsup\abs{a_n}^{1/n}$ (or the ratio
+        formula, \bk{function-series:prop:ratio}).
   \item Differentiate or integrate term by term inside the radius to
         reach a known sum (geometric series, $e^x$), then integrate or
         differentiate back, fixing the constant at $x=0$

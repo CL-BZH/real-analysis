@@ -6,13 +6,13 @@
 
 \begin{chapterintro}
 Functions are often defined as limits:
-$e^x=\sum_{n=0}^\infty\frac{x^n}{n!}$, Fourier series,
-solutions of differential equations by iteration, neural networks of
+$e^x=\sum_{n=0}^\infty\frac{x^n}{n!}$ (\cref{ch:elementary}), Fourier
+series (\cref{ch:fourier}), solutions of differential equations by iteration, neural networks of
 growing width. To know that such a limit is continuous, or to integrate and
 differentiate it term by term, the right notion of convergence is
 \emph{uniform} convergence. This chapter develops it, applies it to power
 series, and proves two classical theorems: every continuous function on a
-closed interval is a uniform limit of polynomials (Weierstrass), and there
+closed bounded interval is a uniform limit of polynomials (Weierstrass), and there
 are continuous functions that are nowhere differentiable.
 
 You will learn:
@@ -26,10 +26,13 @@ You will learn:
   \item a continuous, nowhere differentiable function.
 \end{itemize}
 \prerequisites{\cref{ch:series} (series, root test, summation by parts),
-\cref{ch:continuity,ch:derivative,ch:integral}.}
+compact sets (\cref{ch:topology}), the binomial theorem
+(\cref{ch:real-numbers}), \cref{ch:continuity,ch:derivative,ch:integral}.}
 \end{chapterintro}
 
-Throughout, $A\subseteq\R$ and $f_n,f\colon A\to\R$.
+Throughout, $A\subseteq\R$ is a non-empty set, $f\colon A\to\R$ is a
+function, and $(f_n)_{n\ge1}$ is a sequence of functions $f_n\colon A\to\R$.
+An interval written $[a,b]$ has $a<b$.
 
 % =====================================================================
 \section{Uniform convergence}
@@ -100,32 +103,48 @@ For a function $h\colon A\to\R$ write
   \norm h_\infty=\sup_{x\in A}\abs{h(x)}\in[0,\infty],
 \]
 the \emph{supremum norm} of $h$ on $A$ (it is $\infty$ exactly when $h$ is
-unbounded on $A$; the set $A$ is understood from the context). Uniform
-convergence of $(f_n)$ to $f$ on $A$ is equivalent to
-\[
-  \norm{f_n-f}_\infty\to0 .
-\]
-Suppose first that $f_n\to f$ uniformly. Let $\eps>0$ and take $N$ from
+unbounded on $A$; the set $A$ is understood from the context). As usual,
+$\norm{f_n-f}_\infty\to0$ means that for every $\eps>0$ there is $N$ with
+$\norm{f_n-f}_\infty<\eps$ for all $n\ge N$; for finitely many $n$ the norm
+may be $\infty$.
+
+\begin{proposition}[Uniform convergence and the supremum norm]
+\label{function-series:prop:sup-norm}
+\begin{enumerate}
+  \item $(f_n)$ converges uniformly to $f$ on $A$ if and only if
+        $\norm{f_n-f}_\infty\to0$.
+  \item $(f_n)$ does not converge uniformly to $f$ on $A$ if and only if
+        there are a number $\eps_0>0$ and points $x_n\in A$ such that
+        $\abs{f_n(x_n)-f(x_n)}\ge\eps_0$ for infinitely many $n$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Suppose first that $f_n\to f$ uniformly. Let $\eps>0$ and take $N$ from
 the definition, for $\frac\eps2$. For $n\ge N$, the number $\frac\eps2$ is an
 upper bound of $\{\abs{f_n(x)-f(x)}:x\in A\}$; hence
-$\norm{f_n-f}_\infty\le\frac\eps2<\eps$. Conversely, suppose that
-$\norm{f_n-f}_\infty\to0$. Let $\eps>0$ and choose $N$ with
-$\norm{f_n-f}_\infty<\eps$ for $n\ge N$. For such $n$ and every $x\in A$,
-$\abs{f_n(x)-f(x)}\le\norm{f_n-f}_\infty<\eps$. So deciding whether a
-convergence is uniform is a computation: find the pointwise limit $f$, then
-compute or bound the single number $\norm{f_n-f}_\infty$ for each $n$.
+$\norm{f_n-f}_\infty\le\frac\eps2<\eps$.
 
-\paragraph{How to show that a convergence is not uniform.}
-Negating the definition: $(f_n)$ does \emph{not} converge uniformly to $f$
-on $A$ if and only if there is $\eps_0>0$ such that for every $N$ there
-are $n\ge N$ and $x\in A$ with $\abs{f_n(x)-f(x)}\ge\eps_0$. In practice one
-exhibits points $x_n\in A$ with
-\[
-  \abs{f_n(x_n)-f(x_n)}\ge\eps_0\qquad\text{for all }n
-\]
-(or for infinitely many $n$); then $\norm{f_n-f}_\infty\ge\eps_0$ for these
-$n$, so $\norm{f_n-f}_\infty$ does not tend to $0$. The points $x_n$ must be
-allowed to move with $n$: at a fixed $x$ the difference tends to $0$.
+Conversely, suppose that $\norm{f_n-f}_\infty\to0$. Let $\eps>0$ and choose
+$N$ with $\norm{f_n-f}_\infty<\eps$ for $n\ge N$. For such $n$ and every
+$x\in A$, $\abs{f_n(x)-f(x)}\le\norm{f_n-f}_\infty<\eps$.
+
+(ii) Suppose that $\abs{f_n(x_n)-f(x_n)}\ge\eps_0$ for infinitely many $n$.
+For these $n$, $\norm{f_n-f}_\infty\ge\eps_0$; so $\norm{f_n-f}_\infty$ does
+not tend to $0$, and by (i) the convergence to $f$ is not uniform.
+
+Conversely, suppose that $(f_n)$ does not converge uniformly to $f$. The
+negation of the definition says: there is $\eps_0>0$ such that for every $N$
+there are $n\ge N$ and $x\in A$ with $\abs{f_n(x)-f(x)}\ge\eps_0$. So there
+are infinitely many $n$ for which such an $x$ exists. For each of them choose
+one, and call it $x_n$; for the other $n$ let $x_n$ be any point of $A$.
+\end{proof}
+
+So deciding whether a convergence is uniform is a computation: find the
+pointwise limit $f$, then compute or bound the single number
+$\norm{f_n-f}_\infty$ for each $n$. To show that a convergence is not
+uniform, exhibit points $x_n$ as in (ii). When $f_n\to f$ pointwise, these
+points must move with $n$: at a fixed $x$ the difference tends to $0$.
 
 \begin{example}[{$x^n$ on $[0,1]$}]
 \label{function-series:ex:powers}
@@ -145,8 +164,8 @@ so $\norm{f_n-f}_\infty\ge\frac12$ for all $n$ and the convergence is not
 uniform. The number $N$ of the pointwise definition really depends on $x$:
 for $\eps=\frac12$, $x^n<\frac12$ needs $n\ge1$ at $x=0.4$, $n\ge7$ at
 $x=0.9$ ($0.9^6\approx0.531$, $0.9^7\approx0.478$) and $n\ge69$ at $x=0.99$
-($0.99^{68}\approx0.505$, $0.99^{69}\approx0.4998$): no single $N$ serves
-all $x<1$.
+($0.99^{68}\approx0.505$, $0.99^{69}\approx0.4998$). No single $N$ serves
+all $x<1$, since $x_N^N\ge\frac12$.
 
 \emph{On $[0,r]$ with $0<r<1$ the convergence is uniform.} There $f=0$ and
 $0\le x^n\le r^n$, with equality at $x=r$; hence
@@ -185,8 +204,9 @@ convergence is still not uniform: the points $x_n=1-\frac1{2n}$ of
 \cref{function-series:ex:powers} lie in $[0,1)$, so
 $\sup_{[0,1)}x^n\ge\frac12$ for all $n$. Uniform convergence on every
 $[0,r]$, $r<1$, does not give uniform convergence on the union $[0,1)$ of
-these intervals: the rank $N$ found on $[0,r]$ grows without bound as
-$r\to1$.
+these intervals: for $\eps=\frac12$ the first rank that serves on $[0,r]$,
+the smallest $N$ with $r^N<\frac12$, grows without bound as $r\to1$ (for
+$r\ge1-\frac1{2N}$ the rank $N$ does not serve).
 \end{pitfall}
 
 \begin{theorem}[Cauchy criterion for uniform convergence]
@@ -256,7 +276,7 @@ $x\in A$, $\abs{x-c}<\delta$.
 The proof uses uniformity in Step~3: the bound of Step~1 is needed at the
 moving point $x$ as well as at $c$, with the same $N$. With pointwise
 convergence only, the index $N$ good for $c$ need not be good for $x$, and
-the conclusion fails: the functions $x^n$ are continuous on $[0,1]$ and
+the conclusion can fail: the functions $x^n$ are continuous on $[0,1]$ and
 their pointwise limit is not continuous at $1$
 (\cref{function-series:ex:powers}).
 
@@ -296,10 +316,11 @@ We must show that $\norm{g_n}_\infty\to0$.
 \]
 \begin{itemize}
   \item $K_n$ is closed. Let $x_j\in K_n$ with $x_j\to x$. Then $x\in K$
-        because $K$ is closed (\cref{topology:thm:heine-borel}), and
+        because $K$ is closed (\cref{topology:thm:heine-borel,topology:prop:limit-point}), and
         $g_n(x_j)\to g_n(x)$ because $g_n$ is continuous at $x$. Since
         $g_n(x_j)\ge\eps$ for all $j$, $g_n(x)\ge\eps$
-        (\cref{sequences:thm:order}); so $x\in K_n$.
+        (\cref{sequences:thm:order}); so $x\in K_n$. Therefore, by
+        \cref{topology:prop:limit-point}, $K_n$ is closed.
   \item $K_n$ is bounded, as a subset of the bounded set $K$. Therefore, by
         \cref{topology:thm:heine-borel}, $K_n$ is compact.
   \item $K_{n+1}\subseteq K_n$: if $g_{n+1}(x)\ge\eps$, then
@@ -322,14 +343,23 @@ $\norm{(-f_n)-(-f)}_\infty=\norm{f_n-f}_\infty$.
 
 \begin{pitfall}[Each hypothesis of Dini's theorem is needed]
 \emph{$K$ compact.} On $(0,1)$, $x^n$ decreases to the continuous limit
-$0$, but $\sup_{(0,1)}x^n=1$ for all $n$. \emph{$f$ continuous.} On the
+$0$, but $\sup_{(0,1)}x^n=1$ for all $n$.
+
+\emph{$f$ continuous.} On the
 compact set $[0,1]$, $x^n$ decreases to a discontinuous limit, and the
 convergence is not uniform (\cref{function-series:ex:powers}).
+
+\emph{$f_n$ continuous.} On $[0,1]$ let $f_n(x)=1$ for $0<x<\frac1n$ and
+$f_n(x)=0$ otherwise. Then $f_1\ge f_2\ge\cdots$, and $f_n\to0$ pointwise:
+$f_n(0)=0$, and for $x>0$, $f_n(x)=0$ as soon as $n\ge\frac1x$. But
+$\norm{f_n-0}_\infty=1$ for all $n$.
+
 \emph{Monotone in $n$.} On $[0,1]$ the continuous functions
 $\frac{nx}{1+n^2x^2}$ converge pointwise to the continuous limit $0$, not
 uniformly (pitfall \emph{A continuous limit does not make the convergence
 uniform}, p.~\pageref{function-series:box:continuous-limit}); they are
-not monotone in $n$, since the bump at $\frac1n$ moves.
+not monotone in $n$: at $x=\frac12$ the values for $n=1,2,3$ are $\frac25$,
+$\frac12$, $\frac6{13}$.
 \Cref{function-series:exr:dini} asks for the details.
 \end{pitfall}
 
@@ -415,7 +445,7 @@ agreement with \cref{function-series:thm:integral}:
 $\norm{f_n-0}_\infty=f_n(\frac1n)=n$, which does not even stay bounded.
 \end{example}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=9cm,height=6cm,xmin=0,xmax=1.02,ymin=0,ymax=8.5,
@@ -432,7 +462,7 @@ $2,4,8$): each has area $1$, but they converge to $0$ at every point.}
 \end{figure}
 
 \begin{pitfall}[Uniform convergence is sufficient, not necessary]
-The tents of height $1$ instead of $n$ ($h_n(x)=nx$ on $[0,\frac1n]$,
+For $n\ge2$, the tents of height $1$ instead of $n$ ($h_n(x)=nx$ on $[0,\frac1n]$,
 $h_n(x)=2-nx$ on $[\frac1n,\frac2n]$, $0$ elsewhere on $[0,1]$) converge to
 $0$ pointwise and not uniformly ($\norm{h_n}_\infty=1$), and yet
 $\int_0^1h_n=\frac12\cdot\frac2n\cdot1=\frac1n\to0=\int_0^10$. So the
@@ -465,7 +495,7 @@ is $\xi$ between them with $h(x)-h(x_0)=h'(\xi)(x-x_0)$. Hence
   \abs{h(x)}\le\abs{h(x_0)}+\abs{h'(\xi)}\abs{x-x_0}
   \le\abs{h(x_0)}+(b-a)\norm{h'}_\infty ,
 \]
-that is (and trivially also for $x=x_0$),
+that is (for $x=x_0$ this holds because the last term is $\ge0$),
 \[
   \abs{(f_n-f_m)(x)}\le\abs{(f_n-f_m)(x_0)}+(b-a)\norm{f_n'-f_m'}_\infty
   \qquad\text{for all }x\in[a,b].
@@ -546,26 +576,23 @@ tends to $0$ in the supremum norm:
   \norm{s-s_N}_\infty=\sup_{x\in A}\Bigl|\sum_{n=N+1}^\infty f_n(x)\Bigr|
   \to0\qquad(N\to\infty).
 \]
-(The same definitions apply to series indexed from $0$.) A finite sum of
-continuous, integrable or differentiable functions is again such a
-function, and $\int_a^bs_N=\sum_{n=1}^N\int_a^bf_n$,
-$s_N'=\sum_{n=1}^Nf_n'$. So the three theorems above, applied to $(s_N)$,
-become:
-\begin{itemize}
-  \item \emph{Continuity}
-        (\cref{function-series:thm:continuity}). If $\sum f_n$ converges
+(The same definitions apply to series indexed from $0$.) The three theorems
+above, applied to the partial sums, become statements about series.
+
+\begin{corollary}[Sums of uniformly convergent series]
+\label{function-series:cor:series}
+\begin{enumerate}
+  \item \emph{Continuity.} If $\sum f_n$ converges
         uniformly on $A$ and every $f_n$ is continuous on $A$, then the sum
         $s$ is continuous on $A$.
-  \item \emph{Term-by-term integration}
-        (\cref{function-series:thm:integral}). If $\sum f_n$ converges
+  \item \emph{Term-by-term integration.} If $\sum f_n$ converges
         uniformly on $[a,b]$ and every $f_n\in\Riem[a,b]$, then
         $s\in\Riem[a,b]$, the series of numbers $\sum\int_a^bf_n$ converges,
         and
         \[
           \int_a^b\sum_{n=1}^\infty f_n(x)\dd x=\sum_{n=1}^\infty\int_a^bf_n(x)\dd x .
         \]
-  \item \emph{Term-by-term differentiation}
-        (\cref{function-series:thm:derivative}). If every $f_n$ is
+  \item \emph{Term-by-term differentiation.} If every $f_n$ is
         differentiable on $[a,b]$, the series of derivatives $\sum f_n'$
         converges uniformly on $[a,b]$, and $\sum f_n(x_0)$ converges for
         one $x_0\in[a,b]$, then $\sum f_n$ converges uniformly on $[a,b]$,
@@ -574,7 +601,30 @@ become:
           \Bigl(\sum_{n=1}^\infty f_n\Bigr)'(x)=\sum_{n=1}^\infty f_n'(x)
           \qquad\text{for all }x\in[a,b].
         \]
-\end{itemize}
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Let $s_N=f_1+\dots+f_N$.
+
+(i) Each $s_N$ is continuous on $A$, as a finite sum of continuous functions
+(\cref{continuity:prop:operations}), and $s_N\to s$ uniformly. Therefore, by
+\cref{function-series:thm:continuity}, the sum $s$ is continuous at every
+point of $A$.
+
+(ii) By linearity (\cref{integral:thm:properties}), $s_N\in\Riem[a,b]$ and
+$\int_a^bs_N=\sum_{n=1}^N\int_a^bf_n$. By
+\cref{function-series:thm:integral}, $s\in\Riem[a,b]$ and
+$\int_a^bs_N\to\int_a^bs$: the partial sums of the series
+$\sum\int_a^bf_n$ converge to $\int_a^bs$.
+
+(iii) By \cref{derivative:thm:rules}, $s_N$ is differentiable on $[a,b]$ with
+$s_N'=f_1'+\dots+f_N'$. So $(s_N')$ converges uniformly on $[a,b]$, to
+$g=\sum_{n=1}^\infty f_n'$, and $(s_N(x_0))$ converges. Hence, by
+\cref{function-series:thm:derivative}, $(s_N)$ converges uniformly on $[a,b]$,
+and its limit $s$ is differentiable with $s'=g$.
+\end{proof}
+
 Each statement says that an operation valid for finite sums (taking a
 limit at a point, an integral, a derivative) passes to the infinite sum.
 The practical question is therefore how to prove uniform convergence of a
@@ -582,7 +632,8 @@ series whose sum is not known. The main tool is the following test.
 
 \begin{theorem}[Weierstrass $M$-test]
 \label{function-series:thm:m-test}
-If $\abs{f_n(x)}\le M_n$ for all $x\in A$ and the
+Let $M_1,M_2,\dots$ be real numbers. If $\abs{f_n(x)}\le M_n$ for all
+$x\in A$ and all $n$, and the
 series $\sum M_n$ converges, then $\sum f_n$ converges
 uniformly (and absolutely) on $A$.
 \end{theorem}
@@ -603,7 +654,9 @@ $\sum\abs{f_n(x)}$ converges by comparison with $\sum M_n$
 (\cref{series:thm:comparison}): the convergence is absolute at every point.
 \end{proof}
 
-The proof also bounds the remainder: letting $n\to\infty$ in the display,
+The proof also bounds the remainder. For $n>m\ge0$ the display gives
+$\bigl|\sum_{k=m+1}^nf_k(x)\bigr|\le\sum_{k=m+1}^nM_k
+\le\sum_{k=m+1}^\infty M_k$; letting $n\to\infty$,
 \[
   \Bigl|\sum_{k=m+1}^\infty f_k(x)\Bigr|\le\sum_{k=m+1}^\infty M_k
   \qquad\text{for all }x\in A,
@@ -617,7 +670,7 @@ $\sum_{n=0}^\infty x^n=\frac1{1-x}$ (\cref{series:prop:geometric}).
 
 \emph{On $[-r,r]$ with $0\le r<1$ the convergence is uniform.} For
 $\abs x\le r$, $\abs{x^n}\le r^n=M_n$, and $\sum r^n$ converges; the
-$M$-test applies. Directly: the remainder after $N$ terms is
+$M$-test applies. Directly: the remainder after the term $x^N$ is
 $\sum_{n=N+1}^\infty x^n=\frac{x^{N+1}}{1-x}$, and for $\abs x\le r$,
 $\bigl|\frac{x^{N+1}}{1-x}\bigr|\le\frac{r^{N+1}}{1-r}\to0$.
 
@@ -650,11 +703,36 @@ absolutely; a uniformly convergent series need not.
 
 A \emph{power series} is a series of functions of the form
 $\sum_{n\ge0}a_nx^n$, where the \emph{coefficients} $a_n$ are real numbers:
-its terms are the monomials $f_n(x)=a_nx^n$, and its partial sums are
+its terms are the monomials $f_n(x)=a_nx^n$ (with $x^0=1$ also for $x=0$),
+and its partial sums are
 polynomials. The geometric series $\sum x^n$ is the case $a_n=1$; it
-converges exactly for $\abs x<1$. The first theorem says that every power
+converges for $\abs x<1$ and diverges for $\abs x>1$. The first theorem says
+that every power
 series behaves in this way, with $1$ replaced by a number $R$ computed from
-the coefficients.
+the coefficients (\cref{function-series:fig:radius}). At the two points
+$x=\pm R$ the behaviour varies from one
+series to another.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.2]
+  \draw[->] (-4.3,0) -- (4.3,0);
+  \draw[line width=4pt,green!40] (-3.2,0) -- (3.2,0);
+  \draw[line width=2pt,blue!60] (-1.8,0) -- (1.8,0);
+  \draw[line width=4pt,red!30] (-4.2,0) -- (-3.2,0);
+  \draw[line width=4pt,red!30] (3.2,0) -- (4.2,0);
+  \foreach \x/\l in {-3.2/-R,3.2/R,-1.8/-r,1.8/r,0/0}
+    \draw (\x,0.15) -- (\x,-0.15) node[below] {$\l$};
+  \node[green!40!black,above] at (0,0.2) {absolute convergence};
+  \node[blue!70!black,below] at (0,-0.45) {uniform on $[-r,r]$};
+  \node[red!70!black,above] at (3.9,0.2) {divergence};
+  \node[red!70!black,above] at (-3.9,0.2) {divergence};
+\end{tikzpicture}
+\caption{A power series converges absolutely inside $(-R,R)$ (green),
+uniformly on every $[-r,r]$ with $r<R$ (blue), and diverges outside $[-R,R]$
+(red); at $\pm R$ anything can happen.}
+\label{function-series:fig:radius}
+\end{figure}
 
 \begin{theorem}[Radius of convergence]
 \label{function-series:thm:radius}
@@ -703,46 +781,49 @@ on $(-R,R)$.
 \end{proof}
 
 The number $R$ is the \emph{radius of convergence} of the power series,
-and $(-R,R)$ its \emph{interval of convergence}. For instance, for
+and $(-R,R)$, for $R>0$, is its \emph{interval of convergence}. (Some
+textbooks use this name for the set of all $x$ where the series converges,
+which may contain $R$ or $-R$ as well.) For instance, for
 $\sum_{n\ge1}\frac{x^n}{n2^n}$:
 $\abs{a_n}^{1/n}=\frac1{2\,n^{1/n}}\to\frac12$, since $n^{1/n}\to1$
-(\cref{sequences:prop:standard}); so $\rho=\frac12$ and $R=2$. 
+(\cref{sequences:prop:standard}); so $\rho=\frac12$ and $R=2$.
 
-\emph{The ratio formula.} Suppose that $a_n\ne0$ for all $n$ and that
-$\bigl|\frac{a_{n+1}}{a_n}\bigr|\to\ell\in[0,\infty]$. Then $R=\frac1\ell$
-(with the same conventions). Indeed, for $x\ne0$,
-$\bigl|\frac{a_{n+1}x^{n+1}}{a_nx^n}\bigr|\to\ell\abs x$, so by the ratio
-test (\cref{series:thm:ratio}) the series $\sum a_nx^n$ converges
-absolutely if $\ell\abs x<1$ and diverges if $\ell\abs x>1$. If we had
-$\frac1\ell<R$, a point $x$ with $\frac1\ell<\abs x<R$ would give
-divergence (ratio test) and convergence (the theorem) at once; if
-$\frac1\ell>R$, a point $x$ with $R<\abs x<\frac1\ell$ would give
-convergence and divergence at once. Hence $R=\frac1\ell$. For
+Often the ratios of consecutive coefficients are easier to compute than their
+$n$-th roots.
+
+\begin{proposition}[Ratio formula for the radius]
+\label{function-series:prop:ratio}
+Let $\sum_{n\ge0}a_nx^n$ be a power series of radius $R$, with $a_n\ne0$ for
+all $n$, and suppose that $\bigl|\frac{a_{n+1}}{a_n}\bigr|\to\ell$ with
+$\ell\in[0,\infty]$. Then $R=\frac1\ell$ (with $\frac10=\infty$,
+$\frac1\infty=0$).
+\end{proposition}
+
+\begin{proof}
+Let $x\ne0$. Then
+$\bigl|\frac{a_{n+1}x^{n+1}}{a_nx^n}\bigr|\to\ell\abs x$ (with
+$\infty\cdot\abs x=\infty$). So, by the ratio
+test (\cref{series:thm:ratio}), the series $\sum a_nx^n$ converges
+absolutely if $\ell\abs x<1$, that is, if $\abs x<\frac1\ell$, and diverges
+if $\ell\abs x>1$, that is, if $\abs x>\frac1\ell$.
+
+If we had $\frac1\ell<R$, then at a point $x$ with $\frac1\ell<\abs x<R$ the
+series would diverge (ratio test) and converge
+(\cref{function-series:thm:radius}).
+
+If we had $\frac1\ell>R$, then at a point $x$ with $R<\abs x<\frac1\ell$ the
+series would converge (ratio test) and diverge
+(\cref{function-series:thm:radius}).
+
+Both are impossible; hence $R=\frac1\ell$.
+\end{proof}
+
+For
 $\sum\frac{x^n}{n!}$: $\frac{a_{n+1}}{a_n}=\frac{n!}{(n+1)!}=\frac1{n+1}\to0$,
 so $R=\infty$. The formula with $\limsup\abs{a_n}^{1/n}$ always applies;
-the ratio formula needs the limit of the ratios to exist, which fails for
-instance for $\sum x^{n^2}$ (most coefficients are $0$).
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=1.2]
-  \draw[->] (-4.3,0) -- (4.3,0);
-  \draw[line width=4pt,green!40] (-3.2,0) -- (3.2,0);
-  \draw[line width=2pt,blue!60] (-1.8,0) -- (1.8,0);
-  \draw[line width=4pt,red!30] (-4.2,0) -- (-3.2,0);
-  \draw[line width=4pt,red!30] (3.2,0) -- (4.2,0);
-  \foreach \x/\l in {-3.2/-R,3.2/R,-1.8/-r,1.8/r,0/0}
-    \draw (\x,0.15) -- (\x,-0.15) node[below] {$\l$};
-  \node[green!40!black,above] at (0,0.2) {absolute convergence};
-  \node[blue!70!black,below] at (0,-0.45) {uniform on $[-r,r]$};
-  \node[red!70!black,above] at (3.9,0.2) {divergence};
-  \node[red!70!black,above] at (-3.9,0.2) {divergence};
-\end{tikzpicture}
-\caption{A power series converges absolutely inside $(-R,R)$ (green),
-uniformly on every $[-r,r]$ with $r<R$ (blue), and diverges outside $[-R,R]$
-(red); at $\pm R$ anything can happen.}
-\label{function-series:fig:radius}
-\end{figure}
+the ratio formula needs non-zero coefficients and a limit of the ratios, and
+cannot be used for instance for $\sum x^{n^2}$, where most coefficients are
+$0$.
 
 \begin{pitfall}[At $\pm R$, and on the whole of $(-R,R)$]
 \emph{The theorem says nothing at $x=\pm R$.} The three power series
@@ -794,12 +875,12 @@ series $\sum\bigl(\frac{\abs y}{\abs x}\bigr)^n$ converges; so
 $\sum a_ny^n$ would converge (absolutely), although $\abs y>R$. This
 contradicts \cref{function-series:thm:radius}.
 
-\emph{Step 3: same radius.} Let $R'$ be the radius of $\sum na_nx^n$. If
-$R'<R$, take $x$ with $R'<\abs x<R$: the series $\sum na_nx^n$ diverges at
-$x$ by \cref{function-series:thm:radius} (as $\abs x>R'$) and converges at
-$x$ by Step~1. If $R'>R$, take $x$ with $R<\abs x<R'$: the series converges
+\emph{Step 3: same radius.} Let $R_1$ be the radius of $\sum na_nx^n$. If
+$R_1<R$, take $x$ with $R_1<\abs x<R$: the series $\sum na_nx^n$ diverges at
+$x$ by \cref{function-series:thm:radius} (as $\abs x>R_1$) and converges at
+$x$ by Step~1. If $R_1>R$, take $x$ with $R<\abs x<R_1$: the series converges
 at $x$ by \cref{function-series:thm:radius} and diverges by Step~2. Both
-are impossible; hence $R'=R$. Finally, the derived series
+are impossible; hence $R_1=R$. Finally, the derived series
 $\sum_{n\ge1}na_nx^{n-1}$ has partial sums
 $\sum_{n=1}^Nna_nx^{n-1}=\frac1x\sum_{n=1}^Nna_nx^n$ for $x\ne0$; so, for
 $x\ne0$, it converges (absolutely) if and only if $\sum na_nx^n$ does. Thus
@@ -833,20 +914,38 @@ $k(k-1)\cdots1\cdot a_k$: $f^{(k)}(0)=k!\,a_k$.
 \end{proof}
 
 So inside its interval of convergence a power series can be handled like a
-polynomial: differentiated term by term, as often as wanted. Two
-consequences are used constantly. First, the coefficients are determined
+polynomial: differentiated term by term, as often as wanted. In particular
+the coefficients are determined
 by the sum: \emph{if two power series have the same sum on some interval
 $(-r,r)$, $r>0$, their coefficients are equal}
-(\cref{function-series:exr:uniqueness}). Second, the series can be
-\emph{integrated} term by term: the power series
-$\sum_{n\ge0}\frac{a_n}{n+1}x^{n+1}$ has the series $\sum a_nx^n$ as its
-derived series, so by Step~3 it also has radius $R$, and by the theorem
-its sum $F$ satisfies $F'=f$ on $(-R,R)$, $F(0)=0$; that is,
-$F(x)=\int_0^xf$ (\cref{integral:thm:ftc1}):
+(\cref{function-series:exr:uniqueness}). A power series can also be
+integrated term by term.
+
+\begin{corollary}[Term-by-term integration of a power series]
+\label{function-series:cor:power-integral}
+Let $\sum a_nx^n$ have radius $R>0$. Then the power series
+$\sum_{n\ge0}\frac{a_n}{n+1}x^{n+1}$ also has radius $R$, and
 \[
   \int_0^x\sum_{n=0}^\infty a_nt^n\dd t=\sum_{n=0}^\infty\frac{a_n}{n+1}x^{n+1}
   \qquad(\abs x<R).
 \]
+\end{corollary}
+
+\begin{proof}
+Let $R_2$ be the radius of $\sum_{n\ge0}\frac{a_n}{n+1}x^{n+1}$. Its derived
+series is $\sum a_nx^n$. A series and its derived series have the same
+radius (Steps~1 to~3 of the proof of
+\cref{function-series:thm:power-derivative}, which do not use $R>0$); hence
+$R_2=R$.
+
+Let $f$ and $F$ be the sums of $\sum a_nx^n$ and
+$\sum\frac{a_n}{n+1}x^{n+1}$ on $(-R,R)$. By
+\cref{function-series:thm:power-derivative}, $F'=f$ on $(-R,R)$, and
+$F(0)=0$. The function $f$ is continuous, so it is integrable between $0$ and
+$x$ (\cref{integral:thm:continuous}). Therefore, by
+\cref{integral:thm:ftc1}, $\int_0^xf=F(x)-F(0)=F(x)$; for $x<0$ the theorem
+is applied on $[x,0]$, and $\int_0^xf=-\int_x^0f=-(F(0)-F(x))=F(x)$.
+\end{proof}
 
 \begin{pitfall}[The endpoints may be lost by differentiating]
 The radius is the same for a power series and its derived series; the
@@ -1009,7 +1108,7 @@ $p_{n,0}(0)=1$ and $p_{n,n}(1)=1$ while the other weights vanish, so
 $B_nf(0)=f(0)$ and $B_nf(1)=f(1)$ for every $n$.
 
 % this paragraph and the figure it describes stay on one page
-\needspace{17\baselineskip}
+\Needspace{17\baselineskip}
 The idea of the proof of the approximation theorem is that, for large $n$,
 almost all the weight sits on the points $\frac kn$ close to $x$
 (\cref{function-series:fig:weights}), where $f(\frac kn)$ is close to
@@ -1044,7 +1143,7 @@ $\frac{x(1-x)}{n\delta^2}=\figval{function-series}{wbound}$.}
 
 \begin{lemma}[Three identities]
 \label{function-series:lem:bernstein}
-For all $x\in[0,1]$:
+For all $n\in\N$ and $x\in[0,1]$:
 $\sum_kp_{n,k}(x)=1$, $\sum_kk\,p_{n,k}(x)=nx$, and
 $\sum_k(k-nx)^2p_{n,k}(x)=nx(1-x)$.
 \end{lemma}
@@ -1082,7 +1181,9 @@ $\sum_kk(k-1)p_{n,k}(x)$ are $0$, so, putting $j=k-2$,
   \sum_{k=0}^nk(k-1)p_{n,k}(x)
   =n(n-1)x^2\sum_{j=0}^{n-2}\binom{n-2}jx^j(1-x)^{(n-2)-j}=n(n-1)x^2 .
 \]
-For $n=1$ this also holds: both sides are $0$.
+(The last sum is $1$: for $n\ge3$ by the first identity for $n-2$, and for
+$n=2$ it is the single term $1$.) For $n=1$ the formula also holds: both
+sides are $0$.
 
 \emph{Third identity.} Expand
 $(k-nx)^2=k^2-2nx\,k+n^2x^2=k(k-1)+k-2nx\,k+n^2x^2$. Multiplying by
@@ -1178,12 +1279,16 @@ $\abs{f(\frac kn)-f(x)}\le\abs{f(\frac kn)}+\abs{f(x)}\le2M$; so
   x\in[0,1]\text{ and all }n\in\N .
 \]
 If $n>\frac M{\eps\delta^2}$, then $\frac M{2n\delta^2}<\frac\eps2$, and
-$\abs{B_nf(x)-f(x)}<\eps$ for all $x\in[0,1]$. The rank
-$N=\frac M{\eps\delta^2}$ does not depend on $x$: $B_nf\to f$ uniformly on
-$[0,1]$.
+$\abs{B_nf(x)-f(x)}<\eps$ for all $x\in[0,1]$. The number
+$\frac M{\eps\delta^2}$ does not depend on $x$; therefore $B_nf\to f$
+uniformly on $[0,1]$.
 \end{proof}
 
-\begin{figure}[ht]
+\Needspace{19\baselineskip}
+\Cref{function-series:fig:bernstein} shows three Bernstein polynomials of a function
+with a corner.
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=10cm,height=6.5cm,xmin=0,xmax=1,ymin=0,ymax=0.85,
@@ -1243,35 +1348,20 @@ how many units are needed or whether training finds it.
 % =====================================================================
 
 A function can be continuous and fail to be differentiable at a point,
-like $\abs x$ at $0$. The uniform limit theorem makes it possible to build a
-continuous function with such a corner at \emph{every} point, by adding
+like $\abs x$, which has a corner at $0$. The uniform limit theorem makes it
+possible to build a
+continuous function that is differentiable at \emph{no} point, by adding
 infinitely many zigzags that become finer and finer.
 
+\Needspace{20\baselineskip}
 Let $\phi(x)$ be the distance from $x$ to the nearest even integer,
 \[
   \phi(x)=\min\{\abs{x-2j}:j\in\Z\}
 \]
-(\cref{function-series:fig:zigzag}). We use four properties of $\phi$.
-\begin{itemize}
-  \item[(a)] $0\le\phi\le1$, and $\phi(x)=\abs x$ on $[-1,1]$: for
-        $\abs x\le1$ and $j\ne0$, $\abs{x-2j}\ge2-\abs x\ge1\ge\abs x$.
-  \item[(b)] $\phi(x+2j)=\phi(x)$ for every $j\in\Z$: adding an even integer
-        to $x$ only renames the even integers.
-  \item[(c)] $\abs{\phi(s)-\phi(t)}\le\abs{s-t}$ for all $s,t$. Let $e$ be
-        an even integer nearest to $t$, so $\phi(t)=\abs{t-e}$. Then
-        $\phi(s)\le\abs{s-e}\le\abs{s-t}+\abs{t-e}=\abs{s-t}+\phi(t)$, that
-        is, $\phi(s)-\phi(t)\le\abs{s-t}$; exchanging $s$ and $t$ gives
-        $\phi(t)-\phi(s)\le\abs{s-t}$. In particular $\phi$ is continuous.
-  \item[(d)] Between two consecutive integers, $\phi$ is linear with slope
-        $1$ or $-1$: if $s,t\in[p,p+1]$ with $p\in\Z$, then
-        $\abs{\phi(s)-\phi(t)}=\abs{s-t}$. Indeed, one of $p$, $p+1$ is
-        even; call it $e$. Every $x\in[p,p+1]$ is at distance $\le1$ from
-        $e$ and at distance $\ge1$ from every other even integer, so
-        $\phi(x)=\abs{x-e}$, which is $x-e$ on $[p,p+1]$ if $e=p$ and $e-x$
-        if $e=p+1$.
-\end{itemize}
+(\cref{function-series:fig:zigzag}). The minimum exists: if
+$2i\le x<2i+2$ with $i\in\Z$, the nearest even integer is $2i$ or $2i+2$.
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=1.7cm,y=1.7cm]
   \draw[->] (-2.4,0) -- (4.6,0) node[right] {$x$};
@@ -1303,6 +1393,29 @@ with $u=4^mx$.}
 \label{function-series:fig:zigzag}
 \end{figure}
 
+We use four properties of $\phi$.
+\begin{itemize}
+  \item[(a)] $0\le\phi\le1$, and $\phi(x)=\abs x$ on $[-1,1]$. The nearer of
+        the two numbers $2i\le x<2i+2$ is at distance $\le1$ from $x$, so
+        $\phi(x)\le1$. For
+        $\abs x\le1$ and $j\ne0$, $\abs{x-2j}\ge2-\abs x\ge1\ge\abs x$, so
+        the nearest even integer is $0$.
+  \item[(b)] $\phi(x+2j)=\phi(x)$ for every $j\in\Z$: adding an even integer
+        to $x$ only renames the even integers.
+  \item[(c)] $\abs{\phi(s)-\phi(t)}\le\abs{s-t}$ for all $s,t$. Let $e$ be
+        an even integer nearest to $t$, so $\phi(t)=\abs{t-e}$. Then
+        $\phi(s)\le\abs{s-e}\le\abs{s-t}+\abs{t-e}=\abs{s-t}+\phi(t)$, that
+        is, $\phi(s)-\phi(t)\le\abs{s-t}$; exchanging $s$ and $t$ gives
+        $\phi(t)-\phi(s)\le\abs{s-t}$. In particular $\phi$ is continuous.
+  \item[(d)] Between two consecutive integers, $\phi$ is linear with slope
+        $1$ or $-1$: if $s,t\in[p,p+1]$ with $p\in\Z$, then
+        $\abs{\phi(s)-\phi(t)}=\abs{s-t}$. Indeed, one of $p$, $p+1$ is
+        even; call it $e$. Every $x\in[p,p+1]$ is at distance $\le1$ from
+        $e$ and at distance $\ge1$ from every other even integer, so
+        $\phi(x)=\abs{x-e}$, which is $x-e$ on $[p,p+1]$ if $e=p$ and $e-x$
+        if $e=p+1$.
+\end{itemize}
+
 \begin{theorem}[Weierstrass-type function]
 \label{function-series:thm:nowhere}
 The function $g(x)=\sum_{n=0}^\infty\bigl(\frac34\bigr)^n\phi(4^nx)$ is
@@ -1310,12 +1423,17 @@ continuous on $\R$ and
 differentiable at no point.
 \end{theorem}
 
-\begin{figure}[ht]
+\Needspace{18\baselineskip}
+\Cref{function-series:fig:nowhere} shows how the partial sums of the series build
+up.
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=11cm,height=5cm,xmin=0,xmax=1,ymin=0,ymax=2.6,
   axis lines=left,xtick={0,0.5,1},ytick={1,2},
-  legend style={font=\small,at={(0.02,0.98)},anchor=north west}]
+  legend columns=3,
+  legend style={font=\small,at={(0.5,1.03)},anchor=south}]
   \addplot[green!50!black] table {figures/function-series-nowhere-0.dat};
   \addplot[blue!60] table {figures/function-series-nowhere-1.dat};
   \addplot[red!70!black] table {figures/function-series-nowhere-3.dat};
@@ -1324,8 +1442,8 @@ differentiable at no point.
 \end{tikzpicture}
 \caption{Partial sums $\sum_{n=0}^N(\frac34)^n\phi(4^nx)$ on $[0,1]$, for
 $N=0$ (green), $N=1$ (blue) and $N=3$ (red). Each new term adds
-corners four times denser and only $\frac34$ as tall; in the limit there is a
-corner everywhere.}
+corners four times denser and only $\frac34$ as tall; the sum of the whole
+series is differentiable at no point.}
 \label{function-series:fig:nowhere}
 \end{figure}
 
@@ -1411,10 +1529,9 @@ The choice of the constants matters in two places. The heights
 $(\frac34)^n$ have a convergent sum, which gives continuity (Step~1); and
 the slopes $3^n$ grow so fast that the term $n=m$ outweighs all the
 earlier ones together: $3^m>1+3+\dots+3^{m-1}$ (Step~4). The factor $4^n$
-(a power of an even number, at least $4$) makes the later terms disappear
-from the difference quotient (Step~3, $n>m$).
-
-
+makes the later terms disappear from the difference quotient, because
+$\frac12\cdot4^{n-m}$ is an even integer for every $n>m$ (Step~3); with the
+powers of $6$, for instance, $\frac12\cdot6=3$ is odd.
 
 \begin{sources}
 \textbf{Sasane.} Pointwise versus uniform convergence (2.7), uniform
@@ -1434,7 +1551,7 @@ integrates uniform limits.
 \begin{chaptersummary}
 \begin{itemize}
   \item Uniform convergence ($\norm{f_n-f}_\infty\to0$) preserves continuity and
-        integrals; pointwise convergence does not. Dini: monotone pointwise
+        integrals; pointwise convergence need not. Dini: monotone pointwise
         convergence of continuous functions to a continuous limit on a
         compact set is uniform.
   \item If the derivatives converge uniformly (and the functions at one
@@ -1442,10 +1559,9 @@ integrates uniform limits.
         its derivative.
   \item The $M$-test gives uniform convergence of series. A power series
         converges on $(-R,R)$, $R=1/\limsup\abs{a_n}^{1/n}$, uniformly on
-        smaller
-        intervals, is $C^\infty$ there, and is continuous up to an endpoint
-        where
-        it converges (Abel, \cref{function-series:cor:abel}).
+        every $[-r,r]$ with $r<R$; its sum is $C^\infty$ on $(-R,R)$, can be
+        differentiated and integrated term by term, and is continuous up to an
+        endpoint where the series converges (Abel, \cref{function-series:cor:abel}).
   \item Bernstein polynomials converge uniformly to any continuous function
         on $[0,1]$ (Weierstrass).
   \item $\sum_{n=0}^\infty(\frac34)^n\phi(4^nx)$
