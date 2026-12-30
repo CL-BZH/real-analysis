@@ -5,20 +5,32 @@
 \solution{continuity:exr:eps-delta}
 In each part let $\eps>0$ (or $M$ in (d)).
 
-(a) $\abs{3x^2-x-10}=\abs{3x+5}\abs{x-2}$. If $\abs{x-2}<1$, then $1<x<3$ and
-$\abs{3x+5}<14$. With $\delta=\min(1,\frac\eps{14})$, $0<\abs{x-2}<\delta$ gives
-$\abs{3x^2-x-10}<14\cdot\frac\eps{14}=\eps$.
+(a) \emph{Factor.} $\abs{3x^2-x-10}=\abs{3x+5}\abs{x-2}$. \emph{First
+restriction.} If $\abs{x-2}<1$, then $1<x<3$, so $8<3x+5<14$ and
+$\abs{3x+5}<14$. \emph{Choice.} Let $\delta=\min(1,\frac\eps{14})$. If
+$0<\abs{x-2}<\delta$, then
+\[
+  \abs{3x^2-x-10}=\abs{3x+5}\abs{x-2}<14\cdot\frac\eps{14}=\eps .
+\]
 
-(b) $\abs{\frac1x-1}=\frac{\abs{x-1}}{\abs x}$. If $\abs{x-1}<\frac12$, then $x>\frac12$ and the
-quotient is below $2\abs{x-1}$. Take $\delta=\min(\frac12,\frac\eps2)$: then
-$0<\abs{x-1}<\delta$ gives $\abs{\frac1x-1}<2\abs{x-1}<2\cdot\frac\eps2=\eps$.
+(b) For $x\ne0$, $\abs{\frac1x-1}=\frac{\abs{x-1}}{\abs x}$. If
+$\abs{x-1}<\frac12$, then $x>\frac12$, so $\frac1{\abs x}<2$. Let
+$\delta=\min(\frac12,\frac\eps2)$. If $0<\abs{x-1}<\delta$, then
+\[
+  \abs{\frac1x-1}=\frac{\abs{x-1}}{\abs x}<2\abs{x-1}<2\cdot\frac\eps2=\eps .
+\]
 
-(c) For $x\ge0$, $\abs{\sqrt x-2}=\frac{\abs{(\sqrt x-2)(\sqrt x+2)}}{\sqrt x+2}
-=\frac{\abs{x-4}}{\sqrt x+2}\le\frac{\abs{x-4}}2$. Take $\delta=2\eps$: then
-$0<\abs{x-4}<\delta$ gives $\abs{\sqrt x-2}<\frac{2\eps}2=\eps$.
+(c) For $x\ge0$,
+\[
+  \abs{\sqrt x-2}=\frac{\abs{(\sqrt x-2)(\sqrt x+2)}}{\sqrt x+2}
+  =\frac{\abs{x-4}}{\sqrt x+2}\le\frac{\abs{x-4}}2 .
+\]
+Let $\delta=2\eps$. If $x\ge0$ and $0<\abs{x-4}<\delta$, then
+$\abs{\sqrt x-2}<\frac{2\eps}2=\eps$. No first restriction is needed here.
 
-(d) For $M>0$ take $\delta=\frac1M$: if $0<x<\delta$, then $\frac1x>M$. For $M\le0$ any
-$\delta$ works, since $\frac1x>0$ for $x>0$.
+(d) For $M>0$ take $\delta=\frac1M$: if $0<x<\delta$, then
+$\frac1x>\frac1\delta=M$. For $M\le0$ any $\delta$ works, since $\frac1x>0$ for
+$x>0$.
 
 % ---------------------------------------------------------------------
 \solution{continuity:exr:squeeze}
@@ -26,38 +38,59 @@ $\delta$ works, since $\frac1x>0$ for $x>0$.
 $f(x)\le g(x)\le h(x)$ for all $x\in A$ with $0<\abs{x-c}<\delta_0$. If
 $\lim_{x\to c}f(x)=\lim_{x\to c}h(x)=L$, then $\lim_{x\to c}g(x)=L$.
 
-\emph{Proof.} Let $x_n\to c$ in $A\setminus\{c\}$. For large $n$, $0<\abs{x_n-c}<\delta_0$, so
-$f(x_n)\le g(x_n)\le h(x_n)$; the outer sequences tend to $L$
-(Theorem~\ref*{book-continuity:thm:sequential}), hence so does $g(x_n)$
-(Theorem~\ref*{book-sequences:thm:squeeze}). Apply the sequential criterion
-again.
+\emph{Proof.} Let $(x_n)$ be a sequence in $A\setminus\{c\}$ with $x_n\to c$.
+From some index on, $0<\abs{x_n-c}<\delta_0$, so
+$f(x_n)\le g(x_n)\le h(x_n)$. The sequences $(f(x_n))$ and $(h(x_n))$ tend to
+$L$ (Theorem~\ref*{book-continuity:thm:sequential}); hence so does $(g(x_n))$
+(Theorem~\ref*{book-sequences:thm:squeeze}). This holds for every such sequence;
+therefore, by Theorem~\ref*{book-continuity:thm:sequential} again,
+$\lim_{x\to c}g(x)=L$.
 
 (b) \emph{At $0$.} Since $0\le D(x)\le1$, $-\abs x\le xD(x)\le\abs x$, and both
 bounds tend to $0=f(0)$; by (a),
 $\lim_{x\to0}f(x)=f(0)$, so $f$ is continuous at $0$.
 
-\emph{At $c\ne0$.} Rationals $r_n\to c$ with $r_n\ne c$ give $f(r_n)=r_n\to c$, and irrationals
-$s_n\to c$ with $s_n\ne c$ give $f(s_n)=0$ (such sequences exist by density of $\Q$ and of the irrationals). As $c\ne0$, the divergence criterion
-(Corollary~\ref*{book-continuity:cor:algebra}) shows that $f$ has no limit
-at $c$, so it is not continuous there.
+\emph{At $c\ne0$.} By density of $\Q$ and of the irrationals
+(Theorem~\ref*{book-real-numbers:thm:density}) there are rational $r_n$ and
+irrational $s_n$ in $(c,c+\frac1n)$. Then $r_n\to c$ and $s_n\to c$, while
+\[
+  f(r_n)=r_n\to c\qquad\text{and}\qquad f(s_n)=0\to0 .
+\]
+As $c\ne0$, the two limits differ; so $f$ has no limit at $c$, by the divergence
+criterion (Corollary~\ref*{book-continuity:cor:algebra}), and $f$ is not
+continuous at $c$ (Theorem~\ref*{book-continuity:thm:characterisations}).
 
 % ---------------------------------------------------------------------
 \solution{continuity:exr:max}
 $\abs f$ is the composition of $f$ with the continuous function $\abs\cdot$
 (Example~\ref*{book-continuity:ex:continuous}), so it is continuous at $c$
-by Proposition~\ref*{book-continuity:prop:operations}. For real $a,b$,
-$\max(a,b)=\frac12(a+b+\abs{a-b})$ and $\min(a,b)=\frac12(a+b-\abs{a-b})$ (check the
-cases $a\ge b$ and $a<b$). Hence $\max(f,g)$ and $\min(f,g)$ are built from $f$, $g$
-by sums, constant multiples and absolute values, and are continuous at $c$.
+by Proposition~\ref*{book-continuity:prop:operations}.
+
+For real $a,b$,
+\[
+  \max(a,b)=\tfrac12(a+b+\abs{a-b}),\qquad
+  \min(a,b)=\tfrac12(a+b-\abs{a-b}).
+\]
+If $a\ge b$, then $\abs{a-b}=a-b$, and the right sides are $\frac12\cdot2a=a$
+and $\frac12\cdot2b=b$. If $a<b$, then $\abs{a-b}=b-a$, and they are
+$\frac12\cdot2b=b$ and $\frac12\cdot2a=a$. So both formulas hold in both cases.
+
+Hence $\max(f,g)$ and $\min(f,g)$ are built from $f$ and $g$ by sums, constant
+multiples and absolute values; therefore, by
+Proposition~\ref*{book-continuity:prop:operations}, they are continuous at $c$.
 
 % ---------------------------------------------------------------------
 \solution{continuity:exr:additive}
-\emph{Step 1: integers.} $f(0)=f(0+0)=2f(0)$, so $f(0)=0$. By induction
-$f(nx)=nf(x)$ for $n\in\N$, and $f(-x)=-f(x)$ because $f(x)+f(-x)=f(0)=0$. Hence
-$f(n)=nc$ for all $n\in\Z$.
+Put $c=f(1)$.
 
-\emph{Step 2: rationals.} For $m\in\Z$, $n\in\N$: $nf(\frac mn)=f(m)=mc$, so
-$f(\frac mn)=\frac mnc$.
+\emph{Step 1: integers.} From $f(0)=f(0+0)=2f(0)$ we get $f(0)=0$. For every
+$x\in\R$ and $n\in\N$, $f(nx)=nf(x)$, by induction:
+$f((n+1)x)=f(nx+x)=f(nx)+f(x)=nf(x)+f(x)=(n+1)f(x)$. With $x=1$, $f(n)=nc$ for
+$n\in\N$. Moreover $f(x)+f(-x)=f(0)=0$ gives $f(-x)=-f(x)$, so
+$f(-n)=-f(n)=-nc$. Hence $f(m)=mc$ for all $m\in\Z$.
+
+\emph{Step 2: rationals.} Let $m\in\Z$ and $n\in\N$. By Step~1 with
+$x=\frac mn$, $nf(\frac mn)=f(m)=mc$, so $f(\frac mn)=\frac mnc$.
 
 \emph{Step 3: reals.} Given $x$, choose rationals $q_k\to x$
 (Theorem~\ref*{book-real-numbers:thm:density}). By continuity,
@@ -67,8 +100,12 @@ $f(x)=\lim f(q_k)=\lim cq_k=cx$.
 \solution{continuity:exr:which-uniform}
 (a) \emph{Uniformly continuous.} For $x\ge y\ge0$,
 $\sqrt x\le\sqrt y+\sqrt{x-y}$, since squaring gives
-$x\le y+(x-y)+2\sqrt{y(x-y)}$. So $\abs{\sqrt x-\sqrt y}\le\sqrt{\abs{x-y}}$, and
-$\delta=\eps^2$ works.
+$x\le y+(x-y)+2\sqrt{y(x-y)}$. So
+\[
+  \abs{\sqrt x-\sqrt y}\le\sqrt{\abs{x-y}}\qquad\text{for all }x,y\ge0 .
+\]
+Given $\eps>0$, let $\delta=\eps^2$: if $\abs{x-y}<\eps^2$, then
+$\abs{\sqrt x-\sqrt y}<\eps$.
 
 (b) \emph{Not.} With $x_n=n+\frac1n$ and $y_n=n$,
 $\abs{x_n-y_n}=\frac1n\to0$, but
@@ -76,37 +113,54 @@ $\abs{x_n-y_n}=\frac1n\to0$, but
   x_n^3-y_n^3=\Bigl(n+\frac1n\Bigr)^3-n^3
   =3n^2\cdot\frac1n+3n\cdot\frac1{n^2}+\frac1{n^3}\ge3n\ge3.
 \]
-So $\eps=3$ admits no $\delta$: for every $\delta>0$ there is $n$ with
-$\abs{x_n-y_n}<\delta$ and $\abs{x_n^3-y_n^3}\ge3$.
+Therefore, by Proposition~\ref*{book-continuity:prop:not-uniform} with
+$\eps_0=3$, the function is not uniformly continuous.
 
-(c) \emph{Uniformly continuous.} $\abs{\frac1x-\frac1y}=\frac{\abs{x-y}}{xy}\le\abs{x-y}$ for
-$x,y\ge1$: the function is $1$-Lipschitz.
+(c) \emph{Uniformly continuous.}
+$\abs{\frac1x-\frac1y}=\frac{\abs{x-y}}{xy}\le\abs{x-y}$ for $x,y\ge1$: the
+function is $1$-Lipschitz.
 
-(d) \emph{Uniformly continuous.} It is $1$-Lipschitz, as shown in the
-solution of Exercise~\ref*{book-sequences:exr:fixed-point}.
+(d) \emph{Uniformly continuous.} It is $1$-Lipschitz: for $x,y\in\R$,
+\[
+  \abs{\frac1{1+x^2}-\frac1{1+y^2}}
+  =\frac{\abs{y^2-x^2}}{(1+x^2)(1+y^2)}
+  \le\frac{\abs x+\abs y}{(1+x^2)(1+y^2)}\,\abs{x-y}\le\abs{x-y},
+\]
+because $\abs x\le\frac12(1+x^2)$ and $\abs y\le\frac12(1+y^2)$ give
+$\abs x+\abs y\le\frac12(1+x^2)+\frac12(1+y^2)\le(1+x^2)(1+y^2)$ (each of the
+two factors is at least $1$).
 
 (e) \emph{Uniformly continuous}, by Theorem~\ref*{book-continuity:thm:uniform}
 (or directly: $\abs{x^2-y^2}=\abs{x+y}\abs{x-y}\le20\abs{x-y}$).
 
 % ---------------------------------------------------------------------
 \solution{continuity:exr:extension}
-(a) Let $(x_n)$ be Cauchy and $\eps>0$. Choose $\delta$ from uniform continuity and
-then $N$ with $\abs{x_m-x_n}<\delta$ for $m,n\ge N$; then $\abs{f(x_m)-f(x_n)}<\eps$. For $\frac1x$
-on $(0,1)$, the sequence of the $x_n=\frac1{n+1}$ is Cauchy (it converges to
-$0$),
-but that of the values $f(x_n)=n+1$ is not, since it is unbounded.
+(a) Let $f$ be uniformly continuous on $A$, let $(x_n)$ be a Cauchy sequence in
+$A$ and let $\eps>0$. Choose $\delta$ from the uniform continuity, and then $N$
+with $\abs{x_m-x_n}<\delta$ for $m,n\ge N$. Then $\abs{f(x_m)-f(x_n)}<\eps$ for
+$m,n\ge N$. So $(f(x_n))$ is a Cauchy sequence.
 
-(b) \emph{Step 1: limits along sequences.} If $x_n\to a$ with $x_n\in(a,b)$, then
-$(x_n)$ is Cauchy, so $(f(x_n))$ is Cauchy by (a), and converges.
+For $f(x)=\frac1x$ on $(0,1)$, the sequence of the $x_n=\frac1{n+1}$ is Cauchy
+(it converges in $\R$, to $0$), but the sequence of the values $f(x_n)=n+1$ is
+not, since it is unbounded.
 
-\emph{Step 2: one limit.} If also $y_n\to a$ in $(a,b)$, the interleaved sequence
-$x_1,y_1,x_2,y_2,\dots$ tends to $a$, so its image converges; its two
+(b) \emph{Step 1: limits along sequences.} Let $x_n\to a$ with $x_n\in(a,b)$.
+Then $(x_n)$ is Cauchy, so
+$(f(x_n))$ is Cauchy by (a); hence it converges
+(Theorem~\ref*{book-sequences:thm:cauchy}).
+
+\emph{Step 2: one limit.} If also $y_n\to a$ in $(a,b)$, the interleaved
+sequence $x_1,y_1,x_2,y_2,\dots$ tends to $a$, so its image converges; its two
 subsequences $(f(x_n))$ and $(f(y_n))$ then have the same limit. Call it $L_a$.
 
-\emph{Step 3: extend.} Put $f(a)=L_a$, and define $f(b)=L_b$ in the same way. By
-Step~2 and the sequential criterion, $\lim_{x\to a}f(x)=f(a)$, so the extension
-is continuous at $a$, and likewise at $b$; at interior points nothing has
-changed.
+\emph{Step 3: extend.} Put $f(a)=L_a$. By Step~2, $f(x_n)\to f(a)$ for every
+sequence $x_n\to a$ in $(a,b)$; therefore, by the sequential criterion
+(Theorem~\ref*{book-continuity:thm:sequential}), $\lim_{x\to a}f(x)=f(a)$, and
+the extension is continuous at $a$. Steps~1 and~2 with $b$ in place of $a$ give
+a number $L_b$; put $f(b)=L_b$, and the extension is continuous at $b$.
+
+At a point $c\in(a,b)$ the extension is continuous too: near $c$, on
+$(a,b)$, nothing has changed.
 
 % ---------------------------------------------------------------------
 \solution{continuity:exr:lipschitz}
@@ -118,68 +172,107 @@ and by the triangle inequality
 $\abs{(f+g)(x)-(f+g)(y)}\le(M+M')\abs{x-y}$. Since
 $\max(x,0)=\frac12(x+\abs x)$,
 \[
-  \abs{\max(x,0)-\max(y,0)}\le\tfrac12\bigl(\abs{x-y}+\bigl|\abs x-\abs y\bigr|\bigr)
-  \le\abs{x-y}.
+  \abs{\max(x,0)-\max(y,0)}\le\tfrac12\bigl(\abs{x-y}+\bigl|\abs x-\abs
+  y\bigr|\bigr) \le\abs{x-y}.
 \]
 
 % ---------------------------------------------------------------------
 \solution{continuity:exr:chord}
-Let $g(x)=f(x+\frac12)-f(x)$ on $[0,\frac12]$; it is continuous. Then
-$g(0)=f(\frac12)-f(0)$ and $g(\frac12)=f(1)-f(\frac12)=f(0)-f(\frac12)=-g(0)$. If $g(0)=0$,
-take $x=0$. Otherwise $g(0)$ and $g(\frac12)$ have opposite signs, and the
-intermediate value theorem gives $x\in(0,\frac12)$ with $g(x)=0$.
+Let $g(x)=f(x+\frac12)-f(x)$ on $[0,\frac12]$; it is continuous. We look for a
+zero of $g$. As $f(1)=f(0)$,
+\[
+  g(0)=f(\tfrac12)-f(0),\qquad
+  g(\tfrac12)=f(1)-f(\tfrac12)=f(0)-f(\tfrac12)=-g(0).
+\]
+If $g(0)=0$, take $x=0$. Otherwise $g(0)$ and $g(\frac12)$ have opposite signs,
+and the intermediate value theorem gives $x\in(0,\frac12)$ with $g(x)=0$, that
+is, $f(x+\frac12)=f(x)$.
 
 % ---------------------------------------------------------------------
 \solution{continuity:exr:two-to-one}
-Suppose $f$ takes every value exactly twice. Fix a value $y_0$, and let
-$x_1<x_2$ be the two points with $f(x_1)=f(x_2)=y_0$.
+Suppose that $f$ is continuous and takes every value exactly twice. Fix a value
+$y_0$, and let $x_1<x_2$ be the two points with $f(x_1)=f(x_2)=y_0$.
 
-\emph{Step 1: an interior extremum.} $f$ is not constant on $[x_1,x_2]$ (it would
-take $y_0$ infinitely often). Replacing $f$ by $-f$ if necessary, $f$ takes a value
-$>y_0$ there, so its maximum $M$ on $[x_1,x_2]$ (extreme value theorem) satisfies
-$M>y_0$ and is attained at some $m\in(x_1,x_2)$.
+The path: $f$ has an extreme value $M\ne y_0$ between $x_1$ and $x_2$, and we
+show that a value close to $M$ is taken at least three times.
 
-\emph{Step 2: $M$ attained twice in $[x_1,x_2]$.} Say at $m<m'$. $f$ is not
-constant on $[m,m']$, so its minimum $\mu$ there is $<M$. Choose $v$ with
-$\max(y_0,\mu)<v<M$. By the intermediate value theorem $v$ is attained in each of
-$(x_1,m)$, $(m,p)$, $(p,m')$ and $(m',x_2)$, where $p$ is a minimum point on
-$[m,m']$: four times. Contradiction.
+\emph{Step 1: an extreme value between $x_1$ and $x_2$.} The function $f$ is not
+constant on $[x_1,x_2]$, since it would take the value $y_0$ infinitely often.
+Replacing $f$ by $-f$ (and $y_0$ by $-y_0$) if necessary, we may suppose that
+$f$ takes a value $>y_0$ there. So its maximum $M$ on $[x_1,x_2]$ (extreme value
+theorem) satisfies $M>y_0$, and it is attained at some $m$; as
+$f(x_1)=f(x_2)=y_0<M$, $m\in(x_1,x_2)$.
 
-\emph{Step 3: $M$ attained once in $[x_1,x_2]$.} Then $M=f(z)$ for one point $z$
-outside, say $z>x_2$ (the case $z<x_1$ is symmetric). Choose $v$ with $y_0<v<M$.
-Then $v$ is attained in $(x_1,m)$, in $(m,x_2)$, and in $(x_2,z)$ (where $f$ goes
-from $y_0$ to $M$): three times. Contradiction.
+By hypothesis $f$ takes the value $M$ at exactly one other point.
+
+\emph{Step 2: the other point is in $[x_1,x_2]$.} Call the two points $m<m'$;
+both are in $(x_1,x_2)$. On $[m,m']$ the function $f$ is not constant, so its
+minimum $\mu$ there is $<M$; let $p\in(m,m')$ with $f(p)=\mu$. Choose $v$ with
+$\max(y_0,\mu)<v<M$. The function $f$ goes from $y_0$ to $M$ on $[x_1,m]$, from
+$M$ to $\mu$ on $[m,p]$, from $\mu$ to $M$ on $[p,m']$ and from $M$ to $y_0$ on
+$[m',x_2]$. By the intermediate value theorem the value $v$ is taken in each of
+the four intervals
+\[
+  (x_1,m),\quad(m,p),\quad(p,m'),\quad(m',x_2):
+\]
+four times, a contradiction.
+
+\emph{Step 3: the other point is outside $[x_1,x_2]$.} Call it $z$, and let
+first $z>x_2$. Choose $v$ with $y_0<v<M$. The function $f$ goes from $y_0$ to
+$M$ on $[x_1,m]$, from $M$ to $y_0$ on $[m,x_2]$ and from $y_0$ to $M$ on
+$[x_2,z]$. So the value $v$ is taken in each of $(x_1,m)$, $(m,x_2)$ and
+$(x_2,z)$: three times, a contradiction.
+
+If $z<x_1$, then $f$ goes from $M$ to $y_0$ on $[z,x_1]$, and $v$ is taken in
+each of $(z,x_1)$, $(x_1,m)$ and $(m,x_2)$: again a contradiction.
 
 % ---------------------------------------------------------------------
 \solution{continuity:exr:periodic}
-\emph{Bounded, extrema.} On the compact set $[0,p]$, $f$ is bounded and attains
-its maximum and minimum. Every $x$ can be written $x=kp+r$ with $k\in\Z$,
-$r\in[0,p)$ ($k=\floor{x/p}$), and $f(x)=f(r)$. So the bounds and extreme values
-on $[0,p]$ are global.
+\emph{Bounded, extrema.} From $f(x+p)=f(x)$ we get $f(x+kp)=f(x)$ for all
+$k\in\Z$. Every $x\in\R$ can be written $x=kp+r$ with $k=\floor{\frac xp}\in\Z$
+and $r\in[0,p)$; so $f(x)=f(r)$. Hence $f$ takes on $\R$ the same values as on
+$[0,p]$. On this compact set $f$ is bounded and attains its maximum and its
+minimum (Theorem~\ref*{book-continuity:thm:evt}); so the same holds on $\R$.
 
-\emph{Uniform continuity.} Let $\eps>0$. $f$ is uniformly continuous on $[0,2p]$;
-choose $\delta<p$ that works there. If $x<y$ with $y-x<\delta$, let $k=\floor{x/p}$,
-$x'=x-kp\in[0,p)$ and $y'=y-kp=x'+(y-x)$, so that $x'<y'<x'+p<2p$. Then
-$\abs{x'-y'}<\delta$ and
-$\abs{f(x)-f(y)}=\abs{f(x')-f(y')}<\eps$.
+\emph{Uniform continuity.} Let $\eps>0$. The function $f$ is uniformly
+continuous on the compact set $[0,2p]$
+(Theorem~\ref*{book-continuity:thm:uniform}); choose $\delta$ that works there,
+with $\delta<p$. Let $x<y$ with $y-x<\delta$. We move both points into $[0,2p]$
+by the same multiple of $p$: let $k=\floor{\frac xp}$ and
+\[
+  u=x-kp\in[0,p),\qquad v=y-kp=u+(y-x) .
+\]
+Then $u<v<u+p<2p$ and $\abs{u-v}=\abs{x-y}<\delta$. Therefore
+$\abs{f(x)-f(y)}=\abs{f(u)-f(v)}<\eps$.
 
 % ---------------------------------------------------------------------
 \solution{continuity:exr:jumps}
 \emph{Well defined and increasing.} The sum is over a subset of the terms of
 the series $\sum2^{-n}$, whose sum is $\sum_{n=1}^\infty2^{-n}=1$; it is a sum
-of non-negative terms bounded by $1$, so it is finite. For $x<y$,
-$f(y)-f(x)=\sum_{n:\,x\le c_n<y}2^{-n}\ge0$.
+of non-negative terms bounded by $1$, so it is finite. For $x<y$, the sum $f(y)$
+contains all terms of $f(x)$ and those with $x\le c_n<y$; so
+\[
+  f(y)-f(x)=\sum_{n:\,x\le c_n<y}2^{-n}\ge0 .
+\]
 
-\emph{Discontinuous at $c_k$.} For $y>c_k$, the index $k$ appears in
-$f(y)-f(c_k)=\sum_{c_k\le c_n<y}2^{-n}$, so $f(y)-f(c_k)\ge2^{-k}$. Hence
-$f(c_k^+)\ge f(c_k)+2^{-k}$, and $f$ is not continuous at $c_k$.
+\emph{Discontinuous at $c_k$.} For $y>c_k$, the term with $n=k$ appears in
+\[
+  f(y)-f(c_k)=\sum_{n:\,c_k\le c_n<y}2^{-n},
+\]
+so $f(y)\ge f(c_k)+2^{-k}$. Hence $f(c_k^+)\ge f(c_k)+2^{-k}$, and $f$ is not
+continuous at $c_k$ (Proposition~\ref*{book-continuity:prop:monotone-limits}).
 
-\emph{Continuous elsewhere.} Let $x\notin\{c_n\}$ and $\eps>0$. Choose $N$ with
-$\sum_{n=N+1}^\infty2^{-n}=2^{-N}<\eps$, and let $\delta>0$ be smaller than
-$\abs{x-c_1},\dots,\abs{x-c_N}$. If $\abs{y-x}<\delta$, then $\abs{f(y)-f(x)}$ is a sum of
-$2^{-n}$ over the $c_n$ lying between $x$ and $y$ (one endpoint included); none of
-$c_1,\dots,c_N$ is among them, so
-$\abs{f(y)-f(x)}\le\sum_{n=N+1}^\infty2^{-n}<\eps$.
+\emph{Continuous elsewhere.} Let $x\notin\{c_1,c_2,\dots\}$ and $\eps>0$. Choose
+$N$ with $\sum_{n=N+1}^\infty2^{-n}=2^{-N}<\eps$, and let $\delta>0$ be smaller
+than each of the distances $\abs{x-c_1},\dots,\abs{x-c_N}$.
+
+Let $\abs{y-x}<\delta$. By the formula above, $\abs{f(y)-f(x)}$ is the sum of
+the numbers $2^{-n}$ over the indices $n$ for which $c_n$ lies between $x$ and
+$y$ (the smaller of the two points included). None of $c_1,\dots,c_N$ is among
+these $c_n$, because they are at a distance $>\delta$ from $x$. So
+\[
+  \abs{f(y)-f(x)}\le\sum_{n=N+1}^\infty2^{-n}<\eps .
+\]
 
 With $(c_n)$ an enumeration of $\Q$, $f$ is increasing and discontinuous exactly
 on $\Q$ (a countable union of closed sets, in agreement with
@@ -187,12 +280,16 @@ Theorem~\ref*{book-continuity:thm:discontinuity-set}).
 
 % ---------------------------------------------------------------------
 \solution{continuity:exr:open}
-\emph{($\Rightarrow$)} Let $O$ be open and $x\in f^{-1}(O)$. Choose $\eps$ with
-$\ball{f(x)}\eps\subseteq O$, then $\delta$ with $f(\ball x\delta)\subseteq\ball{f(x)}\eps$ (continuity at
-$x$). Then $\ball x\delta\subseteq f^{-1}(O)$.
+\emph{($\Rightarrow$)} Let $f$ be continuous, $O$ open and $x\in f^{-1}(O)$. As
+$O$ is open and $f(x)\in O$, there is $\eps>0$ with $\ball{f(x)}\eps\subseteq
+O$. As $f$ is continuous at $x$, there is $\delta>0$ with $f(\ball
+x\delta)\subseteq\ball{f(x)}\eps\subseteq O$. So $\ball x\delta\subseteq
+f^{-1}(O)$, and $f^{-1}(O)$ is open.
 
-\emph{($\Leftarrow$)} Let $c\in\R$ and $\eps>0$. The set $f^{-1}(\ball{f(c)}\eps)$ is open and
-contains $c$, so it contains some $\ball c\delta$: this is continuity at $c$.
+\emph{($\Leftarrow$)} Let $c\in\R$ and $\eps>0$. The set $\ball{f(c)}\eps$ is
+open; so, by hypothesis, $f^{-1}(\ball{f(c)}\eps)$ is open. It contains $c$;
+hence it contains some $\ball c\delta$, $\delta>0$. This says that
+$\abs{f(x)-f(c)}<\eps$ whenever $\abs{x-c}<\delta$: $f$ is continuous at $c$.
 
-\emph{Images.} No: $f(x)=x^2$ maps the open set $(-1,1)$ onto $[0,1)$, which is not
-open.
+\emph{Images.} No: $f(x)=x^2$ maps the open set $(-1,1)$ onto $[0,1)$, which is
+not open.

@@ -11,9 +11,10 @@ three great theorems of elementary analysis: a continuous function on a
 closed bounded interval is bounded and attains its extreme values, it is
 uniformly continuous, and it takes every value between any two of its
 values. The first two come from compactness, the third from connectedness
-(\cref{ch:topology}). We also meet functions that are continuous at
-strange sets of points, and show that the set of discontinuities cannot be
-arbitrary.
+(\cref{ch:topology}).
+
+We also meet functions that are continuous at strange sets of points, and show
+that the set of discontinuities cannot be arbitrary.
 
 You will learn:
 \begin{itemize}
@@ -26,20 +27,29 @@ You will learn:
         discontinuity.
 \end{itemize}
 \prerequisites{\cref{ch:sequences} (limits of sequences,
-Bolzano--Weierstrass) and \cref{ch:topology} (open, closed, compact sets,
-intervals, and Baire's theorem for the last section).}
+Bolzano--Weierstrass), \cref{ch:topology} (open, closed, compact sets,
+intervals, and Baire's theorem for the last section) and
+\cref{ch:real-numbers} (suprema, density of $\Q$, roots); \cref{ch:series} for
+\cref{continuity:exr:jumps} only.}
 \end{chapterintro}
 
 Throughout, $A\subseteq\R$ is the domain of the function $f\colon A\to\R$ under
 discussion.
 
-% the definition of a limit and its figure stay on one page
-\needspace{24\baselineskip}
 % =====================================================================
 \section{Limits of functions}
 \label{continuity:sec:limits}
 % =====================================================================
 
+A sequence has a limit when its index $n$ tends to infinity. For a function the
+question is a new one: which value do the numbers $f(x)$ approach when $x$
+approaches a given point $c$, without being equal to $c$? For
+$f(x)=\frac{x^2-9}{x-3}$ and $c=3$ the value $f(3)$ does not exist, and yet
+$f(x)$ is close to $6$ when $x$ is close to $3$: for instance $f(3.1)=6.1$ and
+$f(2.99)=5.99$.
+
+% the definition of a limit and its figure stay on one page
+\needspace{26\baselineskip}
 \begin{definition}[Functional limit]
 \label{continuity:def:limit}
 Let $c$ be a limit point of $A$ and $L\in\R$. We say that $f$ has the
@@ -50,11 +60,11 @@ $x\to c$, if for every $\eps>0$ there is $\delta>0$ such that
 \]
 \end{definition}
 
-The condition $0<\abs{x-c}$ excludes $x=c$: the value $f(c)$, if defined at all,
-plays no role. Requiring $c$ to be a limit point guarantees that there are
-points $x$ to test, so that the limit is unique
-(\cref{continuity:prop:unique-limit}; see also
-\cref{continuity:fig:eps-delta}).
+The number $\eps$ is given first; $\delta$ is then chosen, and it may depend on
+$\eps$ (\cref{continuity:fig:eps-delta}). The condition $0<\abs{x-c}$ excludes
+$x=c$: the value $f(c)$, if defined at all, plays no role. Requiring $c$ to be a
+limit point guarantees that there are points $x$ to test, so that the limit is
+unique (\cref{continuity:prop:unique-limit}).
 
 \begin{figure}[H]
 \centering
@@ -79,15 +89,25 @@ stays inside the horizontal band (except possibly at $x=c$ itself).}
 \label{continuity:fig:eps-delta}
 \end{figure}
 
+The simplest case is a function whose graph is a line, for example $f(x)=2x+1$
+at $c=1$, with $L=3$. Here
+\[
+  \abs{f(x)-3}=\abs{2x-2}=2\abs{x-1},
+\]
+and this is $<\eps$ as soon as $\abs{x-1}<\frac\eps2$. So $\delta=\frac\eps2$
+works: $\delta=0.05$ for $\eps=0.1$, and $\delta=0.005$ for $\eps=0.01$. Each
+$\eps$ has its own $\delta$.
+
 Some texts, among them many French ones, do not exclude $x=c$ in the
 definition. For $c\notin A$ this changes nothing. For $c\in A$ the point $x=c$
-is
-then tested too, so $\abs{f(c)-L}<\eps$ for every $\eps>0$, that is, $L=f(c)$:
-in those texts a limit at a point $c$ of the domain can only be $f(c)$.
+is then tested too, so $\abs{f(c)-L}<\eps$ for every $\eps>0$, that is,
+$L=f(c)$: in those texts a limit at a point $c$ of the domain can only be
+$f(c)$.
 
 \begin{example}[An $\eps$--$\delta$ proof]
 \label{continuity:ex:square}
-$\lim_{x\to3}x^2=9$.
+We prove that $\lim_{x\to3}x^2=9$. We must make $\abs{x^2-9}$ small by making
+$\abs{x-3}$ small, so we look for the factor $\abs{x-3}$ in $\abs{x^2-9}$.
 
 \emph{Step 1: factor.} $\abs{x^2-9}=\abs{x+3}\abs{x-3}$. The factor
 $\abs{x-3}$ is the one we control; the factor $\abs{x+3}$ must be bounded.
@@ -106,13 +126,17 @@ Step~2 is an arbitrary first restriction on $x$; any other positive number
 would do, with another bound in place of $7$.
 \end{example}
 
-The value at the point itself is irrelevant, and the point need not be in the
-domain. Let $f(x)=x^2$ for $x\ne3$ and $f(3)=0$: the computation of
-\cref{continuity:ex:square} only uses points $x\ne3$, so
-$\lim_{x\to3}f(x)=9$, although $f(3)=0$. Let $g(x)=\frac{x^2-9}{x-3}$ on
-$A=\R\setminus\{3\}$: the point $3$ is not in $A$ but is a limit point of
-$A$, and $g(x)=x+3$ for all $x\in A$, so $\abs{g(x)-6}=\abs{x-3}$ and
+The value at the point itself is irrelevant. Let $f(x)=x^2$ for $x\ne3$ and
+$f(3)=0$: the computation of \cref{continuity:ex:square} only uses points
+$x\ne3$, so $\lim_{x\to3}f(x)=9$, although $f(3)=0$.
+
+The point $c$ need not be in the domain either. Let $g(x)=\frac{x^2-9}{x-3}$ on
+$A=\R\setminus\{3\}$: the point $3$ is not in $A$ but is a limit point of $A$,
+and $g(x)=x+3$ for all $x\in A$. So $\abs{g(x)-6}=\abs{x-3}$, and
 $\lim_{x\to3}g(x)=6$ (take $\delta=\eps$).
+
+Limits of functions and limits of sequences are closely related. The next
+theorem makes the results of \cref{ch:sequences} available for functions.
 
 \begin{theorem}[Sequential criterion]
 \label{continuity:thm:sequential}
@@ -128,10 +152,11 @@ with $\abs{x_n-c}<\delta$ for $n\ge N$; and $\abs{x_n-c}>0$ because
 $x_n\ne c$. So $x_n\in A$ and $0<\abs{x_n-c}<\delta$, which gives
 $\abs{f(x_n)-L}<\eps$ for $n\ge N$. Hence $f(x_n)\to L$.
 
-\emph{($\Leftarrow$)} We prove the contrapositive. Suppose that
-$\lim_{x\to c}f(x)=L$ is false. Negating \cref{continuity:def:limit}: there
-is $\eps_0>0$ for which no $\delta>0$ works, that is, for every $\delta>0$
-there is $x\in A$ with $0<\abs{x-c}<\delta$ and $\abs{f(x)-L}\ge\eps_0$.
+\emph{($\Leftarrow$)} We prove the contrapositive: if $\lim_{x\to c}f(x)=L$ is
+false, then some sequence $x_n\to c$ in $A\setminus\{c\}$ has values that do not
+tend to $L$. The negation of \cref{continuity:def:limit} is: there is $\eps_0>0$
+for which no $\delta>0$ works, that is, for every $\delta>0$ there is $x\in A$
+with $0<\abs{x-c}<\delta$ and $\abs{f(x)-L}\ge\eps_0$.
 Apply this with $\delta=\frac1n$ for each $n\in\N$: there is $x_n\in A$ with
 \[
   0<\abs{x_n-c}<\frac1n\qquad\text{and}\qquad\abs{f(x_n)-L}\ge\eps_0.
@@ -187,18 +212,24 @@ This holds for every such sequence; therefore, by
 \cref{continuity:thm:sequential} ($\Leftarrow$), $f+g$ has limit $L+M$ and
 $fg$ has limit $LM$ at $c$.
 
-\emph{Quotients.} Let $M\ne0$. The function $\frac fg$ is defined on
+\emph{Quotients: the domain.} Let $M\ne0$. The function $\frac fg$ is defined on
 $A_0=\{x\in A:g(x)\ne0\}$, and we must first check that $c$ is a limit point
 of $A_0$. Take $\eps=\frac{\abs M}2$ in the definition of
-$\lim_{x\to c}g(x)=M$: there is $\delta_0>0$ with
-$\abs{g(x)-M}<\frac{\abs M}2$, hence
-$\abs{g(x)}\ge\abs M-\abs{g(x)-M}>\frac{\abs M}2>0$, for all $x\in A$ with
-$0<\abs{x-c}<\delta_0$. These points are in $A_0$, and they come arbitrarily
-close to $c$ because $c$ is a limit point of $A$; so $c$ is a limit point of
-$A_0$. Now let $(x_n)$ be a sequence in $A_0\setminus\{c\}$ with $x_n\to c$.
-Then $f(x_n)\to L$, $g(x_n)\to M\ne0$ and $g(x_n)\ne0$, so
-$\frac{f(x_n)}{g(x_n)}\to\frac LM$ (\cref{sequences:thm:algebra}); and
-\cref{continuity:thm:sequential} ($\Leftarrow$) concludes.
+$\lim_{x\to c}g(x)=M$: there is $\delta_0>0$ such that, for all $x\in A$ with
+$0<\abs{x-c}<\delta_0$,
+\[
+  \abs{g(x)-M}<\frac{\abs M}2,
+  \qquad\text{hence}\qquad
+  \abs{g(x)}\ge\abs M-\abs{g(x)-M}>\frac{\abs M}2>0 .
+\]
+These points $x$ are in $A_0$, and they come arbitrarily close to $c$ because
+$c$ is a limit point of $A$; so $c$ is a limit point of $A_0$.
+
+\emph{Quotients: the limit.} Let $(x_n)$ be a sequence in $A_0\setminus\{c\}$
+with $x_n\to c$. Then $f(x_n)\to L$, $g(x_n)\to M\ne0$ and $g(x_n)\ne0$, so
+$\frac{f(x_n)}{g(x_n)}\to\frac LM$ (\cref{sequences:thm:algebra}). Therefore, by
+\cref{continuity:thm:sequential} ($\Leftarrow$), $\frac fg$ has the limit
+$\frac LM$ at $c$.
 
 \emph{Divergence criterion.} If $\lim_{x\to c}f(x)$ existed and were equal to
 $L$, then by \cref{continuity:thm:sequential} ($\Rightarrow$) both $f(x_n)$
@@ -208,49 +239,114 @@ $\lim f(x_n)=\lim f(y_n)$. This contradicts the hypothesis.
 
 \begin{example}[No limit]
 \label{continuity:ex:sign}
-The sign function $\sgn x$ ($1$ for $x>0$, $-1$ for $x<0$, $0$ at $0$) has no
-limit
-at $0$: $\sgn\frac1n\to1$ and $\sgn(-\frac1n)\to-1$.
+Let $\sgn x=1$ for $x>0$, $\sgn x=-1$ for $x<0$ and $\sgn0=0$ (the sign
+function). It has no limit at $0$: the sequences $\frac1n$ and $-\frac1n$ tend
+to $0$, while $\sgn\frac1n=1\to1$ and $\sgn(-\frac1n)=-1\to-1$. The two limits
+differ, and the divergence criterion of \cref{continuity:cor:algebra} applies.
 \end{example}
+
+The sign function does approach a value on each side of $0$. And for
+$f(x)=\frac1x$ one asks what happens when $x$ becomes large, or when $x$
+approaches $0$. The next definition gives names to these situations; in each of
+them ``$x$ close to $c$'' or ``$f(x)$ close to $L$'' is replaced by the
+condition that suits the case.
 
 \begin{definition}[One-sided limits and limits at infinity]
 \label{continuity:def:one-sided}
 Let $A_c^+=A\cap(c,\infty)$ and $A_c^-=A\cap(-\infty,c)$, and let $L\in\R$.
 
-\emph{One-sided limits.} If $c$ is a limit
-point of $A_c^+$, then
-$\lim_{x\to c^+}f(x)=L$ means that the restriction of $f$ to $A_c^+$ has limit
-$L$ at $c$, that is, for every
-$\eps>0$ there is $\delta>0$ with $\abs{f(x)-L}<\eps$ for all $x\in A$ with
-$0<x-c<\delta$. Symmetrically, if $c$ is a
-limit point of $A_c^-$, $\lim_{x\to c^-}f(x)=L$ uses $A_c^-$ and $0<c-x<\delta$.
+\emph{One-sided limits.} Let $c$ be a limit point of $A_c^+$. Then
+$\lim_{x\to c^+}f(x)=L$ means that the restriction of $f$ to $A_c^+$ has the
+limit $L$ at $c$: for every $\eps>0$ there is $\delta>0$ with
+$\abs{f(x)-L}<\eps$ for all $x\in A$ with $0<x-c<\delta$.
 
-\emph{Limits at infinity.} If $A$ is not bounded above, we write
-$\lim_{x\to\infty}f(x)=L$ if for every $\eps>0$ there is $M\in\R$ with
-$\abs{f(x)-L}<\eps$ for all $x\in A$, $x>M$. If $A$ is not bounded below,
-$\lim_{x\to-\infty}f(x)=L$ means that for every $\eps>0$ there is $M\in\R$ with
-$\abs{f(x)-L}<\eps$ for all $x\in A$, $x<-M$.
+Let $c$ be a limit point of $A_c^-$. Then $\lim_{x\to c^-}f(x)=L$ means that the
+restriction of $f$ to $A_c^-$ has the limit $L$ at $c$: for every $\eps>0$ there
+is $\delta>0$ with $\abs{f(x)-L}<\eps$ for all $x\in A$ with $0<c-x<\delta$.
 
-\emph{Infinite limits.} If $c$ is a limit
-point of $A$, we write $\lim_{x\to c}f(x)=\infty$ if for every $M\in\R$ there is
-$\delta>0$ with $f(x)>M$ for all $x\in A$ with
-$0<\abs{x-c}<\delta$. The one-sided infinite limits
-$\lim_{x\to c^\pm}f(x)=\infty$ are defined by restriction to $A_c^\pm$. If $A$
-is not bounded above, $\lim_{x\to\infty}f(x)=\infty$ means that for every
-$M\in\R$ there is $x_0\in\R$ with $f(x)>M$ for all $x\in A$, $x>x_0$; if $A$ is
-not bounded below, $\lim_{x\to-\infty}f(x)=\infty$ means the same for all
-$x\in A$, $x<x_0$. In all these cases, $\lim f(x)=-\infty$ means
+\emph{Limits at infinity.} Suppose that $A$ is not bounded above. Then
+$\lim_{x\to\infty}f(x)=L$ means: for every $\eps>0$ there is $M\in\R$ with
+$\abs{f(x)-L}<\eps$ for all $x\in A$ with $x>M$.
+
+Suppose that $A$ is not bounded below. Then $\lim_{x\to-\infty}f(x)=L$ means:
+for every $\eps>0$ there is $M\in\R$ with $\abs{f(x)-L}<\eps$ for all $x\in A$
+with $x<-M$.
+
+\emph{Infinite limits at a point.} Let $c$ be a limit point of $A$. Then
+$\lim_{x\to c}f(x)=\infty$ means: for every $M\in\R$ there is $\delta>0$ with
+$f(x)>M$ for all $x\in A$ with $0<\abs{x-c}<\delta$. The one-sided infinite
+limits $\lim_{x\to c^\pm}f(x)=\infty$ are defined by restriction to $A_c^\pm$.
+
+\emph{Infinite limits at infinity.} Suppose that $A$ is not bounded above. Then
+$\lim_{x\to\infty}f(x)=\infty$ means: for every $M\in\R$ there is $x_0\in\R$
+with $f(x)>M$ for all $x\in A$ with $x>x_0$. If $A$ is not bounded below,
+$\lim_{x\to-\infty}f(x)=\infty$ means the same with $x<x_0$ in place of $x>x_0$.
+
+\emph{Limits equal to $-\infty$.} In all these cases, $\lim f(x)=-\infty$ means
 $\lim(-f(x))=\infty$.
 \end{definition}
 
-For example, the sign function of \cref{continuity:ex:sign} has no limit at
-$0$, but it has both one-sided limits: $\sgn x=1$ for all $x>0$, so
-$\lim_{x\to0^+}\sgn x=1$, and $\sgn x=-1$ for all $x<0$, so
-$\lim_{x\to0^-}\sgn x=-1$. For $f(x)=\frac1x$ on $(0,\infty)$:
-$\lim_{x\to\infty}\frac1x=0$, because for $\eps>0$ and $x>M=\frac1\eps$ we have
-$\abs{\frac1x-0}=\frac1x<\eps$; and $\lim_{x\to0^+}\frac1x=\infty$, because for
-$M>0$ and $0<x<\delta=\frac1M$ we have $\frac1x>M$ (for $M\le0$ any $\delta$
-works, as $\frac1x>0$).
+\needspace{22\baselineskip}
+\Cref{continuity:fig:infinite-limits} shows a limit at infinity and an infinite
+limit at a point.
+
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}
+\begin{axis}[width=7.6cm,height=5.2cm,xmin=0,xmax=10.5,ymin=0,ymax=2,
+  axis lines=left,xlabel={$x$},x label style={at={(axis description cs:1,0)},
+  anchor=north},
+  xtick={4},xticklabels={$M$},ytick={0.75,1,1.25},
+  yticklabels={$L-\eps$,$L$,$L+\eps$}]
+  \fill[blue!10] (axis cs:4,0) rectangle (axis cs:10.5,2);
+  \fill[red!15] (axis cs:0,0.75) rectangle (axis cs:10.5,1.25);
+  \draw[dashed] (axis cs:0,1) -- (axis cs:10.5,1);
+  \addplot[thick,domain=1.05:10.3,samples=120] {1+1/x};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=7.6cm,height=5.2cm,xmin=0,xmax=4,ymin=0,ymax=11,
+  axis lines=left,xlabel={$x$},x label style={at={(axis description cs:1,0)},
+  anchor=north},
+  xtick={1.5,2,2.5},xticklabels={$c-\delta$,$c$,$c+\delta$},
+  ytick={4},yticklabels={$M$}]
+  \fill[blue!10] (axis cs:1.5,0) rectangle (axis cs:2.5,11);
+  \draw[dashed] (axis cs:2,0) -- (axis cs:2,11);
+  \draw[thick,red!70!black,dashed] (axis cs:0,4) -- (axis cs:4,4);
+  \addplot[thick,domain=0:1.69,samples=80] {1/(x-2)^2};
+  \addplot[thick,domain=2.31:4,samples=80] {1/(x-2)^2};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: $\lim_{x\to\infty}f(x)=L$ for $f(x)=1+\frac1x$ and $L=1$. For
+$\eps=\frac14$ the number $M=4$ works: to the right of $M$ (blue) the graph
+stays inside the band of half-width $\eps$ around $L$ (red). Right:
+$\lim_{x\to c}f(x)=\infty$ for $f(x)=\frac1{(x-2)^2}$ and $c=2$. For $M=4$ the
+number $\delta=\frac12$ works: at the points $x\ne c$ of the blue strip the
+graph lies above the red dashed level $M$.}
+\label{continuity:fig:infinite-limits}
+\end{figure}
+
+\begin{example}[One-sided and infinite limits]
+\label{continuity:ex:infinite-limits}
+(i) The sign function of \cref{continuity:ex:sign} has no limit at $0$, but it
+has both one-sided limits: $\sgn x=1$ for all $x>0$, so
+$\lim_{x\to0^+}\sgn x=1$; and $\sgn x=-1$ for all $x<0$, so
+$\lim_{x\to0^-}\sgn x=-1$.
+
+(ii) $\lim_{x\to\infty}\frac1x=0$. Given $\eps>0$, take $M=\frac1\eps$: for
+$x>M$,
+\[
+  \abs{\frac1x-0}=\frac1x<\frac1M=\eps .
+\]
+For $\eps=0.01$ this gives $M=100$.
+
+(iii) $\lim_{x\to0^+}\frac1x=\infty$. Given $M>0$, take $\delta=\frac1M$: for
+$0<x<\delta$ we have $\frac1x>\frac1\delta=M$. For $M\le0$ any $\delta$ works,
+as $\frac1x>0$.
+
+(iv) $\lim_{x\to\infty}x^2=\infty$. Given $M\in\R$, take $x_0=\max(1,M)$: for
+$x>x_0$ we have $x>1$, so $x^2>x>M$.
+\end{example}
 
 Since a one-sided limit is the limit of a restriction,
 \cref{continuity:thm:sequential} applies to it:
@@ -273,18 +369,26 @@ in $A_c^+$ with $x_n\to c$.
 \end{proposition}
 
 \begin{proof}
-(i) Suppose $\lim_{x\to\infty}f(x)=L$, and let $x_n\to\infty$ in $A$ and
-$\eps>0$. Take $M$ from the definition and $N$ with $x_n>M$ for $n\ge N$;
-then $\abs{f(x_n)-L}<\eps$ for $n\ge N$. Conversely, if the limit is not
-$L$, there is $\eps>0$ such that for every $n$ some $x_n\in A$ has $x_n>n$
-and $\abs{f(x_n)-L}\ge\eps$; then $x_n\to\infty$ and $f(x_n)\not\to L$.
+(i) \emph{($\Rightarrow$)} Suppose $\lim_{x\to\infty}f(x)=L$. Let $(x_n)$ be a
+sequence in $A$ with $x_n\to\infty$, and let $\eps>0$. Take $M$ from the
+definition of the limit, and $N$ with $x_n>M$ for $n\ge N$. Then
+$\abs{f(x_n)-L}<\eps$ for $n\ge N$. Hence $f(x_n)\to L$.
 
-(ii) Suppose $\lim_{x\to c}f(x)=\infty$, and let $x_n\to c$ in
-$A\setminus\{c\}$ and $M\in\R$. Take $\delta$ from the definition and $N$
-with $\abs{x_n-c}<\delta$ for $n\ge N$; then $f(x_n)>M$ for $n\ge N$.
-Conversely, if the limit is not $\infty$, there is $M$ such that for every
-$n$ some $x_n\in A$ has $0<\abs{x_n-c}<\frac1n$ and $f(x_n)\le M$; then
-$x_n\to c$ and $f(x_n)\not\to\infty$.
+\emph{($\Leftarrow$)} We prove the contrapositive. If $\lim_{x\to\infty}f(x)=L$
+is false, there is $\eps_0>0$ for which no $M$ works. For each $n\in\N$, $M=n$
+does not work: there is $x_n\in A$ with $x_n>n$ and $\abs{f(x_n)-L}\ge\eps_0$.
+Then $x_n\to\infty$, and $(f(x_n))$ does not converge to $L$.
+
+(ii) \emph{($\Rightarrow$)} Suppose $\lim_{x\to c}f(x)=\infty$. Let $(x_n)$ be a
+sequence in $A\setminus\{c\}$ with $x_n\to c$, and let $M\in\R$. Take $\delta$
+from the definition of the limit, and $N$ with $\abs{x_n-c}<\delta$ for
+$n\ge N$. Then $f(x_n)>M$ for $n\ge N$. Hence $f(x_n)\to\infty$.
+
+\emph{($\Leftarrow$)} We prove the contrapositive. If
+$\lim_{x\to c}f(x)=\infty$ is false, there is $M\in\R$ for which no $\delta$
+works. For each $n\in\N$, $\delta=\frac1n$ does not work: there is $x_n\in A$
+with $0<\abs{x_n-c}<\frac1n$ and $f(x_n)\le M$. Then $x_n\to c$, and
+$(f(x_n))$ does not tend to $\infty$.
 
 (iii) As $A$ is not bounded above, there is a sequence in $A$ with
 $x_n\to\infty$ (choose $x_n\in A$ with $x_n>n$). By (i), two limits $L$, $L'$
@@ -308,6 +412,13 @@ $x\mapsto g(-x)$ on $\{-x:x\in A\}$: by the definition, $f$ has the limit $L$ at
 $-\infty$ if and only if $x\mapsto f(-x)$ has the limit $L$ at $\infty$.
 \end{proof}
 
+For example, for $x\ne0$ with $x\ne-\frac12$,
+\[
+  \frac{3x+2}{2x+1}=\frac{3+\frac2x}{2+\frac1x},
+\]
+and $\frac1x\to0$ as $x\to\infty$; so the quotient has the limit
+$\frac{3+2\cdot0}{2+0}=\frac32$ at $\infty$.
+
 \begin{lemma}[Two sides make a limit]
 \label{continuity:lem:two-sided}
 Let $c$ be a limit point of both $A_c^+$ and $A_c^-$. Then $\lim_{x\to c}f(x)=L$
@@ -316,19 +427,25 @@ $\lim_{x\to c^+}f(x)=L$ and $\lim_{x\to c^-}f(x)=L$.
 \end{lemma}
 
 \begin{proof}
-If $\lim_{x\to c}f(x)=L$, the $\delta$ that works for all $x\in A$ with
-$0<\abs{x-c}<\delta$ works in particular for those
-on one side. Conversely, given $\eps>0$, let $\delta_+$ and $\delta_-$ work for
-the right and left limits, and put
+\emph{($\Rightarrow$)} Let $\lim_{x\to c}f(x)=L$ and $\eps>0$. The $\delta$ that
+works for all $x\in A$ with $0<\abs{x-c}<\delta$ works in particular for the
+points $x$ on one side of $c$.
+
+\emph{($\Leftarrow$)} Let both one-sided limits be $L$ and let $\eps>0$. Take
+$\delta_+$ for the right limit, $\delta_-$ for the left limit, and put
 $\delta=\min(\delta_+,\delta_-)$. Every $x\in A$ with $0<\abs{x-c}<\delta$ lies
-in $A_c^+$ with $0<x-c<\delta_+$ or in $A_c^-$ with
-$0<c-x<\delta_-$, so $\abs{f(x)-L}<\eps$.
+in $A_c^+$ with $0<x-c<\delta_+$, or in $A_c^-$ with $0<c-x<\delta_-$. In both
+cases $\abs{f(x)-L}<\eps$.
 \end{proof}
 
 % =====================================================================
 \section{Continuity}
 \label{continuity:sec:continuity}
 % =====================================================================
+
+The limit of $f$ at $c$ ignores the value $f(c)$. A function is continuous at
+$c$ when there is no surprise at $c$ itself: the values $f(x)$ approach the
+value $f(c)$.
 
 \begin{definition}[Continuity]
 \label{continuity:def:continuous}
@@ -340,14 +457,18 @@ point of $A$.
 \end{definition}
 
 \begin{intuition}
-Compare with \cref{continuity:def:limit}. Four things change. The point $c$
-must now belong to $A$, since $f(c)$ appears. The limit $L$ is replaced by
-the value $f(c)$. And the condition $0<\abs{x-c}$ has gone: $x=c$ is allowed,
-harmlessly, since $\abs{f(c)-f(c)}=0<\eps$. Finally $c$ is not required to be
-a limit point of $A$. At an isolated point of $A$ every function is
-continuous (\cref{continuity:thm:characterisations}); for example every
-function $f\colon\Z\to\R$ is continuous, with $\delta=1$ for every $\eps$:
-the only $x\in\Z$ with $\abs{x-c}<1$ is $x=c$.
+Compare with \cref{continuity:def:limit}. Four things change:
+\begin{itemize}
+  \item the point $c$ must now belong to $A$, since $f(c)$ appears;
+  \item the limit $L$ is replaced by the value $f(c)$;
+  \item the condition $0<\abs{x-c}$ has gone: $x=c$ is allowed, harmlessly,
+        since $\abs{f(c)-f(c)}=0<\eps$;
+  \item $c$ is not required to be a limit point of $A$.
+\end{itemize}
+At an isolated point of $A$ every function is continuous
+(\cref{continuity:thm:characterisations}). For example every function
+$f\colon\Z\to\R$ is continuous, with $\delta=1$ for every $\eps$: the only
+$x\in\Z$ with $\abs{x-c}<1$ is $x=c$.
 \end{intuition}
 
 \begin{theorem}[Characterisations of continuity]
@@ -414,10 +535,15 @@ sign of $f(c)$ on some $\ball c\delta\cap A$.
 \begin{proof}
 Let $f(c)>L$. Apply \cref{continuity:def:continuous} with $\eps=f(c)-L>0$:
 there is $\delta>0$ such that $\abs{f(x)-f(c)}<\eps$, hence
-$f(x)>f(c)-\eps=L$, for all $x\in A$ with $\abs{x-c}<\delta$. If $f(c)<L$, take
-$\eps=L-f(c)>0$: then $f(x)<f(c)+\eps=L$ for all $x\in A$ with
-$\abs{x-c}<\delta$.
+$f(x)>f(c)-\eps=L$, for all $x\in A$ with $\abs{x-c}<\delta$.
+
+Let $f(c)<L$. Take $\eps=L-f(c)>0$: there is $\delta>0$ such that
+$f(x)<f(c)+\eps=L$ for all $x\in A$ with $\abs{x-c}<\delta$.
 \end{proof}
+
+For example, let $f(x)=x^2$, $c=2$ and $L=3$: $f(2)=4>3$. The inequality
+$x^2>3$ still holds for $\abs{x-2}<\frac14$, since then $x>\frac74$ and
+$x^2>\frac{49}{16}>3$.
 
 \begin{proposition}[Operations preserve continuity]
 \label{continuity:prop:operations}
@@ -453,7 +579,9 @@ $g\circ f$ is continuous at $c$.
 \end{proof}
 
 For limits, the rule for compositions needs the continuity of the outer
-function.
+function. An example of what we want: for $x\ge-3$, $x\ne3$, let
+$f(x)=\frac{x^2-9}{x-3}=x+3$. Then $\lim_{x\to3}f(x)=6$, and we expect
+$\lim_{x\to3}\sqrt{f(x)}=\sqrt6$.
 
 \begin{proposition}[Limit of a composition]
 \label{continuity:prop:limit-composition}
@@ -471,6 +599,10 @@ sequence; therefore, by \cref{continuity:thm:sequential},
 $\lim_{x\to c}g(f(x))=g(L)$.
 \end{proof}
 
+In the example above, $g(y)=\sqrt y$ is continuous on $[0,\infty)$, as
+\cref{continuity:ex:continuous}(iii) below shows; so the limit is indeed
+$\sqrt6$.
+
 It is not enough that $g$ has a limit at $L$. Let $f(x)=0$ for all $x\in\R$, and
 let $g(0)=1$ and $g(y)=0$ for $y\ne0$. Then $\lim_{x\to0}f(x)=0$ and
 $\lim_{y\to0}g(y)=0$, but $g(f(x))=g(0)=1$ for all $x$, so
@@ -480,11 +612,12 @@ $\lim_{x\to0}g(f(x))=1$.
 \label{continuity:ex:continuous}
 (i) A constant function is continuous: $\abs{f(x)-f(c)}=0<\eps$ for all $x$,
 so any $\delta$ works. The function $x\mapsto x$ is continuous:
-$\abs{f(x)-f(c)}=\abs{x-c}$, so $\delta=\eps$ works. Hence, by
-\cref{continuity:prop:operations}, each power $x\mapsto x^k$ is continuous
-(a product of $k$ continuous functions, by induction on $k$), each monomial
-$a_kx^k$ is, and so is every polynomial (a finite sum of monomials). Every
-rational function $\frac pq$, with $p,q$ polynomials, is continuous at the
+$\abs{f(x)-f(c)}=\abs{x-c}$, so $\delta=\eps$ works.
+
+Hence, by \cref{continuity:prop:operations}, each power $x\mapsto x^k$ is
+continuous (a product of $k$ continuous functions, by induction on $k$), each
+monomial $a_kx^k$ is, and so is every polynomial (a finite sum of monomials).
+Every rational function $\frac pq$, with $p,q$ polynomials, is continuous at the
 points where $q\ne0$.
 
 (ii) $x\mapsto\abs x$ is continuous: by the reverse triangle inequality
@@ -501,6 +634,11 @@ $\eps>0$, take $\delta=\eps\sqrt c$: for $x\ge0$ with $\abs{x-c}<\delta$,
 \]
 At $c=0$, take $\delta=\eps^2$: for $0\le x<\eps^2$, $\sqrt x<\eps$, because
 the square root is increasing (\cref{real-numbers:prop:rational-powers}).
+
+(iv) Compositions give many more examples, without any new $\eps$: the function
+$x\mapsto\sqrt{1+x^2}$ is continuous on $\R$, because $x\mapsto1+x^2$ is
+continuous with values in $[0,\infty)$ and the square root is continuous there.
+So is $x\mapsto\abs{x^3-2x}$.
 \end{example}
 
 \begin{example}[Dirichlet's and Thomae's functions]
@@ -509,8 +647,11 @@ the square root is increasing (\cref{real-numbers:prop:rational-powers}).
 continuous nowhere. Let $c\in\R$. By density
 (\cref{real-numbers:thm:density}) there are a rational $r_n$ and an
 irrational $s_n$ in $(c,c+\frac1n)$, for each $n$. Then $r_n\to c$ and
-$s_n\to c$, while $D(r_n)=1\to1$ and $D(s_n)=0\to0$. The two limits differ,
-so they cannot both be $D(c)$: by
+$s_n\to c$, while
+\[
+  D(r_n)=1\to1\qquad\text{and}\qquad D(s_n)=0\to0 .
+\]
+The two limits differ, so they cannot both be $D(c)$. Therefore, by
 \cref{continuity:thm:characterisations}(ii), $D$ is not continuous at $c$.
 
 \begin{keeptogether}
@@ -537,16 +678,23 @@ $\frac1q$, while $t=0$ at irrational points as close as one likes.}
 \end{figure}
 \end{keeptogether}
 
-It is discontinuous at every rational $r$: take irrationals $x_n\to r$ (as
+\emph{Discontinuous at every rational $r$.} Take irrationals $x_n\to r$ (as
 in (i)); then $t(x_n)=0\to0$, whereas $t(r)>0$.
 
-It is continuous at every irrational $c$. Let $\eps>0$.
+\emph{Continuous at every irrational $c$.} Let $\eps>0$. The idea: $t(x)\ge\eps$
+only at rationals with a denominator $q\le\frac1\eps$. There are only finitely
+many of these near $c$, and $c$ is not one of them; so a small interval around
+$c$ avoids them all.
 
 \emph{Step 1: finitely many high points.} Let $F$ be the set of rationals
-$\frac pq$ in $(c-1,c+1)$ with denominator $1\le q\le\frac1\eps$. For a given
-$q$, the condition $c-1<\frac pq<c+1$ means $q(c-1)<p<q(c+1)$, and an
-interval of length $2q$ contains at most $2q+1$ integers $p$. There are at
-most $\frac1\eps$ possible values of $q$. So $F$ is finite.
+$\frac pq$ in $(c-1,c+1)$ with denominator $1\le q\le\frac1\eps$. There are at
+most $\frac1\eps$ possible values of $q$. For a given $q$, the condition
+$c-1<\frac pq<c+1$ means
+\[
+  q(c-1)<p<q(c+1),
+\]
+and an interval of length $2q$ contains at most $2q+1$ integers $p$. So $F$ is
+finite.
 
 \emph{Step 2: choose $\delta$.} No point of $F$ equals $c$, because $c$ is
 irrational. Let $\delta>0$ be smaller than $1$ and smaller than the distance
@@ -554,6 +702,7 @@ $\abs{c-y}$ for each of the finitely many $y\in F$ (if $F$ is empty, take
 $\delta=\frac12$).
 
 \emph{Step 3: check.} Let $\abs{x-c}<\delta$. If $x$ is irrational, $t(x)=0$.
+
 If $x=\frac pq$ in lowest terms, then $x\in(c-1,c+1)$ because $\delta<1$, and
 $x\notin F$ because $\abs{x-c}$ is smaller than the distance from $c$ to
 every point of $F$; so $q>\frac1\eps$ and $t(x)=\frac1q<\eps$. In both cases
@@ -619,6 +768,12 @@ $\eps$.}
 \label{continuity:sec:compact}
 % =====================================================================
 
+Continuity is a condition at one point $c$ at a time, with a $\delta$ that
+depends on $c$. On a compact set (for instance $[a,b]$) it has consequences for
+the function as a whole: such a function is bounded, it has a largest and a
+smallest value, and one $\delta$ serves for all points $c$. All three rest on
+the convergent subsequences of \cref{topology:def:compact}.
+
 \begin{theorem}[Continuous images of compact sets]
 \label{continuity:thm:compact-image}
 If $K$ is compact and $f\colon K\to\R$ is continuous, then $f(K)$ is compact.
@@ -629,8 +784,10 @@ Let $(y_n)$ be a sequence in $f(K)$; for each $n$ choose $x_n\in K$ with
 $f(x_n)=y_n$. Since $K$ is compact, a subsequence $(x_{n_k})$ converges to a
 point $x\in K$. As $f$ is continuous at $x$,
 $y_{n_k}=f(x_{n_k})\to f(x)$ (\cref{continuity:thm:characterisations}(ii)),
-and $f(x)\in f(K)$. Every sequence in $f(K)$ has a subsequence converging to a
-point of $f(K)$: by \cref{topology:def:compact}, $f(K)$ is compact.
+and $f(x)\in f(K)$.
+
+Every sequence in $f(K)$ has a subsequence converging to a point of $f(K)$;
+therefore, by \cref{topology:def:compact}, $f(K)$ is compact.
 \end{proof}
 
 \begin{theorem}[Extreme value theorem]
@@ -641,8 +798,11 @@ $f(x_*)\le f(x)\le f(x^*)$ for all $x\in K$.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1.} The set $f(K)$ is non-empty and compact
-(\cref{continuity:thm:compact-image}), hence bounded and closed
+The path: $f(K)$ is a compact set of numbers, and a non-empty compact set of
+numbers contains its supremum and its infimum.
+
+\emph{Step 1: $f(K)$ is closed and bounded.} The set $f(K)$ is non-empty
+and compact (\cref{continuity:thm:compact-image}), hence bounded and closed
 (\cref{topology:thm:heine-borel}). In particular $f$ is bounded.
 
 \emph{Step 2: the maximum.} Let $s=\sup f(K)$, a real number by Step~1. For
@@ -651,10 +811,10 @@ each $n$ there is $y_n\in f(K)$ with $s-\frac1n<y_n\le s$
 $s\in f(K)$ (\cref{topology:prop:limit-point}): there is $x^*\in K$ with
 $f(x^*)=s$. Then $f(x)\le s=f(x^*)$ for all $x\in K$.
 
-\emph{Step 3: the minimum.} Let $m=\inf f(K)$. For each $n$ there is
-$y_n\in f(K)$ with $m\le y_n<m+\frac1n$, so $y_n\to m$, and $m\in f(K)$
-because $f(K)$ is closed: $m=f(x_*)$ for some $x_*\in K$, and
-$f(x_*)\le f(x)$ for all $x\in K$.
+\emph{Step 3: the minimum.} Let $m=\inf f(K)$. For each $n$, $m+\frac1n$ is not
+a lower bound of $f(K)$; so there is $y_n\in f(K)$ with $m\le y_n<m+\frac1n$,
+and $y_n\to m$. As $f(K)$ is closed, $m\in f(K)$: there is $x_*\in K$ with
+$f(x_*)=m$. Then $f(x_*)=m\le f(x)$ for all $x\in K$.
 \end{proof}
 
 \needspace{17\baselineskip}
@@ -689,6 +849,10 @@ maximum $f(x^*)$ and its minimum $f(x_*)$.}
 \label{continuity:fig:evt}
 \end{figure}
 
+For example, $f(x)=x^2-2x=(x-1)^2-1$ on $[0,3]$ has the minimum $-1$ at $x_*=1$
+and the maximum $3$ at the endpoint $x^*=3$. The points need not be unique:
+$x\mapsto x^2$ attains its maximum on $[-1,1]$ at both $-1$ and $1$.
+
 \begin{pitfall}
 All three hypotheses matter.
 \begin{itemize}
@@ -703,6 +867,11 @@ All three hypotheses matter.
         supremum is not attained.
 \end{itemize}
 \end{pitfall}
+
+We come to the third consequence. For a function that is continuous at every
+point $c$, the number $\delta$ depends on $\eps$ and on $c$. Can one choose, for
+each $\eps$, the same $\delta$ for all points $c$? A function for which this is
+possible has a name.
 
 \begin{definition}[Uniform continuity]
 \label{continuity:def:uniform}
@@ -721,10 +890,19 @@ The difference with continuity is the order of the quantifiers. Written out,
   \abs{x-y}<\delta\Rightarrow\abs{f(x)-f(y)}<\eps.
 \end{align*}
 In the first line $\delta$ is chosen after the point $c$ and may depend on
-it; in the second, one $\delta$ must serve for all points at once: it depends
+it. In the second, one $\delta$ must serve for all points at once: it depends
 on $\eps$ only. So a uniformly continuous function is continuous (fix $y=c$).
-The negation of the second line, written with sequences, is the form used to
-disprove uniform continuity.
+
+For example $f(x)=2x+1$ is uniformly continuous on $\R$: since
+$\abs{f(x)-f(y)}=2\abs{x-y}$, the choice $\delta=\frac\eps2$ works for all
+$x,y\in\R$.
+
+The negation of the second line is
+\[
+  \exists\eps_0>0\ \,\forall\delta>0\ \,\exists x,y\in A:\ \
+  \abs{x-y}<\delta\ \text{ and }\ \abs{f(x)-f(y)}\ge\eps_0 .
+\]
+Written with sequences, this is the form used to disprove uniform continuity.
 
 \begin{proposition}[Failure of uniform continuity]
 \label{continuity:prop:not-uniform}
@@ -739,12 +917,17 @@ $n$.
 \end{proposition}
 
 \begin{proof}
-If $f$ is not uniformly continuous, some $\eps_0>0$ admits no
-$\delta$; taking $\delta=\frac1n$ gives $x_n,y_n\in A$ with
-$\abs{x_n-y_n}<\frac1n$ and $\abs{f(x_n)-f(y_n)}\ge\eps_0$. Conversely, if
-such sequences exist, then for every $\delta>0$ there is $n$ with
-$\abs{x_n-y_n}<\delta$ and $\abs{f(x_n)-f(y_n)}\ge\eps_0$, so no $\delta$
-works for $\eps=\eps_0$.
+\emph{($\Rightarrow$)} If $f$ is not uniformly continuous, some $\eps_0>0$
+admits no $\delta$. For each $n$, $\delta=\frac1n$ does not work: there are
+$x_n,y_n\in A$ with $\abs{x_n-y_n}<\frac1n$ and
+$\abs{f(x_n)-f(y_n)}\ge\eps_0$. In particular $\abs{x_n-y_n}\to0$.
+
+\emph{($\Leftarrow$)} If such sequences exist, then for every $\delta>0$ there
+is $n$ with
+\[
+  \abs{x_n-y_n}<\delta\qquad\text{and}\qquad\abs{f(x_n)-f(y_n)}\ge\eps_0 .
+\]
+So no $\delta$ works for $\eps=\eps_0$, and $f$ is not uniformly continuous.
 \end{proof}
 
 \needspace{19\baselineskip}
@@ -797,9 +980,10 @@ $\abs{x_n-y_n}=\frac1n\to0$, but
   f(x_n)-f(y_n)=\Bigl(n+\frac1n\Bigr)^2-n^2=2+\frac1{n^2}>2.
 \]
 By \eqref{continuity:eq:not-uniform} with $\eps_0=2$, $f$ is not uniformly
-continuous on $\R$. In (i) the trouble is near the missing endpoint $0$; in
-(ii) it is at infinity. On a compact set neither can happen
-(\cref{continuity:thm:uniform}).
+continuous on $\R$.
+
+In (i) the trouble is near the missing endpoint $0$; in (ii) it is at infinity.
+On a compact set neither can happen (\cref{continuity:thm:uniform}).
 \end{example}
 
 \begin{theorem}[Continuity on compact sets is uniform]
@@ -808,6 +992,11 @@ A continuous function on a compact set is uniformly continuous.
 \end{theorem}
 
 \begin{proof}
+The path: if one $\delta$ did not serve for all points, there would be pairs of
+points closer and closer to each other with values that stay apart. By
+compactness such pairs accumulate at a point of $K$, where $f$ is continuous:
+a contradiction.
+
 \emph{Step 1: negate.} Suppose $f\colon K\to\R$ is continuous but not
 uniformly continuous. By \cref{continuity:prop:not-uniform}, there are
 $\eps_0>0$ and, for every $n$, points
@@ -832,11 +1021,17 @@ the two sequences accumulate. For $\frac1x$ on $(0,1)$ the sequences of
 \cref{continuity:ex:not-uniform}(i) converge to $0$, which is not in the
 domain; for $x^2$ on $\R$ they have no convergent subsequence at all.
 
+There is a simple condition that gives a $\delta$ at once, without compactness.
+
 \begin{definition}[Lipschitz function]
 \label{continuity:def:lipschitz}
 A function $f\colon A\to\R$ is \emph{Lipschitz} with constant $M\ge0$ if
 $\abs{f(x)-f(y)}\le M\abs{x-y}$ for all $x,y\in A$.
 \end{definition}
+
+For $x\ne y$ the condition says
+$-M\le\frac{f(x)-f(y)}{x-y}\le M$: the slopes of all chords of the graph lie
+between $-M$ and $M$.
 
 \begin{proposition}[Lipschitz functions are uniformly continuous]
 \label{continuity:prop:lipschitz}
@@ -851,21 +1046,25 @@ $\abs{x-y}<\delta$, then
 $\abs{f(x)-f(y)}\le M\abs{x-y}\le\frac{M\eps}{M+1}<\eps$.
 \end{proof}
 
-For example $x\mapsto\abs x$ is Lipschitz
-with constant $1$ on $\R$ (\cref{continuity:ex:continuous}(ii)), and
-$x\mapsto x^2$ is
-Lipschitz with constant $2R$ on $[-R,R]$, because
-$\abs{x^2-y^2}=\abs{x+y}\abs{x-y}\le2R\abs{x-y}$ there; but $x\mapsto x^2$ is
-not
-Lipschitz on $\R$, since it is not even uniformly continuous
-(\cref{continuity:ex:not-uniform}(ii)).
+For example $x\mapsto\abs x$ is Lipschitz with constant $1$ on $\R$
+(\cref{continuity:ex:continuous}(ii)). The function $x\mapsto x^2$ is Lipschitz
+with constant $2R$ on $[-R,R]$, because
+\[
+  \abs{x^2-y^2}=\abs{x+y}\abs{x-y}\le2R\abs{x-y}
+  \qquad\text{for }x,y\in[-R,R].
+\]
+But $x\mapsto x^2$ is not Lipschitz on $\R$, since it is not even uniformly
+continuous there (\cref{continuity:ex:not-uniform}(ii)).
 
 The converse fails: $\sqrt x$ on $[0,1]$ is uniformly continuous (by
-\cref{continuity:thm:uniform}) but not Lipschitz. Indeed, if
-$\abs{\sqrt x-\sqrt y}\le M\abs{x-y}$ held on $[0,1]$ for some $M\ge0$, then
-$y=0$ would give $\sqrt x\le Mx$, that is, $\frac1{\sqrt x}\le M$, for all
-$x\in(0,1]$; this is false for $x=\frac1{4M^2+1}$, where
-$\frac1{\sqrt x}=\sqrt{4M^2+1}>2M\ge M$. So there are three levels,
+\cref{continuity:thm:uniform}) but not Lipschitz. Suppose that
+$\abs{\sqrt x-\sqrt y}\le M\abs{x-y}$ holds on $[0,1]$ for some $M\ge0$. Then
+$y=0$ gives $\sqrt x\le Mx$, that is, $\frac1{\sqrt x}\le M$, for all
+$x\in(0,1]$. This is false for $x=\frac1{4M^2+1}$, where
+$\frac1{\sqrt x}=\sqrt{4M^2+1}>2M\ge M$. In a picture: the chords from $(0,0)$
+to $(x,\sqrt x)$ have the slope $\frac1{\sqrt x}$, which is not bounded.
+
+So there are three levels,
 \[
   \text{Lipschitz}\implies\text{uniformly continuous}\implies
   \text{continuous},
@@ -888,12 +1087,18 @@ $g\circ f$ (\cref{continuity:exr:lipschitz}): the product of constants of the
 layers is a constant of the whole network, often much larger than necessary.
 \end{mlthread}
 
-\needspace{19\baselineskip}
+\needspace{9\baselineskip}
 % =====================================================================
 \section{The intermediate value theorem}
 \label{continuity:sec:ivt}
 % =====================================================================
 
+Does the equation $x^3+x=1$ have a solution? At $x=0$ the left side is $0$, at
+$x=1$ it is $2$. If the function $x\mapsto x^3+x$ cannot jump over the value
+$1$, there is a solution between $0$ and $1$. The next theorem says that a
+continuous function on an interval never jumps over a value.
+
+\needspace{19\baselineskip}
 \begin{theorem}[Intermediate value theorem]
 \label{continuity:thm:ivt}
 Let $f\colon[a,b]\to\R$ be continuous and let $L$ lie strictly between $f(a)$
@@ -927,6 +1132,9 @@ times. The proof finds the last crossing point $c=\sup\{x:f(x)<L\}$.}
 
 \begin{proof}
 Replacing $f$ by $-f$ and $L$ by $-L$ if necessary, assume $f(a)<L<f(b)$.
+
+The path: we take the supremum $c$ of the points where $f$ is below $L$, and
+show that $f(c)$ can be neither less than $L$ nor greater than $L$.
 
 \emph{Step 1: the candidate.} Let $S=\{x\in[a,b]: f(x)<L\}$. The set $S$
 contains $a$ and is bounded above by $b$; let $c=\sup S$. Then
@@ -968,6 +1176,26 @@ The theorem says that $L$ is attained \emph{at least} once; it may be attained
 several times (\cref{continuity:fig:ivt}), and the theorem does not say where.
 \end{pitfall}
 
+The place can be narrowed down as closely as one likes, by halving.
+
+\begin{example}[Locating a root by halving]
+\label{continuity:ex:halving}
+Let $f(x)=x^3+x-1$, a continuous function with $f(0)=-1<0$ and $f(1)=1>0$. By
+\cref{continuity:thm:ivt} with $L=0$, $f$ has a root in $(0,1)$. We compute $f$
+at the midpoint and keep the half on which the sign changes:
+\begin{align*}
+  f\bigl(\tfrac12\bigr)&=\tfrac18+\tfrac12-1=-\tfrac38<0
+  &&\text{so there is a root in }\bigl(\tfrac12,1\bigr);\\
+  f\bigl(\tfrac34\bigr)&=\tfrac{27}{64}+\tfrac34-1=\tfrac{11}{64}>0
+  &&\text{so there is a root in }\bigl(\tfrac12,\tfrac34\bigr);\\
+  f\bigl(\tfrac58\bigr)&=\tfrac{125}{512}+\tfrac58-1=-\tfrac{67}{512}<0
+  &&\text{so there is a root in }\bigl(\tfrac58,\tfrac34\bigr).
+\end{align*}
+Each step uses the theorem on a new interval. If no midpoint is itself a root,
+then after $n$ steps a root is located in an interval of length $2^{-n}$; here,
+after three steps, between $0.625$ and $0.75$.
+\end{example}
+
 \begin{corollary}[Images of intervals]
 \label{continuity:cor:interval-image}
 A continuous function maps intervals to intervals, and closed bounded
@@ -975,50 +1203,107 @@ intervals to closed bounded intervals.
 \end{corollary}
 
 \begin{proof}
-Let $f$ be continuous on an interval $I$. By \cref{topology:lem:order-convex},
-$f(I)$ is an interval if it contains every point between two of its points.
-So let $y_1<L<y_2$ with $y_1,y_2\in f(I)$; we must show $L\in f(I)$. Write
-$y_1=f(x_1)$ and $y_2=f(x_2)$ with $x_1,x_2\in I$. Then $x_1\ne x_2$, and the
-closed interval with ends $x_1$ and $x_2$ is contained in $I$, because $I$
+\emph{Intervals.} Let $f$ be continuous on an interval $I$. By
+\cref{topology:lem:order-convex}, $f(I)$ is an interval if it contains every
+point between two of its points. So let $y_1<L<y_2$ with $y_1,y_2\in f(I)$; we
+must show $L\in f(I)$.
+
+Write $y_1=f(x_1)$ and $y_2=f(x_2)$ with $x_1,x_2\in I$. Then $x_1\ne x_2$, and
+the closed interval with ends $x_1$ and $x_2$ is contained in $I$, because $I$
 is an interval. The function $f$ is continuous on it and $L$ lies strictly
 between its values at the two ends; therefore, by \cref{continuity:thm:ivt},
 $L=f(c)$ for some $c$ between $x_1$ and $x_2$. So $L\in f(I)$.
 
-Now let $I=[a,b]$. By the extreme value theorem (\cref{continuity:thm:evt}),
-$f$ has a minimum value $m=f(x_*)$ and a maximum value $M=f(x^*)$ on
-$[a,b]$. So $f(I)\subseteq[m,M]$ and $m,M\in f(I)$. As $f(I)$ is an interval
-containing $m$ and $M$, it contains every number between them. Hence
-$f(I)=[m,M]$.
+\emph{Closed bounded intervals.} Let $I=[a,b]$. By the extreme value theorem
+(\cref{continuity:thm:evt}), $f$ has a minimum value $m=f(x_*)$ and a maximum
+value $M=f(x^*)$ on $[a,b]$. So $f(I)\subseteq[m,M]$ and $m,M\in f(I)$. As
+$f(I)$ is an interval containing $m$ and $M$, it contains every number between
+them. Hence $f(I)=[m,M]$.
 \end{proof}
 
+For example, $f(x)=x^2-2x=(x-1)^2-1$ maps $[0,3]$ onto $[-1,3]$: its minimum
+is $f(1)=-1$ and its maximum is $f(3)=3$. The image is not the interval with
+ends $f(0)=0$ and $f(3)=3$.
+
 \begin{pitfall}
-Only the type ``closed and bounded'' is preserved. The image of an open
-interval need not be open: $x\mapsto x^2$ maps $(-1,1)$ onto $[0,1)$. The image
-of a bounded interval need not be bounded: $x\mapsto\frac1x$ maps $(0,1)$ onto
-$(1,\infty)$. The image of a closed unbounded interval need not be closed:
-$x\mapsto\frac1x$ maps $[1,\infty)$ onto $(0,1]$.
+Only the type ``closed and bounded'' is preserved.
+\begin{itemize}
+  \item The image of an open interval need not be open: $x\mapsto x^2$ maps
+        $(-1,1)$ onto $[0,1)$.
+  \item The image of a bounded interval need not be bounded: $x\mapsto\frac1x$
+        maps $(0,1)$ onto $(1,\infty)$.
+  \item The image of a closed unbounded interval need not be closed:
+        $x\mapsto\frac1x$ maps $[1,\infty)$ onto $(0,1]$.
+\end{itemize}
 \end{pitfall}
 
 \begin{example}[Roots and fixed points]
 \label{continuity:ex:roots}
-(i) Every polynomial of odd degree $n$ has a real root. Dividing by the leading
-coefficient does not change the roots, so let
-$p(x)=x^n+a_{n-1}x^{n-1}+\dots+a_0$. For $x\ne0$,
-$p(x)=x^n(1+r(x))$ with $r(x)=\frac{a_{n-1}}x+\dots+\frac{a_0}{x^n}$. For
-$\abs x\ge1$, $\abs{r(x)}\le\frac{S}{\abs x}$ with
-$S=\abs{a_{n-1}}+\dots+\abs{a_0}$, since $\abs x^k\ge\abs x$ for $k\ge1$; so
-for $\abs x>\max(1,2S)$, $\abs{r(x)}<\frac12$ and $1+r(x)>0$. There $p(x)$
-has the sign of $x^n$, which is that of $x$ as $n$ is odd: $p(x)<0$ for
-$x<-\max(1,2S)$ and $p(x)>0$ for $x>\max(1,2S)$. With $R=1+\max(1,2S)$,
-$p(-R)<0<p(R)$, and $p$ is continuous on $[-R,R]$; therefore, by
+(i) \emph{Every polynomial of odd degree $n$ has a real root.} The idea: when
+$\abs x$ is large, the term with $x^n$ dominates, so the polynomial has
+opposite signs far to the left and far to the right.
+
+\emph{Step 1: take out $x^n$.} Dividing by the leading coefficient does not
+change the roots, so let $p(x)=x^n+a_{n-1}x^{n-1}+\dots+a_0$. For $x\ne0$,
+\[
+  p(x)=x^n\bigl(1+r(x)\bigr)\qquad\text{with}\qquad
+  r(x)=\frac{a_{n-1}}x+\dots+\frac{a_0}{x^n}.
+\]
+
+\emph{Step 2: $r(x)$ is small when $\abs x$ is large.} Put
+$S=\abs{a_{n-1}}+\dots+\abs{a_0}$. For $\abs x\ge1$ and $k\ge1$ we have
+$\abs x^k\ge\abs x$, so
+\[
+  \abs{r(x)}\le\frac{\abs{a_{n-1}}}{\abs x}+\dots+\frac{\abs{a_0}}{\abs x^n}
+  \le\frac S{\abs x}.
+\]
+Hence, for $\abs x>\max(1,2S)$, $\abs{r(x)}<\frac12$ and $1+r(x)>0$.
+
+\emph{Step 3: opposite signs.} For these $x$ the number $p(x)$ has the sign of
+$x^n$, which is that of $x$ because $n$ is odd. With $R=1+\max(1,2S)$ we get
+$p(-R)<0<p(R)$, and $p$ is continuous on $[-R,R]$. Therefore, by
 \cref{continuity:thm:ivt}, $p(c)=0$ for some $c\in(-R,R)$.
 
-(ii) A continuous $f\colon[0,1]\to[0,1]$ has a fixed point, that is, a point
-$x$ with $f(x)=x$. Let $g(x)=f(x)-x$, a continuous function on $[0,1]$. Since
-$0\le f\le1$, we have $g(0)=f(0)\ge0$ and $g(1)=f(1)-1\le0$. If $g(0)=0$,
-then $0$ is a fixed point; if $g(1)=0$, then $1$ is one. Otherwise
+For $p(x)=x^3-3x^2+1$: $S=3+0+1=4$ and $R=1+8=9$, and indeed
+$p(-9)=-729-243+1=-971<0$ and $p(9)=729-243+1=487>0$.
+
+(ii) \emph{A continuous $f\colon[0,1]\to[0,1]$ has a fixed point}, that is, a
+point $x$ with $f(x)=x$. Let $g(x)=f(x)-x$, a continuous function on $[0,1]$;
+its zeros are the fixed points of $f$. Since $0\le f\le1$, we have
+\[
+  g(0)=f(0)\ge0\qquad\text{and}\qquad g(1)=f(1)-1\le0 .
+\]
+If $g(0)=0$, then $0$ is a fixed point; if $g(1)=0$, then $1$ is one. Otherwise
 $g(1)<0<g(0)$, and \cref{continuity:thm:ivt} with $L=0$ gives
 $c\in(0,1)$ with $g(c)=0$, that is, $f(c)=c$.
+
+\begin{keeptogether}
+In a picture (\cref{continuity:fig:fixed-point}): the graph of $f$ starts on or
+above the diagonal and ends on or below it, so it must meet the diagonal.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=6.4cm,height=6.4cm,xmin=0,xmax=1.08,ymin=0,ymax=1.08,
+  axis lines=left,xtick={0,0.648,1},xticklabels={$0$,$c$,$1$},
+  ytick={0,0.3,0.9,1},yticklabels={$0$,$f(1)$,$f(0)$,$1$}]
+  \draw[gray] (axis cs:0,1) -- (axis cs:1,1) -- (axis cs:1,0);
+  \addplot[thick,black,domain=0:1,samples=2] {x};
+  \addplot[thick,blue!70!black,domain=0:1,samples=80] {0.9-0.6*x^2};
+  \draw[dashed] (axis cs:0.648,0) -- (axis cs:0.648,0.648);
+  \fill[blue!70!black] (axis cs:0,0.9) circle (1.5pt);
+  \fill[blue!70!black] (axis cs:1,0.3) circle (1.5pt);
+  \fill[red!70!black] (axis cs:0.648,0.648) circle (2pt);
+  \node[blue!70!black] at (axis cs:0.24,0.72) {$y=f(x)$};
+  \node[right] at (axis cs:0.27,0.2) {$y=x$};
+\end{axis}
+\end{tikzpicture}
+\caption{A continuous function from $[0,1]$ to $[0,1]$, here
+$f(x)=0.9-0.6x^2$ (blue), and the diagonal $y=x$ (black). They meet at the
+red point $(c,c)$ with $c\approx0.648$: $c$ is a fixed point of $f$.}
+\label{continuity:fig:fixed-point}
+\end{figure}
+\end{keeptogether}
 \end{example}
 
 % =====================================================================
@@ -1029,61 +1314,86 @@ $c\in(0,1)$ with $g(c)=0$, that is, $f(c)=c$.
 \begin{definition}[Monotone function]
 \label{continuity:def:monotone}
 A function $f\colon A\to\R$ is \emph{increasing} if $x<y$ implies $f(x)\le f(y)$
-for $x,y\in A$, \emph{strictly increasing} if
-$x<y$ implies $f(x)<f(y)$, \emph{decreasing} or \emph{strictly decreasing} with
-the inequalities reversed, and
-\emph{monotone} if it is increasing or decreasing.
+for $x,y\in A$, and \emph{strictly increasing} if $x<y$ implies $f(x)<f(y)$.
+
+It is \emph{decreasing} if $x<y$ implies $f(x)\ge f(y)$ for $x,y\in A$, and
+\emph{strictly decreasing} if $x<y$ implies $f(x)>f(y)$.
+
+It is \emph{monotone} if it is increasing or decreasing.
 \end{definition}
+
+A function in general may have no limit at a point, not even from one side:
+Dirichlet's function has none. The values of a monotone function move in one
+direction only, and its one-sided limits always exist. They are written $f(c^-)$ (from the left) and
+$f(c^+)$ (from the right).
 
 \begin{proposition}[One-sided limits of monotone functions]
 \label{continuity:prop:monotone-limits}
-Let $f$ be increasing on an interval $I$ and $c\in I$. (In a supremum or an
-infimum below, $x$ runs over the points of $I$ that satisfy the condition.) If
-$c$ is not the left endpoint of $I$, then
-$f(c^-)=\lim_{x\to c^-}f(x)=\sup_{x<c}f(x)$ exists and $f(c^-)\le f(c)$; if $c$
-is not the right endpoint, then
-$f(c^+)=\lim_{x\to c^+}f(x)=\inf_{x>c}f(x)$ exists and $f(c)\le f(c^+)$. The
-function $f$ is continuous at $c$ if
-and only if each of these one-sided limits that exists equals $f(c)$. At an
-interior point this means
-$f(c^-)=f(c^+)$.
-
+Let $f$ be increasing on an interval $I$ and $c\in I$. In a supremum or an
+infimum below, $x$ runs over the points of $I$ that satisfy the condition.
+\begin{enumerate}
+  \item If $c$ is not the left endpoint of $I$, the limit
+        $f(c^-)=\lim_{x\to c^-}f(x)$ exists, and
+        $f(c^-)=\sup_{x<c}f(x)\le f(c)$.
+  \item If $c$ is not the right endpoint of $I$, the limit
+        $f(c^+)=\lim_{x\to c^+}f(x)$ exists, and
+        $f(c^+)=\inf_{x>c}f(x)\ge f(c)$.
+  \item The function $f$ is continuous at $c$ if and only if each of the limits
+        of (i) and (ii) that exists equals $f(c)$. At an interior point $c$ of
+        $I$ this means $f(c^-)=f(c^+)$.
+\end{enumerate}
 If $f$ is decreasing on $I$, apply this to $-f$: the one-sided limits exist,
 $f(c^-)=\inf_{x<c}f(x)\ge f(c)$ if $c$ is not the left endpoint,
-$f(c)\ge f(c^+)=\sup_{x>c}f(x)$ if $c$ is not the right endpoint, and the
+$f(c^+)=\sup_{x>c}f(x)\le f(c)$ if $c$ is not the right endpoint, and the
 criterion of continuity is the same.
 \end{proposition}
 
+For example, let $f(x)=\floor x$ (the integer part,
+\cref{real-numbers:prop:floor}) and $c=2$. For $1\le x<2$, $f(x)=1$, and for
+$2\le x<3$, $f(x)=2$; so $f(2^-)=1$ and $f(2^+)=2=f(2)$. The function is not
+continuous at $2$.
+
 \begin{proof}
-\emph{Step 1: the left limit.} Let $c$ not be the left endpoint; then $I$
-contains an interval $(c-r,c)$, so $c$ is
-a limit point of $I\cap(-\infty,c)$. The set $\{f(x):x\in I,\ x<c\}$ is bounded
-above by
-$f(c)$; let $s$ be its supremum, so $s\le f(c)$. Given $\eps>0$, some $x_0<c$ in
-$I$ has
-$f(x_0)>s-\eps$. For $x_0<x<c$, $s-\eps<f(x_0)\le f(x)\le s$. So $\delta=c-x_0$
-works.
+\emph{(i) The left limit.} Let $c$ not be the left endpoint of $I$; then $I$
+contains an interval $(c-r,c)$ with $r>0$, so $c$ is a limit point of
+$I\cap(-\infty,c)$. The set $\{f(x):x\in I,\ x<c\}$ is non-empty and bounded
+above by $f(c)$. Let $s$ be its supremum; then $s\le f(c)$.
 
-\emph{Step 2: the right limit.} Let $c$ not be the right endpoint; then $I$
-contains an interval $(c,c+r)$, so $c$ is a limit point of
-$I\cap(c,\infty)$. The set $\{f(x):x\in I,\ x>c\}$ is bounded below by
-$f(c)$; let $t$ be its infimum, so $f(c)\le t$. Given $\eps>0$, some
-$x_0>c$ in $I$ has $f(x_0)<t+\eps$. For $c<x<x_0$,
-$t\le f(x)\le f(x_0)<t+\eps$. So $\delta=x_0-c$ works, and
-$f(c^+)=t\ge f(c)$.
+Let $\eps>0$. As $s-\eps$ is not an upper bound of the set, some $x_0<c$ in $I$
+has $f(x_0)>s-\eps$. For all $x\in I$ with $x_0<x<c$,
+\[
+  s-\eps<f(x_0)\le f(x)\le s .
+\]
+So $\delta=c-x_0$ works in the definition of the left limit:
+$\lim_{x\to c^-}f(x)=s$.
 
-\emph{Step 3: continuity.} If $f$ is continuous at $c$, the $\delta$ of the
-definition works on each side, so each
-existing one-sided limit is $f(c)$. Conversely, suppose they equal $f(c)$, and
-let $\eps>0$. Take $\delta_-$ for the
-left limit (if $c$ is not the left endpoint) and $\delta_+$ for the right limit
-(if $c$ is not the right endpoint),
-and let $\delta$ be the smaller of those that exist ($\delta=1$ if $I=\{c\}$).
-Each $x\in I$ with $\abs{x-c}<\delta$ is $c$, or lies on
-a side where a one-sided limit exists; in all cases $\abs{f(x)-f(c)}<\eps$. At
-an interior point, the
-inequalities $f(c^-)\le f(c)\le f(c^+)$ show that both equal $f(c)$ if and only
-if $f(c^-)=f(c^+)$.
+\emph{(ii) The right limit.} Let $c$ not be the right endpoint of $I$; then $I$
+contains an interval $(c,c+r)$ with $r>0$, so $c$ is a limit point of
+$I\cap(c,\infty)$. The set $\{f(x):x\in I,\ x>c\}$ is non-empty and bounded
+below by $f(c)$. Let $t$ be its infimum; then $t\ge f(c)$.
+
+Let $\eps>0$. As $t+\eps$ is not a lower bound of the set, some $x_0>c$ in $I$
+has $f(x_0)<t+\eps$. For all $x\in I$ with $c<x<x_0$,
+\[
+  t\le f(x)\le f(x_0)<t+\eps .
+\]
+So $\delta=x_0-c$ works in the definition of the right limit:
+$\lim_{x\to c^+}f(x)=t$.
+
+\emph{(iii) Continuity.} If $f$ is continuous at $c$, the $\delta$ of
+\cref{continuity:def:continuous} works on each side of $c$; so each one-sided
+limit that exists is $f(c)$.
+
+Conversely, suppose that each one-sided limit that exists equals $f(c)$, and let
+$\eps>0$. Take $\delta_-$ for the left limit (if $c$ is not the left endpoint)
+and $\delta_+$ for the right limit (if $c$ is not the right endpoint), and let
+$\delta$ be the smaller of those that exist ($\delta=1$ if $I=\{c\}$). Let
+$x\in I$ with $\abs{x-c}<\delta$. Then $x=c$, or $x$ lies on a side of $c$ where
+the one-sided limit exists; in all cases $\abs{f(x)-f(c)}<\eps$. Hence $f$ is
+continuous at $c$.
+
+At an interior point both limits exist, and $f(c^-)\le f(c)\le f(c^+)$ by (i)
+and (ii). So both equal $f(c)$ if and only if $f(c^-)=f(c^+)$.
 \end{proof}
 
 \needspace{17\baselineskip}
@@ -1137,27 +1447,39 @@ exchanged. In particular, a bounded monotone function has a limit in $\R$
 at each end of $I$ that does not belong to $I$.
 \end{proposition}
 
+For example, $f(x)=-\frac1x$ is increasing on $I=(0,\infty)$, with values in
+$(-\infty,0)$. Here $\sup_If=0$ is the limit at $\infty$, and
+$\inf_If=-\infty$ is the limit at $0^+$. Neither is a value of $f$.
+
 \begin{proof}
-(i) Let $s=\sup_If<\infty$ and $\eps>0$. Some $x_0\in I$ has $f(x_0)>s-\eps$,
-and for $x\in I$,
-$x>x_0$, $s-\eps<f(x_0)\le f(x)\le s$; so $M=x_0$ works. If
-$\sup_If=\infty$, for every $M$ some $x_0\in I$ has $f(x_0)>M$, and then
-$f(x)\ge f(x_0)>M$ for $x>x_0$.
+(i) \emph{Finite supremum.} Let $s=\sup_If<\infty$ and $\eps>0$. Some
+$x_0\in I$ has $f(x_0)>s-\eps$. For all $x\in I$ with $x>x_0$,
+\[
+  s-\eps<f(x_0)\le f(x)\le s .
+\]
+So $M=x_0$ works in the definition of $\lim_{x\to\infty}f(x)=s$.
+
+\emph{Infinite supremum.} Let $\sup_If=\infty$ and $M\in\R$. Some $x_0\in I$ has
+$f(x_0)>M$, and then $f(x)\ge f(x_0)>M$ for all $x\in I$ with $x>x_0$. So
+$\lim_{x\to\infty}f(x)=\infty$.
 
 (ii) All points of $I$ are $<b$, because $b=\sup I\notin I$. If $x_1\in I$, then
-$I$ contains $[x_1,b)$, so $b$ is a limit point of $I$. If $s=\sup_If<\infty$
-and $\eps>0$, some
-$x_0\in I$ has $f(x_0)>s-\eps$. Put $\delta=b-x_0>0$. For $x\in I$ with
-$0<b-x<\delta$ we have $x>x_0$, so $s-\eps<f(x_0)\le f(x)\le s$, that is,
-$\abs{f(x)-s}<\eps$. If $\sup_If=\infty$ and $M\in\R$, some $x_0\in I$ has
-$f(x_0)>M$, and for $x\in I$ with $0<b-x<b-x_0$ we have $x>x_0$, so
+$I$ contains $[x_1,b)$, so $b$ is a limit point of $I$.
+
+\emph{Finite supremum.} Let $s=\sup_If<\infty$ and $\eps>0$. Some $x_0\in I$ has
+$f(x_0)>s-\eps$. Put $\delta=b-x_0>0$. For $x\in I$ with $0<b-x<\delta$ we have
+$x>x_0$, so $s-\eps<f(x_0)\le f(x)\le s$, that is, $\abs{f(x)-s}<\eps$.
+
+\emph{Infinite supremum.} Let $\sup_If=\infty$ and $M\in\R$. Some $x_0\in I$ has
+$f(x_0)>M$. For $x\in I$ with $0<b-x<b-x_0$ we have $x>x_0$, so
 $f(x)\ge f(x_0)>M$.
 
-(iii) The function $h(x)=-f(-x)$ is increasing on the interval
-$-I=\{-x:x\in I\}$, and its supremum is $-\inf_If$. By (i) and (ii), $h$ tends
-to
-$-\inf_If$ at the right end of $-I$. As $f(x)=-h(-x)$, $f$ tends to $\inf_If$ at
-the left end of $I$.
+(iii) We reflect the interval. The function $h(x)=-f(-x)$ is increasing on the
+interval $-I=\{-x:x\in I\}$: for $x<y$ in $-I$ we have $-y<-x$ in $I$, so
+$f(-y)\le f(-x)$ and $h(x)\le h(y)$. Its supremum is $-\inf_If$.
+
+By (i) and (ii), $h$ tends to $-\inf_If$ at the right end of $-I$. As
+$f(x)=-h(-x)$, $f$ tends to $\inf_If$ at the left end of $I$.
 \end{proof}
 
 \begin{theorem}[Discontinuities of monotone functions]
@@ -1210,24 +1532,29 @@ strictly increasing. The same holds with ``decreasing'' in place of
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: $f$ is a bijection and $f^{-1}$ is strictly increasing.} $J$ is
-an interval by \cref{continuity:cor:interval-image}. The function $f$ is
-injective because it is strictly increasing ($x<x'$ gives $f(x)<f(x')$, so
-$f(x)\ne f(x')$), and it is onto $J=f(I)$ by definition; so
-$f\colon I\to J$ is a bijection. Let $g=f^{-1}\colon J\to I$. It is strictly
-increasing: let $y<y'$ in $J$. If we had $g(y)\ge g(y')$, applying the
-increasing function $f$ would give $y=f(g(y))\ge f(g(y'))=y'$, which is
-false. So $g(y)<g(y')$.
+The path: the inverse $f^{-1}$ is again increasing. If it were not continuous it
+would jump, and its values would leave a gap; but its values fill the whole
+interval $I$.
 
-\emph{Step 2: an increasing function whose image is an interval has no
-jumps.} Here $g$ is increasing on the interval $J$ and its image $g(J)=I$ is
-an interval. Let $y_0\in J$ not be the left endpoint of $J$; by
+\emph{Step 1: $f$ is a bijection and $f^{-1}$ is strictly increasing.} The set
+$J=f(I)$ is an interval by \cref{continuity:cor:interval-image}. The function
+$f$ is injective because it is strictly increasing ($x<x'$ gives $f(x)<f(x')$,
+so $f(x)\ne f(x')$), and it is onto $J=f(I)$ by definition; so
+$f\colon I\to J$ is a bijection.
+
+Let $g=f^{-1}\colon J\to I$. It is strictly increasing: let $y<y'$ in $J$. If we
+had $g(y)\ge g(y')$, applying the increasing function $f$ would give
+$y=f(g(y))\ge f(g(y'))=y'$, which is false. So $g(y)<g(y')$.
+
+\emph{Step 2: $g$ has no jump on the left of a point.} Here
+$g$ is increasing on the interval $J$, and its image $g(J)=I$ is an interval.
+Let $y_0\in J$ not be the left endpoint of $J$. By
 \cref{continuity:prop:monotone-limits}, $g(y_0^-)$ exists and
 $g(y_0^-)\le g(y_0)$. Suppose $g(y_0^-)<g(y_0)$, and choose $t$ with
 $g(y_0^-)<t<g(y_0)$.
 \begin{itemize}
-  \item The number $t$ is not a value of $g$: for $y<y_0$,
-        $g(y)\le\sup_{y<y_0}g=g(y_0^-)<t$; for $y\ge y_0$,
+  \item The number $t$ is not a value of $g$: for $y<y_0$, $g(y)\le g(y_0^-)<t$,
+        because $g(y_0^-)$ is the supremum of these values; for $y\ge y_0$,
         $g(y)\ge g(y_0)>t$.
   \item The number $t$ lies in $I$: pick any $y_1<y_0$ in $J$; then
         $g(y_1)\le g(y_0^-)<t<g(y_0)$, so $t$ lies between the two points
@@ -1237,42 +1564,45 @@ $g(y_0^-)<t<g(y_0)$.
 But $I=g(J)$, so every point of $I$ is a value of $g$: a contradiction. Hence
 $g(y_0^-)=g(y_0)$.
 
-Now let $y_0\in J$ not be the right endpoint of $J$. By
-\cref{continuity:prop:monotone-limits}, $g(y_0)\le g(y_0^+)$. Suppose
-$g(y_0)<t<g(y_0^+)$ for some $t$. For $y\le y_0$, $g(y)\le g(y_0)<t$; for
-$y>y_0$, $g(y)\ge g(y_0^+)>t$; so $t$ is not a value of $g$. But for any
-$y_1>y_0$ in $J$, $g(y_0)<t<g(y_0^+)\le g(y_1)$, so $t\in I=g(J)$: a
-contradiction. Hence $g(y_0^+)=g(y_0)$.
+\emph{Step 3: $g$ has no jump on the right of a point.} Let $y_0\in J$ not be
+the right endpoint of $J$. By \cref{continuity:prop:monotone-limits}, $g(y_0^+)$
+exists and $g(y_0)\le g(y_0^+)$. Suppose $g(y_0)<g(y_0^+)$, and choose $t$ with
+$g(y_0)<t<g(y_0^+)$.
+\begin{itemize}
+  \item The number $t$ is not a value of $g$: for $y\le y_0$,
+        $g(y)\le g(y_0)<t$; for $y>y_0$, $g(y)\ge g(y_0^+)>t$, because
+        $g(y_0^+)$ is the infimum of these values.
+  \item The number $t$ lies in $I$: pick any $y_1>y_0$ in $J$; then
+        $g(y_0)<t<g(y_0^+)\le g(y_1)$, so $t$ lies between two points of the
+        interval $I$.
+\end{itemize}
+This is again a contradiction. Hence $g(y_0^+)=g(y_0)$.
 
-Therefore, by
-\cref{continuity:prop:monotone-limits}, $g$ is continuous at $y_0$; this
-covers interior points and endpoints of $J$ alike.
+Therefore, by \cref{continuity:prop:monotone-limits}(iii), $g$ is continuous at
+every point $y_0$ of $J$, whether $y_0$ is an interior point or an endpoint.
 
-\emph{Step 3: decreasing $f$.} Then $-f$ is continuous and strictly
-increasing on $I$, with image $-J=\{-y:y\in J\}$, an interval. By
-Steps~1--2, $(-f)^{-1}\colon-J\to I$ is continuous and strictly increasing.
+\emph{Step 4: decreasing $f$.} Let $f$ be continuous and strictly decreasing on
+$I$. Then $-f$ is continuous and strictly increasing on $I$, with image
+$-J=\{-y:y\in J\}$, an interval; so $J$ is an interval too. By Steps~1--3,
+$(-f)^{-1}\colon-J\to I$ is continuous and strictly increasing.
+
 For $y\in J$, the point $x=(-f)^{-1}(-y)$ satisfies $-f(x)=-y$, that is,
-$f(x)=y$; so $f^{-1}(y)=(-f)^{-1}(-y)$. Thus $f^{-1}$ is the composition of
-$y\mapsto-y$ with $(-f)^{-1}$: it is continuous
-(\cref{continuity:prop:operations}), and strictly decreasing, since
+$f(x)=y$; so
+\[
+  f^{-1}(y)=(-f)^{-1}(-y).
+\]
+Thus $f^{-1}$ is the composition of $y\mapsto-y$ with $(-f)^{-1}$: it is
+continuous (\cref{continuity:prop:operations}), and strictly decreasing, since
 $y<y'$ gives $-y>-y'$ and then $(-f)^{-1}(-y)>(-f)^{-1}(-y')$.
 \end{proof}
 
-\begin{pitfall}[The domain must be an interval]
-\pagelabel{continuity:box:inverse-domain}%
-Let $A=[0,1)\cup[2,3]$ and
-\[
-  f(x)=x\ \text{ for }0\le x<1,\qquad f(x)=x-1\ \text{ for }2\le x\le3
-\]
-(\cref{continuity:fig:inverse-jump}). Then $f$ is continuous and strictly
-increasing on $A$, and it is a bijection from $A$ onto the interval $[0,2]$.
-Its inverse is $g(y)=y$ for $0\le y<1$ and $g(y)=y+1$ for $1\le y\le2$, which
-is not continuous at $1$: $g(1-\frac1n)=1-\frac1n\to1$, whereas $g(1)=2$. In
-Step~2 the argument breaks down because the image $g([0,2])=A$ is not an
-interval: the values between $1$ and $2$ may be skipped.
-\end{pitfall}
+\needspace{20\baselineskip}
+The hypothesis that $f$ is defined on an \emph{interval} cannot be dropped.
+\Cref{continuity:fig:inverse-jump} shows a continuous, strictly increasing
+function whose inverse has a jump; the computation follows in the pitfall
+below.
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \noindent
 \begin{tikzpicture}[scale=1.25]
   \draw[->] (-0.2,0) -- (3.5,0) node[below] {$x$};
@@ -1309,6 +1639,22 @@ values near $1$ to the value $2$ at $y=1$.}
 \label{continuity:fig:inverse-jump}
 \end{figure}
 
+\begin{pitfall}[The domain must be an interval]
+\pagelabel{continuity:box:inverse-domain}%
+Let $A=[0,1)\cup[2,3]$ and
+\[
+  f(x)=x\ \text{ for }0\le x<1,\qquad f(x)=x-1\ \text{ for }2\le x\le3
+\]
+(\cref{continuity:fig:inverse-jump}). Then $f$ is continuous and strictly
+increasing on $A$, and it is a bijection from $A$ onto the interval $[0,2]$.
+Its inverse is $g(y)=y$ for $0\le y<1$ and $g(y)=y+1$ for $1\le y\le2$, which
+is not continuous at $1$: $g(1-\frac1n)=1-\frac1n\to1$, whereas $g(1)=2$.
+
+In the proof of \cref{continuity:thm:inverse}, Step~2 breaks down because the
+image $g([0,2])=A$ is not an interval: the values between $1$ and $2$ may be
+skipped.
+\end{pitfall}
+
 \begin{example}[Roots are continuous]
 \label{continuity:ex:roots-continuous}
 For $n\in\N$, the function $x\mapsto x^n$ is continuous and strictly increasing
@@ -1327,6 +1673,11 @@ Thomae's function is continuous exactly at the irrationals. Is there a
 function continuous exactly at the rationals? The answer, no, comes from
 measuring the size of a discontinuity.
 
+How spread out are the values of $f$ near a point $c$? On a small interval
+around $c$ we take the largest difference between two values of $f$ (a
+supremum); then we let the interval shrink. The number that is left in the end
+measures the discontinuity at $c$.
+
 \begin{definition}[Oscillation]
 \label{continuity:def:oscillation}
 For $f\colon A\to\R$ and $c\in A$, the \emph{oscillation} of $f$ at $c$ is
@@ -1337,28 +1688,37 @@ For $f\colon A\to\R$ and $c\in A$, the \emph{oscillation} of $f$ at $c$ is
 \end{definition}
 
 Write $\omega(\delta)=\sup\{\abs{f(x)-f(y)}:x,y\in\ball c\delta\cap A\}$ for
-the supremum in the definition: it measures how much the values of $f$ are
-spread out on $\ball c\delta\cap A$. If $f$ is bounded on this set, with
-supremum $M_\delta$ and infimum $m_\delta$ there, then
+the supremum in the definition. When $\delta$ decreases, the set
+$\ball c\delta\cap A$ shrinks, so $\omega(\delta)$ decreases (or stays the
+same); $\osc_f(c)$ is the infimum of these numbers. The next lemma computes
+$\omega(\delta)$ from the supremum and the infimum of the values.
+
+\begin{lemma}[Spread of the values of a function]
+\label{continuity:lem:spread}
+Let $B$ be a non-empty set and $f\colon B\to\R$ a bounded function, with
+$M=\sup_{x\in B}f(x)$ and $m=\inf_{x\in B}f(x)$. Then
 \[
-  \omega(\delta)=M_\delta-m_\delta .
+  \sup\{\abs{f(x)-f(y)}:x,y\in B\}=M-m .
 \]
-Indeed $\abs{f(x)-f(y)}\le M_\delta-m_\delta$ for all $x,y$ in the set; and
-for $\eta>0$ there are $x,y$ in the set with $f(x)>M_\delta-\eta$ and
-$f(y)<m_\delta+\eta$, so $\abs{f(x)-f(y)}>M_\delta-m_\delta-2\eta$. When
-$\delta$ decreases, the set $\ball c\delta\cap A$ shrinks, so
-$\omega(\delta)$ decreases (or stays the same); $\osc_f(c)$ is the infimum
-of these numbers (\cref{continuity:fig:oscillation}).
+\end{lemma}
 
-For the sign function at $c=0$: every $\ball0\delta$ contains positive and
-negative numbers, so $M_\delta=1$, $m_\delta=-1$ and $\omega(\delta)=2$ for
-every $\delta$; hence $\osc_{\sgn}(0)=2$, the size of the jump. For
-Dirichlet's function $D$: every $\ball c\delta$ contains rationals and
-irrationals, so $\omega(\delta)=1-0=1$ and $\osc_D(c)=1$ at every $c$. For
-$f(x)=x$: $\omega(\delta)=(c+\delta)-(c-\delta)=2\delta$, and
-$\osc_f(c)=\inf_{\delta>0}2\delta=0$.
+\begin{proof}
+\emph{$M-m$ is an upper bound.} For $x,y\in B$ we have $f(x)\le M$ and
+$f(y)\ge m$, so $f(x)-f(y)\le M-m$. Exchanging $x$ and $y$, we get
+$f(y)-f(x)\le M-m$. Hence $\abs{f(x)-f(y)}\le M-m$.
 
-\begin{figure}[ht]
+\emph{It is the least one.} Let $\eta>0$. There are $x,y\in B$ with
+$f(x)>M-\eta$ and $f(y)<m+\eta$, so
+$\abs{f(x)-f(y)}\ge f(x)-f(y)>M-m-2\eta$. As $\eta>0$ was arbitrary, no number
+smaller than $M-m$ is an upper bound.
+\end{proof}
+
+\needspace{23\baselineskip}
+So, if $f$ is bounded on $\ball c\delta\cap A$, with supremum $M_\delta$ and
+infimum $m_\delta$ there, then $\omega(\delta)=M_\delta-m_\delta$
+(\cref{continuity:fig:oscillation}).
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.15]
   \draw[->] (-0.3,0) -- (8.6,0) node[below] {$x$};
@@ -1388,6 +1748,22 @@ $\delta\to0$ the strip narrows and $\omega(\delta)$ decreases to the height
 of the jump, which is $\osc_f(c)$.}
 \label{continuity:fig:oscillation}
 \end{figure}
+
+\begin{example}[Oscillations]
+\label{continuity:ex:oscillation}
+(i) The sign function at $c=0$: every $\ball0\delta$ contains positive and
+negative numbers, so $M_\delta=1$, $m_\delta=-1$ and $\omega(\delta)=2$ for
+every $\delta$. Hence $\osc_{\sgn}(0)=2$, the size of the jump.
+
+(ii) Dirichlet's function $D$ at any $c$: every $\ball c\delta$ contains
+rationals and irrationals, so $\omega(\delta)=1-0=1$ for every $\delta$. Hence
+$\osc_D(c)=1$.
+
+(iii) The function $f(x)=x$ at any $c$: the values on $\ball c\delta$ fill the
+interval $(c-\delta,c+\delta)$, so
+$\omega(\delta)=(c+\delta)-(c-\delta)=2\delta$. Hence
+$\osc_f(c)=\inf_{\delta>0}2\delta=0$.
+\end{example}
 
 \begin{proposition}[Oscillation detects continuity]
 \label{continuity:prop:oscillation}
@@ -1432,6 +1808,33 @@ the supremum over the whole set, hence
 which contradicts $c_n\in D_\alpha$. So $\osc_f(c)\ge\alpha$, that is,
 $c\in D_\alpha$.
 \end{proof}
+
+\begin{example}[The oscillation of Thomae's function]
+\label{continuity:ex:thomae-oscillation}
+For Thomae's function $t$ (\cref{continuity:ex:thomae}), $\osc_t(c)=t(c)$ at
+every $c\in\R$.
+
+\emph{At least $t(c)$.} Every $\ball c\delta$ contains an irrational number $y$,
+and $\abs{t(c)-t(y)}=t(c)$. So $\omega(\delta)\ge t(c)$ for every $\delta$.
+
+\emph{At most $t(c)$.} Let $\eps>0$. As in Step~1 of
+\cref{continuity:ex:thomae}, only finitely many points $x\in(c-1,c+1)$ have
+$t(x)\ge\eps$. So there is $\delta>0$ with $t(x)<\eps$ for all $x\in\ball
+c\delta$, $x\ne c$. The values of $t$ on $\ball c\delta$ lie between $0$ and the
+larger of $t(c)$ and $\eps$; hence
+$\osc_t(c)\le\omega(\delta)\le\max(t(c),\eps)$. This holds for every $\eps>0$,
+so $\osc_t(c)\le t(c)$.
+
+The set $D_\alpha$ for $\alpha=\frac12$ consists of the rationals with
+denominator $1$ or $2$:
+\[
+  D_{1/2}=\{\dots,-1,-\tfrac12,0,\tfrac12,1,\tfrac32,\dots\}.
+\]
+It is closed, as \cref{continuity:prop:oscillation} says. The union of the sets
+$D_{1/n}$, $n\in\N$, is $\Q$, the set of all discontinuities of $t$, which is
+not closed. The next proof writes the set of discontinuities of any function as
+such a union.
+\end{example}
 
 \begin{theorem}[No function is continuous exactly at the rationals]
 \label{continuity:thm:discontinuity-set}
@@ -1508,14 +1911,17 @@ Ross, Sections~17--20; Zorich, Sections~3.2 and~4.1--4.2.
 \label{continuity:exr:eps-delta}
 Prove from the definition: (a) $\lim_{x\to2}(3x^2-x)=10$;
 (b) $\lim_{x\to1}\frac1x=1$; (c) $\lim_{x\to4}\sqrt x=2$;
-(d) $\lim_{x\to0^+}\frac1x=\infty$.
+(d) $\lim_{x\to0^+}\frac1x=\infty$. \hint{in (a), (b) and (c) write the
+difference as $\abs{x-c}$ times another factor, and bound this factor after a
+first restriction on $x$, as in \cref{continuity:ex:square}.}
 \end{exercise}
 
 \begin{exercise}[Squeezing]
 \label{continuity:exr:squeeze}
 (a) State and prove a squeeze theorem for functional limits.
 (b) Show that $f(x)=xD(x)$, with $D$ Dirichlet's function, is continuous at
-$0$ and at no other point.
+$0$ and at no other point. \hint{for (a) use sequences and
+\cref{sequences:thm:squeeze}; for (b), $-\abs x\le xD(x)\le\abs x$.}
 \end{exercise}
 
 \begin{exercise}[Maxima and minima of functions]
@@ -1538,6 +1944,8 @@ density.}
 Decide, with proof: (a) $\sqrt x$ on $[0,\infty)$; (b) $x^3$ on $\R$; (c)
 $\frac1x$ on
 $[1,\infty)$; (d) $\frac1{1+x^2}$ on $\R$; (e) $x^2$ on $[0,10]$.
+\hint{for (a) show $\sqrt x\le\sqrt y+\sqrt{x-y}$ for $x\ge y\ge0$; for (b) use
+\cref{continuity:prop:not-uniform}.}
 \end{exercise}
 
 \begin{exercise}[Cauchy sequences and extensions]
@@ -1545,7 +1953,9 @@ $[1,\infty)$; (d) $\frac1{1+x^2}$ on $\R$; (e) $x^2$ on $[0,10]$.
 (a) Show that a uniformly continuous function maps Cauchy sequences to
 Cauchy sequences, and that this fails for $\frac1x$ on $(0,1)$.
 (b) Let $f$ be uniformly continuous on $(a,b)$. Show that $f$ extends to a
-continuous function on $[a,b]$.
+continuous function on $[a,b]$. \hint{by (a), $(f(x_n))$ converges for every
+sequence $x_n\to a$ in $(a,b)$; to compare two such sequences, interleave them:
+$x_1,y_1,x_2,y_2,\dots$}
 \end{exercise}
 
 \begin{exercise}[Lipschitz compositions]
@@ -1566,8 +1976,9 @@ theorem to $g(x)=f(x+\frac12)-f(x)$.}
 \begin{exercise}[No two-to-one functions]
 \label{continuity:exr:two-to-one}
 Show that there is no continuous $f\colon\R\to\R$ taking every real value
-exactly
-twice.
+exactly twice. \hint{let $f(x_1)=f(x_2)=y_0$ with $x_1<x_2$. Then $f$ has an
+extreme value $M\ne y_0$ on $[x_1,x_2]$; count how often a value between $y_0$
+and $M$, close to $M$, is taken.}
 \end{exercise}
 
 \begin{exercise}[Periodic functions]
@@ -1575,7 +1986,7 @@ twice.
 Let $f\colon\R\to\R$ be continuous and periodic ($f(x+p)=f(x)$ for some $p>0$
 and all
 $x$). Show that $f$ is bounded, attains its maximum and minimum, and is
-uniformly continuous.
+uniformly continuous. \hint{use the compact intervals $[0,p]$ and $[0,2p]$.}
 \end{exercise}
 
 \begin{exercise}[Prescribed jumps]
@@ -1584,7 +1995,9 @@ Let $\{c_1,c_2,\dots\}$ be a countable set of reals. Show that
 $f(x)=\sum_{n: c_n<x}2^{-n}$ defines an increasing function that is
 discontinuous
 exactly at the points $c_n$. Taking an enumeration of $\Q$ gives an increasing
-function discontinuous exactly at the rationals.
+function discontinuous exactly at the rationals. \hint{for the continuity at a
+point $x\notin\{c_1,c_2,\dots\}$, choose $N$ with $\sum_{n>N}2^{-n}<\eps$ and an
+interval around $x$ that contains none of $c_1,\dots,c_N$.}
 \end{exercise}
 
 \begin{exercise}[Continuity and open sets]
@@ -1592,4 +2005,5 @@ function discontinuous exactly at the rationals.
 Show that $f\colon\R\to\R$ is continuous if and only if $f^{-1}(O)$ is open for
 every
 open set $O$. Is the image of an open set under a continuous function open?
+\hint{to prove continuity at $c$, take $O=\ball{f(c)}\eps$.}
 \end{exercise}
