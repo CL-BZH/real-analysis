@@ -1,243 +1,403 @@
 % Essentials of Chapter 12: Fourier Series
 \esschapter{ch:fourier}{Fourier Series}{The functions $1,\cos nx,\sin nx$ are
-orthogonal on $[-\pi,\pi]$; the Fourier coefficients of $f$ are the
-coefficients of its orthogonal projections, so $S_Nf$ is the best
-approximation of degree $N$ in the mean square sense, and Bessel's
-inequality follows. The partial sums are $S_Nf=f*D_N$ with the Dirichlet
-kernel; with Riemann--Lebesgue they converge to the average of the
-one-sided limits wherever $f$ has one-sided Lipschitz bounds. Ces\`aro
-means use the non-negative Fej\'er kernel and converge uniformly for every
-continuous periodic $f$; Parseval's identity follows, first for continuous
-$f$, then for every integrable $f$, which is a limit of continuous
-functions in the mean square norm.}
+orthogonal for the integral over a period; the Fourier coefficients of $f$ are
+its components on them, and the partial sum $S_Nf$ is the best mean square
+approximation. At a point where $f$ is Lipschitz on each side, $S_Nf$ converges
+to the mean of the two one-sided limits. For a continuous $f$ the averages of
+the partial sums converge uniformly. Parseval's identity gives the integral of
+$f^2$ from the coefficients.}
 
-\esssection{Coefficients and best approximation}
+\esssection{Fourier coefficients}
 
-\begin{essthm}[3]{Orthogonality}{fourier:prop:orthogonality}
-For integers $m,n\ge0$: $\int_{-\pi}^\pi\cos mx\cos nx\dd
-x=\int_{-\pi}^\pi\sin mx\sin nx\dd x=0$ for $m\ne n$, $\int_{-\pi}^\pi\cos
-mx\sin nx\dd x=0$, and $\int_{-\pi}^\pi\cos^2 nx\dd
-x=\int_{-\pi}^\pi\sin^2nx\dd x=\pi$ for $n\ge1$. By translation invariance
-(\bk{fourier:lem:translation}) and periodicity, the integral of a
-$2\pi$-periodic integrable function over any interval of length $2\pi$ is the
-same (\bk{fourier:prop:period}); and $\int_{-c}^ch=0$ for odd $h$, $2\int_0^ch$
-for even $h$, by reflection $t\mapsto-t$ (\bk{fourier:cor:parity}).
+\begin{essthm}[1]{Integrals of periodic, odd and even
+functions}{fourier:prop:period}
+Let $f\colon\R\to\R$ be $2\pi$-periodic and Riemann integrable on $[-\pi,\pi]$.
+Its integral is the same over every interval of length $2\pi$:
+\[
+  \int_c^{c+2\pi}f=\int_{-\pi}^\pi f\qquad\text{for every }c\in\R .
+\]
+
+\emph{Parity} (\bk{fourier:cor:parity}). Let $c>0$ and let $h$ be Riemann
+integrable on $[-c,c]$. If $h$ is odd, $\int_{-c}^ch=0$; if $h$ is even,
+$\int_{-c}^ch=2\int_0^ch$.
+\end{essthm}
+
+\begin{essthm}[2]{Orthogonality}{fourier:prop:orthogonality}
+For integers $m,n\ge0$,
+\begin{gather*}
+  \int_{-\pi}^\pi\cos mx\cos nx\dd x=\int_{-\pi}^\pi\sin mx\sin nx\dd x=0
+  \quad(m\ne n),\qquad\int_{-\pi}^\pi\cos mx\sin nx\dd x=0 ,\\
+  \int_{-\pi}^\pi\cos^2nx\dd x=\int_{-\pi}^\pi\sin^2nx\dd x=\pi\quad(n\ge1) .
+\end{gather*}
+
+The proof writes each product as a sum, for example
+$\cos mx\cos nx=\frac12\bigl(\cos(m-n)x+\cos(m+n)x\bigr)$.
 \end{essthm}
 
 \begin{essdef}[3]{Fourier series}{fourier:def:series}
-For $f\colon\R\to\R$ $2\pi$-periodic and Riemann integrable on $[-\pi,\pi]$,
-the Fourier coefficients are $a_n=\frac1\pi\int_{-\pi}^\pi f(x)\cos nx\dd x$
-($n\ge0$), $b_n=\frac1\pi\int_{-\pi}^\pi f(x)\sin nx\dd x$ ($n\ge1$); the
-Fourier series is $\frac{a_0}2+\sum_{n\ge1}(a_n\cos nx+b_n\sin nx)$, with
-partial sums $S_Nf(x)=\frac{a_0}2+\sum_{n=1}^N(a_n\cos nx+b_n\sin nx)$. An
-even $f$ has $b_n=0$, an odd one $a_n=0$ (\bk{fourier:cor:even-odd}); we
-write $f\sim\frac{a_0}2+\sum_{n\ge1}(a_n\cos nx+b_n\sin nx)$, with no claim of
-convergence. The
-formulas are forced: for a trigonometric polynomial
-$T=\frac{c_0}2+\sum_{n=1}^N(c_n\cos nx+d_n\sin nx)$, orthogonality gives back
-$c_n$ and $d_n$ as its coefficients (\bk{fourier:prop:trig-coefficients}).
+Let $f\colon\R\to\R$ be $2\pi$-periodic and Riemann integrable on $[-\pi,\pi]$.
+Its \emph{Fourier coefficients} are
+\[
+  a_n=\frac1\pi\int_{-\pi}^\pi f(x)\cos nx\dd x\quad(n\ge0),\qquad
+  b_n=\frac1\pi\int_{-\pi}^\pi f(x)\sin nx\dd x\quad(n\ge1) .
+\]
+Its \emph{Fourier series} is $\frac{a_0}2+\sum_{n\ge1}(a_n\cos nx+b_n\sin nx)$,
+with the partial sums
+\[
+  S_Nf(x)=\frac{a_0}2+\sum_{n=1}^N(a_n\cos nx+b_n\sin nx)\qquad(N\ge0) .
+\]
+One writes $f\sim\frac{a_0}2+\sum_{n\ge1}(a_n\cos nx+b_n\sin nx)$: here the sign
+$\sim$ makes no claim of convergence.
+
+If $f$ is even, all $b_n=0$; if $f$ is odd, all $a_n=0$
+(\bk{fourier:cor:even-odd}).
+
+A \emph{trigonometric polynomial} $\frac{c_0}2+\sum_{n=1}^N(c_n\cos nx+d_n\sin
+nx)$ has the Fourier coefficients $c_n$ and $d_n$: it is its own Fourier series
+(\bk{fourier:prop:trig-coefficients}).
 \end{essdef}
 
-\begin{essex}[3]{The sawtooth}{fourier:ex:sawtooth}
-For $f(x)=x$ on $(-\pi,\pi]$, extended $2\pi$-periodically, the Fourier
-coefficients (\bk{fourier:def:series}) are $a_n=0$ and $b_n=
-\frac{2(-1)^{n+1}}n$, so $x\sim2(\sin
-x-\frac{\sin2x}2+\frac{\sin3x}3-\cdots)$. The partial sums tend to $x$ inside
-$(-\pi,\pi)$ and to $0$ at $\pm\pi$; near the jump they overshoot $\pi$
-by an amount that does not die out as $N$ grows ($8.6\%$ of the jump
-$2\pi$ for $N=160$, and $8.9\%$ in the limit): the Gibbs phenomenon.
+\begin{essex}[2]{The sawtooth and the Gibbs phenomenon}{fourier:ex:sawtooth}
+Let $f(x)=x$ on $(-\pi,\pi]$, extended $2\pi$-periodically. All $a_n=0$ and
+$b_n=\frac{2(-1)^{n+1}}n$, that is,
+\[
+  f\sim2\Bigl(\sin x-\frac{\sin2x}2+\frac{\sin3x}3-\cdots\Bigr) .
+\]
+
+The partial sums tend to $x$ at every point of $(-\pi,\pi)$. At $\pi$ they are
+$0$, the mean of the one-sided limits $\pi$ and $-\pi$, and not $f(\pi)=\pi$.
+
+\emph{Gibbs phenomenon} (p.~\pageref*{book-fourier:ex:gibbs}). Near the jump the
+partial sums overshoot, and the overshoot does not die out:
+$S_Nf(\pi-\frac\pi N)-\pi\to0.562\ldots$, about $8.9\%$ of the jump $2\pi$.
 \end{essex}
 
-\begin{essthm}[3]{Best approximation and Bessel's inequality}{fourier:thm:best}
-Let $f\colon\R\to\R$ be $2\pi$-periodic and Riemann integrable on
-$[-\pi,\pi]$, with Fourier coefficients $a_n,b_n$ and partial sums $S_Nf$
-(\bk{fourier:def:series}), $\norm f_2=(\int_{-\pi}^\pi f^2)^{1/2}$, and
-$T=\frac{c_0}2+\sum_{n=1}^N(c_n\cos nx+d_n\sin nx)$ a trigonometric
-polynomial of degree $\le N$. Then $\frac1\pi\norm{f-T}_2^2=\frac1\pi\norm
-f_2^2-(\frac{a_0^2}2+\sum_{n=1}^N(a_n^2+b_n^2))+(\frac{(c_0-a_0)^2}2+\sum_{n=1}^N((c_n-
-a_n)^2+(d_n-b_n)^2))$. So $S_Nf$ is the unique closest one, and
-$\frac{a_0^2}2+ \sum_{n=1}^\infty(a_n^2+b_n^2)\le\frac1\pi\int_{-\pi}^\pi f^2$
-(Bessel, \bk{fourier:cor:bessel}); in particular $a_n,b_n\to0$. In the
-language of linear algebra, $S_Nf$ is the orthogonal projection of $f$ on the
-trigonometric polynomials of degree $\le N$.
+\esssection{Mean square approximation}
+
+\begin{essthm}[2]{Best approximation}{fourier:thm:best}
+Let $f$ be $2\pi$-periodic and Riemann integrable on $[-\pi,\pi]$, with Fourier
+coefficients $a_n,b_n$ and partial sums $S_Nf$. Put
+$\norm f_2=\bigl(\int_{-\pi}^\pi f^2\bigr)^{1/2}$.
+
+Among all trigonometric polynomials $T$ of degree $\le N$, $S_Nf$ is the only
+closest one to $f$:
+\[
+  \norm{f-S_Nf}_2\le\norm{f-T}_2,\qquad\text{with equality only for }T=S_Nf ,
+\]
+and
+\[
+  \frac1\pi\norm{f-S_Nf}_2^2
+  =\frac1\pi\norm f_2^2-\Bigl(\frac{a_0^2}2+\sum_{n=1}^N(a_n^2+b_n^2)\Bigr) .
+\]
+
+In the language of linear algebra, $S_Nf$ is the orthogonal projection of $f$
+onto the trigonometric polynomials of degree $\le N$.
 \end{essthm}
 
-\Needspace{8\baselineskip}
-\begin{essproof}[2]{Expand the square and complete squares}{fourier:thm:best}
-The setting is that of \bk{fourier:thm:best}. \emph{Step 1.}
-$\norm{f-T}_2^2=\int_{-\pi}^\pi f^2-2\int_{-\pi}^\pi fT+\int_{-\pi}^\pi T^2$.
-\emph{Step 2.} The cross term is $\pi(\frac{c_0a_0}2+\sum(c_na_n+d_nb_n))$, by
-the definition of the coefficients. \emph{Step 3.} $\int_{-\pi}^\pi
-T^2=\pi(\frac{c_0^2}2+ \sum(c_n^2+d_n^2))$, by orthogonality. \emph{Step 4.}
-Complete the squares: $c_n^2-2c_na_n=(c_n-a_n)^2-a_n^2$.
+\begin{essproof}[1]{Expand the square, then complete the
+squares}{fourier:thm:best}
+Let $f$ have the Fourier coefficients $a_n,b_n$, and let
+$T(x)=\frac{c_0}2+\sum_{n=1}^N(c_n\cos nx+d_n\sin nx)$. Integrals are over
+$[-\pi,\pi]$, sums over $1\le n\le N$.
+
+\emph{Step 1.} $\int(f-T)^2=\int f^2-2\int fT+\int T^2$.
+
+\emph{Step 2.} By the definition of the coefficients,
+$\int fT=\pi\bigl(\frac{c_0a_0}2+\sum(c_na_n+d_nb_n)\bigr)$.
+
+\emph{Step 3.} By orthogonality,
+$\int T^2=\pi\bigl(\frac{c_0^2}2+\sum(c_n^2+d_n^2)\bigr)$.
+
+\emph{Step 4.} Since $c^2-2ca=(c-a)^2-a^2$,
+\[
+  \frac1\pi\int(f-T)^2=\frac1\pi\int
+    f^2-\Bigl(\frac{a_0^2}2+\sum(a_n^2+b_n^2)\Bigr)
+  +\Bigl(\frac{(c_0-a_0)^2}2+\sum\bigl((c_n-a_n)^2+(d_n-b_n)^2\bigr)\Bigr) .
+\]
+Only the last bracket depends on $T$. It is $\ge0$, and it is $0$ only for
+$T=S_Nf$.
 \end{essproof}
 
-\begin{essthm}[3]{Riemann--Lebesgue lemma}{fourier:lem:riemann-lebesgue}
-If $g$ is Riemann integrable on $[a,b]$, $a<b$, then $\int_a^bg(t)\sin(\lambda
-t)\dd t\to0$ and $\int_a^bg(t)\cos(\lambda t) \dd t\to0$ as $\lambda\to\infty$
-through real values.
+\Needspace{12\baselineskip}
+\begin{essthm}[2]{Bessel's inequality}{fourier:cor:bessel}
+Let $f$ be $2\pi$-periodic and Riemann integrable on $[-\pi,\pi]$, with Fourier
+coefficients $a_n,b_n$. The series $\sum(a_n^2+b_n^2)$ converges, and
+\[
+  \frac{a_0^2}2+\sum_{n=1}^\infty(a_n^2+b_n^2)\le\frac1\pi\int_{-\pi}^\pi f^2 .
+\]
+In particular $a_n\to0$ and $b_n\to0$. So $\sum\sin nx$, with all $b_n=1$, is
+not the Fourier series of a Riemann integrable function.
+\end{essthm}
+
+\begin{essthm}[2]{Riemann--Lebesgue lemma}{fourier:lem:riemann-lebesgue}
+Let $a<b$ and let $g$ be Riemann integrable on $[a,b]$. As $\lambda\to\infty$
+through real values,
+\[
+  \int_a^bg(t)\sin(\lambda t)\dd t\to0\qquad\text{and}\qquad
+  \int_a^bg(t)\cos(\lambda t)\dd t\to0 .
+\]
+
+\emph{Idea of the proof.} On an interval where $g$ is constant, equal to $m$,
+the integral is at most $\frac{2\abs m}\lambda$ in absolute value. So the claim
+holds for step functions, and $g$ is approximated by a step function $s\le g$
+for which $\int_a^b(g-s)$ is as small as we please.
 \end{essthm}
 
 \esssection{Pointwise convergence}
 
-\begin{essthm}[2]{Dirichlet kernel}{fourier:lem:dirichlet-kernel}
-For $f\colon\R\to\R$ $2\pi$-periodic and Riemann integrable on $[-\pi,\pi]$,
-the partial sums of the Fourier series (\bk{fourier:def:series}) are
-$S_Nf(x)=\frac1\pi\int_{-\pi}^\pi f(x+t)D_N(t)\dd t$ with
-$D_N(t)=\frac12+\sum_{n=1}^N\cos nt$, which equals
-$\frac{\sin((N+\frac12)t)}{2\sin\frac t2}$ for $t\notin2\pi\Z$; $D_N$ is even
-and $\frac1\pi\int_0^\pi D_N=\frac12$.
+\begin{essthm}[1]{Dirichlet kernel}{fourier:lem:dirichlet-kernel}
+Let $f$ be $2\pi$-periodic and Riemann integrable on $[-\pi,\pi]$, with the
+partial sums $S_Nf$ of its Fourier series. For every $x\in\R$ and $N\ge0$,
+\[
+  S_Nf(x)=\frac1\pi\int_{-\pi}^\pi f(x+t)D_N(t)\dd t,\qquad
+  D_N(t)=\frac12+\sum_{n=1}^N\cos nt .
+\]
+
+For $t\notin2\pi\Z$,
+\[
+  D_N(t)=\frac{\sin\bigl((N+\frac12)t\bigr)}{2\sin\frac t2} .
+\]
+The function $D_N$ is even, and $\frac1\pi\int_0^\pi D_N=\frac12$.
 \end{essthm}
 
 \begin{essthm}[3]{Dirichlet's theorem}{fourier:thm:dirichlet}
-Let $f\colon\R\to\R$ be $2\pi$-periodic and Riemann integrable on
-$[-\pi,\pi]$, with Fourier partial sums $S_Nf$ (\bk{fourier:def:series}). If
-at a point $x$ the one-sided limits $f(x^\pm)$ exist and there are
-$K,\delta>0$ with $\abs{f(x\pm t)-f(x^\pm)}\le Kt$ for $0<t\le\delta$, then
-$S_Nf(x)\to\frac{f(x^+)+f(x^-)}2$. In particular $S_Nf(x)\to f(x)$ if $f$ is
-differentiable at $x$ or Lipschitz near $x$.
+Let $f$ be $2\pi$-periodic and Riemann integrable on $[-\pi,\pi]$, with the
+partial sums $S_Nf$ of its Fourier series. Suppose that at the point $x$ the
+one-sided limits $f(x^+)$ and $f(x^-)$ exist, and that there are $K,\delta>0$
+with
+\[
+  \abs{f(x+t)-f(x^+)}\le Kt\quad\text{and}\quad\abs{f(x-t)-f(x^-)}\le Kt\qquad
+  \text{for }0<t\le\delta .
+\]
+Then
+\[
+  S_Nf(x)\longrightarrow\frac{f(x^+)+f(x^-)}2 .
+\]
+
+In particular $S_Nf(x)\to f(x)$ if $f$ is differentiable at $x$, or Lipschitz
+near $x$.
 \end{essthm}
 
-\begin{essproof}[2]{Subtract the target, then Riemann--Lebesgue}{fourier:thm:dirichlet}
-The setting is that of \bk{fourier:thm:dirichlet}. \emph{Step 1.}
-$S_Nf(x)-\frac{f(x^+)+f(x^-)}2=\frac1\pi\int_0^\pi(f(x+t)-f(x^+))D_N(t)\dd t
-+\frac1\pi\int_0^\pi(f(x-t)-f(x^-))D_N(t)\dd t$. \emph{Step 2.} The first is
-$\frac1\pi\int_0^\pi g(t)\sin((N+\frac12)t)\dd t$ with
-$g(t)=\frac{f(x+t)-f(x^+)}{2\sin(t/2)}$. For $t\le\delta$, $\abs g\le\frac{\pi
-K}2$ since $\sin\frac t2\ge\frac t\pi$; for $t\ge\delta$, $\sin\frac t2\ge
-\sin\frac\delta2$. So $g$ is bounded, and continuous wherever $f(x+\cdot)$ is
-(except possibly at $0$), hence integrable by Lebesgue's criterion. \emph{Step
-3.} Riemann--Lebesgue makes the integral tend to $0$; the second is the same.
+\begin{essproof}[1]{Subtract the limit, then
+Riemann--Lebesgue}{fourier:thm:dirichlet}
+Let $f$ be $2\pi$-periodic and Riemann integrable on $[-\pi,\pi]$, with
+$\abs{f(x+t)-f(x^+)}\le Kt$ and $\abs{f(x-t)-f(x^-)}\le Kt$ for $0<t\le\delta$,
+where $\delta\le\pi$. Let $D_N$ be the Dirichlet kernel.
+
+\emph{Step 1.} As $D_N$ is even and $\frac1\pi\int_0^\pi D_N=\frac12$,
+\begin{align*}
+  S_Nf(x)-\frac{f(x^+)+f(x^-)}2
+  ={}&\frac1\pi\int_0^\pi\bigl(f(x+t)-f(x^+)\bigr)D_N(t)\dd t\\
+  &+\frac1\pi\int_0^\pi\bigl(f(x-t)-f(x^-)\bigr)D_N(t)\dd t .
+\end{align*}
+
+\emph{Step 2.} The first integral is $\int_0^\pi
+g(t)\sin\bigl((N+\frac12)t\bigr)\dd t$ with
+$g(t)=\frac{f(x+t)-f(x^+)}{2\sin(t/2)}$, a function that does not depend on $N$.
+
+\emph{Step 3: $g$ is bounded.} By Jordan's inequality
+(\bk{elementary:prop:jordan}), $\sin\frac t2\ge\frac t\pi$ on $[0,\pi]$; so
+$\abs{g(t)}\le\frac{\pi K}2$ for $0<t\le\delta$. For $\delta\le t\le\pi$,
+$\sin\frac t2\ge\sin\frac\delta2>0$.
+
+\emph{Step 4: $g$ is integrable.} It is bounded, and for $t>0$ continuous
+wherever $t\mapsto f(x+t)$ is; so Lebesgue's criterion applies.
+
+\emph{Step 5.} By the Riemann--Lebesgue lemma the first integral tends to $0$.
+The second one is treated with $f(x-t)$ and $f(x^-)$ in place of $f(x+t)$ and
+$f(x^+)$.
 \end{essproof}
 
-\begin{essex}[3]{$\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$}{fourier:ex:basel}
-For $f(x)=\abs x$ on $[-\pi,\pi]$, extended $2\pi$-periodically, the Fourier
-coefficients (\bk{fourier:def:series}) are $b_n=0$, $a_0=\pi$,
-$a_n=-\frac4{\pi n^2}$ for odd $n$ and $0$ for even $n\ge2$. Dirichlet's
-theorem (\bk{fourier:thm:dirichlet}) at $x=0$ gives
-$\sum_{k=0}^\infty\frac1{(2k+1)^2}=\frac{\pi^2}8$, and then
-$\sum_{n=1}^\infty\frac1{n^2}=\frac43\cdot\frac{\pi^2}8=\frac{\pi^2}6$.
+\begin{essex}[2]{$\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$}{fourier:ex:basel}
+Let $f(x)=\abs x$ on $[-\pi,\pi]$, extended $2\pi$-periodically. Then $b_n=0$,
+$a_0=\pi$, and $a_n=-\frac4{\pi n^2}$ for odd $n$, $a_n=0$ for even $n\ge2$.
+
+This function is Lipschitz, so its Fourier series converges to $f(x)$ at every
+$x$:
+\[
+  \abs x=\frac\pi2-\frac4\pi\Bigl(\cos
+    x+\frac{\cos3x}9+\frac{\cos5x}{25}+\cdots\Bigr)
+  \qquad(\abs x\le\pi) .
+\]
+
+At $x=0$ this gives $\sum_{k=0}^\infty\frac1{(2k+1)^2}=\frac{\pi^2}8$. The sum
+$Z$ of all the $\frac1{n^2}$ satisfies $Z=\frac Z4+\frac{\pi^2}8$ (even and odd
+$n$); so $Z=\frac43\cdot\frac{\pi^2}8=\frac{\pi^2}6$.
 \end{essex}
 
 \begin{esspitfall}
-Continuity alone does not give pointwise convergence: there are continuous
-$2\pi$-periodic functions whose Fourier series diverge at some points (first
-shown by du Bois-Reymond, in the 1870s; the book does not construct one, see
-Stein \& Shakarchi, \emph{Fourier Analysis}, Chapter~3, Section~2.2). The reason
-is the size of the Dirichlet kernel: $\int_{-\pi}^\pi\abs{D_N}\ge c\log N$
+\emph{Continuity alone does not give pointwise convergence.} There are
+continuous $2\pi$-periodic functions whose Fourier series diverge at some points
+(du Bois-Reymond, in the 1870s; quoted in the book without proof). The reason is
+the size of the Dirichlet kernel: $\int_{-\pi}^\pi\abs{D_N}\to\infty$
 (\exr{fourier:exr:lebesgue-constants}).
+
+\emph{At a jump the series does not see the value of $f$.} Under the hypotheses
+of Dirichlet's theorem, it converges to the middle of the jump, whatever $f(x)$
+is.
 \end{esspitfall}
 
-\Needspace{14\baselineskip}
-\esssection{Ces\`aro means and Parseval}
+\Needspace{19\baselineskip}
+\esssection{Fej\'er's theorem and Parseval's identity}
 
-\begin{essdef}[2]{Ces\`aro means and Fej\'er kernel}{fourier:def:fejer}
-For $f\colon\R\to\R$ $2\pi$-periodic and Riemann integrable on $[-\pi,\pi]$,
-with Fourier partial sums $S_kf$ (\bk{fourier:def:series}) and Dirichlet
-kernels $D_k$ (\bk{fourier:lem:dirichlet-kernel}), the Ces\`aro means are
-$\sigma_Nf=\frac1{N+1}\sum_{k=0}^NS_kf$. Then
-$\sigma_Nf(x)=\frac1\pi\int_{-\pi}^\pi f(x+t)F_N(t) \dd t$ with
-$F_N=\frac1{N+1}\sum_{k=0}^ND_k$, equal to $\frac{\sin^2(\frac{N+1}2t)}{2(N+1)
-\sin^2\frac t2}$ for $t\notin2\pi\Z$; $F_N\ge0$, $\frac1\pi\int_{-\pi}^\pi
-F_N=1$, and $F_N(t)\le\frac1{2(N+ 1)\sin^2(\delta/2)}$ for $0<\delta\le\abs
-t\le\pi$ (\bk{fourier:lem:fejer-kernel}).
+\begin{essdef}[1]{Ces\`aro means and Fej\'er kernel}{fourier:def:fejer}
+Let $f$ be $2\pi$-periodic and Riemann integrable on $[-\pi,\pi]$, with the
+partial sums $S_Nf$ of its Fourier series. Its \emph{Ces\`aro means} are the
+averages
+\[
+  \sigma_Nf=\frac{S_0f+S_1f+\dots+S_Nf}{N+1} .
+\]
+
+\emph{Kernel} (\bk{fourier:lem:fejer-kernel}).
+$\sigma_Nf(x)=\frac1\pi\int_{-\pi}^\pi f(x+t)F_N(t)\dd t$, where, for
+$t\notin2\pi\Z$,
+\[
+  F_N(t)=\frac{\sin^2\bigl(\frac{N+1}2t\bigr)}{2(N+1)\sin^2\frac t2} .
+\]
+Moreover $F_N\ge0$, $\frac1\pi\int_{-\pi}^\pi F_N=1$, and
+$F_N(t)\le\frac1{2(N+1)\sin^2(\delta/2)}$ for $0<\delta\le\abs t\le\pi$: the
+weight $F_N$ concentrates near $0$.
 \end{essdef}
 
-\begin{essthm}[3]{Fej\'er's theorem}{fourier:thm:fejer}
-If $f\colon\R\to\R$ is continuous and $2\pi$-periodic, then the Ces\`aro
-means $\sigma_Nf$ of its Fourier series (\bk{fourier:def:fejer}) converge
-to $f$ uniformly on $\R$.
+\begin{essthm}[2]{Fej\'er's theorem}{fourier:thm:fejer}
+Let $f\colon\R\to\R$ be continuous and $2\pi$-periodic, and let $S_kf$ be the
+partial sums of its Fourier series. The averages
+$\sigma_Nf=\frac1{N+1}\sum_{k=0}^NS_kf$ converge to $f$ uniformly on $\R$.
+
+Consequently, if $S_Nf(x)$ converges at a point $x$, its limit is $f(x)$.
 \end{essthm}
 
-\begin{essproof}[2]{A non-negative kernel concentrating at $0$}{fourier:thm:fejer}
-The setting is that of \bk{fourier:thm:fejer}. \emph{Step 1.}
-$\abs{\sigma_Nf(x)-f(x)}\le\frac1\pi\int_{-\pi}^\pi\abs{f(x+t)-f(x)}F_N(t)\dd
-t$, as $F_N\ge0$ has integral $\pi$. \emph{Step 2.} $f$ is uniformly
-continuous: choose $\delta\in(0,\pi]$ with $\abs{f(x+t)-f(x)}<\frac\eps2$ for
-$\abs t<\delta$; this part is at most $\frac\eps2$. \emph{Step 3.} For
-$\delta\le\abs t\le\pi$ the integrand is at most
-$2M\cdot\frac1{2(N+1)\sin^2(\delta/2)}$, $M=\max\abs f$, so this part is at most
-$\frac1\pi\cdot2\pi\cdot\frac{M}{(N+1)\sin^2(\delta/2)}
-=\frac{2M}{(N+1)\sin^2(\delta/2)}$, which is $<\frac\eps2$ for large $N$,
-uniformly in $x$.
+\begin{essproof}[1]{A non-negative weight that concentrates at
+$0$}{fourier:thm:fejer}
+Let $f$ be continuous and $2\pi$-periodic, $\abs f\le M$ and $\eps>0$. Let $F_N$
+be the Fej\'er kernel: $F_N\ge0$ and $\frac1\pi\int_{-\pi}^\pi F_N=1$.
+
+\emph{Step 1: an average of differences.} For every $x$,
+\[
+  \abs{\sigma_Nf(x)-f(x)}\le\frac1\pi\int_{-\pi}^\pi\abs{f(x+t)-f(x)}F_N(t)\dd t
+    .
+\]
+
+\emph{Step 2: small $t$.} By uniform continuity there is $\delta\in(0,\pi]$ with
+$\abs{f(x+t)-f(x)}<\frac\eps2$ for all $x$ and all $\abs t<\delta$. This part of
+the integral contributes at most $\frac\eps2$.
+
+\emph{Step 3: the other $t$.} For $\delta\le\abs t\le\pi$,
+$\abs{f(x+t)-f(x)}\le2M$ and $F_N(t)\le\frac1{2(N+1)\sin^2(\delta/2)}$. This
+part contributes at most
+\[
+  \frac1\pi\cdot2\pi\cdot2M\cdot\frac1{2(N+1)\sin^2(\delta/2)}
+  =\frac{2M}{(N+1)\sin^2(\delta/2)} ,
+\]
+which is $<\frac\eps2$ for $N$ large, and the bound does not depend on $x$.
 \end{essproof}
 
-\begin{essthm}[3]{Density and uniqueness}{fourier:cor:uniqueness}
-Trigonometric polynomials are uniformly dense in the continuous
-$2\pi$-periodic functions, and a continuous $2\pi$-periodic function with
-all Fourier coefficients (\bk{fourier:def:series}) zero is identically zero.
+\begin{essthm}[2]{Density and uniqueness}{fourier:cor:uniqueness}
+Let $f\colon\R\to\R$ be continuous and $2\pi$-periodic. For every $\eps>0$ there
+is a trigonometric polynomial $T$ with $\sup_{x\in\R}\abs{f(x)-T(x)}<\eps$.
+
+If all the Fourier coefficients of $f$ are $0$, then $f=0$. Hence two continuous
+$2\pi$-periodic functions with the same Fourier coefficients are equal.
 \end{essthm}
 
 \begin{essthm}[3]{Parseval's identity}{fourier:thm:parseval-integrable}
-Let $f\colon\R\to\R$ be $2\pi$-periodic and Riemann integrable on
-$[-\pi,\pi]$, with Fourier coefficients $a_n,b_n$ and partial sums $S_Nf$
-(\bk{fourier:def:series}), and $\norm g_2=(\int_{-\pi}^\pi g^2)^{1/2}$.
-Then $\norm{f-S_Nf}_2\to0$ and
-$\frac{a_0^2}2+\sum_{n=1}^\infty(a_n^2+b_n^2)=\frac1\pi\int_{-\pi}^\pi f^2$.
-The continuous case comes first (\bk{fourier:thm:parseval}; there $S_Nf$ is
-closer than the Ces\`aro mean $\sigma_Nf$, which converges uniformly). The
-general case approximates $f$: for every $\eps>0$ there is a continuous
-$2\pi$-periodic $g$ with $\norm{f-g}_2<\eps$
-(\bk{fourier:lem:mean-square-density}; replace $f$ by a step function, then
-join the steps by short straight segments), and
-$\norm{f-S_Nf}_2\le\norm{f-S_Ng}_2$ because $S_Nf$ is the closest
-trigonometric polynomial of degree $\le N$ to $f$. The general case covers
-functions with jumps: for the sawtooth (\bk{fourier:ex:sawtooth}), which is not
-continuous, it gives $\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$.
+Let $f\colon\R\to\R$ be $2\pi$-periodic and Riemann integrable on $[-\pi,\pi]$,
+with Fourier coefficients $a_n,b_n$ and partial sums $S_Nf$. Then
+$\int_{-\pi}^\pi(f-S_Nf)^2\to0$ and
+\[
+  \frac{a_0^2}2+\sum_{n=1}^\infty(a_n^2+b_n^2)=\frac1\pi\int_{-\pi}^\pi f^2 .
+\]
+
+For the sawtooth, $f(x)=x$ on $(-\pi,\pi]$, $a_n=0$ and $b_n^2=\frac4{n^2}$: the
+identity reads $\sum_{n=1}^\infty\frac4{n^2}=\frac{2\pi^2}3$, so
+$\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$.
 \end{essthm}
 
+\begin{essproof}[1]{Continuous functions first, then
+approximation}{fourier:thm:parseval-integrable}
+Let $f$ be $2\pi$-periodic and Riemann integrable on $[-\pi,\pi]$, and
+$\norm f_2=\bigl(\int_{-\pi}^\pi f^2\bigr)^{1/2}$. We show that
+$\norm{f-S_Nf}_2\to0$; the identity then follows from
+$\frac1\pi\norm{f-S_Nf}_2^2=\frac1\pi\norm
+f_2^2-\frac{a_0^2}2-\sum_{n=1}^N(a_n^2+b_n^2)$.
+
+\emph{Step 1: $f$ continuous} (\bk{fourier:thm:parseval}). The average
+$\sigma_Nf$ of $S_0f,\dots,S_Nf$ is a trigonometric polynomial of degree $\le
+N$, and $S_Nf$ is the closest one. So
+\[
+  \norm{f-S_Nf}_2\le\norm{f-\sigma_Nf}_2
+  \le\sqrt{2\pi}\,\sup_\R\abs{f-\sigma_Nf}\to0
+\]
+by Fej\'er's theorem.
+
+\emph{Step 2: a continuous function near $f$}
+(\bk{fourier:lem:mean-square-density}). For $\eps>0$ there is a continuous
+$2\pi$-periodic $g$ with $\norm{f-g}_2<\eps$: replace $f$ by a step function,
+then each jump by a steep segment.
+
+\emph{Step 3.} By best approximation $\norm{f-S_Nf}_2\le\norm{f-S_Ng}_2$, and
+$\norm{f-S_Ng}_2^2\le2\norm{f-g}_2^2+2\norm{g-S_Ng}_2^2<4\eps^2$ for $N$ large,
+by Steps~1 and~2.
+\end{essproof}
+
 \begin{esspitfall}
-For an integrable $f$, zero Fourier coefficients give $\int_{-\pi}^\pi
-f^2=0$ but not $f=0$: the $2\pi$-periodic function equal to $1$ at the
-points $2k\pi$, $k\in\Z$, and to $0$ elsewhere has all its coefficients
-equal to $0$. Such an $f$ vanishes at every point where it is continuous
+\emph{Zero coefficients do not force $f=0$ if $f$ is only integrable.} The
+$2\pi$-periodic function equal to $1$ at the points $2k\pi$, $k\in\Z$, and to
+$0$ elsewhere has all its Fourier coefficients equal to $0$. In general such an
+$f$ is $0$ at every point where it is continuous
 (\exr{fourier:exr:integrable-uniqueness}).
+
+\emph{Mean square convergence is not pointwise convergence.}
+$\norm{f-S_Nf}_2\to0$ does not imply $S_Nf(x)\to f(x)$ at every $x$: for the
+sawtooth, $S_Nf(\pi)=0$ for every $N$, and $f(\pi)=\pi$.
 \end{esspitfall}
 
-\begin{essmethod}[2]{sum a numerical series with a Fourier series}
+\begin{essmethod}[2]{find the sum of a numerical series with a Fourier series}
 \begin{steps}
-  \item Choose a simple function ($\abs x$, $x$, $x^2$, $\sgn$) whose
-        coefficients involve the terms of the series.
-  \item Compute the coefficients, using parity.
-  \item Evaluate at a point where Dirichlet's theorem applies ($\abs x$ at $0$
-        gives $\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$), or apply Parseval
-        ($\abs x$ gives $\sum_{n=1}^\infty\frac1{n^4}=\frac{\pi^4}{90}$,
-        \exr{fourier:exr:zeta4}).
+  \item Choose a simple function on $(-\pi,\pi]$ ($\abs x$, $x$, $x^2$, $\sgn
+        x$) whose coefficients contain the terms of the series.
+  \item Compute the coefficients; use the parity of the function.
+  \item Evaluate the Fourier series at a point where Dirichlet's theorem
+        applies, or write Parseval's identity.
 \end{steps}
+
+\emph{Example.} For $\abs x$, the value at $0$ gives
+$\sum_{k=0}^\infty\frac1{(2k+1)^2}=\frac{\pi^2}8$, and Parseval's identity gives
+$\sum_{k=0}^\infty\frac1{(2k+1)^4}=\frac{\pi^4}{96}$.
 \end{essmethod}
 
-\Needspace{25\baselineskip}
+\Needspace{26\baselineskip}
 \esssection{Exercises}
 
 \begin{essexercises}
-\begin{tight}
-  \item \exr{fourier:exr:square}: the square wave, $\sgn$ on $(-\pi,\pi)$
-        extended periodically, has the series
-        $\frac4\pi\sum_{k\ge0}\frac{\sin(2k+1)x}{2k+1}$, and
-        $1-\frac13+\frac15-\cdots=\frac\pi4$ (\stars{3}).
-  \item \exr{fourier:exr:zeta4}: Parseval for $\abs x$, or for $x^2$, gives
-        $\sum_{n=1}^\infty\frac1{n^4}=
-        \frac{\pi^4}{90}$ (\stars{3}).
-  \item \exr{fourier:exr:smoothness}: for $2\pi$-periodic $f$ of class $C^1$
-        the coefficients are summable and the series converges uniformly to
-        $f$; for $C^k$, $n^ka_n,n^kb_n\to0$ (\stars{3}).
-  \item \exr{fourier:exr:parity}:
-        $x^2\sim\frac{\pi^2}3+4\sum_{n\ge1}\frac{(-1)^n}{n^2}\cos nx$ on
-        $[-\pi,\pi]$, and
-        $\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}$; $\abs{\sin
-        x}\sim\frac2\pi-\frac4\pi\sum_{k\ge1}\frac{\cos2kx}{4k^2-1}$
+\begin{itemize}
+  \item \exr{fourier:exr:square}: the square wave, $\sgn$ on $(-\pi,\pi)$, has
+        the Fourier series $\frac4\pi\sum_{k\ge0}\frac{\sin(2k+1)x}{2k+1}$; at
+        $x=\frac\pi2$ this gives $1-\frac13+\frac15-\cdots=\frac\pi4$
+        (\stars{3}).
+  \item \exr{fourier:exr:zeta4}:
+        $\sum_{n=1}^\infty\frac1{n^4}=\frac{\pi^4}{90}$, from Parseval's
+        identity for $\abs x$, and again for $x^2$ (\stars{2}).
+  \item \exr{fourier:exr:smoothness}: if $f$ is $2\pi$-periodic and of class
+        $C^1$, then $\sum_{n=1}^\infty(\abs{a_n}+\abs{b_n})<\infty$ and the
+        Fourier series converges uniformly to $f$; if $f$ is of class $C^k$,
+        then $n^ka_n\to0$ and $n^kb_n\to0$ (\stars{3}).
+  \item \exr{fourier:exr:parity}: on $[-\pi,\pi]$,
+        $x^2\sim\frac{\pi^2}3+4\sum_{n\ge1}\frac{(-1)^n}{n^2}\cos nx$, hence
+        $\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}$; and
+        $\abs{\sin x}\sim\frac2\pi-\frac4\pi\sum_{k\ge1}\frac{\cos2kx}{4k^2-1}$
         (\stars{2}).
-  \item \exr{fourier:exr:lebesgue-constants}: $\int_{-\pi}^\pi\abs{D_N}\ge
-        c\log N$ (\stars{1}).
-  \item \exr{fourier:exr:weierstrass}: the Weierstrass approximation
-        theorem on $[0,\pi]$ from the density of trigonometric polynomials
-        (\bk{fourier:cor:uniqueness}) (\stars{1}).
-  \item \exr{fourier:exr:integrable-uniqueness}: an integrable periodic
-        function with zero coefficients vanishes at its points of
-        continuity (\stars{1}).
-  \item \exr{fourier:exr:convolution}: $(f*g)(x)=\frac1\pi\int_{-\pi}^\pi
-        f(x-t)g(t)\dd t$ is continuous and periodic for continuous
-        $2\pi$-periodic $f,g$, $f*\cos n(\cdot)=a_n\cos nx+b_n\sin nx$, so
-        $S_Nf=f*D_N$ and $\sigma_Nf=f*F_N$ (\stars{2}).
-\end{tight}
+  \item \exr{fourier:exr:lebesgue-constants}: $\int_{-\pi}^\pi\abs{D_N}\ge c\log
+        N$ for some $c>0$ and all $N\ge2$ (\stars{1}).
+  \item \exr{fourier:exr:weierstrass}: the Weierstrass approximation theorem on
+        $[0,\pi]$, from the uniform approximation by trigonometric polynomials
+        (\stars{1}).
+  \item \exr{fourier:exr:integrable-uniqueness}: if $f$ is integrable and all
+        its Fourier coefficients are $0$, then $f(x)=0$ wherever $f$ is
+        continuous (\stars{1}).
+  \item \exr{fourier:exr:convolution}: the convolution
+        $(f*g)(x)=\frac1\pi\int_{-\pi}^\pi f(x-t)g(t)\dd t$ of continuous
+        $2\pi$-periodic functions is continuous and $2\pi$-periodic; moreover
+        $S_Nf=f*D_N$ and $\sigma_Nf=f*F_N$ (\stars{1}).
+\end{itemize}
 \end{essexercises}

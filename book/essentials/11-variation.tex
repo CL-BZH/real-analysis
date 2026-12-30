@@ -1,194 +1,288 @@
 % Essentials of Chapter 11: Bounded Variation and the
 % Riemann--Stieltjes Integral
 \esschapter{ch:variation}{Bounded Variation and the Riemann--Stieltjes
-Integral}{The total variation measures how far a function travels up and
-down. Functions of bounded variation are exactly the differences of two
-increasing functions (Jordan), so they are integrable, have one-sided
-limits and at most countably many discontinuities; a graph has finite length
-exactly when the function has bounded variation. The Riemann--Stieltjes integral
-$\int f\dd\alpha$ weights $[a,b]$ by the increments of $\alpha$; it turns sums
-and ordinary integrals into one formula, as probability distributions need.}
+Integral}{The total variation measures how far the value of a function travels,
+up and down. The functions of bounded variation are the differences of two
+increasing functions (Jordan). The Riemann--Stieltjes integral $\int f\dd\alpha$
+weights the subintervals by the increments of $\alpha$ instead of their lengths:
+for $\alpha$ of class $C^1$ it is an ordinary integral, for a step function
+$\alpha$ a finite sum. In probability it gives one formula for all
+expectations.}
 
 \esssection{Functions of bounded variation}
 
 \begin{essdef}[3]{Total variation}{variation:def:variation}
-For $a<b$, $f\colon[a,b]\to\R$ and a partition $P$: $a=x_0<\dots<x_n=b$ of
-$[a,b]$, with $\Delta f_k=f(x_k)-f(x_{k-1})$, let $V(f,P)=\sum_k\abs{\Delta
-f_k}$; the total variation is $\TV abf= \sup_PV(f,P)\in[0,\infty]$, and $f$ is
-of bounded variation on $[a,b]$ if it is finite. Adding points to $P$ can only
-increase $V(f,P)$.
+Let $a<b$ and $f\colon[a,b]\to\R$. For a partition $P=\{x_0<x_1<\dots<x_n\}$ of
+$[a,b]$ ($x_0=a$, $x_n=b$), let
+\[
+  V(f,P)=\sum_{k=1}^n\abs{f(x_k)-f(x_{k-1})} .
+\]
+The \emph{total variation} of $f$ on $[a,b]$ is the supremum over all
+partitions,
+\[
+  \TV abf=\sup_PV(f,P)\in[0,\infty] ,
+\]
+and $f$ is of \emph{bounded variation} on $[a,b]$ if $\TV abf<\infty$.
+
+Adding points to $P$ never decreases $V(f,P)$ (\bk{variation:lem:refinement}).
+For $f(x)=x^2$ on $[-1,2]$, $V(f,\{-1,2\})=3$ and
+$V(f,\{-1,0,2\})=1+4=5=\TV{-1}2f$.
 \end{essdef}
 
-\begin{essex}[3]{Variation}{variation:ex:examples}
-On $[a,b]$, $a<b$, with the total variation $\TV abf$ of
-\bk{variation:def:variation}: a monotone $f$ has $\TV abf=\abs{f(b)-f(a)}$; an
-$L$-Lipschitz $f$ has $\TV abf\le L(b-a)$; Dirichlet's function has infinite
-variation on every interval. The function $f(x)=x\sin\frac1x$, $f(0)=0$, is
-continuous on $[0,1]$ but not of bounded variation: at
-$x_k=\frac1{(k+\frac12)\pi}$ it takes the values $\pm x_k$, so a partition $P$
-containing $x_n<\dots<x_1$ has
-$V(f,P)\ge\frac1{2\pi}\sum_{k<n}\frac1k\to\infty$.
+\begin{essex}[2]{Which functions have bounded variation?}{variation:ex:examples}
+Let $a<b$, and let $\TV abf$ be the total variation of $f$ on $[a,b]$, the
+supremum of the sums $\sum_k\abs{f(x_k)-f(x_{k-1})}$.
+\begin{itemize}
+  \item If $f$ is monotone, $\TV abf=\abs{f(b)-f(a)}$.
+  \item If $\abs{f(x)-f(y)}\le L\abs{x-y}$ on $[a,b]$, then $\TV abf\le L(b-a)$.
+  \item Dirichlet's function ($1$ on $\Q$, $0$ elsewhere) has infinite variation
+        on $[a,b]$.
+  \item The function $f(x)=x\sin\frac1x$ for $0<x\le1$, $f(0)=0$, is continuous
+        on $[0,1]$, and $\TV01f=\infty$. At the points
+        $x_k=\frac1{(k+\frac12)\pi}$ it takes the values $(-1)^kx_k$, and the
+        sum of the numbers $\abs{f(x_k)-f(x_{k+1})}\ge\frac1{2\pi k}$ is
+        infinite, like the harmonic series.
+\end{itemize}
 \end{essex}
 
 \begin{essthm}[2]{Properties of the variation}{variation:prop:properties}
-If $f,g$ have bounded variation on $[a,b]$, $a<b$, and $\lambda\in\R$:
-$\abs{f(x)}\le\abs{f(a)}+\TV abf$ for $x\in[a,b]$; $f+g$
-and $\lambda f$ have bounded variation, with $\TV ab{f+g}\le\TV abf+\TV abg$
-and $\TV ab{\lambda f}=\abs\lambda\TV abf$. For every $f\colon[a,b]\to\R$ and
-$a<c<b$, $\TV abf=\TV acf+\TV cbf$ in $[0,\infty]$: $f$ has bounded variation
-on $[a,b]$ if and only if it has on $[a,c]$ and on $[c,b]$.
+Let $a<b$, and let $\TV abf$ be the total variation of $f$ on $[a,b]$.
+\begin{itemize}
+  \item \emph{Additivity.} For every $f\colon[a,b]\to\R$ and $a<c<b$,
+        $\TV abf=\TV acf+\TV cbf$ in $[0,\infty]$.
+  \item \emph{Sums and multiples.} If $f$ and $g$ are of bounded variation on
+        $[a,b]$ and $\lambda\in\R$, so are $f+g$ and $\lambda f$, with
+        $\TV ab{f+g}\le\TV abf+\TV abg$ and $\TV ab{\lambda f}=\abs\lambda\TV
+        abf$.
+  \item \emph{Bound.} If $f$ is of bounded variation on $[a,b]$, then
+        $\abs{f(x)}\le\abs{f(a)}+\TV abf$ for all $x\in[a,b]$.
+\end{itemize}
 \end{essthm}
 
 \begin{essthm}[3]{Jordan decomposition}{variation:thm:jordan}
-For $a<b$, a function $f\colon[a,b]\to\R$ has bounded variation if and only if
-$f=g-h$ with $g,h$ increasing on $[a,b]$; one can take $g(a)=0$, $g(x)=\TV
-axf$ for $x>a$, and $h=g-f$. Hence a function of bounded variation is Riemann
-integrable, has a left-hand limit on $(a,b]$ and a right-hand limit on
-$[a,b)$, and has at most countably many
-discontinuities (\bk{variation:cor:regularity}).
+Let $a<b$. A function $f\colon[a,b]\to\R$ is of bounded variation if and only if
+$f=g-h$ with two increasing functions $g,h\colon[a,b]\to\R$.
+
+One can take $g(a)=0$, $g(x)=\TV axf$ (the total variation of $f$ on $[a,x]$)
+for $a<x\le b$, and $h=g-f$.
+
+For $f(x)=x^2$ on $[-1,1]$: $g(x)=1-x^2$ and $h(x)=1-2x^2$ on $[-1,0]$;
+$g(x)=1+x^2$ and $h(x)=1$ on $[0,1]$.
 \end{essthm}
 
-\begin{essproof}[2]{The variation function is increasing, and so is $g-f$}{variation:thm:jordan}
-The setting is that of \bk{variation:thm:jordan}. If $f=g-h$ with $g,h$
-increasing, each $V(f,P)\le(g(b)-g(a))+(h(b)-h(a))$. Conversely, let
-$g(a)=0$ and $g(x)=\TV axf$; for $a\le x<y\le b$, additivity
-(\bk{variation:prop:properties}) gives $g(y)-g(x)=\TV xyf\ge\abs{f(y)-f(x)}$,
-so $g$ and $h=g-f$ increase.
+\begin{essproof}[2]{The movement $g$ increases at least as fast as
+$f$}{variation:thm:jordan}
+Let $f\colon[a,b]\to\R$.
+
+\emph{Differences of increasing functions.} If $f=g-h$ with $g$ and $h$
+increasing, then for $x<y$, $\abs{f(y)-f(x)}\le(g(y)-g(x))+(h(y)-h(x))$. Summing
+over a partition, both sums telescope:
+\[
+  \TV abf\le\bigl(g(b)-g(a)\bigr)+\bigl(h(b)-h(a)\bigr)<\infty .
+\]
+
+\emph{Conversely}, let $\TV abf<\infty$, $g(a)=0$ and $g(x)=\TV axf$ for
+$a<x\le b$. For $a\le x<y\le b$, the additivity of the variation gives
+\[
+  g(y)-g(x)=\TV xyf\ge\abs{f(y)-f(x)} .
+\]
+This is $\ge0$, so $g$ is increasing. It is also $\ge f(y)-f(x)$, so $h=g-f$ is
+increasing.
 \end{essproof}
 
-\begin{essthm}[2]{Variation of a $C^1$ function}{variation:thm:c1}
-If $f$ is $C^1$ on $[a,b]$, $a<b$, then its total variation
-(\bk{variation:def:variation}) is $\TV abf=\int_a^b\abs{f'}$.
+\begin{essthm}[2]{Regularity of functions of bounded
+variation}{variation:cor:regularity}
+Let $a<b$, and let $f$ be of bounded variation on $[a,b]$. Then $f$ is Riemann
+integrable on $[a,b]$; it has a left-hand limit at every point of $(a,b]$ and a
+right-hand limit at every point of $[a,b)$; and it has at most countably many
+discontinuities.
+
+The reason is that $f$ is the difference of two increasing functions, which have
+these properties.
 \end{essthm}
 
+\begin{essthm}[2]{Variation of a $C^1$ function}{variation:thm:c1}
+Let $a<b$. If $f$ is of class $C^1$ on $[a,b]$, its total variation is the
+integral of the speed:
+\[
+  \TV abf=\int_a^b\abs{f'(x)}\dd x .
+\]
+\end{essthm}
+
+\Needspace{17\baselineskip}
 \begin{essdef}[2]{Arc length of a graph}{variation:def:length}
-The length of the graph of $f\colon[a,b]\to\R$, $a<b$, is the supremum over
-partitions $a=x_0<\dots<x_n=b$ of the lengths $\sum_k\sqrt{\Delta x_k^2+\Delta
-f_k^2}$ of inscribed polygons, with $\Delta x_k=x_k-x_{k-1}$ and $\Delta
-f_k=f(x_k)-f(x_{k-1})$. It is finite (the graph is rectifiable) if and only if
-$f$ has bounded variation, and equals $\int_a^b\sqrt{1+f'^2}$ for $f$ of class
-$C^1$ (\bk{variation:prop:length}).
+Let $a<b$ and $f\colon[a,b]\to\R$. For a partition $a=x_0<\dots<x_n=b$, the
+polygon with the vertices $(x_k,f(x_k))$ has the length
+\[
+  \sum_{k=1}^n\sqrt{(x_k-x_{k-1})^2+\bigl(f(x_k)-f(x_{k-1})\bigr)^2} .
+\]
+The \emph{length} $\ell(f)\in[0,\infty]$ of the graph of $f$ is the supremum of
+these numbers over all partitions.
+
+\emph{Results} (\bk{variation:prop:length}). The length is finite if and only if
+$f$ is of bounded variation. If $f$ is of class $C^1$ on $[a,b]$,
+\[
+  \ell(f)=\int_a^b\sqrt{1+f'(x)^2}\dd x .
+\]
+
+For $f(x)=\frac23x^{3/2}$ on $[0,3]$: $\ell(f)=\int_0^3\sqrt{1+x}\dd
+x=\frac{14}3$.
 \end{essdef}
 
-\begin{essmethod}[3]{compute a total variation}
+\begin{essmethod}[2]{compute the total variation $\TV abf$ of
+$f\colon[a,b]\to\R$}
 \begin{steps}
-  \item For $a<b$ and $f\colon[a,b]\to\R$ that changes finitely many times
-        from increasing to decreasing or back, cut $[a,b]$ at the points
-        where it does.
-  \item On each piece $[c,d]$, where $f$ is monotone, the total variation
-        is $\TV cdf=\abs{f(d)-f(c)}$ (\bk{variation:ex:examples}); add
-        them, since $\TV abf=\TV a\gamma f+\TV\gamma bf$ for $a<\gamma<b$
-        (\bk{variation:prop:properties}).
-  \item If $f$ is $C^1$ on $[a,b]$, $\TV abf=\int_a^b\abs{f'}$ directly
-        (\bk{variation:thm:c1}).
+  \item Cut $[a,b]$ at the points where $f$ changes from increasing to
+        decreasing or back (finitely many).
+  \item On each piece $[c,d]$ the function $f$ is monotone, and its variation is
+        $\abs{f(d)-f(c)}$. Add these numbers.
+  \item If $f$ is of class $C^1$, one can also compute $\int_a^b\abs{f'}$.
 \end{steps}
-As $f(x)=x^2$ decreases on $[-1,0]$ and increases on $[0,2]$,
-$\TV{-1}2f=1+4=5$; $\sgn$ is increasing, so $\TV{-1}1{\sgn}=2$; and
-$\sin$ is monotone on $[0,\frac\pi2]$, $[\frac\pi2,\frac{3\pi}2]$ and
-$[\frac{3\pi}2,2\pi]$, so $\TV0{2\pi}{\sin}=1+2+1=4$ (book,
-\emph{Computing a variation piece by piece},
-p.~\pageref*{book-variation:par:pieces}).
+
+\emph{Example.} $\sin$ is monotone on $[0,\frac\pi2]$,
+$[\frac\pi2,\frac{3\pi}2]$ and $[\frac{3\pi}2,2\pi]$, so
+$\TV0{2\pi}{\sin}=1+2+1=4$.
 \end{essmethod}
 
 \esssection{The Riemann--Stieltjes integral}
 
-\begin{essdef}[3]{Riemann--Stieltjes integral}{variation:def:stieltjes}
-Let $a<b$, $\alpha$ be increasing and $f$ bounded on $[a,b]$. For a partition
-$P$: $a=x_0<\dots<x_n=b$, with $I_k=[x_{k-1},x_k]$,
-$\Delta\alpha_k=\alpha(x_k)-\alpha(x_{k-1})$, $m_k=\inf_{I_k}f$ and
-$M_k=\sup_{I_k}f$, let $\Lsum(f,\alpha,P)=\sum_km_k\Delta\alpha_k$ and
-$\Usum(f,\alpha,P)=\sum_kM_k\Delta\alpha_k$; $f$ is $\alpha$-integrable if
-$\sup_P\Lsum=\inf_P\Usum=\int_a^bf\dd\alpha$. For $\alpha(x)=x$ this is the
-Riemann integral. Riemann's criterion holds: $f$ is $\alpha$-integrable if
-and only if some $P$ has $\Usum-\Lsum<\eps$, for every $\eps>0$
-(\bk{variation:lem:criterion}). For $\alpha$ of bounded variation and $f$
-continuous on
-$[a,b]$, $\int_a^bf\dd\alpha=\int f\dd\alpha_1-\int f\dd\alpha_2$ for any
-decomposition $\alpha=\alpha_1-\alpha_2$ into increasing functions
-(\bk{variation:def:bv-integrator}); for increasing $\alpha$ the two
-definitions agree.
+\begin{essdef}[2]{Riemann--Stieltjes integral, increasing
+integrator}{variation:def:stieltjes}
+Let $a<b$, let $\alpha\colon[a,b]\to\R$ be increasing and $f\colon[a,b]\to\R$
+bounded. For a partition $P$, $a=x_0<\dots<x_n=b$, let $I_k=[x_{k-1},x_k]$ and
+$\Delta\alpha_k=\alpha(x_k)-\alpha(x_{k-1})\ge0$, and
+\[
+  \Lsum(f,\alpha,P)=\sum_{k=1}^n\bigl(\inf_{I_k}f\bigr)\Delta\alpha_k,\qquad
+  \Usum(f,\alpha,P)=\sum_{k=1}^n\bigl(\sup_{I_k}f\bigr)\Delta\alpha_k .
+\]
+The function $f$ is \emph{integrable with respect to} $\alpha$, the
+\emph{integrator}, if $\sup_P\Lsum(f,\alpha,P)=\inf_P\Usum(f,\alpha,P)$. This
+number is the integral $\int_a^bf\dd\alpha$.
+
+For $\alpha(x)=x$ it is the Riemann integral. For $f=1$ it is
+$\alpha(b)-\alpha(a)$.
+
+\emph{Riemann's criterion} (\bk{variation:lem:criterion}). $f$ is integrable
+with respect to $\alpha$ if and only if for every $\eps>0$ there is a partition
+$P$ with $\Usum(f,\alpha,P)-\Lsum(f,\alpha,P)<\eps$.
 \end{essdef}
 
-\begin{essthm}[3]{Existence as a limit of sums}{variation:thm:continuous}
-If $\alpha$ is increasing and $f$ continuous on $[a,b]$, $a<b$, the
-Riemann--Stieltjes integral $\int_a^bf\dd\alpha$
-(\bk{variation:def:stieltjes}) exists, and for partitions $a=x_0<\dots<x_n=b$
-tagged by $t_k\in[x_{k-1},x_k]$ the sums $\sum_kf(t_k)\Delta\alpha_k$,
-$\Delta\alpha_k=\alpha(x_k)-\alpha(x_{k-1})$, tend to it as the mesh
-$\max_k(x_k-x_{k-1})$ tends to $0$. The same holds for $\alpha$ of bounded
-variation (\bk{variation:lem:bv-sums}).
+\begin{essthm}[2]{Continuous functions are Stieltjes
+integrable}{variation:thm:continuous}
+Let $a<b$, let $\alpha$ be increasing and $f$ continuous on $[a,b]$. Then
+$\int_a^bf\dd\alpha$ exists. For partitions $a=x_0<\dots<x_n=b$ and points
+$t_k\in[x_{k-1},x_k]$, the sums
+\[
+  \sum_{k=1}^nf(t_k)\bigl(\alpha(x_k)-\alpha(x_{k-1})\bigr)
+\]
+tend to $\int_a^bf\dd\alpha$ as the largest length $x_k-x_{k-1}$ tends to $0$.
 \end{essthm}
 
-\begin{essthm}[3]{Properties of the Stieltjes integral}{variation:thm:properties}
-For $f$ continuous and $\alpha$ of bounded variation on $[a,b]$, $a<b$: $\int
-f\dd\alpha$ is linear in $f$ and in $\alpha$, and additive over intervals;
-$\abs{\int_a^bf\dd\alpha}\le\max\abs f\cdot\TV ab\alpha$; if $\alpha$ is
-$C^1$, $\int_a^bf\dd\alpha =\int_a^bf\alpha'$; and for a unit jump
-$\alpha=\ind_{[c,b]}$, $a<c\le b$, $\int_a^bf\dd\alpha=f(c)$.
+\begin{essdef}[1]{Integrators of bounded
+variation}{variation:def:bv-integrator}
+Let $a<b$, let $f$ be continuous and $\alpha$ of bounded variation on $[a,b]$.
+By Jordan's theorem $\alpha=\alpha_1-\alpha_2$ with $\alpha_1,\alpha_2$
+increasing, and one puts
+\[
+  \int_a^bf\dd\alpha=\int_a^bf\dd\alpha_1-\int_a^bf\dd\alpha_2 .
+\]
+
+This number does not depend on the decomposition: it is the limit of the sums
+$\sum_kf(t_k)\bigl(\alpha(x_k)-\alpha(x_{k-1})\bigr)$ as the mesh of the
+partition tends to $0$ (\bk{variation:lem:bv-sums}). For $\alpha(x)=-x$,
+$\int_a^bf\dd\alpha=-\int_a^bf(x)\dd x$.
+\end{essdef}
+
+\begin{essthm}[3]{Properties of the Stieltjes
+integral}{variation:thm:properties}
+Let $a<b$, let $f$ be continuous and $\alpha$ of bounded variation on $[a,b]$.
+\begin{itemize}
+  \item The integral $\int_a^bf\dd\alpha$ is linear in $f$ and in $\alpha$, and
+        $\int_a^bf\dd\alpha=\int_a^cf\dd\alpha+\int_c^bf\dd\alpha$ for $a<c<b$.
+  \item $\bigl|\int_a^bf\dd\alpha\bigr|\le\max_{[a,b]}\abs f\cdot\TV ab\alpha$,
+        where $\TV ab\alpha$ is the total variation of $\alpha$.
+  \item \emph{Smooth integrator.} If $\alpha$ is of class $C^1$, then
+        $\int_a^bf\dd\alpha=\int_a^bf(x)\alpha'(x)\dd x$.
+  \item \emph{Unit jump.} If $a<c\le b$, $\alpha=0$ on $[a,c)$ and $\alpha=1$ on
+        $[c,b]$, then $\int_a^bf\dd\alpha=f(c)$.
+\end{itemize}
+
+For example $\int_0^1x\dd(x^2)=\int_0^1x\cdot2x\dd x=\frac23$.
 \end{essthm}
 
-\begin{essex}[3]{Sums as integrals}{variation:ex:sums}
-Let $a<b$, $f$ be continuous on $[a,b]$ and $\alpha$ a right-continuous step
-function with jumps $p_i$ at $c_1<\dots<c_m$ in $(a,b]$, that is
-$\alpha=\alpha(a)+\sum_ip_i \ind_{[c_i,b]}$. Then
-$\int_a^bf\dd\alpha=\sum_ip_if(c_i)$; with a $C^1$ part added, the integral
-combines a sum and an ordinary integral. For a distribution function $F$,
-$\int g\dd F$ is the expectation of $g(X)$: one formula for discrete,
-continuous and mixed distributions.
+\begin{essex}[2]{Sums and expectations as Stieltjes
+integrals}{variation:ex:sums}
+Let $f$ be continuous on $[a,b]$, and let $\alpha$ be a right-continuous step
+function with the jumps $p_1,\dots,p_m$ at the points $c_1<\dots<c_m$ of
+$(a,b]$. Then
+\[
+  \int_a^bf\dd\alpha=\sum_{i=1}^mp_if(c_i) .
+\]
+If a function $\gamma$ of class $C^1$ is added to $\alpha$, the integral gets
+the additional term $\int_a^bf(x)\gamma'(x)\dd x$.
+
+\emph{Probability.} Let $X$ be a random variable with values in $(a,b]$ and
+distribution function $F(x)=\mathbb P(X\le x)$. Then the expectation of $f(X)$
+is $\int_a^bf\dd F$, for discrete, continuous and mixed distributions. For a
+fair die, $F$ jumps by $\frac16$ at $1,\dots,6$, and $\int_0^6x\dd
+F=\frac{21}6=3.5$.
 \end{essex}
 
 \begin{essthm}[2]{Integration by parts}{variation:thm:parts}
-If $f$ and $\alpha$ are continuous and of bounded variation on $[a,b]$, $a<b$,
-then $\int_a^bf\dd\alpha+\int_a^b\alpha\dd f=f(b)\alpha(b)-f(a)\alpha(a)$.
+Let $a<b$, and let $f$ and $\alpha$ be \emph{both} continuous and of bounded
+variation on $[a,b]$. Then
+\[
+  \int_a^bf\dd\alpha+\int_a^b\alpha\dd f=f(b)\alpha(b)-f(a)\alpha(a) .
+\]
 \end{essthm}
 
+\Needspace{12\baselineskip}
 \begin{esspitfall}
-\begin{tight}
-  \item Continuity does not give bounded variation ($x\sin\frac1x$ on $[0,1]$,
-        $0$ at $0$), nor does differentiability: $x^2\sin\frac1{x^2}$ ($0$ at
-        $0$) is differentiable on $[0,1]$ without bounded variation
-        (\exr{variation:exr:not-bv}).
-  \item An integrand that jumps where the integrator jumps may fail to be
-        integrable: for $f=\alpha=\ind_{(1/2,1]}$ on $[0,1]$,
-        $\Usum(f,\alpha,P)- \Lsum(f,\alpha,P)\ge1$ for every $P$
-        (\exr{variation:exr:monotone}).
-\end{tight}
+\emph{Continuous, or even differentiable, does not imply bounded variation.}
+With the value $0$ at $0$, $x\mapsto x\sin\frac1x$ is continuous on $[0,1]$ and
+$x\mapsto x^2\sin\frac1{x^2}$ is differentiable on $[0,1]$; both have infinite
+variation (\exr{variation:exr:not-bv}).
+
+\emph{Bounded variation does not imply continuous.} The function $\sgn$ on
+$[-1,1]$ is increasing, with variation $2$.
+
+\emph{The integral may fail to exist when $f$ and $\alpha$ jump at the same
+point.} Let $a<c\le b$, and let $f=\alpha$ be $0$ on $[a,c)$ and $1$ on $[c,b]$.
+Every lower sum $\Lsum(f,\alpha,P)$ is $0$, and every upper sum
+$\Usum(f,\alpha,P)$ is $1$.
 \end{esspitfall}
 
 \esssection{Exercises}
 
 \begin{essexercises}
-\begin{tight}
-  \item \exr{variation:exr:compute}: $\TV{-2}3f=28$ for $f(x)=x^3-3x$,
-        $\TV03f=6$ for $f(x)=x-\floor x$, $\TV0{2\pi}f=4\sqrt2$ for
-        $f=\sin+\cos$; Thomae's function is not of
-        bounded variation (\stars{3}).
-  \item \exr{variation:exr:not-bv}: on $[0,1]$, with value $0$ at $0$,
-        $x^2\sin\frac1x$ is of bounded variation, $x^2\sin\frac1{x^2}$ is not
-        (\stars{2}).
-  \item \exr{variation:exr:products}: products of functions of bounded
-        variation on $[a,b]$, and quotients by such functions
-        bounded away from $0$, have bounded variation (\stars{2}).
-  \item \exr{variation:exr:continuity}: for continuous $f$ of bounded
-        variation on $[a,b]$, $x\mapsto\TV axf$ is continuous, so $f$ is a
-        difference of continuous increasing functions (\stars{2}).
-  \item \exr{variation:exr:catenary}: the graph of $\cosh$ on $[0,a]$ has
-        length $\sinh a$ (\stars{2}).
+\begin{itemize}
+  \item \exr{variation:exr:compute}: $\TV{-2}3f=28$ for $f(x)=x^3-3x$;
+        $\TV03f=6$ for $f(x)=x-\floor x$; $\TV0{2\pi}f=4\sqrt2$ for
+        $f(x)=\sin x+\cos x$; Thomae's function is not of bounded variation on
+        $[0,1]$ (\stars{3}).
+  \item \exr{variation:exr:not-bv}: on $[0,1]$, with the value $0$ at $0$,
+        $x\mapsto x^2\sin\frac1x$ is of bounded variation, and
+        $x\mapsto x^2\sin\frac1{x^2}$ is not (\stars{2}).
+  \item \exr{variation:exr:products}: if $f$ and $g$ are of bounded variation on
+        $[a,b]$, so is $fg$, and so is $\frac1f$ if $\abs f\ge c$ for some $c>0$
+        (\stars{1}).
+  \item \exr{variation:exr:continuity}: a continuous function of bounded
+        variation on $[a,b]$ is the difference of two \emph{continuous}
+        increasing functions (\stars{1}).
+  \item \exr{variation:exr:catenary}: for $a>0$ the graph of $\cosh$ on $[0,a]$
+        has the length $\sinh a$ (\stars{2}).
   \item \exr{variation:exr:floor}: for $f$ continuous on $[0,n]$,
-        $\int_0^nf\dd\floor x=\sum_{k=1}^nf(k)$ (\stars{3}).
-  \item \exr{variation:exr:change}: $\int_0^1x^2\dd(x^3)=\frac35$,
-        $\int_0^2x^2\dd
-        \floor x=5$, and integration by parts checked (\stars{2}).
-  \item \exr{variation:exr:abel}: with $A(t)=\sum_{n\le t}a_n$ and $f$ of
-        class $C^1$ on $[1,N]$, $\sum_{n\le
-        N}a_nf(n)=A(N)f(N)-\int_1^NA(t)f'(t)\dd t$; so $\sum_{n\le
-        N}\frac1n=\log N+1-\int_1^N\frac{t-\floor t}{t^2}\dd t$ (\stars{2}).
-  \item \exr{variation:exr:expectation}: for $F(x)=\frac
-        x2+\frac12\ind_{[1/2,1]}$, $\int_0^1x\dd F=\frac12$ and
-        $\int_0^1x^2\dd F=\frac7{24}$, the first two moments of a mixed
-        distribution (\stars{2}).
-  \item \exr{variation:exr:monotone}: increasing integrands against
-        continuous increasing integrators are integrable; not when both
-        jump at the same point (\stars{1}).
-\end{tight}
+        $\int_0^nf\dd\floor x=\sum_{k=1}^nf(k)$ (\stars{2}).
+  \item \exr{variation:exr:change}: $\int_0^1x^2\dd(x^3)=\frac35$ and
+        $\int_0^2x^2\dd\floor x=5$ (\stars{3}).
+  \item \exr{variation:exr:abel}: Abel summation. With $A(t)=\sum_{n\le t}a_n$
+        and $f$ of class $C^1$ on $[1,N]$,
+        $\sum_{n=1}^Na_nf(n)=A(N)f(N)-\int_1^NA(t)f'(t)\dd t$ (\stars{2}).
+  \item \exr{variation:exr:expectation}: for a random variable that is $\frac12$
+        with probability $\frac12$ and otherwise uniform on $[0,1]$, the
+        expectation is $\frac12$, the second moment $\frac7{24}$ and the
+        variance $\frac1{24}$ (\stars{2}).
+  \item \exr{variation:exr:monotone}: an increasing $f$ is integrable with
+        respect to a continuous increasing $\alpha$ (\stars{1}).
+\end{itemize}
 \end{essexercises}
