@@ -701,8 +701,9 @@ equal parts. The increments of $\alpha$ are not equal:
   \Delta\alpha_3=\tfrac9{16}-\tfrac4{16}=\tfrac5{16},\quad
   \Delta\alpha_4=1-\tfrac9{16}=\tfrac7{16}.
 \]
-The right end of $[0,1]$ carries most of the mass. As $f$ is increasing, $m_k$ and
-$M_k$ are its values at the left and at the right end of $I_k$, so
+The last quarter of $[0,1]$ carries seven times the mass of the first. As $f$ is
+increasing, $m_k$ and $M_k$ are its values at the left and at the right end of
+$I_k$, so
 \begin{align*}
   \Lsum(f,\alpha,P)&=0\cdot\tfrac1{16}+\tfrac14\cdot\tfrac3{16}
   +\tfrac12\cdot\tfrac5{16}+\tfrac34\cdot\tfrac7{16}=\tfrac{17}{32},\\
@@ -769,8 +770,9 @@ weights, and the two sums as areas.
 the partition into four equal parts. Left: the four increments of $\alpha$ on the
 vertical axis are unequal; the last subinterval and its increment $\frac7{16}$
 are marked in orange. Right: the points $(\alpha(x),f(x))$ form the black curve.
-The rectangles have the bases $\Delta\alpha_k$; those of height $m_k$ (blue) have
-total area $\Lsum(f,\alpha,P)=\frac{17}{32}$, those of height $M_k$ (blue and red
+The rectangles have the bases $\Delta\alpha_k$ (the last one, $\Delta\alpha_4$, in
+orange). Those of height $m_k$ (blue; $m_1=0$) have total area
+$\Lsum(f,\alpha,P)=\frac{17}{32}$, those of height $M_k$ (blue and red
 together) $\Usum(f,\alpha,P)=\frac{25}{32}$.}
 \label{variation:fig:stieltjes}
 \end{figure}
@@ -781,7 +783,7 @@ An integrator may also jump. The simplest one has a single jump, of height $1$.
 Let $a<c\le b$ and $\alpha=\ind_{[c,b]}$: $\alpha=0$ on $[a,c)$ and
 $\alpha=1$ on $[c,b]$. In a partition $P$, exactly one subinterval $I_j$
 has $x_{j-1}<c\le x_j$; for it $\Delta\alpha_j=1-0=1$, and
-$\Delta\alpha_k=0$ for all $k\ne j$. So
+$\Delta\alpha_k=0$ for all $k\ne j$. So, for every bounded $f$ on $[a,b]$,
 \[
   \Lsum(f,\alpha,P)=m_j=\inf_{[x_{j-1},x_j]}f,\qquad
   \Usum(f,\alpha,P)=M_j=\sup_{[x_{j-1},x_j]}f .
@@ -789,7 +791,7 @@ $\Delta\alpha_k=0$ for all $k\ne j$. So
 Since $c\in I_j$, $m_j\le f(c)\le M_j$ for every $P$; so every lower sum is
 $\le f(c)$ and every upper sum is $\ge f(c)$.
 
-Let $f$ be continuous at $c$, and let $\eps>0$. There is $\delta>0$ with
+Let the bounded function $f$ be continuous at $c$, and let $\eps>0$. There is $\delta>0$ with
 $\abs{f(x)-f(c)}<\eps$ for all $x\in[a,b]$ with $\abs{x-c}<\delta$. If the mesh
 of $P$ is $<\delta$, this holds for all $x\in I_j$, so
 \[
@@ -885,13 +887,13 @@ which proves the last statement of (ii).
 $\Usum(f,\alpha,P)-\Lsum(f,\alpha,P)<\eps$, the two middle numbers differ by less
 than every $\eps>0$, so they are equal.
 
-\emph{The condition is necessary.} Let $f$ be integrable, $I=\int_a^bf\dd\alpha$
-and $\eps>0$. Choose $P_1$ with $\Lsum(f,\alpha,P_1)>I-\frac\eps2$ and $P_2$ with
-$\Usum(f,\alpha,P_2)<I+\frac\eps2$. By (i), the partition $P=P_1\cup P_2$
+\emph{The condition is necessary.} Let $f$ be integrable, $J=\int_a^bf\dd\alpha$
+and $\eps>0$. Choose $P_1$ with $\Lsum(f,\alpha,P_1)>J-\frac\eps2$ and $P_2$ with
+$\Usum(f,\alpha,P_2)<J+\frac\eps2$. By (i), the partition $P=P_1\cup P_2$
 satisfies
 \[
   \Usum(f,\alpha,P)-\Lsum(f,\alpha,P)\le\Usum(f,\alpha,P_2)-\Lsum(f,\alpha,P_1)
-  <\bigl(I+\tfrac\eps2\bigr)-\bigl(I-\tfrac\eps2\bigr)=\eps .\qedhere
+  <\bigl(J+\tfrac\eps2\bigr)-\bigl(J-\tfrac\eps2\bigr)=\eps .\qedhere
 \]
 \end{proof}
 
@@ -974,14 +976,15 @@ $t_j=x_j$.
 Some books, Laczkovich \& S\'os for instance, define $\int f\dd\alpha$ as the limit
 of the sums $S(f,\alpha,P,t)$. For continuous $f$, \cref{variation:thm:continuous}
 says that the two definitions agree. For a discontinuous $f$ their definition
-asks for more: the example has an integral for us, but none for them. Conversely,
-an integral for them is always an integral for us.
+can ask for more: in the example $\int_a^bf\dd\alpha$ exists for us, but not for
+them. Conversely, if $\alpha$ is increasing and $f$ is bounded, as in
+\cref{variation:def:stieltjes}, an integral for them is an integral for us.
 
 \begin{proposition}[Convergent sums imply integrability]
 \label{variation:prop:sums-integrable}
 Let $\alpha$ be increasing and $f$ bounded on $[a,b]$. If the sums
-$S(f,\alpha,P,t)$ tend to a number $I$ as the mesh of $P$ tends to $0$, then $f$
-is integrable with respect to $\alpha$, and $\int_a^bf\dd\alpha=I$.
+$S(f,\alpha,P,t)$ tend to a number $J$ as the mesh of $P$ tends to $0$, then $f$
+is integrable with respect to $\alpha$, and $\int_a^bf\dd\alpha=J$.
 \end{proposition}
 
 \begin{proof}
@@ -990,19 +993,19 @@ close to its infimum: the sums are then close to $\Usum$ and to $\Lsum$.
 
 Let $\eps>0$ and $\eta=\frac\eps{A+1}$ with $A=\alpha(b)-\alpha(a)$, so that
 $\eta A<\eps$. Choose one partition $P$, of mesh so small that
-$\abs{S(f,\alpha,P,t)-I}\le\eps$ for every choice of tags $t$.
+$\abs{S(f,\alpha,P,t)-J}\le\eps$ for every choice of tags $t$.
 
 On each $I_k$ there are points $t_k$ with $f(t_k)>M_k-\eta$ and $s_k$ with
 $f(s_k)<m_k+\eta$. Multiplying by $\Delta\alpha_k\ge0$ and summing over $k$,
 \begin{align*}
-  \Usum(f,\alpha,P)&\le S(f,\alpha,P,t)+\eta A\le I+2\eps,\\
-  \Lsum(f,\alpha,P)&\ge S(f,\alpha,P,s)-\eta A\ge I-2\eps .
+  \Usum(f,\alpha,P)&\le S(f,\alpha,P,t)+\eta A\le J+2\eps,\\
+  \Lsum(f,\alpha,P)&\ge S(f,\alpha,P,s)-\eta A\ge J-2\eps .
 \end{align*}
 So $\Usum(f,\alpha,P)-\Lsum(f,\alpha,P)\le4\eps$. As $\eps>0$ was arbitrary,
 Riemann's criterion (\cref{variation:lem:criterion}(ii)) shows that $f$ is
 integrable. The same two lines give
-$I-2\eps\le\int_a^bf\dd\alpha\le I+2\eps$ for every $\eps>0$; hence
-$\int_a^bf\dd\alpha=I$.
+$J-2\eps\le\int_a^bf\dd\alpha\le J+2\eps$ for every $\eps>0$; hence
+$\int_a^bf\dd\alpha=J$.
 \end{proof}
 
 So far $\alpha$ was increasing. By Jordan's theorem an integrator of bounded
