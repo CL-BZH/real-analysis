@@ -17,8 +17,8 @@ $x\in\R$.
 \end{essdef}
 
 \begin{essthm}[3]{Properties of the exponential}{elementary:thm:exp}
-The series $\sum_{n\ge0}\frac{x^n}{n!}$ that defines the exponential $E$ has radius
-$\infty$, and $E'=E$, $E(0)=1$, which determines $E$
+The series $\sum_{n\ge0}\frac{x^n}{n!}$ that defines the exponential $E$ has
+radius $\infty$, and $E'=E$, $E(0)=1$, which determines $E$
 (\bk{derivative:prop:ode}). Moreover, for all $x,y\in\R$, $E(x+y)=E(x)E(y)$;
 $E>0$, $E(-x)= \frac1{E(x)}$, $E$ is strictly increasing and convex;
 $E(x)\to\infty$ as $x\to\infty$ and $E(x)\to0$ as $x\to-\infty$, so
@@ -63,12 +63,13 @@ $p>1$, and that on $(0,1]$ if and only if $p<1$
 For $x\in\R$, $\cosh x=\frac{e^x+e^{-x}}2$ and $\sinh x=\frac{e^x-e^{-x}}2$.
 \end{essdef}
 
-\needspace{9\baselineskip}
+\Needspace{9\baselineskip}
 \begin{essthm}[3]{Properties of the hyperbolic functions}{elementary:prop:hyperbolic}
 $\cosh$ is even and $\sinh$ is odd; $\cosh^2x-\sinh^2x=1$ and $\cosh x\ge1$;
-$\sinh'=\cosh$ and $\cosh'=\sinh$; $\cosh x=\sum_{n=0}^\infty\frac{x^{2n}}{(2n)!}$
-and $\sinh x=\sum_{n=0}^\infty\frac{x^{2n+1}}{(2n+1)!}$ for all $x\in\R$. $\sinh$
-is a strictly increasing bijection of $\R$ onto $\R$, with inverse
+$\sinh'=\cosh$ and $\cosh'=\sinh$; $\cosh
+x=\sum_{n=0}^\infty\frac{x^{2n}}{(2n)!}$ and $\sinh
+x=\sum_{n=0}^\infty\frac{x^{2n+1}}{(2n+1)!}$ for all $x\in\R$. $\sinh$ is a
+strictly increasing bijection of $\R$ onto $\R$, with inverse
 $\sinh^{-1}y=\log\bigl(y+\sqrt{y^2+1}\bigr)$ (solve $(e^x)^2-2ye^x-1=0$ for
 $e^x>0$) and $(\sinh^{-1})'(y)=\frac1{\sqrt{1+y^2}}$.
 \end{essthm}
@@ -124,7 +125,7 @@ $\R$ with $f^{(n)}(0)=0$ for all $n$: its Taylor series at $0$ is $0$, while
 $f>0$ away from $0$. So $f$ is not analytic at $0$.
 \end{essthm}
 
-\needspace{12\baselineskip}
+\Needspace{12\baselineskip}
 \esssection{Comparison of functions}
 
 \begin{essdef}[3]{$o$, $O$ and $\sim$}{elementary:def:landau}
@@ -135,7 +136,7 @@ for some $C\ge0$; $f=o(g)$ if for every $\eps>0$, $\abs f\le\eps\abs g$ near
 $a$; $f\sim g$ if $f-g=o(g)$. We write $f=g+o(h)$ for $f-g=o(h)$.
 \end{essdef}
 
-\needspace{9\baselineskip}
+\Needspace{9\baselineskip}
 \begin{essthm}[3]{Comparison through quotients}{elementary:lem:quotient}
 Let $a\in\R\cup\{\pm\infty\}$ and $f,g$ be defined near $a$
 (\bk{elementary:def:landau}). If $g(x)\ne0$ near $a$, then, as $x\to a$,
@@ -195,7 +196,7 @@ differentiable at $x_0$ ($n\ge1$), then $f(x)=\sum_{k=0}^n
 \frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+o((x-x_0)^n)$ as $x\to x_0$.
 \end{essthm}
 
-\needspace{8\baselineskip}
+\Needspace{8\baselineskip}
 \begin{essproof}[2]{Induction with the mean value theorem}{elementary:thm:taylor-young}
 The setting is that of \bk{elementary:thm:taylor-young}.
 \emph{Step 1.} With $P_n$ the Taylor polynomial of $f$ at $x_0$, $R=f-P_n$ has
@@ -218,8 +219,14 @@ expresses it exactly, so that its sign can be read off
 \end{essthm}
 
 \begin{essthm}[3]{Standard expansions at $0$}{elementary:thm:standard-expansions}
-As $x\to0$, for every $n\ge0$ and every real $\alpha$: $e^x=\sum_{k=0}^n\frac{x^k}{k!}+o(x^n)$; $\frac1{1-x}=\sum_{k=0}^nx^k+o(x^n)$;
-$\log(1+x)=\sum_{k=1}^n\frac{(-1)^{k+1}x^k}k+o(x^n)$; $\sin x=\sum_{k=0}^n\frac{(-1)^kx^{2k+1}}{(2k+1)!}+o(x^{2n+2})$; $\cos x=\sum_{k=0}^n\frac{(-1)^kx^{2k}}{(2k)!}+o(x^{2n+1})$; $\arctan x=\sum_{k=0}^n\frac{(-1)^kx^{2k+1}}{2k+1}+o(x^{2n+2})$; $(1+x)^\alpha=\sum_{k=0}^n\binom\alpha kx^k+o(x^n)$ with $\binom\alpha k=\frac{\alpha(\alpha-1)
+As $x\to0$, for every $n\ge0$ and every real $\alpha$:
+$e^x=\sum_{k=0}^n\frac{x^k}{k!}+o(x^n)$; $\frac1{1-x}=\sum_{k=0}^nx^k+o(x^n)$;
+$\log(1+x)=\sum_{k=1}^n\frac{(-1)^{k+1}x^k}k+o(x^n)$; $\sin
+x=\sum_{k=0}^n\frac{(-1)^kx^{2k+1}}{(2k+1)!}+o(x^{2n+2})$; $\cos
+x=\sum_{k=0}^n\frac{(-1)^kx^{2k}}{(2k)!}+o(x^{2n+1})$; $\arctan
+x=\sum_{k=0}^n\frac{(-1)^kx^{2k+1}}{2k+1}+o(x^{2n+2})$;
+$(1+x)^\alpha=\sum_{k=0}^n\binom\alpha kx^k+o(x^n)$ with $\binom\alpha
+k=\frac{\alpha(\alpha-1)
 \cdots(\alpha-k+1)}{k!}$. A power series gives an expansion of every order,
 with error $O(x^{n+1})$, if its radius is positive
 (\bk{elementary:prop:series-expansion}).
@@ -257,7 +264,7 @@ $(1+\frac1n)^n=e(1-\frac1{2n}+o(\frac1n))$, so $e-(1+\frac1n)^n\sim\frac
 e{2n}$.
 \end{essex}
 
-\needspace{11\baselineskip}
+\Needspace{11\baselineskip}
 \begin{essthm}[3]{Comparison by equivalents}{elementary:thm:equivalent-tests}
 Let $(a_n)$, $(b_n)$ be real sequences with $b_n\ge0$ for large $n$. If
 $a_n=O(b_n)$ and $\sum b_n$ converges, then $\sum a_n$ converges absolutely;
@@ -285,8 +292,9 @@ the first diverges and that of the second converges.
 \begin{tight}
   \item \exr{elementary:exr:limit}: $(1+\frac xn)^n\to e^x$ for every
         $x\in\R$ (\stars{3}).
-  \item \exr{elementary:exr:log-growth}: for every $a>0$, $\frac{\log
-        x}{x^a}\to0$ at $\infty$ and $x^a\log x\to0$ at $0^+$ (\stars{2}).
+  \item \exr{elementary:exr:log-growth}: $x^{1/x}\to1$ and
+        $\frac{\log(\log x)}{\log x}\to0$ as $x\to\infty$, $x^x\to1$ as
+        $x\to0^+$ (\stars{2}).
   \item \exr{elementary:exr:log-inequalities}: $\frac x{1+x}\le\log(1+x)\le x$
         for $x>-1$; $\sum_{k\le n}\frac1k-\log n$ converges to Euler's
         constant (\stars{3}).
@@ -297,8 +305,8 @@ the first diverges and that of the second converges.
         discontinuous at $0$ (\stars{2}).
   \item \exr{elementary:exr:pi}: $3<\pi<3.2$ from the cosine series
         (\stars{1}).
-  \item \exr{elementary:exr:log2}: $\log2=\sum_{n=1}^\infty\frac1{n2^n}$, which converges
-        much faster than $1-\frac12+\frac13-\cdots$ (\stars{1}).
+  \item \exr{elementary:exr:log2}: $\log2=\sum_{n=1}^\infty\frac1{n2^n}$, which
+        converges much faster than $1-\frac12+\frac13-\cdots$ (\stars{1}).
   \item \exr{elementary:exr:bump}: smooth functions equal to $0$ on one
         interval and $1$ on another (\stars{1}).
   \item \exr{elementary:exr:sigmoid}: the sigmoid $\sigma(x)=\frac1{1+e^{-x}}$
@@ -309,14 +317,15 @@ the first diverges and that of the second converges.
         $\frac12\log\frac{1+y}{1-y}$, and $\tanh x=2\sigma(2x)-1$ for the
         sigmoid $\sigma$ (\stars{2}).
   \item \exr{elementary:exr:taylor-exp}: $\abs{e^x-\sum_{k\le
-        n}\frac{x^k}{k!}}\le \frac{\abs x^{n+1}}{(n+1)!}e^{\abs x}$ from $E'=E$ and
-        $E(0)=1$ alone (\stars{2}).
+        n}\frac{x^k}{k!}}\le \frac{\abs x^{n+1}}{(n+1)!}e^{\abs x}$ from $E'=E$
+        and $E(0)=1$ alone (\stars{2}).
   \item \exr{elementary:exr:sinc}: the improper integral of $\frac{\sin x}x$ on
         $[1,\infty)$ converges, that of $\frac{\abs{\sin x}}x$ diverges
         (\stars{3}).
   \item \exr{elementary:exr:expansions}: $e^x\sin x=x+x^2+\frac{x^3}3+o(x^3)$,
-        $\log\cos x=-\frac{x^2}2-\frac{x^4}{12}+o(x^4)$, $\sqrt{1+x}=1+\frac x2-
-        \frac{x^2}8+o(x^2)$ (\stars{3}).
+        $\log\cos x=-\frac{x^2}2-\frac{x^4}{12}+o(x^4)$, $\sqrt[3]{1+x}=1+\frac
+        x3-
+        \frac{x^2}9+o(x^2)$ (\stars{3}).
   \item \exr{elementary:exr:expansion-limits}:
         $\frac{e^x-1-x}{x^2}\to\frac12$,
         $\frac1{\sin^2x}-\frac1{x^2}\to\frac13$ and

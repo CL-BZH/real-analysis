@@ -24,46 +24,51 @@ close to $e=2.7182\ldots$
 
 % ---------------------------------------------------------------------
 \solution{elementary:exr:log-growth}
-\emph{At infinity.} Put $t=\log x$, so that $x=e^t$ and $x^a=e^{at}$, and put
-$s=at$. Then
-\[
-  \frac{\log x}{x^a}=\frac t{e^{at}}=\frac1a\cdot\frac s{e^s}.
-\]
-As $x\to\infty$, $t=\log x\to\infty$
-(Proposition~\ref*{book-elementary:prop:log-limits}(i)), so $s\to\infty$, and
-$\frac s{e^s}\to0$ by Proposition~\ref*{book-elementary:prop:growth} with $k=1$.
+By Definition~\ref*{book-elementary:def:powers}, $a^b=e^{b\log a}$ for $a>0$. In
+(a) we use Proposition~\ref*{book-elementary:prop:compared} with
+$\alpha=\beta=1$: $\frac{\log x}x\to0$ as $x\to\infty$, and $x\abs{\log x}\to0$
+as $x\to0^+$.
 
-\emph{At $0^+$.} Put $y=\frac1x$. Then $\log x=-\log y$ and $x^a=\frac1{y^a}$;
-so $x^a\log x=-\frac{\log y}{y^a}$. As $x\to0^+$, $y\to\infty$, and the quotient
-tends to $0$ by the first part.
+(a) As $x\to\infty$, $x^{1/x}=e^{(\log x)/x}$, and the exponent tends to $0$.
+Since $\exp$ is continuous at $0$, $x^{1/x}\to e^0=1$. (For $x=n$ this is again
+the limit $n^{1/n}\to1$ of Proposition~\ref*{book-sequences:prop:standard}.)
+
+As $x\to0^+$, $x^x=e^{x\log x}$, and the exponent tends to $0$; hence
+$x^x\to e^0=1$. For example $0.01^{0.01}=0.9549\ldots$
+
+(b) For $x>1$ put $t=\log x>0$. The quotient is $\frac{\log t}t$. As
+$x\to\infty$, $t\to\infty$
+(Proposition~\ref*{book-elementary:prop:log-limits}(i)), and so
+$\frac{\log t}t\to0$.
+
+(c) Let $x>e^{(e^2)}$ and $t=\log x$. Then $t>e^2$, so $\log t>2$. Hence
+\[
+  (\log x)^{\log x}=t^t=e^{t\log t}>e^{2t}=(e^t)^2=x^2 .
+\]
+So $(\log x)^{\log x}$ grows faster than $x$, although every fixed power of
+$\log x$ grows more slowly than $x$. (The number $e^{(e^2)}$ is about $1618$.)
 
 % ---------------------------------------------------------------------
 \solution{elementary:exr:log-inequalities}
-\emph{Upper bound.} This is also
-Proposition~\ref*{book-elementary:prop:log-limits}(iii), proved there from
-$e^y\ge1+y$; here is a direct proof. The function $\varphi(x)=x-\log(1+x)$ on
-$(-1,\infty)$ has $\varphi'(x)=1-\frac1{1+x}=\frac x{1+x}$, which is $\le0$ on
-$(-1,0]$ and $\ge0$ on $[0,\infty)$. So $\varphi$ is decreasing on $(-1,0]$
-and increasing on $[0,\infty)$
-(Corollary~\ref*{book-derivative:cor:mvt}): its smallest value is
-$\varphi(0)=0$. Hence $\varphi\ge0$, that is, $\log(1+x)\le x$.
-
-\emph{Lower bound.} The function $\psi(x)=\log(1+x)-\frac x{1+x}$ has, by
-the quotient rule,
+\emph{Lower bound.} The function $\psi(x)=\log(1+x)-\frac x{1+x}$ on
+$(-1,\infty)$ has, by the quotient rule,
 \[
   \psi'(x)=\frac1{1+x}-\frac{(1+x)-x}{(1+x)^2}
   =\frac1{1+x}-\frac1{(1+x)^2}=\frac x{(1+x)^2}.
 \]
-Again $\psi'\le0$ on $(-1,0]$ and $\psi'\ge0$ on $[0,\infty)$; so
-$\psi\ge\psi(0)=0$, that is, $\frac x{1+x}\le\log(1+x)$.
+So $\psi'\le0$ on $(-1,0]$ and $\psi'\ge0$ on $[0,\infty)$: the function $\psi$
+is decreasing on $(-1,0]$ and increasing on $[0,\infty)$
+(Corollary~\ref*{book-derivative:cor:mvt}(ii)), and its smallest value is
+$\psi(0)=0$. Hence $\psi\ge0$, that is, $\frac x{1+x}\le\log(1+x)$.
 
 \emph{Euler's constant.} Let $a_n=\sum_{k=1}^n\frac1k-\log n$. Then
 \[
-  a_{n+1}-a_n=\frac1{n+1}-\log\Bigl(1+\frac1n\Bigr)\le\frac1{n+1}-\frac{1/n}{1+1/n}=0,
+  a_{n+1}-a_n=\frac1{n+1}-\log\Bigl(1+\frac1n\Bigr)
+  \le\frac1{n+1}-\frac{1/n}{1+1/n}=0,
 \]
 by the lower bound with $x=\frac1n$; so $(a_n)$ decreases.
 
-To find a lower bound of $a_n$, we use the upper bound with $x=\frac1k$. Since
+To find a lower bound of $a_n$, we use $\log(1+x)\le x$ with $x=\frac1k$. Since
 $\log(1+\frac1k)=\log\frac{k+1}k=\log(k+1)-\log k$, the sum telescopes:
 \[
   \sum_{k=1}^n\frac1k\ge\sum_{k=1}^n\log\Bigl(1+\frac1k\Bigr)
@@ -96,7 +101,6 @@ We use $\sin(\frac\pi2+2\pi n)=1$, $\sin(\frac{3\pi}2+2\pi n)=-1$, $\cos(2\pi
 n)=1$ and $\cos((2n+1)\pi)=-1$ for integers $n\ge1$
 (Theorem~\ref*{book-elementary:thm:pi} and
 Proposition~\ref*{book-elementary:prop:signs}(i)).
-
 
 (a) \emph{Continuity.} Since $\abs{\sin\frac1x}\le1$, $\abs{g(x)}\le\abs x$ for
 all $x$, so $g(x)\to0=g(0)$ as $x\to0$: $g$ is continuous at $0$. At every
@@ -217,8 +221,8 @@ for $n=0$. If $h^{(n)}(0)=0$, the difference quotient is
   \frac1xP_n\bigl(\frac1x\bigr)e^{-1/x}&\text{for }x>0 .\end{cases}
 \]
 The second expression tends to $0$ as $x\to0^+$ by the limit above, with
-$Q(u)=uP_n(u)$. Both one-sided limits are $0$, so $h^{(n+1)}(0)=0$. Hence $h$ has
-derivatives of all orders on $\R$: it is $C^\infty$.
+$Q(u)=uP_n(u)$. Both one-sided limits are $0$, so $h^{(n+1)}(0)=0$. Hence $h$
+has derivatives of all orders on $\R$: it is $C^\infty$.
 
 (b) The functions $h(x)$ and $h(1-x)$ are $C^\infty$ (the second by the
 chain rule) and $\ge0$. Their sum is positive everywhere: if $x\le0$ then
@@ -256,8 +260,8 @@ $\frac{1-p}p>0$,
   p=\frac1{1+e^{-x}}\iff1+e^{-x}=\frac1p\iff e^{-x}=\frac{1-p}p
   \iff-x=\log\frac{1-p}p\iff x=\log\frac p{1-p}.
 \]
-So every $p\in(0,1)$ is the value of $\sigma$ at exactly one point: $\sigma$ is a
-bijection of $\R$ onto $(0,1)$, with inverse $p\mapsto\log\frac p{1-p}$.
+So every $p\in(0,1)$ is the value of $\sigma$ at exactly one point: $\sigma$ is
+a bijection of $\R$ onto $(0,1)$, with inverse $p\mapsto\log\frac p{1-p}$.
 
 \emph{Log-sum-exp.} Both sides are symmetric in $x,y$, so we may assume
 $x\ge y$, that is $\max(x,y)=x$. Then $0<e^y\le e^x$, so
@@ -303,8 +307,8 @@ between $0$ and $x$ with
   E(x)-\sum_{k=0}^n\frac{x^k}{k!}=\frac{E^{(n+1)}(c)}{(n+1)!}x^{n+1}
   =\frac{E(c)}{(n+1)!}x^{n+1}.
 \]
-The function $E$ is positive and increasing, which follows from $E'=E$ and $E(0)=1$
-alone (Theorem~\ref*{book-elementary:thm:exp}). As $c\le\abs x$,
+The function $E$ is positive and increasing, which follows from $E'=E$ and
+$E(0)=1$ alone (Theorem~\ref*{book-elementary:thm:exp}). As $c\le\abs x$,
 $0<E(c)\le E(\abs x)=e^{\abs x}$, and
 \[
   \Bigl|E(x)-\sum_{k=0}^n\frac{x^k}{k!}\Bigr|
@@ -380,9 +384,9 @@ Proposition~\ref*{book-elementary:prop:expansion-ops}(ii):
 the terms in $y^3$, $y^4$ only contribute degrees $\ge6$. As a check,
 $\log(\cos x)$ is even, and only even powers appear.
 
-(c) With $\alpha=\frac12$: $\binom{1/2}1=\frac12$ and
-$\binom{1/2}2=\frac{\frac12(-\frac12)}2=-\frac18$, so
-$\sqrt{1+x}=1+\frac x2-\frac{x^2}8+o(x^2)$.
+(c) With $\alpha=\frac13$: $\binom{1/3}1=\frac13$ and
+$\binom{1/3}2=\frac{\frac13(-\frac23)}2=-\frac19$, so
+$\sqrt[3]{1+x}=1+\frac x3-\frac{x^2}9+o(x^2)$.
 
 % ---------------------------------------------------------------------
 \solution{elementary:exr:expansion-limits}

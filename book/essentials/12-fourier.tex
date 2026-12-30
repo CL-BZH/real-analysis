@@ -20,8 +20,8 @@ mx\sin nx\dd x=0$, and $\int_{-\pi}^\pi\cos^2 nx\dd
 x=\int_{-\pi}^\pi\sin^2nx\dd x=\pi$ for $n\ge1$. By translation invariance
 (\bk{fourier:lem:translation}) and periodicity, the integral of a
 $2\pi$-periodic integrable function over any interval of length $2\pi$ is the
-same (\bk{fourier:prop:period}); and $\int_{-c}^ch=0$ for odd $h$, $2\int_0^ch$ for even $h$, by
-reflection $t\mapsto-t$ (\bk{fourier:cor:parity}).
+same (\bk{fourier:prop:period}); and $\int_{-c}^ch=0$ for odd $h$, $2\int_0^ch$
+for even $h$, by reflection $t\mapsto-t$ (\bk{fourier:cor:parity}).
 \end{essthm}
 
 \begin{essdef}[3]{Fourier series}{fourier:def:series}
@@ -33,8 +33,9 @@ partial sums $S_Nf(x)=\frac{a_0}2+\sum_{n=1}^N(a_n\cos nx+b_n\sin nx)$. An
 even $f$ has $b_n=0$, an odd one $a_n=0$ (\bk{fourier:cor:even-odd}); we
 write $f\sim\frac{a_0}2+\sum_{n\ge1}(a_n\cos nx+b_n\sin nx)$, with no claim of
 convergence. The
-formulas are forced: for a trigonometric polynomial $T=\frac{c_0}2+\sum_{n=1}^N(c_n\cos nx+d_n\sin nx)$, orthogonality gives back $c_n$ and $d_n$ as its
-coefficients (\bk{fourier:prop:trig-coefficients}).
+formulas are forced: for a trigonometric polynomial
+$T=\frac{c_0}2+\sum_{n=1}^N(c_n\cos nx+d_n\sin nx)$, orthogonality gives back
+$c_n$ and $d_n$ as its coefficients (\bk{fourier:prop:trig-coefficients}).
 \end{essdef}
 
 \begin{essex}[3]{The sawtooth}{fourier:ex:sawtooth}
@@ -61,7 +62,7 @@ language of linear algebra, $S_Nf$ is the orthogonal projection of $f$ on the
 trigonometric polynomials of degree $\le N$.
 \end{essthm}
 
-\needspace{8\baselineskip}
+\Needspace{8\baselineskip}
 \begin{essproof}[2]{Expand the square and complete squares}{fourier:thm:best}
 The setting is that of \bk{fourier:thm:best}. \emph{Step 1.}
 $\norm{f-T}_2^2=\int_{-\pi}^\pi f^2-2\int_{-\pi}^\pi fT+\int_{-\pi}^\pi T^2$.
@@ -120,14 +121,14 @@ $\sum_{n=1}^\infty\frac1{n^2}=\frac43\cdot\frac{\pi^2}8=\frac{\pi^2}6$.
 
 \begin{esspitfall}
 Continuity alone does not give pointwise convergence: there are continuous
-$2\pi$-periodic functions whose Fourier series diverge at some points (first shown by du Bois-Reymond, in the 1870s; the book does not construct one, see Stein \&
-Shakarchi, \emph{Fourier Analysis}, Chapter~3, Section~2.2). The reason is the
-size
-of the Dirichlet kernel: $\int_{-\pi}^\pi\abs{D_N}\ge c\log N$
+$2\pi$-periodic functions whose Fourier series diverge at some points (first
+shown by du Bois-Reymond, in the 1870s; the book does not construct one, see
+Stein \& Shakarchi, \emph{Fourier Analysis}, Chapter~3, Section~2.2). The reason
+is the size of the Dirichlet kernel: $\int_{-\pi}^\pi\abs{D_N}\ge c\log N$
 (\exr{fourier:exr:lebesgue-constants}).
 \end{esspitfall}
 
-\needspace{14\baselineskip}
+\Needspace{14\baselineskip}
 \esssection{Ces\`aro means and Parseval}
 
 \begin{essdef}[2]{Ces\`aro means and Fej\'er kernel}{fourier:def:fejer}
@@ -153,9 +154,9 @@ The setting is that of \bk{fourier:thm:fejer}. \emph{Step 1.}
 $\abs{\sigma_Nf(x)-f(x)}\le\frac1\pi\int_{-\pi}^\pi\abs{f(x+t)-f(x)}F_N(t)\dd
 t$, as $F_N\ge0$ has integral $\pi$. \emph{Step 2.} $f$ is uniformly
 continuous: choose $\delta\in(0,\pi]$ with $\abs{f(x+t)-f(x)}<\frac\eps2$ for
-$\abs t<\delta$; this part is at most $\frac\eps2$. \emph{Step 3.} For $\delta\le\abs
-t\le\pi$ the integrand is at most $2M\cdot\frac1{2(N+1)\sin^2(\delta/2)}$,
-$M=\max\abs f$, so this part is at most
+$\abs t<\delta$; this part is at most $\frac\eps2$. \emph{Step 3.} For
+$\delta\le\abs t\le\pi$ the integrand is at most
+$2M\cdot\frac1{2(N+1)\sin^2(\delta/2)}$, $M=\max\abs f$, so this part is at most
 $\frac1\pi\cdot2\pi\cdot\frac{M}{(N+1)\sin^2(\delta/2)}
 =\frac{2M}{(N+1)\sin^2(\delta/2)}$, which is $<\frac\eps2$ for large $N$,
 uniformly in $x$.
@@ -180,8 +181,9 @@ $2\pi$-periodic $g$ with $\norm{f-g}_2<\eps$
 (\bk{fourier:lem:mean-square-density}; replace $f$ by a step function, then
 join the steps by short straight segments), and
 $\norm{f-S_Nf}_2\le\norm{f-S_Ng}_2$ because $S_Nf$ is the closest
-trigonometric polynomial of degree $\le N$ to $f$. The general case covers functions with jumps: for the sawtooth (\bk{fourier:ex:sawtooth}), which is
-not continuous, it gives $\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$.
+trigonometric polynomial of degree $\le N$ to $f$. The general case covers
+functions with jumps: for the sawtooth (\bk{fourier:ex:sawtooth}), which is not
+continuous, it gives $\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$.
 \end{essthm}
 
 \begin{esspitfall}
@@ -198,12 +200,13 @@ equal to $0$. Such an $f$ vanishes at every point where it is continuous
         coefficients involve the terms of the series.
   \item Compute the coefficients, using parity.
   \item Evaluate at a point where Dirichlet's theorem applies ($\abs x$ at $0$
-        gives $\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$), or apply Parseval ($\abs x$
-        gives $\sum_{n=1}^\infty\frac1{n^4}=\frac{\pi^4}{90}$, \exr{fourier:exr:zeta4}).
+        gives $\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$), or apply Parseval
+        ($\abs x$ gives $\sum_{n=1}^\infty\frac1{n^4}=\frac{\pi^4}{90}$,
+        \exr{fourier:exr:zeta4}).
 \end{steps}
 \end{essmethod}
 
-\needspace{25\baselineskip}
+\Needspace{25\baselineskip}
 \esssection{Exercises}
 
 \begin{essexercises}
@@ -212,15 +215,17 @@ equal to $0$. Such an $f$ vanishes at every point where it is continuous
         extended periodically, has the series
         $\frac4\pi\sum_{k\ge0}\frac{\sin(2k+1)x}{2k+1}$, and
         $1-\frac13+\frac15-\cdots=\frac\pi4$ (\stars{3}).
-  \item \exr{fourier:exr:zeta4}: Parseval for $\abs x$ gives $\sum_{n=1}^\infty\frac1{n^4}=
+  \item \exr{fourier:exr:zeta4}: Parseval for $\abs x$ gives
+        $\sum_{n=1}^\infty\frac1{n^4}=
         \frac{\pi^4}{90}$ (\stars{3}).
   \item \exr{fourier:exr:smoothness}: for $2\pi$-periodic $f$ of class $C^1$
         the coefficients are summable and the series converges uniformly to
         $f$; for $C^k$, $n^ka_n,n^kb_n\to0$ (\stars{3}).
   \item \exr{fourier:exr:parity}:
         $x^2\sim\frac{\pi^2}3+4\sum_{n\ge1}\frac{(-1)^n}{n^2}\cos nx$ on
-        $[-\pi,\pi]$, and $\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}$;
-        $\abs{\sin x}\sim\frac2\pi-\frac4\pi\sum_{k\ge1}\frac{\cos2kx}{4k^2-1}$
+        $[-\pi,\pi]$, and
+        $\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}$; $\abs{\sin
+        x}\sim\frac2\pi-\frac4\pi\sum_{k\ge1}\frac{\cos2kx}{4k^2-1}$
         (\stars{2}).
   \item \exr{fourier:exr:lebesgue-constants}: $\int_{-\pi}^\pi\abs{D_N}\ge
         c\log N$ (\stars{1}).

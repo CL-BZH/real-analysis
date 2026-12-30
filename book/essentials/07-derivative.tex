@@ -34,9 +34,10 @@ $c\in I$. Then $f$ is differentiable at $c$ if and only if
 $f(x)-f(c)=\varphi(x)(x-c)$ on $I$ for some $\varphi\colon I\to\R$ continuous at
 $c$; then $f'(c)=\varphi(c)$. In particular a function differentiable at $c$ is
 continuous at $c$ (\bk{derivative:cor:continuous}). The tangent
-$T(x)=f(c)+f'(c)(x-c)$ is the best affine approximation near $c$: for every other
-affine function $A$ there is $\delta>0$ with $\abs{f(x)-T(x)}<\abs{f(x)-A(x)}$ for
-$x\in I$, $0<\abs{x-c}<\delta$ (\bk{derivative:prop:best-affine}).
+$T(x)=f(c)+f'(c)(x-c)$ is the best affine approximation near $c$: for every
+other affine function $A$ there is $\delta>0$ with
+$\abs{f(x)-T(x)}<\abs{f(x)-A(x)}$ for $x\in I$, $0<\abs{x-c}<\delta$
+(\bk{derivative:prop:best-affine}).
 \end{essthm}
 
 \begin{essthm}[3]{Differentiation rules}{derivative:thm:rules}
@@ -44,8 +45,8 @@ Let $I$ be an interval with more than one point, $f,g\colon I\to\R$
 differentiable at $c\in I$, and $k\in\R$. Then at $c$: $(f+g)'=f'+g'$,
 $(kf)'=kf'$, $(fg)'=f'g+fg'$, and $(\frac fg)'=\frac{f'g-fg'}{g^2}$ if
 $g(c)\ne0$. Chain rule: if $f$ is differentiable at $c$ and $g$ is instead a
-function on an interval containing $f(I)$, differentiable at $f(c)$, then $(g\circ
-f)'(c)=g'(f(c))f'(c)$ (\bk{derivative:thm:chain}).
+function on an interval containing $f(I)$, differentiable at $f(c)$, then
+$(g\circ f)'(c)=g'(f(c))f'(c)$ (\bk{derivative:thm:chain}).
 \end{essthm}
 
 \begin{essproof}[2]{Chain rule: multiply the factorisations}{derivative:thm:chain}
@@ -121,8 +122,8 @@ for $x^2\sin\frac1x$ extended by $0$ at $0$
 \begin{essthm}[3]{L'H\^opital's rule, $\frac00$ form}{derivative:thm:lhopital}
 Let $a<b$ and $f,g$ be continuous on $[a,b)$ and differentiable on $(a,b)$,
 with $f(a)=g(a)=0$ and $g'\ne0$ on $(a,b)$. If
-$\frac{f'(x)}{g'(x)}\to L\in\R$ as $x\to a^+$, then $\frac{f(x)}{g(x)}\to L$. The same holds from the left, hence
-for two-sided limits at an interior point.
+$\frac{f'(x)}{g'(x)}\to L\in\R$ as $x\to a^+$, then $\frac{f(x)}{g(x)}\to L$.
+The same holds from the left, hence for two-sided limits at an interior point.
 \end{essthm}
 
 \begin{essproof}[2]{Cauchy on $[a,x]$}{derivative:thm:lhopital}
@@ -151,10 +152,10 @@ $P_n^{(j)}(x_0)=f^{(j)}(x_0)$ for $j\le n$, and $P_n^{(n+1)}=0$
 
 \begin{essthm}[3]{Taylor's theorem with Lagrange remainder}{derivative:thm:taylor}
 Let $f$ be $n+1$ times differentiable on an interval $I$ containing $x_0$ and
-$x$, $n\ge0$, and $P_n(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k$ its Taylor
-polynomial at $x_0$ (\bk{derivative:def:taylor}). Then for some $c$ between
-$x_0$ and $x$, $f(x)=P_n(x)+\frac{f^{(n+1)}(c)}{(n+1)!}(x-x_0)^{n+1}$. The
-local form (Taylor--Young) and the integral form are in
+$x$, $n\ge0$, and $P_n(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k$ its
+Taylor polynomial at $x_0$ (\bk{derivative:def:taylor}). Then for some $c$
+between $x_0$ and $x$, $f(x)=P_n(x)+\frac{f^{(n+1)}(c)}{(n+1)!}(x-x_0)^{n+1}$.
+The local form (Taylor--Young) and the integral form are in
 Chapter~\bk{ch:elementary} (\bk{elementary:thm:taylor-young},
 \bk{elementary:thm:taylor-integral}).
 \end{essthm}
@@ -164,8 +165,8 @@ The setting is that of \bk{derivative:thm:taylor}.
 \emph{Step 1.} Choose $M$ with $f(x)=P_n(x)+M(x-x_0)^{n+1}$, and let $g(t)=f(t)-
 P_n(t)-M(t-x_0)^{n+1}$. \emph{Step 2.} $g$ and its first $n$ derivatives vanish
 at $x_0$, and $g(x)=0$. \emph{Step 3.} Rolle gives $x_1$ between $x_0$ and $x$
-with $g'(x_1)=0$, then $x_2$ between $x_0$ and $x_1$ with $g''(x_2)=0$, \dots, $c=x_{n+1}$ with
-$g^{(n+1)}(c)=f^{(n+1)}(c)-(n+1)!\,M=0$.
+with $g'(x_1)=0$, then $x_2$ between $x_0$ and $x_1$ with $g''(x_2)=0$, \dots,
+$c=x_{n+1}$ with $g^{(n+1)}(c)=f^{(n+1)}(c)-(n+1)!\,M=0$.
 \end{essproof}
 
 \begin{essex}[2]{Estimating a remainder}{derivative:ex:remainder}
@@ -203,7 +204,7 @@ $f'$), a convex differentiable function has a global minimum.
 \begin{steps}
   \item Study $h=f-g$: compute $h'$, find its sign, deduce where $h$
         increases and decreases (\bk{derivative:cor:mvt}), and compare with
-        the value of $h$ at its minimum; for example $x-\log(1+x)$ is
+        the value of $h$ at its minimum; for example $\log(1+x)-\frac x{1+x}$ is
         smallest at $0$ (\exr{elementary:exr:log-inequalities}).
   \item Or use convexity: a convex function lies above its tangents and below
         its chords, and Jensen's inequality (\exr{derivative:exr:jensen}).

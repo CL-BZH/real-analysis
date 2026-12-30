@@ -13,11 +13,14 @@ $\norm{f_n-0}_\infty\le\frac1n\to0$.
 
 (b) The limit is $0$: $f_n(0)=0$, and for $x>0$,
 \[
-  0\le f_n(x)=\frac{nx}{1+n^2x^2}\le\frac{nx}{n^2x^2}=\frac1{nx}\to0 .
+  0\le f_n(x)=\frac{n^2x}{1+n^3x^2}\le\frac{n^2x}{n^3x^2}=\frac1{nx}\to0 .
 \]
-The convergence is not uniform: $\frac1n\in[0,1]$ and
-$f_n(\frac1n)=\frac1{1+1}=\frac12$ for every $n$, so
-$\norm{f_n-0}_\infty\ge\frac12$.
+The convergence is not uniform. At the point $x_n=\frac1{n^2}\in[0,1]$ we have
+$n^2x_n=1$ and $n^3x_n^2=\frac{n^3}{n^4}=\frac1n$, so
+\[
+  f_n(x_n)=\frac1{1+\frac1n}\ge\frac12\qquad\text{for every }n .
+\]
+Hence $\norm{f_n-0}_\infty\ge\frac12$.
 
 (c) The limit is $0$: at $x=1$ every $f_n(1)=0$, and for $0\le x<1$,
 $0\le f_n(x)\le x^n\to0$.
@@ -72,11 +75,17 @@ $n$: the products converge pointwise to $x^2$, not uniformly.
 
 % ---------------------------------------------------------------------
 \solution{function-series:exr:dini}
-(a) On $K=(0,1)$, $x^n$ decreases to the continuous limit $0$, but
-$\sup_{(0,1)}x^n=1$ for all $n$ (as $x\to1^-$, $x^n\to1$).
+(a) Let $K=[0,\infty)$, which is closed and not bounded, and
+$f_n(x)=\frac x{x+n}$. These functions are continuous on $K$. For fixed $x\ge0$
+the denominator increases with $n$, so $f_n(x)$ decreases, and $f_n(x)\to0$: the
+limit is the continuous function $0$. But $f_n(n)=\frac n{2n}=\frac12$, so
+$\norm{f_n-0}_\infty\ge\frac12$ for all $n$.
 
-(b) On $[0,1]$, $x^n$ decreases to a discontinuous limit; the convergence is not
-uniform (Example~\ref*{book-function-series:ex:powers}).
+(b) On $K=[0,1]$ let $f_n(x)=\frac1{1+nx}$. These functions are continuous, and
+$f_n(x)$ decreases with $n$ for every $x$. As $n\to\infty$, $f_n(0)=1\to1$ and
+$f_n(x)\to0$ for $x>0$: the limit $f$, with $f(0)=1$ and $f(x)=0$ for
+$0<x\le1$, is not continuous at $0$. The convergence is not uniform, because
+$\abs{f_n(\frac1n)-f(\frac1n)}=\frac1{1+1}=\frac12$ for all $n$.
 
 (c) On $[0,1]$, for $n\ge2$ let $f_n$ be the tent of height $1$ on
 $[0,\frac2n]$, with its peak at $\frac1n$: $f_n(x)=nx$ on $[0,\frac1n]$,
@@ -94,11 +103,17 @@ The sequence is neither decreasing nor increasing. For $n\ge3$,
   =f_{n-1}\bigl(\tfrac1{n-1}\bigr).
 \]
 
-(d) On $[0,1]$ let $f_n(x)=1$ for $0<x<\frac1n$ and $f_n(x)=0$ otherwise. Since
-$(0,\frac1{n+1})\subseteq(0,\frac1n)$, $f_{n+1}\le f_n$. The pointwise limit is
-the continuous function $0$: $f_n(0)=0$, and for $x>0$, $f_n(x)=0$ as soon as
-$n\ge\frac1x$. But $f_n(\frac1{2n})=1$, so $\norm{f_n}_\infty=1$ for all $n$.
-The functions $f_n$ are not continuous at $0$.
+(d) On $[0,1]$ let $f_n(x)=1$ if $x=\frac1k$ for an integer $k\ge n$, and
+$f_n(x)=0$ otherwise. An integer $k\ge n+1$ is also $\ge n$; so $f_{n+1}\le
+f_n$.
+
+The pointwise limit is the continuous function $0$. If $x$ is not of the form
+$\frac1k$ with $k\in\N$, then $f_n(x)=0$ for all $n$; if $x=\frac1k$, then
+$f_n(x)=0$ for all $n>k$. But $f_n(\frac1n)=1$, so $\norm{f_n}_\infty=1$ for all
+$n$.
+
+The function $f_n$ is not continuous: at $x=\frac1n$ its value is $1$, and it is
+$0$ at irrational points arbitrarily close to $\frac1n$.
 
 % ---------------------------------------------------------------------
 \solution{function-series:exr:m-test}
@@ -135,23 +150,29 @@ interior of such an interval, so the sum is differentiable on $\R$.
 (a) Here $a_n=n$ and $a_n^{1/n}=n^{1/n}\to1$, so $R=1$. At $x=\pm1$ the terms
 are $\pm n$ and do not tend to $0$: divergence.
 
-(b) With $a_n=\frac1{n!}$,
-$\frac{a_{n+1}}{a_n}=\frac{n!}{(n+1)!}=\frac1{n+1}\to0$. Therefore, by the ratio
-formula (Proposition~\ref*{book-function-series:prop:ratio}), $R=\infty$, and
-there are no endpoints.
+(b) With $a_n=\frac{n!}{n^n}$, for $n\ge1$,
+\[
+  \frac{a_{n+1}}{a_n}=\frac{(n+1)!}{n!}\cdot\frac{n^n}{(n+1)^{n+1}}
+  =\frac{n^n}{(n+1)^n}=\frac1{\bigl(1+\frac1n\bigr)^n}\to\frac1e .
+\]
+Therefore, by the ratio formula
+(Proposition~\ref*{book-function-series:prop:ratio}), $R=e$.
 
-(With the root formula, for $n\ge2$: among the factors of $n!=1\cdot2\cdots n$,
-at least $\frac n2$ are $\ge\frac n2$, so $n!\ge(\frac n2)^{n/2}$. Hence
-$(n!)^{1/n}\ge\sqrt{n/2}\to\infty$ and $(\frac1{n!})^{1/n}\to0$.)
+At $x=\pm e$ the terms have the absolute values $b_n=a_ne^n$, and
+$\frac{b_{n+1}}{b_n}=\frac e{(1+\frac1n)^n}>1$, because $(1+\frac1n)^n<e$
+(Example~\ref*{book-sequences:ex:e}: the sequence is strictly increasing with
+limit $e$). So $b_n\ge b_1=e$ for all $n\ge1$: the terms do not tend to $0$, and the
+series diverges at $e$ and at $-e$.
 
 (c) With $a_n=n!$, $\frac{a_{n+1}}{a_n}=n+1\to\infty$. Therefore, by the ratio
-formula, $R=0$: the series converges only at $x=0$. (With the root formula:
-$(n!)^{1/n}\to\infty$ by the estimate in (b).)
+formula, $R=0$: the series converges only at $x=0$.
 
-(d) $\bigl(\frac1{n2^n}\bigr)^{1/n}=\frac12n^{-1/n}\to\frac12$, since
-$n^{1/n}\to1$: $R=2$. At $x=2$ the series is $\sum\frac{2^n}{n2^n}=\sum\frac1n$,
-divergent; at $x=-2$ it is $\sum\frac{(-1)^n}n$, convergent by the
-alternating series test (Theorem~\ref*{book-series:thm:alternating}).
+(d) Here $\abs{a_n}^{1/n}=\frac2{(\sqrt n)^{1/n}}=\frac2{\sqrt{n^{1/n}}}\to2$,
+since $n^{1/n}\to1$: $R=\frac12$. At $x=\frac12$ the series is
+$\sum\frac{(-1)^n}{\sqrt n}$, convergent by the alternating series test
+(Theorem~\ref*{book-series:thm:alternating}). At $x=-\frac12$ it is
+$\sum\frac1{\sqrt n}$, divergent
+(Corollary~\ref*{book-series:cor:p-series} with $p=\frac12$).
 
 (e) The coefficient of $x^k$ is $1$ if $k$ is a square and $0$ otherwise, so
 $\abs{a_k}^{1/k}$ is $1$ for infinitely many $k$ (the squares) and $0$ for
@@ -277,7 +298,8 @@ $\abs{x-r_i}<\frac\eps{3L}$. By the Lipschitz bound,
 $\abs{g_k(x)-g_k(r_i)}\le L\abs{x-r_i}<\frac\eps3$ for every $k$. So, for all
 $k,l\ge K$,
 \[
-  \abs{g_k(x)-g_l(x)}\le\abs{g_k(x)-g_k(r_i)}+\abs{g_k(r_i)-g_l(r_i)}+\abs{g_l(r_i)-g_l(x)}
+  \abs{g_k(x)-g_l(x)}\le\abs{g_k(x)-g_k(r_i)}+\abs{g_k(r_i)-g_l(r_i)}
+  +\abs{g_l(r_i)-g_l(x)}
   <\frac\eps3+\frac\eps3+\frac\eps3=\eps .
 \]
 Here $K$ does not depend on $x$. Therefore, by

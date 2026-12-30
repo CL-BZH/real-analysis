@@ -273,7 +273,7 @@ logarithm, also written $\ln$.)
 \end{enumerate}
 \end{theorem}
 
-\needspace{26\baselineskip}
+\Needspace{26\baselineskip}
 The graph of $\log$ is the graph of $\exp$ reflected in the line $y=x$
 (\cref{elementary:fig:exp-log}): the point $(y,e^y)$ of the first graph
 corresponds to the point $(e^y,y)$ of the second. The reflection turns the
@@ -507,7 +507,8 @@ The last step uses (i), and $\frac1x=e^{-\log x}=x^{-1}$ by
 (iii) \emph{The case $p>0$.} As $\log$ and $u\mapsto e^{pu}$ are strictly
 increasing, so is $x\mapsto x^p=e^{p\log x}$.
 
-Let $M>0$, and put $X=M^{1/p}$. For $x>X$, $x^p>X^p=(M^{1/p})^p=M$ by (i). So
+Let $M>0$, and put $x_0=M^{1/p}$. For $x>x_0$, $x^p>x_0^p=(M^{1/p})^p=M$ by (i).
+So
 $x^p\to\infty$ as $x\to\infty$.
 
 Let $\eps>0$, and put $\delta=\eps^{1/p}$. For $0<x<\delta$,
@@ -565,7 +566,7 @@ $\frac{-1}{1-p}=\frac1{p-1}$, and for $p<1$ it tends to $\infty$.
 $\int_1^c\frac{\dd x}x=\log c$, which tends to $\infty$
 (\cref{elementary:prop:log-limits}(i)).
 
-(iii) For $p\ne1$ and $0<c<1$, the same primitive gives
+(iii) For $p\ne1$ and $0<c<1$, the same antiderivative gives
 \[
   \int_c^1x^{-p}\dd x=\frac{1-c^{1-p}}{1-p}.
 \]
@@ -635,7 +636,7 @@ changed.
 For $x\in\R$, $\cosh x=\frac{e^x+e^{-x}}2$ and $\sinh x=\frac{e^x-e^{-x}}2$.
 \end{definition}
 
-\needspace{20\baselineskip}
+\Needspace{20\baselineskip}
 \Cref{elementary:fig:hyperbolic} shows their graphs. For example
 $\cosh1=1.5430\ldots$ and $\sinh1=1.1752\ldots$
 
@@ -1174,7 +1175,7 @@ between $0$ and $u$ with
 $\abs{\sin u}=\abs{\sin u-\sin0}=\abs{\cos c}\,\abs u\le\abs u$.
 \end{proof}
 
-\needspace{17\baselineskip}
+\Needspace{17\baselineskip}
 \Cref{elementary:fig:jordan} shows (i) and (iii) for $0\le u\le\frac\pi2$. At
 $u=\frac\pi4$ the three heights are $\frac{2u}\pi=0.5$,
 $\sin u=0.707\ldots$ and $u=0.785\ldots$
@@ -1359,7 +1360,7 @@ since $\frac\pi4\in(-\frac\pi2,\frac\pi2)$, $\arctan1=\frac\pi4$. With
 Step~5, $\frac\pi4=1-\frac13+\frac15-\frac17+\cdots$
 \end{proof}
 
-\needspace{22\baselineskip}
+\Needspace{22\baselineskip}
 \Cref{elementary:fig:arctan} shows the two functions. The graph of $\arctan$ is
 that of $\tan$ on $(-\frac\pi2,\frac\pi2)$ reflected in the line $y=x$; the two
 panels have different scales.
@@ -1564,10 +1565,10 @@ not bounded above if $a=\infty$ (below if $a=-\infty$;
 \cref{continuity:def:one-sided}).
 
 A \emph{neighbourhood of $a$} is an interval $(a-\delta,a+\delta)$ with
-$\delta>0$ if $a\in\R$, an interval $(M,\infty)$ if $a=\infty$, and
-$(-\infty,M)$ if $a=-\infty$. A property holds \emph{near $a$} if it holds
-for all $x\in A$, $x\ne a$, in some neighbourhood of $a$. For example $x^2<0.01$
-holds near $0$, and $x^2>100$ holds near $\infty$.
+$\delta>0$ if $a\in\R$, an interval $(x_0,\infty)$ if $a=\infty$, and
+$(-\infty,x_0)$ if $a=-\infty$, with $x_0\in\R$. A property holds \emph{near
+$a$} if it holds for all $x\in A$, $x\ne a$, in some neighbourhood of $a$. For
+example $x^2<0.01$ holds near $0$, and $x^2>100$ holds near $\infty$.
 
 Sequences are the case $A=\N$, $a=\infty$: ``near $\infty$'' means ``from some
 index on''. One-sided versions ($x\to a^+$) are obtained by restricting the
@@ -1787,7 +1788,8 @@ $f\ge\frac12g$ near $a$, and $f(x)\to\infty$. If $g(x)\to-\infty$, then $g<0$
 near $a$, so $f\le\frac12g$ near $a$, and $f(x)\to-\infty$.
 \end{proof}
 
-\begin{pitfall}[Equivalents can be multiplied and divided, not added or composed]
+\begin{pitfall}[Equivalents can be multiplied and divided, not added or
+composed]
 \emph{Sums.} As $x\to\infty$, $x+1\sim x$ and $-x\sim-x$, but $(x+1)+(-x)=1$ is
 not equivalent to $x+(-x)=0$: only a function that vanishes near $a$ is
 equivalent to $0$.
@@ -1817,9 +1819,10 @@ Let $\alpha,\beta>0$.
 
 \begin{proof}
 (i) \emph{Step 1: powers against exponentials.} Choose $k\in\N$ with
-$k\ge\alpha$. Let $\eps>0$. By \cref{elementary:prop:growth}, there is $Y$
-with $\frac{y^k}{e^y}<\beta^k\eps$ for $y>Y$. For $x>\max(1,\frac Y\beta)$, put
-$y=\beta x>Y$; since $x^\alpha\le x^k$ for $x\ge1$,
+$k\ge\alpha$. Let $\eps>0$. By \cref{elementary:prop:growth}, there is
+$y_0$ with $\frac{y^k}{e^y}<\beta^k\eps$ for $y>y_0$. For
+$x>\max(1,\frac{y_0}\beta)$, put $y=\beta x>y_0$; since $x^\alpha\le x^k$ for
+$x\ge1$,
 \[
   0<\frac{x^\alpha}{e^{\beta x}}\le\frac{x^k}{e^{\beta x}}
   =\beta^{-k}\,\frac{y^k}{e^y}<\eps .
@@ -1828,20 +1831,21 @@ So $\frac{x^\alpha}{e^{\beta x}}\to0$, that is $x^\alpha=o(e^{\beta x})$
 (\cref{elementary:lem:quotient}).
 
 \emph{Step 2: logarithms against powers.} We put $t=\log x$. Let $\eps>0$. By
-Step~1, with the exponents $\beta$ and $\alpha$, there is $T$ with
+Step~1, with the exponents $\beta$ and $\alpha$, there is $t_0$ with
 $\frac{t^\beta}{e^{\alpha t}}<\eps$
-for $t>T$. For $x>e^{\max(T,0)}$, $t=\log x>\max(T,0)$, since $\log$ is
+for $t>t_0$. For $x>e^{\max(t_0,0)}$, $t=\log x>\max(t_0,0)$, since $\log$ is
 strictly increasing with $\log e^s=s$ (\cref{elementary:thm:log}); and
 $x^\alpha=e^{\alpha t}$ (\cref{elementary:def:powers}). So
 $0<\frac{(\log x)^\beta}{x^\alpha}=\frac{t^\beta}{e^{\alpha t}}<\eps$.
 
-(ii) We put $y=\frac1x$. Let $\eps>0$, and take $X>1$ with
-$\frac{(\log y)^\beta}{y^\alpha}<\eps$ for $y>X$, by (i). For $0<x<\frac1X$ we
-have $y=\frac1x>X$ and $\abs{\log x}=\log y$; so
+(ii) We put $y=\frac1x$. Let $\eps>0$, and take $y_0>1$ with
+$\frac{(\log y)^\beta}{y^\alpha}<\eps$ for $y>y_0$, by (i). For
+$0<x<\frac1{y_0}$ we have $y=\frac1x>y_0$ and $\abs{\log x}=\log y$; so
 $x^\alpha\abs{\log x}^\beta=\frac{(\log y)^\beta}{y^\alpha}<\eps$.
 
 (iii) \emph{First claim.} Let $\eps>0$. By (i) with $\beta=\log q>0$ there is
-$X$ with $\frac{x^\alpha}{e^{x\log q}}<\eps$ for $x>X$. For integers $n>X$ this
+$x_0$ with $\frac{x^\alpha}{e^{x\log q}}<\eps$ for $x>x_0$. For integers $n>x_0$
+this
 reads $\frac{n^\alpha}{q^n}<\eps$.
 
 \emph{Second claim.} Let $N\ge2q$ be an integer. For $n\ge N$,
@@ -1971,7 +1975,7 @@ differentiable on $I$ ($n\ge2$), the mean value theorem
 So $R(x)=o((x-x_0)^n)$.
 \end{proof}
 
-\needspace{23\baselineskip}
+\Needspace{23\baselineskip}
 For $f=\exp$ and $x_0=0$, all derivatives at $0$ equal $1$, and the formula
 reads $e^x=1+x+\frac{x^2}2+\dots+\frac{x^n}{n!}+o(x^n)$;
 \cref{elementary:fig:expansions} shows the Taylor polynomials of order $1$,
@@ -2291,7 +2295,8 @@ $\int_0^xP$.
 For example, from $e^x=1+x+\frac{x^2}2+o(x^2)$ and $\cos x=1-\frac{x^2}2+o(x^2)$
 we get, by (i),
 \[
-  e^x\cos x=T_2\Bigl(\bigl(1+x+\tfrac{x^2}2\bigr)\bigl(1-\tfrac{x^2}2\bigr)\Bigr)
+  e^x\cos
+  x=T_2\Bigl(\bigl(1+x+\tfrac{x^2}2\bigr)\bigl(1-\tfrac{x^2}2\bigr)\Bigr)
   +o(x^2)=1+x+\tfrac{x^2}2-\tfrac{x^2}2+o(x^2)=1+x+o(x^2).
 \]
 The terms $-\frac{x^3}2$ and $-\frac{x^4}4$ of the product are dropped: they are
@@ -2314,7 +2319,7 @@ $h\to0^+$. For example, for $x>0$,
   =\frac{\sqrt{1+h}-1}h=\frac{\frac h2+o(h)}h\to\frac12\qquad(x\to\infty).
 \]
 
-\needspace{12\baselineskip}
+\Needspace{12\baselineskip}
 \begin{example}[Computing with expansions]
 \label{elementary:ex:expansions}
 \begin{enumerate}
@@ -2330,7 +2335,8 @@ $h\to0^+$. For example, for $x>0$,
 
         By part (i) of the proposition,
         \[
-          \tan x=\Bigl(x-\frac{x^3}6+o(x^3)\Bigr)\Bigl(1+\frac{x^2}2+o(x^3)\Bigr)
+          \tan
+          x=\Bigl(x-\frac{x^3}6+o(x^3)\Bigr)\Bigl(1+\frac{x^2}2+o(x^3)\Bigr)
           =x+\Bigl(\frac12-\frac16\Bigr)x^3+o(x^3),
         \]
         that is, $\tan x=x+\frac{x^3}3+o(x^3)$.
@@ -2396,28 +2402,29 @@ $a_n\ge0$ for all large $n$
 b_n$ converges, then $\sum a_n$ converges; and if $\sum a_n$ converges, then
 $\sum b_n$ converges. Therefore both converge or both diverge.
 
-(ii) \emph{Step 1: domination.} Suppose $\abs f\le Cg$ on $[M,\infty)$, with
-$M\ge c$. The function $\abs f$ is in $\Riem[c,d]$ for every $d>c$
+(ii) \emph{Step 1: domination.} Suppose $\abs f\le Cg$ on $[x_0,\infty)$, with
+$x_0\ge c$. The function $\abs f$ is in $\Riem[c,d]$ for every $d>c$
 (\cref{integral:thm:properties}(iii)).
 
-For $d\ge M$, $\int_M^d\abs f$ is an increasing function of $d$, bounded by $C$
-times the limit of $\int_M^dg$. So it has a limit as $d\to\infty$
-(\cref{continuity:prop:monotone-ends}(i)). Adding the number $\int_c^M\abs f$,
-we see that the improper integral of $\abs f$ on $[c,\infty)$ converges; hence,
-by
+For $d\ge x_0$, $\int_{x_0}^d\abs f$ is an increasing function of $d$, bounded
+by $C$ times the limit of $\int_{x_0}^dg$. So it has a limit as $d\to\infty$
+(\cref{continuity:prop:monotone-ends}(i)). Adding the number $\int_c^{x_0}\abs
+f$, we see that the improper integral of $\abs f$ on $[c,\infty)$ converges;
+hence, by
 \cref{integral:lem:absolute}, so does that of $f$.
 
 \emph{Step 2: equivalence.} If $f\sim g$, then $f=O(g)$ and $g=O(f)$, and
-$f\ge0$ on some $[M,\infty)$. Step~1 on $[M,\infty)$ says that the improper
+$f\ge0$ on some $[x_0,\infty)$. Step~1 on $[x_0,\infty)$ says that the improper
 integral of $f$ converges if that of $g$ does, and, with $f$ and $g$ exchanged,
 that the improper integral of $g$ converges if that of $f$ does. The integrals
-over $[c,M]$ change nothing in the convergence.
+over $[c,x_0]$ change nothing in the convergence.
 
 \emph{The case $(\gamma,c]$.} We repeat the two steps with $d\to\gamma^+$. If
-$\abs f\le Cg$ on $(\gamma,M]$, where $M\le c$, then $d\mapsto\int_d^M\abs f$
-decreases on $(\gamma,M]$ and is bounded by $C$ times the limit of $\int_d^Mg$;
+$\abs f\le Cg$ on $(\gamma,x_0]$, where $x_0\le c$, then
+$d\mapsto\int_d^{x_0}\abs f$ decreases on $(\gamma,x_0]$ and is bounded by $C$
+times the limit of $\int_d^{x_0}g$;
 so it has a limit as $d\to\gamma^+$ (\cref{continuity:prop:monotone-ends}).
-Adding the number $\int_M^c\abs f$, we see that the improper integral of
+Adding the number $\int_{x_0}^c\abs f$, we see that the improper integral of
 $\abs f$ on $(\gamma,c]$ converges; hence, by \cref{integral:lem:absolute}, so
 does that of $f$. Step~2 does not change.
 \end{proof}
@@ -2446,7 +2453,7 @@ $h=\frac1n\to0$ or $h=\frac1x\to0$.
 \end{enumerate}
 \end{example}
 
-\needspace{9\baselineskip}
+\Needspace{9\baselineskip}
 \begin{pitfall}[Equivalents decide convergence only for terms of constant sign]
 Let $a_n=\frac{(-1)^n}{\sqrt n}+\frac1n$ and $b_n=\frac{(-1)^n}{\sqrt n}$. Then
 $\frac{a_n}{b_n}=1+\frac{(-1)^n}{\sqrt n}\to1$, so $a_n\sim b_n$.
@@ -2528,16 +2535,23 @@ logarithms and use $\frac{\log(1+h)}h\to1$ as $h\to0$.}
 
 \begin{exercise}[Slow growth of $\log$]
 \label{elementary:exr:log-growth}
-Show, with \cref{elementary:prop:growth}, that $\frac{\log x}{x^a}\to0$ as
-$x\to\infty$ for every $a>0$, and that $x^a\log x\to0$ as $x\to0^+$.
-\hint{put $x=e^t$.}
+Using \cref{elementary:prop:compared}, show that
+\begin{enumerate}[label=(\alph*)]
+  \item $x^{1/x}\to1$ as $x\to\infty$, and $x^x\to1$ as $x\to0^+$;
+  \item $\frac{\log(\log x)}{\log x}\to0$ as $x\to\infty$.
+\end{enumerate}
+For a fixed exponent $\beta>0$, $(\log x)^\beta=o(x)$. Show that with a growing
+exponent the order is reversed: (c) $(\log x)^{\log x}>x^2$ for all
+$x>e^{(e^2)}$. \hint{write the powers with $\exp$, and put $t=\log x$.}
 \end{exercise}
 
 \begin{exercise}[Logarithmic inequalities]
 \label{elementary:exr:log-inequalities}
-Show that $\frac x{1+x}\le\log(1+x)\le x$ for $x>-1$, by studying the signs of
-the derivatives of the two differences. Deduce that $\sum_{k=1}^n\frac1k-\log n$
-decreases and is bounded below, so it converges (to Euler's constant $\gamma$).
+By \cref{elementary:prop:log-limits}(iii), $\log(1+x)\le x$ for $x>-1$. Show the
+lower bound $\frac x{1+x}\le\log(1+x)$ for $x>-1$, by studying the sign of the
+derivative of the difference. Deduce from the two bounds that
+$\sum_{k=1}^n\frac1k-\log n$ decreases and is bounded below, so it converges (to
+Euler's constant $\gamma$).
 \end{exercise}
 
 \begin{exercise}[A functional equation]
@@ -2618,8 +2632,8 @@ but that of $\frac{\abs{\sin x}}x$ diverges. Compare with
 \begin{exercise}[Expansions]
 \label{elementary:exr:expansions}
 Find, as $x\to0$: (a) the expansion of $e^x\sin x$ of order $3$; (b) the
-expansion of $\log(\cos x)$ of order $4$; (c) the expansion of $\sqrt{1+x}$ of
-order $2$.
+expansion of $\log(\cos x)$ of order $4$; (c) the expansion of
+$\sqrt[3]{1+x}$ of order $2$.
 \end{exercise}
 
 \begin{exercise}[Limits by expansions]

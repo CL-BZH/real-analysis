@@ -29,9 +29,10 @@ You will learn:
   \item the Weierstrass approximation theorem via Bernstein polynomials;
   \item a continuous, nowhere differentiable function.
 \end{itemize}
-\prerequisites{\cref{ch:series} (series, root test, summation by parts),
-compact sets (\cref{ch:topology}), the binomial theorem
-(\cref{ch:real-numbers}), \cref{ch:continuity,ch:derivative,ch:integral}.}
+\prerequisites{\cref{ch:sequences} (standard limits, upper limits),
+\cref{ch:series} (series, root and ratio tests), compact sets
+(\cref{ch:topology}), the binomial theorem (\cref{ch:real-numbers}),
+\cref{ch:continuity,ch:derivative,ch:integral}.}
 \end{chapterintro}
 
 Throughout, $A\subseteq\R$ is a non-empty set, $f\colon A\to\R$ is a
@@ -88,7 +89,7 @@ implies pointwise convergence, to the same limit. The converse is false, as the
 functions $\frac xn$ on $\R$ show; \cref{function-series:ex:powers} gives a more
 important example, on a bounded interval.
 
-\needspace{16\baselineskip}
+\Needspace{16\baselineskip}
 In the picture, uniform convergence means that from $N$ on the whole graph of
 $f_n$ lies in the band of height $2\eps$ around the graph of $f$
 (\cref{function-series:fig:band}).
@@ -215,7 +216,7 @@ $\norm{f_n-f}_\infty=\sup_{[0,r]}x^n=r^n\to0$.
 So the same sequence converges uniformly or not according to the set $A$:
 uniform convergence is always ``uniform \emph{on} a set''.
 
-\needspace{18\baselineskip}
+\Needspace{18\baselineskip}
 Each $x^n$ is continuous on $[0,1]$; the limit is not
 (\cref{function-series:fig:powers}).
 
@@ -354,7 +355,7 @@ on $A$. The contrapositive is a practical test: \emph{if the functions
 $f_n$ are continuous on $A$ and the pointwise limit $f$ is not, then the
 convergence is not uniform on $A$}.
 
-\needspace{11\baselineskip}
+\Needspace{11\baselineskip}
 \begin{pitfall}[A continuous limit does not make the convergence uniform]
 \pagelabel{function-series:box:continuous-limit}%
 The converse of \cref{function-series:thm:continuity} is false. On $[0,1]$
@@ -368,7 +369,7 @@ $f_n(\frac1n)=\frac{1}{1+1}=\frac12$ for every $n$, so
 $\norm{f_n-0}_\infty\ge\frac12$: the convergence is not uniform.
 \end{pitfall}
 
-\needspace{17\baselineskip}
+\Needspace{17\baselineskip}
 \Cref{function-series:fig:bump} shows what happens: the graph of $f_n$ has a
 bump, whose top is at $x=\frac1n$ and has the height $\frac12$, the maximum of
 $f_n$ (because $2nx\le1+n^2x^2$). The bump moves towards $0$ without getting
@@ -473,6 +474,7 @@ with equality on the right at $x=0$. So $\norm{f_n-f}_\infty=\frac1{\sqrt n}$,
 for instance $0.1$ for $n=100$.
 
 \begin{pitfall}[Each hypothesis of Dini's theorem is needed]
+\pagelabel{function-series:box:dini-hypotheses}%
 \emph{$K$ compact.} On $(0,1)$, $x^n$ decreases to the continuous limit
 $0$, but $\sup_{(0,1)}x^n=1$ for all $n$.
 
@@ -492,7 +494,7 @@ uniform}, p.~\pageref{function-series:box:continuous-limit}). They are
 not monotone in $n$: at $x=\frac12$ the values for $n=1,2,3$ are $\frac25$,
 $\frac12$, $\frac6{13}$.
 
-\Cref{function-series:exr:dini} asks for the details.
+\Cref{function-series:exr:dini} asks for other examples.
 \end{pitfall}
 
 % =====================================================================
@@ -606,7 +608,7 @@ The convergence is not uniform, in agreement with
 $\norm{f_n-0}_\infty=f_n(\frac1n)=n$, which does not even stay bounded.
 \end{example}
 
-\needspace{17\baselineskip}
+\Needspace{17\baselineskip}
 \Cref{function-series:fig:spikes} shows three of the tents: they become narrower
 and higher, and their areas stay the same.
 
@@ -948,7 +950,7 @@ $a_n=1$; it converges for $\abs x<1$ and diverges for $\abs x>1$. The first
 theorem says that every power series behaves in this way, with $1$ replaced by a
 number $R$ computed from the coefficients.
 
-\needspace{10\baselineskip}
+\Needspace{10\baselineskip}
 \Cref{function-series:fig:radius} shows the three regions. At the two points
 $x=\pm R$ the behaviour varies from one series to another.
 
@@ -1273,11 +1275,11 @@ both points: its terms do not tend to $0$.
 
 What happens at an endpoint where the series converges? The sum is then defined
 at the endpoint, too. Is it continuous there? Suppose that $R=1$ and that the
-endpoint is $1$. The theorem on the radius gives uniform convergence only on $[-r,r]$, $r<1$, and
-the $M$-test is of no help on $[0,1]$ when $\sum\abs{a_n}$ diverges, because the
-best bounds are $M_n=\abs{a_n}$. So we must use the cancellations in $\sum a_n$.
-The tool is a bound for sums $\sum a_kb_k$ in which the sums of the $a_k$ stay
-small and the $b_k$ decrease.
+endpoint is $1$. The theorem on the radius gives uniform convergence only on
+$[-r,r]$, $r<1$, and the $M$-test is of no help on $[0,1]$ when $\sum\abs{a_n}$
+diverges, because the best bounds are $M_n=\abs{a_n}$. So we must use the
+cancellations in $\sum a_n$. The tool is a bound for sums $\sum a_kb_k$ in which
+the sums of the $a_k$ stay small and the $b_k$ decrease.
 
 \begin{lemma}[Abel's lemma]
 \label{function-series:lem:abel}
@@ -2034,12 +2036,12 @@ nowhere-differentiable functions).
 Find the pointwise limit and decide whether the convergence is uniform:
 \begin{enumerate}[label=(\alph*)]
   \item $f_n(x)=\frac x{1+nx}$ on $[0,\infty)$;
-  \item $f_n(x)=\frac{nx}{1+n^2x^2}$ on $[0,1]$;
+  \item $f_n(x)=\frac{n^2x}{1+n^3x^2}$ on $[0,1]$;
   \item $f_n(x)=x^n(1-x)$ on $[0,1]$;
   \item $f_n(x)=\frac{x^n}{1+x^n}$ on $[0,2]$.
 \end{enumerate}
-\hint{in (c), find the maximum of $f_n$; in (d), look at the pointwise limit
-first.}
+\hint{in (b), look at the points $\frac1{n^2}$; in (c), find the maximum of
+$f_n$; in (d), look at the pointwise limit first.}
 \end{exercise}
 
 \begin{exercise}[Products]
@@ -2052,10 +2054,13 @@ $f_ng_n\to fg$ uniformly. Show that boundedness cannot be dropped.
 
 \begin{exercise}[Dini's hypotheses]
 \label{function-series:exr:dini}
-Show by examples that Dini's theorem fails if (a) $K$ is not compact,
-(b) the limit is not continuous, (c) the sequence is not monotone,
-(d) the functions $f_n$ are not continuous. In each example the other
-hypotheses must hold.
+Show by examples other than those of the pitfall \emph{Each hypothesis of Dini's
+theorem is needed} (p.~\pageref{function-series:box:dini-hypotheses}) that
+Dini's theorem fails if (a) $K$ is closed but not bounded, (b) the limit is not
+continuous, (c) the sequence is not monotone, (d) the functions $f_n$ are not
+continuous. In each example the other hypotheses must hold.
+\hint{for (a) try $\frac x{x+n}$ on $[0,\infty)$; for (c) try tents of constant
+height.}
 \end{exercise}
 
 \begin{exercise}[Continuous sums]
@@ -2070,9 +2075,10 @@ series use $2n\abs x\le n^2+x^2$.}
 \begin{exercise}[Radii]
 \label{function-series:exr:radii}
 Find the radius of convergence, and the behaviour at $\pm R$, of
-(a) $\sum nx^n$; (b) $\sum\frac{x^n}{n!}$; (c)
-$\sum n!\,x^n$; (d) $\sum_{n\ge1}\frac{x^n}{n2^n}$;
-(e) $\sum x^{n^2}$.
+(a) $\sum nx^n$; (b) $\sum\frac{n!}{n^n}x^n$ (with $0^0=1$); (c)
+$\sum n!\,x^n$; (d) $\sum_{n\ge1}\frac{(-2)^n}{\sqrt n}x^n$;
+(e) $\sum x^{n^2}$. \hint{for (b), $\bigl(1+\frac1n\bigr)^n$ increases to $e$
+(\cref{sequences:ex:e}).}
 \end{exercise}
 
 \begin{exercise}[A series for $\frac\pi4$]
@@ -2122,5 +2128,7 @@ Lipschitz bound.}
 Using $\frac1{1-t}=\sum_{n=0}^\infty t^n$ ($\abs t<1$) and
 \cref{function-series:thm:integral}, show that for $\abs x<1$ the series
 $\sum_{n\ge1}\frac{x^n}n$ converges and
-$\int_0^x\frac{\dd t}{1-t}=\sum_{n=1}^\infty\frac{x^n}n$.
+$\int_0^x\frac{\dd t}{1-t}=\sum_{n=1}^\infty\frac{x^n}n$. (This is the case
+$a_n=1$ of \cref{function-series:cor:power-integral}; here it is proved
+directly, without differentiating a series.)
 \end{exercise}
