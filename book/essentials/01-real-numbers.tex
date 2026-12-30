@@ -1,310 +1,469 @@
 % Essentials of Chapter 1: The Real Numbers
 \esschapter{ch:real-numbers}{The Real Numbers}{The real numbers form a
-complete ordered field: the algebra and order axioms are those of $\Q$,
-and completeness (every non-empty set bounded above has a supremum) is
+complete ordered field: the axioms of algebra and order hold in $\Q$ as
+well, and completeness (every non-empty set bounded above has a supremum) is
 what $\Q$ lacks. The working tool is the approximation property of the
-supremum. From completeness come the Archimedean property, the density
-of $\Q$, $n$-th roots and nested intervals. $\Q$ is countable, $\R$ is
-not.}
+supremum. From completeness come the Archimedean property, the integer part,
+the density of $\Q$, the $n$-th roots and the nested interval theorem. $\Q$ is
+countable, $\R$ is not.}
 
 \esssection{The axioms}
 
 \begin{essdef}[2]{Ordered field}{real-numbers:def:ordered-field}
-A field is a set $F$ with operations $+$, $\cdot$ and elements $0\ne1$
-such that both operations are associative and commutative, $0$ and $1$
-are neutral, every $x$ has an opposite $-x$, every $x\ne0$ has an inverse
-$x^{-1}$, and $x(y+z)=xy+xz$ (\bk{real-numbers:def:field}). It is ordered
-by a relation $<$ if, for all $x,y,z$: exactly one of $x<y$, $x=y$,
-$y<x$ holds; $x<y<z$ implies $x<z$; $x<y$ implies $x+z<y+z$; and $x<y$,
-$0<z$ imply $xz<yz$.
+A \emph{field} (\bk{real-numbers:def:field}) is a set $F$ with two operations
+$+$ and $\cdot$ and two distinct elements $0$ and $1$ such that, for all
+$x,y,z\in F$:
+\begin{itemize}
+  \item $x+(y+z)=(x+y)+z$ and $x(yz)=(xy)z$; $x+y=y+x$ and $xy=yx$;
+  \item $x+0=x$ and $x\cdot1=x$; there is $-x$ with $x+(-x)=0$, and, if
+        $x\ne0$, there is $x^{-1}$ with $xx^{-1}=1$;
+  \item $x(y+z)=xy+xz$.
+\end{itemize}
+
+An \emph{ordered field} is a field with a relation $<$ such that, for all
+$x,y,z\in F$:
+\begin{itemize}
+  \item exactly one of $x<y$, $x=y$, $y<x$ holds;
+  \item $x<y$ and $y<z$ imply $x<z$;
+  \item $x<y$ implies $x+z<y+z$;
+  \item $x<y$ and $0<z$ imply $xz<yz$.
+\end{itemize}
 \end{essdef}
 
-\begin{essthm}[1]{Rules of algebra and of inequalities}{real-numbers:prop:order}
-In a field, $0$, $1$, $-x$ and $x^{-1}$ are unique, $0\cdot x=0$, $(-x)(-y)=xy$,
-and $xy=0$ only if $x=0$ or $y=0$; for $b,d\ne0$,
-$\frac ab+\frac cd=\frac{ad+bc}{bd}$ and $\frac ab\cdot\frac cd=\frac{ac}{bd}$
-(\bk{real-numbers:prop:algebra}). In an
-ordered field: if $x<y$ and $z<0$ then $xz>yz$; $x^2>0$ for $x\ne0$, so $1>0$;
-$0<x<y$ implies $0<\frac1y<\frac1x$; $x<y$ and $z<w$ give $x+z<y+w$; and
-$0\le x<y$, $0\le z<w$ give $xz<yw$. The rules for sums and products also hold
-with $\le$ in place of $<$.
+\begin{essthm}[1]{Rules of inequalities}{real-numbers:prop:order}
+In an ordered field, for all $x,y,z,w$:
+\begin{itemize}
+  \item if $x<y$ and $z<0$, then $xz>yz$;
+  \item $x^2>0$ for $x\ne0$; in particular $1>0$;
+  \item if $0<x<y$, then $0<\frac1y<\frac1x$;
+  \item if $x<y$ and $z<w$, then $x+z<y+w$; if $0\le x<y$ and $0\le z<w$, then
+        $xz<yw$.
+\end{itemize}
+
+The rules for sums and products also hold with $\le$ in place of $<$
+everywhere.
 \end{essthm}
 
-\begin{essdef}[1]{Natural numbers}{real-numbers:def:natural}
-In an ordered field, a set $S$ is inductive if $1\in S$ and $x\in S$
-implies $x+1\in S$. $\N$ is the intersection of all inductive sets,
-$\Z=\N\cup\{0\}\cup(-\N)$ and $\Q=\{\frac mn:m\in\Z,\ n\in\N\}$. Then
-every $n\in\N$ is $\ge1$, no natural number lies strictly between $m$ and
-$m+1$, and $\Q$ is a subfield (\bk{real-numbers:lem:naturals}).
+\begin{essdef}[1]{Natural numbers, integers,
+rationals}{real-numbers:def:natural}
+A subset $S$ of an ordered field is \emph{inductive} if $1\in S$ and $x+1\in
+S$ whenever $x\in S$. The set $\N$ is the intersection of all inductive
+subsets; $\Z=\N\cup\{0\}\cup(-\N)$ and $\Q=\{\frac mn:m\in\Z,\ n\in\N\}$.
+
+So $\N$ starts at $1$. Every $n\in\N$ is $\ge1$, no natural number lies
+strictly between $m$ and $m+1$ for $m\in\N$, and $\Q$ is itself an ordered
+field (\bk{real-numbers:lem:naturals}).
 \end{essdef}
 
-\begin{essthm}[3]{Induction}{real-numbers:thm:induction}
-If $S\subseteq\N$, $1\in S$, and $n\in S$ implies $n+1\in S$, then
-$S=\N$. Strong induction and the well-ordering of $\N$ (every non-empty
-subset of $\N$ has a least element) are equivalent forms
-(\bk{sets:thm:strong-induction}, \bk{sets:thm:well-ordering}).
+\begin{essthm}[2]{Induction and least elements}{real-numbers:thm:induction}
+\emph{Induction.} If $S\subseteq\N$, $1\in S$, and $n+1\in S$ whenever $n\in
+S$, then $S=\N$.
+
+\emph{Strong induction} (\bk{sets:thm:strong-induction}). If $S\subseteq\N$
+and, for every $n\in\N$, $\{1,\dots,n-1\}\subseteq S$ implies $n\in S$, then
+$S=\N$.
+
+\emph{Well-ordering} (\bk{sets:thm:well-ordering}). Every non-empty subset of
+$\N$ has a least element.
 \end{essthm}
 
 \begin{essthm}[2]{Increasing indices}{real-numbers:lem:indices}
-If $n_1<n_2<n_3<\cdots$ are natural numbers, then $n_k\ge k$ for every $k$.
-This is what makes a subsequence of a convergent sequence converge.
+If $n_1<n_2<n_3<\cdots$ are natural numbers, then $n_k\ge k$ for every
+$k\in\N$.
+
+This is the reason why a subsequence $(x_{n_k})$ of a convergent sequence
+$(x_n)$ converges to the same limit.
 \end{essthm}
 
-\begin{essthm}[2]{Bernoulli's inequality; laws of
-exponents}{real-numbers:lem:bernoulli}
-In an ordered field, $(1+x)^n\ge1+nx$ for every $n\in\N$ and every $x\ge-1$.
-In a field, $x^jx^k=x^{j+k}$, $(x^j)^k=x^{jk}$ and $(xy)^k=x^ky^k$ for
-$j,k\in\N$, and for all $j,k\in\Z$ if $x,y\ne0$
-(\bk{real-numbers:lem:exponents}).
+\begin{essthm}[2]{Bernoulli's inequality}{real-numbers:lem:bernoulli}
+In an ordered field, for every $n\in\N$ and every $x\ge-1$,
+\[
+  (1+x)^n\ge1+nx .
+\]
+For example, $10^n=(1+9)^n\ge1+9n$.
 \end{essthm}
 
-\begin{essthm}[3]{Binomial theorem}{real-numbers:lem:binomial}
-In an ordered field, $(a+b)^n=\sum_{k=0}^n\binom nka^kb^{n-k}$ for all $a,b$
-and $n\in\N$, with $\binom nk=\frac{n!}{k!(n-k)!}$. Also
-$\sum_{k=0}^nr^k=\frac{1-r^{n+1}}{1-r}$ for $r\ne1$, and $k!\ge2^{k-1}$
-(\bk{real-numbers:lem:geometric}).
+\begin{essthm}[2]{Binomial theorem and geometric
+sum}{real-numbers:lem:binomial}
+In an ordered field, for all $a,b$ and every $n\in\N$,
+\[
+  (a+b)^n=\sum_{k=0}^n\binom nka^kb^{n-k},\qquad
+  \binom nk=\frac{n!}{k!\,(n-k)!} .
+\]
+
+For every $r\ne1$ and every integer $n\ge0$
+(\bk{real-numbers:lem:geometric}),
+\[
+  \sum_{k=0}^nr^k=\frac{1-r^{n+1}}{1-r} .
+\]
 \end{essthm}
 
 \begin{essthm}[3]{Absolute value and triangle
 inequality}{real-numbers:thm:triangle}
-In an ordered field, let $\abs x=x$ for $x\ge0$ and $\abs x=-x$ for $x<0$.
-Then $\abs{xy}=\abs x\abs y$; for $r\ge0$, $\abs x\le r$ if and only if $-r\le
-x\le r$ (\bk{real-numbers:prop:abs}); $\abs{x+y}\le\abs x+\abs y$ and
-$\bigl|\abs x-\abs y\bigr|\le\abs{x-y}$. The form used most: if
-$\abs{x-a}\le r$, then $\abs a-r\le\abs x\le\abs a+r$. For $r>0$ the set $\ball
-xr=\{y:\abs{y-x}<r\}$
-is the interval $(x-r,x+r)$ (\bk{real-numbers:def:ball}); intervals $[a,b]$,
-$(a,b)$, $[a,\infty)$, \dots{} are defined as usual
-(\bk{real-numbers:def:intervals}).
+In an ordered field, let $\abs x=x$ if $x\ge0$ and $\abs x=-x$ if $x<0$. For
+all $x,y$,
+\[
+  \abs{x+y}\le\abs x+\abs y\qquad\text{and}\qquad
+  \bigl|\abs x-\abs y\bigr|\le\abs{x-y} .
+\]
+
+Moreover $\abs{xy}=\abs x\abs y$; and, for $r\ge0$, $\abs x\le r$ if and only
+if $-r\le x\le r$ (\bk{real-numbers:prop:abs}).
+
+Two forms are used all the time:
+\begin{itemize}
+  \item an intermediate point: $\abs{x-z}\le\abs{x-y}+\abs{y-z}$ for all
+        $x,y,z$;
+  \item a point near $a$: if $\abs{x-a}\le r$, then $\abs a-r\le\abs x\le\abs
+        a+r$.
+\end{itemize}
 \end{essthm}
+
+\Needspace{12\baselineskip}
+\begin{essdef}[2]{Intervals; the open interval
+$\ball xr$}{real-numbers:def:ball}
+For $a\le b$ in an ordered field, $[a,b]=\{x:a\le x\le b\}$,
+$(a,b)=\{x:a<x<b\}$ and $[a,\infty)=\{x:x\ge a\}$; the other intervals are
+written in the same way (\bk{real-numbers:def:intervals}). So
+$[a,a]=\{a\}$ and $(a,a)=\emptyset$ are intervals.
+
+For $r>0$, the open interval of centre $x$ and radius $r$ is
+\[
+  \ball xr=\{y:\abs{y-x}<r\}=(x-r,x+r) .
+\]
+\end{essdef}
 
 \esssection{Completeness}
 
 \begin{essdef}[3]{Supremum and infimum}{real-numbers:def:sup}
-Let $A$ be a subset of an ordered field. An upper bound of $A$ is a $u$
-with $a\le u$ for all $a\in A$ (\bk{real-numbers:def:bounds}). A
-supremum of $A$ is an upper bound $s$ with $s\le u$ for every upper
-bound $u$; there is at most one (\bk{real-numbers:lem:sup-unique}),
-written $\sup A$. The infimum $\inf A$ is the greatest lower bound. A
-maximum is an upper bound that belongs to $A$.
+Let $A$ be a subset of an ordered field. An \emph{upper bound} of $A$ is an
+element $u$ with $a\le u$ for every $a\in A$ (\bk{real-numbers:def:bounds}).
+
+A \emph{supremum} of $A$ is an upper bound $s$ of $A$ such that $s\le u$ for
+every upper bound $u$ of $A$. There is at most one
+(\bk{real-numbers:lem:sup-unique}); it is written $\sup A$. The
+\emph{infimum} $\inf A$ is the greatest lower bound of $A$, if there is one.
+
+A \emph{maximum} of $A$ is an upper bound that belongs to $A$. Every
+non-empty finite set has a maximum (\bk{real-numbers:lem:finite}); the set
+$[0,1)$ has none, and its supremum is $1$.
 \end{essdef}
 
 \begin{essdef}[3]{Complete ordered field; the axiom of
 $\R$}{real-numbers:def:complete}
-An ordered field is complete if every non-empty subset that is bounded
-above has a supremum. $\R$ is a complete ordered field; there is one, and
-only one up to isomorphism (Chapter~\bk{ch:construction}). In $\R$ every
-non-empty set $A$ that is bounded below has an infimum, $\inf A=-\sup(-A)$
-with $-A=\{-a:a\in A\}$ (\bk{real-numbers:prop:inf}).
+An ordered field is \emph{complete} if every non-empty subset that is bounded
+above has a supremum.
+
+\emph{Axiom} (\bk{real-numbers:ax:reals}). There is a complete ordered field;
+we fix one and write it $\R$.
+
+In $\R$, every non-empty set $A$ that is bounded below has an infimum, and
+$\inf A=-\sup(-A)$, where $-A=\{-a:a\in A\}$ (\bk{real-numbers:prop:inf}).
 \end{essdef}
 
-\begin{essex}[3]{$\Q$ is not complete}{real-numbers:ex:no-sup-in-Q}
+\begin{essex}[2]{$\Q$ is not complete}{real-numbers:ex:no-sup-in-Q}
 The set $A=\{q\in\Q:q>0,\ q^2<2\}$ is non-empty ($1\in A$) and bounded above
-by $2$, but has no supremum in $\Q$. A supremum $s\in\Q$ would satisfy
-$s\ge1$, and $s^2\ne2$ since $\sqrt2$ is irrational. If $s^2<2$, then $s+h\in
-A$ for $h=\frac{2-s^2}{2s+1}\in(0,1)$, so $s$ is not an upper bound; if
-$s^2>2$, then $s-k$ with $k=\frac{s^2-2}{2s}$ is a smaller upper bound.
+by $2$, but it has no supremum in $\Q$.
+
+Suppose that $s\in\Q$ is one. Then $s\ge1$, and $s^2\ne2$ because $\sqrt2$ is
+irrational.
+\begin{itemize}
+  \item If $s^2<2$, let $h=\frac{2-s^2}{2s+1}$, a rational with $0<h<1$. Then
+        $(s+h)^2=s^2+h(2s+h)<s^2+h(2s+1)=2$, so $s+h\in A$: $s$ is not an
+        upper bound.
+  \item If $s^2>2$, let $h=\frac{s^2-2}{2s}$, a rational with $0<h<s$. Then
+        $(s-h)^2>s^2-2sh=2$, so $s-h$ is an upper bound of $A$: $s$ is not the
+        least one.
+\end{itemize}
 \end{essex}
 
 \begin{essthm}[3]{Approximation property}{real-numbers:prop:approx}
-Let $A\subseteq\R$ be non-empty and $s$ an upper bound of $A$. Then
-$s=\sup A$ if and only if for every $\eps>0$ there is $a\in A$ with
-$a>s-\eps$. Likewise a lower bound $t$ of $A$ is $\inf A$ if and only if for
-every $\eps>0$ there is $a\in A$ with $a<t+\eps$
+Let $A\subseteq\R$ be non-empty.
+
+Let $s$ be an upper bound of $A$. Then $s=\sup A$ if and only if for every
+$\eps>0$ there is $a\in A$ with $a>s-\eps$.
+
+Let $t$ be a lower bound of $A$. Then $t=\inf A$ if and only if for every
+$\eps>0$ there is $a\in A$ with $a<t+\eps$
 (\bk{real-numbers:cor:approx-inf}).
 \end{essthm}
 
-\begin{essmethod}[3]{prove that $s=\sup A$}
+\Needspace{14\baselineskip}
+\begin{essmethod}[2]{prove that $s=\sup A$ for a non-empty set $A\subseteq\R$}
 \begin{steps}
   \item Check that $s$ is an upper bound: $a\le s$ for every $a\in A$.
-  \item Given an arbitrary $\eps>0$, exhibit an $a\in A$ with $a>s-\eps$
-        (or show that any $u<s$ is not an upper bound). Example: $\sup
-        \{1-\frac1n:n\in\N\}=1$, taking $n>\frac1\eps$
-        (\bk{real-numbers:ex:sup}).
-  \item Decide separately whether $s\in A$, that is, whether the
-        supremum is a maximum.
+  \item Given an arbitrary $\eps>0$, exhibit an $a\in A$ with $a>s-\eps$.
+  \item Decide separately whether $s\in A$, that is, whether the supremum is
+        a maximum.
 \end{steps}
+
+\emph{Example} (\bk{real-numbers:ex:sup}). $\sup\{1-\frac1n:n\in\N\}=1$:
+every element is $<1$, and $1-\frac1n>1-\eps$ as soon as $n>\frac1\eps$. The
+supremum is not a maximum.
+
+To prove only that $\sup A\le M$, Step~1 for $M$ is enough: if $a\le M$ for
+every $a\in A$, then $\sup A\le M$.
 \end{essmethod}
 
 \begin{essdef}[1]{Extended real line}{real-numbers:def:extended}
-$\Rext=\R\cup\{-\infty,+\infty\}$ with $-\infty<x<+\infty$ for every real
-$x$. For non-empty $A\subseteq\R$, $\sup A=+\infty$ if $A$ is not bounded
-above, $\inf A=-\infty$ if $A$ is not bounded below; $\sup\emptyset=
--\infty$ and $\inf\emptyset=+\infty$.
+$\Rext=\R\cup\{-\infty,+\infty\}$, ordered by $-\infty<x<+\infty$ for every
+$x\in\R$.
+
+For a non-empty $A\subseteq\R$, $\sup A=+\infty$ if $A$ is not bounded above,
+and $\inf A=-\infty$ if $A$ is not bounded below. Moreover
+$\sup\emptyset=-\infty$ and $\inf\emptyset=+\infty$.
 \end{essdef}
 
 \esssection{Consequences of completeness}
 
 \begin{essthm}[3]{Archimedean property}{real-numbers:thm:archimedes}
-$\N$ is not bounded above in $\R$. Hence for every $x\in\R$ there is
-$n\in\N$ with $n>x$, and for every $\eps>0$ there is $n\in\N$ with
-$\frac1n<\eps$. Also, for every $x\in\R$ there is exactly one integer
-$\floor x$, the integer part of $x$, with $\floor x\le x<\floor x+1$
-(\bk{real-numbers:prop:floor}).
+The set $\N$ is not bounded above in $\R$. Consequently, for every $x\in\R$
+there is $n\in\N$ with $n>x$, and for every $\eps>0$ there is $n\in\N$ with
+$\frac1n<\eps$.
 \end{essthm}
 
-\begin{essproof}[2]{If $\N$ were bounded, $s-1$ would not be an upper
-bound}{real-numbers:thm:archimedes}
-The setting is that of \bk{real-numbers:thm:archimedes}. If $\N$ is bounded
-above, $s=\sup\N$ exists; by the approximation
-property with $\eps=1$ some $n\in\N$ has $n>s-1$, so $n+1\in\N$ and
-$n+1>s$, a contradiction. For the last claim take $n>\frac1\eps$.
+\begin{essproof}[2]{$\N$ is not bounded above in
+$\R$}{real-numbers:thm:archimedes}
+Suppose that $\N$ is bounded above. As $\N\ne\emptyset$, $s=\sup\N$ exists. By
+the approximation property with $\eps=1$, some $n\in\N$ satisfies $n>s-1$.
+Then $n+1\in\N$ and $n+1>s$: a contradiction, since $s$ is an upper bound.
+
+Given $\eps>0$, take $n\in\N$ with $n>\frac1\eps$; then $\frac1n<\eps$.
 \end{essproof}
 
-\begin{essthm}[3]{Density of $\Q$}{real-numbers:thm:density}
-Between any two real numbers $a<b$ there is a rational number, and also
-an irrational one.
+\begin{essthm}[1]{Integer part}{real-numbers:prop:floor}
+For every $x\in\R$ there is exactly one integer $\floor x$, the \emph{integer
+part} of $x$, with
+\[
+  \floor x\le x<\floor x+1 ,
+\]
+and exactly one integer $\ceil x$ with $\ceil x-1<x\le\ceil x$. For example,
+$\floor{-2.7}=-3$ and $\ceil{-2.7}=-2$.
 \end{essthm}
 
-\begin{essproof}[2]{A grid finer than $b-a$}{real-numbers:thm:density}
-The setting is that of \bk{real-numbers:thm:density}.
-\emph{Step 1.} Choose $n\in\N$ with $\frac1n<b-a$ (Archimedes).
-\emph{Step 2.} Let $m=\floor{na}+1$, the least integer with $m>na$, so
-$m-1\le na<m$. \emph{Step 3.} Then $a<\frac mn\le a+\frac1n<b$.
-\emph{Step 4.} For an irrational, apply this to $\frac a{\sqrt2}<\frac
-b{\sqrt2}$ to get a rational $q\ne0$ between them; then $q\sqrt2$ is
-irrational and lies in $(a,b)$.
+\begin{essthm}[3]{Density of $\Q$}{real-numbers:thm:density}
+Between any two real numbers $a<b$ there is a rational number, and also an
+irrational number.
+\end{essthm}
+
+\Needspace{14\baselineskip}
+\begin{essproof}[2]{A rational and an irrational between $a$ and
+$b$}{real-numbers:thm:density}
+Let $a<b$ be real numbers.
+
+\emph{Step 1: a fine grid.} By the Archimedean property, choose $n\in\N$ with
+$\frac1n<b-a$.
+
+\emph{Step 2: the first grid point after $a$.} Let $m=\floor{na}+1$, so that
+$m-1\le na<m$.
+
+\emph{Step 3.} Then $a<\frac mn\le a+\frac1n<b$: the rational $\frac mn$ lies
+in $(a,b)$.
+
+\emph{Step 4: an irrational.} Steps 1 to 3, applied to
+$\frac a{\sqrt2}<\frac b{\sqrt2}$, give a rational $q$ between these two
+numbers. If $q=0$, replace $q$ by a rational between $0$ and
+$\frac b{\sqrt2}$. Then $a<q\sqrt2<b$ with $q\ne0$, and $q\sqrt2$ is
+irrational, because $\sqrt2=\frac{q\sqrt2}q$ is.
 \end{essproof}
 
 \begin{essthm}[2]{Irrationality of $\sqrt2$}{real-numbers:thm:sqrt2}
 There is no rational number $q$ with $q^2=2$.
 \end{essthm}
 
-\begin{essproof}[2]{A smallest denominator}{real-numbers:thm:sqrt2}
-The setting is that of \bk{real-numbers:thm:sqrt2}.
-\emph{Step 1.} Suppose $q=\frac mn>0$ with $q^2=2$ and $n$ least.
-\emph{Step 2.} $m^2=2n^2$ is even, so $m$ is even, $m=2k$. \emph{Step 3.}
-Then $n^2=2k^2$, so $n$ is even too, and $q=\frac{m/2}{n/2}$ has a
-smaller denominator: a contradiction.
+\begin{essproof}[2]{No rational has square $2$}{real-numbers:thm:sqrt2}
+\emph{Step 1.} Suppose that $q^2=2$ with $q\in\Q$. We may take $q>0$ and write
+$q=\frac mn$ with $m,n\in\N$ and $n$ as small as possible.
+
+\emph{Step 2: $m$ is even.} We have $m^2=2n^2$, an even number. The square of
+an odd number is odd; so $m$ is even, $m=2k$.
+
+\emph{Step 3: $n$ is even.} Now $4k^2=2n^2$, so $n^2=2k^2$ is even, and
+$n=2l$.
+
+\emph{Step 4.} Then $q=\frac kl$ with $l<n$, against the choice of $n$.
 \end{essproof}
 
-\begin{essthm}[3]{$n$-th roots}{real-numbers:thm:roots}
-For every $a>0$ and $n\in\N$ there is a unique $x>0$ with $x^n=a$, written
-$\sqrt[n]a$ or $a^{1/n}$. For rational $r=\frac mn$ ($m\in\Z$, $n\in\N$),
-$a^r=(a^{1/n})^m$ does not depend on how $r$ is written
-(\bk{real-numbers:lem:rational-powers},
-\bk{real-numbers:def:rational-powers}). Then $a^ra^s=a^{r+s}$,
-$(a^r)^s=a^{rs}$, $a^r<a^s$ for $a>1$ and $r<s$, and $x^r<y^r$ for $r>0$ and
-$0<x<y$ (\bk{real-numbers:prop:rational-powers}).
+\begin{essthm}[2]{$n$-th roots}{real-numbers:thm:roots}
+For every real $a>0$ and every $n\in\N$ there is a unique real $x>0$ with
+$x^n=a$. It is written $\sqrt[n]a$ or $a^{1/n}$.
 \end{essthm}
 
-\begin{essproof}[1]{The supremum of $\{t>0:t^n<a\}$}{real-numbers:thm:roots}
-The setting is that of \bk{real-numbers:thm:roots}.
-\emph{Step 1.} For $0<h\le1$ and $x>0$, $(x+h)^n-x^n\le h\,c(x)$ with $c(x)=
-n(x+1)^{n-1}$, from $y^n-x^n=(y-x)\sum_{k=0}^{n-1}y^kx^{n-1-k}\le
-n\,y^{n-1}(y-x)$ for $0<x<y$ (\bk{real-numbers:lem:power-differences}).
-\emph{Step 2.} The set
-$A=\{t>0:t^n<a\}$ contains $\frac a{1+a}$ and is bounded above by $1+a$; let
-$x=\sup A$. If $x^n<a$, a small $h$ gives $(x+h)^n<a$, so $x$ is not an upper
-bound. \emph{Step 3.} If $x^n>a$, a small $h$ gives $(x-h)^n>a$, so $x-h$ is a
-smaller upper bound. Hence $x^n=a$; uniqueness because $t\mapsto t^n$ is
-strictly increasing on $(0,\infty)$.
+\begin{essproof}[1]{The supremum of $\{t>0:t^n<a\}$ is the
+root}{real-numbers:thm:roots}
+Let $a>0$ and $n\in\N$.
+
+\emph{Step 1: a small increase of $x$ increases $x^n$ by little.} For $x>0$
+and $0<h\le1$,
+\[
+  (x+h)^n-x^n\le h\,c(x),\qquad c(x)=n(x+1)^{n-1} .
+\]
+This comes from $y^n-x^n\le n\,y^{n-1}(y-x)$ for $0\le x<y$
+(\bk{real-numbers:lem:power-differences}).
+
+\emph{Step 2: uniqueness.} If $0<x<y$, then $x^n<y^n$.
+
+\emph{Step 3: the candidate.} The set $A=\{t>0:t^n<a\}$ contains
+$\frac a{1+a}$ and is bounded above by $1+a$. Let $x=\sup A>0$.
+
+\emph{Step 4: $x^n<a$ is impossible.} By Step~1, a small $h>0$ gives
+$(x+h)^n<a$; so $x+h\in A$, and $x$ would not be an upper bound.
+
+\emph{Step 5: $x^n>a$ is impossible.} By Step~1, a small $h>0$ gives
+$(x-h)^n>a$; so $x-h$ would be a smaller upper bound of $A$.
+
+\emph{Step 6.} Therefore $x^n=a$.
 \end{essproof}
+
+\begin{essdef}[2]{Rational powers}{real-numbers:def:rational-powers}
+For $a>0$ and $r=\frac mn$ with $m\in\Z$ and $n\in\N$, let
+$a^r=(a^{1/n})^m$. This number does not depend on how $r$ is written
+(\bk{real-numbers:lem:rational-powers}). For example,
+$8^{2/3}=(8^{1/3})^2=2^2=4=(8^{1/6})^4$.
+
+For $a>0$ and $r,s\in\Q$ (\bk{real-numbers:prop:rational-powers}):
+\begin{itemize}
+  \item $a^ra^s=a^{r+s}$ and $(a^r)^s=a^{rs}$;
+  \item if $a>1$ and $r<s$, then $a^r<a^s$;
+  \item if $r>0$ and $0<x<y$, then $x^r<y^r$.
+\end{itemize}
+\end{essdef}
 
 \begin{essthm}[3]{Nested intervals}{real-numbers:thm:nested}
-Let $I_n=[a_n,b_n]$, with $a_n\le b_n$, be closed bounded intervals with
-$I_1\supseteq I_2 \supseteq\cdots$. Then $\bigcap_nI_n\ne\emptyset$. If
-moreover $\inf_n (b_n-a_n)=0$, the intersection is a single point.
+Let $I_n=[a_n,b_n]$, with $a_n\le b_n$, be closed bounded intervals of $\R$
+with $I_1\supseteq I_2\supseteq I_3\supseteq\cdots$. Then
+\[
+  \bigcap_{n\ge1}I_n\ne\emptyset .
+\]
+
+If moreover $\inf_n(b_n-a_n)=0$, the intersection is a single point.
 \end{essthm}
 
-\begin{essproof}[2]{The supremum of the left ends}{real-numbers:thm:nested}
-The setting is that of \bk{real-numbers:thm:nested}.
-\emph{Step 1.} $a_m\le a_k\le b_k\le b_n$ for $k=\max(m,n)$, so every
-$b_n$ is an upper bound of $\{a_m\}$. \emph{Step 2.} $x=\sup_ma_m$
-satisfies $a_n\le x\le b_n$ for all $n$. \emph{Step 3.} Two common
-points $x<y$ would force $b_n-a_n\ge y-x>0$ for all $n$.
+\begin{essproof}[2]{The supremum of the left ends is a common
+point}{real-numbers:thm:nested}
+Let $[a_1,b_1]\supseteq[a_2,b_2]\supseteq\cdots$ be closed bounded intervals.
+
+\emph{Step 1.} For all $m,n\in\N$, with $k=\max(m,n)$,
+$a_m\le a_k\le b_k\le b_n$. So every $b_n$ is an upper bound of the set
+$\{a_m:m\in\N\}$.
+
+\emph{Step 2.} Let $x=\sup_ma_m$. Then $a_n\le x$, because $x$ is an upper
+bound, and $x\le b_n$, because $x$ is the least one. So $x\in[a_n,b_n]$ for
+every $n$.
+
+\emph{Step 3.} If $x<y$ lie in all the intervals, then $b_n-a_n\ge y-x>0$ for
+every $n$, so $\inf_n(b_n-a_n)>0$. Hence, if $\inf_n(b_n-a_n)=0$, there is
+only one common point.
 \end{essproof}
 
 \begin{esspitfall}
-\begin{tight}
-  \item Both hypotheses of the nested interval theorem matter: the open
-        intervals $(0,\frac1n)$ and the closed unbounded intervals
-        $[n,\infty)$ are nested with empty intersection; in $\Q$, rational
-        intervals shrinking to $\sqrt2$ have no common rational point.
-  \item Completeness gives the set of upper bounds a least element, not
-        the set a maximum: $\sup\,[0,1)=1\notin[0,1)$.
-  \item Strict inequalities do not pass to the supremum: if $a<M$ for
-        every $a\in A$, then only $\sup A\le M$. For $A=(0,1)$, every
-        $a\in A$ is $<1$ and $\sup A=1$.
-  \item Without positivity, the supremum of a product of sets can differ
-        from the product of the suprema: for $A=B=\{-1,-2\}$, $AB=\{1,2,4\}$
-        has supremum $4\ne(-1)(-1)$ (\exr{real-numbers:exr:sup-product}).
-\end{tight}
+\emph{Completeness does not give a maximum.} It gives a least element to the
+set of the upper bounds: $\sup\,[0,1)=1$, and $1\notin[0,1)$.
+
+\emph{Strict inequalities do not pass to the supremum.} If $a<M$ for every
+$a\in A$, then only $\sup A\le M$. For $A=(0,1)$, every $a\in A$ is $<1$ and
+$\sup A=1$.
+
+\emph{Both hypotheses of the nested interval theorem matter.} The open
+intervals $(0,\frac1n)$ and the closed unbounded intervals $[n,\infty)$ are
+nested, and each of the two intersections is empty.
+
+\emph{The supremum of a product needs positive elements.} For
+$A=B=\{-1,-2\}$, the set $AB=\{ab:a\in A,\ b\in B\}=\{1,2,4\}$ has supremum
+$4$, and $\sup A\cdot\sup B=(-1)(-1)=1$ (\exr{real-numbers:exr:sup-product}).
 \end{esspitfall}
 
+\Needspace{16\baselineskip}
 \esssection{Countable and uncountable sets}
 
-\begin{essdef}[3]{Countable sets}{real-numbers:def:countable}
-Two sets have the same cardinality if there is a bijection between them.
-A set is finite if it is empty or in bijection with $\{1,\dots,n\}$,
-countably infinite if it is in bijection with $\N$, countable if it is
-finite or countably infinite, and uncountable otherwise. Subsets of finite
-sets are finite and $\N$ is not finite (\bk{real-numbers:lem:finite});
-subsets and images of countable sets are countable
-(\bk{real-numbers:lem:countable}).
+\begin{essdef}[2]{Countable sets}{real-numbers:def:countable}
+Two sets have the \emph{same cardinality} if there is a bijection between
+them. A set is
+\begin{itemize}
+  \item \emph{finite} if it is empty or has the same cardinality as
+        $\{1,\dots,n\}$ for some $n\in\N$;
+  \item \emph{countably infinite} if it has the same cardinality as $\N$;
+  \item \emph{countable} if it is finite or countably infinite, and
+        \emph{uncountable} otherwise.
+\end{itemize}
+
+Every subset of a countable set is countable, and so is the image of a
+countable set under any map (\bk{real-numbers:lem:countable}).
 \end{essdef}
 
-\begin{essthm}[3]{$\Q$ is countable}{real-numbers:thm:Q-countable}
-$\N\times\N$, $\Z$ and $\Q$ are countable: list the pairs $(i,j)$
-diagonal by diagonal ($i+j=2,3,\dots$), the integers as $0,1,-1,2,-2,
-\dots$, and $\Q$ is the image of $\Z\times\N$ under $(m,n)\mapsto\frac mn$.
+\begin{essthm}[2]{$\Q$ is countable}{real-numbers:thm:Q-countable}
+The sets $\N\times\N$, $\Z$ and $\Q$ are countable.
+
+List the pairs $(i,j)$ of $\N\times\N$ diagonal by diagonal,
+$i+j=2,3,4,\dots$; list $\Z$ as $0,1,-1,2,-2,\dots$ The set $\Q$ is the image
+of the countable set $\Z\times\N$ under the map $(m,n)\mapsto\frac mn$.
 \end{essthm}
 
 \begin{essthm}[3]{$\R$ is uncountable}{real-numbers:thm:R-uncountable}
-No sequence $(x_n)$ of real numbers contains every point of $[0,1]$. Hence
-$[0,1]$ and $\R$ are uncountable.
+No sequence $x_1,x_2,x_3,\dots$ of real numbers contains every point of
+$[0,1]$. In particular $[0,1]$ and $\R$ are uncountable.
 \end{essthm}
 
-\begin{essproof}[2]{Thirds avoiding $x_n$, then nested
-intervals}{real-numbers:thm:R-uncountable}
-The setting is that of \bk{real-numbers:thm:R-uncountable}.
-\emph{Step 1.} Choose a closed third $I_1$ of $[0,1]$ not containing
-$x_1$, a closed third $I_2$ of $I_1$ not containing $x_2$, and so on.
-\emph{Step 2.} A point $x\in\bigcap_nI_n$ (nested intervals) differs from
-every $x_n$, since $x\in I_n\not\ni x_n$.
+\begin{essproof}[2]{A point of $[0,1]$ that a given sequence
+misses}{real-numbers:thm:R-uncountable}
+Let $(x_n)$ be a sequence of real numbers.
+
+\emph{Step 1.} Divide $[0,1]$ into three closed intervals of equal length. The
+point $x_1$ lies in at most two of them; let $I_1$ be one that does not
+contain $x_1$. Divide $I_1$ in the same way, and let $I_2$ be a third of $I_1$
+that does not contain $x_2$; and so on.
+
+\emph{Step 2.} By the nested interval theorem there is a point $x$ in all the
+$I_n$. For every $n$, $x\in I_n$ and $x_n\notin I_n$; so $x\ne x_n$.
 \end{essproof}
 
-\begin{essthm}[2]{Cantor}{real-numbers:thm:cantor}
-For every set $X$ there is no surjection $X\to\Pow(X)$: for any $f$, the
-set $B=\{x\in X:x\notin f(x)\}$ is not of the form $f(b)$, since $b\in B$
-if and only if $b\notin f(b)$. In particular $\Pow(\N)$ is uncountable
-(\bk{real-numbers:cor:power-N}).
+\begin{essthm}[2]{Cantor's theorem}{real-numbers:thm:cantor}
+For every set $X$, there is no surjection from $X$ onto the set $\Pow(X)$ of
+its subsets.
+
+\emph{Proof.} Let $f\colon X\to\Pow(X)$ and $B=\{x\in X:x\notin f(x)\}$. If
+$B=f(b)$, then $b\in B$ if and only if $b\notin f(b)=B$: a contradiction. So
+$B$ is not in the image of $f$.
+
+In particular $\Pow(\N)$ is uncountable (\bk{real-numbers:cor:power-N}).
 \end{essthm}
 
-\Needspace{0.36\textheight}
+\Needspace{36\baselineskip}
 \esssection{Exercises}
 
 \begin{essexercises}
-\begin{tight}
-  \item \exr{real-numbers:exr:field-rules}: rules of algebra from the
-        axioms; in particular, if $x\le y+\eps$ for every $\eps>0$, then
-        $x\le y$ (\stars{2}).
-  \item \exr{real-numbers:exr:sqrt}: $\sqrt3$ and $\sqrt6$ are
-        irrational, and $\sqrt n$ is irrational unless $n$ is a perfect
-        square (\stars{2}).
-  \item \exr{real-numbers:exr:sups}: suprema and infima with the
-        approximation property; for instance $\{\frac{(-1)^n}n\}$ has
-        maximum $\frac12$ and minimum $-1$, and $\{\frac1m+\frac1n\}$ has
+\begin{itemize}
+  \item \exr{real-numbers:exr:field-rules}: rules of algebra and order from
+        the axioms; the one to retain: if $x\le y+\eps$ for every $\eps>0$,
+        then $x\le y$ (\stars{2}).
+  \item \exr{real-numbers:exr:sqrt}: $\sqrt3$ and $\sqrt6$ are irrational; for
+        $n\in\N$, $\sqrt n$ is irrational unless $n$ is the square of a
+        natural number (\stars{2}).
+  \item \exr{real-numbers:exr:sups}: suprema and infima with the approximation
+        property; for instance $\{\frac{(-1)^n}n:n\in\N\}$ has maximum
+        $\frac12$ and minimum $-1$, and $\{\frac1m+\frac1n:m,n\in\N\}$ has
         maximum $2$ and infimum $0$, not attained (\stars{3}).
-  \item \exr{real-numbers:exr:sup-ops}: for non-empty $A,B$ bounded above,
-        $\sup(A+B)=\sup A+\sup B$, $\sup(cA)=c\sup A$ for $c\ge0$, $\sup(cA)=
-        c\inf A$ for $c<0$ ($A$ bounded), and $A\subseteq B$ implies $\sup A\le
-        \sup B$ (\stars{3}).
-  \item \exr{real-numbers:exr:sup-product}: $\sup(AB)=\sup A\sup B$ for
+  \item \exr{real-numbers:exr:sup-ops}: for non-empty $A,B\subseteq\R$ bounded
+        above, $\sup(A+B)=\sup A+\sup B$; $\sup(cA)=c\sup A$ for $c\ge0$;
+        $\sup(cA)=c\inf A$ for $c<0$ and $A$ bounded; and $A\subseteq B$
+        implies $\sup A\le\sup B$ (\stars{3}).
+  \item \exr{real-numbers:exr:sup-product}: $\sup(AB)=\sup A\cdot\sup B$ for
         non-empty sets of positive numbers bounded above (\stars{1}).
   \item \exr{real-numbers:exr:rational-powers}: $(ab)^r=a^rb^r$ and
-        $(\frac1a)^r=a^{-r}$ for rational $r$ (\stars{1}).
-  \item \exr{real-numbers:exr:bernoulli}: for $0<q<1$, $q^n<\eps$ for
-        some $n$, from Bernoulli with $\frac1q=1+h$ (\stars{2}).
-  \item \exr{real-numbers:exr:archimedean-field}: the ordered field
-        $\R(t)$ is not Archimedean, hence not complete (\stars{1}).
-  \item \exr{real-numbers:exr:countable-union}: a countable union of
-        countable sets is countable; the algebraic numbers are countable,
-        so transcendental numbers exist (\stars{2}).
-  \item \exr{real-numbers:exr:subset-countable}: $A$ is countable if and
-        only if there is an injection $A\to\N$, and, if $A\ne\emptyset$,
-        if and only if there is a surjection $\N\to A$ (\stars{2}).
-  \item \exr{real-numbers:exr:interval-card}: explicit bijections
-        $(0,1)\to\R$ and $[0,1)\to(0,1)$ (\stars{1}).
-\end{tight}
+        $(\frac1a)^r=a^{-r}$ for $a,b>0$ and $r\in\Q$ (\stars{1}).
+  \item \exr{real-numbers:exr:bernoulli}: for $0<q<1$ and $\eps>0$, $q^n<\eps$
+        for some $n$, by Bernoulli's inequality with $\frac1q=1+h$
+        (\stars{2}).
+  \item \exr{real-numbers:exr:archimedean-field}: in the ordered field $\R(t)$
+        of rational functions, $t$ is larger than every natural number; so
+        this field is not complete (\stars{1}).
+  \item \exr{real-numbers:exr:countable-union}: a countable union of countable
+        sets is countable; the algebraic numbers are countable, so there are
+        real numbers that are not algebraic (\stars{2}).
+  \item \exr{real-numbers:exr:subset-countable}: $A$ is countable if and only
+        if there is an injection $A\to\N$; a non-empty $A$ is countable if and
+        only if there is a surjection $\N\to A$ (\stars{2}).
+  \item \exr{real-numbers:exr:interval-card}: explicit bijections $(0,1)\to\R$
+        and $[0,1)\to(0,1)$ (\stars{1}).
+\end{itemize}
 \end{essexercises}

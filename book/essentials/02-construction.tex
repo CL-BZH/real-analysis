@@ -1,132 +1,201 @@
 % Essentials of Chapter 2: Constructing the Real Numbers
 \esschapter{ch:construction}{Constructing the Real Numbers}{A real number
-is a Dedekind cut: a set of rationals closed downwards, with no largest
-element, neither empty nor all of $\Q$. Cuts ordered by inclusion are
-complete, because a union of cuts bounded above is a cut, and with the
-natural sum and product they form a complete ordered field. Any complete
-ordered field is isomorphic to it, by a unique isomorphism, so how $\R$ is
-built never matters again.}
+is a Dedekind cut: a set of rationals, neither empty nor all of $\Q$, closed
+downwards and without largest element. Cuts are ordered by inclusion, and the
+union of a non-empty family of cuts that is bounded above is its supremum:
+this is completeness. With suitable sums and products the cuts form a complete
+ordered field. Every complete ordered field is isomorphic to it, by a unique
+isomorphism; so how $\R$ is built never matters again.}
 
 \esssection{Cuts}
 
-\begin{essdef}[2]{Cut}{construction:def:cut}
-A cut is a subset $A\subseteq\Q$ such that $A\ne\emptyset$ and $A\ne\Q$; if
-$a\in A$ and $r<a$ is rational, then $r\in A$; and $A$ has no largest
-element. $\R$ is the set of cuts, ordered by $A<B$ if $A\subsetneq B$
-(\bk{construction:def:order}).
+\begin{essdef}[2]{Cut; order of cuts}{construction:def:cut}
+A \emph{cut} is a subset $A\subseteq\Q$ such that
+\begin{itemize}
+  \item $A\ne\emptyset$ and $A\ne\Q$;
+  \item if $a\in A$, $r\in\Q$ and $r<a$, then $r\in A$;
+  \item $A$ has no largest element.
+\end{itemize}
+
+In this chapter $\R$ is the set of all cuts, and $A<B$ means $A\subsetneq B$
+(\bk{construction:def:order}). For two cuts $A$, $B$, exactly one of $A<B$,
+$A=B$, $B<A$ holds (\bk{construction:prop:total}).
 \end{essdef}
 
 \begin{essex}[2]{Rational and irrational cuts}{construction:ex:cuts}
-For $q\in\Q$, $q^*=\{r\in\Q:r<q\}$ is a cut, which does not contain $q$
-itself. The set $S=\{r\in\Q:r\le0\}\cup\{r\in\Q:r>0,\ r^2<2\}$ is a cut that
-is not of the form $q^*$: it is $\sqrt2$. A cut $A$ is some $q^*$ if and only
-if $\Q\setminus A$ has a least element (\exr{construction:exr:rational-cuts}).
+\emph{The cut of a rational number.} For $q\in\Q$, the set
+$q^*=\{r\in\Q:r<q\}$ is a cut; it does not contain $q$.
+
+\emph{A cut that is not the cut of a rational number.} The set
+\[
+  S=\{r\in\Q:r\le0\}\cup\{r\in\Q:r>0,\ r^2<2\}
+\]
+is a cut. If $S$ were $q^*$, its complement $\Q\setminus S$ would have the
+least element $q$; but $\Q\setminus S=\{r\in\Q:r>0,\ r^2>2\}$ has no least
+element. The cut $S$ is the real number $\sqrt2$.
 \end{essex}
 
-\begin{essthm}[1]{Elements and non-elements}{construction:lem:cut}
-Let $A$ be a cut. If $a\in A$ and $b\in\Q\setminus A$, then $a<b$; and for
-every rational $w>0$ there are $a\in A$ and $b\notin A$ with $b-a=w$ (climb
-the ladder $a_0+kw$ until it leaves $A$).
+\begin{essthm}[1]{Elements and non-elements of a cut}{construction:lem:cut}
+Let $A$ be a cut. If $a\in A$ and $b\in\Q\setminus A$, then $a<b$.
+
+For every rational $w>0$ there are $a\in A$ and $b\in\Q\setminus A$ with
+$b-a=w$. To find them, start from some $a_0\in A$ and climb the ladder
+$a_0+w,\ a_0+2w,\ \dots$ until it leaves $A$.
 \end{essthm}
 
-\begin{essthm}[3]{Completeness of the cuts}{construction:thm:complete}
-Cuts are totally ordered by $\subsetneq$ (\bk{construction:prop:total}).
-Every non-empty set $\mathcal A$ of cuts that is bounded above by a cut has
-a supremum, the union $U=\bigcup_{A\in\mathcal A}A$.
+\begin{essthm}[2]{Completeness of the cuts}{construction:thm:complete}
+Every non-empty set $\mathcal A$ of cuts that is bounded above by a cut has a
+supremum, namely the union
+\[
+  U=\bigcup_{A\in\mathcal A}A .
+\]
 \end{essthm}
 
-\begin{essproof}[2]{The union is a cut, and the least upper
-bound}{construction:thm:complete}
-The setting is that of \bk{construction:thm:complete}.
-\emph{Step 1.} $U$ is non-empty, contained in an upper bound $B\ne\Q$,
-closed downwards, and has no largest element since each $A\in\mathcal A$
-has none. \emph{Step 2.} $A\subseteq U$ for every $A$. \emph{Step 3.} If
-every $A\subseteq C$, then $U\subseteq C$.
+\Needspace{18\baselineskip}
+\begin{essproof}[2]{The union of a bounded family of cuts is its
+supremum}{construction:thm:complete}
+Let $\mathcal A$ be a non-empty set of cuts, with $A\subseteq B$ for every
+$A\in\mathcal A$, where $B$ is a cut; let $U$ be the union of the
+$A\in\mathcal A$.
+
+\emph{Step 1: $U$ is a cut.} It is non-empty, and $U\subseteq B\ne\Q$. If
+$u\in U$, then $u$ lies in some $A\in\mathcal A$; every rational $r<u$ lies in
+$A$, so in $U$, and some $v\in A$ is larger than $u$, so $u$ is not the
+largest element of $U$.
+
+\emph{Step 2: $U$ is an upper bound.} $A\subseteq U$ for every
+$A\in\mathcal A$.
+
+\emph{Step 3: $U$ is the least one.} If a cut $C$ satisfies $A\subseteq C$ for
+every $A\in\mathcal A$, then $U\subseteq C$.
 \end{essproof}
 
 \esssection{The field operations}
 
-\begin{essdef}[1]{Sum and product of cuts}{construction:def:addition}
-For cuts $A,B$: $A+B=\{a+b:a\in A,\ b\in B\}$, with zero $O=0^*$ and negative
-$-A=\{r\in\Q:-r-s\notin A$ for some rational $s>0\}$; these are cuts
-(\bk{construction:lem:add-cuts}). A cut is positive if $A>O$, that is, if it
-contains a positive rational (\bk{construction:lem:signs}). For positive
-cuts, $AB=\{p\in\Q:p<ab$ for some $a\in A$, $b\in B$ with $a,b>0\}$, a positive
-cut (\bk{construction:thm:multiplication}), with unit $I=1^*$. In general
-$AO=OA=O$ and, with $\abs A=A$ if $A\ge O$ and $\abs A=-A$ otherwise, $AB=\abs
-A\abs B$ if $A,B$ have the same sign and $AB=-(\abs A\abs B)$ otherwise
-(\bk{construction:def:product}).
+\begin{essdef}[1]{Sum, zero and negative of cuts}{construction:def:addition}
+For cuts $A$, $B$ (sets of rationals, closed downwards, without largest
+element),
+\begin{align*}
+  A+B&=\{a+b:a\in A,\ b\in B\},\qquad O=0^*=\{r\in\Q:r<0\},\\
+  -A&=\{r\in\Q:-r-s\notin A\text{ for some rational }s>0\}.
+\end{align*}
+These sets are cuts (\bk{construction:lem:add-cuts}).
 \end{essdef}
 
-\Needspace{8\baselineskip}
-\begin{essthm}[2]{The real numbers exist}{construction:thm:exists}
-The set $\R$ of cuts, with the sum and product of
-\bk{construction:def:addition} and \bk{construction:def:product} and the order
-of \bk{construction:def:order}, is a complete ordered field
-(\bk{construction:thm:addition}, \bk{construction:thm:multiplication},
-\bk{construction:prop:signs}). The inverse of a positive cut $A$ is
-$A^{-1}=\{p\in\Q:p\le0\}\cup\{p>0:$ some $b\notin A$ has $b<\frac1p\}$; like
-the negative, it needs a margin. The map $q\mapsto q^*$ is injective and
-preserves sums, products and order, so $\Q$ sits inside $\R$.
-\end{essthm}
-
 \begin{esspitfall}
-The naive negative $\{r\in\Q:-r\notin A\}$ of a cut $A$ is not always a cut:
-for $A=q^*=\{r\in\Q:r<q\}$, $q\in\Q$, its complement in $\Q$ starts at $q$, so
-$-q$ is the largest element of the naive set. The margin $s>0$ in the
-definition of $-A$ removes it.
+\emph{The negative needs a margin.} The naive set $\{r\in\Q:-r\notin A\}$ is
+not always a cut. For $A=1^*=\{a\in\Q:a<1\}$ it is $\{r\in\Q:r\le-1\}$, which
+has the largest element $-1$. The margin $s>0$ in the definition of $-A$
+removes this element: $-(1^*)=\{r\in\Q:r<-1\}=(-1)^*$.
+
+\emph{The product is not the set of all products.} For $A=B=2^*$, the set
+$\{ab:a\in A,\ b\in B\}$ contains $(-n)(-n)=n^2$ for every $n\in\N$: it is not
+bounded above. Only products of positive elements may be used.
 \end{esspitfall}
 
+\begin{essdef}[1]{Product of cuts}{construction:def:product}
+A cut $A$ is positive, $A>O$, if and only if it contains a positive rational
+(\bk{construction:lem:signs}). For positive cuts $A$, $B$,
+\[
+  AB=\{p\in\Q:p<ab\text{ for some }a\in A,\ b\in B\text{ with }a>0,\ b>0\}.
+\]
+
+For the other signs, let $AO=OA=O$ and $\abs A=A$ if $A\ge O$, $\abs A=-A$ if
+$A<O$. Then $AB=\abs A\abs B$ if $A$ and $B$ have the same sign, and
+$AB=-(\abs A\abs B)$ if they have opposite signs. The unit is
+$I=1^*=\{r\in\Q:r<1\}$.
+\end{essdef}
+
+\begin{essthm}[2]{The real numbers exist}{construction:thm:exists}
+The set $\R$ of cuts, ordered by inclusion and with the sum and the product
+of cuts (\bk{construction:def:addition}, \bk{construction:def:product}), is a
+complete ordered field.
+
+The map $q\mapsto q^*=\{r\in\Q:r<q\}$ from $\Q$ to $\R$ is injective and
+preserves sums, products and order; so the cuts $q^*$ form a copy of $\Q$
+inside $\R$.
+\end{essthm}
+
+\Needspace{8\baselineskip}
 \esssection{Uniqueness}
 
 \begin{essdef}[1]{Isomorphism of ordered fields}{construction:def:iso}
-An isomorphism of ordered fields $F$, $G$ is a bijection $\psi\colon F\to G$
-with $\psi(x+y)=\psi(x)+\psi(y)$, $\psi(xy)=\psi(x)\psi(y)$ and
-$x<y\iff\psi(x)<\psi(y)$. Every ordered field $F$ contains a copy of $\Q$:
-with $n_F=1+\dots+1$ ($n$ terms), $0_F=0$, $(-n)_F=-n_F$, and
-$q_F=\frac{m_F}{n_F}$ for $q=\frac mn$ ($m\in\Z$, $n\in\N$)
-defines an injective map $\Q\to F$ preserving sums, products and order
-(\bk{construction:lem:embedding}).
+An \emph{isomorphism} between ordered fields $F$ and $G$ is a bijection
+$\psi\colon F\to G$ such that, for all $x,y\in F$,
+$\psi(x+y)=\psi(x)+\psi(y)$, $\psi(xy)=\psi(x)\psi(y)$, and $x<y$ if and only
+if $\psi(x)<\psi(y)$.
 \end{essdef}
 
-\begin{essthm}[2]{Uniqueness of $\R$}{construction:thm:unique}
-Let $F$ be a complete ordered field, and $q_F$ the copy in $F$ of a rational
-$q$. Then $\psi(x)=\{q\in\Q:q_F<x\}$ is an isomorphism of ordered fields from
-$F$ onto the field $\R$ of cuts, and it is the only one. Hence between any
-two complete ordered fields there is exactly one isomorphism
-(\bk{construction:cor:unique}).
+\begin{essthm}[1]{$\Q$ sits in every ordered
+field}{construction:lem:embedding}
+Let $F$ be an ordered field. Put $n_F=1+\dots+1$ ($n$ terms) for $n\in\N$,
+$0_F=0$, $(-n)_F=-n_F$, and
+\[
+  q_F=\frac{m_F}{n_F}\qquad\text{for }q=\frac mn,\ m\in\Z,\ n\in\N .
+\]
+This map $\Q\to F$ is well defined, injective, and preserves sums, products
+and order.
+
+If $F$ is complete, then between any two elements $x<y$ of $F$ there is some
+$q_F$ with $q\in\Q$ (\bk{construction:lem:copy-dense}).
 \end{essthm}
 
-\begin{essproof}[1]{Send $x$ to the rationals below it}{construction:thm:unique}
-The setting is that of \bk{construction:thm:unique}.
-Between two elements of $F$ there is a rational $q_F$, since $F$ is complete
-(\bk{construction:lem:copy-dense}). \emph{Step
-1.} $\psi(x)$ is a cut. \emph{Step 2.} $\psi$ preserves order: between $x<y$
-there is a rational $q_F$. \emph{Step 3.} $\psi$ is onto: a cut $A$ is
-$\psi(\sup_F\{a_F:a\in A\})$. \emph{Steps 4--5.} Sums, then products of
-positive elements, are preserved, by density. \emph{Step 6.} Any isomorphism
-$\chi$ sends $q_F$ to $q^*$, and $q\in\chi(x)$ if and only if $q^*<\chi(x)$,
-that is, $q_F<x$, that is, $q\in\psi(x)$; so $\chi(x)=\psi(x)$.
+\begin{essthm}[2]{Uniqueness of $\R$}{construction:thm:unique}
+Let $F$ be a complete ordered field, let $\R$ be the field of cuts, and for
+$q\in\Q$ let $q_F$ be the copy of $q$ in $F$. The map
+\[
+  \psi\colon F\to\R,\qquad \psi(x)=\{q\in\Q:q_F<x\},
+\]
+is an isomorphism of ordered fields, and it is the only one from $F$ to $\R$.
+
+Hence between any two complete ordered fields there is exactly one
+isomorphism (\bk{construction:cor:unique}).
+\end{essthm}
+
+\begin{essproof}[1]{Send $x$ to the set of the rationals below
+$x$}{construction:thm:unique}
+Let $F$ be a complete ordered field, $q_F$ the copy in $F$ of $q\in\Q$, and
+$\psi(x)=\{q\in\Q:q_F<x\}$ for $x\in F$. \emph{Density} means: between two
+elements of $F$ there is some $q_F$.
+
+\emph{Step 1.} $\psi(x)$ is a cut; it has no largest element by density.
+
+\emph{Step 2: $\psi$ preserves order.} If $x<y$, then
+$\psi(x)\subseteq\psi(y)$, and a rational $q$ with $x<q_F<y$ lies in $\psi(y)$
+and not in $\psi(x)$.
+
+\emph{Step 3: $\psi$ is onto.} A cut $A$ is $\psi(x)$, where $x$ is the
+supremum in $F$ of the set $\{a_F:a\in A\}$.
+
+\emph{Steps 4 and 5.} By density, $\psi$ preserves sums, then products of
+positive elements; the rule of signs gives the other products.
+
+\emph{Step 6: uniqueness.} Let $\chi\colon F\to\R$ be an isomorphism. Then
+$\chi(q_F)=q^*$ for $q\in\Q$. So $q\in\chi(x)$ if and only if $q^*<\chi(x)$,
+that is, $q_F<x$, that is, $q\in\psi(x)$. Hence $\chi(x)=\psi(x)$.
 \end{essproof}
 
+\Needspace{21\baselineskip}
 \esssection{Exercises}
 
 \begin{essexercises}
-\begin{tight}
-  \item \exr{construction:exr:rational-cuts}: a cut $A$ is of the form $q^*$ if
-        and only if $\Q\setminus A$ has a smallest element (\stars{2}).
-  \item \exr{construction:exr:sqrt2}: the cut $S$ of $\sqrt2$ satisfies
-        $SS=2^*$, directly from the definition of the product (\stars{1}).
+\begin{itemize}
+  \item \exr{construction:exr:rational-cuts}: a cut $A$ is of the form $q^*$
+        if and only if $\Q\setminus A$ has a smallest element (\stars{2}).
+  \item \exr{construction:exr:sqrt2}: the cut
+        $S=\{r\in\Q:r\le0\text{ or }r^2<2\}$ satisfies $SS=2^*$, directly from
+        the definition of the product (\stars{1}).
   \item \exr{construction:exr:archimedes}: for every cut $A$ there is
         $n\in\N$ with $A<n^*$, without the Archimedean property of $\R$
         (\stars{1}).
-  \item \exr{construction:exr:sup-cut}: a cut $A$, as a real number $x$,
-        satisfies $x=\sup A=\inf(\Q\setminus A)$ (\stars{2}).
-  \item \exr{construction:exr:automorphisms}: every field automorphism of
-        $\R$ preserves order, hence is the identity (\stars{1}).
+  \item \exr{construction:exr:sup-cut}: a cut $A$, viewed as a real number
+        $x$, satisfies $x=\sup A=\inf(\Q\setminus A)$ (\stars{2}).
+  \item \exr{construction:exr:automorphisms}: every field isomorphism
+        $\R\to\R$ preserves order, because $x>0$ if and only if $x=y^2$ for
+        some $y\ne0$; hence it is the identity (\stars{1}).
   \item \exr{construction:exr:non-archimedean}: in an ordered field with an
-        element $t$ above every $n_F$, $\{n_F:n\in\N\}$ is bounded above with
-        no supremum:
-        a non-Archimedean field is not complete (\stars{2}).
-\end{tight}
+        element larger than every $n_F$, the set $\{n_F:n\in\N\}$ is bounded
+        above and has no supremum; so completeness implies the Archimedean
+        property (\stars{2}).
+\end{itemize}
 \end{essexercises}
