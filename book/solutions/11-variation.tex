@@ -4,8 +4,10 @@
 
 % ---------------------------------------------------------------------
 \solution{variation:exr:compute}
-We use additivity (Proposition~\ref*{book-variation:prop:properties}(iii)) and
-$\TV abf=\abs{f(b)-f(a)}$ for monotone $f$.
+For (a) to (c) we cut the interval into pieces on which $f$ is monotone. On such a
+piece $[c,d]$, $\TV cdf=\abs{f(d)-f(c)}$
+(Example~\ref*{book-variation:ex:examples}(i)), and the variations of the pieces
+add up (Proposition~\ref*{book-variation:prop:properties}(iii)).
 
 (a) $f(x)=x^2$ decreases on $[-1,0]$ and increases on $[0,2]$:
 $\TV{-1}2f=\abs{0-1}+\abs{4-0}=1+4=5$.
@@ -13,168 +15,266 @@ $\TV{-1}2f=\abs{0-1}+\abs{4-0}=1+4=5$.
 (b) $\sgn$ is increasing on $[-1,1]$: the variation is $\abs{1-(-1)}=2$.
 
 (c) $\sin$ increases on $[0,\frac\pi2]$, decreases on $[\frac\pi2,\frac{3\pi}2]$
-and increases on
-$[\frac{3\pi}2,2\pi]$ (the sign of $\cos$), so the variation is $1+2+1=4$.
+and increases on $[\frac{3\pi}2,2\pi]$ (the sign of its derivative $\cos$), with
+the values $0,1,-1,0$ at the ends of the pieces. So the variation is
+$\abs{1-0}+\abs{-1-1}+\abs{0-(-1)}=1+2+1=4$.
 
 (d) Thomae's function $t$ takes the value $\frac1q$ at a rational
 $\frac pq$ in lowest terms and $0$ at every irrational
 (Example~\ref*{book-continuity:ex:thomae}); in particular
-$t(\frac1k)=\frac1k$. Fix $n\ge2$. Take a partition $P$ of $[0,1]$
+$t(\frac1k)=\frac1k$. The idea: between two of the points $\frac1k$ the function
+returns to $0$, so each of them contributes twice its height.
+
+Fix $n\ge2$. Take a partition $P$ of $[0,1]$
 containing the points $\frac1n<\frac1{n-1}<\dots<\frac12$ and one
 irrational point in each of the intervals
-$(0,\frac1n)$, $(\frac1k,\frac1{k-1})$ for $3\le k\le n$, and $(\frac12,1)$.
+\[
+  \bigl(0,\tfrac1n\bigr),\qquad
+  \bigl(\tfrac1k,\tfrac1{k-1}\bigr)\ \text{for }3\le k\le n,\qquad
+  \bigl(\tfrac12,1\bigr).
+\]
 In $P$, each point $\frac1k$ ($2\le k\le n$) has an irrational neighbour
-on each side, where $t=0$; so the two subintervals ending and starting at
-$\frac1k$ each contribute $\abs{t(\frac1k)-0}=\frac1k$. Hence
-$V(t,P)\ge\sum_{k=2}^n\frac2k$, which tends to $\infty$ with $n$ (harmonic
-series): $\TV01t=\infty$.
+on each side, where $t=0$. So the subinterval ending at $\frac1k$ and the one
+starting at $\frac1k$ each contribute $\abs{t(\frac1k)-0}=\frac1k$, and these
+$2(n-1)$ subintervals are different. Hence
+\[
+  V(t,P)\ge\sum_{k=2}^n\frac2k ,
+\]
+which tends to $\infty$ with $n$ (harmonic series): $\TV01t=\infty$.
 
 % ---------------------------------------------------------------------
 \solution{variation:exr:not-bv}
-\emph{First function.} $f(x)=x^2\sin\frac1x$ has $f'(0)=0$ (the quotient is
-$x\sin\frac1x\to0$)
-and $f'(x)=2x\sin\frac1x-\cos\frac1x$ for $x\ne0$, so $\abs{f'}\le3$ on $[0,1]$.
-By the mean
-value theorem $f$ is $3$-Lipschitz, hence of bounded variation.
-
-\emph{Second function.} $g(x)=x^2\sin\frac1{x^2}$ is differentiable at $0$,
-with $g'(0)=0$ (the difference quotient is $x\sin\frac1{x^2}$, bounded by
-$\abs x$), and elsewhere by the rules. At
-$x_k=\bigl((k+\frac12)\pi\bigr)^{-1/2}$, $k\ge1$, we have
-$\frac1{x_k^2}=(k+\frac12)\pi$ and $\sin\frac1{x_k^2}=(-1)^k$, so
-$g(x_k)=(-1)^kx_k^2$: consecutive values have opposite signs, and
-$\abs{g(x_k)-g(x_{k+1})}=x_k^2+x_{k+1}^2\ge x_k^2$. A
-partition through $x_n<\dots<x_1$ therefore gives
+\emph{First function.} Let $f(x)=x^2\sin\frac1x$ for $x\ne0$ and $f(0)=0$. The
+difference quotient at $0$ is $\frac{f(x)}x=x\sin\frac1x\to0$, so $f'(0)=0$. For
+$0<x\le1$,
 \[
-  V(g,P)\ge\sum_{k<n}x_k^2=\sum_{k<n}\frac1{(k+\frac12)\pi}\ge\frac1{2\pi}\sum_{k<n}\frac1k\to\infty
+  f'(x)=2x\sin\tfrac1x-\cos\tfrac1x,\qquad
+  \abs{f'(x)}\le2x+1\le3 .
 \]
-(as $k+\frac12\le2k$). The difference with the first function: there the
+By the mean value theorem
+(Corollary~\ref*{book-derivative:cor:mvt}(iii)), $\abs{f(x)-f(y)}\le3\abs{x-y}$ on
+$[0,1]$; therefore, by Example~\ref*{book-variation:ex:examples}(ii), $f$ is of
+bounded variation, with $\TV01f\le3$.
+
+\emph{Second function.} Let $g(x)=x^2\sin\frac1{x^2}$ for $x\ne0$ and $g(0)=0$.
+The difference quotient at $0$ is $x\sin\frac1{x^2}$, bounded by $\abs x$; so $g$
+is differentiable at $0$, with $g'(0)=0$. For $x>0$, $g$ is differentiable by the
+rules for products and compositions.
+
+For $k\ge1$ let $x_k=\bigl((k+\frac12)\pi\bigr)^{-1/2}$. Then
+$\frac1{x_k^2}=(k+\frac12)\pi$ and $\sin\frac1{x_k^2}=(-1)^k$, so
+$g(x_k)=(-1)^kx_k^2$. Consecutive values have opposite signs, and
+$k+\frac12\le2k$, so
+\[
+  \abs{g(x_k)-g(x_{k+1})}=x_k^2+x_{k+1}^2\ge x_k^2
+  =\frac1{(k+\frac12)\pi}\ge\frac1{2\pi k}.
+\]
+A partition $P$ of $[0,1]$ that contains $x_n<\dots<x_1$ therefore gives
+\[
+  V(g,P)\ge\sum_{k=1}^{n-1}\abs{g(x_k)-g(x_{k+1})}
+  \ge\frac1{2\pi}\sum_{k=1}^{n-1}\frac1k ,
+\]
+which tends to $\infty$ with $n$. So $\TV01g=\infty$.
+
+\emph{The difference between the two.} For the first function the
 $k$-th oscillation lies near the point $\frac1{(k+\frac12)\pi}$ and has a
-height of order $\frac1{k^2}$, and the series $\sum\frac1{k^2}$ converges; here
-the heights are of order $\frac1k$, the harmonic series.
+height of order $\frac1{k^2}$, and the series $\sum\frac1{k^2}$ converges. Here
+the heights are of order $\frac1k$, and the harmonic series diverges.
 
 % ---------------------------------------------------------------------
 \solution{variation:exr:products}
-Let $\abs f\le F$ and $\abs g\le G$
-(Proposition~\ref*{book-variation:prop:properties}(i)).
-For all $x,y$,
+\emph{Products.} The functions $f$ and $g$ are bounded
+(Proposition~\ref*{book-variation:prop:properties}(i)): let $\abs f\le F$ and
+$\abs g\le G$. Inserting $f(x)g(y)$, we get for all $x,y\in[a,b]$
 \[
-  \abs{f(x)g(x)-f(y)g(y)}\le\abs{f(x)}\abs{g(x)-g(y)}+\abs{g(y)}\abs{f(x)-f(y)},
+  f(x)g(x)-f(y)g(y)=f(x)\bigl(g(x)-g(y)\bigr)+g(y)\bigl(f(x)-f(y)\bigr),
 \]
 so
-$V(fg,P)\le FV(g,P)+GV(f,P)$, and $\TV ab{fg}\le F\TV abg+G\TV abf$. If $\abs f\ge c>0$ on $[a,b]$, then
-$\abs{\frac1{f(x)}-\frac1{f(y)}}=\frac{\abs{f(y)-f(x)}}{\abs{f(x)}\abs{f(y)}}\le\frac{\abs{f(x)-f(y)}}{c^2}$, so
-$\TV ab{\frac1f}\le\frac1{c^2}\TV abf$.
+\[
+  \abs{f(x)g(x)-f(y)g(y)}\le F\abs{g(x)-g(y)}+G\abs{f(x)-f(y)} .
+\]
+For a partition $P$, take $x=x_k$, $y=x_{k-1}$ and sum over $k$:
+\[
+  V(fg,P)\le F\,V(g,P)+G\,V(f,P)\le F\,\TV abg+G\,\TV abf .
+\]
+This holds for every $P$; hence $\TV ab{fg}\le F\,\TV abg+G\,\TV abf<\infty$.
+
+\emph{Quotients.} Let $\abs f\ge c>0$ on $[a,b]$. For all $x,y\in[a,b]$,
+\[
+  \Bigl|\frac1{f(x)}-\frac1{f(y)}\Bigr|
+  =\frac{\abs{f(y)-f(x)}}{\abs{f(x)}\abs{f(y)}}\le\frac{\abs{f(x)-f(y)}}{c^2}.
+\]
+Summing over the subintervals of a partition,
+$V(\frac1f,P)\le\frac1{c^2}V(f,P)$ for every $P$; hence
+$\TV ab{\frac1f}\le\frac1{c^2}\TV abf<\infty$.
 
 % ---------------------------------------------------------------------
 \solution{variation:exr:continuity}
-Let $g(x)=\TV axf$, which is increasing. We prove right continuity at
+Let $g(x)=\TV axf$, which is increasing. For $x<y$, additivity gives
+$g(y)-g(x)=\TV xyf$. So we must show that the variation of $f$ on a short interval
+that ends at $c$, or starts at $c$, is small. We prove right continuity at
 $c\in[a,b)$ (Steps 1--3), then left continuity at $c\in(a,b]$ (Step~4).
 
 \emph{Step 1: a good partition of $[c,b]$.} Let $\eps>0$. Choose a partition
-$P=\{c=y_0<y_1<\dots<y_m=b\}$ with $V(f,P)>\TV cbf-\frac\eps2$. Adding points does not
-decrease
-$V(f,P)$, so we may assume, by continuity of $f$ at $c$, that $y_1<b$ and
-$\abs{f(y_1)-f(c)}<\frac\eps2$.
+$P=\{c=y_0<y_1<\dots<y_m=b\}$ with $V(f,P)>\TV cbf-\frac\eps2$. As $f$ is
+continuous at $c$, there are points $y$ of $(c,b)$, as close to $c$ as we like,
+with $\abs{f(y)-f(c)}<\frac\eps2$. We add one of them, smaller than $y_1$, to $P$;
+this does not decrease $V(f,P)$
+(Lemma~\ref*{book-variation:lem:refinement}). So, after renumbering, we may assume
+that $y_1<b$ and $\abs{f(y_1)-f(c)}<\frac\eps2$.
 
-\emph{Step 2: little variation near $c$.} Then
-$\TV cbf-\frac\eps2<\abs{f(y_1)-f(c)}+\sum_{k\ge2}\abs{\Delta
-f_k}<\frac\eps2+\TV{y_1}bf$, so by additivity
-$\TV c{y_1}f=\TV cbf-\TV{y_1}bf<\eps$.
+\emph{Step 2: little variation near $c$.} The points $y_1<\dots<y_m$ form a
+partition of $[y_1,b]$, so $\sum_{k\ge2}\abs{f(y_k)-f(y_{k-1})}\le\TV{y_1}bf$.
+Hence
+\[
+  \TV cbf-\frac\eps2<V(f,P)
+  =\abs{f(y_1)-f(c)}+\sum_{k=2}^m\abs{f(y_k)-f(y_{k-1})}
+  <\frac\eps2+\TV{y_1}bf .
+\]
+By additivity, $\TV c{y_1}f=\TV cbf-\TV{y_1}bf<\eps$.
 
-\emph{Step 3: right continuity.} For $c\le x\le y_1$, $0\le g(x)-g(c)=\TV cxf\le\TV c{y_1}f<\eps$.
+\emph{Step 3: right continuity.} For $c<x\le y_1$,
+\[
+  0\le g(x)-g(c)=\TV cxf\le\TV c{y_1}f<\eps .
+\]
 
 \emph{Step 4: left continuity.} Let $c\in(a,b]$ and $\eps>0$. Choose a
-partition
-$P=\{a=z_0<\dots<z_m=c\}$ of $[a,c]$ with $V(f,P)>\TV acf-\frac\eps2$;
-adding a point close to $c$, which does not decrease $V(f,P)$, we may
-assume by continuity of $f$ at $c$ that $\abs{f(c)-f(z_{m-1})}<\frac\eps2$.
-Then
-$\TV acf-\frac\eps2<\sum_{k<m}\abs{\Delta f_k}+\frac\eps2\le\TV
-a{z_{m-1}}f+\frac\eps2$,
-so $\TV{z_{m-1}}cf=\TV acf-\TV a{z_{m-1}}f<\eps$ by additivity. For
-$z_{m-1}\le x\le c$, $0\le g(c)-g(x)=\TV xcf\le\TV{z_{m-1}}cf<\eps$.
+partition $P=\{a=z_0<\dots<z_m=c\}$ of $[a,c]$ with
+$V(f,P)>\TV acf-\frac\eps2$. As in Step~1 we add, if necessary, a point close to
+$c$, and may assume that $z_{m-1}>a$ and $\abs{f(c)-f(z_{m-1})}<\frac\eps2$. The
+points $z_0<\dots<z_{m-1}$ form a partition of $[a,z_{m-1}]$. Hence
+\[
+  \TV acf-\frac\eps2<\sum_{k=1}^{m-1}\abs{f(z_k)-f(z_{k-1})}
+  +\abs{f(c)-f(z_{m-1})}<\TV a{z_{m-1}}f+\frac\eps2 ,
+\]
+and by additivity $\TV{z_{m-1}}cf=\TV acf-\TV a{z_{m-1}}f<\eps$. For
+$z_{m-1}\le x<c$,
+\[
+  0\le g(c)-g(x)=\TV xcf\le\TV{z_{m-1}}cf<\eps .
+\]
 
-\emph{Consequence.} $f=g-(g-f)$ with $g$ and $g-f$ continuous and increasing.
+\emph{Consequence.} By the Jordan decomposition
+(Theorem~\ref*{book-variation:thm:jordan}), $g$ and $g-f$ are increasing, and
+$f=g-(g-f)$. The function $g$ is continuous, and so is $g-f$, as a difference of
+continuous functions.
 
 % ---------------------------------------------------------------------
 \solution{variation:exr:catenary}
-By Proposition~\ref*{book-variation:prop:length} and
-$1+\sinh^2=\cosh^2$, with $\cosh>0$, the length is
-$\int_0^a\sqrt{1+\sinh^2x}\dd x=\int_0^a\cosh x\dd x=\sinh a$.
+The derivative of $\cosh$ is $\sinh$, and $1+\sinh^2=\cosh^2$, with $\cosh>0$.
+Therefore, by Proposition~\ref*{book-variation:prop:length}, the length is
+\[
+  \int_0^a\sqrt{1+\sinh^2x}\dd x=\int_0^a\cosh x\dd x=\sinh a-\sinh0=\sinh a .
+\]
 
 % ---------------------------------------------------------------------
 \solution{variation:exr:floor}
-On $[0,n]$, $\floor x$ counts the integers $k\in\{1,\dots,n\}$ with $k\le x$, so
-$\floor x=\sum_{k=1}^n\ind_{[k,n]}(x)$. By
-Theorem~\ref*{book-variation:thm:properties}(i) and~(iv),
-$\int_0^nf\dd\floor x=\sum_{k=1}^nf(k)$.
+On $[0,n]$, $\floor x$ is the number of integers $k\in\{1,\dots,n\}$ with
+$k\le x$. The function $\ind_{[k,n]}$ has the value $1$ at $x$ if $k\le x$ and the
+value $0$ if $k>x$; so
+\[
+  \floor x=\sum_{k=1}^n\ind_{[k,n]}(x)\qquad(0\le x\le n).
+\]
+By Theorem~\ref*{book-variation:thm:properties}, linearity in the integrator (i)
+and the formula for a unit jump (iv) give
+\[
+  \int_0^nf\dd\floor x=\sum_{k=1}^n\int_0^nf\dd\ind_{[k,n]}=\sum_{k=1}^nf(k).
+\]
 
 % ---------------------------------------------------------------------
 \solution{variation:exr:change}
-By Theorem~\ref*{book-variation:thm:properties}(iii),
-$\int_0^1x\dd(x^2)=\int_0^1x\cdot2x\dd x=\frac23$. By
-Exercise~\ref*{book-variation:exr:floor}, $\int_0^2x^2\dd\floor x=1+4=5$. For
-the
-check, $\int_0^1x^2\dd x=\frac13$, and indeed
-$\frac23+\frac13=1\cdot1^2-0\cdot0^2$.
+\emph{The first integral.} The integrator $x^2$ is $C^1$, with derivative $2x$. By
+Theorem~\ref*{book-variation:thm:properties}(iii),
+\[
+  \int_0^1x\dd(x^2)=\int_0^1x\cdot2x\dd x=\tfrac23 .
+\]
+
+\emph{The second integral.} By Exercise~\ref*{book-variation:exr:floor} with $n=2$
+and $f(x)=x^2$, $\int_0^2x^2\dd\floor x=1^2+2^2=5$.
+
+\emph{Integration by parts.} With $f(x)=x$ and $\alpha(x)=x^2$ on $[0,1]$,
+$\int_0^1\alpha\dd f=\int_0^1x^2\dd x=\frac13$. The sum of the two integrals is
+$\frac23+\frac13=1$, and $f(1)\alpha(1)-f(0)\alpha(0)=1\cdot1-0\cdot0=1$, as
+Theorem~\ref*{book-variation:thm:parts} says.
 
 % ---------------------------------------------------------------------
 \solution{variation:exr:abel}
-\emph{Step 1: summation by parts.} With $A(0)=0$ and $a_n=A(n)-A(n-1)$,
+\emph{Step 1: summation by parts.} We have $A(0)=0$ and $a_n=A(n)-A(n-1)$ for
+$n\ge1$. So
 \[
-  \sum_{n=1}^Na_nf(n)=\sum_{n=1}^NA(n)f(n)-\sum_{n=0}^{N-1}A(n)f(n+1)
+  \sum_{n=1}^Na_nf(n)=\sum_{n=1}^NA(n)f(n)-\sum_{n=1}^NA(n-1)f(n).
+\]
+In the last sum the term with $n=1$ is $0$. Replacing $n$ by $n+1$, the sum is
+$\sum_{n=1}^{N-1}A(n)f(n+1)$. Hence
+\[
+  \sum_{n=1}^Na_nf(n)
   =A(N)f(N)-\sum_{n=1}^{N-1}A(n)\bigl(f(n+1)-f(n)\bigr).
 \]
-\emph{Step 2: integrals.} On $[n,n+1)$, $A(t)=A(n)$, so (changing the integrand
-at
-the single point $n+1$ does not matter)
-$\int_n^{n+1}A(t)f'(t)\dd t=A(n)\bigl(f(n+1)-f(n)\bigr)$. Summing gives the
-formula.
 
-\emph{Harmonic sums.} With $a_n=1$, $A(t)=\floor t$, $f(t)=\frac1t$:
+\emph{Step 2: integrals.} Let $1\le n\le N-1$. On $[n,n+1)$, $A(t)=A(n)$; changing
+the integrand at the single point $n+1$ does not change the integral
+(Proposition~\ref*{book-integral:prop:finite-change}). So
 \[
-  \sum_{n\le N}\frac1n=1+\int_1^N\frac{\floor t}{t^2}\dd t
-  =1+\int_1^N\frac{\dd t}t-\int_1^N\frac{t-\floor t}{t^2}\dd t
-  =\log N+1-\int_1^N\frac{t-\floor t}{t^2}\dd t .
+  \int_n^{n+1}A(t)f'(t)\dd t=A(n)\int_n^{n+1}f'(t)\dd t
+  =A(n)\bigl(f(n+1)-f(n)\bigr).
 \]
+Summing over $n=1,\dots,N-1$, the last sum of Step~1 is $\int_1^NA(t)f'(t)\dd t$.
+This is the formula.
+
+\emph{Harmonic sums.} Take $a_n=1$ for all $n$ and $f(t)=\frac1t$. Then
+$A(t)=\floor t$, $f'(t)=-\frac1{t^2}$ and $A(N)f(N)=N\cdot\frac1N=1$, so
+\begin{align*}
+  \sum_{n\le N}\frac1n&=1+\int_1^N\frac{\floor t}{t^2}\dd t
+  =1+\int_1^N\frac{t-(t-\floor t)}{t^2}\dd t\\
+  &=1+\int_1^N\frac{\dd t}t-\int_1^N\frac{t-\floor t}{t^2}\dd t
+  =\log N+1-\int_1^N\frac{t-\floor t}{t^2}\dd t .
+\end{align*}
+For $N=2$ the last integral is
+$\int_1^2\bigl(\frac1t-\frac1{t^2}\bigr)\dd t=\log2-\frac12$, and the formula gives
+$\frac32=1+\frac12$, as it should.
 
 % ---------------------------------------------------------------------
 \solution{variation:exr:expectation}
-$F(x)=\frac x2+\frac12\ind_{[1/2,1]}(x)$ on $[0,1]$. By
-Theorem~\ref*{book-variation:thm:properties},
+On $[0,1]$, $F(x)=\frac x2+\frac12\ind_{[1/2,1]}(x)$: a $C^1$ function with
+derivative $\frac12$, plus $\frac12$ times a unit jump at $\frac12$. By
+Theorem~\ref*{book-variation:thm:properties}(i), (iii) and (iv), for every
+continuous $g$,
 \[
-  \int_0^1x\dd F=\int_0^1\frac x2\dd
-  x+\frac12\cdot\frac12=\frac14+\frac14=\frac12,\qquad
+  \int_0^1g\dd F=\int_0^1\frac{g(x)}2\dd x+\frac12\,g\bigl(\tfrac12\bigr).
+\]
+With $g(x)=x$ and $g(x)=x^2$,
+\[
+  \int_0^1x\dd F=\frac14+\frac12\cdot\frac12=\frac12,\qquad
   \int_0^1x^2\dd F=\frac16+\frac12\cdot\frac14=\frac7{24}.
 \]
-$F$ is the distribution function of a random variable $X$ equal to $\frac12$
-with
-probability $\frac12$ and otherwise uniform on $[0,1]$. Then $\mathbb E
-X=\frac12$,
-$\mathbb E X^2=\frac7{24}$ and the variance is $\frac7{24}-\frac14=\frac1{24}$.
+
+\emph{Interpretation.} $F$ is the distribution function of a random variable $X$
+equal to $\frac12$ with probability $\frac12$ and otherwise uniform on $[0,1]$.
+The two integrals are the expected values of $X$ and of $X^2$:
+$\mathbb E X=\frac12$ and $\mathbb E X^2=\frac7{24}$. The variance of $X$ is
+$\mathbb E X^2-(\mathbb EX)^2=\frac7{24}-\frac14=\frac1{24}$.
 
 % ---------------------------------------------------------------------
 \solution{variation:exr:monotone}
-\emph{Integrable.} If $f(b)=f(a)$, the increasing function $f$ is
-constant, all $M_k=m_k$, and $\Usum-\Lsum=0$ for every $P$. Otherwise let
-$\eps>0$ and $\eta=\frac\eps{f(b)-f(a)}$. The function $\alpha$ is
+\emph{Integrable.} We use Riemann's criterion
+(Lemma~\ref*{book-variation:lem:criterion}(ii)). Here the increments of $\alpha$
+are small, because $\alpha$ is continuous, and the increments of $f$ add up to
+$f(b)-f(a)$.
+
+Let $\eps>0$ and $\eta=\frac\eps{f(b)-f(a)+1}>0$. The function $\alpha$ is
 uniformly continuous on $[a,b]$: there is $\delta>0$ with
-$\abs{\alpha(s)-\alpha(t)}<\eta$ for $\abs{s-t}<\delta$. Let $P$ be a
-partition of mesh $<\delta$; then $0\le\Delta\alpha_k<\eta$ for all $k$.
-As $f$ increases, $M_k=f(x_k)$ and $m_k=f(x_{k-1})$, so
+$\abs{\alpha(x)-\alpha(y)}<\eta$ for $\abs{x-y}<\delta$. Let $P$ be a
+partition of mesh $<\delta$; then $0\le\Delta\alpha_k\le\eta$ for all $k$.
+
+As $f$ is increasing, $M_k=f(x_k)$ and $m_k=f(x_{k-1})$, so
 \begin{align*}
   \Usum(f,\alpha,P)-\Lsum(f,\alpha,P)
   &=\sum_k\bigl(f(x_k)-f(x_{k-1})\bigr)\Delta\alpha_k\\
-  &\le\eta\sum_k\bigl(f(x_k)-f(x_{k-1})\bigr)=\eta\bigl(f(b)-f(a)\bigr)=\eps ,
+  &\le\eta\sum_k\bigl(f(x_k)-f(x_{k-1})\bigr)=\eta\bigl(f(b)-f(a)\bigr)<\eps .
 \end{align*}
-and Lemma~\ref*{book-variation:lem:criterion}(ii) applies (with
-$\frac\eps2$ in place of $\eps$ for a strict inequality).
+Therefore $f$ is integrable with respect to $\alpha$.
 
-\emph{Common jump.} Let $f=\alpha=\ind_{[1/2,1]}$ on $[0,1]$. In any partition,
-let $I_k$ be the
-subinterval with $x_{k-1}<\frac12\le x_k$. Then $\Delta\alpha_k=1$,
-$M_k=f(x_k)=1$ and $m_k=f(x_{k-1})=0$,
-so $\Usum(f,\alpha,P)-\Lsum(f,\alpha,P)\ge1$ for every $P$: $f$ is not
-integrable with respect
-to $\alpha$.
+\emph{Common jump.} Let $f=\alpha=\ind_{[1/2,1]}$ on $[0,1]$. In any partition $P$,
+let $I_k$ be the subinterval with $x_{k-1}<\frac12\le x_k$. Then
+$\Delta\alpha_k=1$, $M_k=f(x_k)=1$ and $m_k=f(x_{k-1})=0$, and all other increments
+of $\alpha$ are $0$. So $\Usum(f,\alpha,P)-\Lsum(f,\alpha,P)=1$ for every $P$;
+therefore, by the same criterion, $f$ is not integrable with respect to $\alpha$.
