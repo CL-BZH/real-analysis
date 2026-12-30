@@ -96,7 +96,9 @@ The derivatives must converge uniformly.
 \begin{essthm}[3]{Weierstrass $M$-test}{function-series:thm:m-test}
 Let $A\subseteq\R$, $f_n\colon A\to\R$ and $M_n\in\R$. If $\abs{f_n(x)}\le
 M_n$ for all $x\in A$ and all $n$, and $\sum M_n$ converges, then $\sum f_n$
-converges uniformly and absolutely on $A$. Applied to the partial sums, the
+converges uniformly and absolutely on $A$, and
+$\bigl|\sum_{k=m+1}^\infty f_k(x)\bigr|\le\sum_{k=m+1}^\infty M_k$ for all
+$x\in A$ and $m\ge0$. Applied to the partial sums, the
 theorems above show that a uniformly convergent series of continuous functions
 has a continuous sum and can be integrated term by term
 (\bk{function-series:cor:series}).
@@ -125,7 +127,7 @@ term: $\int_0^xf=\sum_{n=0}^\infty\frac{a_n}{n+1}x^{n+1}$ for $\abs x<R$
 If the series $\sum_{n\ge0}a_n$ of real numbers converges, then the power
 series $\sum a_nx^n$ converges uniformly on $[0,1]$; in particular
 $\lim_{x\to1^-}\sum_{n=0}^\infty a_nx^n=\sum_{n=0}^\infty a_n$. The proof uses
-summation by parts (Abel's lemma). Rescaling, a power series of radius
+summation by parts (Abel's lemma, \bk{function-series:lem:abel}). Rescaling, a power series of radius
 $R\in(0,\infty)$ that converges at $R$ (or $-R$) has a sum continuous on
 $(-R,R]$ (or $[-R,R)$) (\bk{function-series:cor:abel}).
 \end{essthm}

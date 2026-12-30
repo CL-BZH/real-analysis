@@ -12,19 +12,28 @@ $0\le\frac x{1+nx}<\frac x{nx}=\frac1n$. So
 $\norm{f_n-0}_\infty\le\frac1n\to0$.
 
 (b) The limit is $0$: $f_n(0)=0$, and for $x>0$,
-$0\le f_n(x)=\frac{nx}{1+n^2x^2}\le\frac{nx}{n^2x^2}=\frac1{nx}\to0$. The
-convergence is not uniform: $\frac1n\in[0,1]$ and
+\[
+  0\le f_n(x)=\frac{nx}{1+n^2x^2}\le\frac{nx}{n^2x^2}=\frac1{nx}\to0 .
+\]
+The convergence is not uniform: $\frac1n\in[0,1]$ and
 $f_n(\frac1n)=\frac1{1+1}=\frac12$ for every $n$, so
 $\norm{f_n-0}_\infty\ge\frac12$.
 
 (c) The limit is $0$: at $x=1$ every $f_n(1)=0$, and for $0\le x<1$,
-$x^n\to0$. The convergence is uniform. The derivative of
-$f_n(x)=x^n-x^{n+1}$ is $nx^{n-1}-(n+1)x^n=x^{n-1}\bigl(n-(n+1)x\bigr)$,
-which is
-$\ge0$ on $[0,\frac n{n+1}]$ and $\le0$ on $[\frac n{n+1},1]$, so $f_n$
-increases, then decreases
-(Corollary~\ref*{book-derivative:cor:mvt}), and its maximum on $[0,1]$ is
-$f_n(\frac n{n+1})=\bigl(\frac n{n+1}\bigr)^n\frac1{n+1}\le\frac1{n+1}$.
+$0\le f_n(x)\le x^n\to0$.
+
+The convergence is uniform. To see it we find the maximum of
+$f_n(x)=x^n-x^{n+1}$. The derivative is
+\[
+  f_n'(x)=nx^{n-1}-(n+1)x^n=x^{n-1}\bigl(n-(n+1)x\bigr),
+\]
+which is $\ge0$ on $[0,\frac n{n+1}]$ and $\le0$ on $[\frac n{n+1},1]$. So $f_n$
+increases, then decreases (Corollary~\ref*{book-derivative:cor:mvt}), and its
+maximum on $[0,1]$ is
+\[
+  f_n\Bigl(\frac n{n+1}\Bigr)=\Bigl(\frac n{n+1}\Bigr)^n\Bigl(1-\frac n{n+1}\Bigr)
+  =\Bigl(\frac n{n+1}\Bigr)^n\frac1{n+1}\le\frac1{n+1}.
+\]
 Since also $f_n\ge0$, $\norm{f_n-0}_\infty\le\frac1{n+1}\to0$.
 
 (d) For $0\le x<1$, $x^n\to0$, so $f_n(x)\to\frac0{1+0}=0$. At $x=1$,
@@ -37,24 +46,29 @@ convergence is not uniform.
 
 % ---------------------------------------------------------------------
 \solution{function-series:exr:products}
-\emph{Step 1: a uniform bound.} Let $\abs f,\abs g\le B$. Choose $N$ with
-$\norm{f_n-f}_\infty\le1$ for $n\ge N$; then $\abs{f_n}\le B+1$ for $n\ge N$.
+\emph{Step 1: a uniform bound.} Let $\abs{f(x)}\le B$ and $\abs{g(x)}\le B$ for
+all $x\in A$. Choose $N$ with $\norm{f_n-f}_\infty\le1$ for $n\ge N$. Then, for
+$n\ge N$ and $x\in A$,
+$\abs{f_n(x)}\le\abs{f(x)}+\abs{f_n(x)-f(x)}\le B+1$.
 
-\emph{Step 2: estimate.} Write
+\emph{Step 2: estimate.} Subtract and add $f_ng$:
 $f_ng_n-fg=f_n(g_n-g)+(f_n-f)g$. For $n\ge N$ and all $x\in A$,
-\[
-  \abs{f_ng_n-fg}\le\abs{f_n}\abs{g_n-g}+\abs g\abs{f_n-f}
-  \le(B+1)\norm{g_n-g}_\infty+B\norm{f_n-f}_\infty .
-\]
+\begin{align*}
+  \abs{f_n(x)g_n(x)-f(x)g(x)}
+  &\le\abs{f_n(x)}\abs{g_n(x)-g(x)}+\abs{f_n(x)-f(x)}\abs{g(x)}\\
+  &\le(B+1)\norm{g_n-g}_\infty+B\norm{f_n-f}_\infty .
+\end{align*}
 The right-hand side does not depend on $x$ and tends to $0$; hence
 $\norm{f_ng_n-fg}_\infty\to0$.
 
 \emph{Counterexample.} $f_n(x)=g_n(x)=x+\frac1n$ converge uniformly to
 $f(x)=g(x)=x$ on $\R$ ($\norm{f_n-f}_\infty=\frac1n$), and $f$ is
 unbounded. Here
-$f_n(x)g_n(x)-x^2=(x+\frac1n)^2-x^2=\frac{2x}n+\frac1{n^2}$ is unbounded on
-$\R$ for each $n$, so $\norm{f_ng_n-fg}_\infty=\infty$ for every $n$: the
-products converge pointwise to $x^2$, not uniformly.
+\[
+  f_n(x)g_n(x)-f(x)g(x)=\Bigl(x+\frac1n\Bigr)^2-x^2=\frac{2x}n+\frac1{n^2}
+\]
+is unbounded on $\R$ for each $n$, so $\norm{f_ng_n-fg}_\infty=\infty$ for every
+$n$: the products converge pointwise to $x^2$, not uniformly.
 
 % ---------------------------------------------------------------------
 \solution{function-series:exr:dini}
@@ -64,10 +78,21 @@ $\sup_{(0,1)}x^n=1$ for all $n$ (as $x\to1^-$, $x^n\to1$).
 (b) On $[0,1]$, $x^n$ decreases to a discontinuous limit; the convergence is not
 uniform (Example~\ref*{book-function-series:ex:powers}).
 
-(c) On $[0,1]$, for $n\ge2$ let $f_n$ be the tent of height $1$ on $[0,\frac2n]$ (with peak at
-$\frac1n$): $f_n(x)=nx$ on $[0,\frac1n]$, $2-nx$ on $[\frac1n,\frac2n]$, $0$ elsewhere. Then $f_n\to0$ pointwise, the
-limit is continuous, but $\norm{f_n}_\infty=1$. For $n\ge3$ the sequence is neither decreasing nor increasing:
-$f_n(\frac1n)=1>\frac{n-1}n=f_{n-1}(\frac1n)$, and $f_n(\frac1{n-1})=\frac{n-2}{n-1}<1=f_{n-1}(\frac1{n-1})$.
+(c) On $[0,1]$, for $n\ge2$ let $f_n$ be the tent of height $1$ on
+$[0,\frac2n]$, with its peak at $\frac1n$: $f_n(x)=nx$ on $[0,\frac1n]$,
+$f_n(x)=2-nx$ on $[\frac1n,\frac2n]$, and $f_n(x)=0$ elsewhere.
+
+These functions are continuous on the compact set $[0,1]$. They converge
+pointwise to the continuous limit $0$: $f_n(0)=0$, and for $x>0$, $f_n(x)=0$ as
+soon as $n>\frac2x$. But $\norm{f_n}_\infty=1$.
+
+The sequence is neither decreasing nor increasing. For $n\ge3$,
+\[
+  f_n\bigl(\tfrac1n\bigr)=1>\tfrac{n-1}n=f_{n-1}\bigl(\tfrac1n\bigr)
+  \qquad\text{and}\qquad
+  f_n\bigl(\tfrac1{n-1}\bigr)=2-\tfrac n{n-1}=\tfrac{n-2}{n-1}<1
+  =f_{n-1}\bigl(\tfrac1{n-1}\bigr).
+\]
 
 (d) On $[0,1]$ let $f_n(x)=1$ for $0<x<\frac1n$ and $f_n(x)=0$ otherwise. Since
 $(0,\frac1{n+1})\subseteq(0,\frac1n)$, $f_{n+1}\le f_n$. The pointwise limit is
@@ -85,38 +110,42 @@ continuous.
 \emph{Second series.} For all $x\in\R$,
 $0<\frac1{n^2+x^2}\le\frac1{n^2}$; by the $M$-test the series converges
 uniformly on $\R$, and its sum is continuous on $\R$
-(Theorem~\ref*{book-function-series:thm:continuity}). The term
-$\frac1{n^2+x^2}$ has derivative $\frac{-2x}{(n^2+x^2)^2}$. Since
+(Theorem~\ref*{book-function-series:thm:continuity}).
+
+\emph{Its derivative.} The term $\frac1{n^2+x^2}$ has the derivative
+$\frac{-2x}{(n^2+x^2)^2}$. We look for a bound that does not depend on $x$. Since
 $(n-\abs x)^2\ge0$ gives $2n\abs x\le n^2+x^2$,
 \[
   \frac{2\abs x}{(n^2+x^2)^2}=\frac{2n\abs x}{n(n^2+x^2)^2}
   \le\frac{n^2+x^2}{n(n^2+x^2)^2}=\frac{1}{n(n^2+x^2)}\le\frac1{n^3},
 \]
 and $\sum\frac1{n^3}$ converges; so, by the $M$-test, the series of
-derivatives converges uniformly on $\R$. Let $[a,b]$ be any interval. The
-series itself converges at every point, the terms are differentiable, and
-the series of derivatives converges uniformly on $[a,b]$; therefore, by
-Theorem~\ref*{book-function-series:thm:derivative} applied to the partial
-sums, the sum is differentiable on $[a,b]$, with derivative
-$\sum_{n=1}^\infty\frac{-2x}{(n^2+x^2)^2}$. Every real number lies in the
-interior of such an interval, so the sum is differentiable on $\R$.
+derivatives converges uniformly on $\R$.
+
+Let $[a,b]$ be any interval. The series itself converges at every point, the terms
+are differentiable, and the series of derivatives converges uniformly on $[a,b]$.
+Therefore, by term-by-term differentiation
+(Corollary~\ref*{book-function-series:cor:series}(iii)), the sum is differentiable
+on $[a,b]$, with derivative $\sum_{n=1}^\infty\frac{-2x}{(n^2+x^2)^2}$. Every real
+number lies in the interior of such an interval, so the sum is differentiable on
+$\R$.
 
 % ---------------------------------------------------------------------
 \solution{function-series:exr:radii}
-(a) $n^{1/n}\to1$, so $R=1$; at $\pm1$ the terms do not tend to $0$: divergence.
+(a) Here $a_n=n$ and $a_n^{1/n}=n^{1/n}\to1$, so $R=1$. At $x=\pm1$ the terms are
+$\pm n$ and do not tend to $0$: divergence.
 
-(b) With $a_n=\frac1{n!}$, $\frac{a_{n+1}}{a_n}=\frac{n!}{(n+1)!}=\frac1{n+1}\to0$.
-For every $x\ne0$ the ratio of consecutive terms,
-$\frac{\abs x}{n+1}$, tends to $0<1$, so the series converges absolutely
-by the ratio test (Theorem~\ref*{book-series:thm:ratio}): $R=\infty$, and
-there are no endpoints. (With the root formula, for $n\ge2$: among the factors of
-$n!=1\cdot2\cdots n$, at least $\frac n2$ are $\ge\frac n2$, so
-$n!\ge(\frac n2)^{n/2}$, $(n!)^{1/n}\ge\sqrt{n/2}\to\infty$ and
-$(\frac1{n!})^{1/n}\to0$.)
+(b) With $a_n=\frac1{n!}$,
+$\frac{a_{n+1}}{a_n}=\frac{n!}{(n+1)!}=\frac1{n+1}\to0$. Therefore, by the ratio
+formula (Proposition~\ref*{book-function-series:prop:ratio}), $R=\infty$, and there
+are no endpoints.
 
-(c) With $a_n=n!$, for every $x\ne0$ the ratio of consecutive terms is
-$(n+1)\abs x$, which is $\ge1$ as soon as $n+1\ge\frac1{\abs x}$; so the
-series diverges by the ratio test: $R=0$. (With the root formula:
+(With the root formula, for $n\ge2$: among the factors of $n!=1\cdot2\cdots n$, at
+least $\frac n2$ are $\ge\frac n2$, so $n!\ge(\frac n2)^{n/2}$. Hence
+$(n!)^{1/n}\ge\sqrt{n/2}\to\infty$ and $(\frac1{n!})^{1/n}\to0$.)
+
+(c) With $a_n=n!$, $\frac{a_{n+1}}{a_n}=n+1\to\infty$. Therefore, by the ratio
+formula, $R=0$: the series converges only at $x=0$. (With the root formula:
 $(n!)^{1/n}\to\infty$ by the estimate in (b).)
 
 (d) $\bigl(\frac1{n2^n}\bigr)^{1/n}=\frac12n^{-1/n}\to\frac12$, since
@@ -139,9 +168,12 @@ suprema of $(\abs{a_k}^{1/k})$ tend to $1$. Hence
 $\limsup\abs{a_k}^{1/k}=1$, and $R=1$.
 
 \emph{Derivative.} By Theorem~\ref*{book-function-series:thm:power-derivative},
-for $\abs x<1$, $T'(x)=\sum_{n=0}^\infty(-1)^nx^{2n}=\frac1{1+x^2}$,
-a geometric series with ratio
-$-x^2$.
+for $\abs x<1$,
+\[
+  T'(x)=\sum_{n=0}^\infty(-1)^n\frac{(2n+1)x^{2n}}{2n+1}
+  =\sum_{n=0}^\infty(-x^2)^n=\frac1{1+x^2},
+\]
+a geometric series with ratio $-x^2$.
 
 \emph{At $1$.} The numbers $\frac1{2n+1}$ decrease to $0$, so
 $\sum\frac{(-1)^n}{2n+1}$ converges by the alternating series test
@@ -153,74 +185,116 @@ $\lim_{x\to1^-}T(x)=T(1)=1-\frac13+\frac15-\cdots$.
 
 % ---------------------------------------------------------------------
 \solution{function-series:exr:uniqueness}
-Both series converge on $(-r,r)$, so both have radius at least $r$ (a
-power series diverges at every point beyond its radius,
-Theorem~\ref*{book-function-series:thm:radius}), and they define the same
-function $f$ on $(-r,r)$. Let $R_a\ge r$ be the radius of the first series
-and $f_a$ its sum on $(-R_a,R_a)$. By
-Theorem~\ref*{book-function-series:thm:power-derivative},
-$a_n=\frac{f_a^{(n)}(0)}{n!}$. The derivatives at $0$ depend only on the
-values of the function near $0$, and $f_a=f$ on $(-r,r)$; so
-$a_n=\frac{f^{(n)}(0)}{n!}$. In the same way $b_n=\frac{f^{(n)}(0)}{n!}$.
-Hence $a_n=b_n$ for all $n$.
+The coefficients of a power series are given by the derivatives of its sum at $0$,
+and here the two sums are the same function near $0$.
+
+Both series converge on $(-r,r)$, so both have radius at least $r$: a power series
+diverges at every point beyond its radius
+(Theorem~\ref*{book-function-series:thm:radius}). Let $f$ be the common sum on
+$(-r,r)$, let $f_a$ be the sum of $\sum a_nx^n$ on its interval of convergence,
+and $f_b$ the sum of $\sum b_nx^n$ on its interval of convergence.
+
+By Theorem~\ref*{book-function-series:thm:power-derivative}, for all $n\ge0$,
+\[
+  a_n=\frac{f_a^{(n)}(0)}{n!}\qquad\text{and}\qquad b_n=\frac{f_b^{(n)}(0)}{n!}.
+\]
+The derivatives at $0$ depend only on the values of the function near $0$, and
+$f_a=f=f_b$ on $(-r,r)$. Hence $f_a^{(n)}(0)=f^{(n)}(0)=f_b^{(n)}(0)$, and
+$a_n=b_n$ for all $n$.
 
 % ---------------------------------------------------------------------
 \solution{function-series:exr:polynomials-R}
-\emph{Step 1: bounded polynomials are constant.} If $q$ has degree $d\ge1$ and
-leading coefficient $c\ne0$, then $\frac{q(x)}{x^d}\to c$ as $x\to\infty$, so $\abs{q(x)}\to\infty$.
+Two of the polynomials that are both close to $f$ on all of $\R$ differ by a
+bounded polynomial, that is, by a constant.
 
-Hence a polynomial that is bounded on $\R$ has degree $0$ (or is $0$): it
-is constant.
+\emph{Step 1: bounded polynomials are constant.} Let $q$ have degree $d\ge1$ and
+leading coefficient $a\ne0$. Then $\frac{q(x)}{x^d}\to a$ as $x\to\infty$, so
+$\abs{q(x)}\ge\frac{\abs a}2x^d$ for all large $x$, and $q$ is not bounded. Hence a
+polynomial that is bounded on $\R$ is constant.
 
-\emph{Step 2.} Choose $N$ with $\norm{p_n-f}_\infty<\frac12$ for $n\ge N$.
-For $n\ge N$ and all $x$,
-$\abs{p_n(x)-p_N(x)}\le\abs{p_n(x)-f(x)}+\abs{f(x)-p_N(x)}<1$. So the
-polynomial $p_n-p_N$ is bounded on $\R$; by Step~1 it is a constant $c_n$. As $n\to\infty$, $c_n=p_n(0)-p_N(0)\to f(0)-p_N(0)=c$.
+\emph{Step 2: the differences are constants.} Choose $N$ with
+$\norm{p_n-f}_\infty<\frac12$ for $n\ge N$. For $n\ge N$ and all $x$,
+\[
+  \abs{p_n(x)-p_N(x)}\le\abs{p_n(x)-f(x)}+\abs{f(x)-p_N(x)}<\tfrac12+\tfrac12=1 .
+\]
+So the polynomial $p_n-p_N$ is bounded on $\R$. By Step~1 it is a constant $c_n$.
+Its value at $0$ gives $c_n=p_n(0)-p_N(0)\to f(0)-p_N(0)$ as $n\to\infty$. Put
+$c=f(0)-p_N(0)$.
 
-\emph{Step 3.} For every $x$, $f(x)=\lim p_n(x)=p_N(x)+c$: a polynomial.
+\emph{Step 3: the limit.} For every $x$ and $n\ge N$, $p_n(x)=p_N(x)+c_n$. Letting
+$n\to\infty$, $f(x)=p_N(x)+c$: a polynomial.
 
 % ---------------------------------------------------------------------
 \solution{function-series:exr:moments}
-A polynomial $p(x)=\sum_{n=0}^dc_nx^n$ gives, by linearity,
-$\int_0^1fp=\sum_{n=0}^dc_n\int_0^1f(x)x^n\dd x=0$. By the Weierstrass
-theorem (Theorem~\ref*{book-function-series:thm:weierstrass}), choose
-polynomials $p_k\to f$ uniformly on $[0,1]$. The continuous function $f$ is
-bounded on $[0,1]$, say $\abs f\le M$; then
-$\abs{fp_k-f^2}=\abs f\abs{p_k-f}\le M\norm{p_k-f}_\infty$, so
-$fp_k\to f^2$ uniformly, and by
-Theorem~\ref*{book-function-series:thm:integral}
-$\int_0^1f^2=\lim\int_0^1fp_k=0$. Since $f^2$ is continuous and non-negative,
-$f^2=0$ (Exercise~\ref*{book-integral:exr:positive}), so $f=0$.
+\emph{Step 1: polynomials.} Let $p(x)=\sum_{n=0}^dc_nx^n$. By linearity,
+\[
+  \int_0^1f(x)p(x)\dd x=\sum_{n=0}^dc_n\int_0^1f(x)x^n\dd x=0 .
+\]
+
+\emph{Step 2: approximate $f$ by polynomials.} By the Weierstrass theorem
+(Theorem~\ref*{book-function-series:thm:weierstrass}), choose polynomials
+$p_k\to f$ uniformly on $[0,1]$. The continuous function $f$ is bounded on
+$[0,1]$, say $\abs f\le M$; then, on $[0,1]$,
+\[
+  \abs{fp_k-f^2}=\abs f\abs{p_k-f}\le M\norm{p_k-f}_\infty\to0,
+\]
+so $fp_k\to f^2$ uniformly. By Theorem~\ref*{book-function-series:thm:integral}
+and Step~1, $\int_0^1f^2=\lim_k\int_0^1fp_k=0$.
+
+\emph{Step 3: conclusion.} The function $f^2$ is continuous and non-negative, with
+integral $0$. Therefore $f^2=0$ (Exercise~\ref*{book-integral:exr:positive}), so
+$f=0$.
 
 % ---------------------------------------------------------------------
 \solution{function-series:exr:arzela}
-\emph{Step 1: diagonal subsequence.} List the rationals of $[a,b]$ as
-$q_1,q_2,\dots$. The sequence $(f_n(q_1))$ is bounded by $C$, so a subsequence
-converges at $q_1$ (Bolzano--Weierstrass). From it extract a subsequence
-converging at $q_2$, and so on. Let $g_k$ be the $k$-th function of the $k$-th
-subsequence. For each $j$, $(g_k)_{k\ge j}$ is a subsequence of the $j$-th
-subsequence, so $(g_k(q_j))_k$ converges.
+We first find a subsequence that converges at every rational point. The Lipschitz
+bound then carries the convergence to all points, uniformly.
 
-\emph{Step 2: uniformly Cauchy.} We may assume $L>0$ (replace $L$ by
-$L+1$). Let $\eps>0$. Choose finitely many rationals
-$r_1,\dots,r_m\in[a,b]$ such that every $x\in[a,b]$ is within $\frac\eps{3L}$ of some $r_i$ (cut
-$[a,b]$ into intervals of length $<\frac\eps{3L}$ and pick a rational in each). Choose
-$K$ with $\abs{g_k(r_i)-g_l(r_i)}<\frac\eps3$ for $k,l\ge K$ and $i=1,\dots,m$. For any $x$, with $r_i$
-close to $x$,
+\emph{Step 1: diagonal subsequence.} List the rationals of $[a,b]$ as
+$q_1,q_2,\dots$. The sequence of numbers $(f_n(q_1))$ is bounded by $C$, so a
+subsequence of $(f_n)$ converges at $q_1$ (Bolzano--Weierstrass,
+Theorem~\ref*{book-sequences:thm:bw}). This is the first subsequence. From it
+extract, by the same theorem for the bounded values at $q_2$, a second subsequence
+that converges at $q_2$, and so on: the $j$-th subsequence is a subsequence of
+the previous one and converges at $q_j$.
+
+Let $g_k$ be the $k$-th function of the $k$-th subsequence. For each $j$, the
+functions $g_j,g_{j+1},\dots$ form a subsequence of the $j$-th subsequence, so
+$(g_k(q_j))_k$ converges.
+
+\emph{Step 2: finitely many points.} We may assume $L>0$ (replace $L$ by
+$L+1$). Let $\eps>0$. Cut $[a,b]$ into finitely many intervals of length
+$<\frac\eps{3L}$ and pick a rational in each: $r_1,\dots,r_m$. Every $x\in[a,b]$ is
+at distance $<\frac\eps{3L}$ from one of them.
+
+Each of the $m$ sequences $(g_k(r_i))_k$ converges, hence is Cauchy. So there is
+one $K$ with $\abs{g_k(r_i)-g_l(r_i)}<\frac\eps3$ for all $k,l\ge K$ and all
+$i=1,\dots,m$.
+
+\emph{Step 3: uniformly Cauchy.} Let $x\in[a,b]$ and choose $r_i$ with
+$\abs{x-r_i}<\frac\eps{3L}$. By the Lipschitz bound,
+$\abs{g_k(x)-g_k(r_i)}\le L\abs{x-r_i}<\frac\eps3$ for every $k$. So, for all
+$k,l\ge K$,
 \[
   \abs{g_k(x)-g_l(x)}\le\abs{g_k(x)-g_k(r_i)}+\abs{g_k(r_i)-g_l(r_i)}+\abs{g_l(r_i)-g_l(x)}
-  <\frac\eps3+\frac\eps3+\frac\eps3 .
+  <\frac\eps3+\frac\eps3+\frac\eps3=\eps .
 \]
-By Theorem~\ref*{book-function-series:thm:cauchy}, $(g_k)$ converges uniformly.
+Here $K$ does not depend on $x$. Therefore, by
+Theorem~\ref*{book-function-series:thm:cauchy}, $(g_k)$ converges uniformly on
+$[a,b]$.
 
 % ---------------------------------------------------------------------
 \solution{function-series:exr:term-integration}
-Fix $x$ with $\abs x<1$ and let $r=\abs x$. On the interval between $0$ and $x$, which
-lies in $[-r,r]$, the partial sums $s_N(t)=\sum_{n=0}^Nt^n$ converge uniformly to
-$\frac1{1-t}$ (the $M$-test with $M_n=r^n$). By
-Theorem~\ref*{book-function-series:thm:integral} (applied on that interval,
-with the sign convention for $x<0$),
+For $x=0$ both sides are $0$. Fix $x\ne0$ with $\abs x<1$ and let $r=\abs x$. On the
+interval between $0$ and $x$, which lies in $[-r,r]$, the partial sums
+$s_N(t)=\sum_{n=0}^Nt^n$ converge uniformly to $\frac1{1-t}$: for $\abs t\le r$ we
+have $\abs{t^n}\le r^n$, and $\sum r^n$ converges, so the $M$-test applies.
+
+By Theorem~\ref*{book-function-series:thm:integral} on that interval (for $x<0$
+both sides change their sign, since $\int_0^x=-\int_x^0$),
 \[
-  \int_0^x\frac{\dd t}{1-t}=\lim_N\int_0^xs_N=\lim_N\sum_{n=0}^N\frac{x^{n+1}}{n+1}
-  =\sum_{n=1}^\infty\frac{x^n}n .
+  \int_0^x\frac{\dd t}{1-t}=\lim_{N\to\infty}\int_0^xs_N(t)\dd t
+  =\lim_{N\to\infty}\sum_{n=0}^N\frac{x^{n+1}}{n+1}.
 \]
+So the partial sums of $\sum_{n\ge1}\frac{x^n}n$ converge, and the sum is
+$\int_0^x\frac{\dd t}{1-t}$.
