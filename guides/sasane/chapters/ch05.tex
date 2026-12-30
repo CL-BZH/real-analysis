@@ -20,12 +20,15 @@ Section & Topic & The book \\
   Proposition~\bookref{integral:prop:products} \\
 5.3 & fundamental theorem, l'H\^opital ($\frac\infty\infty$), integration by parts and substitution &
   Theorems~\bookref{integral:thm:ftc1}, \bookref{integral:thm:ftc2},
-  Corollary~\bookref{integral:cor:parts} \\
-5.4 & Riemann sums and the mesh of a partition & Theorem~\bookref{integral:thm:riemann-sums} \\
+  Corollary~\bookref{integral:cor:parts}; the rule for $\frac\infty\infty$ is not in the book \\
+5.4 & Riemann sums and the mesh of a partition & Theorem~\bookref{integral:thm:riemann-sums},
+  Corollary~\bookref{integral:cor:riemann-sum-sequence} \\
 5.5 & improper integrals; absolute convergence; the gamma function &
   Definition~\bookref{integral:def:improper},
   Example~\bookref{integral:ex:powers},
-  Proposition~\bookref{gamma:prop:converges} \\
+  Proposition~\bookref{integral:prop:improper-positive},
+  Lemma~\bookref{integral:lem:absolute},
+  Definition~\bookref{gamma:def:gamma} \\
 5.6 & $\log$, $\exp$, real powers, $e$; trigonometric functions through angles; $\pi$ &
   \bookch{ch:elementary} \\
 5.7 & areas, volumes of revolution, arc length, surfaces of revolution &
@@ -39,18 +42,42 @@ Section & Topic & The book \\
 % =====================================================================
 
 \paragraph{Elementary functions by integrals.} Sasane defines
-$\log x=\int_1^x\frac{\dd t}t$, then $\exp=\log^{-1}$, real powers, and $e$ by $\log e=1$. For the
-trigonometric functions he defines the angle of a point of the unit circle by
-an area integral and takes $\cos$, $\sin$ as inverse functions; $\pi$ is twice the
-area of the unit half-disc. The book defines $\exp$, $\sin$, $\cos$ by power series
-(\bookch{ch:elementary}), proves $\log x=\int_1^x\frac{\dd t}t$ as a theorem
-(Theorem~\bookref{elementary:thm:log}), and defines $\pi$ through the first zero of
-$\cos$. Sasane's route is closer to geometry; the book's route gives the
-addition formulas and the power series at once.
+$\log x=\int_1^x\frac{\dd t}t$, then $\exp=\log^{-1}$, real powers, and $e$ by
+$\log e=1$.
+
+For the trigonometric functions he takes $\pi$ to be twice the area of the unit
+half-disc, and assigns to a point $(x,y)$ of the unit circle with $y\ge0$ an
+angle $\Theta(x)\in[0,\pi]$, twice the area of a sector. On $[0,\pi]$ he sets
+$\cos=\Theta^{-1}$ and $\sin=\sqrt{1-\cos^2}$, and then extends both functions to
+$\R$.
+
+The book defines $\exp$, $\sin$, $\cos$ by power series
+(\bookch{ch:elementary}). Then $\log x=\int_1^x\frac{\dd t}t$ is a theorem
+(Theorem~\bookref{elementary:thm:log}), and $\frac\pi2$ is the first positive
+zero of $\cos$ (Theorem~\bookref{elementary:thm:pi}).
+
+Sasane's route is closer to geometry. In the book the derivatives come from the
+series, and the addition formulas from the derivatives
+(Theorem~\bookref{elementary:thm:trig}).
+
+\paragraph{L'H\^opital's rule at infinity.} Sasane proves the $\frac\infty\infty$
+form of the rule, for $x\to\infty$, with the fundamental theorem of calculus
+(his Theorem~5.11).
+
+His proof integrates inequalities such as $f'<\frac\eps2g'$ from $c$ to $x$,
+although $f'$ and $g'$ are not assumed to be integrable. This can be avoided:
+$\frac\eps2g-f$ has a positive derivative on $[c,\infty)$, so it is increasing
+(Corollary~\bookref{derivative:cor:mvt}), and therefore
+$f(x)-f(c)\le\frac\eps2(g(x)-g(c))$ for $x\ge c$.
+
+The book proves the $\frac00$ form only
+(Theorem~\bookref{derivative:thm:lhopital}), and compares the growth of
+logarithms, powers and exponentials directly
+(Proposition~\bookref{elementary:prop:compared}).
 
 \paragraph{No Lebesgue criterion.} Sasane proves integrability of continuous
-functions, and treats functions with finitely many discontinuities in
-exercises. The book characterises Riemann integrable functions by Lebesgue's
+functions, and treats functions with finitely many discontinuities, and the
+indicator function of the Cantor set, in exercises. The book characterises Riemann integrable functions by Lebesgue's
 criterion (Theorem~\bookref{integral:thm:lebesgue}).
 
 \paragraph{Applications.} Section~5.7 computes areas, volumes and lengths in
@@ -63,11 +90,23 @@ applications.
 % =====================================================================
 
 \begin{pitfall}[Differentiation under the integral sign]
-Exercise~5.42 uses differentiation under the integral sign formally (it says
-so). Justifying it needs uniform convergence of difference quotients (compare
-Theorem~\bookref{function-series:thm:integral}). In Exercise~5.17 one might be tempted to
-do the same; Sasane's solution avoids it by expanding $\sin(\lambda(x-t))$ with the
-addition formula and using the fundamental theorem.
+Exercise~5.42 finds $\int_0^\infty\frac{\sin x}x\dd x$ from
+$I(\alpha)=\int_0^\infty e^{-\alpha x}\frac{\sin x}x\dd x$ by differentiating
+under the integral sign, formally (it says so). A proof needs two more
+arguments.
+
+On a bounded interval, the difference quotients in $\alpha$ must converge
+uniformly in $x$ (compare Theorem~\bookref{function-series:thm:integral}), and
+the rest of the improper integral must be small, uniformly in $\alpha$.
+
+At the end, $I(\alpha)\to I(0)$ as $\alpha\to0^+$ has to be proved. The integral
+$I(0)$ does not converge absolutely (Exercise~\bookref{elementary:exr:sinc}), so
+$\frac{\abs{\sin x}}x$ cannot serve as a bound for the integrands.
+
+In Exercise~5.17 the integrand also depends on $x$. Sasane's solution needs no
+differentiation under the integral sign: it expands $\sin(\lambda(x-t))$ with the
+addition formula, takes the factors that depend on $x$ out of the integrals, and
+uses the fundamental theorem.
 \end{pitfall}
 
 \begin{pitfall}[The Dirac ``function'']
@@ -82,90 +121,116 @@ general theory is in the distribution theory book of this series.
 % =====================================================================
 
 {\small
-\begin{longtable}{@{}>{\raggedright}p{0.12\linewidth}p{0.47\linewidth}p{0.33\linewidth}@{}}
+\begin{longtable}{@{}>{\raggedright}p{0.12\linewidth}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}@{}}
 \toprule
 No. & What is asked & In the book \\
 \midrule
 \endhead
 5.1 & true or false about partitions & Definition~\bookref{integral:def:darboux} \\
-5.2 & $x$ on the rationals, $0$ elsewhere, is not integrable & Example~\bookref{integral:ex:dirichlet} \\
-5.3 & a discontinuous integrable function; $C[a,b]\subsetneq RI[a,b]$ & Proposition~\bookref{integral:prop:finite-change} \\
-5.4 & true or false: integrability versus continuity & Theorem~\bookref{integral:thm:lebesgue} \\
-5.5 & true or false: mesh, refinements and the size of upper and lower sums &
+5.2 & $x$ on the rationals, $0$ elsewhere, is not integrable on $[0,1]$ & Example~\bookref{integral:ex:dirichlet} \\
+5.3 & a function with one jump is integrable, so $C[a,b]\subsetneq RI[a,b]$; the integral as a signed area &
+  Proposition~\bookref{integral:prop:finite-change} \\
+5.4 & true or false: integrability versus continuity, differentiability and boundedness & Theorem~\bookref{integral:thm:lebesgue} \\
+5.5 & true or false: a refinement has a smaller mesh; does a smaller mesh give better upper and lower sums? &
   Lemma~\bookref{integral:lem:refinement} \\
 5.6 & domain additivity & Theorem~\bookref{integral:thm:properties} \\
-5.7 & one (then finitely many) discontinuities do not spoil integrability &
-  Proposition~\bookref{integral:prop:finite-change}, Exercise~\bookref{integral:exr:finite-change} \\
+5.7 & a bounded function with one, or finitely many, discontinuities is integrable &
+  Exercise~\bookref{integral:exr:finite-change} \\
 5.8 & $\max$ and $\min$ of integrable functions; a pointwise limit of integrable functions that is not integrable &
   Theorem~\bookref{integral:thm:properties}, Example~\bookref{integral:ex:dirichlet} \\
 5.9 & non-integrable $f,g$ with $\abs f$, $f+g$, $fg$ integrable & Example~\bookref{integral:ex:dirichlet} \\
 5.10 & the integral mean value theorem with a weight & Exercise~\bookref{integral:exr:mean-value} \\
-5.11 & the Cantor set has length zero & Proposition~\bookref{integral:prop:measure-zero} \\
+5.11 & the indicator function of the Cantor set is integrable, with integral $0$ &
+  Proposition~\bookref{integral:prop:measure-zero}, Theorem~\bookref{integral:thm:lebesgue} \\
 5.12 & can continuity be dropped in: $f\ge0$, $\int f=0\Rightarrow f=0$? &
   Exercise~\bookref{integral:exr:positive} \\
 5.13 & no integrable function behaves like Dirac's $\delta$ & Theorem~\bookref{variation:thm:properties} \\
 5.14, 5.15 & Leibniz's rule for variable limits & Exercise~\bookref{integral:exr:variable-limits} \\
-5.16 & functions determined by integral equations & Theorem~\bookref{integral:thm:ftc2} \\
+5.16 & functions determined by an equation with an integral; one of the equations has no solution &
+  Theorem~\bookref{integral:thm:ftc2} \\
 5.17 & a particular solution of $y''+\lambda^2y=f$ & Theorem~\bookref{integral:thm:ftc2} \\
 5.18 & work done in charging a capacitor & --- \\
-5.19 & $\sum\binom nk\frac1{k+1}$ by integrating the binomial theorem & --- \\
-5.20, 5.21 & extrema and limits of functions defined by integrals & Theorem~\bookref{integral:thm:ftc2} \\
-5.22, 5.27, 5.28, 5.30--5.32 & computing integrals by parts or substitution & Corollary~\bookref{integral:cor:parts} \\
+5.19 & $\sum_{k=1}^n\binom nk\frac1{k+1}$ by integrating the binomial theorem &
+  Lemma~\bookref{real-numbers:lem:binomial}, Theorem~\bookref{integral:thm:ftc1} \\
+5.20, 5.21 & a local maximum and a limit at $0$ of functions defined by integrals &
+  Theorem~\bookref{integral:thm:ftc2}, Theorem~\bookref{derivative:thm:lhopital} \\
+5.22, 5.27, 5.28, 5.30--5.32 & computing integrals by parts or by substitution & Corollary~\bookref{integral:cor:parts} \\
 5.23 & $\int_0^1x^m(1-x)^n\dd x=\frac{m!\,n!}{(m+n+1)!}$ &
   Corollary~\bookref{gamma:cor:beta} \\
-5.24, 5.25 & repeated integrals; Taylor's formula with integral remainder & compare
-  Theorem~\bookref{derivative:thm:taylor} (Lagrange remainder); proved with Corollary~\bookref{integral:cor:parts} \\
-5.26 & integrals of odd functions over symmetric intervals & Corollary~\bookref{integral:cor:parts} \\
+5.24 & $\int_a^x\int_a^uf(t)\dd t\dd u=\int_a^x(x-u)f(u)\dd u$ & Corollary~\bookref{integral:cor:parts} \\
+5.25 & Taylor's formula with integral remainder & Theorem~\bookref{elementary:thm:taylor-integral} \\
+5.26 & two integrals over $[-1,1]$ found from the symmetry of the integrand and the area of a half-disc &
+  Corollary~\bookref{fourier:cor:parity} \\
 5.29 & the integral of a periodic function over a period does not depend on the start &
-  Corollary~\bookref{integral:cor:parts} (substitution), Theorem~\bookref{integral:thm:properties} \\
-5.33--5.35 & limits of sums as Riemann sums & Exercise~\bookref{integral:exr:power-sums} \\
-5.36 & a numerical Riemann sum for $\int_0^{10}e^{-x^2}$ & Exercise~\bookref{integral:exr:riemann-error} \\
-5.37, 5.38, 5.44--5.46 & convergence of improper integrals & Example~\bookref{integral:ex:powers},
-  Exercise~\bookref{integral:exr:improper} \\
+  Proposition~\bookref{fourier:prop:period} \\
+5.33--5.35 & limits of sums as Riemann sums & Corollary~\bookref{integral:cor:riemann-sum-sequence} \\
+5.36 & a numerical Riemann sum for $\int_0^{10}e^{-x^2}\dd x$ & Exercise~\bookref{integral:exr:riemann-error} \\
+5.37 & $\int_9^\infty\frac{\dd x}{(x-3)^2}$ & Example~\bookref{integral:ex:powers} \\
+5.38 & which of the improper integrals of $\frac1{\sqrt{1+x^3}}$ and $\frac x{\sqrt{1+x^3}}$ on $[0,\infty)$ exist &
+  Proposition~\bookref{integral:prop:improper-positive}, Exercise~\bookref{integral:exr:improper} \\
 5.39 & the gamma function: $\Gamma(1)=1$, $\Gamma(s+1)=s\Gamma(s)$, $\Gamma(n+1)=n!$ &
   Theorem~\bookref{gamma:thm:functional} \\
-5.40 & convergence of the improper integral of $f$ on $[0,\infty)$ does
-not force $f(x)\to0$ & Example~\bookref{integral:ex:spikes} \\
-5.41 & convolution of compactly supported functions & Exercise~\bookref{fourier:exr:convolution} \\
-5.42 & differentiation under the integral sign, formally & --- \\
-5.43 & escape velocity from an improper integral & --- \\
+5.40 & for $f\ge0$ whose improper integral converges, $f(x)\to0$ can fail; it holds if the improper integral of $f'$ converges too &
+  Example~\bookref{integral:ex:spikes}, Theorem~\bookref{integral:thm:ftc1} \\
+5.41 & convolution of functions that vanish outside a bounded interval & Exercise~\bookref{fourier:exr:convolution} \\
+5.42 & $\int_0^\infty\frac{\sin x}x\dd x$ by differentiating under the integral sign, formally &
+  convergence: Exercise~\bookref{elementary:exr:sinc} \\
+5.43 & escape velocity from an improper integral & Example~\bookref{integral:ex:powers} \\
+5.44--5.46 & improper integrals of $e^{-\lambda x}$, $e^{-x^2}$, $\frac1{x\log x}$, $\frac1{x(\log x)^2}$ &
+  Theorem~\bookref{integral:thm:ftc1}, Proposition~\bookref{integral:prop:improper-positive} \\
 5.47 & Euler's constant & Exercise~\bookref{elementary:exr:log-inequalities} \\
-5.48 & polynomial bounds for $\log(1+x)$ & Exercise~\bookref{elementary:exr:log-inequalities} \\
-5.49 & a hyperbolic distance in the disc & --- \\
-5.50 & a heuristic for Stirling's formula & Theorem~\bookref{gamma:thm:stirling} \\
-5.51 & integrals giving $\operatorname{arsinh}$ &
+5.48 & $x-\frac{x^2}2\le\log(1+x)\le x-\frac{x^2}2+\frac{x^3}3$ for $x\ge0$ &
+  Exercise~\bookref{elementary:exr:integral-remainder} \\
+5.49 & a distance in the hyperbolic disc is additive along a line & --- \\
+5.50 & $\int_0^1\log x\dd x$, and a heuristic for Stirling's formula & Theorem~\bookref{gamma:thm:stirling} \\
+5.51 & integrals of $\frac1{\sqrt{1+t^2}}$ and $\sqrt{1+t^2}$ &
   Proposition~\bookref{elementary:prop:hyperbolic} \\
-5.52, 5.60, 5.63 & growth of $\log$, $x^x$ at $0$, comparison of growth rates & Exercise~\bookref{elementary:exr:log-growth} \\
-5.53 & logarithms to other bases & Definition~\bookref{elementary:def:powers} \\
-5.54 & which is bigger, $e^\pi$ or $\pi^e$ & Theorem~\bookref{elementary:thm:log} \\
-5.55--5.58 & first-order differential equations, cooling, decay, compound interest &
-  Exercise~\bookref{elementary:exr:limit} \\
+5.52 & $\frac{\log(\log x)}{\log x}\to0$ as $x\to\infty$ & Exercise~\bookref{elementary:exr:log-growth} \\
+5.53 & logarithms to other bases; $(a^b)^c=a^{bc}$; $\log_23$ is irrational; irrational $a,b$ with $a^b$ rational &
+  Definition~\bookref{elementary:def:powers}, Proposition~\bookref{elementary:prop:powers} \\
+5.54 & which is bigger, $e^\pi$ or $\pi^e$? & Theorem~\bookref{elementary:thm:log}, Corollary~\bookref{derivative:cor:mvt} \\
+5.55 & first-order differential equations: linear and separable & Theorem~\bookref{integral:thm:ftc2},
+  compare Proposition~\bookref{elementary:prop:exp-ode} \\
+5.56, 5.57 & cooling and radioactive decay & compare Proposition~\bookref{elementary:prop:exp-ode} \\
+5.58 & compound interest: $\bigl(1+\frac rm\bigr)^{mn}\to e^{rn}$ as $m\to\infty$ & Exercise~\bookref{elementary:exr:limit} \\
 5.59 & hyperbolic functions &
   Proposition~\bookref{elementary:prop:hyperbolic} \\
-5.61 & $\int_0^1x^{-x}\dd x=\sum_{n=1}^\infty n^{-n}$
+5.60 & $x^x\to1$ as $x\to0^+$, and $n^{1/n}\to1$ & Exercise~\bookref{elementary:exr:log-growth} \\
+5.61 & $\int_0^1x^{-x}\dd x=\sum_{n=1}^\infty n^{-n}$, formally
 & Theorem~\bookref{function-series:thm:integral} \\
-5.62 & limit of a product via logarithms & Theorem~\bookref{elementary:thm:log} \\
-5.64, 5.66 & computations with logarithms & --- \\
+5.62 & $\bigl(\bigl(1+\frac1n\bigr)\bigl(1+\frac2n\bigr)\cdots\bigl(1+\frac nn\bigr)\bigr)^{1/n}$ has a limit, by logarithms and Riemann sums &
+  Corollary~\bookref{integral:cor:riemann-sum-sequence} \\
+5.63 & fourteen functions in the order of their growth & Proposition~\bookref{elementary:prop:compared} \\
+5.64 & the number of digits of $2^{399}$ & --- \\
 5.65 & an integral by partial fractions & --- \\
-5.67 & a recursion related to $\sum\frac1{k!}$ & Proposition~\bookref{series:prop:e} \\
-5.68 & limits by Taylor expansion & Theorem~\bookref{derivative:thm:taylor} \\
-5.69 & an integral that vanishes by symmetry & --- \\
-5.70, 5.71 & orthogonality of $\sin mx$, $\cos nx$; coefficients of a trigonometric polynomial &
-  Proposition~\bookref{fourier:prop:orthogonality} \\
-5.72 & fixed points of $\sin$ and $\cos$ & Corollary~\bookref{derivative:cor:mvt} \\
-5.73 & the addition formula for $\tan$ & Theorem~\bookref{elementary:thm:trig} \\
-5.74 & $\lim_m\lim_n(\cos(2\pi m!x))^n$ is (essentially) the indicator of $\Q$; $e\notin\Q$ &
+5.66 & a system of two equations with exponentials and logarithms & --- \\
+5.67 & a product related to $\sum\frac1{k!}$ & Proposition~\bookref{series:prop:e} \\
+5.68 & three limits at $0$, by l'H\^opital's rule or by expansions &
+  Theorems~\bookref{derivative:thm:lhopital}, \bookref{elementary:thm:standard-expansions} \\
+5.69 & $\int_{-1/2}^{1/2}\cos x\,\log\frac{1-x}{1+x}\dd x$, an odd integrand & Corollary~\bookref{fourier:cor:parity} \\
+5.70 & orthogonality of $\sin mx$ and $\cos nx$ & Proposition~\bookref{fourier:prop:orthogonality} \\
+5.71 & the coefficients of a trigonometric polynomial as integrals & Proposition~\bookref{fourier:prop:trig-coefficients} \\
+5.72 & fixed points of $\sin$ and $\cos$; iterating $\cos$ &
+  Theorems~\bookref{continuity:thm:ivt}, \bookref{derivative:thm:mvt}, compare Exercise~\bookref{sequences:exr:fixed-point} \\
+5.73 & the addition formula for $\tan$; $\tan1^\circ$ is irrational & Theorem~\bookref{elementary:thm:trig} \\
+5.74 & $\lim_m\lim_n(\cos(2\pi m!\,x))^n$ is $1$ for rational $x$ and $0$ for irrational $x$; $e\notin\Q$ &
   Theorem~\bookref{series:thm:e-irrational} \\
 5.75 & a geometric picture of $\tan'=1+\tan^2$ & Theorem~\bookref{elementary:thm:arctan} \\
-5.76, 5.78 & $\int_0^1\frac{\dd t}{1+t^2}=\frac\pi4$; derivative of $\arcsin$ & Theorem~\bookref{elementary:thm:arctan} \\
-5.77 & $\int_0^{\pi/2}\frac{\dd x}{1+\tan^{\sqrt3}x}=\frac\pi4$ by symmetry & --- \\
-5.79 & $\sin x\le x$ by integrating $\cos t\le1$; $\cos(\sin x)\ge\sin(\cos x)$ & Exercise~\bookref{elementary:exr:pi} \\
+5.76 & $\int_0^1\frac{\dd t}{1+t^2}=\frac\pi4$ & Theorem~\bookref{elementary:thm:arctan} \\
+5.77 & $\int_0^{\pi/2}\frac{\dd x}{1+(\tan x)^{\sqrt3}}=\frac\pi4$, by symmetry about $\frac\pi4$ &
+  Corollary~\bookref{integral:cor:parts} \\
+5.78 & derivative of $\arcsin$ & Theorem~\bookref{derivative:thm:inverse} \\
+5.79 & $\sin x\le x$ for $x\ge0$ by integrating $\cos t\le1$; $\cos(\sin x)\ge\sin(\cos x)$ &
+  Proposition~\bookref{elementary:prop:jordan} \\
 5.80--5.83 & polar coordinates & --- \\
-5.84--5.87 & areas: ellipse, a region under a cubic, exhaustion for the disc, lemniscate & --- \\
-5.88--5.92 & volumes of revolution & --- \\
+5.84--5.87 & areas: ellipse, two regions cut off by a horizontal line, exhaustion for the disc, lemniscate & --- \\
+5.88--5.91 & volumes of revolution: doughnut, ellipsoid, a ball with a hole, a water clock & --- \\
+5.92 & $f$ from the volumes $a^2+a$ of revolution over $[0,a]$ & Theorem~\bookref{integral:thm:ftc2} \\
 5.93--5.95 & arc length: a parametrised curve, the cardioid, the ellipse &
-  Proposition~\bookref{variation:prop:length} \\
-5.96 & $\sin\theta\le\theta$ from the length of a circular arc & Proposition~\bookref{variation:prop:length} \\
-5.97--5.99 & surfaces of revolution; the catenary & Exercise~\bookref{variation:exr:catenary} \\
+  compare Proposition~\bookref{variation:prop:length} \\
+5.96 & $\sin\theta\le\theta$ from the length of a circular arc & Remark~\bookref{elementary:rem:circle},
+  Proposition~\bookref{elementary:prop:jordan} \\
+5.97, 5.98 & a surface of revolution of finite area encloses a finite volume; the area of a doughnut & --- \\
+5.99 & area and volume of revolution for an arc of the catenary & compare Exercise~\bookref{variation:exr:catenary} \\
 \bottomrule
 \end{longtable}}
