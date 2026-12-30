@@ -160,7 +160,7 @@ A point $x$ is therefore \emph{not} a limit point of $A$ exactly when
   \text{there is $\eps>0$ such that $\ball x\eps$ contains no point of $A$,
   except possibly $x$ itself.}
 \end{equation}
-This negated form is the one used in most proofs below.
+Several proofs below use this negated form.
 
 \begin{intuition}
 A limit point of $A$ is a point that points of $A$ \emph{other than itself}
@@ -879,7 +879,8 @@ $(\frac1n,2)$ fail, are now covered by the single set $O$.
 
 The nested intervals theorem (\cref{real-numbers:thm:nested}) says that closed
 bounded intervals, each contained in the previous one, have a common point. The
-proofs of this chapter also need it for sets that are not intervals.
+proof of \cref{topology:thm:perfect} needs a common point of nested sets that
+are not intervals; compactness is enough to find one.
 
 \begin{proposition}[Nested compact sets]
 \label{topology:prop:nested}
@@ -1286,9 +1287,9 @@ is perfect by \cref{topology:thm:cantor}(i) and (iv).
 Non-empty finite sets are closed but not perfect, because all their points are
 isolated (\cref{topology:ex:closed}(v)). The set $\Z$ is closed
 (\cref{topology:exr:classify}) but not perfect: each point $m$ of $\Z$ is
-isolated, because $\ball m1$ contains no other integer. The set $\Q$ has no isolated points
-(\cref{topology:ex:closed}(iii)), but it is not perfect, because it is not
-closed.
+isolated, because $\ball m1$ contains no other integer. The set $\Q$ has no
+isolated points (\cref{topology:ex:closed}(iii)), but it is not perfect, because
+it is not closed.
 
 The interval $[0,1]$ (\cref{real-numbers:thm:R-uncountable}) and the Cantor set
 are both uncountable. The next theorem shows that this is so for every
@@ -1615,8 +1616,9 @@ every non-empty open interval $J$, a point of $\bigcap_nO_n$
   \node[red!70!black,right] at (4.85,-2.35) {$I_2$};
 \end{tikzpicture}
 \caption{The first two steps in the proof of \cref{topology:thm:baire}. The
-open sets $O_1$ and $O_2$ (blue) have gaps, here single points (white dots),
-but every open interval meets them. So one can choose a closed interval
+open sets $O_1$ and $O_2$ (blue) have gaps, here single points (the white dots
+between the ends), but every non-empty open interval meets each of them. So one
+can choose a closed interval
 $I_1=[a_1,b_1]$ (red) inside $J\cap O_1$, then a closed interval $I_2$ (red)
 inside $(a_1,b_1)\cap O_2$, and so on. A point common to all the $I_n$ is in
 $J$ and in every $O_n$.}
@@ -1722,8 +1724,8 @@ continuous at the rational points and at no others.
 In optimisation one often restricts the parameters to a closed bounded set:
 weights clipped to $[-c,c]$, probabilities $p_1,\dots,p_d\ge0$ with sum $1$, a
 learning rate searched over $[10^{-5},10^{-1}]$. One benefit is compactness;
-for several parameters too, the compact sets of $\R^d$ are the closed bounded ones, as
-\topobook{} shows.
+for several parameters too, the compact sets of $\R^d$ are the closed bounded
+ones, as \topobook{} shows.
 
 On a non-empty compact set, a continuous loss attains its minimum
 (\cref{ch:continuity}), and every sequence of iterates has a subsequence that
