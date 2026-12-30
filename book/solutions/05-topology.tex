@@ -83,10 +83,10 @@ open and not closed ($0$ is a limit point outside).
 % ---------------------------------------------------------------------
 \solution{topology:exr:interior}
 (a) \emph{The interior is open.} Let $x\in\interior A$, say
-$\ball x\eps\subseteq A$. Every $y\in\ball x\eps$ satisfies
-$\ball y\delta\subseteq\ball x\eps\subseteq A$ with $\delta=\eps-\abs{y-x}>0$,
-since $\abs{z-y}<\delta$ gives $\abs{z-x}\le\abs{z-y}+\abs{y-x}<\eps$. So
-$y\in\interior A$; thus $\ball x\eps\subseteq\interior A$.
+$\ball x\eps\subseteq A$. The open interval $\ball x\eps$ is an open set
+(Example~\ref*{book-topology:ex:open}); so every $y\in\ball x\eps$ has some
+$\ball y\delta\subseteq\ball x\eps\subseteq A$, and
+$y\in\interior A$. Thus $\ball x\eps\subseteq\interior A$.
 
 \emph{It is the largest open subset.} First, $\interior A\subseteq A$, because
 $x\in\ball x\eps$. Let $O\subseteq A$ be open. Each $x\in O$ has some
@@ -276,7 +276,8 @@ which is impossible since $3^n$ is odd.
 \emph{$\subseteq$.} $C\subseteq[0,1]$, so $C+C\subseteq[0,2]$.
 
 \emph{$\supseteq$.} Let $z\in[0,2]$. The point $\frac z2\in[0,1]$ has a ternary
-expansion $\frac z2=\sum_{k=1}^\infty s_k3^{-k}$ with $s_k\in\{0,1,2\}$: for $\frac z2<1$ this is
+expansion $\frac z2=\sum_{k=1}^\infty s_k3^{-k}$ with $s_k\in\{0,1,2\}$: for
+$\frac z2<1$ this is
 Exercise~\ref*{book-series:exr:decimal}(a) with $10$ replaced by $3$, and
 $1=\sum_{k=1}^\infty2\cdot3^{-k}$. Write each
 digit as an average of two digits in $\{0,2\}$:
@@ -294,9 +295,9 @@ $x+y=\sum_{k=1}^\infty(t_k+u_k)3^{-k}=2\sum_{k=1}^\infty s_k3^{-k}=z$.
 open interval $J$ lies in $\cl{A\cup B}=\cl A\cup\cl B$
 (Exercise~\ref*{book-topology:exr:interior}). As $A$ is nowhere dense,
 $J\not\subseteq\cl A$. So the set $J\setminus\cl A=J\cap(\R\setminus\cl A)$ is
-non-empty, and it is open; hence it contains a non-empty open interval $J'$.
-Since $J'\subseteq\cl A\cup\cl B$ and $J'\cap\cl A=\emptyset$, we get
-$J'\subseteq\cl B$, which contradicts the hypothesis that $B$ is nowhere dense.
+non-empty, and it is open; hence it contains a non-empty open interval $H$.
+Since $H\subseteq\cl A\cup\cl B$ and $H\cap\cl A=\emptyset$, we get
+$H\subseteq\cl B$, which contradicts the hypothesis that $B$ is nowhere dense.
 
 \emph{Finitely many sets.} By induction: if $A_1\cup\dots\cup A_n$ and
 $A_{n+1}$ are nowhere dense, so is their union, by the case of two sets.

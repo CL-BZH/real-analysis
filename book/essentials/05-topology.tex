@@ -6,7 +6,8 @@ the complements of open sets. Compact sets, defined by convergent
 subsequences, are exactly the closed bounded sets, and exactly those whose
 open covers have finite subcovers (Heine--Borel). Connected sets are the
 intervals. The Cantor set is compact, uncountable and contains no
-interval of positive length; Baire's theorem says that $\R$ is not a countable union of
+interval of positive length; Baire's theorem says that $\R$ is not a countable
+union of
 nowhere dense sets.}
 
 \esssection{Open and closed sets}
@@ -20,7 +21,8 @@ intersection of open sets is open (\bk{topology:prop:open}).
 
 \begin{essdef}[3]{Limit point, closed set, closure}{topology:def:closed}
 Let $A\subseteq\R$. A point $x\in\R$ is a limit point of $A$ if every
-interval $(x-\eps,x+\eps)$, $\eps>0$, contains a point of $A$ other than $x$; a point of $A$
+interval $(x-\eps,x+\eps)$, $\eps>0$, contains a point of $A$ other than $x$; a
+point of $A$
 that is not a limit point is isolated. $A$ is closed if it contains its
 limit points, and its closure is $\cl A=A\cup A'$, $A'$ being the set of
 limit points.
@@ -31,12 +33,14 @@ Let $A\subseteq\R$ and $x\in\R$. Then $x$ is a limit point of $A$ if and only
 if $x=\lim a_n$ for some sequence of points $a_n\in A$ with $a_n\ne x$. So $A$
 is closed if and only if every convergent sequence of
 points of $A$ has its limit in $A$. Moreover $x\in\cl A$ if and only if
-every interval $(x-\eps,x+\eps)$, $\eps>0$, meets $A$, if and only if $x$ is the limit of a
+every interval $(x-\eps,x+\eps)$, $\eps>0$, meets $A$, if and only if $x$ is the
+limit of a
 sequence in $A$; $\cl A$ is the smallest closed set containing $A$
 (\bk{topology:prop:closure}).
 \end{essthm}
 
-\begin{essthm}[3]{Closed sets are complements of open sets}{topology:thm:complement}
+\begin{essthm}[3]{Closed sets are complements of open
+sets}{topology:thm:complement}
 A set $F\subseteq\R$ is closed if and only if $\R\setminus F$ is open. Hence
 arbitrary intersections and finite unions of closed sets are closed.
 \end{essthm}
@@ -80,7 +84,8 @@ For $K\subseteq\R$ the following are equivalent: $K$ is compact; $K$ is
 closed and bounded; every open cover of $K$ has a finite subcover.
 \end{essthm}
 
-\begin{essproof}[3]{Bolzano--Weierstrass, then halving}{topology:thm:heine-borel}
+\begin{essproof}[3]{Bolzano--Weierstrass, then
+halving}{topology:thm:heine-borel}
 The setting is that of \bk{topology:thm:heine-borel}.
 \emph{Compact $\Rightarrow$ closed and bounded.} An unbounded $K$ contains
 $x_n$ with $\abs{x_n}>n$, which has no convergent subsequence; a limit of
@@ -131,7 +136,7 @@ closed: $\N+\{-n+\frac1n:n\ge2\}$ contains the $\frac1n$, but not $0$
 (\exr{topology:exr:compact-ops}).
 \end{esspitfall}
 
-\needspace{10\baselineskip}
+\Needspace{10\baselineskip}
 \esssection{The Cantor set and perfect sets}
 
 \begin{essdef}[2]{Cantor set}{topology:def:cantor}
@@ -174,7 +179,8 @@ intervals are exactly the order-convex sets: $a<c<b$ with
 $a,b\in E$ implies $c\in E$ (\bk{topology:lem:order-convex}).
 \end{essthm}
 
-\begin{essproof}[2]{Cut at a missing point; the last point of $A$}{topology:thm:connected}
+\begin{essproof}[2]{Cut at a missing point; the last point of
+$A$}{topology:thm:connected}
 The setting is that of \bk{topology:thm:connected}.
 If $c\notin E$ lies between points of $E$, then $E\cap(-\infty,c)$ and $E\cap
 (c,\infty)$ separate $E$. Conversely, let an interval $E$ be $A\cup B$ with
@@ -198,14 +204,15 @@ is a countable union of nowhere dense sets. Consequently $\Q$ is not a
 countable intersection of open sets (\bk{topology:cor:Q-not-G-delta}).
 \end{essthm}
 
-\begin{essproof}[1]{Nested closed intervals inside the $O_n$}{topology:thm:baire}
+\begin{essproof}[1]{Nested closed intervals inside the
+$O_n$}{topology:thm:baire}
 The setting is that of \bk{topology:thm:baire}. In a non-empty open interval
 $J$, choose a closed interval $I_1\subseteq J\cap O_1$ of positive length,
 then $I_2$ inside the interior of $I_1$ and inside $O_2$, and so on; a common
 point of the $I_n$ lies in $J$ and in every $O_n$.
 \end{essproof}
 
-\needspace{10\baselineskip}
+\Needspace{10\baselineskip}
 \esssection{Exercises}
 
 \begin{essexercises}
@@ -220,9 +227,11 @@ point of the $I_n$ lies in $J$ and in every $O_n$.
         a countable union of closed sets open and not closed,
         $\bigcup_{n\ge3}[\frac1n,1-\frac1n]=(0,1)$
         (\stars{2}).
-  \item \exr{topology:exr:interior}: the interior $\interior A$ (the points $x$ with
+  \item \exr{topology:exr:interior}: the interior $\interior A$ (the points $x$
+  with
         $(x-\eps,x+\eps)\subseteq A$ for some $\eps>0$) is the largest open
-        subset of $A$, and $\R\setminus\interior A=\cl{\R\setminus A}$; $\cl{A\cup
+        subset of $A$, and $\R\setminus\interior A=\cl{\R\setminus A}$;
+        $\cl{A\cup
         B}=\cl A\cup \cl B$ and $\cl{A\cap B}\subseteq\cl A\cap\cl B$, strict
         for $A=\Q$, $B=\R\setminus\Q$ (\stars{2}).
   \item \exr{topology:exr:clopen}: only $\emptyset$ and $\R$ are both open
@@ -237,7 +246,8 @@ point of the $I_n$ lies in $J$ and in every $O_n$.
   \item \exr{topology:exr:nearest}: a closed non-empty set has a nearest
         point to every $x$; not $F=(0,1)$ for $x=0$ (\stars{2}).
   \item \exr{topology:exr:ternary}: the Cantor set $C$ is the set of the sums
-        $\sum_{k=1}^\infty t_k3^{-k}$ with all $t_k\in\{0,2\}$; so $\frac14\in C$,
+        $\sum_{k=1}^\infty t_k3^{-k}$ with all $t_k\in\{0,2\}$; so $\frac14\in
+        C$,
         although $\frac14$ is not an endpoint of an interval of any $C_n$
         (\stars{1}).
   \item \exr{topology:exr:cantor-sum}: $C+C=[0,2]$ (\stars{1}).

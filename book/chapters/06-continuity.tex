@@ -49,7 +49,7 @@ $f(x)$ is close to $6$ when $x$ is close to $3$: for instance $f(3.1)=6.1$ and
 $f(2.99)=5.99$.
 
 % the definition of a limit and its figure stay on one page
-\needspace{26\baselineskip}
+\Needspace{26\baselineskip}
 \begin{definition}[Functional limit]
 \label{continuity:def:limit}
 Let $c$ be a limit point of $A$ and $L\in\R$. We say that $f$ has the
@@ -176,16 +176,16 @@ badly behaved sequence, or two sequences with different limits, are enough.
 
 \begin{proposition}[Uniqueness of limits]
 \label{continuity:prop:unique-limit}
-Let $c$ be a limit point of $A$. If $\lim_{x\to c}f(x)=L$ and $\lim_{x\to
-c}f(x)=L'$, then $L=L'$.
+Let $c$ be a limit point of $A$. If $\lim_{x\to c}f(x)=L_1$ and
+$\lim_{x\to c}f(x)=L_2$, then $L_1=L_2$.
 \end{proposition}
 
 \begin{proof}
 Since $c$ is a limit point, there is a sequence $(x_n)$ in $A\setminus\{c\}$
 with $x_n\to c$
 (\cref{topology:prop:limit-point}). By \cref{continuity:thm:sequential},
-$f(x_n)\to L$ and $f(x_n)\to L'$, so
-$L=L'$ (\cref{sequences:prop:unique}).
+$f(x_n)\to L_1$ and $f(x_n)\to L_2$, so
+$L_1=L_2$ (\cref{sequences:prop:unique}).
 \end{proof}
 
 \begin{corollary}[Limit laws; divergence criterion]
@@ -265,12 +265,12 @@ restriction of $f$ to $A_c^-$ has the limit $L$ at $c$: for every $\eps>0$ there
 is $\delta>0$ with $\abs{f(x)-L}<\eps$ for all $x\in A$ with $0<c-x<\delta$.
 
 \emph{Limits at infinity.} Suppose that $A$ is not bounded above. Then
-$\lim_{x\to\infty}f(x)=L$ means: for every $\eps>0$ there is $M\in\R$ with
-$\abs{f(x)-L}<\eps$ for all $x\in A$ with $x>M$.
+$\lim_{x\to\infty}f(x)=L$ means: for every $\eps>0$ there is $x_0\in\R$ with
+$\abs{f(x)-L}<\eps$ for all $x\in A$ with $x>x_0$.
 
 Suppose that $A$ is not bounded below. Then $\lim_{x\to-\infty}f(x)=L$ means:
-for every $\eps>0$ there is $M\in\R$ with $\abs{f(x)-L}<\eps$ for all $x\in A$
-with $x<-M$.
+for every $\eps>0$ there is $x_0\in\R$ with $\abs{f(x)-L}<\eps$ for all
+$x\in A$ with $x<x_0$.
 
 \emph{Infinite limits at a point.} Let $c$ be a limit point of $A$. Then
 $\lim_{x\to c}f(x)=\infty$ means: for every $M\in\R$ there is $\delta>0$ with
@@ -286,7 +286,7 @@ $\lim_{x\to-\infty}f(x)=\infty$ means the same with $x<x_0$ in place of $x>x_0$.
 $\lim(-f(x))=\infty$.
 \end{definition}
 
-\needspace{22\baselineskip}
+\Needspace{22\baselineskip}
 \Cref{continuity:fig:infinite-limits} shows a limit at infinity and an infinite
 limit at a point.
 
@@ -296,7 +296,7 @@ limit at a point.
 \begin{axis}[width=7.6cm,height=5.2cm,xmin=0,xmax=10.5,ymin=0,ymax=2,
   axis lines=left,xlabel={$x$},x label style={at={(axis description cs:1,0)},
   anchor=north},
-  xtick={4},xticklabels={$M$},ytick={0.75,1,1.25},
+  xtick={4},xticklabels={$x_0$},ytick={0.75,1,1.25},
   yticklabels={$L-\eps$,$L$,$L+\eps$}]
   \fill[blue!10] (axis cs:4,0) rectangle (axis cs:10.5,2);
   \fill[red!15] (axis cs:0,0.75) rectangle (axis cs:10.5,1.25);
@@ -318,7 +318,7 @@ limit at a point.
 \end{axis}
 \end{tikzpicture}
 \caption{Left: $\lim_{x\to\infty}f(x)=L$ for $f(x)=1+\frac1x$ and $L=1$. For
-$\eps=\frac14$ the number $M=4$ works: to the right of $M$ (blue) the graph
+$\eps=\frac14$ the number $x_0=4$ works: to the right of $x_0$ (blue) the graph
 stays inside the band of half-width $\eps$ around $L$ (red). Right:
 $\lim_{x\to c}f(x)=\infty$ for $f(x)=\frac1{(x-2)^2}$ and $c=2$. For the level
 $M=4$ (red, dashed) the number $\delta=\frac12$ works: at the points $x\ne c$ of
@@ -333,12 +333,12 @@ has both one-sided limits: $\sgn x=1$ for all $x>0$, so
 $\lim_{x\to0^+}\sgn x=1$; and $\sgn x=-1$ for all $x<0$, so
 $\lim_{x\to0^-}\sgn x=-1$.
 
-(ii) $\lim_{x\to\infty}\frac1x=0$. Given $\eps>0$, take $M=\frac1\eps$: for
-$x>M$,
+(ii) $\lim_{x\to\infty}\frac1x=0$. Given $\eps>0$, take $x_0=\frac1\eps$:
+for $x>x_0$,
 \[
-  \abs{\frac1x-0}=\frac1x<\frac1M=\eps .
+  \abs{\frac1x-0}=\frac1x<\frac1{x_0}=\eps .
 \]
-For $\eps=0.01$ this gives $M=100$.
+For $\eps=0.01$ this gives $x_0=100$.
 
 (iii) $\lim_{x\to0^+}\frac1x=\infty$. Given $M>0$, take $\delta=\frac1M$: for
 $0<x<\delta$ we have $\frac1x>\frac1\delta=M$. For $M\le0$ any $\delta$ works,
@@ -370,13 +370,14 @@ in $A_c^+$ with $x_n\to c$.
 
 \begin{proof}
 (i) \emph{($\Rightarrow$)} Suppose $\lim_{x\to\infty}f(x)=L$. Let $(x_n)$ be a
-sequence in $A$ with $x_n\to\infty$, and let $\eps>0$. Take $M$ from the
-definition of the limit, and $N$ with $x_n>M$ for $n\ge N$. Then
+sequence in $A$ with $x_n\to\infty$, and let $\eps>0$. Take $x_0$ from the
+definition of the limit, and $N$ with $x_n>x_0$ for $n\ge N$. Then
 $\abs{f(x_n)-L}<\eps$ for $n\ge N$. Hence $f(x_n)\to L$.
 
 \emph{($\Leftarrow$)} We prove the contrapositive. If $\lim_{x\to\infty}f(x)=L$
-is false, there is $\eps_0>0$ for which no $M$ works. For each $n\in\N$, $M=n$
-does not work: there is $x_n\in A$ with $x_n>n$ and $\abs{f(x_n)-L}\ge\eps_0$.
+is false, there is $\eps_0>0$ for which no $x_0$ works. For each $n\in\N$,
+$x_0=n$ does not work: there is $x_n\in A$ with $x_n>n$ and
+$\abs{f(x_n)-L}\ge\eps_0$.
 Then $x_n\to\infty$, and $(f(x_n))$ does not converge to $L$.
 
 (ii) \emph{($\Rightarrow$)} Suppose $\lim_{x\to c}f(x)=\infty$. Let $(x_n)$ be a
@@ -391,21 +392,22 @@ with $0<\abs{x_n-c}<\frac1n$ and $f(x_n)\le M$. Then $x_n\to c$, and
 $(f(x_n))$ does not tend to $\infty$.
 
 (iii) As $A$ is not bounded above, there is a sequence in $A$ with
-$x_n\to\infty$ (choose $x_n\in A$ with $x_n>n$). By (i), two limits $L$, $L'$
+$x_n\to\infty$ (choose $x_n\in A$ with $x_n>n$). By (i), two limits of $f$
 at $\infty$ are both limits of $(f(x_n))$, hence equal
 (\cref{sequences:prop:unique}).
 
-Let $f(x)\to L$ and $g(x)\to M$ as $x\to\infty$. For every sequence $(x_n)$ in
-$A$ with $x_n\to\infty$, (i) gives $f(x_n)\to L$ and $g(x_n)\to M$, so
-$f(x_n)+g(x_n)\to L+M$ and $f(x_n)g(x_n)\to LM$
+Let $f(x)\to L_1$ and $g(x)\to L_2$ as $x\to\infty$. For every sequence $(x_n)$
+in $A$ with $x_n\to\infty$, (i) gives $f(x_n)\to L_1$ and $g(x_n)\to L_2$, so
+$f(x_n)+g(x_n)\to L_1+L_2$ and $f(x_n)g(x_n)\to L_1L_2$
 (\cref{sequences:thm:algebra}); hence, by (i) again, $f+g$ and $fg$ have the
-limits $L+M$ and $LM$ at $\infty$.
+limits $L_1+L_2$ and $L_1L_2$ at $\infty$.
 
-If $M\ne0$, there is $x_0$ with $\abs{g(x)-M}<\abs M$, hence $g(x)\ne0$, for
-all $x\in A$, $x>x_0$. So the domain of $\frac fg$ is not bounded above, and
+If $L_2\ne0$, there is $x_0$ with $\abs{g(x)-L_2}<\abs{L_2}$, hence
+$g(x)\ne0$, for all $x\in A$ with $x>x_0$. So the domain of $\frac fg$ is not
+bounded above, and
 for every sequence $(x_n)$ in this domain with $x_n\to\infty$,
-$\frac{f(x_n)}{g(x_n)}\to\frac LM$ (\cref{sequences:thm:algebra}); hence, by
-(i), $\frac fg$ has the limit $\frac LM$ at $\infty$.
+$\frac{f(x_n)}{g(x_n)}\to\frac{L_1}{L_2}$ (\cref{sequences:thm:algebra});
+hence, by (i), $\frac fg$ has the limit $\frac{L_1}{L_2}$ at $\infty$.
 
 For the limits at $-\infty$, apply these results to $x\mapsto f(-x)$ and
 $x\mapsto g(-x)$ on $\{-x:x\in A\}$: by the definition, $f$ has the limit $L$ at
@@ -614,10 +616,10 @@ $\lim_{x\to0}g(f(x))=1$.
 so any $\delta$ works. The function $x\mapsto x$ is continuous:
 $\abs{f(x)-f(c)}=\abs{x-c}$, so $\delta=\eps$ works.
 
-Hence, by \cref{continuity:prop:operations}, each power $x\mapsto x^k$ is
-continuous (a product of $k$ continuous functions, by induction on $k$), each
-monomial $a_kx^k$ is, and so is every polynomial (a finite sum of monomials).
-Every rational function $\frac pq$, with $p,q$ polynomials, is continuous at the
+Every polynomial $p$ is continuous: if $x_n\to c$, then $p(x_n)\to p(c)$ by
+\cref{sequences:cor:polynomials}; so \cref{continuity:thm:characterisations}(ii)
+holds at every $c\in\R$. Therefore, by \cref{continuity:prop:operations}, every
+rational function $\frac pq$, with $p,q$ polynomials, is continuous at the
 points where $q\ne0$.
 
 (ii) $x\mapsto\abs x$ is continuous: by the reverse triangle inequality
@@ -817,7 +819,7 @@ and $y_n\to m$. As $f(K)$ is closed, $m\in f(K)$: there is $x_*\in K$ with
 $f(x_*)=m$. Then $f(x_*)=m\le f(x)$ for all $x\in K$.
 \end{proof}
 
-\needspace{17\baselineskip}
+\Needspace{17\baselineskip}
 \Cref{continuity:fig:evt} shows the two points $x_*$ and $x^*$ for a function on
 an interval $K=[a,b]$.
 
@@ -930,7 +932,7 @@ is $n$ with
 So no $\delta$ works for $\eps=\eps_0$, and $f$ is not uniformly continuous.
 \end{proof}
 
-\needspace{19\baselineskip}
+\Needspace{19\baselineskip}
 \begin{example}[Not uniformly continuous]
 \label{continuity:ex:not-uniform}
 (i) $f(x)=\frac1x$ on $(0,1)$. Take $x_n=\frac1{n+1}$ and $y_n=\frac1{n+2}$.
@@ -1082,12 +1084,12 @@ normalisation of weight matrices, and in Wasserstein GANs, whose critic must
 be $1$-Lipschitz.
 
 The activation $\mathrm{ReLU}(x)=\max(x,0)$ is Lipschitz with constant $1$. If
-$M$ and $M'$ are Lipschitz constants of $f$ and $g$, then $MM'$ is one of
+$M_1$ and $M_2$ are Lipschitz constants of $f$ and $g$, then $M_1M_2$ is one of
 $g\circ f$ (\cref{continuity:exr:lipschitz}): the product of constants of the
 layers is a constant of the whole network, often much larger than necessary.
 \end{mlthread}
 
-\needspace{9\baselineskip}
+\Needspace{9\baselineskip}
 % =====================================================================
 \section{The intermediate value theorem}
 \label{continuity:sec:ivt}
@@ -1098,7 +1100,7 @@ $x=1$ it is $2$. If the function $x\mapsto x^3+x$ cannot jump over the value
 $1$, there is a solution between $0$ and $1$. The next theorem says that a
 continuous function on an interval never jumps over a value.
 
-\needspace{19\baselineskip}
+\Needspace{19\baselineskip}
 \begin{theorem}[Intermediate value theorem]
 \label{continuity:thm:ivt}
 Let $f\colon[a,b]\to\R$ be continuous and let $L$ lie strictly between $f(a)$
@@ -1340,8 +1342,9 @@ infimum below, $x$ runs over the points of $I$ that satisfy the condition.
         $f(c^+)=\lim_{x\to c^+}f(x)$ exists, and
         $f(c^+)=\inf_{x>c}f(x)\ge f(c)$.
   \item The function $f$ is continuous at $c$ if and only if each of the limits
-        of (i) and (ii) that exists equals $f(c)$. At an interior point $c$ of
-        $I$ this means $f(c^-)=f(c^+)$.
+        of (i) and (ii) that exists equals $f(c)$. At an \emph{interior}
+        point $c$ of $I$, that is, a point of $I$ that is not an endpoint, this
+        means $f(c^-)=f(c^+)$.
 \end{enumerate}
 If $f$ is decreasing on $I$, apply this to $-f$: the one-sided limits exist,
 $f(c^-)=\inf_{x<c}f(x)\ge f(c)$ if $c$ is not the left endpoint,
@@ -1397,7 +1400,7 @@ At an interior point both limits exist, and $f(c^-)\le f(c)\le f(c^+)$ by (i)
 and (ii). So both equal $f(c)$ if and only if $f(c^-)=f(c^+)$.
 \end{proof}
 
-\needspace{17\baselineskip}
+\Needspace{17\baselineskip}
 So an increasing function is discontinuous at an interior point $c$ of $I$
 exactly when $f(c^-)<f(c^+)$: the function jumps at $c$
 (\cref{continuity:fig:jump}).
@@ -1458,7 +1461,7 @@ $x_0\in I$ has $f(x_0)>s-\eps$. For all $x\in I$ with $x>x_0$,
 \[
   s-\eps<f(x_0)\le f(x)\le s .
 \]
-So $M=x_0$ works in the definition of $\lim_{x\to\infty}f(x)=s$.
+So this $x_0$ works in the definition of $\lim_{x\to\infty}f(x)=s$.
 
 \emph{Infinite supremum.} Let $\sup_If=\infty$ and $M\in\R$. Some $x_0\in I$ has
 $f(x_0)>M$, and then $f(x)\ge f(x_0)>M$ for all $x\in I$ with $x>x_0$. So
@@ -1539,13 +1542,14 @@ interval $I$.
 
 \emph{Step 1: $f$ is a bijection and $f^{-1}$ is strictly increasing.} The set
 $J=f(I)$ is an interval by \cref{continuity:cor:interval-image}. The function
-$f$ is injective because it is strictly increasing ($x<x'$ gives $f(x)<f(x')$,
-so $f(x)\ne f(x')$), and it is onto $J=f(I)$ by definition; so
+$f$ is injective because it is strictly increasing ($x_1<x_2$ gives
+$f(x_1)<f(x_2)$, so $f(x_1)\ne f(x_2)$), and it is onto $J=f(I)$ by definition;
+so
 $f\colon I\to J$ is a bijection.
 
-Let $g=f^{-1}\colon J\to I$. It is strictly increasing: let $y<y'$ in $J$. If we
-had $g(y)\ge g(y')$, applying the increasing function $f$ would give
-$y=f(g(y))\ge f(g(y'))=y'$, which is false. So $g(y)<g(y')$.
+Let $g=f^{-1}\colon J\to I$. It is strictly increasing: let $y_1<y_2$ in $J$. If
+we had $g(y_1)\ge g(y_2)$, applying the increasing function $f$ would give
+$y_1=f(g(y_1))\ge f(g(y_2))=y_2$, which is false. So $g(y_1)<g(y_2)$.
 
 \emph{Step 2: $g$ has no jump on the left of a point.} Here
 $g$ is increasing on the interval $J$, and its image $g(J)=I$ is an interval.
@@ -1594,10 +1598,10 @@ $f(x)=y$; so
 \]
 Thus $f^{-1}$ is the composition of $y\mapsto-y$ with $(-f)^{-1}$: it is
 continuous (\cref{continuity:prop:operations}), and strictly decreasing, since
-$y<y'$ gives $-y>-y'$ and then $(-f)^{-1}(-y)>(-f)^{-1}(-y')$.
+$y_1<y_2$ gives $-y_1>-y_2$ and then $(-f)^{-1}(-y_1)>(-f)^{-1}(-y_2)$.
 \end{proof}
 
-\needspace{20\baselineskip}
+\Needspace{20\baselineskip}
 The hypothesis that $f$ is defined on an \emph{interval} cannot be dropped.
 \Cref{continuity:fig:inverse-jump} shows a continuous, strictly increasing
 function whose inverse has a jump; the computation follows in the pitfall
@@ -1714,7 +1718,7 @@ $\abs{f(x)-f(y)}\ge f(x)-f(y)>M-m-2\eta$. As $\eta>0$ was arbitrary, no number
 smaller than $M-m$ is an upper bound.
 \end{proof}
 
-\needspace{23\baselineskip}
+\Needspace{23\baselineskip}
 So, if $f$ is bounded on $\ball c\delta\cap A$, with supremum $M_\delta$ and
 infimum $m_\delta$ there, then $\omega(\delta)=M_\delta-m_\delta$
 (\cref{continuity:fig:oscillation}).
@@ -1798,13 +1802,13 @@ $\abs{f(x)-f(c)}<\eps$ for all $x\in A$ with $\abs{x-c}<\delta$.
 \cref{topology:prop:limit-point} it suffices to show $c\in D_\alpha$. Since
 $A$ is closed, $c\in A$. Suppose, for a contradiction, that
 $\osc_f(c)<\alpha$. Then some $\delta>0$ has $\omega_c(\delta)<\alpha$. Take
-$n$ with $\abs{c_n-c}<\delta$ and put $\delta'=\delta-\abs{c_n-c}>0$. If
-$\abs{x-c_n}<\delta'$, then
-$\abs{x-c}\le\abs{x-c_n}+\abs{c_n-c}<\delta'+\abs{c_n-c}=\delta$; so
-$B_{\delta'}(c_n)\subseteq B_\delta(c)$. The supremum over a subset is at most
+$n$ with $\abs{c_n-c}<\delta$ and put $\rho=\delta-\abs{c_n-c}>0$. If
+$\abs{x-c_n}<\rho$, then
+$\abs{x-c}\le\abs{x-c_n}+\abs{c_n-c}<\rho+\abs{c_n-c}=\delta$; so
+$B_\rho(c_n)\subseteq B_\delta(c)$. The supremum over a subset is at most
 the supremum over the whole set, hence
 \[
-  \osc_f(c_n)\le\omega_{c_n}(\delta')\le\omega_c(\delta)<\alpha,
+  \osc_f(c_n)\le\omega_{c_n}(\rho)\le\omega_c(\delta)<\alpha,
 \]
 which contradicts $c_n\in D_\alpha$. So $\osc_f(c)\ge\alpha$, that is,
 $c\in D_\alpha$.
@@ -1858,7 +1862,7 @@ domain $\R$ is closed). Thus $D_f$ is a countable union of closed sets.
 
 Suppose now that $f$ were continuous exactly at the rationals, so that
 $D_f=\R\setminus\Q$. Then $\R\setminus\Q=\bigcup_nD_{1/n}$, and by De
-Morgan's laws
+Morgan's laws (\cref{sets:prop:de-morgan})
 \[
   \Q=\R\setminus\bigcup_nD_{1/n}=\bigcap_n(\R\setminus D_{1/n})
 \]
@@ -1961,10 +1965,10 @@ $x_1,y_1,x_2,y_2,\dots$}
 
 \begin{exercise}[Lipschitz compositions]
 \label{continuity:exr:lipschitz}
-Let $f$ be Lipschitz with constant $M$ and $g$ Lipschitz with constant $M'$.
-Show that $g\circ f$ is Lipschitz with constant $MM'$ if the values of $f$ lie
-in the domain of $g$, and that $f+g$ is Lipschitz with constant $M+M'$ if $f$
-and $g$ have the same domain. Show that $\max(x,0)$ is $1$-Lipschitz.
+Let $f$ be Lipschitz with constant $M_1$ and $g$ Lipschitz with constant $M_2$.
+Show that $g\circ f$ is Lipschitz with constant $M_1M_2$ if the values of $f$
+lie in the domain of $g$, and that $f+g$ is Lipschitz with constant $M_1+M_2$ if
+$f$ and $g$ have the same domain. Show that $\max(x,0)$ is $1$-Lipschitz.
 \end{exercise}
 
 \begin{exercise}[Horizontal chords]

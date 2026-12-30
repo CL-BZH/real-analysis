@@ -169,11 +169,14 @@ does.
 \solution{continuity:exr:lipschitz}
 For all $x,y$,
 \[
-  \abs{g(f(x))-g(f(y))}\le M'\abs{f(x)-f(y)}\le M'M\abs{x-y},
+  \abs{g(f(x))-g(f(y))}\le M_2\abs{f(x)-f(y)}\le M_2M_1\abs{x-y},
 \]
 and by the triangle inequality
-$\abs{(f+g)(x)-(f+g)(y)}\le(M+M')\abs{x-y}$. Since
-$\max(x,0)=\frac12(x+\abs x)$,
+\[
+  \abs{(f+g)(x)-(f+g)(y)}\le\abs{f(x)-f(y)}+\abs{g(x)-g(y)}
+  \le(M_1+M_2)\abs{x-y}.
+\]
+Since $\max(x,0)=\frac12(x+\abs x)$,
 \[
   \abs{\max(x,0)-\max(y,0)}\le\tfrac12\bigl(\abs{x-y}+\bigl|\abs x-\abs
   y\bigr|\bigr) \le\abs{x-y}.
@@ -208,15 +211,15 @@ $f(x_1)=f(x_2)=y_0<M$, $m\in(x_1,x_2)$.
 
 By hypothesis $f$ takes the value $M$ at exactly one other point.
 
-\emph{Step 2: the other point is in $[x_1,x_2]$.} Call the two points $m<m'$;
-both are in $(x_1,x_2)$. On $[m,m']$ the function $f$ is not constant, so its
-minimum $\mu$ there is $<M$; let $p\in(m,m')$ with $f(p)=\mu$. Choose $v$ with
-$\max(y_0,\mu)<v<M$. The function $f$ goes from $y_0$ to $M$ on $[x_1,m]$, from
-$M$ to $\mu$ on $[m,p]$, from $\mu$ to $M$ on $[p,m']$ and from $M$ to $y_0$ on
-$[m',x_2]$. By the intermediate value theorem the value $v$ is taken in each of
-the four intervals
+\emph{Step 2: the other point is in $[x_1,x_2]$.} Call the two points $m_1<m_2$;
+both are in $(x_1,x_2)$. On $[m_1,m_2]$ the function $f$ is not constant, so its
+minimum $\mu$ there is $<M$; let $p\in(m_1,m_2)$ with $f(p)=\mu$. Choose $v$
+with $\max(y_0,\mu)<v<M$. The function $f$ goes from $y_0$ to $M$ on
+$[x_1,m_1]$, from $M$ to $\mu$ on $[m_1,p]$, from $\mu$ to $M$ on $[p,m_2]$ and
+from $M$ to $y_0$ on $[m_2,x_2]$. By the intermediate value theorem the value
+$v$ is taken in each of the four intervals
 \[
-  (x_1,m),\quad(m,p),\quad(p,m'),\quad(m',x_2):
+  (x_1,m_1),\quad(m_1,p),\quad(p,m_2),\quad(m_2,x_2):
 \]
 four times, a contradiction.
 

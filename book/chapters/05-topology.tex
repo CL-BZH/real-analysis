@@ -58,7 +58,7 @@ without leaving $O$. How little depends on $x$: the radius $\eps$ is chosen
 after $x$, and may have to be smaller for some points than for others.
 \end{intuition}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.3]
   \draw[->] (-0.5,0) -- (8.5,0);
@@ -161,6 +161,10 @@ A point $x$ is therefore \emph{not} a limit point of $A$ exactly when
   except possibly $x$ itself.}
 \end{equation}
 Several proofs below use this negated form.
+
+The notation $A'$ is the usual one. For functions a prime denotes the
+derivative (\cref{ch:derivative}); for a set $A$, the prime always means the
+set of its limit points.
 
 \begin{intuition}
 A limit point of $A$ is a point that points of $A$ \emph{other than itself}
@@ -271,7 +275,8 @@ assumption that $x$ is a limit point of $F$. Hence $x\in F$, and $F$ is
 closed.
 
 \emph{The consequence.} Let $(F_\lambda)_{\lambda\in\Lambda}$ be closed sets,
-and $F_1,\dots,F_n$ be closed sets. By De Morgan's laws (\cref{sets:sec:sets}),
+and $F_1,\dots,F_n$ be closed sets. By De Morgan's laws
+(\cref{sets:prop:de-morgan}),
 \[
   \R\setminus\bigcap_\lambda F_\lambda=\bigcup_\lambda(\R\setminus F_\lambda),
   \qquad
@@ -379,12 +384,9 @@ some $a_N$ lies in $\ball x\eps$, so $\ball x\eps$ meets $A$.
 \emph{Step 3: $\cl A$ is closed.} We show that $\R\setminus\cl A$ is open. Let
 $x\notin\cl A$. By Step~1, some $\ball x\eps$ contains no point of $A$. We
 claim that this interval contains no point of $\cl A$ either. Let
-$y\in\ball x\eps$ and put $\delta=\eps-\abs{y-x}>0$. If $\abs{z-y}<\delta$,
-then
-\[
-  \abs{z-x}\le\abs{z-y}+\abs{y-x}<\delta+\abs{y-x}=\eps .
-\]
-So $\ball y\delta\subseteq\ball x\eps$, and $\ball y\delta$ contains no point
+$y\in\ball x\eps$. The open interval $\ball x\eps$ is an open set
+(\cref{topology:ex:open}), so there is $\delta>0$ with
+$\ball y\delta\subseteq\ball x\eps$, and $\ball y\delta$ contains no point
 of $A$. By Step~1, $y\notin\cl A$, which proves the claim.
 
 Hence $\ball x\eps\subseteq\R\setminus\cl A$, and $\R\setminus\cl A$ is open.
@@ -501,7 +503,7 @@ contained in $O$; two of these intervals are disjoint or equal, and each
 contains a rational number, so there are countably many of them.
 
 % the first sentence of Step 1 and the figure it describes stay on one page
-\needspace{14\baselineskip}
+\Needspace{14\baselineskip}
 \emph{Step 1: the component of a point.} For $x\in O$, let $I_x$ be the union
 of all open intervals $J$ with $x\in J\subseteq O$; we call $I_x$ the
 \emph{component} of $x$ in $O$ (\cref{topology:fig:components}).
@@ -568,8 +570,8 @@ the set $O$ is the union of the sets $I_x$. Let $\mathcal C$ be the set of
 these intervals (each one counted once, even if $I_x=I_y$ for many $x,y$).
 
 Every $I\in\mathcal C$ contains a rational number
-(\cref{real-numbers:thm:density}); choose one and call it $q_I$. If $I\ne I'$
-are in $\mathcal C$, they are disjoint by Step~2, so $q_I\ne q_{I'}$. Thus
+(\cref{real-numbers:thm:density}); choose one and call it $q_I$. If $I\ne H$
+are in $\mathcal C$, they are disjoint by Step~2, so $q_I\ne q_H$. Thus
 $I\mapsto q_I$ is an injective map $\mathcal C\to\Q$, and $\mathcal C$ is in
 bijection with a subset of $\Q$.
 
@@ -647,7 +649,7 @@ sets instead of sequences. For this we need the notion of a cover.
 \begin{definition}[Open cover]
 \label{topology:def:cover}
 An \emph{open cover} of $A\subseteq\R$ is a family
-$\{O_\lambda\}_{\lambda\in\Lambda}$ of open
+$(O_\lambda)_{\lambda\in\Lambda}$ of open
 sets with $A\subseteq\bigcup_\lambda O_\lambda$. A \emph{finite subcover} is a
 finite
 subfamily that still covers $A$.
@@ -722,8 +724,9 @@ In particular $\ball x{1/N}$ contains no point of $K$: the point $x$ is not a
 limit point of $K$. Hence no point outside $K$ is a limit point of $K$, that
 is, $K$ contains all its limit points.
 
-\needspace{23\baselineskip}
-\emph{(ii)$\Rightarrow$(iii).} Let $\{O_\lambda\}$ be an open cover of $K$. Say
+\Needspace{23\baselineskip}
+\emph{(ii)$\Rightarrow$(iii).} Let $(O_\lambda)_{\lambda\in\Lambda}$ be an open
+cover of $K$. Say
 that a subset $S\subseteq K$ is \emph{finitely covered} if finitely many of
 the sets $O_\lambda$ cover $S$. Suppose that $K$ is not finitely covered; we
 derive a contradiction.
@@ -737,10 +740,12 @@ point one single set $O_{\lambda_0}$ is enough (\cref{topology:fig:halving}).
 \centering
 \begin{tikzpicture}[scale=1.2]
   \draw[->] (0,0) -- (12.3,0);
-  \foreach \a/\b/\k in {0.5/11.5/1,6/11.5/2,6/8.75/3,7.375/8.75/4,7.375/8.0625/5}{
+  \foreach \a/\b/\k in
+  {0.5/11.5/1,6/11.5/2,6/8.75/3,7.375/8.75/4,7.375/8.0625/5}{
     \pgfmathsetmacro{\y}{-0.36*\k}
     \draw[very thick,blue!70!black] (\a,\y) -- (\b,\y);
-    \draw[blue!70!black] (\a,\y-0.09) -- (\a,\y+0.09) (\b,\y-0.09) -- (\b,\y+0.09);
+    \draw[blue!70!black] (\a,\y-0.09) -- (\a,\y+0.09) (\b,\y-0.09) --
+    (\b,\y+0.09);
     \node[blue!70!black,left] at (\a-0.05,\y) {$I_{\k}$};}
   \draw[dashed] (7.8,0.15) -- (7.8,-2.05);
   \fill (7.8,0) circle (1.6pt);
@@ -804,7 +809,7 @@ continuous'' can be proved in this way; \cref{ch:continuity} proves them with
 the other form of compactness, convergent subsequences.
 \end{keyidea}
 
-\needspace{17\baselineskip}
+\Needspace{17\baselineskip}
 \Cref{topology:fig:cover} shows an open cover of the compact interval $[0,1]$,
 and an open cover of the interval $(0,1]$, which is not compact.
 
@@ -950,7 +955,7 @@ The first stages are
        \cup[\tfrac89,1].
 \end{align*}
 
-\needspace{15\baselineskip}
+\Needspace{15\baselineskip}
 Each stage consists of two copies of the previous one, three times smaller,
 placed at the two ends of $[0,1]$ (\cref{topology:fig:cantor}).
 
@@ -1103,15 +1108,15 @@ and $C\ne\emptyset$.
 that $[a,b]\subseteq C$ with $a<b$, and fix $n$. Then $[a,b]\subseteq C_n$. We
 show that $a$ and $b$ lie in the same interval of $C_n$.
 
-Otherwise $a\in I$ and $b\in I'$ for two different intervals of $C_n$, with $I$
-to the left of $I'$. Let $d$ be the right endpoint of $I$, and let $c'$ be the
+Otherwise $a\in I$ and $b\in H$ for two different intervals of $C_n$, with $I$
+to the left of $H$. Let $d$ be the right endpoint of $I$, and let $c$ be the
 smallest of the left endpoints of the finitely many intervals of $C_n$ lying to
 the right of $I$. Then
 \[
-  a\le d<c'\le b ,
+  a\le d<c\le b ,
 \]
-and the points of $(d,c')$ belong to no interval of $C_n$. So
-$(d,c')\subseteq[a,b]$ contains points that are not in $C_n$: a contradiction.
+and the points of $(d,c)$ belong to no interval of $C_n$. So
+$(d,c)\subseteq[a,b]$ contains points that are not in $C_n$: a contradiction.
 
 Hence $a$ and $b$ lie in one interval of $C_n$, of length $3^{-n}$, and
 $0<b-a\le3^{-n}$. This holds for every $n$, and $3^{-n}\to0$; so $b-a\le0$, a
@@ -1121,7 +1126,7 @@ contradiction.
 that different sequences give different points. There are uncountably many such
 sequences; so $C$ is uncountable.
 
-\needspace{23\baselineskip}
+\Needspace{23\baselineskip}
 \emph{Step 1: addresses.} Let $\sigma=(\sigma_1,\sigma_2,\dots)$ be a sequence
 of $0$s and $1$s. Put $J_0=[0,1]$. Given an interval $J_{n-1}$ of $C_{n-1}$,
 \cref{topology:lem:cantor-stages} says that $C_n\cap J_{n-1}$ consists of the
@@ -1139,7 +1144,8 @@ $x_\sigma\in C$.
 \begin{tikzpicture}[xscale=10,yscale=0.62]
   \foreach \row in {0,1,2,3}{\node[left] at (-0.02,-\row) {$C_{\row}$};}
   \draw[line width=3pt,gray!55] (0,0) -- (1,0);
-  \foreach \a in {0,2}{\draw[line width=3pt,gray!55] (\a/3,-1) -- (\a/3+1/3,-1);}
+  \foreach \a in {0,2}{\draw[line width=3pt,gray!55] (\a/3,-1) --
+  (\a/3+1/3,-1);}
   \foreach \a in {0,2,6,8}{\draw[line width=3pt,gray!55] (\a/9,-2) --
   (\a/9+1/9,-2);}
   \foreach \a in {0,2,6,8,18,20,24,26}{\draw[line width=3pt,gray!55]
@@ -1166,10 +1172,11 @@ kept.}
 \end{figure}
 
 \emph{Step 2: $\sigma\mapsto x_\sigma$ is injective.} Let $\sigma\ne\tau$ be
-two such sequences, with intervals $J_n$ and $J_n'$, and let $n$ be the first
-index with $\sigma_n\ne\tau_n$. Then $J_{n-1}=J'_{n-1}$, and $J_n$, $J_n'$ are
+two such sequences, let $J_n$ be the intervals of $\sigma$ and $H_n$ those of
+$\tau$, and let $n$ be the first index with $\sigma_n\ne\tau_n$. Then
+$J_{n-1}=H_{n-1}$, and $J_n$, $H_n$ are
 the two different outer thirds of this interval, which are disjoint. As
-$x_\sigma\in J_n$ and $x_\tau\in J_n'$, we get $x_\sigma\ne x_\tau$.
+$x_\sigma\in J_n$ and $x_\tau\in H_n$, we get $x_\sigma\ne x_\tau$.
 
 \emph{Step 3: uncountable.} The set $\{0,1\}^\N$ of $0$--$1$ sequences is in
 bijection with $\Pow(\N)$: a sequence $\sigma$ corresponds to the set
@@ -1324,7 +1331,7 @@ $I_1=[y_1-\rho_1,y_1+\rho_1]$. Then $y_1$ is the midpoint of $I_1$, and
 $x_1\notin I_1$ because $\abs{x_1-y_1}=2\rho_1>\rho_1$.
 
 % Step 2 and its figure stay on one page
-\needspace{16\baselineskip}
+\Needspace{16\baselineskip}
 \emph{Step 2: from $I_n$ to $I_{n+1}$.} Suppose $I_n=[c_n,d_n]$ and
 $y_n\in P$ satisfy \eqref{topology:eq:perfect}, so $c_n<y_n<d_n$. We first
 choose a point $y_{n+1}\in P$ with $c_n<y_{n+1}<d_n$ and
@@ -1451,7 +1458,7 @@ $\cl A\cap B=\emptyset$. The set $[c,\infty)$ is closed and contains $B$, so
 $\cl B\subseteq[c,\infty)$; as $A\subseteq(-\infty,c)$, this gives
 $A\cap\cl B=\emptyset$. So $A$ and $B$ are separated, and $E$ is disconnected.
 
-\needspace{15\baselineskip}
+\Needspace{15\baselineskip}
 \emph{(Interval $\Rightarrow$ connected.)} Let $E$ be an interval and suppose
 $E=A\cup B$ with $A,B$ non-empty and separated; we derive a contradiction. Pick
 $a\in A$ and $b\in B$. Then $a\ne b$, because
@@ -1585,7 +1592,7 @@ $O_n$, and then show that the two forms are equivalent. We use repeatedly that
 a non-empty open set $U$ contains a closed interval of positive length: if
 $\ball x\eps\subseteq U$, then $[x-\frac\eps2,x+\frac\eps2]\subseteq U$.
 
-\needspace{20\baselineskip}
+\Needspace{20\baselineskip}
 \emph{The first form.} By \cref{topology:prop:dense} it is enough to find, in
 every non-empty open interval $J$, a point of $\bigcap_nO_n$
 (\cref{topology:fig:baire}).
@@ -1717,7 +1724,7 @@ By \cref{topology:thm:baire} this intersection is dense, in particular
 non-empty: a contradiction.
 \end{proof}
 
-This will show in \cref{ch:continuity} that no function $f:\R\to\R$ is
+This will show in \cref{ch:continuity} that no function $f\colon\R\to\R$ is
 continuous at the rational points and at no others.
 
 \begin{mlthread}[Compact parameter sets]

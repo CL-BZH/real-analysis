@@ -26,22 +26,26 @@ sequences give different limits of $f(x_n)$, the limit does not exist, as for
 $\sgn x$ at $0$ (\bk{continuity:ex:sign}).
 \end{essthm}
 
-\begin{essproof}[2]{Choose $x_n$ with $\delta=\frac1n$}{continuity:thm:sequential}
+\begin{essproof}[2]{Choose $x_n$ with
+$\delta=\frac1n$}{continuity:thm:sequential}
 The setting is that of \bk{continuity:thm:sequential}.
 If the limit is $L$ and $x_n\to c$ in $A\setminus\{c\}$, then, for the
 $\delta$ that the definition gives for $\eps$, $0<\abs{x_n-c}<\delta$ for all
-large $n$, so $\abs{f(x_n)-L}<\eps$. Conversely, if the limit is not $L$, some $\eps_0$ defeats every $\delta=
+large $n$, so $\abs{f(x_n)-L}<\eps$. Conversely, if the limit is not $L$, some
+$\eps_0$ defeats every $\delta=
 \frac1n$: there is $x_n$ with $0<\abs{x_n-c}<\frac1n$ and
 $\abs{f(x_n)-L}\ge\eps_0$.
 \end{essproof}
 
-\begin{essdef}[3]{One-sided, infinite limits and limits at infinity}{continuity:def:one-sided}
+\begin{essdef}[3]{One-sided, infinite limits and limits at
+infinity}{continuity:def:one-sided}
 Let $A\subseteq\R$ and $f\colon A\to\R$. If $c$ is a limit point of
 $A\cap(c,\infty)$, $\lim_{x\to c^+}f(x)=L$ means that the restriction of $f$
 to $A\cap(c,\infty)$ has limit $L$ at $c$; $\lim_{x\to c^-}$ is defined with
 $A\cap(-\infty,c)$. If $A$ is not bounded above, $\lim_{x\to\infty}f(x)=L$
-means: for every $\eps>0$ there is $M$ with $\abs{f(x)-L}<\eps$ for $x\in A$,
-$x>M$; likewise at $-\infty$ if $A$ is not bounded below. For a limit point
+means: for every $\eps>0$ there is $x_0$ with $\abs{f(x)-L}<\eps$ for $x\in A$,
+$x>x_0$; at $-\infty$, if $A$ is not bounded below, the same with $x<x_0$. For a
+limit point
 $c$ of $A$, $\lim_{x\to c}f(x)=\infty$ means: for every $M$ there is
 $\delta>0$ with $f(x)>M$ for $x\in A$, $0<\abs{x-c}<\delta$; similarly
 $\lim_{x\to\infty}f(x)=\infty$ means: for every $M$ there is $x_0$ with
@@ -55,10 +59,13 @@ $A\cap(c,\infty)$ and $A\cap(-\infty,c)$, then $\lim_{x\to c}f(x)=L$ if and
 only if both one-sided limits exist and equal $L$.
 \end{essthm}
 
-\begin{essthm}[2]{Limits at infinity and infinite limits}{continuity:prop:infinite-limits}
+\begin{essthm}[2]{Limits at infinity and infinite
+limits}{continuity:prop:infinite-limits}
 Let $A\subseteq\R$ and $f\colon A\to\R$. If $A$ is not bounded above,
-$\lim_{x\to\infty}f(x)=L$ iff $f(x_n)\to L$ for every sequence in $A$ with
-$x_n\to\infty$; for a limit point $c$ of $A$, $\lim_{x\to c}f(x)=\infty$ iff
+$\lim_{x\to\infty}f(x)=L$ if and only if $f(x_n)\to L$ for every sequence in $A$
+with
+$x_n\to\infty$; for a limit point $c$ of $A$, $\lim_{x\to c}f(x)=\infty$ if and
+only if
 $f(x_n)\to\infty$ whenever $x_n\to c$ in $A\setminus\{c\}$. Finite limits at
 $\pm\infty$ are unique and obey the rules for sums, products and quotients.
 \end{essthm}
@@ -82,7 +89,8 @@ $x\in A$ with $\abs{x-c}<\delta$. It is continuous on $A$ if it is continuous
 at every point of $A$.
 \end{essdef}
 
-\begin{essthm}[3]{Characterisations of continuity}{continuity:thm:characterisations}
+\begin{essthm}[3]{Characterisations of
+continuity}{continuity:thm:characterisations}
 For $A\subseteq\R$, $f\colon A\to\R$ and $c\in A$, equivalently: $f$ is
 continuous at $c$; $f(x_n)\to f(c)$ for every sequence $x_n\to c$ in $A$; $c$
 is isolated in $A$, or $c$ is a limit point of $A$ and $\lim_{x\to
@@ -105,7 +113,8 @@ $q\le\frac1\eps$ lie in $(c-1,c+1)$, and $\delta$ is chosen to avoid them.
 
 \esssection{Continuous functions on compact sets}
 
-\begin{essthm}[3]{Continuous images of compact sets}{continuity:thm:compact-image}
+\begin{essthm}[3]{Continuous images of compact
+sets}{continuity:thm:compact-image}
 If $K$ is compact and $f\colon K\to\R$ is continuous, then $f(K)$ is compact
 (take a convergent subsequence of the preimages).
 \end{essthm}
@@ -188,7 +197,8 @@ theorem to $f(x)-x$.
 
 \esssection{Monotone functions and inverses}
 
-\begin{essthm}[3]{One-sided limits of monotone functions}{continuity:prop:monotone-limits}
+\begin{essthm}[3]{One-sided limits of monotone
+functions}{continuity:prop:monotone-limits}
 A function $f\colon A\to\R$, $A\subseteq\R$, is increasing if $x<y$ in $A$
 implies $f(x)\le f(y)$, strictly increasing if it implies $f(x)<f(y)$, and
 monotone if it is increasing or decreasing (\bk{continuity:def:monotone}). Let
@@ -201,7 +211,8 @@ does not belong to $I$, $f$ tends to $\sup_If$ at the right and to $\inf_If$
 at the left, finite or infinite (\bk{continuity:prop:monotone-ends}).
 \end{essthm}
 
-\begin{essthm}[2]{Discontinuities of monotone functions}{continuity:thm:monotone-countable}
+\begin{essthm}[2]{Discontinuities of monotone
+functions}{continuity:thm:monotone-countable}
 A monotone function on an interval has at most countably many discontinuities:
 the jump intervals $(f(c^-),f(c^+))$ are disjoint and each contains a
 rational. Conversely, any countable set is the set of discontinuities of some
@@ -228,7 +239,8 @@ $\osc_f(c)=0$, and, if $A$ is closed, $\{c\in A:\osc_f(c)\ge\alpha\}$ is closed
 for every $\alpha>0$ (\bk{continuity:prop:oscillation}).
 \end{essdef}
 
-\begin{essthm}[1]{No function is continuous exactly at the rationals}{continuity:thm:discontinuity-set}
+\begin{essthm}[1]{No function is continuous exactly at the
+rationals}{continuity:thm:discontinuity-set}
 The set of discontinuities of any $f\colon\R\to\R$ is a countable union of
 closed sets, $\bigcup_n\{\osc_f\ge\frac1n\}$. So it cannot be $\R\setminus\Q$:
 $\Q$ would then be a countable intersection of open sets
