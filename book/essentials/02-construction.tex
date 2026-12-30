@@ -32,15 +32,15 @@ the ladder $a_0+kw$ until it leaves $A$).
 \begin{essthm}[3]{Completeness of the cuts}{construction:thm:complete}
 Cuts are totally ordered by $\subsetneq$ (\bk{construction:prop:total}).
 Every non-empty set $\mathcal A$ of cuts that is bounded above by a cut has
-a supremum, the union $S=\bigcup_{A\in\mathcal A}A$.
+a supremum, the union $U=\bigcup_{A\in\mathcal A}A$.
 \end{essthm}
 
 \begin{essproof}[2]{The union is a cut, and the least upper bound}{construction:thm:complete}
 The setting is that of \bk{construction:thm:complete}.
-\emph{Step 1.} $S$ is non-empty, contained in an upper bound $B\ne\Q$,
+\emph{Step 1.} $U$ is non-empty, contained in an upper bound $B\ne\Q$,
 closed downwards, and has no largest element since each $A\in\mathcal A$
-has none. \emph{Step 2.} $A\subseteq S$ for every $A$. \emph{Step 3.} If
-every $A\subseteq C$, then $S\subseteq C$.
+has none. \emph{Step 2.} $A\subseteq U$ for every $A$. \emph{Step 3.} If
+every $A\subseteq C$, then $U\subseteq C$.
 \end{essproof}
 
 \esssection{The field operations}
@@ -91,7 +91,9 @@ defines an injective map $\Q\to F$ preserving sums, products and order
 \begin{essthm}[2]{Uniqueness of $\R$}{construction:thm:unique}
 Let $F$ be a complete ordered field, and $q_F$ the copy in $F$ of a rational
 $q$. Then $\psi(x)=\{q\in\Q:q_F<x\}$ is an isomorphism of ordered fields from
-$F$ onto the field $\R$ of cuts, and it is the only one.
+$F$ onto the field $\R$ of cuts, and it is the only one. Hence between any
+two complete ordered fields there is exactly one isomorphism
+(\bk{construction:cor:unique}).
 \end{essthm}
 
 \begin{essproof}[1]{Send $x$ to the rationals below it}{construction:thm:unique}
@@ -101,8 +103,8 @@ $F$ is Archimedean and $\Q$ is dense in it, since it is complete. \emph{Step
 there is a rational $q_F$. \emph{Step 3.} $\psi$ is onto: a cut $A$ is
 $\psi(\sup_F\{a_F:a\in A\})$. \emph{Steps 4--5.} Sums, then products of
 positive elements, are preserved, by density. \emph{Step 6.} Any isomorphism
-$\chi$ sends $q_F$ to $q$, so $q<\chi(x)$ if and only if $q\in\psi(x)$; two
-reals with the same rationals below them are equal, so $\chi=\psi$.
+$\chi$ sends $q_F$ to $q^*$, and $q\in\chi(x)$ if and only if $q^*<\chi(x)$,
+that is, $q_F<x$, that is, $q\in\psi(x)$; so $\chi(x)=\psi(x)$.
 \end{essproof}
 
 \esssection{Exercises}

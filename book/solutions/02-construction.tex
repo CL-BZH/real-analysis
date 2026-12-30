@@ -37,7 +37,8 @@ element of $S$, and $x\in SS$. Hence $2^*\subseteq SS$, and $SS=2^*$.
 
 % ---------------------------------------------------------------------
 \solution{construction:exr:archimedes}
-Choose a rational $b\notin A$. By the Archimedean property of $\Q$ there is
+Choose a rational $b\notin A$. By the Archimedean property of $\Q$
+(Lemma~\ref*{book-construction:lem:Q-archimedean}) there is
 $n\in\N$ with $n>b$. Every $a\in A$ satisfies $a<b$
 (Lemma~\ref*{book-construction:lem:cut}(i)), hence $a<n$, so $A\subseteq n^*$.
 Moreover $b\in n^*\setminus A$, so $A\ne n^*$. Hence $A<n^*$.
@@ -90,5 +91,7 @@ $s\ge\frac1t>0$. For every $n\ge1$, $\frac1{(2n)_F}\ge s$, that is,
 $\frac1{n_F}\ge2s$. So $2s$ is a lower bound, and $2s>s$: a contradiction.
 
 (c) By (a), $F$ fails the least upper bound property. Hence a complete
-ordered field has no element above all $n_F$, which is the Archimedean
+ordered field has no element $t$ with $t>n_F$ for all $n$. It has no element
+$u$ with $u\ge n_F$ for all $n$ either, since then $u\ge(n+1)_F>n_F$ for all
+$n$. So $\{n_F:n\in\N\}$ is not bounded above, which is the Archimedean
 property (Theorem~\ref*{book-real-numbers:thm:archimedes}).
