@@ -138,7 +138,7 @@ element: for each $s$ in this set, the second case of
 is drawn in \cref{construction:fig:cut}.
 \end{example}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=4]
   \draw[->] (0.4,0) -- (2.1,0);
@@ -157,7 +157,7 @@ real number $\sqrt2$: its square is the cut of $2$
 \label{construction:fig:cut}
 \end{figure}
 
-\needspace{8\baselineskip}
+\Needspace{8\baselineskip}
 Two facts about cuts are used again and again.
 
 \begin{lemma}[Elements and non-elements]
@@ -178,7 +178,7 @@ $a\in A$. So $b\notin A$ forces $a<b$.
 consider the rationals $a_0+kw$, $k=0,1,2,\dots$
 (\cref{construction:fig:ladder}).
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.3]
   \draw[->] (-0.5,0) -- (8,0);
@@ -200,7 +200,8 @@ rung $a$ inside and the first rung $b$ outside are $w$ apart.}
 \end{figure}
 
 \emph{Step 2: the ladder leaves $A$.} By
-\cref{construction:lem:Q-archimedean} there is $k\in\N$ with $kw>b_0-a_0$, that is $a_0+kw>b_0$. Then $a_0+kw\notin A$:
+\cref{construction:lem:Q-archimedean} there is $k\in\N$ with $kw>b_0-a_0$, that
+is $a_0+kw>b_0$. Then $a_0+kw\notin A$:
 otherwise $b_0<a_0+kw$ would give $b_0\in A$ by (C2).
 
 \emph{Step 3: the last rung in $A$.} Let $k_0$ be the least $k$ with
@@ -278,7 +279,7 @@ has a supremum, namely the union $U=\bigcup_{A\in\mathcal A}A$.
   \item (C2): if $u\in U$ and $r<u$, then $u\in A$ for some $A\in\mathcal A$,
         so $r\in A\subseteq U$ by (C2) for $A$.
   \item (C3): if $u\in U$, then $u\in A$ for some $A\in\mathcal A$; by (C3)
-        for $A$ there is $u'\in A$ with $u'>u$, and $u'\in U$. So $u$ is not
+        for $A$ there is $v\in A$ with $v>u$, and $v\in U$. So $u$ is not
         the largest element of $U$.
 \end{itemize}
 
@@ -346,8 +347,9 @@ fails when $\Q\setminus A$ has a least element $q$ (as for $A=q^*$): then
 $-q$ would be the largest element of the naive set, against (C3). Asking for
 $-r-s\notin A$ with some margin $s>0$ removes that element.
 
-\needspace{17\baselineskip}
-Concretely, for $A=1^*=\{a\in\Q:a<1\}$ the naive set is $\{r:-r\ge1\}=\{r:r\le-1\}$,
+\Needspace{17\baselineskip}
+Concretely, for $A=1^*=\{a\in\Q:a<1\}$ the naive set is
+$\{r:-r\ge1\}=\{r:r\le-1\}$,
 which has the largest element $-1$ and is not a cut; with the margin,
 $-A=\{r:-r-s\ge1\text{ for some }s>0\}=\{r:-r>1\}=\{r:r<-1\}=(-1)^*$, as it
 should be (\cref{construction:fig:negative}).
@@ -387,13 +389,13 @@ If $A,B$ are cuts, so are $A+B$, $O$ and $-A$.
 \emph{The set $A+B$.}
 \begin{itemize}
   \item (C1): $A+B$ is non-empty, because $A$ and $B$ are. Choose
-        $a'\notin A$ and $b'\notin B$. For $a\in A$ and $b\in B$, $a<a'$ and
-        $b<b'$ (\cref{construction:lem:cut}(i)), so $a+b<a'+b'$. Every element
-        of $A+B$ is thus smaller than $a'+b'$; therefore $a'+b'\notin A+B$.
+        $u\notin A$ and $v\notin B$. For $a\in A$ and $b\in B$, $a<u$ and
+        $b<v$ (\cref{construction:lem:cut}(i)), so $a+b<u+v$. Every element
+        of $A+B$ is thus smaller than $u+v$; therefore $u+v\notin A+B$.
   \item (C2): if $r<a+b$ with $a\in A$, $b\in B$, then $r-b<a$, so
         $r-b\in A$ and $r=(r-b)+b\in A+B$.
-  \item (C3): let $a\in A$ and $b\in B$. By (C3) for $A$ there is $a'\in A$
-        with $a'>a$; then $a'+b\in A+B$ is larger than $a+b$.
+  \item (C3): let $a\in A$ and $b\in B$. By (C3) for $A$ there is $a_1\in A$
+        with $a_1>a$; then $a_1+b\in A+B$ is larger than $a+b$.
 \end{itemize}
 
 \emph{The set $O$} is the cut $0^*$ of \cref{construction:ex:cuts}(i).
@@ -405,9 +407,9 @@ If $A,B$ are cuts, so are $A+B$, $O$ and $-A$.
         $-r-1=b\notin A$, so $r\in-A$ with margin $1$.
   \item (C1), not $\Q$: take $a\in A$. For any $s>0$, $-(-a)-s=a-s<a$ lies in
         $A$; so $-a\notin-A$.
-  \item (C2): let $r\in-A$ with margin $s$, and $r'<r$. Then
-        $-r'-s>-r-s$. Since $-r-s\notin A$, (C2) for $A$ gives
-        $-r'-s\notin A$; so $r'\in-A$.
+  \item (C2): let $r\in-A$ with margin $s$, and $p<r$. Then
+        $-p-s>-r-s$. Since $-r-s\notin A$, (C2) for $A$ gives
+        $-p-s\notin A$; so $p\in-A$.
   \item (C3): let $r\in-A$ with margin $s$. The larger number $r+\frac s2$ is
         in $-A$ with margin $\frac s2$, because
         $-(r+\frac s2)-\frac s2=-r-s\notin A$. \qedhere
@@ -426,8 +428,8 @@ hold in $\Q$: $a+b=b+a$, so $A+B$ and $B+A$ have the same elements; and
 $(a+b)+c=a+(b+c)$, so $(A+B)+C$ and $A+(B+C)$ have the same elements.
 
 \emph{Zero.} If $a\in A$ and $r<0$, then $a+r<a$, so $a+r\in A$; hence
-$A+O\subseteq A$. Conversely, for $a\in A$ choose $a'\in A$ with $a'>a$ (C3);
-then $a=a'+(a-a')$ with $a-a'\in O$. So $A\subseteq A+O$.
+$A+O\subseteq A$. Conversely, for $a\in A$ choose $a_1\in A$ with $a_1>a$ (C3);
+then $a=a_1+(a-a_1)$ with $a-a_1\in O$. So $A\subseteq A+O$.
 
 \emph{Negatives, $A+(-A)\subseteq O$.} Let $a\in A$ and $r\in-A$ with margin
 $s$, that is, $-r-s\notin A$. Then $a<-r-s$ (\cref{construction:lem:cut}(i)),
@@ -494,7 +496,7 @@ $r<p$, so $r\in A$ (C2). Hence $O\subseteq A$, and $O\ne A$ because
 $0\in A\setminus O$.
 
 Conversely, if $O\subsetneq A$, take $a\in A\setminus O$, so $a\ge0$; by (C3)
-some $a'>a\ge0$ lies in $A$.
+some $p>a\ge0$ lies in $A$.
 
 (ii) If $A<O$, adding $-A$ to both sides (the order statement of
 \cref{construction:thm:addition}) gives
@@ -597,10 +599,10 @@ For positive cuts $A,B,C$:
 \cref{construction:lem:signs}(i), $A$ and $B$ contain positive rationals.
 \begin{itemize}
   \item (C1): for positive $a\in A$, $b\in B$, the positive number
-        $\frac{ab}2<ab$ is in $AB$; so $AB$ is not empty. Choose $a'\notin A$
-        and $b'\notin B$. All positive $a\in A$, $b\in B$ satisfy $a<a'$ and
-        $b<b'$, so $ab<a'b'$. Every element of $AB$ is thus smaller than
-        $a'b'$, and $a'b'\notin AB$.
+        $\frac{ab}2<ab$ is in $AB$; so $AB$ is not empty. Choose $u\notin A$
+        and $v\notin B$. All positive $a\in A$, $b\in B$ satisfy $a<u$ and
+        $b<v$, so $ab<uv$. Every element of $AB$ is thus smaller than
+        $uv$, and $uv\notin AB$.
   \item (C2): if $p\in AB$, say $p<ab$, and $r<p$, then $r<ab$, so
         $r\in AB$.
   \item (C3): if $p\in AB$, say $p<ab$, then $\frac{p+ab}2$ is larger than
@@ -624,8 +626,8 @@ $(AB)C=T$.
         positive cut (by the first part of (i), applied twice) and a
         positive cut contains every rational $\le0$
         (\cref{construction:lem:signs}(i)). If $p>0$, put
-        $p'=\frac{p+abc}2$, so that $p<p'<abc$, and $q=\frac{p'}c$. Then
-        $0<q<ab$, so $q$ is a positive element of $AB$, and $p<p'=qc$;
+        $p_1=\frac{p+abc}2$, so that $p<p_1<abc$, and $q=\frac{p_1}c$. Then
+        $0<q<ab$, so $q$ is a positive element of $AB$, and $p<p_1=qc$;
         hence $p\in(AB)C$.
 \end{itemize}
 This equality holds for any three positive cuts. Applied to $B,C,A$ in this
@@ -638,12 +640,12 @@ $0<b<1$. Then $p<ab<a$, so $p\in A$ by (C2).
 
 \emph{Unit, $A\subseteq AI$.} Every rational $\le0$ is in the positive cut
 $AI$ (\cref{construction:lem:signs}(i)). Let $a\in A$ with $a>0$, and choose
-$a'\in A$ with $a'>a$ (C3). Put $b=\frac{a+a'}{2a'}$. Then $0<b<1$, because
-$a+a'<2a'$, and
+$a_1\in A$ with $a_1>a$ (C3). Put $b=\frac{a+a_1}{2a_1}$. Then $0<b<1$,
+because $a+a_1<2a_1$, and
 \[
-  a'b=\frac{a+a'}2>a .
+  a_1b=\frac{a+a_1}2>a .
 \]
-So $a<a'b$ with positive $a'\in A$, $b\in I$; that is, $a\in AI$.
+So $a<a_1b$ with positive $a_1\in A$, $b\in I$; that is, $a\in AI$.
 
 (ii) \emph{$A^{-1}$ is a positive cut.} A rational $b\notin A$ is positive,
 because $A$ contains every rational $\le0$.
@@ -652,14 +654,14 @@ because $A$ contains every rational $\le0$.
         satisfies $b<2b=\frac1p$, so $p\in A^{-1}$. For a positive $a\in A$,
         the number $p=\frac1a$ is not in $A^{-1}$: a rational
         $b<\frac1p=a$ lies in $A$ by (C2).
-  \item (C2): let $p\in A^{-1}$ and $p'<p$. If $p'\le0$, then
-        $p'\in A^{-1}$. If $0<p'<p$ and $b\notin A$ satisfies $b<\frac1p$,
-        then $b<\frac1p<\frac1{p'}$, so $p'\in A^{-1}$.
+  \item (C2): let $p\in A^{-1}$ and $r<p$. If $r\le0$, then
+        $r\in A^{-1}$. If $0<r<p$ and $b\notin A$ satisfies $b<\frac1p$,
+        then $b<\frac1p<\frac1r$, so $r\in A^{-1}$.
   \item (C3): a $p\le0$ is not the largest element, since the set has
         positive elements. Let $p\in A^{-1}$ be positive, with $b\notin A$ and
         $b<\frac1p$. Let $m=\frac12\bigl(b+\frac1p\bigr)$, so that
-        $b<m<\frac1p$, and $p'=\frac1m$. Then $\frac1{p'}=m>b$, so
-        $p'\in A^{-1}$; and $\frac1{p'}<\frac1p$, so $p'>p$.
+        $b<m<\frac1p$, and $r=\frac1m$. Then $\frac1r=m>b$, so
+        $r\in A^{-1}$; and $\frac1r<\frac1p$, so $r>p$.
 \end{itemize}
 
 \emph{$AA^{-1}\subseteq I$.} Let $a\in A$ and $p\in A^{-1}$ be positive, with
@@ -726,26 +728,27 @@ from the laws for positive cuts, because the signs multiply separately.
 Distributivity needs a comparison of the terms $B$ and $C$ (Steps~5 and~6),
 and the rule for the order follows from distributivity (Step~7).
 
-\emph{Step 1: sign notation.} Write $\eps(A)=1,0,-1$ according as
-$A>O$, $A=O$, $A<O$. For a cut $X$, $1X$ stands for $X$ and $(-1)X$ for $-X$.
+\emph{Step 1: sign notation.} Write $\sgn(A)=1,0,-1$ (the \emph{sign} of $A$)
+according as $A>O$, $A=O$, $A<O$. For a cut $X$, $1X$ stands for $X$ and $(-1)X$
+for $-X$.
 By \cref{construction:lem:signs}, for $A\ne O$,
 \[
-  A=\eps(A)\abs A,\qquad \abs{-A}=\abs A,\qquad \eps(-A)=-\eps(A).
+  A=\sgn(A)\abs A,\qquad \abs{-A}=\abs A,\qquad \sgn(-A)=-\sgn(A).
 \]
 The definition of the product reads
 \[
-  AB=\eps(A)\eps(B)\,\bigl(\abs A\abs B\bigr)\qquad(A,B\ne O),
+  AB=\sgn(A)\sgn(B)\,\bigl(\abs A\abs B\bigr)\qquad(A,B\ne O),
 \]
 with $AB=O$ if $A=O$ or $B=O$. The cut $\abs A\abs B$ is positive by
 \cref{construction:thm:multiplication}(i); therefore $\abs{AB}=\abs A\abs B$
-and $\eps(AB)=\eps(A)\eps(B)$.
+and $\sgn(AB)=\sgn(A)\sgn(B)$.
 
 \emph{Step 2: commutativity, unit, and a sign rule.} Let $A,B\ne O$. By
 \cref{construction:thm:multiplication}(i), and since $I>O$,
 \begin{align*}
-  AB&=\eps(A)\eps(B)(\abs A\abs B)=\eps(B)\eps(A)(\abs B\abs A)=BA,\\
-  AI&=\eps(A)(\abs AI)=\eps(A)\abs A=A,\\
-  (-A)B&=\eps(-A)\eps(B)(\abs A\abs B)=-\eps(A)\eps(B)(\abs A\abs B)=-(AB).
+  AB&=\sgn(A)\sgn(B)(\abs A\abs B)=\sgn(B)\sgn(A)(\abs B\abs A)=BA,\\
+  AI&=\sgn(A)(\abs AI)=\sgn(A)\abs A=A,\\
+  (-A)B&=\sgn(-A)\sgn(B)(\abs A\abs B)=-\sgn(A)\sgn(B)(\abs A\abs B)=-(AB).
 \end{align*}
 By commutativity also $A(-B)=-(AB)$. When a factor is $O$, both sides are $O$
 in all these equalities; note that $-O=O$, because $O+O=O$.
@@ -753,14 +756,14 @@ in all these equalities; note that $-O=O$, because $O+O=O$.
 \emph{Step 3: associativity.} If a factor is $O$, both sides are $O$.
 Otherwise, by Step~1,
 \begin{align*}
-  (AB)C&=\eps(A)\eps(B)\eps(C)\bigl((\abs A\abs B)\abs C\bigr),\\
-  A(BC)&=\eps(A)\eps(B)\eps(C)\bigl(\abs A(\abs B\abs C)\bigr),
+  (AB)C&=\sgn(A)\sgn(B)\sgn(C)\bigl((\abs A\abs B)\abs C\bigr),\\
+  A(BC)&=\sgn(A)\sgn(B)\sgn(C)\bigl(\abs A(\abs B\abs C)\bigr),
 \end{align*}
 and the two right-hand sides are equal by associativity for positive cuts.
 
-\emph{Step 4: inverses.} For $A\ne O$ put $A^{-1}=\eps(A)\abs A^{-1}$, with
+\emph{Step 4: inverses.} For $A\ne O$ put $A^{-1}=\sgn(A)\abs A^{-1}$, with
 $\abs A^{-1}$ given by \cref{construction:thm:multiplication}(ii).
-Then $AA^{-1}=\eps(A)^2(\abs A\abs A^{-1})=I$.
+Then $AA^{-1}=\sgn(A)^2(\abs A\abs A^{-1})=I$.
 
 \emph{Step 5: distributivity for $A>O$.} We need $A(B+C)=AB+AC$ for all
 $B,C$. If $C=O$, both sides are $AB$, and if $B=O$, both sides are $AC$; so
@@ -835,7 +838,8 @@ $<p+q$. Conversely, if $r<p+q$, then
 $r=(p-\frac\delta2)+(q-\frac\delta2)$ with $\delta=p+q-r>0$, so
 $r\in p^*+q^*$. Hence $(p+q)^*=p^*+q^*$.
 
-\emph{Negatives.} $r\in-(q^*)$ iff $-r-s\ge q$ for some rational $s>0$. This
+\emph{Negatives.} $r\in-(q^*)$ means that $-r-s\ge q$ for some rational
+$s>0$. This
 implies $r\le-q-s<-q$; conversely, if $r<-q$, then $s=-q-r>0$ satisfies
 $-r-s=q$. So $-(q^*)=(-q)^*$.
 
@@ -989,7 +993,7 @@ Now let $x$ be an element of a complete ordered field $F$. The rationals $q$
 with $q_F<x$ form a cut, and this cut is the real number that corresponds to
 $x$.
 
-\needspace{21\baselineskip}
+\Needspace{21\baselineskip}
 \begin{theorem}[Uniqueness of $\R$]
 \label{construction:thm:unique}
 Let $F$ be a complete ordered field. The map
@@ -1033,8 +1037,8 @@ between two elements of $F$ there is some $q_F$.
         $(-k)_F<x$ and $-k\in\psi(x)$.
   \item (C2): if $q_F<x$ and $r<q$, then $r_F<q_F<x$, because $q\mapsto q_F$
         preserves the order.
-  \item (C3): if $q_F<x$, density gives a rational $q'$ with $q_F<q'_F<x$; so
-        $q'\in\psi(x)$ and $q'>q$.
+  \item (C3): if $q_F<x$, density gives a rational $r$ with $q_F<r_F<x$; so
+        $r\in\psi(x)$ and $r>q$.
 \end{itemize}
 
 \emph{Step 2: $\psi$ preserves order, hence is injective.} Let $x<y$ in $F$.
@@ -1079,8 +1083,8 @@ so, by Step~2, $\psi(x)>O$ when $x>0$.
         then $r_F=\frac{p_F}{q_F}<y$, so $r\in\psi(y)$.
 
         We have $p=qr$, and the product of cuts asks for a strict
-        inequality. By (C3) for $\psi(x)$, some $q'\in\psi(x)$ has $q'>q$.
-        Then $p=qr<q'r$ with positive $q'\in\psi(x)$ and $r\in\psi(y)$; so
+        inequality. By (C3) for $\psi(x)$, some $s\in\psi(x)$ has $s>q$.
+        Then $p=qr<sr$ with positive $s\in\psi(x)$ and $r\in\psi(y)$; so
         $p\in\psi(x)\psi(y)$.
 \end{itemize}
 
@@ -1247,7 +1251,7 @@ sets of real numbers through $q\mapsto q^*$.
 (a) Deduce from \cref{construction:thm:unique} that the only order-preserving
 field isomorphism $\R\to\R$ is the identity. (b) Show that every field
 isomorphism $\phi\colon\R\to\R$ preserves order, so is the identity.
-\hint{for (b), $x>0$ iff $x=y^2$ for some $y\ne0$.}
+\hint{for (b), $x>0$ if and only if $x=y^2$ for some $y\ne0$.}
 \end{exercise}
 
 \begin{exercise}[A non-Archimedean field cannot be complete]

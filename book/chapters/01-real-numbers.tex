@@ -60,7 +60,8 @@ denominator, and show that $m$ and $n$ would both be even; then the fraction
 could be reduced.
 
 \emph{Step 1: setting up a contradiction.} Suppose $q^2=2$ with $q\in\Q$.
-Then $q\ne0$; since $(-q)^2=q^2$, we may assume $q>0$, and write $q=\frac mn$ with
+Then $q\ne0$; since $(-q)^2=q^2$, we may assume $q>0$, and write $q=\frac mn$
+with
 $m,n\in\N$. Among all such representations of $q$, choose one with $n$ as
 small as possible.
 
@@ -99,7 +100,7 @@ a representation of $q$ with denominator $l$, and $l<l+l=n$. This
 contradicts the choice of $n$ in Step~1. So no such $q$ exists.
 \end{proof}
 
-\needspace{17\baselineskip}
+\Needspace{17\baselineskip}
 \begin{intuition}
 The square of a rational number is never $2$; but rationals can have
 squares as close to $2$ as we like ($1.4^2=1.96$, $1.41^2=1.9881$,
@@ -230,15 +231,15 @@ In a field, for all $x,y,a,b,c,d$:
 \end{proposition}
 
 \begin{proof}
-(i) If $0'$ is another neutral element for $+$, then $0'=0'+0=0$ (first
-using (F3) for $0$, then for $0'$, and (F2)). If $x+y=0$ and $x+y'=0$, then
+(i) If $u$ is another neutral element for $+$, then $u=u+0=0$ (first
+using (F3) for $0$, then for $u$, and (F2)). If $x+y=0$ and $x+z=0$, then
 \[
-  y=y+0=y+(x+y')=(y+x)+y'=0+y'=y'.
+  y=y+0=y+(x+z)=(y+x)+z=0+z=z.
 \]
-For the multiplication: if $1'$ is another neutral element, then
-$1'=1'\cdot1=1$; and if $xy=1$ and $xy'=1$, then
+For the multiplication: if $u$ is another neutral element, then
+$u=u\cdot1=1$; and if $xy=1$ and $xz=1$, then
 \[
-  y=y\cdot1=y(xy')=(yx)y'=1\cdot y'=y'.
+  y=y\cdot1=y(xz)=(yx)z=1\cdot z=z.
 \]
 
 (ii) By (F2), (F3) and (F5), $0\cdot x=(0+0)\cdot x=0\cdot x+0\cdot x$. Adding
@@ -811,7 +812,8 @@ $-3<1$ but $(-3)^2=9>1^2$.
 
 \begin{definition}[Absolute value]
 \label{real-numbers:def:abs}
-In an ordered field, the \emph{absolute value} of $x$ is $\abs x=x$ if $x\ge0$ and $\abs x=-x$ if $x<0$. The
+In an ordered field, the \emph{absolute value} of $x$ is $\abs x=x$ if $x\ge0$
+and $\abs x=-x$ if $x<0$. The
 \emph{distance} between $x$ and $y$ is $\abs{x-y}$.
 \end{definition}
 
@@ -883,7 +885,7 @@ For example, for $x=3$ and $y=-5$: $\abs{x+y}=\abs{-2}=2\le3+5=8$, and
 $\bigl|\abs x-\abs y\bigr|=\abs{3-5}=2\le\abs{3-(-5)}=8$. For numbers of the
 same sign the first inequality is an equality: $\abs{3+5}=3+5$.
 
-\needspace{18\baselineskip}
+\Needspace{18\baselineskip}
 \begin{intuition}
 In terms of distances, $\abs{x-z}\le\abs{x-y}+\abs{y-z}$ (apply the first
 inequality to $x-z=(x-y)+(y-z)$): going from $x$ to
@@ -954,7 +956,7 @@ The case $a=b$ is allowed: $[a,a]=\{a\}$ is one point, and $(a,a)$,
 $[a,a)$, $(a,a]$ are empty. The symbols $\infty$ and $-\infty$ are not
 elements of the field; here they only say that there is no bound on that side.
 
-\needspace{5\baselineskip}
+\Needspace{5\baselineskip}
 \begin{definition}[Open interval of centre $x$]
 \label{real-numbers:def:ball}
 For $x$ in an ordered field and $r>0$, the \emph{open interval of centre $x$
@@ -979,9 +981,9 @@ is an upper bound of $A$ that belongs to $A$; a \emph{minimum} is a lower
 bound in $A$.
 \end{definition}
 
-A set has at most one maximum: if $m$ and $m'$ are both maxima, then
-$m\le m'$ (as $m\in A$ and $m'$ is an upper bound) and $m'\le m$, so
-$m=m'$. With the inequalities reversed, a set has at most one minimum.
+A set has at most one maximum: if $m_1$ and $m_2$ are both maxima, then
+$m_1\le m_2$ (as $m_1\in A$ and $m_2$ is an upper bound) and $m_2\le m_1$, so
+$m_1=m_2$. With the inequalities reversed, a set has at most one minimum.
 
 The interval $(0,1)$ is bounded above but has no maximum: for every
 $a\in(0,1)$, the number $\frac{a+1}2$ is in $(0,1)$ and larger than $a$. It
@@ -991,13 +993,14 @@ $u>0$) is a point of $(0,1)$ larger than $u$.
 
 \begin{lemma}[A least upper bound is unique]
 \label{real-numbers:lem:sup-unique}
-If $s$ and $s'$ are both upper bounds of $A$, and both are $\le$ every upper
-bound of $A$, then $s=s'$.
+If $s$ and $t$ are both upper bounds of $A$, and both are $\le$ every upper
+bound of $A$, then $s=t$.
 \end{lemma}
 
 \begin{proof}
-$s\le s'$ because $s'$ is an upper bound and $s$ is below every upper bound;
-$s'\le s$ for the same reason. By trichotomy, $s=s'$.
+$s\le t$, because $t$ is an upper bound and $s$ is $\le$ every upper bound;
+and $t\le s$, because $s$ is an upper bound and $t$ is $\le$ every upper bound.
+By trichotomy, $s=t$.
 \end{proof}
 
 \begin{definition}[Supremum and infimum]
@@ -1011,7 +1014,7 @@ proof of the same lemma, with all inequalities reversed, there is at most
 one.
 \end{definition}
 
-\needspace{14\baselineskip}
+\Needspace{14\baselineskip}
 \Cref{real-numbers:fig:sup} shows the supremum of an interval $[a,b)$.
 
 \begin{figure}[H]
@@ -1040,7 +1043,8 @@ $\sup A\notin A$: $A$ has no maximum.}
 
 When $A$ has a maximum $m$, then $\sup A=m$: $m$ is an upper bound, and any
 upper bound $u$ satisfies $u\ge m$ because $m\in A$. So
-$\sup\,[0,1]=\max\,[0,1]=1$, whereas $\sup\,[0,1)=1$ is not a maximum. The supremum is the
+$\sup\,[0,1]=\max\,[0,1]=1$, whereas $\sup\,[0,1)=1$ is not a maximum. The
+supremum is the
 right generalisation of the maximum to sets that have none.
 
 \begin{definition}[Complete ordered field]
@@ -1066,9 +1070,10 @@ Completeness does not give a set a maximum: $[0,1)$ has none. It gives the
 set of its upper bounds a minimum: the upper bounds of $[0,1)$ form
 $[1,\infty)$, whose least element $1$ is $\sup\,[0,1)$
 (\cref{real-numbers:fig:sup}). In general, for a non-empty set
-$A\subseteq\R$ that is bounded above, the set $B$ of all upper bounds of $A$ is a half-line
-$[s,\infty)$, and $s=\sup A=\min B$. In $\Q$ the half-line can miss its end
-point, as the next example shows.
+$A\subseteq\R$ that is bounded above, the set $B$ of all upper bounds of $A$ is
+a half-line
+$[s,\infty)$, and $s=\sup A=\min B$. In $\Q$ the half-line can miss its
+endpoint, as the next example shows.
 \end{keyidea}
 
 \begin{example}[$\Q$ is not complete]
@@ -1137,7 +1142,7 @@ For example, for $A=(1,3]$ we have $-A=[-3,-1)$, $\sup(-A)=-1$ and
 $\inf A=1$.
 
 % this paragraph, the proposition and its figure stay on one page
-\needspace{16\baselineskip}
+\Needspace{16\baselineskip}
 The definition of the supremum is hard to use directly. The following
 characterisation is the form in which the supremum enters almost every proof
 (\cref{real-numbers:fig:approx}).
@@ -1214,7 +1219,8 @@ $\frac1n\le1$ gives $1-\frac1n\ge0$ for every $n\in\N$.
 \end{example}
 
 \begin{keyidea}
-To prove that $s=\sup A$, for a non-empty set $A$: first check that $s$ is an upper bound, then, for
+To prove that $s=\sup A$, for a non-empty set $A$: first check that $s$ is an
+upper bound, then, for
 an arbitrary $\eps>0$, exhibit an element of $A$ larger than $s-\eps$.
 
 To prove only an inequality $\sup A\le M$, no $\eps$ is needed: when
@@ -1299,7 +1305,7 @@ end exceed any given length. The axiom of completeness rules out
 $\eps<\frac1n$ for every $n$.
 \end{intuition}
 
-\needspace{6\baselineskip}
+\Needspace{6\baselineskip}
 \begin{proposition}[Integer part]
 \label{real-numbers:prop:floor}
 For every $x\in\R$ there is exactly one integer $m$ with $m\le x<m+1$. It is
@@ -1315,9 +1321,9 @@ $-n<x$, so $-n\in E$ and $E$ is non-empty. It is bounded above by $x$.
 Therefore, by \cref{sets:thm:well-ordering}, $E$ has a greatest element $m$.
 Then $m\le x$, and $m+1\notin E$, that is, $m+1>x$.
 
-\emph{Step 2: uniqueness.} Let $m$ and $m'$ be integers with $m\le x<m+1$ and
-$m'\le x<m'+1$. Then $m<m'+1$ and $m'<m+1$, so $-1<m-m'<1$. The integer
-$m-m'$ is neither $\ge1$ nor $\le-1$; hence it is $0$, and $m=m'$.
+\emph{Step 2: uniqueness.} Let $m$ and $k$ be integers with $m\le x<m+1$ and
+$k\le x<k+1$. Then $m<k+1$ and $k<m+1$, so $-1<m-k<1$. The integer
+$m-k$ is neither $\ge1$ nor $\le-1$; hence it is $0$, and $m=k$.
 
 \emph{Step 3: rounding up.} Let $p$ be an integer. Multiplying
 $p-1<x\le p$ by $-1$ gives the equivalent condition $-p\le-x<-p+1$. This says
@@ -1336,7 +1342,7 @@ irrational number.
 \end{theorem}
 
 \begin{proof}
-\needspace{11\baselineskip}
+\Needspace{11\baselineskip}
 \emph{Step 1: choosing a fine grid.} By \cref{real-numbers:thm:archimedes}
 there is $n\in\N$ with $\frac1n<b-a$. The rationals $\frac mn$, $m\in\Z$,
 form a grid of step $\frac1n$, smaller than the length of $(a,b)$
@@ -1386,8 +1392,8 @@ Steps~1--3 applied to $\frac a{\sqrt2}<\frac b{\sqrt2}$ give $q\in\Q$ with
 \]
 
 We may take $q\ne0$. For if $q=0$, then $\frac a{\sqrt2}<0<\frac b{\sqrt2}$;
-Steps~1--3 applied to $0<\frac b{\sqrt2}$ give a rational $q'$ with
-$0<q'<\frac b{\sqrt2}$; then also $\frac a{\sqrt2}<q'$, and we use $q'$
+Steps~1--3 applied to $0<\frac b{\sqrt2}$ give a rational $q_1$ with
+$0<q_1<\frac b{\sqrt2}$; then also $\frac a{\sqrt2}<q_1$, and we use $q_1$
 instead of $q$.
 
 Multiplying by $\sqrt2>0$ gives $a<q\sqrt2<b$. The number $q\sqrt2$ is
@@ -1444,7 +1450,7 @@ have $t\ge1$, and by induction $t^n\ge t$: for $n=1$ this is an equality, and
 if $t^n\ge t$, then $t^{n+1}=t^n\cdot t\ge t\cdot t\ge t$. So
 $t^n\ge t\ge1+a>a$, and $t\notin A$.
 
-\needspace{17\baselineskip}
+\Needspace{17\baselineskip}
 Therefore, by completeness, $x=\sup A$ exists; and $x\ge\frac a{1+a}>0$,
 because $\frac a{1+a}\in A$. Steps~4 and~5 exclude $x^n<a$ and $x^n>a$
 (\cref{real-numbers:fig:roots}).
@@ -1641,7 +1647,7 @@ $b_n-a_n\ge y-x>0$ for all $n$, so $\inf_n(b_n-a_n)\ge y-x>0$. Therefore,
 if $\inf_n(b_n-a_n)=0$, the intersection contains one point only.
 \end{proof}
 
-\needspace{14\baselineskip}
+\Needspace{14\baselineskip}
 \Cref{real-numbers:fig:nested} shows five nested closed intervals.
 
 \begin{figure}[H]
@@ -1661,7 +1667,7 @@ decrease, and the supremum of the left ends lies in every interval.}
 \label{real-numbers:fig:nested}
 \end{figure}
 
-\needspace{13\baselineskip}
+\Needspace{13\baselineskip}
 For open intervals the intersection can be empty, as
 \cref{real-numbers:fig:nested-open} shows.
 
@@ -1792,9 +1798,9 @@ $B\subseteq\{1,\dots,n+1\}$. If $n+1\notin B$, then
 $B\subseteq\{1,\dots,n\}$ (no natural number lies strictly between $n$
 and $n+1$, \cref{real-numbers:lem:naturals}(iv)), so $B$ is finite.
 
-If $n+1\in B$, the set $B'=B\setminus\{n+1\}\subseteq\{1,\dots,n\}$ is
-finite. If $B'=\emptyset$, then $B=\{n+1\}$ is in bijection with $\{1\}$. If
-$\varphi\colon B'\to\{1,\dots,k\}$ is a bijection, extending it by
+If $n+1\in B$, the set $C=B\setminus\{n+1\}\subseteq\{1,\dots,n\}$ is
+finite. If $C=\emptyset$, then $B=\{n+1\}$ is in bijection with $\{1\}$. If
+$\varphi\colon C\to\{1,\dots,k\}$ is a bijection, extending it by
 $n+1\mapsto k+1$ gives a bijection $B\to\{1,\dots,k+1\}$. So $B$ is finite.
 
 \emph{Step 2: general case.} If
@@ -1875,7 +1881,7 @@ For example, let $A=\N$, $a_n=n$, and let $B=\{k^2:k\in\N\}$ be the set of
 the squares. Then $n_1=1$, $n_2=4$, $n_3=9$, and in general $n_k=k^2$: the
 squares are listed in increasing order.
 
-\needspace{20\baselineskip}
+\Needspace{20\baselineskip}
 \begin{theorem}[$\Q$ is countable]
 \label{real-numbers:thm:Q-countable}
 $\N\times\N$, $\Z$ and $\Q$ are countable.
@@ -1955,7 +1961,7 @@ because $\N\subseteq\Q$ and $\N$ is not finite,
 \cref{real-numbers:lem:finite}.)
 \end{proof}
 
-\needspace{6\baselineskip}
+\Needspace{6\baselineskip}
 \begin{theorem}[$\R$ is uncountable]
 \label{real-numbers:thm:R-uncountable}
 No sequence $x_1,x_2,x_3,\dots$ of real numbers contains every point of
@@ -1967,7 +1973,7 @@ Given any sequence, we construct a point of $[0,1]$ that is not in it, as the
 common point of nested intervals; the $n$-th interval is chosen so as to
 avoid $x_n$.
 
-\needspace{17\baselineskip}
+\Needspace{17\baselineskip}
 \emph{Step 1: a nested sequence avoiding the $x_n$.} Divide $[0,1]$ into
 the three closed thirds $[0,\frac13]$, $[\frac13,\frac23]$, $[\frac23,1]$.
 At least one of them does not contain $x_1$ (a point lies in at most two
@@ -2181,7 +2187,8 @@ some $n$.
 \label{real-numbers:exr:archimedean-field}
 In the field $\R(t)$ of rational functions $p(t)/q(t)$ with real coefficients,
 declare $\frac pq>0$ when the leading coefficients of $p$ and $q$ have the
-same sign, and $f<g$ when $g-f>0$. Admitting that this makes $\R(t)$ an ordered field, show that
+same sign, and $f<g$ when $g-f>0$. Admitting that this makes $\R(t)$ an ordered
+field, show that
 the element $t$ is larger than every natural number. Deduce that $\R(t)$ is
 not complete.
 \end{exercise}

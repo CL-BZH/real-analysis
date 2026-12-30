@@ -43,8 +43,8 @@ form new ones:
   \item the implication ``if $P$ then $Q$'' ($P\Rightarrow Q$), false only
         when $P$ is true and $Q$ is false;
   \item the equivalence ``$P$ if and only if $Q$'' ($P\Leftrightarrow Q$),
-        shortened to ``$P$ iff $Q$'', which means that both implications
-        $P\Rightarrow Q$ and $Q\Rightarrow P$ hold.
+        true when both implications $P\Rightarrow Q$ and $Q\Rightarrow P$
+        hold.
 \end{itemize}
 
 The \emph{converse} of $P\Rightarrow Q$ is $Q\Rightarrow P$; its
@@ -222,9 +222,9 @@ Let $(A_i)_{i\in I}$ be a family of subsets of a set $X$. Then
 \end{proposition}
 
 \begin{proof}
-\emph{First law.} Let $x\in X$. Then $x$ is not in the union iff there is no
-$i$ with $x\in A_i$, iff $x\notin A_i$ for every $i$, iff $x\in A_i^c$ for
-every $i$.
+\emph{First law.} Let $x\in X$. Then $x$ is not in the union if and only if
+there is no $i$ with $x\in A_i$, that is, if and only if $x\notin A_i$ for
+every $i$; and this means $x\in A_i^c$ for every $i$.
 
 \emph{Second law.} The first law, applied to the sets $A_i^c$, gives
 \[
@@ -247,7 +247,7 @@ $X=\{1,2,3,4,5\}$ let $A_1=\{1,2\}$ and $A_2=\{2,3\}$. Then
 The \emph{product} $A\times B$ is the set of ordered pairs $(a,b)$ with
 $a\in A$, $b\in B$: for example,
 $\{1,2\}\times\{0,1\}=\{(1,0),(1,1),(2,0),(2,1)\}$. Two ordered pairs
-$(a,b)$ and $(a',b')$ are equal when $a=a'$ and $b=b'$; so
+$(a,b)$ and $(c,d)$ are equal when $a=c$ and $b=d$; so
 $(1,2)\ne(2,1)$, whereas $\{1,2\}=\{2,1\}$. (For real numbers $a\le b$, the
 notation $(a,b)$ also stands for an interval; the context tells which one is
 meant.)
@@ -303,13 +303,14 @@ proved, with cases of equality, in \cref{sets:prop:images} below.
 
 \begin{definition}[Injective, surjective, bijective]
 \label{sets:def:bijective}
-$f\colon A\to B$ is \emph{injective} if $f(a)=f(a')$ implies $a=a'$;
+$f\colon A\to B$ is \emph{injective} if, for $a_1,a_2\in A$, $f(a_1)=f(a_2)$
+implies $a_1=a_2$;
 \emph{surjective} (onto) if $f(A)=B$; \emph{bijective} if it is both. The
 \emph{composition} of $f\colon A\to B$ and $g\colon B\to C$ is
 $g\circ f\colon A\to C$, $(g\circ f)(a)=g(f(a))$.
 \end{definition}
 
-\needspace{18\baselineskip}
+\Needspace{18\baselineskip}
 In terms of the equation $f(a)=b$, for a given $b\in B$: $f$ is injective
 when the equation has at most one solution $a$ for every $b$, surjective
 when it has at least one, and bijective when it has exactly one
@@ -393,15 +394,15 @@ image is $f(a)$, and $a$ is such an element; therefore $g(f(a))=a$, and
 $g\circ f=\id_A$.
 
 \emph{($\Leftarrow$)} Let $g$ be as in the statement. Injective: if
-$f(a)=f(a')$, then $a=g(f(a))=g(f(a'))=a'$. Surjective: every $b\in B$ is
-$b=f(g(b))$, the image of the element $g(b)$.
+$f(a_1)=f(a_2)$, then $a_1=g(f(a_1))=g(f(a_2))=a_2$. Surjective: every
+$b\in B$ is $b=f(g(b))$, the image of the element $g(b)$.
 
-\emph{Uniqueness.} Let $g'$ be another map with $g'\circ f=\id_A$ and
-$f\circ g'=\id_B$. Let $b\in B$. As $b=f(g(b))$,
+\emph{Uniqueness.} Let $h\colon B\to A$ be another map with
+$h\circ f=\id_A$ and $f\circ h=\id_B$. Let $b\in B$. As $b=f(g(b))$,
 \[
-  g'(b)=g'\bigl(f(g(b))\bigr)=(g'\circ f)(g(b))=g(b).
+  h(b)=h\bigl(f(g(b))\bigr)=(h\circ f)(g(b))=g(b).
 \]
-This holds for every $b\in B$; hence $g'=g$.
+This holds for every $b\in B$; hence $h=g$.
 \end{proof}
 
 Both conditions $g\circ f=\id_A$ and $f\circ g=\id_B$ are needed, as two
@@ -432,8 +433,8 @@ $(g\circ f)^{-1}=f^{-1}\circ g^{-1}$ (the order is reversed).
 \end{proposition}
 
 \begin{proof}
-\emph{Injective.} If $g(f(a))=g(f(a'))$, then $f(a)=f(a')$ because $g$ is
-injective, and $a=a'$ because $f$ is injective.
+\emph{Injective.} If $g(f(a_1))=g(f(a_2))$, then $f(a_1)=f(a_2)$
+because $g$ is injective, and $a_1=a_2$ because $f$ is injective.
 
 \emph{Surjective.} Let $c\in C$. As $g$ is surjective, there is $b\in B$ with
 $g(b)=c$; as $f$ is surjective, there is $a\in A$ with $f(a)=b$. Then
@@ -506,8 +507,8 @@ $f(a)\in F$, $a\in f^{-1}(F)$; therefore $b=f(a)\in f(f^{-1}(F))$.
   a\in f^{-1}(B\setminus F)\iff f(a)\notin F\iff a\notin f^{-1}(F).
 \end{gather*}
 
-(iii) \emph{Union.} $b\in f\bigl(\bigcup_iE_i\bigr)$ iff $b=f(a)$ with
-$a\in E_i$ for some $i$, iff $b\in f(E_i)$ for some $i$.
+(iii) \emph{Union.} $b\in f\bigl(\bigcup_iE_i\bigr)$ means that $b=f(a)$ with
+$a\in E_i$ for some $i$, that is, $b\in f(E_i)$ for some $i$.
 
 \emph{Intersection.} If $b\in f\bigl(\bigcap_iE_i\bigr)$, then $b=f(a)$ with
 $a$ in every $E_i$, so $b$ is in every $f(E_i)$.
@@ -639,15 +640,15 @@ with a real lower bound $l$. By the Archimedean property there is $j\in\N$
 with $j>-l$; so the integer $k=-j$ satisfies $k<l$ and is a lower bound of
 $E$.
 
-Let $E'=\{m-k+1: m\in E\}$. For $m\in E$, $m-k\in\Z$ and $m-k\ge0$, so
+Let $D=\{m-k+1: m\in E\}$. For $m\in E$, $m-k\in\Z$ and $m-k\ge0$, so
 $m-k$ is $0$ or in $\N$, and $m-k+1\in\N$ either way
-(\cref{real-numbers:lem:naturals}). So $E'$ is a non-empty subset of $\N$.
+(\cref{real-numbers:lem:naturals}). So $D$ is a non-empty subset of $\N$.
 By Step~1 it has a least element, which is $m_0-k+1$ for some $m_0\in E$.
 For every $m\in E$, $m_0-k+1\le m-k+1$, that is, $m_0\le m$; hence $m_0$ is
 the least element of $E$.
 
 For example, let $E=\{-2,0,5\}$ and $l=-2.5$. One can take $j=3$ and $k=-3$;
-then $E'=\{2,4,9\}$, whose least element $2=m_0+4$ gives $m_0=-2$.
+then $D=\{2,4,9\}$, whose least element $2=m_0+4$ gives $m_0=-2$.
 
 \emph{Step 3: subsets of $\Z$ bounded above.} Let $E\subseteq\Z$ be
 non-empty and $m\le u$ for every $m\in E$. Then $\{-m:m\in E\}$ is a

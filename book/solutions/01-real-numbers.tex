@@ -4,7 +4,8 @@
 % ---------------------------------------------------------------------
 \solution{real-numbers:exr:field-rules}
 (a) Since $(-x)+x=x+(-x)=0$, the element $x$ is an additive inverse of $-x$.
-By uniqueness of inverses (Proposition~\ref*{book-real-numbers:prop:algebra}(i)),
+By uniqueness of inverses
+(Proposition~\ref*{book-real-numbers:prop:algebra}(i)),
 $-(-x)=x$.
 
 (b) Since $x^{-1}x=1$, $x$ is a multiplicative inverse of $x^{-1}$, so
@@ -64,16 +65,16 @@ square of a natural number. So $k^2<n<(k+1)^2$, hence $k<\sqrt n<k+1$.
 
 \emph{Step 2: the new fraction.} Put
 \[
-  q'=p-kq,\qquad p'=nq-kp .
+  u=nq-kp,\qquad v=p-kq .
 \]
-These are integers. Since $p=q\sqrt n$, $q'=q(\sqrt n-k)$, and
-$0<\sqrt n-k<1$ gives $0<q'<q$. Moreover
+These are integers. Since $p=q\sqrt n$, $v=q(\sqrt n-k)$, and
+$0<\sqrt n-k<1$ gives $0<v<q$. Moreover
 \[
-  \frac{p'}{q'}=\frac{nq-kq\sqrt n}{q\sqrt n-kq}
+  \frac uv=\frac{nq-kq\sqrt n}{q\sqrt n-kq}
   =\frac{q\sqrt n(\sqrt n-k)}{q(\sqrt n-k)}=\sqrt n,
 \]
-so $p'=q'\sqrt n>0$. Thus $\sqrt n=\frac{p'}{q'}$ with $p',q'\in\N$ and
-$q'<q$: a contradiction with the minimality of $q$.
+so $u=v\sqrt n>0$. Thus $\sqrt n=\frac uv$ with $u,v\in\N$ and
+$v<q$: a contradiction with the minimality of $q$.
 
 % ---------------------------------------------------------------------
 \solution{real-numbers:exr:sups}
@@ -153,7 +154,8 @@ $ab\le\alpha b\le\alpha\beta$.
 \emph{Approximation.} Let $\eps>0$; we look for elements $a\in A$ and $b\in B$
 with $ab>\alpha\beta-\eps$. Let
 $\delta=\min\bigl(\alpha,\beta,\frac\eps{\alpha+\beta}\bigr)>0$.
-Choose $a\in A$ with $a>\alpha-\delta\ge0$ and $b\in B$ with $b>\beta-\delta\ge0$.
+Choose $a\in A$ with $a>\alpha-\delta\ge0$ and $b\in B$ with
+$b>\beta-\delta\ge0$.
 Then
 \[
   ab>(\alpha-\delta)(\beta-\delta)=\alpha\beta-\delta(\alpha+\beta)+\delta^2
@@ -183,7 +185,8 @@ By the uniqueness of inverses, $(\frac1a)^r=a^{-r}$.
 % ---------------------------------------------------------------------
 \solution{real-numbers:exr:bernoulli}
 Let $0<q<1$ and write $\frac1q=1+h$ with $h=\frac1q-1>0$.
-By Lemma~\ref*{book-real-numbers:lem:bernoulli}, $\frac1{q^n}=(1+h)^n\ge1+nh>nh$. By the Archimedean property
+By Lemma~\ref*{book-real-numbers:lem:bernoulli},
+$\frac1{q^n}=(1+h)^n\ge1+nh>nh$. By the Archimedean property
 choose $n>\frac1{\eps h}$; then $\frac1{q^n}>\frac1\eps$, that is $q^n<\eps$.
 For example, with $q=0.9$, $h=\frac19$ and $\eps=0.01$, $n=901$ suffices
 (Bernoulli is far from sharp: $0.9^{44}\approx0.0097$ already).
@@ -209,10 +212,11 @@ Otherwise discard the empty ones. For each non-empty
 $A_k$ choose a surjection $f_k\colon\N\to A_k$ (a listing, with repetitions if
 $A_k$ is finite). Then $(k,j)\mapsto f_k(j)$ maps $\N\times\N$ (or the
 countable subset of pairs with $A_k\ne\emptyset$) onto $\bigcup_kA_k$. The
-image of a countable set is countable (Lemma~\ref*{book-real-numbers:lem:countable}),
+image of a countable set is countable
+(Lemma~\ref*{book-real-numbers:lem:countable}),
 so the union is countable. (Choosing infinitely many $f_k$ at once uses the
-axiom of countable choice, which the book accepts; see the end of
-Appendix~\ref*{book-ch:sets}.)
+axiom of countable choice, which the book accepts: \emph{Infinitely many
+choices}, p.~\pageref*{book-sets:par:choice} of the book.)
 
 (b) \emph{Step 1: if $S$ and $T$ are countable, so is $S\times T$.} Let
 $g\colon S\to\N$ and $h\colon T\to\N$ be injections (listings of $S$ and $T$
@@ -258,22 +262,28 @@ number is not algebraic.
 
 % ---------------------------------------------------------------------
 \solution{real-numbers:exr:subset-countable}
-\emph{Injections.} If $A$ is countable, a listing (finite or infinite) gives an injection $A\to\N$.
-Conversely, an injection $g\colon A\to\N$ is a bijection of $A$ onto $g(A)\subseteq\N$, which is countable
-(Lemma~\ref*{book-real-numbers:lem:countable}); composing with a listing of $g(A)$ lists $A$.
+\emph{Injections.} If $A$ is countable, a listing (finite or infinite) gives an
+injection $A\to\N$.
+Conversely, an injection $g\colon A\to\N$ is a bijection of $A$ onto
+$g(A)\subseteq\N$, which is countable
+(Lemma~\ref*{book-real-numbers:lem:countable}); composing with a listing of
+$g(A)$ lists $A$.
 
-\emph{Surjections.} Let $A\ne\emptyset$. If $A$ is countably infinite, a listing is a bijection, hence a
-surjection, $\N\to A$; if $A=\{a_1,\dots,a_N\}$, send $n\mapsto a_n$ for $n\le N$ and $n\mapsto a_N$ for $n>N$.
+\emph{Surjections.} Let $A\ne\emptyset$. If $A$ is countably infinite, a listing
+is a bijection, hence a
+surjection, $\N\to A$; if $A=\{a_1,\dots,a_N\}$, send $n\mapsto a_n$ for $n\le
+N$ and $n\mapsto a_N$ for $n>N$.
 
-Conversely, if $f\colon\N\to A$ is onto, $A=f(\N)$ is the image of a countable set, hence countable
+Conversely, if $f\colon\N\to A$ is onto, $A=f(\N)$ is the image of a countable
+set, hence countable
 (Lemma~\ref*{book-real-numbers:lem:countable}).
 
 % ---------------------------------------------------------------------
 \solution{real-numbers:exr:interval-card}
 (a) Let $h(x)=\frac1{1-x}-\frac1x=\frac{2x-1}{x(1-x)}$ on $(0,1)$.
 
-\emph{Injective.} If $0<x<x'<1$, then $\frac1{1-x}<\frac1{1-x'}$ and
-$-\frac1x<-\frac1{x'}$, so $h(x)<h(x')$.
+\emph{Injective.} If $0<x<z<1$, then $\frac1{1-x}<\frac1{1-z}$ and
+$-\frac1x<-\frac1z$, so $h(x)<h(z)$.
 
 \emph{Surjective.} Let $y\in\R$. If $y=0$, $h(\frac12)=0$. If $y\ne0$, the
 equation $h(x)=y$ is $yx^2+(2-y)x-1=0$; take
@@ -284,19 +294,23 @@ It solves the quadratic (the discriminant is $(2-y)^2+4y=y^2+4$). We check
 that it lies in $(0,1)$, where the equation is equivalent to $h(x)=y$.
 
 For $y>0$: the numerator is positive, since $y^2+4>(y-2)^2$ (as $4y>0$), so
-$x>0$. And $x<1$ iff $y-2+\sqrt{y^2+4}<2y$ iff $\sqrt{y^2+4}<y+2$ iff
-$y^2+4<y^2+4y+4$, which is true.
+$x>0$. And $x<1$ means $y-2+\sqrt{y^2+4}<2y$, that is, $\sqrt{y^2+4}<y+2$. Both
+sides
+are positive, so this is equivalent to $y^2+4<y^2+4y+4$, which is true.
 
 For $y<0$: the numerator is negative, since $y^2+4<(2-y)^2$ (as $4y<0$); the
-denominator is negative too, so $x>0$. And $x<1$ iff (multiplying by $2y<0$
-reverses the inequality) $y-2+\sqrt{y^2+4}>2y$, iff $\sqrt{y^2+4}>y+2$. This
-holds if $y+2\le0$, and otherwise because $y^2+4>y^2+4y+4$.
+denominator is negative too, so $x>0$. And $x<1$ means $y-2+\sqrt{y^2+4}>2y$
+(multiplying by $2y<0$ reverses the inequality), that is,
+$\sqrt{y^2+4}>y+2$. This holds if $y+2\le0$, and otherwise because
+$y^2+4>y^2+4y+4$.
 
 For example, $y=\frac32$ gives $x=\frac{-\frac12+\frac52}3=\frac23$, and
 indeed $h(\frac23)=3-\frac32=\frac32$.
 
-(b) Define $f\colon[0,1)\to(0,1)$ by $f(0)=\frac12$, $f(\frac1n)=\frac1{n+1}$ for
-$n\ge2$, and $f(x)=x$ for all other $x$. On the set $\{0,\frac12,\frac13,\dots\}$
+(b) Define $f\colon[0,1)\to(0,1)$ by $f(0)=\frac12$, $f(\frac1n)=\frac1{n+1}$
+for
+$n\ge2$, and $f(x)=x$ for all other $x$. On the set
+$\{0,\frac12,\frac13,\dots\}$
 it is the bijection onto $\{\frac12,\frac13,\dots\}$ that shifts each point one
 step along the list; on the remaining points it is the identity. So $f$ is a
 bijection.
