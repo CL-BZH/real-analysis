@@ -6,11 +6,19 @@
 In each part let $\eps>0$ (or $M\in\R$ in (d)); the Archimedean property
 provides the $N$ chosen.
 
-(a) \emph{Scratch work.} $\abs{\frac{3n^2+1}{n^2+5}-3}=\frac{14}{n^2+5}<\frac{14}n$.
-\emph{Proof.} Choose $N>\frac{14}\eps$. For $n\ge N$,
-$\abs{\frac{3n^2+1}{n^2+5}-3}<\frac{14}n\le\frac{14}N<\eps$.
+(a) \emph{Scratch work.} The distance to the limit is
+\[
+  \abs{\frac{3n^2+1}{n^2+5}-3}=\abs{\frac{3n^2+1-3(n^2+5)}{n^2+5}}
+  =\frac{14}{n^2+5}<\frac{14}{n^2}\le\frac{14}n ,
+\]
+and $\frac{14}n<\eps$ as soon as $n>\frac{14}\eps$.
 
-(b) Choose $N>\frac1{\eps^2}$. For $n\ge N$, $n>\frac1{\eps^2}$, so
+\emph{Proof.} Choose $N\in\N$ with $N>\frac{14}\eps$. For $n\ge N$,
+\[
+  \abs{\frac{3n^2+1}{n^2+5}-3}<\frac{14}n\le\frac{14}N<\eps .
+\]
+
+(b) Choose $N\in\N$ with $N>\frac1{\eps^2}$. For $n\ge N$, $n>\frac1{\eps^2}$, so
 $\sqrt n>\frac1\eps$ (square roots preserve order) and $\frac1{\sqrt n}<\eps$.
 
 (c) Multiplying and dividing by $\sqrt{n+1}+\sqrt n$,
@@ -19,42 +27,54 @@ $\sqrt n>\frac1\eps$ (square roots preserve order) and $\frac1{\sqrt n}<\eps$.
 \]
 With $N$ as in (b), the right-hand side is below $\eps$ for $n\ge N$.
 
-(d) For $n\ge1$, $n+1\le2n$, so $\frac{n^2}{n+1}\ge\frac{n^2}{2n}=\frac n2$. Choose
-$N>2M$; for $n\ge N$, $\frac{n^2}{n+1}\ge\frac n2>M$.
+(d) For $n\ge1$, $n+1\le2n$, so
+$\frac{n^2}{n+1}\ge\frac{n^2}{2n}=\frac n2$. Choose $N\in\N$ with $N>2M$. For
+$n\ge N$, $\frac{n^2}{n+1}\ge\frac n2\ge\frac N2>M$.
 
 % ---------------------------------------------------------------------
 \solution{sequences:exr:abs-sqrt}
 (a) By the reverse triangle inequality
 (Theorem~\ref*{book-real-numbers:thm:triangle}),
-$\bigl|\abs{x_n}-\abs x\bigr|\le\abs{x_n-x}$, so the $N$ that works for $x_n\to x$
-works for $\abs{x_n}\to\abs x$. For $x_n=(-1)^n$, $\abs{x_n}=1$ converges, but
-$(x_n)$ diverges (Example~\ref*{book-sequences:ex:alternating}).
+$\bigl|\abs{x_n}-\abs x\bigr|\le\abs{x_n-x}$, so the $N$ that works for
+$x_n\to x$ works for $\abs{x_n}\to\abs x$.
+
+For $x_n=(-1)^n$, the sequence $(\abs{x_n})$ is constant equal to $1$ and
+converges, but $(x_n)$ diverges
+(Example~\ref*{book-sequences:ex:alternating}).
 
 (b) By Theorem~\ref*{book-sequences:thm:order}, $x\ge0$. Let $\eps>0$.
 
 \emph{Case $x=0$.} Choose $N$ with $x_n<\eps^2$ for $n\ge N$. Then
-$\sqrt{x_n}<\eps$.
+$0\le\sqrt{x_n}<\eps$ for $n\ge N$, because square roots preserve order.
 
 \emph{Case $x>0$.} For all $n$,
 \[
   \abs{\sqrt{x_n}-\sqrt x}=\frac{\abs{x_n-x}}{\sqrt{x_n}+\sqrt x}
   \le\frac{\abs{x_n-x}}{\sqrt x}.
 \]
-Choose $N$ with $\abs{x_n-x}<\eps\sqrt x$ for $n\ge N$.
+Choose $N$ with $\abs{x_n-x}<\eps\sqrt x$ for $n\ge N$. Then
+$\abs{\sqrt{x_n}-\sqrt x}<\eps$ for $n\ge N$.
 
 % ---------------------------------------------------------------------
 \solution{sequences:exr:cesaro-rate}
-(a) By induction $x_n>0$, and then $x_{n+1}=\frac{x_n}{1+x_n^2}<x_n$. The
+(a) By induction $x_n>0$, and then $x_{n+1}=\frac{x_n}{1+x_n^2}<x_n$, since
+$1+x_n^2>1$. The
 sequence decreases and is bounded below by $0$, so it converges to some
 $L\ge0$ (Theorem~\ref*{book-sequences:thm:monotone}). Letting $n\to\infty$ in
 $x_{n+1}(1+x_n^2)=x_n$ gives $L(1+L^2)=L$, so $L^3=0$ and $L=0$.
 
-(b) $\frac1{x_{n+1}^2}=\frac{(1+x_n^2)^2}{x_n^2}=\frac1{x_n^2}+2+x_n^2$, so
-$\frac1{x_{n+1}^2}-\frac1{x_n^2}=2+x_n^2\to2$ by (a).
+(b) From the recursion,
+\[
+  \frac1{x_{n+1}^2}=\frac{(1+x_n^2)^2}{x_n^2}
+  =\frac{1+2x_n^2+x_n^4}{x_n^2}=\frac1{x_n^2}+2+x_n^2 ,
+\]
+so $\frac1{x_{n+1}^2}-\frac1{x_n^2}=2+x_n^2\to2$ by (a).
 
-(c) By Proposition~\ref*{book-sequences:prop:cesaro}(ii) applied to
-$u_n=\frac1{x_n^2}$, $\frac1{nx_n^2}\to2$, so $nx_n^2\to\frac12$. Taking square
-roots (Exercise~\ref*{book-sequences:exr:abs-sqrt}(b)),
+(c) Let $u_n=\frac1{x_n^2}$. By (b), $u_{n+1}-u_n\to2$; therefore, by
+Proposition~\ref*{book-sequences:prop:cesaro}(ii),
+$\frac{u_n}n=\frac1{nx_n^2}\to2$. Taking inverses
+(Theorem~\ref*{book-sequences:thm:algebra}(iv)), $nx_n^2\to\frac12$. Taking
+square roots (Exercise~\ref*{book-sequences:exr:abs-sqrt}(b)),
 $\sqrt n\,x_n\to\frac1{\sqrt2}$.
 
 % ---------------------------------------------------------------------
@@ -63,8 +83,8 @@ $\sqrt n\,x_n\to\frac1{\sqrt2}$.
 $0<x_{n+1}=\sqrt{2+x_n}<\sqrt4=2$. By induction $0<x_n<2$ for all $n$.
 
 \emph{Step 2: increasing.}
-$x_{n+1}^2-x_n^2=2+x_n-x_n^2=(2-x_n)(1+x_n)>0$ by Step~1; since both terms
-are positive, $x_{n+1}>x_n$.
+$x_{n+1}^2-x_n^2=2+x_n-x_n^2=(2-x_n)(1+x_n)>0$ by Step~1. So
+$x_{n+1}^2>x_n^2$, and since both terms are positive, $x_{n+1}>x_n$.
 
 \emph{Step 3: the limit.} By Theorem~\ref*{book-sequences:thm:monotone},
 $x_n\to L$ with $\sqrt2\le L\le2$. Squaring the recursion,
@@ -73,9 +93,8 @@ $(L-2)(L+1)=0$. Since $L>0$, $L=2$.
 
 % ---------------------------------------------------------------------
 \solution{sequences:exr:golden}
-(a) For $1\le x\le2$, $\frac12\le\frac1x\le1$, so $\frac32\le f(x)\le2$: $f$
-maps
-$[1,2]$ into itself. It is decreasing because $x\mapsto\frac1x$ is.
+(a) For $1\le x\le2$, $\frac12\le\frac1x\le1$, so $\frac32\le f(x)\le2$. Thus
+$f$ maps $[1,2]$ into itself. It is decreasing because $x\mapsto\frac1x$ is.
 
 (b) \emph{Step 1: monotone subsequences.} $x_1=1$, $x_2=2$, $x_3=\frac32$,
 $x_4=\frac53$. By Proposition~\ref*{book-sequences:prop:recursive}(ii) the odd
@@ -84,42 +103,62 @@ odd terms increase and the even terms decrease.
 
 \emph{Step 2: limits.} Both subsequences lie in $[1,2]$, so they converge
 (Theorem~\ref*{book-sequences:thm:monotone}) to limits $\ell_1,\ell_2\in[1,2]$.
-They are recursive for $g=f\circ f$, $g(x)=1+\frac1{1+1/x}=\frac{2x+1}{x+1}$,
-which maps $[1,2]$ into itself. If $y_n\to\ell$ in $[1,2]$, then $g(y_n)\to
-g(\ell)$ by the algebraic limit theorem (the denominator is at least $2$). By
-Proposition~\ref*{book-sequences:prop:recursive}(iii), $g(\ell_1)=\ell_1$ and
-$g(\ell_2)=\ell_2$.
+Both are recursive sequences for the function $g=f\circ f$, which maps
+$[1,2]$ into itself, since $x_{n+2}=f(f(x_n))$. Explicitly,
+\[
+  g(x)=1+\frac1{1+\frac1x}=1+\frac x{x+1}=\frac{2x+1}{x+1}.
+\]
+If $y_n\to\ell$ in $[1,2]$, then $g(y_n)\to
+g(\ell)$ by the algebraic limit theorem
+(Theorem~\ref*{book-sequences:thm:algebra}), since $\ell+1\ge2$ is not $0$. By
+Proposition~\ref*{book-sequences:prop:recursive}(iii), applied to $g$,
+$g(\ell_1)=\ell_1$ and $g(\ell_2)=\ell_2$.
 
-(c) $g(\ell)=\ell$ means $2\ell+1=\ell^2+\ell$, that is $\ell^2-\ell-1=0$, whose
-roots are $\frac{1\pm\sqrt5}2$; only $\varphi=\frac{1+\sqrt5}2\approx1.618$ lies
-in
-$[1,2]$. So $\ell_1=\ell_2=\varphi$; that is, $x_{2n-1}\to\varphi$ and
+(c) $g(\ell)=\ell$ means $2\ell+1=\ell(\ell+1)$, that is $\ell^2-\ell-1=0$.
+The roots of this equation are $\frac{1\pm\sqrt5}2$, and only
+$\varphi=\frac{1+\sqrt5}2\approx1.618$ lies in $[1,2]$. So $\ell_1=\ell_2=\varphi$; that is, $x_{2n-1}\to\varphi$ and
 $x_{2n}\to\varphi$. Therefore, by
 Proposition~\ref*{book-sequences:prop:even-odd}, $x_n\to\varphi$.
 
 % ---------------------------------------------------------------------
 \solution{sequences:exr:ratio}
 (a) \emph{Step 1: a geometric bound.} Choose $q$ with $L<q<1$. With tolerance
-$q-L$, there is $N$ with $\frac{x_{n+1}}{x_n}<q$ for $n\ge N$. By induction,
-$x_n\le x_Nq^{n-N}$ for $n\ge N$.
+$q-L$, there is $N$ with $\frac{x_{n+1}}{x_n}<q$ for $n\ge N$, that is,
+$x_{n+1}<qx_n$. We show by induction that
+\[
+  x_n\le x_Nq^{n-N}\qquad\text{for }n\ge N.
+\]
+For $n=N$ this is an equality. If it holds for $n$, then
+$x_{n+1}<qx_n\le x_Nq^{n+1-N}$. (Here $q>0$, because $q>\frac{x_{N+1}}{x_N}>0$.)
 
-\emph{Step 2: squeeze.} $0<x_n\le(x_Nq^{-N})q^n$, and $q^n\to0$
-(Proposition~\ref*{book-sequences:prop:standard}(i)); so $x_n\to0$.
+\emph{Step 2: squeeze.} By Step~1, $0<x_n\le(x_Nq^{-N})q^n$ for $n\ge N$. The
+factor $x_Nq^{-N}$ does not depend on $n$, and $q^n\to0$
+(Proposition~\ref*{book-sequences:prop:standard}(i)); therefore, by the
+squeeze theorem, $x_n\to0$.
 
-(b) For $x_n=\frac{a^n}{n!}$, $\frac{x_{n+1}}{x_n}=\frac a{n+1}\to0<1$. For
-$x_n=\frac{n!}{n^n}$,
+(b) For $x_n=\frac{a^n}{n!}$,
+$\frac{x_{n+1}}{x_n}=\frac{a^{n+1}}{(n+1)!}\cdot\frac{n!}{a^n}
+=\frac a{n+1}\to0<1$. For $x_n=\frac{n!}{n^n}$,
 \[
   \frac{x_{n+1}}{x_n}=\frac{(n+1)!}{(n+1)^{n+1}}\cdot\frac{n^n}{n!}
+  =\frac{(n+1)\,n^n}{(n+1)^{n+1}}
   =\Bigl(\frac n{n+1}\Bigr)^n=\frac1{(1+\frac1n)^n}\to\frac1e<1,
 \]
 by Example~\ref*{book-sequences:ex:e} (where $e\ge2$). Part (a) applies to both.
 
 (c) Choose $q$ with $1<q<L$, and, with tolerance $L-q$, $N$ with
-$\frac{x_{n+1}}{x_n}>q$ for $n\ge N$. By induction,
-$x_n\ge x_Nq^{n-N}$ for $n\ge N$. By Bernoulli's inequality
-$q^{n-N}\ge1+(n-N)(q-1)$. Given $M\in\R$, the Archimedean property gives
-$N'\ge N$ with $x_N(N'-N)(q-1)>M$; for $n\ge N'$,
-$x_n\ge x_N\bigl(1+(n-N)(q-1)\bigr)>x_N(N'-N)(q-1)>M$. So
+$\frac{x_{n+1}}{x_n}>q$ for $n\ge N$. Then $x_{n+1}>qx_n$ for $n\ge N$, and by
+induction $x_n\ge x_Nq^{n-N}$ for $n\ge N$: equality for $n=N$, and
+$x_{n+1}>qx_n\ge x_Nq^{n+1-N}$ if the inequality holds for $n$.
+
+By Bernoulli's inequality (Lemma~\ref*{book-real-numbers:lem:bernoulli}),
+$q^{n-N}=(1+(q-1))^{n-N}\ge1+(n-N)(q-1)$ for $n>N$, and for $n=N$ both sides
+are $1$. Hence
+\[
+  x_n\ge x_N\bigl(1+(n-N)(q-1)\bigr)>x_N(q-1)(n-N)\qquad\text{for }n\ge N.
+\]
+Let $M\in\R$. By the Archimedean property there is $K\ge N$ with
+$x_N(q-1)(K-N)>M$. For $n\ge K$, $x_n>x_N(q-1)(n-N)\ge x_N(q-1)(K-N)>M$. So
 $x_n\to\infty$.
 
 % ---------------------------------------------------------------------
@@ -133,7 +172,8 @@ than every peak, it is not a peak, so there is $n_3>n_2$ with $x_{n_3}>x_{n_2}$.
 Continuing by induction gives a strictly increasing subsequence.
 
 (b) A bounded sequence has a monotone subsequence by (a) (``finitely many
-peaks'' includes the case of no peak). That subsequence is bounded, so it converges by Theorem~\ref*{book-sequences:thm:monotone}.
+peaks'' includes the case of no peak). That subsequence is bounded, so it
+converges by Theorem~\ref*{book-sequences:thm:monotone}.
 
 % ---------------------------------------------------------------------
 \solution{sequences:exr:limsup-sum}
@@ -147,10 +187,11 @@ $\limsup(x_n+y_n)=\lim w_n\le\lim u_n+\lim v_n$.
 \emph{Strict inequality.} For $x_n=(-1)^n$ and $y_n=-(-1)^n$,
 $\limsup(x_n+y_n)=0<2=\limsup x_n+\limsup y_n$.
 
-\emph{Equality if $y_n\to y$.} Then $\limsup y_n=y$ and $\limsup(-y_n)=-y$
+\emph{Equality if $y_n\to y$.} In this case $\limsup y_n=y$ and $\limsup(-y_n)=-y$
 (Proposition~\ref*{book-sequences:prop:limsup}(iii)). Applying the
 inequality to $x_n=(x_n+y_n)+(-y_n)$ gives
-$\limsup x_n\le\limsup(x_n+y_n)-y$, which is the reverse inequality.
+$\limsup x_n\le\limsup(x_n+y_n)-y$, that is,
+$\limsup x_n+\limsup y_n\le\limsup(x_n+y_n)$. This is the reverse inequality.
 
 % ---------------------------------------------------------------------
 \solution{sequences:exr:subseq-limits}
@@ -165,11 +206,12 @@ $r_n$ for infinitely many $n$.
 chosen $n_{k-1}$, only finitely many indices are $\le n_{k-1}$, so by Step~1
 there is $n_k>n_{k-1}$ with $\abs{r_{n_k}-x}<\frac1k$. Then $r_{n_k}\to x$.
 
-\emph{Step 3: upper and lower limits.} All $r_n$ lie in $[0,1]$, so every
-subsequential limit lies in $[0,1]$ (Theorem~\ref*{book-sequences:thm:order});
-and $1$ and $0$ are subsequential limits by Step~2. By
-Proposition~\ref*{book-sequences:prop:limsup}(ii), $\limsup r_n=1$ and
-$\liminf r_n=0$.
+\emph{Step 3: upper and lower limits.} By
+Proposition~\ref*{book-sequences:prop:limsup}(ii), $\limsup r_n$ is the largest
+limit of a convergent subsequence, and $\liminf r_n$ the smallest. All $r_n$
+lie in $[0,1]$, so the limits of the convergent subsequences lie in $[0,1]$
+(Theorem~\ref*{book-sequences:thm:order}); and $1$ and $0$ are such limits by
+Step~2. Therefore $\limsup r_n=1$ and $\liminf r_n=0$.
 
 % ---------------------------------------------------------------------
 \solution{sequences:exr:fixed-point}
@@ -190,12 +232,17 @@ $x=\frac12x+1$: $x=2$. For the second map, first
   \Bigl|\frac1{1+x^2}-\frac1{1+y^2}\Bigr|
   =\frac{\abs{x-y}\abs{x+y}}{(1+x^2)(1+y^2)}\le\abs{x-y},
 \]
-because $\abs{x+y}\le\abs x+\abs y\le\frac{1+x^2}2+\frac{1+y^2}2
-\le1+x^2+y^2\le(1+x^2)(1+y^2)$ (using $\abs x\le\frac{1+x^2}2$, which is
-$(\abs x-1)^2\ge0$). Hence
-$\abs{f(x)-f(y)}\le\frac13(\abs{x-y}+\abs{x-y})=\frac23\abs{x-y}$. The iteration
+because
+\[
+  \abs{x+y}\le\abs x+\abs y\le\frac{1+x^2}2+\frac{1+y^2}2
+  \le1+x^2+y^2\le(1+x^2)(1+y^2).
+\]
+(The second inequality uses $\abs x\le\frac{1+x^2}2$, which is
+$(\abs x-1)^2\ge0$.) Hence
+$\abs{f(x)-f(y)}\le\frac13(\abs{x-y}+\abs{x-y})=\frac23\abs{x-y}$, and
+$c=\frac23$ works. The iteration
 converges to the unique solution of $3x=x+\frac1{1+x^2}$, that is,
-$2x^3+2x-1=0$; numerically $x\approx0.424$.
+$2x(1+x^2)=1$, or $2x^3+2x-1=0$; numerically $x\approx0.424$.
 
 % ---------------------------------------------------------------------
 \solution{sequences:exr:mct-lub}
@@ -204,7 +251,8 @@ and~\ref*{book-sequences:thm:order} and of
 Proposition~\ref*{book-sequences:prop:standard}(i) use only the axioms of an
 ordered field and the Archimedean property, so they hold in $F$ once (a) is
 proved. The hypothesis also applies to decreasing sequences bounded below,
-by passing to negatives.
+by passing to negatives. We write $n_F$ for the element $1+\dots+1$ ($n$
+terms) of $F$; so $(n+1)_F=n_F+1$.
 
 (a) Suppose some $t\in F$ satisfies $n_F\le t$ for all $n$. Then $(n_F)$ is
 increasing and bounded above, so it converges to some $L$. With tolerance
@@ -224,13 +272,16 @@ $b_{k+1}\le b_k$, and $b_k-a_k=\frac{b_1-a_1}{2^{k-1}}$. Also $a_k<b_k$: some
 $s'\in S$ exceeds $a_k$, and $s'\le b_k$.
 
 \emph{Step 3: limits.} $(a_k)$ is increasing and bounded above by $b_1$, and
-$(b_k)$ is decreasing and bounded below by $a_1$, so $a_k\to a$ and $b_k\to b$.
-Since $b_k-a_k\to0$ by (a) and Proposition~\ref*{book-sequences:prop:standard}(i),
+$(b_k)$ is decreasing and bounded below by $a_1$, so both converge: $a_k\to a$
+and $b_k\to b$. Since $b_k-a_k\to0$ by (a) and Proposition~\ref*{book-sequences:prop:standard}(i),
 $a=b$.
 
-\emph{Step 4: $a=\sup S$.} If $s'\in S$, then $s'\le b_k$ for all $k$, so $s'\le b=a$:
-$a$ is an upper bound. If $u<a$, then $a_k>u$ for some $k$, and since $a_k$ is
-not an upper bound some $s'\in S$ has $s'>a_k>u$: $u$ is not an upper bound.
+\emph{Step 4: $a=\sup S$.} If $s'\in S$, then $s'\le b_k$ for all $k$, so
+$s'\le b=a$. Thus $a$ is an upper bound.
+
+Let $u<a$. Then $a_k>u$ for some $k$, because $a_k\to a$. Since $a_k$ is
+not an upper bound, some $s'\in S$ has $s'>a_k>u$, so $u$ is not an upper
+bound. Hence $a$ is the least upper bound of $S$.
 
 % ---------------------------------------------------------------------
 \solution{sequences:exr:not-cauchy}
