@@ -232,7 +232,7 @@ differentiability, not sufficient.
 
 Among all affine functions, the tangent is the one that approximates $f$ best
 near $c$. The precise sense is this: any other affine function is beaten at all
-points close enough to $c$; how close depends on the other function.
+points $x\ne c$ close enough to $c$; how close depends on the other function.
 
 \begin{proposition}[The tangent is the best affine approximation]
 \label{derivative:prop:best-affine}
@@ -394,9 +394,10 @@ The tempting proof multiplies and divides by $f(x)-f(c)$:
   \frac{g(f(x))-g(f(c))}{x-c}
   =\frac{g(f(x))-g(f(c))}{f(x)-f(c)}\cdot\frac{f(x)-f(c)}{x-c}.
 \]
-This fails when $f(x)=f(c)$ for $x$ arbitrarily close to $c$, for example when
-$f$ is constant near $c$: the first quotient on the right is then not defined at
-those $x$. Carath\'eodory's factorisation never divides, which is why it works.
+This fails when $f(x)=f(c)$ for points $x\ne c$ arbitrarily close to $c$, for
+example when $f$ is constant near $c$: the first quotient on the right is then
+not defined at those $x$. Carath\'eodory's factorisation never divides, which is
+why it works.
 \end{pitfall}
 
 For example, $h(x)=(x^2+1)^5$ is $g\circ f$ with $f(x)=x^2+1$ and $g(y)=y^5$.
@@ -489,8 +490,8 @@ not differentiable at $0$: for $y>0$,
 which is larger than any given $M>0$ as soon as $0<y<M^{-3/2}$; so the
 quotient has no finite limit at $0$.
 
-In the picture, the tangent to the graph
-of $f$ at $0$ is horizontal, and its mirror image is vertical.
+In terms of graphs, the tangent to the graph of $f$ at $0$ is horizontal, and
+its mirror image in the diagonal is vertical.
 \end{pitfall}
 
 \begin{proposition}[Derivatives of rational powers]
@@ -625,7 +626,7 @@ after it.
   \draw[dashed] (1,0) node[below] {$1$} -- (1,1);
   \node[below left] at (0,0) {$0$};
   \node[red!70!black,right] at (1.03,1) {maximum, $f'(1)=1$};
-  \node[blue!70!black,anchor=north west,inner sep=1pt] at (0.36,0.24) {$f(x)=x$};
+  \node[blue!70!black] at (0.36,0.82) {$f(x)=x$};
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[scale=1.8]
   \draw[->] (-1.4,0) -- (1.5,0) node[below] {$x$};
@@ -662,7 +663,7 @@ Three warnings about the interior extremum theorem,
 
 The next theorem concerns a function with the same value at both ends. A function
 that comes back to its starting value must turn around somewhere, or be
-constant; in both cases there is a horizontal tangent.
+constant; if it is differentiable, there is a horizontal tangent in both cases.
 
 \begin{theorem}[Rolle's theorem]
 \label{derivative:thm:rolle}
@@ -863,9 +864,9 @@ belong to the domain.
 \end{pitfall}
 
 The mean value theorem also shows that an equation between a function and its
-derivative can determine the function. The equation $f'=f$ is the one of the
-exponential function; the next proposition is what makes that function unique in
-\cref{ch:elementary}.
+derivative, together with the value of the function at one point, can determine
+the function. The equation $f'=f$ is the one of the exponential function; the
+next proposition is what makes that function unique in \cref{ch:elementary}.
 
 \begin{proposition}[Uniqueness for $f'=f$]
 \label{derivative:prop:ode}
@@ -1378,7 +1379,7 @@ A zero of $f'$ need not be a minimum of $f$, not even a local one. For which
 functions is every zero of $f'$ a minimum on the whole interval? The functions
 whose graph bends upwards, like that of $x^2$, have this property. The
 definition of ``bending upwards'' does not use derivatives: it says that the
-graph stays below its chords.
+graph stays on or below its chords.
 
 \begin{definition}[Convex function]
 \label{derivative:def:convex}
@@ -1408,7 +1409,7 @@ $\abs{(1-t)x+ty}\le\abs{(1-t)x}+\abs{ty}=(1-t)\abs x+t\abs y$.
 The function $x\mapsto x^2$ is convex on $\R$, because
 \begin{align*}
   (1-t)x^2+ty^2-\bigl((1-t)x+ty\bigr)^2
-  &=(1-t)\bigl(1-(1-t)\bigr)x^2+t(1-t)y^2-2t(1-t)xy\\
+  &=(1-t)\bigl(1-(1-t)\bigr)x^2+t(1-t)y^2-2t(1-t)xy\\*
   &=t(1-t)(x-y)^2\ge0 .
 \end{align*}
 An affine function $x\mapsto kx+m$ is both convex and concave (the inequality is
