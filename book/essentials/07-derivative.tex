@@ -33,9 +33,10 @@ Let $I$ be an interval with more than one point, $f\colon I\to\R$ and
 $c\in I$. Then $f$ is differentiable at $c$ if and only if
 $f(x)-f(c)=\varphi(x)(x-c)$ on $I$ for some $\varphi\colon I\to\R$ continuous at
 $c$; then $f'(c)=\varphi(c)$. In particular a function differentiable at $c$ is
-continuous at $c$ (\bk{derivative:cor:continuous}). Near $c$, the tangent
-$x\mapsto f(c)+f'(c)(x-c)$ is closer to $f$ than any other affine function
-(\bk{derivative:prop:best-affine}).
+continuous at $c$ (\bk{derivative:cor:continuous}). The tangent
+$T(x)=f(c)+f'(c)(x-c)$ is the best affine approximation near $c$: for every other
+affine function $A$ there is $\delta>0$ with $\abs{f(x)-T(x)}<\abs{f(x)-A(x)}$ for
+$x\in I$, $0<\abs{x-c}<\delta$ (\bk{derivative:prop:best-affine}).
 \end{essthm}
 
 \begin{essthm}[3]{Differentiation rules}{derivative:thm:rules}

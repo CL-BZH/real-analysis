@@ -87,11 +87,12 @@ and only if $f$ is, with the same derivative.
   \fill[blue!40] (axis cs:1.5,\figval{derivative}{tanfxc}) circle (1.5pt);
   \fill (axis cs:1,\figval{derivative}{tanfc}) circle (1.8pt);
   \node[red!70!black] at (axis cs:2.8,1.65) {tangent};
-  \node[blue!80] at (axis cs:2.1,3.6) {secants};
+  \node[blue!80] at (axis cs:1.85,2.7) {secants};
 \end{axis}
 \end{tikzpicture}
-\caption{Secants through $(c,f(c))$ and nearby points $(x,f(x))$ turn into the
-tangent as $x\to c$; their slopes tend to $f'(c)$.}
+\caption{Secants (blue, paler as $x$ comes closer to $c$) through $(c,f(c))$ and
+nearby points $(x,f(x))$ of the graph (black) turn into the tangent (red) as
+$x\to c$; their slopes tend to $f'(c)$.}
 \label{derivative:fig:tangent}
 \end{figure}
 
@@ -346,7 +347,7 @@ $m\ne0$ into a line of slope $\frac1m$.
   \fill[blue!70!black] (axis cs:1.2,1.44) circle (1.8pt);
   \fill[red!70!black] (axis cs:1.44,1.2) circle (1.8pt);
   \node[blue!70!black,anchor=east] at (axis cs:1.5,2.35) {$y=f(x)$};
-  \node[red!70!black,anchor=north west] at (axis cs:1.75,1.3) {$x=f^{-1}(y)$};
+  \node[red!70!black,anchor=north west] at (axis cs:1.75,1.3) {$y=f^{-1}(x)$};
   \node[gray,anchor=north west] at (axis cs:2.2,2.12) {$y=x$};
 \end{axis}
 \end{tikzpicture}
@@ -608,8 +609,8 @@ $(b,f(b))$ (\cref{derivative:fig:mvt}).
 \end{axis}
 \end{tikzpicture}
 \caption{The mean value theorem: somewhere between $a$ and $b$ the tangent is
-parallel to the chord. The proof applies Rolle's theorem to the vertical
-distance between graph and chord.}
+parallel to the chord. The proof applies Rolle's theorem to the height of the
+graph above the chord.}
 \label{derivative:fig:mvt}
 \end{figure}
 
@@ -619,7 +620,7 @@ of the chord, and
 \[
   h(x)=f(x)-\bigl(f(a)+m(x-a)\bigr),
 \]
-the vertical distance from the chord to the graph
+the height of the graph above the chord (negative where the graph is below)
 (\cref{derivative:fig:mvt}). Then $h(a)=f(a)-f(a)=0$ and
 $h(b)=f(b)-f(a)-m(b-a)=0$.
 
@@ -1091,13 +1092,16 @@ Taylor polynomials.
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=9.5cm,height=6.5cm,xmin=-1.6,xmax=1.6,ymin=-0.6,ymax=1.4,
-  axis lines=middle,xtick={-1,1},ytick={1},
-  legend style={font=\small,at={(1.03,1)},anchor=north west}]
+  axis lines=middle,xtick={-1,1},xticklabels=\empty,ytick={1},
+  yticklabels=\empty,legend style={font=\small,at={(1.03,1)},anchor=north west}]
   \addplot[very thick,domain=-1.6:1.6,samples=100] {1/(1+x^2)};
   \addplot[blue!70!black,domain=-1.6:1.6,samples=60] {1-x^2};
   \addplot[green!50!black,domain=-1.6:1.6,samples=60] {1-x^2+x^4};
   \addplot[red!70!black,domain=-1.6:1.6,samples=80] {1-x^2+x^4-x^6+x^8};
   \legend{$1/(1+x^2)$,$P_2$,$P_4$,$P_8$}
+  \node[anchor=north west,inner sep=3pt] at (axis cs:-1,0) {$-1$};
+  \node[anchor=north east,inner sep=3pt] at (axis cs:1,0) {$1$};
+  \node[anchor=south east,inner sep=3pt] at (axis cs:0,1) {$1$};
 \end{axis}
 \end{tikzpicture}
 \caption{Taylor polynomials of $\frac1{1+x^2}$ at $0$, the partial sums of
@@ -1267,7 +1271,7 @@ a chord and a tangent.
   \fill (axis cs:2.4,{cf(2.4)}) circle (1.6pt);
   \fill[blue!70!black] (axis cs:0.6,{cf(0.6)}) circle (1.6pt);
   \fill[blue!70!black] (axis cs:3.8,{cf(3.8)}) circle (1.6pt);
-  \node[blue!70!black,anchor=south] at (axis cs:1.75,1.45) {chord};
+  \node[blue!70!black,anchor=south east] at (axis cs:1.95,1.52) {chord};
   \node[red!70!black,anchor=north west] at (axis cs:3.0,1.25) {tangent at $x$};
 \end{axis}
 \end{tikzpicture}
@@ -1321,8 +1325,8 @@ inequality (ii) reads $y^2\ge x^2+2x(y-x)$, that is, $(y-x)^2\ge0$.
 For a convex differentiable function on an open interval, $f'(x)=0$ implies
 $f(y)\ge f(x)$ for all $y$, by (ii): at a \emph{critical point}, that is, at a
 zero of $f'$, $f$ has a global minimum. For a function that is not convex, a
-critical point may be a local minimum only, or no extremum at all. This is a
-main reason why convex problems are easier in optimisation.
+critical point may be a local minimum only, a maximum, or no extremum at all.
+This is a main reason why convex problems are easier in optimisation.
 \end{keyidea}
 
 \begin{mlthread}[The descent lemma]
@@ -1348,8 +1352,11 @@ and l'H\^opital's rule (4.9).
 \textbf{Abbott.} Chapter~5: derivatives and the intermediate value property
 (5.2, including Darboux's theorem), the mean value theorems and l'H\^opital's
 rule (5.3); Taylor's formula appears in Section~6.6.
-\textbf{Others.} Tao, Chapter~10; Laczkovich \& S\'os, Chapters~12--13; Ross,
-Sections~28--31; Zorich, Sections~5.1--5.4.
+\textbf{Others.} Tao, Chapter~10 (without Darboux's theorem, Taylor's formula
+and convexity); Laczkovich \& S\'os, Chapters~12--13 (convexity in 12.6,
+l'H\^opital's rule and Taylor's formula in 13.1--13.2, Darboux's theorem in
+13.6); Ross, Sections~28--31 (Darboux's theorem in 29; no convexity); Zorich,
+Sections~5.1--5.4.
 \end{sources}
 
 \begin{chaptersummary}

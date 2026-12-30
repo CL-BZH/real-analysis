@@ -6,7 +6,8 @@
 (a) For $x,c>0$, $\frac{\sqrt x-\sqrt c}{x-c}=\frac1{\sqrt x+\sqrt c}\to\frac1{2\sqrt c}$ as $x\to c$,
 by continuity of $\sqrt{\ }$ (Example~\ref*{book-continuity:ex:continuous}).
 
-(b) $\frac{1/x-1/c}{x-c}=\frac{c-x}{xc(x-c)}=-\frac1{xc}\to-\frac1{c^2}$.
+(b) For $x,c\ne0$ and $x\ne c$, $\frac{1/x-1/c}{x-c}=\frac{c-x}{xc(x-c)}=-\frac1{xc}\to-\frac1{c^2}$
+as $x\to c$.
 
 (c) Near a point $c>0$, $f(x)=x^2$, so $f'(c)=2c$; near $c<0$, $f(x)=-x^2$ and
 $f'(c)=-2c$. At $0$, $\frac{f(x)-f(0)}x=\abs x\to0$, so $f'(0)=0$. Thus $f'(x)=2\abs x$
@@ -69,7 +70,7 @@ again $f'(0)=g'(0)=0$, and $g''=2\ne0$.
 as $x\to0$.
 
 \emph{Step 3: apply the rule twice.} By
-Theorem~\ref*{book-derivative:thm:lhopital} (on each side of $0$),
+Theorem~\ref*{book-derivative:thm:lhopital}(iii), with $J=(-1,\infty)$ and $p=0$,
 $\frac{f'}{g'}\to-\frac18$, and then $\frac fg\to-\frac18$.
 
 \emph{Check.} By Taylor's theorem, $\frac{f(x)}{x^2}=\frac{f''(c_x)}2=-\frac18(1+c_x)^{-3/2}$
