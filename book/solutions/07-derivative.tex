@@ -17,8 +17,8 @@ once, but not twice.
 % ---------------------------------------------------------------------
 \solution{derivative:exr:rational-powers}
 By Proposition~\ref*{book-derivative:prop:rational-powers},
-$(u^{1/3})'=\frac13u^{-2/3}$ on $(0,\infty)$, and $u=x^2+1\ge1>0$ is
-differentiable with $u'=2x$. By the chain rule
+$(u^{1/3})'=\frac13u^{-2/3}$ on $(0,\infty)$. The function $x\mapsto x^2+1$ is
+differentiable on $\R$ with derivative $2x$, and its values are $\ge1>0$. By the chain rule
 (Theorem~\ref*{book-derivative:thm:chain}),
 \[
   \bigl(\sqrt[3]{x^2+1}\bigr)'=\frac13(x^2+1)^{-2/3}\cdot2x
@@ -30,7 +30,8 @@ differentiable with $u'=2x$. By the chain rule
 \emph{At $0$.} $\abs{\frac{f(x)-f(0)}{x}}=\abs xD(x)\le\abs x\to0$, so $f'(0)=0$.
 
 \emph{At $c\ne0$.} $f$ is not continuous at $c$: along rationals $r_n\to c$,
-$f(r_n)=r_n^2\to c^2\ne0$, while along irrationals $f=0$. By
+$f(r_n)=r_n^2\to c^2\ne0$, while along irrationals $s_n\to c$,
+$f(s_n)=0\to0$; the two limits cannot both be $f(c)$. By
 Corollary~\ref*{book-derivative:cor:continuous}, $f$ is not differentiable
 at $c$.
 
@@ -48,11 +49,13 @@ theorem (Theorem~\ref*{book-derivative:thm:darboux}) on the interval between
 them gives a zero of $f'$: impossible. So $f'>0$ everywhere or $f'<0$ everywhere,
 and $f$ is strictly monotone by Corollary~\ref*{book-derivative:cor:mvt}(ii).
 
-\emph{No jumps.} Suppose $L=\lim_{x\to c^+}f'(x)$ exists. For $x>c$, the mean value
+\emph{No jumps.} Suppose $L=\lim_{x\to c^+}f'(x)$ exists in $\R$. For $x>c$, the mean value
 theorem gives $\frac{f(x)-f(c)}{x-c}=f'(\xi_x)$ with $c<\xi_x<x$, and $f'(\xi_x)\to L$ as $x\to c^+$.
-So the right derivative at $c$ is $L$, and since $f'(c)$ exists, $f'(c)=L$. The same
-holds on the left. So whenever the one-sided limits of $f'$ at $c$ exist, both
-equal $f'(c)$, and $f'$ is continuous at $c$: there is no jump.
+So the right-hand limit of the difference quotient at $c$ is $L$, and since $f'(c)$ exists,
+$f'(c)=L$. If $L'=\lim_{x\to c^-}f'(x)$ exists in $\R$, then for $x<c$ the mean value theorem
+on $[x,c]$ gives $\frac{f(x)-f(c)}{x-c}=f'(\xi_x)$ with $x<\xi_x<c$, and the same reasoning gives
+$f'(c)=L'$. So, when the one-sided limits of $f'$ that make sense at $c$ exist in $\R$, they are
+equal to $f'(c)$; hence $f'$ is continuous at $c$, and there is no jump.
 
 % ---------------------------------------------------------------------
 \solution{derivative:exr:lhopital}
@@ -86,16 +89,16 @@ $f'(\xi)$ and $x-c$ have the same sign, so $f(x)>f(c)$.
 % ---------------------------------------------------------------------
 \solution{derivative:exr:jensen}
 \emph{Induction on $n$.} For $n=1$ there is nothing to prove. Let $n\ge2$. If
-$t_n=1$, all other $t_i$ vanish and the claim is trivial. Otherwise put
+$t_n=1$, all other $t_i$ are $0$ and both sides are equal to $f(x_n)$. Otherwise put
 $T=1-t_n>0$ and $y=\sum_{i<n}\frac{t_i}Tx_i$; the weights $\frac{t_i}T$ are non-negative with
-sum $1$, so $y$ lies between $\min x_i$ and $\max x_i$, hence in $I$. Then
+sum $1$, so $\min_{i<n}x_i\le y\le\max_{i<n}x_i$, and $y$ lies in the interval $I$. Then
 \[
   f\Bigl(\sum_{i=1}^nt_ix_i\Bigr)=f(Ty+t_nx_n)\le Tf(y)+t_nf(x_n)
   \le T\sum_{i<n}\frac{t_i}Tf(x_i)+t_nf(x_n)=\sum_{i=1}^nt_if(x_i),
 \]
 by convexity and then the induction hypothesis.
 
-\emph{Application.} $f(x)=x^2$ is convex ($f''=2\ge0$); take $t_i=\frac1n$.
+\emph{Application.} $f(x)=x^2$ is convex on $\R$ ($f''=2\ge0$); take $t_i=\frac1n$.
 
 % ---------------------------------------------------------------------
 \solution{derivative:exr:convex-continuous}
@@ -109,19 +112,25 @@ Given $\eps>0$, choose $h_0\in(0,b-x)$ with $s(x,x+h_0)<m+\eps$; for
 $0<h<h_0$, $m\le s(x,x+h)\le s(x,x+h_0)<m+\eps$. Hence
 $f'_+(x)=\lim_{h\to0^+}s(x,x+h)=m$ exists.
 
-\emph{Step 2: left derivative.} Similarly $s(x-h,x)$ increases as $h\downarrow0$ and is
-bounded above by $s(x,b)$; the argument of Step~1, with
-$M=\sup\{s(x-h,x):0<h<x-a\}$ in place of $m$, gives
-$f'_-(x)=M$. As $s(x-h,x)\le s(x,x+h')$ for all
-small $h,h'>0$, $f'_-(x)\le f'_+(x)$.
+\emph{Step 2: left derivative.} For $0<h'<h$, the lemma for $x-h<x-h'<x$ gives
+$s(x-h,x)\le s(x-h',x)$, so $s(x-h,x)$ increases as $h\downarrow0$. For $x-h<x<b$ it gives
+$s(x-h,x)\le s(x,b)$. So $M=\sup\{s(x-h,x):0<h<x-a\}$ exists. Given $\eps>0$, choose
+$h_0\in(0,x-a)$ with $s(x-h_0,x)>M-\eps$; for $0<h<h_0$,
+$M-\eps<s(x-h_0,x)\le s(x-h,x)\le M$. Hence $f'_-(x)=\lim_{h\to0^+}s(x-h,x)=M$ exists.
 
-\emph{Step 3: continuity.} $f(x+h)-f(x)=h\,s(x,x+h)\to0\cdot f'_+(x)=0$ as $h\to0^+$, and
-likewise from the left.
+\emph{Comparison.} For small $h,h'>0$, the lemma for $x-h<x<x+h'$ gives
+$s(x-h,x)\le s(x,x+h')$. Letting $h\to0^+$ and then $h'\to0^+$, $f'_-(x)\le f'_+(x)$.
 
-\emph{Example.} $f=0$ on $[0,1)$ and $f(1)=1$ is convex: for $x\le y$ and
-$t\in[0,1]$, the left side of the convexity inequality is $0$ unless the point is
-$1$, in which case $t=1$ or $x=y=1$ and both sides agree; and the right side is
-always $\ge0$. It is discontinuous at $1$.
+\emph{Step 3: continuity.} As $h\to0^+$,
+$f(x+h)-f(x)=h\,s(x,x+h)\to0\cdot f'_+(x)=0$ and
+$f(x-h)-f(x)=-h\,s(x-h,x)\to0\cdot f'_-(x)=0$. So both one-sided limits of $f$ at $x$ are
+$f(x)$, and $f$ is continuous at $x$.
+
+\emph{Example.} Let $f=0$ on $[0,1)$ and $f(1)=1$. This $f$ is discontinuous at $1$. It is
+convex: let $x\le y$ in $[0,1]$ (otherwise exchange $x$ and $y$, and replace $t$ by $1-t$),
+$t\in[0,1]$ and $p=(1-t)x+ty$. If $p<1$, the left side $f(p)$ of the convexity inequality is
+$0$, and the right side is $\ge0$. If $p=1$, then either $x=y=1$, or $x<1$, $t=1$ and $y=1$;
+in both cases both sides are $1$.
 
 % ---------------------------------------------------------------------
 \solution{derivative:exr:descent}

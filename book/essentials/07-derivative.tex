@@ -5,9 +5,9 @@ of difference quotients; Carath\'eodory's factorisation $f(x)-f(c)=\varphi(x)
 the derivative vanishes; Rolle's theorem and the mean value theorem
 follow, and with them monotonicity from the sign of $f'$ and Lipschitz
 bounds from $\abs{f'}$. Derivatives have the intermediate value property.
-Cauchy's mean value theorem gives l'H\^opital's rule and, applied
-repeatedly, Taylor's theorem with Lagrange remainder. Convex functions are
-those with increasing slopes.}
+Cauchy's mean value theorem gives l'H\^opital's rule, and Rolle's theorem,
+applied repeatedly, gives Taylor's theorem with Lagrange remainder. Convex
+functions are those whose chords have increasing slopes.}
 
 \esssection{Differentiability}
 
@@ -33,7 +33,9 @@ Let $I$ be an interval with more than one point, $f\colon I\to\R$ and
 $c\in I$. Then $f$ is differentiable at $c$ if and only if
 $f(x)-f(c)=\varphi(x)(x-c)$ on $I$ for some $\varphi\colon I\to\R$ continuous at
 $c$; then $f'(c)=\varphi(c)$. In particular a function differentiable at $c$ is
-continuous at $c$ (\bk{derivative:cor:continuous}).
+continuous at $c$ (\bk{derivative:cor:continuous}). Near $c$, the tangent
+$x\mapsto f(c)+f'(c)(x-c)$ is closer to $f$ than any other affine function
+(\bk{derivative:prop:best-affine}).
 \end{essthm}
 
 \begin{essthm}[3]{Differentiation rules}{derivative:thm:rules}
@@ -41,7 +43,7 @@ Let $I$ be an interval with more than one point, $f,g\colon I\to\R$
 differentiable at $c\in I$, and $k\in\R$. Then at $c$: $(f+g)'=f'+g'$,
 $(kf)'=kf'$, $(fg)'=f'g+fg'$, and $(\frac fg)'=\frac{f'g-fg'}{g^2}$ if
 $g(c)\ne0$. Chain rule: if $f$ is differentiable at $c$ and $g$ is instead a
-function whose domain contains $f(I)$, differentiable at $f(c)$, then $(g\circ
+function on an interval containing $f(I)$, differentiable at $f(c)$, then $(g\circ
 f)'(c)=g'(f(c))f'(c)$ (\bk{derivative:thm:chain}).
 \end{essthm}
 
@@ -68,7 +70,9 @@ $(x^r)'=rx^{r-1}$ on $(0,\infty)$ for rational $r$
 \begin{essthm}[3]{Interior extremum (Fermat)}{derivative:thm:fermat}
 Let $f\colon I\to\R$, $I$ an interval. If $f$ has a maximum or a minimum on
 $I$ at an interior point $c$ of $I$, and $f$ is differentiable at $c$, then
-$f'(c)=0$ (the difference quotients have opposite signs on the two sides).
+$f'(c)=0$ (the difference quotients have opposite signs on the two sides, or
+vanish). The same holds for a local maximum or minimum, that is, one on
+$I\cap(c-r,c+r)$ for some $r>0$ (\bk{derivative:cor:local-extremum}).
 \end{essthm}
 
 \begin{essthm}[3]{Rolle and the mean value theorem}{derivative:thm:mvt}
@@ -89,7 +93,8 @@ which vanishes at $a$ and $b$.
 \begin{essthm}[3]{Consequences of the mean value theorem}{derivative:cor:mvt}
 Let $f$ be differentiable on an interval $I$. If $f'=0$ on $I$, $f$ is
 constant (so $f'=g'$ implies $f-g$ constant). If $f'\ge0$, $f$ is increasing;
-if $f'>0$, strictly increasing. If $\abs{f'}\le M$ on $I$, then
+if $f'>0$, strictly increasing; conversely, if $f$ is increasing, then $f'\ge0$
+(\bk{derivative:prop:increasing}). If $\abs{f'}\le M$ on $I$, then
 $\abs{f(x)-f(y)}\le M\abs{x-y}$ for all $x,y\in I$; conversely an
 $M$-Lipschitz differentiable function has $\abs{f'}\le M$
 (\exr{derivative:exr:lipschitz}).
@@ -114,8 +119,8 @@ for $x^2\sin\frac1x$ extended by $0$ at $0$
 
 \begin{essthm}[3]{L'H\^opital's rule, $\frac00$ form}{derivative:thm:lhopital}
 Let $a<b$ and $f,g$ be continuous on $[a,b)$ and differentiable on $(a,b)$,
-with $f(a)=g(a)=0$ and $g'\ne0$ on $(a,b)$. If $\frac{f'(x)}{g'(x)}\to L$ as
-$x\to a^+$, then $\frac{f(x)}{g(x)}\to L$. The same holds from the left, hence
+with $f(a)=g(a)=0$ and $g'\ne0$ on $(a,b)$. If
+$\frac{f'(x)}{g'(x)}\to L\in\R$ as $x\to a^+$, then $\frac{f(x)}{g(x)}\to L$. The same holds from the left, hence
 for two-sided limits at an interior point.
 \end{essthm}
 
@@ -145,7 +150,7 @@ $P_n^{(j)}(x_0)=f^{(j)}(x_0)$ for $j\le n$, and $P_n^{(n+1)}=0$
 
 \begin{essthm}[3]{Taylor's theorem with Lagrange remainder}{derivative:thm:taylor}
 Let $f$ be $n+1$ times differentiable on an interval $I$ containing $x_0$ and
-$x$, and $P_n(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k$ its Taylor
+$x$, $n\ge0$, and $P_n(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k$ its Taylor
 polynomial at $x_0$ (\bk{derivative:def:taylor}). Then for some $c$ between
 $x_0$ and $x$, $f(x)=P_n(x)+\frac{f^{(n+1)}(c)}{(n+1)!}(x-x_0)^{n+1}$. The
 local form (Taylor--Young) and the integral form are in
@@ -158,7 +163,7 @@ The setting is that of \bk{derivative:thm:taylor}.
 \emph{Step 1.} Choose $M$ with $f(x)=P_n(x)+M(x-x_0)^{n+1}$, and let $g(t)=f(t)-
 P_n(t)-M(t-x_0)^{n+1}$. \emph{Step 2.} $g$ and its first $n$ derivatives vanish
 at $x_0$, and $g(x)=0$. \emph{Step 3.} Rolle gives $x_1$ between $x_0$ and $x$
-with $g'(x_1)=0$, then $x_2$ with $g''(x_2)=0$, \dots, $c=x_{n+1}$ with
+with $g'(x_1)=0$, then $x_2$ between $x_0$ and $x_1$ with $g''(x_2)=0$, \dots, $c=x_{n+1}$ with
 $g^{(n+1)}(c)=f^{(n+1)}(c)-(n+1)!\,M=0$.
 \end{essproof}
 
@@ -174,7 +179,7 @@ $1+\frac x2-\frac{x^2}8\le\sqrt{1+x}\le1+\frac x2$.
 \begin{essdef}[3]{Convex function}{derivative:def:convex}
 Let $I$ be an interval. A function $f\colon I\to\R$ is convex if
 $f((1-t)x+ty)\le(1-t)f(x)+tf(y)$ for all $x,y\in I$ and $t\in[0,1]$: chords
-lie above the graph. It is concave if $-f$ is convex.
+lie on or above the graph. It is concave if $-f$ is convex.
 \end{essdef}
 
 \begin{essthm}[2]{Three chords}{derivative:lem:three-chords}
@@ -187,10 +192,10 @@ these hold for all $x<y<z$ in $I$: its slopes increase.
 
 \begin{essthm}[3]{Convexity and derivatives}{derivative:thm:convex}
 Let $f$ be differentiable on an open interval $I$. Then $f$ is convex if and
-only if $f'$ is increasing; a convex $f$ lies above its tangents, $f(y)\ge
+only if $f'$ is increasing; a convex $f$ lies on or above its tangents, $f(y)\ge
 f(x)+f'(x)(y-x)$ for all $x,y\in I$; and if $f$ is twice differentiable, $f$
-is convex if and only if $f''\ge0$. Hence a critical point of a convex
-differentiable function is a global minimum.
+is convex if and only if $f''\ge0$. Hence, at a critical point (a zero of
+$f'$), a convex differentiable function has a global minimum.
 \end{essthm}
 
 \begin{essmethod}[2]{prove an inequality between functions}
@@ -227,7 +232,7 @@ differentiable function is a global minimum.
         continuous at $0$ (\exr{elementary:exr:discontinuous-derivative}). By
         Darboux's theorem (\bk{derivative:thm:darboux}) such a discontinuity
         is never a jump.
-  \item A convex function is continuous on an open interval, not at the
+  \item A convex function is continuous on an open interval, not always at the
         endpoints of a closed one: $f=0$ on $[0,1)$ with $f(1)=1$ is convex on
         $[0,1]$ and discontinuous at $1$
         (\exr{derivative:exr:convex-continuous}).
