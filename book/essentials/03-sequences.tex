@@ -84,8 +84,9 @@ Let $x_n\to\infty$ (\bk{sequences:prop:infinity}).
   \item If $(y_n)$ is bounded below, then $x_n+y_n\to\infty$.
   \item If $y_n\to y$ with $y>0$, or if $y_n\to\infty$, then
         $x_ny_n\to\infty$.
-  \item $\frac1{x_n}\to0$. Conversely, if $z_n>0$ for all $n$ and $z_n\to0$,
-        then $\frac1{z_n}\to\infty$.
+  \item $\frac1{x_n}\to0$ (the terms with $x_n=0$ are discarded; there are
+        finitely many of them). Conversely, if $z_n>0$ for all $n$ and
+        $z_n\to0$, then $\frac1{z_n}\to\infty$.
 \end{itemize}
 \end{essdef}
 
@@ -108,8 +109,9 @@ $z_n\to L$ with the same $L\in\R$, then $y_n\to L$.
   \item If $a>0$, then $a^{1/n}\to1$; and $n^{1/n}\to1$.
 \end{itemize}
 
-\emph{How to prove them.} Write $\frac1{\abs q}=1+h$ with $h>0$, or
-$a^{1/n}=1+h_n$, or $n^{1/n}=1+h_n$. Then bound $(1+h)^n$ or $(1+h_n)^n$ from
+\emph{How to prove them.} Write $\frac1{\abs q}=1+h$ with $h>0$ (for $q\ne0$),
+or $a^{1/n}=1+h_n$ (for $a\ge1$; for $a<1$, pass to $\frac1a$), or
+$n^{1/n}=1+h_n$. Then bound $(1+h)^n$ or $(1+h_n)^n$ from
 below by Bernoulli's inequality, or by one term of the binomial expansion, and
 conclude by the squeeze theorem. For instance $\abs q^n<\frac1{nh}\to0$.
 \end{essthm}
@@ -253,9 +255,9 @@ For $n\ge1$ let
   a_n=\sum_{k=0}^n\frac1{k!}\qquad\text{and}\qquad
   b_n=a_n+\frac1{n\cdot n!} .
 \]
-These sequences are adjacent, because
-$b_{n+1}-b_n=-\frac1{n(n+1)\,(n+1)!}<0$. Their common limit is $e$
-(\bk{series:prop:e}), and $a_n<e<b_n$ for every $n$.
+These sequences are adjacent: $(a_n)$ increases, $b_n-a_n\to0$, and $(b_n)$
+decreases because $b_{n+1}-b_n=-\frac1{n(n+1)\,(n+1)!}<0$. Their common limit
+is $e$ (\bk{series:prop:e}), and $a_n<e<b_n$ for every $n$.
 
 For $n=4$ this gives $2.708<e<2.719$; for $n=10$ the bracket is shorter than
 $3\cdot10^{-8}$.
@@ -313,7 +315,8 @@ point $2$ repels those that start near $2$, but not at $2$.
 \begin{esspitfall}
 The equation $f(\ell)=\ell$ identifies a limit only once the limit is known to
 exist. For $y_1=1$ and $y_{n+1}=3-y_n$, ``letting $n\to\infty$'' gives
-$y=\frac32$; but the sequence is $1,2,1,2,\dots$ and diverges.
+$\ell=3-\ell$, that is $\ell=\frac32$; but the sequence is $1,2,1,2,\dots$ and
+diverges.
 \end{esspitfall}
 
 \esssection{Subsequences}

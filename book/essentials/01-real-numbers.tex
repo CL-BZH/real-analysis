@@ -48,7 +48,8 @@ everywhere.
 rationals}{real-numbers:def:natural}
 A subset $S$ of an ordered field is \emph{inductive} if $1\in S$ and $x+1\in
 S$ whenever $x\in S$. The set $\N$ is the intersection of all inductive
-subsets; $\Z=\N\cup\{0\}\cup(-\N)$ and $\Q=\{\frac mn:m\in\Z,\ n\in\N\}$.
+subsets; $\Z=\N\cup\{0\}\cup(-\N)$, where $-\N=\{-n:n\in\N\}$, and
+$\Q=\{\frac mn:m\in\Z,\ n\in\N\}$.
 
 So $\N$ starts at $1$. Every $n\in\N$ is $\ge1$, no natural number lies
 strictly between $m$ and $m+1$ for $m\in\N$, and $\Q$ is itself an ordered
@@ -339,7 +340,7 @@ with $I_1\supseteq I_2\supseteq I_3\supseteq\cdots$. Then
 If moreover $\inf_n(b_n-a_n)=0$, the intersection is a single point.
 \end{essthm}
 
-\begin{essproof}[2]{The supremum of the left ends is a common
+\begin{essproof}[2]{The supremum of the left endpoints is a common
 point}{real-numbers:thm:nested}
 Let $[a_1,b_1]\supseteq[a_2,b_2]\supseteq\cdots$ be closed bounded intervals.
 
@@ -454,9 +455,10 @@ In particular $\Pow(\N)$ is uncountable (\bk{real-numbers:cor:power-N}).
   \item \exr{real-numbers:exr:bernoulli}: for $0<q<1$ and $\eps>0$, $q^n<\eps$
         for some $n$, by Bernoulli's inequality with $\frac1q=1+h$
         (\stars{2}).
-  \item \exr{real-numbers:exr:archimedean-field}: in the ordered field $\R(t)$
-        of rational functions, $t$ is larger than every natural number; so
-        this field is not complete (\stars{1}).
+  \item \exr{real-numbers:exr:archimedean-field}: order the field $\R(t)$ of
+        rational functions by $\frac pq>0$ when the leading coefficients of
+        $p$ and $q$ have the same sign; then $t$ is larger than every natural
+        number, so this ordered field is not complete (\stars{1}).
   \item \exr{real-numbers:exr:countable-union}: a countable union of countable
         sets is countable; the algebraic numbers are countable, so there are
         real numbers that are not algebraic (\stars{2}).
